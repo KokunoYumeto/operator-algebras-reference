@@ -3,6 +3,14 @@
 The references on operator algebras (`OA`) and on linear PDE and microlocal analysis (`MA`) share one format, close to
 the Stacks project's.
 
+## The text
+
+The reference is its own text. `chapters/<code>.tex` holds one chapter of the skeleton in the Stacks project's LaTeX
+conventions: sections, and in them the units in order, each with its `\label`, its statement (with every assumption it
+needs, so that it can be read alone) and its complete proof. Other units are cited by `\ref` to their labels, results
+outside the reference by an exact citation, and each unit ends with its credit. No unit points the reader to a lesson:
+the lesson a unit came from is recorded in its record, as provenance.
+
 ## Units and tags
 
 - A **unit** is one result with its proof (or a definition, example, construction or remark), as the Stacks project
