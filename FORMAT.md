@@ -5,11 +5,11 @@ the Stacks project's.
 
 ## The text
 
-The reference is its own text. `chapters/<code>.tex` holds one chapter of the skeleton in the Stacks project's LaTeX
-conventions: sections, and in them the units in order, each with its `\label`, its statement (with every assumption it
-needs, so that it can be read alone) and its complete proof. Other units are cited by `\ref` to their labels, results
-outside the reference by an exact citation, and each unit ends with its credit. No unit points the reader to a lesson:
-the lesson a unit came from is recorded in its record, as provenance.
+The reference holds its text. `chapters/<code>.tex` holds one chapter of the skeleton in the Stacks project's LaTeX
+conventions: sections, and in them the units in order, each with its `\label`, its statement and its proof, cut from
+the lessons and copied as they stand, with the assumptions the unit takes from its lesson's context recorded beside it.
+References to other results point to their units, results outside the reference keep their citations, and each unit
+carries its credit. The lesson a unit came from is recorded in its record, as provenance.
 
 ## Units and tags
 
