@@ -5,9 +5,11 @@ statement and its proof, a label and later a permanent tag, its place in a fixed
 results it rests on, and the original authors credited. Free to use, under CC0 1.0.
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (669 pages) is the reference as far as the review
+[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (680 pages) is the reference as far as the review
 has reached: 19 chapters with 1204 units, 1095 of them with their proofs, and 400
 restatements listed under the unit that is their home. It is the review's checkpoint 04 (28 November 2026), and it
 grows as the review goes on.
@@ -25,9 +27,10 @@ grows as the review goes on.
   events; the ledger and report. It is done by GPT-6 Astra in ChatGPT Pro mode, reading the lessons; it has not yet
   reached every lesson, and the proof checks of its later passes are still to come. Tags are minted after the review.
 - **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
-  from the review's tables; the PDF builds with pdfLaTeX with no errors and no overfull boxes. Formulas written for
+  from the review's tables; the PDF builds with pdfLaTeX with no errors and no undefined references, and has no overfull boxes beyond 2pt. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
-  Unicode symbols declared), with the same mathematics. A figure in SVG is named, not drawn.
+  Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
+  list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
 - The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
 
 ## Why
