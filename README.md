@@ -17,12 +17,18 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
 [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (1315 pages) is the reference as far as the review
 has reached: 19 chapters with 2668 units, 1783 of them with their proofs, and 539
 restatements listed under the unit that is their home. It is the review's checkpoint 14 (28 November 2026), and it
 grows as the review goes on.
+
+**The same units as web pages:** [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/), a page
+per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, and
+search (built by `build_site.py` from the same cut; numbers as in the PDF).
 
 - **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
   Markdown to LaTeX by pandoc and not rewritten. Left out are only the lesson's own heading of a statement or proof
