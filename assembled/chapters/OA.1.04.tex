@@ -27,6 +27,28 @@ For a continuous map \(f:[a,b]\to X\) into a Banach space, its Riemann sums are 
 \unituses{\ref{oa:banach-riemann-integral-continuous-functions}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CF\#\allowbreak{}18}, \ref{oa:scalar-mean-value-theorem-cf}}\end{unitnotes}
 
 \section{Scalar analytic prerequisites}
+\begin{standing}a,b≥0, 1<p<∞ and q=p/(p−1).\end{standing}
+\begin{lemma}[Young inequality for conjugate exponents]\label{oa:young-conjugate-exponent-inequality}
+\emph{Proof.} For \(1<p<\infty\), minimization of \(a^p/p-ab+b^q/q\) in \(a\geq0\) gives Young's inequality \(ab\leq a^p/p+b^q/q\). Apply it to \(a=|f|/\|f\|_p\), \(b=|g|/\|g\|_q\) and integrate. A zero norm means the corresponding function vanishes almost everywhere. The endpoints follow by bounding the essentially bounded factor outside its exceptional null set.
+
+\textbf{Proof.} The case \(p=1\) has the earlier \(L^1\) norm and simple-density proofs. Suppose \(p>1\), and put \(q=p/(p-1)\). For \(a,b\ge0\),
+\begin{equation*}
+ab\le a^p/p+b^q/q.
+\tag{4}
+\end{equation*}
+For \(b=0\) this is immediate. For \(b>0\), the function \(t^p/p-bt\) decreases up to \(t=b^{1/(p-1)}\) and increases afterwards: its derivative is \(t^{p-1}-b\). The earlier power, derivative and monotonicity results justify this on \((0,\infty)\), and continuity includes \(0\). Its minimum is \(-b^q/q\), proving (4).
+\end{lemma}
+\begin{proof}
+For \(b=0\) this is immediate. For \(b>0\), the function \(t^p/p-bt\) decreases up to \(t=b^{1/(p-1)}\) and increases afterwards: its derivative is \(t^{p-1}-b\). The earlier power, derivative and monotonicity results justify this on \((0,\infty)\), and continuity includes \(0\). Its minimum is \(-b^q/q\), proving (4).
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}89-\allowbreak{}89; HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}118-\allowbreak{}122}
+\unituses{\ref{oa:real-exponential-log-powers-arctangent}}\end{unitnotes}
+\begin{standing}a,b≥0 and 1≤p<∞.\end{standing}
+\begin{lemma}[A scalar power-sum bound ensures Lp integrability of sums]\label{oa:power-sum-integrability-bound}
+For Minkowski with \(1<p<\infty\), the elementary convexity inequality \((a+b)^p\leq2^{p-1}(a^p+b^p)\) first proves \(f+g\in L^p\). Put \(h=|f+g|\). Hölder gives
+\end{lemma}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}91-\allowbreak{}91}
+\unituses{\ref{oa:young-conjugate-exponent-inequality}}\end{unitnotes}
 \begin{standing}Series use positive integer indices.\end{standing}
 \begin{lemma}[Two elementary series comparisons for domain examples]\label{oa:elementary-square-summability-harmonic-divergence}
 For the solved models, SS1 proves the scalar \(L^2\) construction, Cauchy--Schwarz and completeness. Weighted sequence norms are the same construction for counting measure with positive weights, or the isometric change of variables \(x_n\mapsto w_n^{1/2}x_n\). The finite-coordinate truncations converge because the defining nonnegative series has vanishing tails. The elementary series comparisons used below require no summation formula: for \(n\ge2\), \(n^{-2}\le (n-1)^{-1}-n^{-1}\), so \(\sum n^{-2}<\infty\), whereas each block \(2^k\le n<2^{k+1}\) contributes at least \(1/2\) to \(\sum n^{-1}\).
@@ -100,21 +122,6 @@ The finite-dimensional compactness used below has this elementary proof. If an o
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CF.\allowbreak{}md:\allowbreak{}15-\allowbreak{}15}
 \unituses{\ref{oa:extreme-values-on-compact-spaces-cf}}\end{unitnotes}
-\begin{standing}a,b≥0, 1<p<∞ and q=p/(p−1).\end{standing}
-\begin{lemma}[Young inequality for conjugate exponents]\label{oa:young-conjugate-exponent-inequality}
-\emph{Proof.} For \(1<p<\infty\), minimization of \(a^p/p-ab+b^q/q\) in \(a\geq0\) gives Young's inequality \(ab\leq a^p/p+b^q/q\). Apply it to \(a=|f|/\|f\|_p\), \(b=|g|/\|g\|_q\) and integrate. A zero norm means the corresponding function vanishes almost everywhere. The endpoints follow by bounding the essentially bounded factor outside its exceptional null set.
-\end{lemma}
-\begin{proof}
-For \(1<p<\infty\), minimization of \(a^p/p-ab+b^q/q\) in \(a\geq0\) gives Young's inequality \(ab\leq a^p/p+b^q/q\). Apply it to \(a=|f|/\|f\|_p\), \(b=|g|/\|g\|_q\) and integrate. A zero norm means the corresponding function vanishes almost everywhere. The endpoints follow by bounding the essentially bounded factor outside its exceptional null set.
-\end{proof}
-\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}89-\allowbreak{}89}
-\unituses{\texttt{ext:\allowbreak{}Jiří Lebl, Basic Analysis I, §5.\allowbreak{}4 Propositions 5.\allowbreak{}4.\allowbreak{}1–5.\allowbreak{}4.\allowbreak{}3 and §4.\allowbreak{}1 Proposition 4.\allowbreak{}1.\allowbreak{}10; https:\allowbreak{}/\allowbreak{}/\allowbreak{}www.\allowbreak{}jirka.\allowbreak{}org/\allowbreak{}ra/\allowbreak{}html/\allowbreak{}sec\_\allowbreak{}logandexp.\allowbreak{}html and https:\allowbreak{}/\allowbreak{}/\allowbreak{}www.\allowbreak{}jirka.\allowbreak{}org/\allowbreak{}ra/\allowbreak{}html/\allowbreak{}sec\_\allowbreak{}der.\allowbreak{}html (read 2026-\allowbreak{}11-\allowbreak{}28)}, \ref{oa:scalar-mean-value-theorem-cf}}\end{unitnotes}
-\begin{standing}a,b≥0 and 1≤p<∞.\end{standing}
-\begin{lemma}[A scalar power-sum bound ensures Lp integrability of sums]\label{oa:power-sum-integrability-bound}
-For Minkowski with \(1<p<\infty\), the elementary convexity inequality \((a+b)^p\leq2^{p-1}(a^p+b^p)\) first proves \(f+g\in L^p\). Put \(h=|f+g|\). Hölder gives
-\end{lemma}
-\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}91-\allowbreak{}91}
-\unituses{\ref{oa:young-conjugate-exponent-inequality}}\end{unitnotes}
 
 \section{Exponentials and bounded operator groups}
 \begin{standing}H is a nonzero complex Hilbert space, with inner product linear in the first variable. B(H) denotes its bounded operators. For self-adjoint h, S=sigma(h) is compact in the real norm interval; f(h) for continuous f is the unital isometric continuous functional calculus. Positive operator order agrees with nonnegative quadratic forms.\end{standing}
@@ -1621,6 +1628,68 @@ Taking \(n\)-th roots gives \(\limsup_n\|a^n\|^{1/n}\le r\), and then at most \(
 Taking \(n\)-th roots gives \(\limsup_n\|a^n\|^{1/n}\le r\), and then at most \(r_A(a)\) by letting \(r\downarrow r_A(a)\). The elementary limit \(C^{1/n}\to1\) for \(C>0\) follows, for example, because \((1+\varepsilon)^n\ge1+n\varepsilon\to\infty\); apply this also to \(1/C\) when \(C<1\). Thus the argument includes \(r_A(a)=0\).
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}158-\allowbreak{}158}\end{unitnotes}
+
+\section{Holomorphic estimates}
+\begin{standing}H is a finite complex linear combination of functions exp(a z+b z²), with arbitrary complex coefficients a,b. The rectangle is closed, bounded and has nonempty interior.\end{standing}
+\begin{lemma}[Boundary maximum modulus for finite quadratic-exponential sums]\label{oa:ha-finite-quadratic-exponential-maximum}
+We first prove the particular maximum principle we need. A finite sum of functions \(e^{az+bz^2}\), with complex constants, has a power series about every centre converging absolutely and uniformly on every closed disk. Indeed write \(z=z_0+w\), factor out the constant exponential, and multiply the series for \(e^{(a+2bz_0)w}\) and \(e^{bw^2}\). Absolute convergence bounds their coefficient products by \(e^{|a+2bz_0|r}e^{|b|r^2}\) on \(|w|\le r\), justifying collection by powers. The exponential series and its product law were proved in the Banach reading, Lemmas 1.2--1.3.
+
+Let \(H\) be such a sum, and suppose its modulus has a maximum \(M\) on a closed rectangle at an interior point \(z_0\). If \(M=0\), it is constant on the rectangle. Otherwise choose a small circle \(z_0+re^{it}\) inside it. Termwise integration of the power series and the circle orthogonality proved in that reading, Lemma 1.3, give
+\[
+ H(z_0)=\frac1{2\pi}\int_0^{2\pi}H(z_0+re^{it})\,dt.
+\]
+The continuous nonnegative function
+\(M^2-\operatorname{Re}(\overline{H(z_0)}H(z_0+re^{it}))\)
+has integral zero, so it is identically zero. Together with
+\(|H(z_0+re^{it})|\le M\), this forces \(H\) to equal \(H(z_0)\) on the circle. Multiply the same uniformly convergent series by \(e^{-int}\) and integrate. For every \(n\ge1\) this gives \(b_nr^n=0\), where \(b_n\) is its \(n\)-th coefficient. Thus all nonconstant coefficients vanish. The series about \(z_0\) converges everywhere, so \(H\) is constant everywhere. We have proved that the maximum of \(|H|\) on a rectangle cannot exceed its boundary maximum. Existence of the maximum is finite-dimensional compactness, already proved in the Banach reading, Lemma 1.1.
+\end{lemma}
+\begin{proof}
+We first prove the particular maximum principle we need. A finite sum of functions \(e^{az+bz^2}\), with complex constants, has a power series about every centre converging absolutely and uniformly on every closed disk. Indeed write \(z=z_0+w\), factor out the constant exponential, and multiply the series for \(e^{(a+2bz_0)w}\) and \(e^{bw^2}\). Absolute convergence bounds their coefficient products by \(e^{|a+2bz_0|r}e^{|b|r^2}\) on \(|w|\le r\), justifying collection by powers. The exponential series and its product law were proved in the Banach reading, Lemmas 1.2--1.3.
+
+Let \(H\) be such a sum, and suppose its modulus has a maximum \(M\) on a closed rectangle at an interior point \(z_0\). If \(M=0\), it is constant on the rectangle. Otherwise choose a small circle \(z_0+re^{it}\) inside it. Termwise integration of the power series and the circle orthogonality proved in that reading, Lemma 1.3, give
+\[
+ H(z_0)=\frac1{2\pi}\int_0^{2\pi}H(z_0+re^{it})\,dt.
+\]
+The continuous nonnegative function
+\(M^2-\operatorname{Re}(\overline{H(z_0)}H(z_0+re^{it}))\)
+has integral zero, so it is identically zero. Together with
+\(|H(z_0+re^{it})|\le M\), this forces \(H\) to equal \(H(z_0)\) on the circle. Multiply the same uniformly convergent series by \(e^{-int}\) and integrate. For every \(n\ge1\) this gives \(b_nr^n=0\), where \(b_n\) is its \(n\)-th coefficient. Thus all nonconstant coefficients vanish. The series about \(z_0\) converges everywhere, so \(H\) is constant everywhere. We have proved that the maximum of \(|H|\) on a rectangle cannot exceed its boundary maximum. Existence of the maximum is finite-dimensional compactness, already proved in the Banach reading, Lemma 1.1.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}plancherel-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}324-\allowbreak{}333}
+\unituses{\ref{oa:elementary-banach-riemann-calculus}, \ref{oa:exponential-quarter-period-and-orthogonality}, \ref{oa:coordinate-compactness-and-elementary-continuity}}\end{unitnotes}
+\begin{standing}F(z)=sum\_j c\_j exp(a\_j z) is a finite sum with c\_j complex and a\_j real. On both vertical boundary lines Re z=0 and Re z=1, the modulus is at most one for every imaginary coordinate.\end{standing}
+\begin{lemma}[A three-lines bound for finite real-exponent sums]\label{oa:ha-finite-exponential-strip-bound}
+Let
+\(F(z)=\sum_{j=1}^m c_j e^{a_jz}\), with \(c_j\in\mathbb C\) and \(a_j\in\mathbb R\). If
+\[
+ |F(it)|\le1,\qquad |F(1+it)|\le1\quad(t\in\mathbb R),
+\]
+then \(|F(\theta)|\le1\) for \(0\le\theta\le1\).
+\end{lemma}
+\begin{proof}
+We first prove the particular maximum principle we need. A finite sum of functions \(e^{az+bz^2}\), with complex constants, has a power series about every centre converging absolutely and uniformly on every closed disk. Indeed write \(z=z_0+w\), factor out the constant exponential, and multiply the series for \(e^{(a+2bz_0)w}\) and \(e^{bw^2}\). Absolute convergence bounds their coefficient products by \(e^{|a+2bz_0|r}e^{|b|r^2}\) on \(|w|\le r\), justifying collection by powers. The exponential series and its product law were proved in the Banach reading, Lemmas 1.2--1.3.
+
+Let \(H\) be such a sum, and suppose its modulus has a maximum \(M\) on a closed rectangle at an interior point \(z_0\). If \(M=0\), it is constant on the rectangle. Otherwise choose a small circle \(z_0+re^{it}\) inside it. Termwise integration of the power series and the circle orthogonality proved in that reading, Lemma 1.3, give
+\[
+ H(z_0)=\frac1{2\pi}\int_0^{2\pi}H(z_0+re^{it})\,dt.
+\]
+The continuous nonnegative function
+\(M^2-\operatorname{Re}(\overline{H(z_0)}H(z_0+re^{it}))\)
+has integral zero, so it is identically zero. Together with
+\(|H(z_0+re^{it})|\le M\), this forces \(H\) to equal \(H(z_0)\) on the circle. Multiply the same uniformly convergent series by \(e^{-int}\) and integrate. For every \(n\ge1\) this gives \(b_nr^n=0\), where \(b_n\) is its \(n\)-th coefficient. Thus all nonconstant coefficients vanish. The series about \(z_0\) converges everywhere, so \(H\) is constant everywhere. We have proved that the maximum of \(|H|\) on a rectangle cannot exceed its boundary maximum. Existence of the maximum is finite-dimensional compactness, already proved in the Banach reading, Lemma 1.1.
+
+The sum \(F\) is bounded on \(0\le\operatorname{Re}z\le1\), since
+\(|e^{a_jz}|\le\max(1,e^{a_j})\). For \(\varepsilon>0\) put
+\[
+ H_\varepsilon(z)=e^{\varepsilon(z^2-1)}F(z).
+\]
+This is a finite sum of the form just considered. On the two vertical boundary lines it has modulus at most one, because
+\(\operatorname{Re}(z^2-1)=\sigma^2-t^2-1\le0\) for \(\sigma=0,1\). On the horizontal sides of a sufficiently tall rectangle \(0\le\sigma\le1\), \(|t|\le R\), its modulus is at most \(M_0e^{-\varepsilon R^2}\le1\), where \(M_0\) bounds \(F\) on the strip. The proved maximum principle gives
+\(|F(\theta)|e^{\varepsilon(\theta^2-1)}\le1\).
+Let \(\varepsilon\downarrow0\). This proves the result without invoking a general maximum-modulus or three-lines theorem. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}plancherel-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}317-\allowbreak{}322}
+\unituses{\ref{oa:ha-finite-quadratic-exponential-maximum}, \ref{oa:exponential-quarter-period-and-orthogonality}}\end{unitnotes}
 
 \section{Limits of resolvents}
 \begin{standing}All spaces are complex. X is a Banach space and H is a Hilbert space of arbitrary dimension unless the assertion explicitly has weaker hypotheses. The inner product is linear in its first argument. Equality of unbounded operators includes equality of domains. Q(lambda) is bounded for every nonreal lambda. It satisfies the resolvent identity and Q(lambda)*=Q(conjugate lambda). One Q(lambda) is injective; no separate norm bound is assumed.\end{standing}

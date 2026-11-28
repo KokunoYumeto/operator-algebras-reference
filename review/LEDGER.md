@@ -180,3 +180,51 @@ New batches cover constructive Stone–Weierstrass/Bernstein approximation, Besi
 Historical review read the original Gelfand–Raikov group proofs on specified scans and recorded a modular error in its printed approximate-identity equality. The lesson uses a correct modular-self-adjoint construction, so the source theorem is not marked refuted. Bekka–de la Harpe–Valette was recovered through the University of Geneva repository, with actual April12,2007 title-page version distinguished from the2008 catalogue and the2015 erratum. Fremlin445P–Q was read as a modern positive-type inversion comparison; the lesson’s complex B1 extension has a separate integrability component. External papers, scans and extracts remain excluded.
 
 The previous hourly review at04:13:11UTC found130 original unread-to-read transitions and62 recovered components against03:13, with zero regressions; consecutive no-movement reviews remain zero. No hourly review is due at this checkpoint gate. The next checkpoint is05:43:11UTC and the next progress review is05:13:11UTC. This entry is a readiness record, not a save receipt.
+
+
+### Checkpoint06 saved successfully
+
+Success receipt recorded at 2026-11-28T04:58:36.948700+00:00. The scheduled archive has 2,049 members and 8,938,102 bytes, SHA256 821cea0e59ab1236b7b1959345bb3bc3cd985c1a025efd0fddac450182fad7bc. Its native file identity is libfile_dead3a0caed48191b4a02060518e8b23. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_06_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T05:43:11Z; next progress review: 2026-11-28T05:13:11Z.
+
+### 2026-11-28 06:13 Europe/Berlin — hourly progress review
+
+Compared with the04:13 UTC dated inventory, 166 original records changed from unread to source-read and proposed. The baseline was 1220 reviewed original records; the current validated count is 1386. Recovered rows increased from 509 to 622. No original row regressed. Each changed key is retained in audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261128T051311Z.tsv.
+
+The aggregate contains 2008 reviewed rows, 1589 homes and 419 aliases. Every open part, chapter and unit is listed in audit/PROGRESS_OPEN_ROWS_20261128T051311Z.tsv with its status and strongest recorded gate. Structural validation passes for 21116 accountable rows and 3840 exact cuts; the selected proof graph has 0 cyclic components. These statements do not certify mathematical completion.
+
+Part I organization, whole-proof checking with dependencies, original credit and the full gap census remain open. Full certificates, completed parts and completed chapters remain zero. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is07:13:11 CET and the next checkpoint is06:43:11 CET.
+
+
+### 2026-11-28 06:43 Europe/Berlin — checkpoint07 ready
+
+Readiness recorded at 2026-11-28T05:36:56.747493+00:00, for the scheduled05:43:11UTC gate. Canonical writers are frozen. Structural validation accounts for all20,494 original records: 1,456 original records read, 653 recovered rows, 2,109 reviewed rows, 1,669 rows without a duplicate alias, 440 aliases, 6,227 reviewed relations and 4,035 valid source cuts. The selected dependency graph is recorded separately. Full proof certificates, completed chapters and completed parts remain zero.
+
+This interval adds Raikov convergence and separation, Plancherel and its finite-p/convolution components, Pontryagin duality and seven recovered topological/Fourier components, compact rotation models, scalar and abelian Haar companion comparisons, measurable Hilbert-field isometries and pointwise operations, and compact Hilbert–Schmidt tools. Native complete proofs now supply the existing Young and pi-lambda homes without changing their stable identities. Every imported candidate edge in the new root batches has an explicit disposition.
+
+Original-source review distinguishes the separable metric scope of van Kampen1934 from the later1935 Annals formulation and preserves exact statement/page/download receipts. Pontryagin1936 is a revision with an explicitly changed chapterII. Raikov1947 remains an unread original-source gate; the1945 monograph and Yoshizawa1949 are separately identified. External papers, scans, extracts and unchanged attached sources are excluded from the checkpoint.
+
+The05:13:11UTC hourly review recorded166 original unread-to-read transitions and113 recovered additions against04:13, with no regressions. Consecutive no-movement reviews remain zero. No hourly review is due at this checkpoint gate. Next hourly review:06:13:11UTC. Next checkpoint:06:28:11UTC. This entry is readiness, not a successful-save receipt.
+
+
+### Checkpoint07 saved successfully
+
+Success receipt recorded at 2026-11-28T05:43:37.090530+00:00. The scheduled archive has 2,419 members and 10,010,113 bytes, SHA256 a6bdcdfb74aa1b18eb36d54a093f332528ac766b0096c96c111c1808905ed4aa. Its native file identity is libfile_134f0f06bc308191907c0ef97eee75d9. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_07_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T06:28:11Z; next progress review: 2026-11-28T06:13:11Z.
+
+### 2026-11-28 07:13 Europe/Berlin — hourly progress review
+
+Compared with the05:13 UTC dated inventory, 138 original records changed from unread to source-read and proposed. The baseline was 1386 reviewed original records; the current validated count is 1524. Recovered rows increased from 622 to 717. No original row regressed. Each changed key is retained in audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261128T061311Z.tsv.
+
+The aggregate contains 2241 reviewed rows, 1797 homes and 444 aliases. Every open part, chapter and unit is listed in audit/PROGRESS_OPEN_ROWS_20261128T061311Z.tsv with its status and strongest recorded gate. Structural validation passes for 21211 accountable rows and 4288 exact cuts; the selected proof graph has 0 cyclic components. These statements do not certify mathematical completion.
+
+Part I organization, whole-proof checking with dependencies, original credit and the full gap census remain open. Full certificates, completed parts and completed chapters remain zero. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is08:13:11 CET and the next checkpoint is07:28:11 CET.
+
+
+### 2026-11-28 07:28 Europe/Berlin — checkpoint08 ready
+
+Readiness recorded at 2026-11-28T06:24:22.668906+00:00, for the scheduled06:28:11UTC gate. Canonical writers are frozen. Structural validation accounts for all20,494 original records: 1,548 original records read, 756 recovered rows, 2,304 reviewed rows, 1,859 rows without a duplicate alias, 445 aliases, 6,889 reviewed relations and 4,411 valid source cuts. The selected dependency graph has 0 cyclic components. These are organization counts and structural checks; full proof certificates, completed chapters and completed parts remain zero.
+
+This interval adds the complete subgroup/quotient lesson, almost-periodic and LCA structure lessons, compact Lie foundations and maximal-torus arguments, the precise measurable projection lattice and null-set repair, and the adelic foundations of Poisson summation. Fourteen recovered adelic components organize only originals13/14; the remaining eighteen Poisson proofs are open. The compact-metric C(X) separability occurrences now have one selected home. All imported outgoing candidates in the root subgroup and adelic batches have explicit dispositions.
+
+The bounded van Kampen1935 Lemma6 repair is now proved using compact tail intersections rather than invalid subsequence extraction. The original dual topology agrees with compact-open topology under the stated normal form. Wider structural and original-priority gates remain open. Idempotent-probability history distinguishes Kawada–Ito1940 compact-separable scope, Rudin1959 compact-support reduction and Pym1962 general locally compact scope; Kelley1958 remains unread. External papers, scans, extracts and unchanged attachments are excluded.
+
+The06:13:11UTC hourly review, recorded06:14:38, found138 original unread-to-read transitions and95 recovered additions against05:13, with no regressions. Consecutive no-movement reviews remain zero. No hourly review is due at this checkpoint gate. The next hourly review and checkpoint are both07:13:11UTC (08:13:11CET). This entry records readiness, not a successful-save receipt.

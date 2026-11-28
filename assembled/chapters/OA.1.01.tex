@@ -279,6 +279,15 @@ To obtain compactness, consider an open cover. There is a number \(\delta>0\) su
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}180-\allowbreak{}180}
 \unitalso{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}180-\allowbreak{}180; representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}180-\allowbreak{}180}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is a closed subgroup, Q=G/H has the quotient topology, q:G to Q is the open quotient map, and Gamma is the compact-\allowbreak{}convergence dual of G. No countability, metrizability or sigma-finiteness is assumed. Annihilators use characters equal to1. Bidual identification is evaluation J. Fourier transforms use the negative sign. Haar measures on groups and subgroups use the full completed locally determined domains. A literal coset integral for an L1 class is asserted only for the representatives specified in the quotient-\allowbreak{}integration theorem. Pointwise functions and almost-everywhere classes are not conflated.\end{standing}
+\begin{lemma}[Euclidean compactness, projections and volume: component navigation]\label{oa:euclidean-tools-and-volume-navigation}
+Finite-dimensional subspaces of \(\mathbb R^n\) are closed and have continuous orthogonal projections. Every bounded sequence in \(\mathbb R^n\) has a convergent subsequence. If \(A\) is an invertible real \(n\times n\) matrix and \(E\) is a Borel set, then
+\begin{equation*}
+\operatorname{vol}(AE)=|\det A|\operatorname{vol}(E).
+\tag{20}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}343-\allowbreak{}346}\end{unitnotes}
 \begin{standing}The finite-dimensional scalar fields are the complete real and complex fields, with their Euclidean topology.\end{standing}
 \begin{lemma}[Compactness of closed real boxes and scalar disks]\label{oa:compact-real-boxes-and-scalar-disks}
 The finite-dimensional compactness used below has this elementary proof. If an open cover of a closed bounded real box had no finite subcover, bisect each coordinate and choose a subbox still having no finite subcover. Repeat. Real completeness supplies a point in all the nested closed boxes, whose diameters tend to zero; an open member of the cover containing that point contains a sufficiently small whole box, a contradiction. A closed subset of a compact space is compact by adding its open complement to a cover, so closed complex discs and compact spectral sets have the same finite-cover property. Continuous images are compact by pulling back covers. A continuous real function on a compact set is bounded by a finite subcover of the sets \(|f|<n\). If its supremum \(m\) were not attained, the sets \(f<m-1/n\) would cover the set, and a finite subcover would force its supremum below \(m\), a contradiction; the infimum is treated with \(-f\). On a compact box a continuous Banach-valued function is uniformly continuous: choose at each centre \(x\) a radius \(2r_x\) on which its change from \(f(x)\) is less than \(\varepsilon/2\), take a finite subcover by the balls of radius \(r_x\), and use the least of those finitely many radii for the distance between two points. Both then lie within \(2r_x\) of the same centre. Finitely many local bounds also prove boundedness. The scalar mean value theorem follows from attained extrema and the two one-sided derivative signs at an interior extremum, first for equal endpoint values and then after subtracting their affine interpolant.
@@ -413,6 +422,32 @@ The finite-dimensional compactness used below has this elementary proof. If an o
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CF.\allowbreak{}md:\allowbreak{}15-\allowbreak{}15}
 \unituses{\ref{oa:compact-real-boxes-and-scalar-disks}}\end{unitnotes}
+\begin{standing}A is an invertible finite real square matrix; determinant is its permutation sum.\end{standing}
+\begin{lemma}[Transpose invariance and the reciprocal absolute determinant identity]\label{oa:determinant-transpose-inverse-absolute-identities}
+We will need two consequences. Replacing \(\sigma\) by \(\sigma^{-1}\) in the determinant sum gives \(\det(A^T)=\det A\). Applying (20) to \(A\) and then \(A^{-1}\) on the unit cube gives
+\begin{equation*}
+|\det(A^{-1})|=|\det A|^{-1}.
+\tag{21}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+We will need two consequences. Replacing \(\sigma\) by \(\sigma^{-1}\) in the determinant sum gives \(\det(A^T)=\det A\). Applying (20) to \(A\) and then \(A^{-1}\) on the unit cube gives
+\begin{equation*}
+|\det(A^{-1})|=|\det A|^{-1}.
+\tag{21}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}362-\allowbreak{}366}
+\unituses{\ref{oa:linear-euclidean-volume-determinant}}\end{unitnotes}
+\begin{standing}The interval has positive length and the circle has its usual exponential parametrization.\end{standing}
+\begin{lemma}[A nondegenerate real interval and the circle are uncountable]\label{oa:real-interval-and-circle-uncountability}
+The image is proper without any dimension argument. Points of that image with first coordinate one have \(t\in\mathbb Z\), and their second coordinates lie in the countable set \(\{e^{2\pi iak}:k\in\mathbb Z\}\). The circle is uncountable: the exponential is injective on \([0,1)\), and a real interval is uncountable: for any proposed list, choose nested closed intervals of positive length, each inside the interior of the preceding interval and avoiding the next listed point. Compactness gives a point common to all of them, absent from the list. Hence some point \((1,z)\) is outside the image. Likewise the countable image \(\mathbb Z+a\mathbb Z\) in (27) cannot be all of \(\mathbb R\). Thus this example has nonclosed primal image and nonsurjective dual despite primal injectivity. \(\square\)
+\end{lemma}
+\begin{proof}
+The image is proper without any dimension argument. Points of that image with first coordinate one have \(t\in\mathbb Z\), and their second coordinates lie in the countable set \(\{e^{2\pi iak}:k\in\mathbb Z\}\). The circle is uncountable: the exponential is injective on \([0,1)\), and a real interval is uncountable: for any proposed list, choose nested closed intervals of positive length, each inside the interior of the preceding interval and avoiding the next listed point. Compactness gives a point common to all of them, absent from the list. Hence some point \((1,z)\) is outside the image. Likewise the countable image \(\mathbb Z+a\mathbb Z\) in (27) cannot be all of \(\mathbb R\). Thus this example has nonclosed primal image and nonsurjective dual despite primal injectivity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}450-\allowbreak{}450}
+\unituses{\ref{oa:coordinate-compactness-and-elementary-continuity}, \ref{oa:circle-exponential-parametrization-kernel}}\end{unitnotes}
 
 \section{Completions, convergent series and quotients}
 \begin{standing}The family takes values in a Banach space and the sum of its norms, defined as a supremum of finite subsums, is finite.\end{standing}
@@ -541,6 +576,11 @@ We also fix the norm-series operation used below. If \(\sum_j\|x_j\|<\infty\), f
 We also fix the norm-series operation used below. If \(\sum_j\|x_j\|<\infty\), finite subsums form a norm-Cauchy net, since their complementary norm sum can be made arbitrarily small; completeness supplies its limit. Any countable regrouping has the same limit: first keep a finite set with small complementary norm sum, then keep the finitely many groups containing its terms. For two such series in a Banach algebra, the complementary norm sum outside a finite rectangle is bounded by
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CF.\allowbreak{}md:\allowbreak{}31-\allowbreak{}31}\end{unitnotes}
+\begin{standing}The net is Cauchy in the usual metric on the compact circle. Its directed index set is nonempty.\end{standing}
+\begin{lemma}[Cauchy convergence in the compact circle: provider navigation]\label{oa:compact-circle-cauchy-net-navigation}
+A Cauchy net in \(\mathbb T\) converges. To prove this without a completion theorem, the closures of its tails have the finite-intersection property in the compact circle, and therefore have a common point \(z\). For every \(\varepsilon>0\), a sufficiently late tail has diameter less than \(\varepsilon\). Its closure contains \(z\), so every member of that tail lies within \(\varepsilon\) of \(z\). This proves convergence; the Hausdorff property proves uniqueness.
+\end{lemma}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}91-\allowbreak{}91}\end{unitnotes}
 
 \section{Hahn–Banach extension and norm separation}
 \begin{standing}The scalar field is R or C unless the statement restricts it; duals consist of bounded scalar-linear functionals. The ambient set-theoretic foundation includes the axiom of choice, as assumed at lesson line 19.\end{standing}
@@ -2059,6 +2099,13 @@ Put \(C=\sup_n|\nu_n|(\Gamma)\) and \(\sigma_n=\sum_\gamma|\nu_n(\{\gamma\})|\).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}330-\allowbreak{}330}
 \unituses{\ref{oa:full-dual-of-bounded-measurable-quotient}}\end{unitnotes}
+
+\section{Maximal tori}
+\begin{standing}For an empty family every vector is admissible. The source gives the nonzero-polynomial justification; the elementary nonvanishing expansion is authored separately.\end{standing}
+\begin{lemma}[Finitely many proper real hyperplanes do not cover a vector space]\label{oa:rt6-finite-hyperplane-avoidance}
+for real linear functionals \(a\) on \(\mathfrak t\). The joint zero eigenspace is \(\mathfrak t_{\mathbb C}\) by (2.2). Choose \(Y\) outside the kernels of all the nonzero \(a\)'s. A finite union of proper real hyperplanes cannot fill a real vector space; for example the product of their nonzero defining linear polynomials is not the zero polynomial. Then precisely the joint zero eigenspace is killed by \(\operatorname{ad}_Y\). Taking real parts proves the assertion. If there are no nonzero eigenfunctionals, \(\mathfrak g=\mathfrak t\) and any \(Y\) works. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}06.\allowbreak{}md:\allowbreak{}67-\allowbreak{}67}\end{unitnotes}
 
 \section{Phillips and schur}
 \begin{standing}Γ is an arbitrary set, possibly empty. Arbitrary nonnegative sums are suprema of finite subsums, with empty sum zero. The statements concern sequences, not arbitrary nets. No countability assumption on Γ is imposed. Each a\_n is absolutely summable; coordinatewise convergence is to zero. δ is strictly positive.\end{standing}

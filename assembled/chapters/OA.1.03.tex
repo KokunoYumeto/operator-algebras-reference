@@ -3741,7 +3741,7 @@ If \(M>0\), the earlier Bernstein approximation proof, after affine rescaling of
 If \(f\ge0\), its continuous square root \(g=\sqrt f\) is real and \(f(S)=g(S)^*g(S)\), which is positive by (5). Continuity of the square root on \([0,\infty)\) follows, for example, from \(|\sqrt a-\sqrt b|\le\sqrt{|a-b|}\), obtained by squaring and ordering \(a,b\). Finally, an operator commuting with \(S\) commutes with each polynomial and hence with its operator-norm limit \(f(S)\). \(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}representations.\allowbreak{}md:\allowbreak{}166-\allowbreak{}174}
-\unituses{\ref{oa:ha-hilbert-operator-banach-cstar-radius}, \ref{oa:ha-lca-character-topology-gelfand-radius-bundle}, \ref{oa:ha-lca-normalized-character-spectrum-bundle}, \ref{oa:exponential-quarter-period-and-orthogonality}, \texttt{HA-\allowbreak{}LCA/\allowbreak{}uniform-\allowbreak{}approximation\#\allowbreak{}1}}\end{unitnotes}
+\unituses{\ref{oa:ha-hilbert-operator-banach-cstar-radius}, \ref{oa:ha-lca-character-topology-gelfand-radius-bundle}, \ref{oa:ha-lca-normalized-character-spectrum-bundle}, \ref{oa:exponential-quarter-period-and-orthogonality}, \ref{oa:ha-real-interval-polynomial-navigation}}\end{unitnotes}
 \begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. For Section3, H is nonzero, exactly as stipulated at148; I therefore has operator norm1. Operators are bounded and the algebra norm is the operator norm.\end{standing}
 \begin{proposition}[Positive square roots and orthogonal ranges separating a nonscalar operator]\label{oa:ha-hilbert-positive-root-nonscalar-separation}
 Every bounded positive operator \(S\) has a unique bounded positive square root \(R\), with \(R^2=S\). This root commutes with every bounded operator commuting with \(S\).
@@ -4514,29 +4514,6 @@ Let \(C_{\mathrm{sing}}([a,b])\) be the set of continuous \(f:[a,b]\to\mathbb R\
 \end{proof}
 \begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}528-\allowbreak{}528}
 \unituses{\ref{oa:complex-c0-stone-weierstrass}}\end{unitnotes}
-\begin{standing}K is compact and metrizable, with a chosen compatible metric; real and complex supremum-norm function spaces are included.\end{standing}
-\begin{corollary}[Separability of C(K) for a compact metric space]\label{oa:sw-separability-of-compact-metric-function-space}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{2}
-\tightlist
-\item
-  (\emph{Separability.}) If \(K\) is a compact metric space, \(C(K)\) is separable.
-\end{enumerate}
-\end{corollary}
-\begin{proof}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{(\arabic{enumi})}
-\setcounter{enumi}{2}
-\tightlist
-\item
-  Choose a countable dense set \(C\subseteq K\) (Lemma 4.1(d)), and put \(d_c(x)=d(x,c)\). The functions \(d_c\) and \(1\) generate a real algebra \(A_0\) that contains the constants. It separates points: if \(x\neq y\) and \(r=d(x,y)\), choose \(c\in C\) with \(d(x,c)<r/2\); then \(d_c(x)<r/2<d_c(y)\). By Theorem 9.1, \(A_0\) is dense in \(C(K;\mathbb R)\). The finite products of the functions \(d_c\) and \(1\) form a countable set, and its linear combinations with rational coefficients are dense in \(A_0\), hence in \(C(K;\mathbb R)\). Combinations with Gaussian rational coefficients give a countable set that is dense in \(C(K)\).
-\end{enumerate}
-\end{proof}
-\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}529-\allowbreak{}529}
-\unituses{\ref{oa:compactness-intervals-tubes-and-metric-spaces}, \ref{oa:distance-to-nonempty-set-is-one-lipschitz}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:cardinal-exponential-law-and-countable-pairing}}\end{unitnotes}
 \begin{standing}T is the complex unit circle. Periodic functions are continuous and have period 2π; approximation is uniform on all of R.\end{standing}
 \begin{corollary}[Trigonometric approximation on the circle and periodic line]\label{oa:sw-trigonometric-and-periodic-density}
 \leavevmode
@@ -4606,6 +4583,33 @@ Let \(C_{\mathrm{sing}}([a,b])\) be the set of continuous \(f:[a,b]\to\mathbb R\
 \end{proof}
 \begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}538-\allowbreak{}538}
 \unituses{\ref{oa:sw-weierstrass-closed-interval}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}}\end{unitnotes}
+
+\section{Compact topological spaces}
+\begin{standing}X is a compact Hausdorff space and x belongs to X.\end{standing}
+\begin{lemma}[Components and quasicomponents agree in compact Hausdorff spaces]\label{oa:compact-hausdorff-components-are-quasicomponents}
+We first supply the compact-space fact used in the group argument. A space is connected if it cannot be written as the union of two disjoint nonempty relatively open sets. A set is clopen if it is both open and closed. For a compact Hausdorff space \(X\) and \(x\in X\), let \(Q_x\) be the intersection of all clopen neighbourhoods of \(x\). It is closed and compact and contains \(x\).
+
+We claim that \(Q_x\) is connected. Otherwise write it as the disjoint union of two nonempty relatively clopen sets \(A,B\), with \(x\in A\). Both are compact, hence closed in \(X\). The compact Hausdorff separation theorem proved in the Radon reading, Lemma 1.1 gives disjoint open \(U,V\subseteq X\) with \(A\subseteq U\), \(B\subseteq V\). The compact set \(F=X\setminus(U\cup V)\) is disjoint from \(Q_x\). For each \(y\in F\), some clopen neighbourhood \(C_y\) of \(x\) excludes \(y\), by the definition of \(Q_x\). The sets \(X\setminus C_y\) cover \(F\). A finite subcover gives a finite intersection \(C\) of the corresponding \(C_y\)'s with
+\[
+ Q_x\subseteq C\subseteq U\cup V.
+\]
+If \(F=\varnothing\), take \(C=X\). The set \(C\cap U\) is open, and its complement is the open set \((X\setminus C)\cup(C\cap V)\). It is therefore a clopen neighbourhood of \(x\) excluding \(B\). This contradicts \(B\subseteq Q_x\). Hence \(Q_x\) is connected.
+
+Every connected subset of \(X\) containing \(x\) lies in each clopen neighbourhood of \(x\): otherwise that neighbourhood and its complement would separate the subset. Thus every such connected subset lies in \(Q_x\). As \(Q_x\) is itself connected, it is exactly the connected component of \(x\).
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} We first supply the compact-space fact used in the group argument. A space is connected if it cannot be written as the union of two disjoint nonempty relatively open sets. A set is clopen if it is both open and closed. For a compact Hausdorff space \(X\) and \(x\in X\), let \(Q_x\) be the intersection of all clopen neighbourhoods of \(x\). It is closed and compact and contains \(x\).
+
+We claim that \(Q_x\) is connected. Otherwise write it as the disjoint union of two nonempty relatively clopen sets \(A,B\), with \(x\in A\). Both are compact, hence closed in \(X\). The compact Hausdorff separation theorem proved in the Radon reading, Lemma 1.1 gives disjoint open \(U,V\subseteq X\) with \(A\subseteq U\), \(B\subseteq V\). The compact set \(F=X\setminus(U\cup V)\) is disjoint from \(Q_x\). For each \(y\in F\), some clopen neighbourhood \(C_y\) of \(x\) excludes \(y\), by the definition of \(Q_x\). The sets \(X\setminus C_y\) cover \(F\). A finite subcover gives a finite intersection \(C\) of the corresponding \(C_y\)'s with
+\[
+ Q_x\subseteq C\subseteq U\cup V.
+\]
+If \(F=\varnothing\), take \(C=X\). The set \(C\cap U\) is open, and its complement is the open set \((X\setminus C)\cup(C\cap V)\). It is therefore a clopen neighbourhood of \(x\) excluding \(B\). This contradicts \(B\subseteq Q_x\). Hence \(Q_x\) is connected.
+
+Every connected subset of \(X\) containing \(x\) lies in each clopen neighbourhood of \(x\): otherwise that neighbourhood and its complement would separate the subset. Thus every such connected subset lies in \(Q_x\). As \(Q_x\) is itself connected, it is exactly the connected component of \(x\).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}361-\allowbreak{}369}
+\unituses{\ref{oa:hausdorff-compact-separation}}\end{unitnotes}
 
 \section{Continuous functional calculus}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. A is a bounded positive contraction. The calculus is on C([0,1]); this section makes no Borel or unbounded-calculus assertion.\end{standing}
@@ -4710,6 +4714,26 @@ If \(\mu\notin f(\sigma(T))\), applying the calculus to \(1/(f-\mu)\) gives an i
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}66-\allowbreak{}74}
 \unituses{\ref{oa:selfadjoint-interval-continuous-calculus}, \ref{oa:selfadjoint-spectrum-approximate-eigenvectors}, \ref{oa:interval-calculus-vanishing-on-spectrum}, \ref{oa:continuous-extension-from-real-compact-set}}\end{unitnotes}
+
+\section{Locally convex topologies}
+\begin{standing}G is a locally compact Hausdorff space. C\_K denotes the continuous complex functions with support in a compact K, with the uniform norm. Cc is their union.\end{standing}
+\begin{lemma}[The seminorm construction of the locally convex inductive topology on Cc]\label{oa:compact-support-inductive-topology-seminorms}
+For clarity about the inductive limit assertion, for each compact \(K\) let \(C_K\) be the continuous functions supported there, with their uniform norm. Use the seminorm definition of the locally convex inductive limit topology on \(C_c\): it is generated by all seminorms \(p\) whose restrictions to every \(C_K\) are norm-continuous. Such continuity means \(p(f)\le c_K\|f\|_\infty\) on \(C_K\) for some finite \(c_K\): scale a norm ball on which \(p<1\). Conversely this bound gives continuity of the restriction. The generating seminorm balls and their finite intersections are convex neighbourhoods; the triangle inequality gives continuous addition, and
+\[
+ p(\lambda f-\lambda_0 f_0)
+ \le|\lambda|p(f-f_0)+|\lambda-\lambda_0|p(f_0)
+\]
+gives continuous scalar multiplication. Each inclusion \(C_K\to C_c\) is continuous by the restriction bounds. The common-support convergence just proved therefore gives \(p(s_U-h)\to0\) for every defining seminorm. This proves the claimed inductive limit density.
+\end{lemma}
+\begin{proof}
+For clarity about the inductive limit assertion, for each compact \(K\) let \(C_K\) be the continuous functions supported there, with their uniform norm. Use the seminorm definition of the locally convex inductive limit topology on \(C_c\): it is generated by all seminorms \(p\) whose restrictions to every \(C_K\) are norm-continuous. Such continuity means \(p(f)\le c_K\|f\|_\infty\) on \(C_K\) for some finite \(c_K\): scale a norm ball on which \(p<1\). Conversely this bound gives continuity of the restriction. The generating seminorm balls and their finite intersections are convex neighbourhoods; the triangle inequality gives continuous addition, and
+\[
+ p(\lambda f-\lambda_0 f_0)
+ \le|\lambda|p(f-f_0)+|\lambda-\lambda_0|p(f_0)
+\]
+gives continuous scalar multiplication. Each inclusion \(C_K\to C_c\) is continuous by the restriction bounds. The common-support convergence just proved therefore gives \(p(s_U-h)\to0\) for every defining seminorm. This proves the claimed inductive limit density.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}188-\allowbreak{}193}\end{unitnotes}
 
 \section{Operator order}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. The sesquilinear form is positive semidefinite. For the unit-sphere supremum H is nonzero; replace it by the unit-ball supremum to cover H=\{0\}.\end{standing}
@@ -5706,6 +5730,172 @@ If \(C\) is injective with dense range, the initial and final spaces are all of 
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}255-\allowbreak{}264}
 \unituses{\ref{oa:positive-square-root-bk}, \ref{oa:bounded-range-kernel-identity}, \ref{oa:bounded-polar-strong-star-regularization}}\end{unitnotes}
 
+\section{Topological nets and closure}
+\begin{standing}X is a topological space, A is a subset and x belongs to its closure. The usual choice of one point from each nonempty neighbourhood intersection is allowed.\end{standing}
+\begin{lemma}[A closure point is the limit of a neighbourhood-directed net]\label{oa:closure-points-neighbourhood-directed-nets}
+This proves closedness because each point \(x\in\overline H\) is the limit of a net in \(H\): direct the neighbourhoods of \(x\) by reverse inclusion and choose one point of \(H\) in each. The resulting net converges to \(x\) by the definition of convergence. No first-countability assumption is involved. \(\square\)
+\end{lemma}
+\begin{proof}
+This proves closedness because each point \(x\in\overline H\) is the limit of a net in \(H\): direct the neighbourhoods of \(x\) by reverse inclusion and choose one point of \(H\) in each. The resulting net converges to \(x\) by the definition of convergence. No first-countability assumption is involved. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}335-\allowbreak{}335}\end{unitnotes}
+
+\section{Uniform approximation}
+\begin{standing}The interval [a,b] is a closed bounded real interval with a≤b. The target function is continuous and real valued; coefficients of the approximating polynomials are real.\end{standing}
+\begin{lemma}[Real polynomial approximation on a closed interval]\label{oa:ha-real-interval-polynomial-navigation}
+Every continuous real function on a compact interval is a uniform limit of real polynomials.
+\end{lemma}
+\begin{proof}
+First work on \([0,1]\). For \(n\ge1\) put
+\[
+w_{n,k}(x)=\binom nk x^k(1-x)^{n-k},\qquad
+B_nf(x)=\sum_{k=0}^n f(k/n)w_{n,k}(x).
+\]
+Powers with exponent zero are one, including at the endpoints, so these are polynomials defined on the closed interval. The finite binomial expansion gives
+\(\sum_k w_{n,k}(x)=1\). For \(k\ge1\),
+\[
+k\binom nk=n\binom{n-1}{k-1},
+\]
+so summing after taking out \(nx\) gives
+\[
+\sum_{k=0}^n k\,w_{n,k}(x)=nx.
+\]
+For \(n\ge2\), the identity
+\(k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}\)
+similarly gives
+\(\sum_k k(k-1)w_{n,k}(x)=n(n-1)x^2\).
+For \(n=1\) both sides of this last identity are zero. Adding the first-moment identity and expanding the square now gives
+\begin{equation*}
+\sum_{k=0}^n(k/n-x)^2w_{n,k}(x)
+=\frac{x(1-x)}n\le\frac1{4n}.
+\tag{1}
+\end{equation*}
+All these are finite algebraic identities; no probability limit theorem is used.
+
+Let \(M=\|f\|_\infty\). Given \(\varepsilon>0\), uniform continuity supplies \(\delta>0\) such that
+\(|f(s)-f(t)|<\varepsilon\) whenever \(|s-t|<\delta\).
+The part of
+\[
+|B_nf(x)-f(x)|\le\sum_{k=0}^n|f(k/n)-f(x)|w_{n,k}(x)
+\]
+with \(|k/n-x|<\delta\) is at most \(\varepsilon\), because the weights are nonnegative and sum to one. On the remaining indices,
+\[
+\sum_{|k/n-x|\ge\delta}w_{n,k}(x)
+\le\delta^{-2}\sum_k(k/n-x)^2w_{n,k}(x)
+\le\frac1{4n\delta^2}.
+\]
+Their contribution is at most \(M/(2n\delta^2)\). Hence
+\[
+\|B_nf-f\|_\infty\le\varepsilon+\frac{M}{2n\delta^2},
+\]
+which tends to at most \(\varepsilon\), uniformly in \(x\). As \(\varepsilon\) is arbitrary, uniform convergence follows.
+
+For a nondegenerate interval \([a,b]\), apply the result to \(f(a+(b-a)x)\) and replace \(x\) by \((t-a)/(b-a)\) in the approximating polynomials. On a one-point interval a constant polynomial suffices. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}uniform-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}14-\allowbreak{}14}
+\unituses{\ref{oa:sw-weierstrass-closed-interval}}\end{unitnotes}
+\begin{standing}K is compact Hausdorff. A is a real subalgebra of C(K,R) containing all real constant functions.\end{standing}
+\begin{lemma}[The uniform closure of a unital real compact function algebra is a lattice]\label{oa:ha-compact-unital-algebra-lattice-navigation}
+Let \(K\) be compact Hausdorff and \(A\) a real subalgebra of \(C(K;\mathbb R)\) containing the constant functions. Its uniform closure \(\overline A\) is again an algebra containing constants. It is closed under absolute values, maxima and minima of finitely many functions.
+\end{lemma}
+\begin{proof}
+Addition and scalar multiplication pass to uniform limits. If \(f_n\to f\) and \(g_n\to g\) uniformly, then
+\[
+\|f_ng_n-fg\|_\infty
+\le\|f_n-f\|_\infty\|g_n\|_\infty
+   +\|f\|_\infty\|g_n-g\|_\infty\longrightarrow0,
+\]
+since a uniformly convergent sequence is uniformly bounded. This proves the algebra assertion.
+
+For \(f\in\overline A\), take \(M>\|f\|_\infty\). Lemma 1.1 supplies polynomials \(p_n\) converging to \(|t|\) uniformly on \([-M,M]\). Since \(\overline A\) is an algebra containing constants, \(p_n(f)\in\overline A\), and
+\[
+\|p_n(f)-|f|\|_\infty
+\le\sup_{|t|\le M}|p_n(t)-|t||\longrightarrow0.
+\]
+Thus \(|f|\in\overline A\). The identities
+\[
+\max(f,g)=\frac{f+g+|f-g|}{2},\qquad
+\min(f,g)=\frac{f+g-|f-g|}{2}
+\]
+prove closure under two-function maxima and minima, and induction gives any finite number. Here a closure is closed in the uniform metric: if a limit of its elements were outside it, a positive-radius ball about that limit disjoint from \(A\) would also exclude all sufficiently close elements, a contradiction. This also justifies the limit passages within \(\overline A\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}uniform-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}62-\allowbreak{}62}
+\unituses{\ref{oa:real-algebra-closure-is-a-lattice}}\end{unitnotes}
+\begin{standing}K is compact Hausdorff, including the empty or singleton cases. A is a real subalgebra of C(K,R), contains constants and separates distinct points.\end{standing}
+\begin{theorem}[Unital real Stone–Weierstrass on compact Hausdorff spaces]\label{oa:ha-real-compact-sw-navigation}
+If a real subalgebra \(A\subseteq C(K;\mathbb R)\) contains constants and separates points of the compact Hausdorff space \(K\), then it is uniformly dense in \(C(K;\mathbb R)\).
+\end{theorem}
+\begin{proof}
+If \(K\) is empty there is only the zero function and the assertion is immediate. Put \(B=\overline A\). It is a lattice by Lemma 1.2. Fix \(h\in C(K;\mathbb R)\) and \(\varepsilon>0\).
+
+For distinct \(x,y\), choose \(a\in A\) with \(a(x)\ne a(y)\). The function
+\[
+a_{x,y}(z)=h(x)+
+ \frac{h(y)-h(x)}{a(y)-a(x)}\bigl(a(z)-a(x)\bigr)
+\]
+belongs to \(A\) and equals \(h\) at \(x,y\). For \(y=x\), use the constant function \(h(x)\).
+
+Hold \(x\) fixed. The open sets
+\(\{z:a_{x,y}(z)>h(z)-\varepsilon\}\), as \(y\) varies, cover \(K\), because the set indexed by \(y\) contains \(y\). Choose finitely many covering indices and take the maximum of their functions, calling it \(b_x\in B\). It satisfies
+\[
+b_x(z)>h(z)-\varepsilon\quad(z\in K),\qquad b_x(x)=h(x).
+\]
+The sets \(\{z:b_x(z)<h(z)+\varepsilon\}\), as \(x\) varies, also form an open cover. Choose a finite subcover and let \(b\) be the minimum of its \(b_x\)'s. Then \(b\in B\) and
+\[
+h(z)-\varepsilon<b(z)<h(z)+\varepsilon\quad(z\in K).
+\]
+In particular \(\|b-h\|_\infty\le\varepsilon\). Repeating with \(\varepsilon\downarrow0\) puts \(h\) in the closed set \(B\). This is exactly the uniform density of \(A\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}uniform-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}87-\allowbreak{}87}
+\unituses{\ref{oa:real-stone-weierstrass-with-common-zero}}\end{unitnotes}
+\begin{standing}K is compact Hausdorff, as fixed in Section2. A is a complex subalgebra of C(K,C), contains constants, separates points, and is closed under complex conjugation.\end{standing}
+\begin{corollary}[Unital complex Stone–Weierstrass on compact Hausdorff spaces]\label{oa:ha-complex-compact-sw-navigation}
+A complex subalgebra \(A\subseteq C(K;\mathbb C)\) is uniformly dense if it contains constants, separates points and contains \(\overline f\) whenever it contains \(f\).
+\end{corollary}
+\begin{proof}
+Its real-valued members form a real algebra \(A_{\mathbb R}\) containing real constants. If \(f\in A\), then
+\[
+\operatorname{Re}f=\tfrac12(f+\overline f),\qquad
+\operatorname{Im}f=\tfrac1{2i}(f-\overline f)
+\]
+belong to \(A_{\mathbb R}\). When \(f(x)\ne f(y)\), at least one of these two real functions differs at \(x,y\), so \(A_{\mathbb R}\) separates points. Apply Theorem 2.1 to the real and imaginary parts of any continuous \(h\). If their uniform approximation errors are less than \(\varepsilon/2\), the sum of the two approximants, with the second multiplied by \(i\), lies in \(A\) and approximates \(h\) within \(\varepsilon\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}uniform-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}110-\allowbreak{}110}
+\unituses{\ref{oa:complex-c0-stone-weierstrass}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, as fixed in Section3. A is a complex linear subspace of C0(X,C), closed under multiplication and complex conjugation. A vanishes nowhere and separates distinct points. Neither countability nor the presence of constants in A is assumed.\end{standing}
+\begin{theorem}[Complex Stone–Weierstrass for C0 on a locally compact Hausdorff space]\label{oa:ha-c0-sw-navigation}
+Suppose \(A\subseteq C_0(X;\mathbb C)\) is a complex linear subspace satisfying:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(fg\in A\) and \(\overline f\in A\) for \(f,g\in A\);
+\item
+  for each \(x\in X\), some \(f\in A\) has \(f(x)\ne0\);
+\item
+  for distinct \(x,y\), some \(f\in A\) has \(f(x)\ne f(y)\).
+\end{enumerate}
+
+Then \(A\) is uniformly dense in \(C_0(X;\mathbb C)\).
+\end{theorem}
+\begin{proof}
+On the compact space \(X^\infty\) of Lemma 3.1, consider
+\[
+\widetilde A=\{f^\infty+c:f\in A,\ c\in\mathbb C\}.
+\]
+It is a complex subalgebra containing constants and conjugates: expanding a product gives \((fg+df+cg)^\infty+cd\). It separates points of \(X\) by condition 3. It separates \(x\in X\) from \(\infty\) by condition 2, because \(f^\infty(\infty)=0\). Corollary 2.2 makes \(\widetilde A\) dense in \(C(X^\infty;\mathbb C)\).
+
+Given \(h\in C_0(X)\) and \(\varepsilon>0\), choose \(f^\infty+c\) within \(\varepsilon/2\) of \(h^\infty\). At \(\infty\) this gives \(|c|<\varepsilon/2\), so on \(X\)
+\[
+\|f-h\|_\infty
+\le\|f^\infty+c-h^\infty\|_\infty+|c|<\varepsilon.
+\]
+This proves density. No constant function on a noncompact \(X\) has been inserted into \(A\); constants are used only on the compact space. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}uniform-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}136-\allowbreak{}142}
+\unituses{\ref{oa:complex-c0-stone-weierstrass}}\end{unitnotes}
+
 \section{Unitizations and identity norms}
 \begin{standing}Algebras are complex and associative; commutativity, an identity and completeness are imposed only where stated. The zero algebra is unital with identity0. A general unital Banach algebra is not assumed to satisfy ||1||=1. A is a nontrivial unital Banach algebra. The star-compatible renorming assertion also assumes an isometric involution; the final unit-norm assertion assumes A is a C*-algebra.\end{standing}
 \begin{proposition}[Identity norms and equivalent normalized algebra norms]\label{oa:identity-norm-and-left-regular-renorming}
@@ -5829,3 +6019,20 @@ If \(A\) has an involution, put \((a,\lambda)^*=(a^*,\bar\lambda)\). Write \(j(a
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}188-\allowbreak{}192}
 \unituses{\ref{oa:unitization-algebra-sum-norm-and-product-description}, \ref{oa:identity-norm-and-left-regular-renorming}, \ref{oa:banach-algebra-characters-are-contractive}}\end{unitnotes}
+
+\section{Weak star topologies}
+\begin{standing}E is a real or complex normed space and B is a norm-bounded subset of its continuous dual. Both topologies are restricted to B.\end{standing}
+\begin{lemma}[Weak-star convergence is uniform on compact test sets in bounded dual families]\label{oa:bounded-dual-compact-test-uniformity}
+On any norm-bounded subset \(B\) of the dual \(E^*\) of a normed space \(E\), the weak-star topology equals the topology of uniform convergence on norm-compact subsets of \(E\).
+\end{lemma}
+\begin{proof}
+Suppose \(\|\ell\|\le M\) on \(B\). For a norm-compact \(C\subset E\) and \(\delta>0\), finitely many balls of radius \(\delta\), centred at \(x_1,\ldots,x_n\in C\), cover \(C\), by its defining open-cover compactness. For \(\ell,\ell_0\in B\) and \(x\in C\), choose \(j\) with \(\|x-x_j\|<\delta\). Then
+\[
+ |(\ell-\ell_0)(x)|
+ \le |(\ell-\ell_0)(x_j)|+2M\delta.
+\]
+Given \(\varepsilon>0\), choose \(\delta\) with \(2M\delta<\varepsilon/2\) when \(M>0\), and impose the finitely many weak-star conditions
+\(|(\ell-\ell_0)(x_j)|<\varepsilon/2\). They ensure
+\(\sup_C|(\ell-\ell_0)(x)|<\varepsilon\). If \(M=0\), every functional is zero and the assertion is immediate. Conversely each singleton \(\{x\}\) is norm-compact, so uniform convergence on compact test sets includes every evaluation required for weak-star convergence. These neighbourhood comparisons prove equality of the two topologies, and hence the statement for arbitrary nets. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}20-\allowbreak{}20}\end{unitnotes}

@@ -1843,6 +1843,55 @@ Bounded maps on a dense subspace extend uniquely by norm limits: the bound makes
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}19-\allowbreak{}19}
 \unituses{\ref{oa:real-complex-inner-product-inequalities-rc}}\end{unitnotes}
 
+\section{Hilbert schmidt and tensor products}
+\begin{standing}H and K are arbitrary complex Hilbert spaces, including zero and nonseparable spaces; inner products are linear in the first variable. T:H→K is bounded and linear. Hilbert–Schmidt sums over arbitrary orthonormal bases are suprema of finite subsums. The conjugate Hilbert space is used in the second tensor factor.\end{standing}
+\begin{theorem}[Rectangular Hilbert–Schmidt operators and the conjugate Hilbert tensor]\label{oa:rectangular-hilbert-schmidt-conjugate-tensor}
+This definition and norm do not depend on the orthonormal basis. The Hilbert--Schmidt operators form a Hilbert space canonically isometric to \(K\otimes\overline H\), through
+\begin{equation*}
+k\otimes\overline h\longmapsto[\xi\mapsto\langle\xi,h\rangle k].
+\tag{5.1}
+\end{equation*}
+Every Hilbert--Schmidt operator is compact, and \(\|T\|\leq\|T\|_{\mathrm{HS}}\).
+\end{theorem}
+\begin{proof}
+Fix bases \((e_i),(f_j)\). Parseval gives
+\begin{equation*}
+\sum_i\|Te_i\|^2=\sum_{i,j}|\langle Te_i,f_j\rangle|^2
+=\sum_j\|T^*f_j\|^2.
+\tag{5.2}
+\end{equation*}
+The interchange is valid for arbitrary sums of nonnegative numbers: both iterated sums equal the supremum over finite rectangles, and each finite subset of \(I\times J\) lies in a finite rectangle. Fixing the \(f_j\) in (5.2) proves independence of \((e_i)\); the left expression then proves independence of \((f_j)\).
+
+A square-summable array \((a_{ji})\) determines an operator. On finite linear combinations set \(Te_i=\sum_ja_{ji}f_j\). For finite-support \((c_i)\), Cauchy--Schwarz gives
+\[
+\left\|\sum_i c_iTe_i\right\|^2
+\leq\left(\sum_i|c_i|^2\right)\left(\sum_{i,j}|a_{ji}|^2\right).
+\]
+It extends uniquely to a bounded operator on \(H\), with matrix \((a_{ji})\) and Hilbert--Schmidt norm equal to its \(\ell^2\) norm. Conversely every Hilbert--Schmidt operator has this matrix, so its space is complete and has the inner product of these arrays.
+
+For the rank-one operators in (5.1), summing their matrix inner products gives \(\langle k,k'\rangle\langle h',h\rangle\). This is exactly the elementary-tensor inner product on \(K\otimes\overline H\). Finite-support matrices are finite sums of these rank-one operators and are dense among the square-summable arrays. The universal property of the tensor product therefore extends (5.1) to a unitary. Finally finite-support matrices approximate every such array in Hilbert--Schmidt norm, and hence in operator norm by the displayed estimate. They give finite-rank operators. A norm limit of finite-rank operators is compact: approximate its image of the unit ball by a finite net for the image under one finite-rank approximant. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}164-\allowbreak{}169}
+\unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:normed-space-completion-and-extension}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:ell-two-arbitrary-index-completion}, \ref{oa:ha-hilbert-bounded-positive-forms-rectangular-adjoints}, \ref{oa:hilbert-tensor-product-construction}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:metric-compactness-completeness-total-boundedness}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}164-\allowbreak{}169}\end{unitnotes}
+\begin{standing}H and K are arbitrary complex Hilbert spaces, including zero and nonseparable spaces; inner products are linear in the first variable. T:H→K is bounded and linear. Hilbert–Schmidt sums over arbitrary orthonormal bases are suprema of finite subsums. The conjugate Hilbert space is used in the second tensor factor. T is diagonal on ell²(I); its diagonal family is bounded. Square summability itself implies this boundedness.\end{standing}
+\begin{example}[Diagonal Hilbert–Schmidt operators and the identity]\label{oa:diagonal-hilbert-schmidt-countable-support}
+A diagonal operator on \(\ell^2(I)\) is Hilbert--Schmidt exactly when its diagonal \((a_i)\) is square summable. For uncountable \(I\), at most countably many \(a_i\) can be nonzero. The identity is Hilbert--Schmidt exactly when \(I\) is finite. This explains why an uncountable basis causes no uncountable convergence problem in (5.2).
+\end{example}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}
+\unituses{\ref{oa:rectangular-hilbert-schmidt-conjugate-tensor}, \ref{oa:ha-hilbert-orthogonal-family-summability}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}\end{unitnotes}
+\begin{standing}H and K are arbitrary complex Hilbert spaces, including zero and nonseparable spaces; inner products are linear in the first variable. T:H→K is bounded and linear. Hilbert–Schmidt sums over arbitrary orthonormal bases are suprema of finite subsums. The conjugate Hilbert space is used in the second tensor factor.\end{standing}
+\begin{exercise}[The conjugate factor in the rank-one tensor correspondence]\label{oa:rank-one-conjugate-tensor-factor-explanation}
+Explain why \(K\otimes H\) is not the canonical tensor for complex-linear rank-one maps \(H\to K\), and verify (5.1) on two rank-one maps.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The map \(h\mapsto[\xi\mapsto\langle\xi,h\rangle k]\) is conjugate-linear in \(h\), while elementary tensors are bilinear in their factors. Passing to \(\overline H\) makes it linear. For \(T\xi=\langle\xi,h\rangle k\) and \(S\xi=\langle\xi,h'\rangle k'\), Parseval gives \(\sum_i\langle Te_i,Se_i\rangle=\langle k,k'\rangle\sum_i\langle e_i,h\rangle\overline{\langle e_i,h'\rangle}=\langle k,k'\rangle\langle h',h\rangle\), the required tensor inner product.
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}249-\allowbreak{}249}
+\unituses{\ref{oa:rectangular-hilbert-schmidt-conjugate-tensor}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:hilbert-tensor-product-construction}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools.\allowbreak{}md:\allowbreak{}249-\allowbreak{}249}\end{unitnotes}
+
 \section{Hilbert space models}
 \begin{standing}μ is finite, h is measurable, h>0 μ-almost everywhere and ∫h dμ<∞; take a nonnegative representative and put ν=hμ. The spaces use their given measurable representatives. Define h\textasciicircum{}(-1/2) to be zero on the measurable null exceptional set, preserving measurability without assuming completion.\end{standing}
 \begin{exercise}[The unitary induced by a strictly positive measurable density]\label{oa:equivalent-weighted-l2-representations}
@@ -1853,6 +1902,25 @@ Let \(\mu\) be a finite measure and \(h>0\) almost everywhere with \(\int h\,d\m
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}110-\allowbreak{}110}
 \unituses{\ref{oa:density-measure-change-of-integral}, \ref{oa:nonnegative-zero-integral-criterion}, \ref{oa:scalar-l2-inner-product-norm}, \ref{oa:finite-tuple-measurability-continuous-composition}, \ref{oa:null-modifications-preserve-measurable-integrals}}\end{unitnotes}
+
+\section{Maximal tori}
+\begin{standing}Finite dimension; the zero-dimensional Hilbert space and empty family are included. Invariant subspaces reduce skew-adjoint operators, which justifies restriction in the induction.\end{standing}
+\begin{lemma}[Simultaneous diagonalization of commuting skew-adjoint operators]\label{oa:rt6-commuting-skew-adjoint-simultaneous-diagonalization}
+\emph{Proof.} Use the invariant inner product from the preceding lesson. The operators \(\operatorname{ad}_H\), \(H\in\mathfrak t\), commute and are skew-adjoint. On \(\mathfrak g_{\mathbb C}\) they can be simultaneously diagonalized: diagonalize one normal operator; its eigenspaces are preserved by the others, and repeat on those eigenspaces for a basis of \(\mathfrak t\). Thus there is a finite joint eigenspace decomposition on which
+\[
+\operatorname{ad}_H=i\,a(H)
+\]
+for real linear functionals \(a\) on \(\mathfrak t\). The joint zero eigenspace is \(\mathfrak t_{\mathbb C}\) by (2.2). Choose \(Y\) outside the kernels of all the nonzero \(a\)'s. A finite union of proper real hyperplanes cannot fill a real vector space; for example the product of their nonzero defining linear polynomials is not the zero polynomial. Then precisely the joint zero eigenspace is killed by \(\operatorname{ad}_Y\). Taking real parts proves the assertion. If there are no nonzero eigenfunctionals, \(\mathfrak g=\mathfrak t\) and any \(Y\) works. \(\square\)
+\end{lemma}
+\begin{proof}
+Use the invariant inner product from the preceding lesson. The operators \(\operatorname{ad}_H\), \(H\in\mathfrak t\), commute and are skew-adjoint. On \(\mathfrak g_{\mathbb C}\) they can be simultaneously diagonalized: diagonalize one normal operator; its eigenspaces are preserved by the others, and repeat on those eigenspaces for a basis of \(\mathfrak t\). Thus there is a finite joint eigenspace decomposition on which
+\[
+\operatorname{ad}_H=i\,a(H)
+\]
+for real linear functionals \(a\) on \(\mathfrak t\). The joint zero eigenspace is \(\mathfrak t_{\mathbb C}\) by (2.2). Choose \(Y\) outside the kernels of all the nonzero \(a\)'s. A finite union of proper real hyperplanes cannot fill a real vector space; for example the product of their nonzero defining linear polynomials is not the zero polynomial. Then precisely the joint zero eigenspace is killed by \(\operatorname{ad}_Y\). Taking real parts proves the assertion. If there are no nonzero eigenfunctionals, \(\mathfrak g=\mathfrak t\) and any \(Y\) works. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}06.\allowbreak{}md:\allowbreak{}63-\allowbreak{}67}
+\unituses{\ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:finite-dimensional-hilbert-compactness}}\end{unitnotes}
 
 \section{Measure models and multiplication operators}
 \begin{standing}Same strict finite-piece partition hypotheses as220–224; no countability of the index set.\end{standing}

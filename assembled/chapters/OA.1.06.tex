@@ -3,8 +3,216 @@
 \chaptermark{Locally compact groups}
 \label{oa:OA.1.06}
 \begin{chapterintro}
-The reviewed portion constructs Haar measures without countability assumptions and distinguishes the ordinary Borel/completed conventions from the full locally determined coset domain. Modular factors, translations, L1 convolution, self-adjoint approximate identities and integrated representations have explicit providers. General topological-group cyclic decomposition, Schur’s lemma and tensor representations support the positive-type construction. Continuous kernel GNS, bounded integral GNS, dominated positive forms and irreducibility are separated. The positive-type unit ball is weak-star compact; its norm-one boundary is recovered by a separate normalization argument. Invariant compactly supported integrals and full product Haar measures are built without a global sigma-finite product assumption. Quotient measures, remaining representation lessons, precise original priority and the chapter census remain open.
+The reviewed portion constructs Haar integration on the full completed locally determined domain without countability assumptions. Modular factors, convolution, approximate identities, GNS and integrated representations have explicit providers. Raikov convergence uses compact L1 tests and common positive-type smoothing for arbitrary nets. Closed-subgroup quotient topology is separated from compact lifting. Weil integration is developed from its Cc normalization through open-set masses, local completed slicing and countable localization; the non-sigma-compact null-set counterexample preserves the representative restriction. Positive idempotent probabilities have a source-read classification, with compact-separable1940 and later unrestricted historical scopes kept distinct. Remaining representation material, original priority and the coverage census remain open.
 \end{chapterintro}
+
+\section{Abelian haar specializations}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed.\end{standing}
+\begin{lemma}[Compact subgroup exhaustion and uniform translations on an LCA group]\label{oa:ha-abelian-compact-control}
+There is an open and closed sigma-compact subgroup \(H\subseteq G\). It has compact sets \(K_n\) with
+\[
+ K_n\subseteq\operatorname{int}_H K_{n+1},\qquad
+ H=\bigcup_nK_n.
+\]
+Every compact subset of \(G\) meets only finitely many cosets of \(H\).
+
+For \(f\in C_c(G)\),
+\[
+ \sup_x|f(x+a)-f(x)|\longrightarrow0\quad(a\to0).
+\]
+The supports of these differences, for \(a\) in a sufficiently small fixed neighbourhood of zero, all lie in one compact set.
+\end{lemma}
+\begin{proof}
+Translations are homeomorphisms, with inverse translation by the negative element. Inversion is also a homeomorphism. Continuity of subtraction at \((0,0)\) shows that for each neighbourhood \(U\) of zero there is a symmetric open neighbourhood \(V\) with \(V+V\subseteq U\): intersect sufficiently small neighbourhoods in the two coordinates and their negatives. By the compact-neighbourhood shrinking proved in the finite-Radon reading, Lemma 1.3, such a \(V\) may be chosen with compact closure.
+
+Fix symmetric open \(V\ni0\) with compact closure \(K\). Then
+\[
+ H=\bigcup_{n\ge1}nV=\bigcup_{n\ge1}nK.
+\]
+For the second equality, \(K\subseteq V+V\): if \(x\in\overline V\), the neighbourhood \(x+V\) meets \(V\), giving \(x\in V-V=V+V\). Thus each \(nK\subseteq2nV\). Finite products of compact spaces and continuous images are compact, as proved in the earlier readings, so \(nK\) is compact. The set \(H\) is a subgroup because \(V=-V\) and the sum of two finite sums is another finite sum. It is open, and its other cosets are open; their union is its complement, making \(H\) closed. With \(K_n=nK\), every point of \(K_n\) has its translate of \(V\) inside \(K_{n+1}\), so \(K_n\subseteq\operatorname{int}K_{n+1}\). The open cosets form a disjoint cover of \(G\); compactness of a set gives a finite subcover and hence the finite-coset assertion.
+
+For uniform continuity let \(C=\operatorname{supp}f\), and fix a relatively compact neighbourhood \(W\) of zero. If \(a\in W\) and \(f(x+a)-f(x)\ne0\), then
+\[
+ x\in C\cup(C-\overline W)=:D,
+\]
+a compact set. The continuous function \((a,x)\mapsto f(x+a)-f(x)\) vanishes for \(a=0\). The compact-parameter uniformity proved in the finite-Radon reading, Lemma 1.6, makes its supremum on \(D\) tend to zero. Outside \(D\) it is already zero. This proves both assertions without a sequential assumption on \(G\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}18-\allowbreak{}29}
+\unituses{\ref{oa:locally-compact-shrinking-exhaustion-and-countability}, \ref{oa:finite-compact-parameter-and-partition-estimates}, \ref{oa:compact-images-and-finite-compact-unions}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed. b is a fixed nonzero nonnegative Cc function; f,g,h are nonnegative Cc functions with each denominator function nonzero. (f:g) is the infimum of the total positive coefficients in finite translates of g covering f.\end{standing}
+\begin{lemma}[Covering costs and their small-support approximate additivity]\label{oa:ha-abelian-functional-cover-costs}
+For \(f,g\ne0\), \(0<(f:g)<\infty\). Covering costs are monotone and positively homogeneous in \(f\), translation invariant in \(f\), and subadditive in \(f\). For nonzero \(g,h\),
+\[
+ (f:g)\le(f:h)(h:g).
+\]
+Consequently
+\begin{equation*}
+A_g(f)=\frac{(f:g)}{(b:g)}
+ \quad\hbox{satisfies}\quad
+ 0\le A_g(f)\le(f:b),\qquad A_g(b)=1.
+\tag{2.1}
+\end{equation*}
+For any fixed \(f_1,f_2\in C_c(G)^+\) and \(\varepsilon>0\), there is a neighbourhood \(U\) of zero such that
+\begin{equation*}
+0\le A_g(f_1)+A_g(f_2)-A_g(f_1+f_2)<\varepsilon
+\tag{2.2}
+\end{equation*}
+whenever \(g\ne0\) is supported in \(U\).
+\end{lemma}
+\begin{proof}
+Some open set has \(g>c>0\). Translates of this set cover \(\operatorname{supp}f\); finitely many suffice. Giving each of the corresponding translates of \(g\) coefficient \(\|f\|_\infty/c\) covers \(f\). Conversely, evaluating any cover at a point \(x\) with \(f(x)>0\) gives \(\sum_jc_j\ge f(x)/\|g\|_\infty>0\).
+
+Order and homogeneity follow directly by inclusion or scaling of covers. Translating a cover and then using the inverse translation proves invariance. Combining two covers and taking their infima proves subadditivity. For the multiplicative inequality, replace each translate of \(h\) in a cover of \(f\) by the corresponding translate of a cover of \(h\) by \(g\). The total cost is the product of the two costs. Approximate their finite infima and let both errors tend to zero. This proves the inequality, and (2.1) follows by taking \(h=b\).
+
+For (2.2), put \(f=f_1+f_2\). If \(f=0\), there is nothing to prove. Choose \(v\in C_c(G)^+\) equal to one on \(\operatorname{supp}f\), with \(0\le v\le1\). Fix \(\delta>0\), to be decreased below, and define
+\[
+ r_i(x)=\frac{f_i(x)}{f(x)+\delta}\quad(i=1,2).
+\]
+These are in \(C_c(G)^+\), satisfy \(r_i\le v\) and \(r_1+r_2\le1\), and obey \(f_i=r_if+\delta r_i\). Given \(\eta>0\), Lemma 1.1 supplies a neighbourhood \(U\) with
+\[
+ |r_i(a+u)-r_i(a)|<\eta
+ \quad(a\in G,\ u\in U,\ i=1,2).
+\]
+If \(g\) is supported in \(U\) and \(f\le\sum_jc_jL_{a_j}g\), multiplying by \(r_i\) gives
+\[
+ f_i\le\sum_j c_j\bigl(r_i(a_j)+\eta\bigr)L_{a_j}g+\delta r_i.
+\]
+By monotonicity and subadditivity of the covering cost,
+\[
+ A_g(f_1)+A_g(f_2)
+ \le (1+2\eta)\frac{\sum_jc_j}{(b:g)}
+       +\delta\bigl(A_g(r_1)+A_g(r_2)\bigr).
+\]
+Take the infimum over the covers of \(f\), and use (2.1) and \(r_i\le v\). The excess over \(A_g(f)\) is at most
+\[
+ 2\eta(f:b)+2\delta(v:b).
+\]
+First choose \(\delta>0\) and then \(\eta>0\) so this is less than \(\varepsilon\). The resulting \(U\) works for all such \(g\). The lower bound in (2.2) is subadditivity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}57-\allowbreak{}71}
+\unituses{\ref{oa:ha-abelian-compact-control}, \ref{oa:locally-compact-urysohn-cutoff}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed. b is a fixed nonzero nonnegative member of Cc(G).\end{standing}
+\begin{theorem}[An invariant positive functional normalized at a prescribed compact function]\label{oa:ha-normalized-abelian-invariant-integral}
+There is a positive real linear functional \(I:C_c(G;\mathbb R)\to\mathbb R\) with
+\[
+ I(b)=1,\qquad I(L_af)=I(f)\quad(a\in G).
+\]
+It extends complex-linearly to \(C_c(G)\). For each compact \(K\), there is a finite constant \(M_K\) such that
+\[
+ |I(f)|\le M_K\|f\|_\infty
+ \quad\hbox{if }\operatorname{supp}f\subseteq K.
+\]
+\end{theorem}
+\begin{proof}
+For each \(f\in C_c(G)^+\), the interval \([0,(f:b)]\) is compact; for \(f=0\) it is the singleton \(\{0\}\). The arbitrary-product compactness proved in the Banach reading, Lemma 4.1, makes
+\[
+ P=\prod_{f\in C_c(G)^+}[0,(f:b)]
+\]
+compact. Each \(A_g\) is a point of \(P\). For a neighbourhood \(U\) of zero, let \(F_U\) be the closure in \(P\) of the points \(A_g\) with \(g\ne0\) supported in \(U\). Cutoffs make this set nonempty. Finite intersections of neighbourhoods show that the closed sets \(F_U\) have the finite intersection property. Their intersection is nonempty: otherwise their open complements would cover compact \(P\) and a finite subcover would contradict that property.
+
+Choose \(A\in\bigcap_UF_U\). The normalization, homogeneity and translation-invariance equalities for \(A_g\) are closed conditions on finitely many coordinates, so hold for \(A\). For each \(f_1,f_2\), (2.2) gives arbitrarily small closed bounds on its additivity defect throughout an appropriate \(F_U\). Therefore \(A(f_1+f_2)=A(f_1)+A(f_2)\).
+
+For real \(f\), define \(I(f)=A(f^+)-A(f^-)\). This is independent of a decomposition \(f=p-q\) with \(p,q\ge0\): another such decomposition gives \(p+q'=p'+q\), and additivity of \(A\) equates their values. This proves real linearity, positivity and translation invariance. Extend by \(I(f)=I(\Re f)+iI(\Im f)\); the identities for multiplication by \(i\) give complex linearity.
+
+Choose a cutoff \(v\ge0\) equal to one on \(K\). For real \(f\) supported in \(K\), order gives \(|I(f)|\le\|f\|_\infty I(v)\). For complex \(f\), rotate \(I(f)\) by a scalar of modulus one so its real part is \(|I(f)|\). Positivity applied to that real part gives the same bound. Thus \(M_K=I(v)\) works. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}105-\allowbreak{}113}
+\unituses{\ref{oa:ha-lca-compact-hausdorff-product-variant}, \ref{oa:ha-abelian-functional-cover-costs}, \ref{oa:locally-compact-urysohn-cutoff}}\end{unitnotes}
+\begin{standing}H is a sigma-compact locally compact Hausdorff abelian group. Borel Haar measures here are nonzero, translation invariant, compact-finite and inner/outer regular; the ordinary completion is explicitly included.\end{standing}
+\begin{theorem}[Sigma-compact abelian Haar measure, uniqueness and inversion invariance]\label{oa:ha-sigma-compact-abelian-inversion-and-uniqueness}
+A sigma-compact locally compact Hausdorff abelian group \(H\) has a nonzero translation-invariant Borel measure \(\mu_H\) that is finite on compact sets and inner and outer regular. Every nonempty open set has positive measure. Any two such nonzero invariant measures are positive scalar multiples. Inversion preserves each such measure. All these assertions extend to its ordinary completion.
+\end{theorem}
+\begin{proof}
+Apply Theorem 2.2 on \(H\), then Theorem 3.1. For \(a\in H\), the measure \(E\mapsto\mu_H(E+a)\) is again locally finite and inner and outer regular, because translation is a homeomorphism. The change-of-variables formula for this image follows first on indicators and then by simple approximation, as in the integration reading, Lemma 2.5. Invariance of \(I\) makes this measure represent the same functional; Theorem 3.1 gives equality. Nontriviality follows from \(\int b\,d\mu_H=1\).
+
+For any nonzero such measure \(\mu\), inner regularity supplies compact \(K\) with \(\mu K>0\). If \(U\) is nonempty open, its translates cover \(K\), and a finite subcover and translation invariance give \(\mu K\le m\mu U\). Thus \(\mu U>0\). A nonnegative nonzero member of \(C_c(H)\) is bounded below by a positive constant on some nonempty open set, so its integral is strictly positive.
+
+We prove inversion and uniqueness without assuming either in a change of variables. For two such measures \(\mu,\nu\), and \(f,g\in C_c(H)\), apply compactly supported Fubini from the finite-product reading, Corollary 2.3, to \(f(x+y)g(y)\). This kernel has compact support: \(y\) belongs to \(\operatorname{supp}g\) and \(x\) to \(\operatorname{supp}f-\operatorname{supp}g\). Integrating first in \(x\) gives
+\[
+ \iint f(x+y)g(y)\,d\mu(x)\,d\nu(y)=I_\mu(f)I_\nu(g).
+\]
+In the other order, for fixed \(x\) substitute \(z=x+y\), which uses only translation invariance of \(\nu\). The kernel \(f(z)g(z-x)\) also has compact support. Interchange its two integrals, and in its \(x\)-integral translate \(x\) by \(z\). The result is
+\begin{equation*}
+I_\mu(f)I_\nu(g)=I_\nu(f)I_\mu(g^-),
+ \qquad g^-(x)=g(-x).
+\tag{4.1}
+\end{equation*}
+Set \(\nu=\mu\), and take nonnegative nonzero \(f\). Its integral is positive, so (4.1) gives \(I_\mu(g)=I_\mu(g^-)\) for all \(g\in C_c(H)\). The inverted measure \(E\mapsto\mu(-E)\) has the same regularity and the same \(C_c\) integrals. Theorem 3.1 gives \(\mu(-E)=\mu(E)\).
+
+Now (4.1) becomes \(I_\mu(f)I_\nu(g)=I_\nu(f)I_\mu(g)\). Fix nonnegative nonzero \(g\); both integrals are positive. Hence \(I_\nu=cI_\mu\), where \(c=I_\nu(g)/I_\mu(g)>0\), and Theorem 3.1 proves \(\nu=c\mu\).
+
+Ordinary completion is constructed in the integration reading, Lemma 1.1. Translation and inversion preserve Borel null sets, so preserve their subsets, the completed domain and the completed measure. Completed sets retain inner regularity: remove a Borel null envelope from a Borel representative, and approximate the remaining Borel set by compact subsets. They retain outer regularity by adding that null envelope and using Borel outer regularity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}
+\unituses{\ref{oa:ha-normalized-abelian-invariant-integral}, \ref{oa:ha-sigma-compact-positive-cc-representation}, \ref{oa:ha-general-measure-preserving-pullback}, \ref{oa:radon-compact-localization}, \ref{oa:ng-positive-opens-for-inner-regular-invariant-measures}, \ref{oa:completion-of-arbitrary-measure-space}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed. An open sigma-compact subgroup H, its completed Haar measure, and representatives r of G/H are fixed. Sigma\_G contains precisely the subsets whose sections (E-r) intersect H are completed-\allowbreak{}measurable; mu is the arbitrary nonnegative coset sum.\end{standing}
+\begin{theorem}[The complete locally determined Haar domain on an arbitrary LCA group]\label{oa:ha-full-abelian-haar-domain}
+Formula (5.1) defines a complete, translation- and inversion-invariant measure on \(\Sigma_G\). Its domain contains every Borel subset of \(G\); it is finite on compact sets and inner regular on every measurable set. Every nonempty open set has positive measure.
+
+The measure is locally determined: if a set has measurable intersection with every measurable set of finite measure, then it belongs to \(\Sigma_G\). In fact, measurable intersections with every compact set already suffice for membership in \(\Sigma_G\). If a measurable set has null intersection with every compact set, it is null. We do not require global outer regularity on arbitrary \(G\).
+
+Among nonzero translation-invariant Borel measures finite on compact sets and inner regular on all Borel sets, this measure is unique up to a positive scalar. Its domain (5.1) is equivalently the complete locally determined extension of its Borel restriction.
+\end{theorem}
+\begin{proof}
+Each coset is open and closed and is homeomorphic to \(H\), so Borel sets have Borel sections \(E_r\). The section definition makes \(\Sigma_G\) a sigma-algebra. Countable additivity of (5.1) follows by interchanging the sum over \(R\) with a nonnegative countable sum. To verify the interchange, both orders equal the supremum of sums over finite subsets of \(R\times\mathbb N\); finite subsets lie in finite rectangles, and increasing partial sums exhaust the countable coordinate. A set is null exactly when every section is null, so completeness follows from completeness on \(H\).
+
+Changing a representative within its coset translates the section by an element of \(H\), and does not change measurability or measure. Translation by any \(a\in G\) permutes the cosets; its map on each section is a translation within \(H\). Thus it preserves \(\Sigma_G\) and (5.1). Inversion also permutes the cosets and on each section is inversion followed by a translation in \(H\). Theorem 4.1 proves its invariance.
+
+A compact set meets only finitely many cosets by Lemma 1.1, and has a compact section in each. It therefore has finite measure. For a measurable \(E\), the supremum of finite sums in (5.1), followed by compact inner approximation in each of the finitely many selected sections, proves
+\[
+ \mu(E)=\sup\{\mu K:K\subseteq E,\ K\text{ compact}\}.
+\]
+This argument also applies when \(\mu E=\infty\): to exceed any prescribed finite bound, first choose an appropriate finite sum and then compact approximations. A nonempty open set meets some coset in a nonempty open set, which has positive \(\mu_H\)-measure.
+
+Let now \(E\subseteq G\) have measurable intersections with all finite-measure measurable sets, or just with all compact sets. In each coset, use the translated compact exhaustion \(r+K_n\) of \(H\). Every \(E\cap(r+K_n)\) is measurable by hypothesis; the union over \(n\) proves that \(E_r\) is completed-measurable in \(H\). Hence \(E\in\Sigma_G\). The null assertion follows either by the same countable exhaustion on each coset or directly from inner regularity.
+
+For uniqueness let \(\nu\) be another nonzero invariant Borel measure with the stated compact finiteness and full inner regularity. A compact set of positive \(\nu\)-measure exists. Its finite covering by translates of any nonempty open set proves that every such open set has positive \(\nu\)-measure. In particular, \(\nu|_H\ne0\). Its restriction to \(H\) is sigma-finite and inner regular. It is also outer regular: the compact-exhaustion argument in the proof of Theorem 3.1 uses only local finiteness and inner regularity, and therefore applies to this restriction. Theorem 4.1 gives \(\nu|_H=c\mu_H\). Translation invariance and the finite-coset property give \(\nu K=c\mu K\) for every compact \(K\subseteq G\). Full inner regularity now gives equality on every Borel set.
+
+For the domain assertion, start with the ordinary completion of the Borel measure, and declare \(E\) locally measurable when its intersection with each completed measurable finite-measure set is completed measurable. Such an \(E\) has completed-measurable sections by the compact exhaustions, so belongs to (5.1). In the other direction, if \(E\in\Sigma_G\) and \(F\) is Borel of finite measure, only countably many sections of \(F\) have positive measure: for each positive integer \(m\), only finitely many can have measure at least \(1/m\). On their union \(E\cap F\) has a Borel representative modulo a null set, since the union has countably many sigma-compact cosets.
+
+The residual part of \(F\) is Borel and null: remove that countable union of open-and-closed cosets from \(F\). Any subset of it is in the ordinary completion. The null exceptions within the countably many selected cosets have a Borel null envelope by ordinary completion in each coset. Thus \(E\cap F\) is in the ordinary completion on \(G\). Replacing a completed finite-measure \(F\) by a Borel representative and a Borel null envelope gives the same conclusion. This proves the claimed equivalence of domains. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}224-\allowbreak{}228}
+\unituses{\ref{oa:ha-abelian-compact-control}, \ref{oa:ha-sigma-compact-abelian-inversion-and-uniqueness}, \ref{oa:ha-sigma-compact-positive-cc-representation}, \ref{oa:ng-countable-and-arbitrary-nonnegative-sums}, \ref{oa:ng-positive-opens-for-inner-regular-invariant-measures}, \ref{oa:completion-of-arbitrary-measure-space}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed. Sigma\_G and mu are the completed locally determined coset-sum Haar domain and measure of Theorem5.1; mu is compact-finite and compact-\allowbreak{}inner-\allowbreak{}regular on every measurable set, with no global outer-regularity assumption. Functions and L1 classes use Sigma\_G unless explicitly restricted to Borel representatives.\end{standing}
+\begin{lemma}[L1 representatives and density on the full abelian Haar domain]\label{oa:ha-full-domain-l1-borel-representatives}
+Every \(L^1(\mu)\) class for (5.1) has an everywhere finite Borel representative zero outside a sigma-compact subset of \(G\). The integration reading's \(C_c\)-density theorem therefore applies to this \(L^1\), and \(L^1(\mu)\) is complete.
+\end{lemma}
+\begin{proof}
+For an integrable measurable \(f\), the level sets
+\(E_m=\{|f|\ge1/m\}\) have finite measure by the integration reading, Lemma 2.3. Inner regularity in Theorem 5.1 supplies compact \(C_{m,k}\subseteq E_m\) with
+\(\mu(E_m\setminus C_{m,k})<1/k\). Their countable union \(S\) contains the nonzero set of \(f\) up to a null set.
+
+Every compact \(C_{m,k}\) meets finitely many cosets. Thus \(S\) lies in a countable union \(T\) of cosets, and \(T\) is open, closed and sigma-compact. The countable disjoint union of the completed measures on these cosets is the ordinary completion of their Borel sum: choose a Borel representative and a Borel null envelope on each coset and take their countable unions. Lemma 1.1 of the integration reading consequently supplies an everywhere finite Borel representative of \(f1_S\) on \(T\). Multiplying it by \(1_S\) and extending by zero off \(T\) gives the required global Borel representative, still zero off \(S\).
+
+The Borel restriction of \(\mu\) is finite on compact sets and inner regular on finite-measure Borel sets by Theorem 5.1. Theorem 3.1 of the integration reading now approximates this representative by \(C_c(G)\) in \(L^1\). Completeness for the full domain follows directly from that reading's Theorem 2.4, which applies to every measure space. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}251-\allowbreak{}251}
+\unituses{\ref{oa:ha-full-abelian-haar-domain}, \ref{oa:completed-measurable-functions-have-original-representatives}, \ref{oa:ha-l1-cc-density-and-borel-representatives}, \ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:ha-abelian-compact-control}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed. Sigma\_G and mu are the completed locally determined coset-sum Haar domain and measure of Theorem5.1; mu is compact-finite and compact-\allowbreak{}inner-\allowbreak{}regular on every measurable set, with no global outer-regularity assumption. Functions and L1 classes use Sigma\_G unless explicitly restricted to Borel representatives.\end{standing}
+\begin{lemma}[Isometric and jointly continuous L1 translations on an LCA group]\label{oa:ha-abelian-joint-l1-translation-continuity}
+Each \(L_a\) is an isometry of \(L^1(\mu)\), and
+\[
+ \|L_af-f\|_1\longrightarrow0\quad(a\to0).
+\]
+The map \((a,f)\mapsto L_af\) is jointly continuous from \(G\times L^1(\mu)\) to \(L^1(\mu)\).
+\end{lemma}
+\begin{proof}
+Theorem 5.1 and the integration reading's change-of-variables Lemma 2.5 give the isometry, including well-definedness on almost-everywhere classes. For \(f\in C_c(G)\), Lemma 1.1 puts all sufficiently small translation differences in a fixed compact set \(D\), with their uniform norms tending to zero. Thus
+\(\|L_af-f\|_1\le\mu(D)\|L_af-f\|_\infty\to0\).
+For general \(f\), choose \(h\in C_c(G)\) with \(\|f-h\|_1<\varepsilon\), using Lemma 5.2. Then
+\[
+ \|L_af-f\|_1\le2\varepsilon+\|L_ah-h\|_1.
+\]
+This proves continuity at zero. The group law and the isometry give continuity at any \(a_0\). Finally
+\[
+ \|L_af-L_{a_0}f_0\|_1
+ \le\|f-f_0\|_1+\|L_{a-a_0}f_0-f_0\|_1,
+\]
+which proves joint continuity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}268-\allowbreak{}272}
+\unituses{\ref{oa:ha-full-abelian-haar-domain}, \ref{oa:ha-general-measure-preserving-pullback}, \ref{oa:ha-abelian-compact-control}, \ref{oa:ha-full-domain-l1-borel-representatives}}\end{unitnotes}
 
 \section{Approximate identities}
 \begin{standing}G is LCA and f is an L1 class in the complete locally determined Haar model. U ranges over relatively compact open identity neighbourhoods; e\_U=1\_U/m(U).\end{standing}
@@ -162,6 +370,46 @@ For any real \(t\), choose the integer \(k\) with \(k\tau\le t<(k+1)\tau\). Peri
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}characters-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dual-\allowbreak{}group.\allowbreak{}md:\allowbreak{}61-\allowbreak{}61}
 \unituses{\ref{oa:circle-exponential-parametrization-kernel}, \ref{oa:coordinate-compactness-and-elementary-continuity}, \ref{oa:polish-compact-hausdorff-injection-homeomorphism}}\end{unitnotes}
 
+\section{Compact group components}
+\begin{standing}G is a compact Hausdorff group, not necessarily abelian, and U is a clopen neighbourhood of its identity.\end{standing}
+\begin{lemma}[A clopen identity neighbourhood contains an open stabilizer subgroup]\label{oa:compact-group-clopen-stabilizer-open}
+Now let \(X=G\) be a compact group and let \(U\) be a clopen identity neighbourhood. The function \(1_U\) is continuous with compact support. Uniform translation continuity, proved in the general Haar reading, Lemma 1.1, gives an identity neighbourhood \(V\) on which
+\[
+ \|L_v1_U-1_U\|_\infty<1.
+\]
+Both functions take only the values zero and one, so they are equal. Therefore \(vU=U\). The stabilizer
+\(H_U=\{g:gU=U\}\) is a subgroup: the identity preserves \(U\), compositions of preserving translations preserve it, and the inverse of a preserving translation also preserves it. It contains \(V\), so it is open. Since \(0\in U\), every \(g\in H_U\) belongs to \(gU=U\), hence \(H_U\subseteq U\).
+\end{lemma}
+\begin{proof}
+Now let \(X=G\) be a compact group and let \(U\) be a clopen identity neighbourhood. The function \(1_U\) is continuous with compact support. Uniform translation continuity, proved in the general Haar reading, Lemma 1.1, gives an identity neighbourhood \(V\) on which
+\[
+ \|L_v1_U-1_U\|_\infty<1.
+\]
+Both functions take only the values zero and one, so they are equal. Therefore \(vU=U\). The stabilizer
+\(H_U=\{g:gU=U\}\) is a subgroup: the identity preserves \(U\), compositions of preserving translations preserve it, and the inverse of a preserving translation also preserves it. It contains \(V\), so it is open. Since \(0\in U\), every \(g\in H_U\) belongs to \(gU=U\), hence \(H_U\subseteq U\).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}371-\allowbreak{}376}
+\unituses{\ref{oa:ng-compact-control-and-uniform-translations}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff group, not necessarily abelian.\end{standing}
+\begin{lemma}[The identity component is the intersection of open subgroups]\label{oa:compact-group-identity-component-open-subgroups}
+Every open subgroup is closed, because its other cosets are open. It has finite index in a compact group: its cosets form an open cover, a finite subcover contains every coset, and distinct cosets are disjoint. Let \(G_0\) be the identity component. The compact-space argument identifies \(G_0\) with the intersection of all clopen identity neighbourhoods. Every open subgroup is one of these neighbourhoods, and each such neighbourhood contains an open subgroup \(H_U\). Consequently
+\begin{equation*}
+G_0=\bigcap_{\substack{H\le G\\ H\ \mathrm{open}}}H.
+\tag{21}
+\end{equation*}
+This also proves, without any separate assumption about components, that \(G_0\) is a closed subgroup.
+\end{lemma}
+\begin{proof}
+Every open subgroup is closed, because its other cosets are open. It has finite index in a compact group: its cosets form an open cover, a finite subcover contains every coset, and distinct cosets are disjoint. Let \(G_0\) be the identity component. The compact-space argument identifies \(G_0\) with the intersection of all clopen identity neighbourhoods. Every open subgroup is one of these neighbourhoods, and each such neighbourhood contains an open subgroup \(H_U\). Consequently
+\begin{equation*}
+G_0=\bigcap_{\substack{H\le G\\ H\ \mathrm{open}}}H.
+\tag{21}
+\end{equation*}
+This also proves, without any separate assumption about components, that \(G_0\) is a closed subgroup.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}378-\allowbreak{}383}
+\unituses{\ref{oa:compact-hausdorff-components-are-quasicomponents}, \ref{oa:compact-group-clopen-stabilizer-open}}\end{unitnotes}
+
 \section{Compact group products}
 \begin{standing}For component arbitrary-\allowbreak{}compact-\allowbreak{}product:\allowbreak{} (G\_α) is an arbitrarily indexed family of compact Hausdorff groups. For component arbitrary-\allowbreak{}compact-\allowbreak{}product:\allowbreak{} Each μ\_α is Haar probability: μ\_α(G\_α)=1. For component arbitrary-\allowbreak{}compact-\allowbreak{}product:\allowbreak{} G carries the product topology and coordinatewise group law. For component binary-\allowbreak{}lebesgue-\allowbreak{}coding:\allowbreak{} G=(\{0,1\}, addition modulo 2)\textasciicircum{}N with coordinates indexed by j≥1. For component binary-\allowbreak{}lebesgue-\allowbreak{}coding:\allowbreak{} μ is the Haar probability with each coordinate equally likely to be 0 or 1. For component binary-\allowbreak{}lebesgue-\allowbreak{}coding:\allowbreak{} Φ(a)=Σ\_(j≥1) a\_j 2\textasciicircum{}(-j). The constructed Radon measure is on the full Borel sigma-algebra of the compact product topology. This is distinct from merely constructing a probability measure on the coordinate-\allowbreak{}generated sigma-algebra.\end{standing}
 \begin{example}[Compact-group products and binary coding of Lebesgue measure]\label{oa:haar-compact-products-and-binary-lebesgue-coding}
@@ -176,6 +424,32 @@ For \(G=(\mathbb Z_2)^{\mathbb N}\), each factor with mass \(\frac12\) on each p
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}603-\allowbreak{}605}
 \unituses{\ref{oa:tychonoff-product-compactness}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:compact-cutoff-with-prescribed-support}, \ref{oa:haar-products-and-continuous-shears}, \ref{oa:compact-function-iterated-radon-integrals}, \ref{oa:positive-cc-functional-radon-representation}, \ref{oa:haar-invariance-through-integration-and-inversion}, \ref{oa:haar-measure-uniqueness}}\end{unitnotes}
+
+\section{Compact unitary representations}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets. G is compact. The given Haar measure has mass M in(0,infinity); it is not silently renormalized.\end{standing}
+\begin{proposition}[Finite-dimensional compact irreducibles and uniform coefficient density]\label{oa:compact-irreducibles-coefficient-density-navigation}
+If \(G\) is compact, every strongly continuous irreducible unitary representation is finite-dimensional. The complex linear span of the matrix coefficients of these irreducible representations is uniformly dense in \(C(G)\).
+\end{proposition}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}233-\allowbreak{}233}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets. G is compact, M=mu(G)>0, and nu=mu/M. B,T,T\_delta,c are the averaged form, representing operator, finite-rank approximation and Schur scalar defined in the proof235–258.\end{standing}
+\begin{lemma}[Rescaling compact Haar measure rescales every averaged rank-one construction]\label{oa:compact-haar-rank-one-average-scaling}
+For comparison with a probability Haar measure, define the separate measure \(\nu=M^{-1}\mu\). Use subscripts to distinguish its averaged form, operator, finite-rank approximation and scalar from those for the given measure. Directly from their integral definitions,
+\[
+ B_\nu=M^{-1}B_\mu,\qquad T_\nu=M^{-1}T_\mu,\qquad
+ T_{\nu,\delta}=M^{-1}T_{\mu,\delta},\qquad c_\nu=M^{-1}c_\mu.
+\]
+Thus \(2\delta<c_\nu\) is equivalent to \(2M\delta<c_\mu\). The proof above uses the original measure and retains all of its scale factors.
+\end{lemma}
+\begin{proof}
+For comparison with a probability Haar measure, define the separate measure \(\nu=M^{-1}\mu\). Use subscripts to distinguish its averaged form, operator, finite-rank approximation and scalar from those for the given measure. Directly from their integral definitions,
+\[
+ B_\nu=M^{-1}B_\mu,\qquad T_\nu=M^{-1}T_\mu,\qquad
+ T_{\nu,\delta}=M^{-1}T_{\mu,\delta},\qquad c_\nu=M^{-1}c_\mu.
+\]
+Thus \(2\delta<c_\nu\) is equivalent to \(2M\delta<c_\mu\). The proof above uses the original measure and retains all of its scale factors.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}264-\allowbreak{}269}
+\unituses{\ref{oa:ha-hilbert-bounded-positive-forms-rectangular-adjoints}, \ref{oa:ha-hilbert-general-unitary-schur-commutant}, \ref{oa:density-measure-change-of-integral}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
 
 \section{Convolution and approximate identities}
 \begin{standing}G is an arbitrary locally compact Hausdorff group with identity e; no commutativity, unimodularity, countability or separability is assumed. Sigma and mu are the complete locally determined Haar domain and measure constructed by Theorem 3.1: compact-finite and compact-\allowbreak{}inner-\allowbreak{}regular on every measurable set; global outer regularity is not assumed. L\_a f(x)=f(a\textasciicircum{}\{-1\}x), R\_a f(x)=f(xa), and mu(Ea)=Delta(a)mu(E).\allowbreak{} Functions f,g are L1 classes; measurable representatives are used for pointwise convolution. The involution is f*(x)=Delta(x\textasciicircum{}\{-\allowbreak{}1\}) conjugate(f(x\textasciicircum{}\{-\allowbreak{}1\})).\allowbreak{}\end{standing}
@@ -999,6 +1273,17 @@ First choose \(h\) and then a sufficiently late \(d\). This proves convergence f
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}dual-\allowbreak{}balls-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}convexity.\allowbreak{}md:\allowbreak{}84-\allowbreak{}90}
 \unituses{\ref{oa:ng-complete-locally-determined-haar-domain}, \ref{oa:ng-representatives-density-and-product-localization}, \ref{oa:dcc-bounded-dual-net-dense-test-extension}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
+
+\section{Full haar domains}
+\begin{standing}G is a locally compact Hausdorff group and f belongs to C0(G).\end{standing}
+\begin{lemma}[C0 functions have sigma-compact nonzero sets contained in an open sigma-compact subgroup]\label{oa:c0-functions-eligible-haar-representatives}
+Inversion on \(G\) gives \(\widehat f\in L^1(\Gamma)\) and \(\int_\Gamma\widehat f\,d\xi=f(0)\). Moreover \(\widehat f\in C_0(\Gamma)\), by the earlier general \(L^1\) transform theorem. Its nonzero set is the countable union of compact sets \(\{|\widehat f|\ge1/n\}\), so it is an eligible representative for Theorem 4.1 on \(\Gamma\). Its coset integrals are the everywhere finite values in (19). Hence
+\end{lemma}
+\begin{proof}
+Inversion on \(G\) gives \(\widehat f\in L^1(\Gamma)\) and \(\int_\Gamma\widehat f\,d\xi=f(0)\). Moreover \(\widehat f\in C_0(\Gamma)\), by the earlier general \(L^1\) transform theorem. Its nonzero set is the countable union of compact sets \(\{|\widehat f|\ge1/n\}\), so it is an eligible representative for Theorem 4.1 on \(\Gamma\). Its coset integrals are the everywhere finite values in (19). Hence
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}332-\allowbreak{}332}
+\unituses{\ref{oa:ng-common-sigma-compact-subgroup}}\end{unitnotes}
 
 \section{Haar domain and integration components}
 \begin{standing}G is an arbitrary locally compact Hausdorff group with identity e; no commutativity, unimodularity, countability or separability is assumed. A countable family of compact subsets of G is specified.\end{standing}
@@ -3515,6 +3800,279 @@ Hence \(\varphi\) is constant on every double coset \(H_\varphi xH_\varphi\). In
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}functions-\allowbreak{}of-\allowbreak{}positive-\allowbreak{}type.\allowbreak{}md:\allowbreak{}616-\allowbreak{}621}
 \unituses{\ref{oa:continuous-group-positive-kernel-gns}, \ref{oa:ha-hilbert-positive-forms-null-quotient}}\end{unitnotes}
 
+\section{Positive type convergence and separation}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{lemma}[The modular smoothing kernels form a norm-continuous L1 family]\label{oa:haar-smoothing-compact-test-kernel}
+Put \(t=y^{-1}x\), or \(y=xt^{-1}\). Left invariance and the inversion formula give
+\begin{equation*}
+A_fq(x)=\int_G k_x(t)q(t)\,d\mu(t),\qquad
+ k_x(t)=\Delta(t)^{-1}f(xt^{-1})
+       =\overline{(L_{x^{-1}}f)^*(t)}.
+\tag{1}
+\end{equation*}
+In particular \(\|k_x\|_1=\|f\|_1\), because left translation, the modular star and complex conjugation all preserve the \(L^1\) norm. The exact earlier translation-continuity theorem implies that \(x\mapsto k_x\) is norm-continuous. Pairing with \(q\) proves continuity of \(A_fq\).
+\end{lemma}
+\begin{proof}
+Put \(t=y^{-1}x\), or \(y=xt^{-1}\). Left invariance and the inversion formula give
+\begin{equation*}
+A_fq(x)=\int_G k_x(t)q(t)\,d\mu(t),\qquad
+ k_x(t)=\Delta(t)^{-1}f(xt^{-1})
+       =\overline{(L_{x^{-1}}f)^*(t)}.
+\tag{1}
+\end{equation*}
+In particular \(\|k_x\|_1=\|f\|_1\), because left translation, the modular star and complex conjugation all preserve the \(L^1\) norm. The exact earlier translation-continuity theorem implies that \(x\mapsto k_x\) is norm-continuous. Pairing with \(q\) proves continuity of \(A_fq\).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}44-\allowbreak{}50}
+\unituses{\ref{oa:ng-full-domain-modular-change-of-variables}, \ref{oa:ng-full-domain-translation-continuity}, \ref{oa:ng-modular-l1-banach-star-algebra}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{lemma}[Haar convolution smooths bounded weak-star families uniformly on compact sets]\label{oa:haar-smoothing-weak-star-compact-uniform}
+For \(f\in L^1(G)\), \(q\in L^\infty(G)\), define
+\[
+ A_fq(x)=\int_G f(y)q(y^{-1}x)\,d\mu(y).
+\]
+This is a well-defined bounded continuous function, independent of the representatives, with
+\(\|A_fq\|_\infty\le\|f\|_1\|q\|_\infty\).
+On each norm-bounded subset of \(L^\infty\), the map \(q\mapsto A_fq\) is continuous from the weak-star topology to uniform convergence on compact subsets of \(G\).
+\end{lemma}
+\begin{proof}
+Inversion and right translation preserve the full Haar domain and its null sets by the earlier modular substitution theorem. Thus, for each fixed \(x\), the integrand is measurable, and changing \(q\) on a null set changes it only on a null set. It is absolutely integrable with the asserted bound; changes in the representative of \(f\) also have no effect.
+
+Put \(t=y^{-1}x\), or \(y=xt^{-1}\). Left invariance and the inversion formula give
+\begin{equation*}
+A_fq(x)=\int_G k_x(t)q(t)\,d\mu(t),\qquad
+ k_x(t)=\Delta(t)^{-1}f(xt^{-1})
+       =\overline{(L_{x^{-1}}f)^*(t)}.
+\tag{1}
+\end{equation*}
+In particular \(\|k_x\|_1=\|f\|_1\), because left translation, the modular star and complex conjugation all preserve the \(L^1\) norm. The exact earlier translation-continuity theorem implies that \(x\mapsto k_x\) is norm-continuous. Pairing with \(q\) proves continuity of \(A_fq\).
+
+For compact \(K\subset G\), its continuous image \(\{k_x:x\in K\}\) is norm-compact in \(L^1\). Lemma 1.1 says that weak-star convergence of a bounded family is uniform on this set of tests. Equation (1) therefore gives uniform convergence of \(A_fq\) on \(K\). The neighbourhood proof in that lemma also gives the stated topological continuity directly. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}34-\allowbreak{}40}
+\unituses{\ref{oa:haar-smoothing-compact-test-kernel}, \ref{oa:bounded-dual-compact-test-uniformity}, \ref{oa:ng-full-domain-modular-change-of-variables}, \ref{oa:dcc-full-haar-l1-duality}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{lemma}[A common smoothing error near a normalized positive-type function]\label{oa:positive-type-common-smoothing-error}
+If \(u\in L^1(G)\), \(u\ge0\), \(\int u=1\), and \(\psi\in P_1(G)\), then
+\begin{equation*}
+\|A_u\psi-\psi\|_\infty
+       \le\sqrt{\,2\bigl(1-\operatorname{Re}\langle u,\psi\rangle\bigr)}.
+\tag{2}
+\end{equation*}
+For every \(\varphi\in P_1(G)\) and \(\eta>0\), one can choose such a \(u\) in \(C_c(G)\) so that this bound is less than \(\eta\) for all \(\psi\) in a weak-star neighbourhood of \(\varphi\) in \(P_1(G)\).
+\end{lemma}
+\begin{proof}
+The right difference inequality, with its two arguments \(y^{-1}x\) and \(x\), gives
+\[
+ |\psi(y^{-1}x)-\psi(x)|\le\sqrt{2(1-\operatorname{Re}\psi(y))}.
+\]
+Indeed their ordered product in that inequality is
+\(x(y^{-1}x)^{-1}=y\). Integrate with the nonnegative weight \(u\). The earlier Cauchy--Schwarz inequality, applied to \(\sqrt u\) and
+\(\sqrt{2u(1-\operatorname{Re}\psi)}\), yields (2), since \(\int u=1\). Both functions belong to \(L^2\), as \(|\psi|\le1\), and the bound is independent of \(x\).
+
+Choose \(\delta>0\) with \(2\sqrt\delta<\eta\). Continuity at \(e\) and \(\varphi(e)=1\) give a neighbourhood \(V\) where
+\(|1-\varphi(y)|<\delta\). The proved compact-cutoff and full-support construction supplies nonnegative \(u\in C_c(G)\) supported there with integral one. Thus
+\(1-\operatorname{Re}\langle u,\varphi\rangle<\delta\).
+The weak-star condition
+\(|\langle u,\psi-\varphi\rangle|<\delta\)
+implies \(1-\operatorname{Re}\langle u,\psi\rangle<2\delta\). Equation (2) is then bounded by \(2\sqrt\delta<\eta\), as required. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}57-\allowbreak{}63}
+\unituses{\ref{oa:positive-type-left-right-difference-bounds}, \ref{oa:ha-hilbert-positive-forms-null-quotient}, \ref{oa:scalar-l2-hilbert-completeness}, \ref{oa:ng-self-adjoint-two-sided-approximate-identity}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{lemma}[Compact convergence implies weak-star convergence on the positive-type unit ball]\label{oa:bounded-positive-type-compact-convergence-implies-weak-star}
+First consider compact convergence. Every member of \(P_1\) has uniform norm one. Given \(f\in L^1\) and \(\varepsilon>0\), choose a compact \(K\) such that
+\(\int_{G\setminus K}|f|<\varepsilon\). To justify this compact-tail step, the earlier \(C_c\) density theorem gives \(h\in C_c\) with \(\|f-h\|_1<\varepsilon\); take \(K=\operatorname{supp}h\). For \(\psi,\varphi\in P_1\),
+\begin{equation*}
+|\langle f,\psi-\varphi\rangle|
+ \le\|f\|_1\sup_K|\psi-\varphi|
+                         +2\int_{G\setminus K}|f|.
+\tag{3}
+\end{equation*}
+By first reducing the tail and then imposing a sufficiently small compact-uniform bound, this makes the pairing difference arbitrarily small. The same reasoning for each of finitely many tests gives a compact-convergence neighbourhood inside every weak-star neighbourhood. The zero test \(f=0\) needs no condition.
+
+Compact convergence still implies weak-star convergence on \(P_0\), by the same estimate (3), since all its functions have norm at most one. Thus this example proves that the weak-star topology on \(P_0(\mathbb R)\) is strictly coarser. \(\square\)
+\end{lemma}
+\begin{proof}
+First consider compact convergence. Every member of \(P_1\) has uniform norm one. Given \(f\in L^1\) and \(\varepsilon>0\), choose a compact \(K\) such that
+\(\int_{G\setminus K}|f|<\varepsilon\). To justify this compact-tail step, the earlier \(C_c\) density theorem gives \(h\in C_c\) with \(\|f-h\|_1<\varepsilon\); take \(K=\operatorname{supp}h\). For \(\psi,\varphi\in P_1\),
+\begin{equation*}
+|\langle f,\psi-\varphi\rangle|
+ \le\|f\|_1\sup_K|\psi-\varphi|
+                         +2\int_{G\setminus K}|f|.
+\tag{3}
+\end{equation*}
+By first reducing the tail and then imposing a sufficiently small compact-uniform bound, this makes the pairing difference arbitrarily small. The same reasoning for each of finitely many tests gives a compact-convergence neighbourhood inside every weak-star neighbourhood. The zero test \(f=0\) needs no condition.
+
+\textbf{Proof.} Fix \(f\in L^1\) and \(\varepsilon>0\). Choose a compact \(K\) with
+\(\int_{G\setminus K}|f|<\varepsilon/4\), using the \(C_c\) approximation proved in Theorem 2.1. Since \(|\varphi_d|,|\varphi|\le1\), the integral difference over the complement has modulus less than \(\varepsilon/2\). On \(K\), choose a sufficiently late index with
+\(\sup_K|\varphi_d-\varphi|<\varepsilon/(2(1+\|f\|_1))\).
+Its contribution is less than \(\varepsilon/2\). The total pairing difference is therefore less than \(\varepsilon\). This works for every \(f\), which is weak-star convergence. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}87-\allowbreak{}94; HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}300-\allowbreak{}300}
+\unituses{\ref{oa:ng-representatives-density-and-product-localization}, \ref{oa:bounded-integral-positive-continuous-representative}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{theorem}[Raikov topology theorem for normalized positive-type functions]\label{oa:raikov-normalized-positive-type-convergence}
+On \(P_1(G)\), the weak-star topology and the topology of uniform convergence on compact subsets of \(G\) coincide.
+\end{theorem}
+\begin{proof}
+First consider compact convergence. Every member of \(P_1\) has uniform norm one. Given \(f\in L^1\) and \(\varepsilon>0\), choose a compact \(K\) such that
+\(\int_{G\setminus K}|f|<\varepsilon\). To justify this compact-tail step, the earlier \(C_c\) density theorem gives \(h\in C_c\) with \(\|f-h\|_1<\varepsilon\); take \(K=\operatorname{supp}h\). For \(\psi,\varphi\in P_1\),
+\begin{equation*}
+|\langle f,\psi-\varphi\rangle|
+ \le\|f\|_1\sup_K|\psi-\varphi|
+                         +2\int_{G\setminus K}|f|.
+\tag{3}
+\end{equation*}
+By first reducing the tail and then imposing a sufficiently small compact-uniform bound, this makes the pairing difference arbitrarily small. The same reasoning for each of finitely many tests gives a compact-convergence neighbourhood inside every weak-star neighbourhood. The zero test \(f=0\) needs no condition.
+
+For the reverse inclusion, fix \(\varphi\in P_1\), a compact \(K\), and \(\varepsilon>0\). Lemma 1.3 supplies a normalized \(u\in C_c\) and a weak-star neighbourhood \(W_1\) of \(\varphi\) in \(P_1\) on which
+\(\|A_u\psi-\psi\|_\infty<\varepsilon/3\). This also holds for \(\varphi\). By Lemma 1.2 there is a weak-star neighbourhood \(W_2\) of \(\varphi\) in \(P_1\) on which
+\(\sup_K|A_u\psi-A_u\varphi|<\varepsilon/3\).
+For \(\psi\in W_1\cap W_2\),
+\[
+ \sup_K|\psi-\varphi|
+ \le\|\psi-A_u\psi\|_\infty
+     +\sup_K|A_u\psi-A_u\varphi|
+     +\|A_u\varphi-\varphi\|_\infty<\varepsilon.
+\]
+Thus every compact-convergence neighbourhood contains a weak-star neighbourhood. This proves equality of topologies, and therefore covers nets as well as sequences. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}85-\allowbreak{}85}
+\unituses{\ref{oa:bounded-positive-type-compact-convergence-implies-weak-star}, \ref{oa:haar-smoothing-weak-star-compact-uniform}, \ref{oa:positive-type-common-smoothing-error}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{lemma}[Every compact continuous convolution is a linear combination of positive-type functions]\label{oa:compact-convolutions-span-positive-type}
+Set
+\[
+ \mathcal S=\operatorname{span}_{\mathbb C}\big(C_c(G)\cap P(G)\big).
+\]
+Then \(f*\widetilde g\in\mathcal S\) for every \(f,g\in C_c(G)\), where
+\(\widetilde g(x)=\overline{g(x^{-1})}\). In particular every convolution of two \(C_c\) functions belongs to \(\mathcal S\).
+\end{lemma}
+\begin{proof}
+The map \((f,g)\mapsto f*\widetilde g\) is linear in \(f\) and conjugate linear in \(g\). Expanding its diagonal expressions gives
+\begin{equation*}
+f*\widetilde g
+  =\frac14\sum_{k=0}^3 i^k
+           (f+i^k g)*\widetilde{(f+i^k g)}.
+\tag{6}
+\end{equation*}
+Indeed the \(f*\widetilde g\) term has coefficient
+\(\frac14\sum_k i^k i^{-k}=1\), whereas the diagonal terms have coefficient \(\frac14\sum_k i^k=0\), and the \(g*\widetilde f\) term has coefficient \(\frac14\sum_k i^{2k}=0\). Each diagonal convolution belongs to \(P(G)\) by the autocorrelation proposition, and has compact support by the earlier \(C_c\) convolution theorem. Thus (6) proves the first assertion. Since \(\widetilde{\widetilde g}=g\) and inversion preserves \(C_c\), it also proves the assertion about general \(C_c\) convolutions.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}159-\allowbreak{}164}
+\unituses{\ref{oa:polarization-hermitian-diagonal-test}, \ref{oa:nonabelian-l2-autocorrelations-c0}, \ref{oa:ng-modular-l1-banach-star-algebra}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{lemma}[Uniform approximation with one compact support controls every finite Lp norm]\label{oa:common-compact-support-uniform-to-lp}
+Take the two-sided \(C_c\) approximate identity \(u_U\) from the earlier construction, and put \(s_U=h*u_U\). This belongs to \(\mathcal S\) by the preceding paragraph, and tends uniformly to \(h\) by the proved \(C_0\) approximation assertion. Fix a compact neighbourhood \(V\) of \(e\). On a tail, \(\operatorname{supp}u_U\subseteq V\), so
+\[
+ \operatorname{supp}s_U\subseteq
+             (\operatorname{supp}h)V=:K.
+\]
+This set is compact and contains \(\operatorname{supp}h\). Consequently
+\begin{equation*}
+\|s_U-h\|_p\le\mu(K)^{1/p}\|s_U-h\|_\infty\longrightarrow0.
+\tag{7}
+\end{equation*}
+If \(h=0\), take \(s_U=0\) directly.
+\end{lemma}
+\begin{proof}
+Take the two-sided \(C_c\) approximate identity \(u_U\) from the earlier construction, and put \(s_U=h*u_U\). This belongs to \(\mathcal S\) by the preceding paragraph, and tends uniformly to \(h\) by the proved \(C_0\) approximation assertion. Fix a compact neighbourhood \(V\) of \(e\). On a tail, \(\operatorname{supp}u_U\subseteq V\), so
+\[
+ \operatorname{supp}s_U\subseteq
+             (\operatorname{supp}h)V=:K.
+\]
+This set is compact and contains \(\operatorname{supp}h\). Consequently
+\begin{equation*}
+\|s_U-h\|_p\le\mu(K)^{1/p}\|s_U-h\|_\infty\longrightarrow0.
+\tag{7}
+\end{equation*}
+If \(h=0\), take \(s_U=0\) directly.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}177-\allowbreak{}186}
+\unituses{\ref{oa:ng-modular-l1-banach-star-algebra}, \ref{oa:ng-self-adjoint-two-sided-approximate-identity}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{proposition}[Compactly supported positive-type functions span a dense subspace]\label{oa:compact-positive-type-span-dense}
+Set
+\[
+ \mathcal S=\operatorname{span}_{\mathbb C}\big(C_c(G)\cap P(G)\big).
+\]
+Then \(f*\widetilde g\in\mathcal S\) for every \(f,g\in C_c(G)\), where
+\(\widetilde g(x)=\overline{g(x^{-1})}\). In particular every convolution of two \(C_c\) functions belongs to \(\mathcal S\).
+
+For every \(h\in C_c(G)\), there is a net \(s_U\in\mathcal S\) converging uniformly to \(h\), with the supports of \(h\) and all sufficiently late \(s_U\) in a single compact set. Hence \(\mathcal S\) is dense for the usual inductive limit topology of \(C_c(G)\), for its uniform norm, and in \(L^p(G)\) for every \(1\le p<\infty\).
+\end{proposition}
+\begin{proof}
+The map \((f,g)\mapsto f*\widetilde g\) is linear in \(f\) and conjugate linear in \(g\). Expanding its diagonal expressions gives
+\begin{equation*}
+f*\widetilde g
+  =\frac14\sum_{k=0}^3 i^k
+           (f+i^k g)*\widetilde{(f+i^k g)}.
+\tag{6}
+\end{equation*}
+Indeed the \(f*\widetilde g\) term has coefficient
+\(\frac14\sum_k i^k i^{-k}=1\), whereas the diagonal terms have coefficient \(\frac14\sum_k i^k=0\), and the \(g*\widetilde f\) term has coefficient \(\frac14\sum_k i^{2k}=0\). Each diagonal convolution belongs to \(P(G)\) by the autocorrelation proposition, and has compact support by the earlier \(C_c\) convolution theorem. Thus (6) proves the first assertion. Since \(\widetilde{\widetilde g}=g\) and inversion preserves \(C_c\), it also proves the assertion about general \(C_c\) convolutions.
+
+Take the two-sided \(C_c\) approximate identity \(u_U\) from the earlier construction, and put \(s_U=h*u_U\). This belongs to \(\mathcal S\) by the preceding paragraph, and tends uniformly to \(h\) by the proved \(C_0\) approximation assertion. Fix a compact neighbourhood \(V\) of \(e\). On a tail, \(\operatorname{supp}u_U\subseteq V\), so
+\[
+ \operatorname{supp}s_U\subseteq
+             (\operatorname{supp}h)V=:K.
+\]
+This set is compact and contains \(\operatorname{supp}h\). Consequently
+\begin{equation*}
+\|s_U-h\|_p\le\mu(K)^{1/p}\|s_U-h\|_\infty\longrightarrow0.
+\tag{7}
+\end{equation*}
+If \(h=0\), take \(s_U=0\) directly.
+
+For clarity about the inductive limit assertion, for each compact \(K\) let \(C_K\) be the continuous functions supported there, with their uniform norm. Use the seminorm definition of the locally convex inductive limit topology on \(C_c\): it is generated by all seminorms \(p\) whose restrictions to every \(C_K\) are norm-continuous. Such continuity means \(p(f)\le c_K\|f\|_\infty\) on \(C_K\) for some finite \(c_K\): scale a norm ball on which \(p<1\). Conversely this bound gives continuity of the restriction. The generating seminorm balls and their finite intersections are convex neighbourhoods; the triangle inequality gives continuous addition, and
+\[
+ p(\lambda f-\lambda_0 f_0)
+ \le|\lambda|p(f-f_0)+|\lambda-\lambda_0|p(f_0)
+\]
+gives continuous scalar multiplication. Each inclusion \(C_K\to C_c\) is continuous by the restriction bounds. The common-support convergence just proved therefore gives \(p(s_U-h)\to0\) for every defining seminorm. This proves the claimed inductive limit density.
+
+Uniform density follows already from the construction. For \(L^p\), first approximate an arbitrary member by \(h\in C_c\) using Lemma 3.0, then approximate \(h\) by (7); the triangle inequality completes the proof. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}159-\allowbreak{}166}
+\unituses{\ref{oa:compact-convolutions-span-positive-type}, \ref{oa:common-compact-support-uniform-to-lp}, \ref{oa:compact-support-inductive-topology-seminorms}, \ref{oa:full-haar-finite-p-compact-continuous-density}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{theorem}[Irreducible continuous unitary representations separate group elements]\label{oa:gelfand-raikov-irreducible-separation}
+For \(x\ne y\) in \(G\), there is a strongly continuous irreducible unitary representation \(\pi\) such that \(\pi(x)\ne\pi(y)\).
+\end{theorem}
+\begin{proof}
+The earlier compact-cutoff lemma supplies an \(h\in C_c(G)\) with \(h(x)=1\), \(h(y)=0\): choose a relatively compact neighbourhood of \(x\) avoiding \(y\), then a cutoff equal to one at \(x\) and supported in that neighbourhood. By Proposition 3.1, choose \(s\in\mathcal S\) with \(\|s-h\|_\infty<1/4\). Then
+\(|s(x)-s(y)|>1/2\).
+In a finite expression \(s=\sum_j c_j\psi_j\), with \(\psi_j\in C_c\cap P\), at least one \(\psi_j\) must satisfy \(\psi_j(x)\ne\psi_j(y)\). Call it \(\psi\). It is nonzero, and the earlier norm-at-identity theorem gives \(\psi(e)>0\). Normalize \(\varphi=\psi/\psi(e)\in P_1\).
+
+The earlier extreme-point density theorem gives a net of finite convex combinations of \(\operatorname{Ext}P_1\) converging weak-star to \(\varphi\). Each combination belongs to \(P_1\), so Theorem 2.1 upgrades this convergence to uniform convergence on compact sets, in particular on \(\{x,y\}\). Since \(\varphi(x)\ne\varphi(y)\), some such combination has different values at \(x,y\). At least one extreme function \(\omega\) in that finite combination therefore has \(\omega(x)\ne\omega(y)\). By the earlier extreme-point characterization, its cyclic GNS representation \(\pi_\omega\) is irreducible. If \(\pi_\omega(x)=\pi_\omega(y)\), its coefficient at the cyclic vector would have equal values at those points, a contradiction. This representation proves the theorem. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}202-\allowbreak{}202}
+\unitcredit{I. M. Gelfand, D. A. Raikov, \emph{{\fontencoding{T2A}\selectfont Неприводимые унитарные представления локально бикомпактных групп} [Irreducible unitary representations of locally bicompact groups]} (1943); Theorem7, p315; positive-function completeness in Theorem6, pp314–315; Rec. Math. [Mat. Sbornik] N.S.13(55), nos.2–3 (1943),301–316; https:\allowbreak{}/\allowbreak{}/\allowbreak{}www.\allowbreak{}mathnet.\allowbreak{}ru/\allowbreak{}php/\allowbreak{}getFT.\allowbreak{}phtml?jrnid=sm\&paperid=6181\&what=fullt\&option\_\allowbreak{}lang=rus}
+\unituses{\ref{oa:compact-cutoff-component-navigation}, \ref{oa:compact-positive-type-span-dense}, \ref{oa:bounded-integral-positive-continuous-representative}, \ref{oa:compact-positive-type-ball-extreme-boundary}, \ref{oa:raikov-normalized-positive-type-convergence}, \ref{oa:extreme-positive-type-irreducible-gns}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{exercise}[The compact-to-weak-star implication for normalized nets]\label{oa:compact-to-weak-star-exercise-navigation}
+Give the implication for a net \(\varphi_d\to\varphi\) in \(P_1\), assuming uniform convergence on every compact set.
+\end{exercise}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}307-\allowbreak{}307}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{exercise}[Polarization with the fixed nonabelian convolution order]\label{oa:convolution-polarization-sign-navigation}
+Verify (6), including its complex coefficients, for an arbitrary nonabelian group.
+\end{exercise}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}317-\allowbreak{}317}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. Left Haar integration uses the full completed locally determined domain; neither sigma-finiteness nor countability, separability, abelianness or unimodularity is assumed. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Hilbert inner products are linear in the first variable. P(G) consists of continuous positive-type functions. P1(G) imposes phi(e)=1, and P0(G) imposes phi(e)<=1. Bounded Haar classes are evaluated only through their unique continuous representatives. Weak-star topology uses bilinear L1 pairings. All convergence statements permit nets.\end{standing}
+\begin{exercise}[A locally compact group with only one-dimensional irreducibles is abelian]\label{oa:one-dimensional-irreducibles-characterize-abelian}
+Show that if every strongly continuous irreducible unitary representation of a locally compact group is one-dimensional, the group is abelian.
+\end{exercise}
+\begin{proof}
+For \(x,y\in G\), form the commutator \(c=xyx^{-1}y^{-1}\). In any one-dimensional representation \(\pi\), its scalar values commute, so
+\[
+ \pi(c)=\pi(x)\pi(y)\pi(x)^{-1}\pi(y)^{-1}=1=\pi(e).
+\]
+Under the assumption this holds for every irreducible representation. Theorem 4.1 then forces \(c=e\); otherwise some irreducible representation would distinguish them. Multiplying \(xyx^{-1}y^{-1}=e\) by \(y\) and then by \(x\) gives \(xy=yx\). Since \(x,y\) were arbitrary, \(G\) is abelian. The converse is already proved by Schur's lemma for abelian groups, so this is a characterization. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}351-\allowbreak{}351}
+\unituses{\ref{oa:gelfand-raikov-irreducible-separation}, \ref{oa:ha-hilbert-general-unitary-schur-commutant}}\end{unitnotes}
+
 \section{Products and shears}
 \begin{standing}G is a locally compact Hausdorff group. μ is a nonzero left-invariant Borel measure, finite on compact sets, outer regular on every Borel set, and inner regular on open sets. Δ:G→(0,∞) is the continuous homomorphism normalized by μ(Ex)=Δ(x)μ(E); thus ∫f(tx)dμ(t)=Δ(x)\textasciicircum{}(-\allowbreak{}1)∫f(t)dμ(t).\allowbreak{} No σ-compactness, second countability, global σ-finiteness, or unimodularity is imposed unless a component says so. For component finite-\allowbreak{}product-\allowbreak{}measures:\allowbreak{} π=μ hat-times μ is the outer-regular Radon product on G×G. For component finite-\allowbreak{}product-\allowbreak{}measures:\allowbreak{} For the finite-family clause, each G\_j is locally compact Hausdorff with a nonzero left Haar measure μ\_j; each μ\_j is finite on compact sets, outer regular on Borel sets, and inner regular on open sets, and n is finite. For component shears-\allowbreak{}and-\allowbreak{}tensor-\allowbreak{}operators:\allowbreak{} π=μ hat-times μ is the Radon measure on the full Borel sigma-algebra of G×G. For component shears-\allowbreak{}and-\allowbreak{}tensor-\allowbreak{}operators:\allowbreak{} a:G→G is continuous; no homomorphism hypothesis on a is imposed.\end{standing}
 \begin{proposition}[Finite product Haar measures and continuous shear unitaries]\label{oa:haar-products-and-continuous-shears}
@@ -3547,6 +4105,219 @@ Keep \(G\) and its left Haar measure \(\mu\), and let \(\pi=\mu\hat\times\mu\) o
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}593-\allowbreak{}597}
 \unituses{\ref{oa:radon-integrated-compact-slices}, \ref{oa:compact-function-iterated-radon-integrals}, \ref{oa:haar-source-bundle-9}, \ref{oa:haar-invariance-through-integration-and-inversion}, \ref{oa:modular-integral-right-translation}, \ref{oa:radon-homeomorphic-pushforward}, \ref{oa:positive-cc-functional-radon-representation}, \ref{oa:radon-l2-tensor-product-unitary}, \ref{oa:hilbert-tensor-product-construction}, \ref{oa:gram-preserving-bilinear-tensor-extension}}\end{unitnotes}
 
+\section{Quotient haar integration}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is a closed subgroup, Q=G/H has the quotient topology, q:G to Q is the open quotient map, and Gamma is the compact-\allowbreak{}convergence dual of G. No countability, metrizability or sigma-finiteness is assumed. Annihilators use characters equal to1. Bidual identification is evaluation J. Fourier transforms use the negative sign. Haar measures on groups and subgroups use the full completed locally determined domains. A literal coset integral for an L1 class is asserted only for the representatives specified in the quotient-\allowbreak{}integration theorem. Pointwise functions and almost-everywhere classes are not conflated.\end{standing}
+\begin{theorem}[The unique quotient Haar measure for Cc Weil integration]\label{oa:weil-formula-on-compact-continuous-functions}
+There is a unique Haar measure \(dz\) on \(Q\) such that
+\begin{equation*}
+\int_G f(x)\,dx=\int_Q Pf(z)\,dz
+       =\int_Q\int_H f(x+h)\,dh\,dz,\qquad z=q(x),
+\tag{10}
+\end{equation*}
+for every \(f\in C_c(G)\).
+\end{theorem}
+\begin{proof}
+Choose initially any Haar measure \(dz_0\) on the LCA quotient. Lemma 3.1 makes
+\(I(f)=\int_Q Pf\,dz_0\) a positive linear functional on \(C_c(G)\). It is nonzero: for nonzero \(f\ge0\), the proof of that lemma gives \(Pf>0\) at some point, hence on an open set of positive quotient Haar measure. It is invariant under translations, because
+\[
+ P(L_a f)(z)=Pf(z-q(a)).
+\]
+HA-LCA-07, Lemma 1.0 proves that every such invariant, nonzero, positive functional is integration against a Haar measure on the full domain. Haar uniqueness therefore gives \(I(f)=c\int_G f\,dx\) for \(c>0\). Set \(dz=c^{-1}dz_0\). This proves (10). Since \(P\) maps onto \(C_c(Q)\), (10) determines integration of every \(C_c(Q)\) function and hence the Haar measure uniquely, by the general Haar reading, Lemma 3.2.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}167-\allowbreak{}173}
+\unituses{\ref{oa:positive-compact-lifts-for-coset-averaging}, \ref{oa:invariant-positive-cc-functional-full-haar}, \ref{oa:ng-complete-locally-determined-haar-domain}, \ref{oa:ng-haar-uniqueness-full-domain}, \ref{oa:ng-inner-regular-measure-uniqueness-and-weights}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is a closed subgroup, Q=G/H has the quotient topology, q:G to Q is the open quotient map, and Gamma is the compact-\allowbreak{}convergence dual of G. No countability, metrizability or sigma-finiteness is assumed. Annihilators use characters equal to1. Bidual identification is evaluation J. Fourier transforms use the negative sign. Haar measures on groups and subgroups use the full completed locally determined domains. A literal coset integral for an L1 class is asserted only for the representatives specified in the quotient-\allowbreak{}integration theorem. Pointwise functions and almost-everywhere classes are not conflated.\end{standing}
+\begin{lemma}[Coset measures of open sets are lower semicontinuous and satisfy Weil integration]\label{oa:open-set-coset-measure-lower-semicontinuity}
+We next justify slicing beyond continuous functions. For a coset \(z=q(x)\) and a Borel set \(E\subseteq G\), put
+\[
+ \nu_z(E)=dh\{h\in H:x+h\in E\}.
+\]
+The value is independent of the representative \(x\). Translation identifies this measure with \(dh\) on the closed coset \(x+H\), with zero mass outside that coset. In particular it is finite on compact sets and inner regular by compact sets: pull a Borel set back to \(H\), approximate there by compact sets, and translate those sets into \(G\).
+
+For an open \(O\subseteq G\), let
+\(\mathcal V_O=\{g\in C_c(G):0\le g\le1_O\}\).
+Compact inner approximation on the coset and the cutoff lemma give
+\begin{equation*}
+\nu_z(O)=\sup_{g\in\mathcal V_O}Pg(z).
+\tag{12}
+\end{equation*}
+Indeed a compact part of \(O\cap(x+H)\) can be assigned value one by a continuous cutoff supported in \(O\). The family \(\mathcal V_O\) is directed under pointwise maximum, so its images under the positive operator \(P\) are directed. Lemma 3.2 and (10) give
+\begin{equation*}
+\int_Q\nu_z(O)\,dz
+ =\sup_{g\in\mathcal V_O}\int_Q Pg\,dz
+ =\sup_{g\in\mathcal V_O}\int_Gg\,dx=dx(O).
+\tag{13}
+\end{equation*}
+The last equality again follows by compact inner approximation and cutoffs. Equation (12) also shows that \(z\mapsto\nu_z(O)\) is lower semicontinuous.
+\end{lemma}
+\begin{proof}
+We next justify slicing beyond continuous functions. For a coset \(z=q(x)\) and a Borel set \(E\subseteq G\), put
+\[
+ \nu_z(E)=dh\{h\in H:x+h\in E\}.
+\]
+The value is independent of the representative \(x\). Translation identifies this measure with \(dh\) on the closed coset \(x+H\), with zero mass outside that coset. In particular it is finite on compact sets and inner regular by compact sets: pull a Borel set back to \(H\), approximate there by compact sets, and translate those sets into \(G\).
+
+For an open \(O\subseteq G\), let
+\(\mathcal V_O=\{g\in C_c(G):0\le g\le1_O\}\).
+Compact inner approximation on the coset and the cutoff lemma give
+\begin{equation*}
+\nu_z(O)=\sup_{g\in\mathcal V_O}Pg(z).
+\tag{12}
+\end{equation*}
+Indeed a compact part of \(O\cap(x+H)\) can be assigned value one by a continuous cutoff supported in \(O\). The family \(\mathcal V_O\) is directed under pointwise maximum, so its images under the positive operator \(P\) are directed. Lemma 3.2 and (10) give
+\begin{equation*}
+\int_Q\nu_z(O)\,dz
+ =\sup_{g\in\mathcal V_O}\int_Q Pg\,dz
+ =\sup_{g\in\mathcal V_O}\int_Gg\,dx=dx(O).
+\tag{13}
+\end{equation*}
+The last equality again follows by compact inner approximation and cutoffs. Equation (12) also shows that \(z\mapsto\nu_z(O)\) is lower semicontinuous.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}190-\allowbreak{}210}
+\unituses{\ref{oa:weil-formula-on-compact-continuous-functions}, \ref{oa:positive-compact-lifts-for-coset-averaging}, \ref{oa:directed-continuous-integral-supremum}, \ref{oa:compact-cutoff-component-navigation}, \ref{oa:ng-complete-locally-determined-haar-domain}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is a closed subgroup, Q=G/H has the quotient topology, q:G to Q is the open quotient map, and Gamma is the compact-\allowbreak{}convergence dual of G. No countability, metrizability or sigma-finiteness is assumed. Annihilators use characters equal to1. Bidual identification is evaluation J. Fourier transforms use the negative sign. Haar measures on groups and subgroups use the full completed locally determined domains. A literal coset integral for an L1 class is asserted only for the representatives specified in the quotient-\allowbreak{}integration theorem. Pointwise functions and almost-everywhere classes are not conflated.\end{standing}
+\begin{lemma}[Completed measurable subsets of a relatively compact open set admit coset slicing]\label{oa:local-completed-haar-coset-slicing}
+Fix a relatively compact open \(U\subseteq G\). Then \(dx(U)<\infty\) and each \(\nu_z(U)<\infty\). Among Borel subsets \(E\) of \(U\), the conditions
+\begin{equation*}
+z\mapsto\nu_z(E)\text{ is measurable},\qquad
+ \int_Q\nu_z(E)\,dz=dx(E)
+\tag{14}
+\end{equation*}
+hold for \(E=U\), for relative open sets by (13), for complements within \(U\) by subtraction from the finite value \(\nu_z(U)\), and for disjoint countable unions by monotone convergence. Thus they form a Dynkin class containing the intersection-closed family of relative open sets. The proved integration reading, Lemma 4.1, gives (14) for every Borel subset of \(U\).
+
+If \(N\subseteq U\) is Borel and \(dx(N)=0\), (14) makes \(\nu_z(N)=0\) outside a quotient null set. Every subset of \(N\) is then measurable with zero measure on those cosets, by completeness of Haar measure on \(H\). This proves (14), with arbitrary values assigned on that quotient null set, for every completed-measurable subset of \(U\). The full Haar domain on relatively compact sets is exactly this ordinary local completion, by the general Haar reading, Theorem 3.1.
+\end{lemma}
+\begin{proof}
+Fix a relatively compact open \(U\subseteq G\). Then \(dx(U)<\infty\) and each \(\nu_z(U)<\infty\). Among Borel subsets \(E\) of \(U\), the conditions
+\begin{equation*}
+z\mapsto\nu_z(E)\text{ is measurable},\qquad
+ \int_Q\nu_z(E)\,dz=dx(E)
+\tag{14}
+\end{equation*}
+hold for \(E=U\), for relative open sets by (13), for complements within \(U\) by subtraction from the finite value \(\nu_z(U)\), and for disjoint countable unions by monotone convergence. Thus they form a Dynkin class containing the intersection-closed family of relative open sets. The proved integration reading, Lemma 4.1, gives (14) for every Borel subset of \(U\).
+
+If \(N\subseteq U\) is Borel and \(dx(N)=0\), (14) makes \(\nu_z(N)=0\) outside a quotient null set. Every subset of \(N\) is then measurable with zero measure on those cosets, by completeness of Haar measure on \(H\). This proves (14), with arbitrary values assigned on that quotient null set, for every completed-measurable subset of \(U\). The full Haar domain on relatively compact sets is exactly this ordinary local completion, by the general Haar reading, Theorem 3.1.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}212-\allowbreak{}220}
+\unituses{\ref{oa:open-set-coset-measure-lower-semicontinuity}, \ref{oa:pi-lambda-measurable-generation}, \ref{oa:ha-nonnegative-construction-mct-navigation}, \ref{oa:nonnegative-zero-integral-criterion}, \ref{oa:ng-complete-locally-determined-haar-domain}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is a closed subgroup, Q=G/H has the quotient topology, q:G to Q is the open quotient map, and Gamma is the compact-\allowbreak{}convergence dual of G. No countability, metrizability or sigma-finiteness is assumed. Annihilators use characters equal to1. Bidual identification is evaluation J. Fourier transforms use the negative sign. Haar measures on groups and subgroups use the full completed locally determined domains. A literal coset integral for an L1 class is asserted only for the representatives specified in the quotient-\allowbreak{}integration theorem. Pointwise functions and almost-everywhere classes are not conflated.\end{standing}
+\begin{lemma}[Countable localization extends coset slicing to completed measurable functions]\label{oa:sigma-compact-supported-completed-haar-slicing}
+A sigma-compact subset of \(G\) is covered by countably many relatively compact open sets: cover each compact part by finitely many such neighbourhoods. Partition their union into disjoint Borel pieces, each contained in one of these open sets. Applying (14) on the pieces and using monotone convergence proves the set formula for all completed-measurable sets contained in their union. Positive simple approximation and monotone convergence then give the integral formula for every nonnegative measurable function zero outside that union. Applying the formula to \(|f_0|\) and to the positive and negative real and imaginary parts gives (10) for every integrable such \(f_0\). In particular its absolute coset integrals are finite outside a quotient null set. This construction also proves measurability of the integral, using one countable union of exceptional null sets.
+
+Every \(L^1(G)\) class has a Borel representative zero outside an open sigma-compact subgroup, by the general Haar reading, Lemma 5.1. For two such representatives \(f_0,g_0\), their supports lie in a union of two sigma-compact sets, so the preceding result applied to \(|f_0-g_0|\) proves
+\begin{equation*}
+\int_Q\int_H|f_0(x+h)-g_0(x+h)|\,dh\,dz
+       =\|f_0-g_0\|_1.
+\tag{15}
+\end{equation*}
+Consequently coset integration gives a well-defined contraction on classes; the same formula proves linearity, positivity and (11). Its uniqueness follows from \(C_c\)-density in \(L^1(G)\), also proved in that reading. If \(G\) is sigma-compact, the countable-cover argument covers all of \(G\), including every measurable representative and its null modifications. \(\square\)
+\end{lemma}
+\begin{proof}
+A sigma-compact subset of \(G\) is covered by countably many relatively compact open sets: cover each compact part by finitely many such neighbourhoods. Partition their union into disjoint Borel pieces, each contained in one of these open sets. Applying (14) on the pieces and using monotone convergence proves the set formula for all completed-measurable sets contained in their union. Positive simple approximation and monotone convergence then give the integral formula for every nonnegative measurable function zero outside that union. Applying the formula to \(|f_0|\) and to the positive and negative real and imaginary parts gives (10) for every integrable such \(f_0\). In particular its absolute coset integrals are finite outside a quotient null set. This construction also proves measurability of the integral, using one countable union of exceptional null sets.
+
+Every \(L^1(G)\) class has a Borel representative zero outside an open sigma-compact subgroup, by the general Haar reading, Lemma 5.1. For two such representatives \(f_0,g_0\), their supports lie in a union of two sigma-compact sets, so the preceding result applied to \(|f_0-g_0|\) proves
+\begin{equation*}
+\int_Q\int_H|f_0(x+h)-g_0(x+h)|\,dh\,dz
+       =\|f_0-g_0\|_1.
+\tag{15}
+\end{equation*}
+Consequently coset integration gives a well-defined contraction on classes; the same formula proves linearity, positivity and (11). Its uniqueness follows from \(C_c\)-density in \(L^1(G)\), also proved in that reading. If \(G\) is sigma-compact, the countable-cover argument covers all of \(G\), including every measurable representative and its null modifications. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}222-\allowbreak{}230}
+\unituses{\ref{oa:local-completed-haar-coset-slicing}, \ref{oa:ha-nonnegative-construction-mct-navigation}, \ref{oa:ha-complex-integral-norm-navigation}, \ref{oa:nonnegative-zero-integral-criterion}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is a closed subgroup, Q=G/H has the quotient topology, q:G to Q is the open quotient map, and Gamma is the compact-\allowbreak{}convergence dual of G. No countability, metrizability or sigma-finiteness is assumed. Annihilators use characters equal to1. Bidual identification is evaluation J. Fourier transforms use the negative sign. Haar measures on groups and subgroups use the full completed locally determined domains. A literal coset integral for an L1 class is asserted only for the representatives specified in the quotient-\allowbreak{}integration theorem. Pointwise functions and almost-everywhere classes are not conflated.\end{standing}
+\begin{theorem}[Weil quotient integration with its precise full-domain L1 representatives]\label{oa:full-domain-weil-quotient-integration}
+There is a unique Haar measure \(dz\) on \(Q\) such that
+\begin{equation*}
+\int_G f(x)\,dx=\int_Q Pf(z)\,dz
+       =\int_Q\int_H f(x+h)\,dh\,dz,\qquad z=q(x),
+\tag{10}
+\end{equation*}
+for every \(f\in C_c(G)\).
+
+For arbitrary \(G\), \(P\) extends uniquely to a positive contraction
+\begin{equation*}
+P_1:L^1(G)\longrightarrow L^1(Q),\qquad
+ \int_Q P_1[f]\,dz=\int_G f\,dx.
+\tag{11}
+\end{equation*}
+Every \(L^1\) class has a Borel representative \(f_0\) which is zero outside an open sigma-compact subgroup. For any such representative, the coset integral in (8) exists absolutely for almost every coset, is measurable there, and represents \(P_1[f]\). Any two such representatives give the same result almost everywhere. If \(G\) is sigma-compact, this assertion holds for every representative measurable on its completed Haar domain.
+\end{theorem}
+\begin{proof}
+Choose initially any Haar measure \(dz_0\) on the LCA quotient. Lemma 3.1 makes
+\(I(f)=\int_Q Pf\,dz_0\) a positive linear functional on \(C_c(G)\). It is nonzero: for nonzero \(f\ge0\), the proof of that lemma gives \(Pf>0\) at some point, hence on an open set of positive quotient Haar measure. It is invariant under translations, because
+\[
+ P(L_a f)(z)=Pf(z-q(a)).
+\]
+HA-LCA-07, Lemma 1.0 proves that every such invariant, nonzero, positive functional is integration against a Haar measure on the full domain. Haar uniqueness therefore gives \(I(f)=c\int_G f\,dx\) for \(c>0\). Set \(dz=c^{-1}dz_0\). This proves (10). Since \(P\) maps onto \(C_c(Q)\), (10) determines integration of every \(C_c(Q)\) function and hence the Haar measure uniquely, by the general Haar reading, Lemma 3.2.
+
+We next justify slicing beyond continuous functions. For a coset \(z=q(x)\) and a Borel set \(E\subseteq G\), put
+\[
+ \nu_z(E)=dh\{h\in H:x+h\in E\}.
+\]
+The value is independent of the representative \(x\). Translation identifies this measure with \(dh\) on the closed coset \(x+H\), with zero mass outside that coset. In particular it is finite on compact sets and inner regular by compact sets: pull a Borel set back to \(H\), approximate there by compact sets, and translate those sets into \(G\).
+
+For an open \(O\subseteq G\), let
+\(\mathcal V_O=\{g\in C_c(G):0\le g\le1_O\}\).
+Compact inner approximation on the coset and the cutoff lemma give
+\begin{equation*}
+\nu_z(O)=\sup_{g\in\mathcal V_O}Pg(z).
+\tag{12}
+\end{equation*}
+Indeed a compact part of \(O\cap(x+H)\) can be assigned value one by a continuous cutoff supported in \(O\). The family \(\mathcal V_O\) is directed under pointwise maximum, so its images under the positive operator \(P\) are directed. Lemma 3.2 and (10) give
+\begin{equation*}
+\int_Q\nu_z(O)\,dz
+ =\sup_{g\in\mathcal V_O}\int_Q Pg\,dz
+ =\sup_{g\in\mathcal V_O}\int_Gg\,dx=dx(O).
+\tag{13}
+\end{equation*}
+The last equality again follows by compact inner approximation and cutoffs. Equation (12) also shows that \(z\mapsto\nu_z(O)\) is lower semicontinuous.
+
+Fix a relatively compact open \(U\subseteq G\). Then \(dx(U)<\infty\) and each \(\nu_z(U)<\infty\). Among Borel subsets \(E\) of \(U\), the conditions
+\begin{equation*}
+z\mapsto\nu_z(E)\text{ is measurable},\qquad
+ \int_Q\nu_z(E)\,dz=dx(E)
+\tag{14}
+\end{equation*}
+hold for \(E=U\), for relative open sets by (13), for complements within \(U\) by subtraction from the finite value \(\nu_z(U)\), and for disjoint countable unions by monotone convergence. Thus they form a Dynkin class containing the intersection-closed family of relative open sets. The proved integration reading, Lemma 4.1, gives (14) for every Borel subset of \(U\).
+
+If \(N\subseteq U\) is Borel and \(dx(N)=0\), (14) makes \(\nu_z(N)=0\) outside a quotient null set. Every subset of \(N\) is then measurable with zero measure on those cosets, by completeness of Haar measure on \(H\). This proves (14), with arbitrary values assigned on that quotient null set, for every completed-measurable subset of \(U\). The full Haar domain on relatively compact sets is exactly this ordinary local completion, by the general Haar reading, Theorem 3.1.
+
+A sigma-compact subset of \(G\) is covered by countably many relatively compact open sets: cover each compact part by finitely many such neighbourhoods. Partition their union into disjoint Borel pieces, each contained in one of these open sets. Applying (14) on the pieces and using monotone convergence proves the set formula for all completed-measurable sets contained in their union. Positive simple approximation and monotone convergence then give the integral formula for every nonnegative measurable function zero outside that union. Applying the formula to \(|f_0|\) and to the positive and negative real and imaginary parts gives (10) for every integrable such \(f_0\). In particular its absolute coset integrals are finite outside a quotient null set. This construction also proves measurability of the integral, using one countable union of exceptional null sets.
+
+Every \(L^1(G)\) class has a Borel representative zero outside an open sigma-compact subgroup, by the general Haar reading, Lemma 5.1. For two such representatives \(f_0,g_0\), their supports lie in a union of two sigma-compact sets, so the preceding result applied to \(|f_0-g_0|\) proves
+\begin{equation*}
+\int_Q\int_H|f_0(x+h)-g_0(x+h)|\,dh\,dz
+       =\|f_0-g_0\|_1.
+\tag{15}
+\end{equation*}
+Consequently coset integration gives a well-defined contraction on classes; the same formula proves linearity, positivity and (11). Its uniqueness follows from \(C_c\)-density in \(L^1(G)\), also proved in that reading. If \(G\) is sigma-compact, the countable-cover argument covers all of \(G\), including every measurable representative and its null modifications. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}167-\allowbreak{}181}
+\unituses{\ref{oa:weil-formula-on-compact-continuous-functions}, \ref{oa:open-set-coset-measure-lower-semicontinuity}, \ref{oa:local-completed-haar-coset-slicing}, \ref{oa:sigma-compact-supported-completed-haar-slicing}, \ref{oa:ng-sigma-compact-borel-representatives}, \ref{oa:ng-representatives-density-and-product-localization}, \ref{oa:ha-complex-integral-norm-navigation}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is a closed subgroup, Q=G/H has the quotient topology, q:G to Q is the open quotient map, and Gamma is the compact-\allowbreak{}convergence dual of G. No countability, metrizability or sigma-finiteness is assumed. Annihilators use characters equal to1. Bidual identification is evaluation J. Fourier transforms use the negative sign. Haar measures on groups and subgroups use the full completed locally determined domains. A literal coset integral for an L1 class is asserted only for the representatives specified in the quotient-\allowbreak{}integration theorem. Pointwise functions and almost-everywhere classes are not conflated.\end{standing}
+\begin{example}[A full-Haar null diagonal has nonzero integrals on every quotient fiber]\label{oa:full-haar-null-diagonal-slicing-counterexample}
+With the full Haar domains, the final assertion of Theorem 4.1 cannot be extended to arbitrary representatives when \(G\) is not sigma-compact.
+\end{example}
+\begin{proof}
+Give the first copy of \(\mathbb R\) the discrete topology and put
+\[
+ G=\mathbb R_d\times\mathbb R,\qquad
+ H=\mathbb R_d\times\{0\},\qquad Q=\mathbb R.
+\]
+Use counting measure on \(H\) and Lebesgue measure on each open component \(\{t\}\times\mathbb R\) of \(G\). The full Haar measure of \(G\) is their sum, as in the general Haar reading, Theorem 3.1. Compact sets meet only finitely many components: project to the discrete first factor and use compactness. Thus the formula on \(C_c(G)\) is a finite sum of Lebesgue integrals, and (10) makes the quotient measure precisely Lebesgue measure.
+
+The diagonal \(N=\{(t,t):t\in\mathbb R\}\) is closed: its intersection with each open component is a closed singleton, so its complement is open. Each component section has Lebesgue measure zero, hence \(dx(N)=0\). Therefore \(1_N\) and zero represent the same \(L^1(G)\) class. But for every \(y\in Q\),
+\begin{equation*}
+\int_H1_N((0,y)+h)\,dh
+       =\sum_{t\in\mathbb R}1_N(t,y)=1.
+\tag{16}
+\end{equation*}
+This cannot represent \(P_1[0]=0\). The diagonal is not contained in any open sigma-compact subgroup, since its projection to \(\mathbb R_d\) is uncountable whereas a countable union of compact sets has countable such projection. Theorem 4.1 applies to zero as the permitted representative of this class. This example proves why arbitrary full-domain null changes cannot be used for slicing. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}233-\allowbreak{}233}
+\unituses{\ref{oa:ng-complete-locally-determined-haar-domain}, \ref{oa:full-domain-weil-quotient-integration}, \ref{oa:positive-compact-lifts-for-coset-averaging}}\end{unitnotes}
+
 \section{Regular unitary representations}
 \begin{standing}G is an arbitrary locally compact Hausdorff group with left Haar measure; R\_g f(t)=f(tg). L2 is taken with its usual Haar Hilbert-space structure. Continuity is topological strong operator continuity, with no sequence or countability reduction. The modular convention is ||R\_g ξ||2=Δ(g)\textasciicircum{}(-\allowbreak{}1/\allowbreak{}2)||ξ||2.\allowbreak{}\end{standing}
 \begin{exercise}[Commuting strongly continuous left and right regular representations]\label{oa:commuting-strongly-continuous-regular-representations}
@@ -3557,6 +4328,57 @@ Show that \(\lambda(g)=L_g\) and \(\rho(g)=\Delta(g)^{1/2}R_g\) are unitary repr
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}920-\allowbreak{}920}
 \unituses{\ref{oa:haar-invariance-through-integration-and-inversion}, \ref{oa:modular-homomorphism-algebra}, \ref{oa:modular-integral-right-translation}, \ref{oa:modular-function-continuity}, \ref{oa:finite-p-translation-continuity}}\end{unitnotes}
+
+\section{Topological group foundations}
+\begin{standing}P is a Hausdorff topological group and H is a subgroup.\end{standing}
+\begin{lemma}[The closure of a subgroup is a subgroup]\label{oa:closure-of-topological-subgroup}
+Continuity of multiplication and inversion implies that \(\overline H\) is a subgroup: neighbourhoods of \(ab^{-1}\), for \(a,b\in\overline H\), contain products \(AB^{-1}\) of neighbourhoods of \(a,b\), which meet \(H\). By (2), \(H\) contains a relative open identity neighbourhood in \(\overline H\), so its translates show that it is open there. Every other coset is open too, making \(H\) closed in \(\overline H\). Its density then forces \(H=\overline H\). \(\square\)
+\end{lemma}
+\begin{proof}
+Continuity of multiplication and inversion implies that \(\overline H\) is a subgroup: neighbourhoods of \(ab^{-1}\), for \(a,b\in\overline H\), contain products \(AB^{-1}\) of neighbourhoods of \(a,b\), which meet \(H\). By (2), \(H\) contains a relative open identity neighbourhood in \(\overline H\), so its translates show that it is open there. Every other coset is open too, making \(H\) closed in \(\overline H\). Its density then forces \(H=\overline H\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}46-\allowbreak{}46}\end{unitnotes}
+\begin{standing}P is a Hausdorff topological group and H is a subgroup with locally compact subspace topology.\end{standing}
+\begin{lemma}[A locally compact subgroup of a Hausdorff topological group is closed]\label{oa:locally-compact-subgroup-is-closed}
+If a subgroup \(H\) of a Hausdorff topological group \(P\) is locally compact in the relative topology, then \(H\) is closed in \(P\).
+\end{lemma}
+\begin{proof}
+Let \(K\) be a compact identity neighbourhood in \(H\), and choose an ambient open identity neighbourhood \(V\) with \(V\cap H\subseteq K\). The set \(K\) is compact in \(P\) and therefore closed there: a point outside a compact set can be separated from each of its points, and finitely many of those separations give an open neighbourhood disjoint from the compact set. If \(z\in\overline H\cap V\), each neighbourhood of \(z\), after intersection with the open set \(V\), meets \(H\cap V\). Hence \(z\in\overline{H\cap V}\subseteq K\). Thus
+\begin{equation*}
+\overline H\cap V\subseteq H.
+\tag{2}
+\end{equation*}
+Continuity of multiplication and inversion implies that \(\overline H\) is a subgroup: neighbourhoods of \(ab^{-1}\), for \(a,b\in\overline H\), contain products \(AB^{-1}\) of neighbourhoods of \(a,b\), which meet \(H\). By (2), \(H\) contains a relative open identity neighbourhood in \(\overline H\), so its translates show that it is open there. Every other coset is open too, making \(H\) closed in \(\overline H\). Its density then forces \(H=\overline H\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}39-\allowbreak{}39}
+\unituses{\ref{oa:hausdorff-compact-separation}, \ref{oa:closure-of-topological-subgroup}}
+\unitalso{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}327-\allowbreak{}327; HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}bohr-\allowbreak{}compactification.\allowbreak{}md:\allowbreak{}61-\allowbreak{}61}\end{unitnotes}
+\begin{standing}G is locally compact Hausdorff abelian and H is a closed subgroup with the subspace topology.\end{standing}
+\begin{lemma}[A closed subgroup of an LCA group is locally compact]\label{oa:closed-subgroup-inherits-local-compactness}
+Let \(G\) be an arbitrary locally compact Hausdorff abelian group, \(H\) a closed subgroup, \(Q=G/H\), and \(q:G\to Q\) the quotient map. Put \(\Gamma=\widehat G\). The quotient is LCA and \(q\) is open by HA-LCA-09, Lemma 6.0. The subgroup \(H\) is LCA: intersect a compact identity neighbourhood of \(G\) with the closed set \(H\). We use Pontryagin evaluation to identify every LCA group with its bidual, as proved in HA-LCA-09, Theorem 2.1. Fourier transforms have negative sign.
+\end{lemma}
+\begin{proof}
+Let \(G\) be an arbitrary locally compact Hausdorff abelian group, \(H\) a closed subgroup, \(Q=G/H\), and \(q:G\to Q\) the quotient map. Put \(\Gamma=\widehat G\). The quotient is LCA and \(q\) is open by HA-LCA-09, Lemma 6.0. The subgroup \(H\) is LCA: intersect a compact identity neighbourhood of \(G\) with the closed set \(H\). We use Pontryagin evaluation to identify every LCA group with its bidual, as proved in HA-LCA-09, Theorem 2.1. Fourier transforms have negative sign.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}5-\allowbreak{}5}
+\unituses{\ref{oa:hausdorff-compact-separation}}\end{unitnotes}
+
+\section{Topological group quotients}
+\begin{standing}H is a locally compact Hausdorff abelian group and K is a closed subgroup. The quotient carries its quotient topology.\end{standing}
+\begin{exercise}[Closed-subgroup quotients are locally compact and their characters descend]\label{oa:closed-lca-quotient-and-character-descent}
+If \(K\) is a closed subgroup of an LCA group \(H\), the quotient \(H/K\), with its quotient topology, is LCA. The map \(q:H\to H/K\) is open. A continuous character on \(H\) trivial on \(K\) descends to a unique continuous character on \(H/K\).
+\end{exercise}
+\begin{proof}
+For every open \(U\subseteq H\),
+\(q^{-1}(q(U))=U+K=\bigcup_{k\in K}(U+k)\) is open. The quotient-topology definition therefore says that \(q(U)\) is open. If \(q(a)\ne q(b)\), then \(a-b\notin K\). Since \(K\) is closed, group continuity gives an identity neighbourhood \(W\) with
+\(a-b+W-W\subseteq H\setminus K\).
+The open sets \(q(a+W)\) and \(q(b+W)\) are disjoint, since an intersection would put \(a-b+w_1-w_2\) in \(K\). They separate the two quotient points, proving the Hausdorff property.
+
+The product map \(q\times q\) is an open surjection: images of open rectangles are open rectangles, and every product-open set is a union of rectangles. An open surjection is a quotient map, since if its full inverse image of a set is open, that set is the open image of its inverse image. The quotient addition is continuous because its composite with \(q\times q\) is the continuous map \((a,b)\mapsto q(a+b)\); the quotient property turns continuity of that composite into continuity of addition. Inversion is continuous by the same argument with \(q\). The group is abelian.
+
+Choose a compact identity neighbourhood \(C\subseteq H\). Its image \(q(C)\) is compact and contains the open identity neighbourhood \(q(\operatorname{int}C)\). Translates give local compactness everywhere. Finally a character \(\chi\) trivial on \(K\) has the unique factor \(\bar\chi(q(h))=\chi(h)\), well-defined by the kernel condition. It is a homomorphism; for open \(O\subseteq\mathbb T\), \(q^{-1}(\bar\chi^{-1}(O))=\chi^{-1}(O)\) is open. The quotient topology proves continuity. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}304-\allowbreak{}304}\end{unitnotes}
 
 \section{Topological groups and quotients}
 \begin{standing}G is a topological group; the Hausdorff property is not assumed. H is a subgroup; closedness is required for the Hausdorff quotient conclusion, normality for the quotient-group conclusion, and local compactness of G only for compact neighbourhoods in G/H. A and B are compact only in the product-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}sets assertion; U is open in the translation assertion.\end{standing}
@@ -3621,6 +4443,29 @@ Let \(C\) be a compact neighbourhood of \(e\) and \(U=C\cap C^{-1}\), a compact 
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}297-\allowbreak{}297}
 \unituses{\ref{oa:open-closed-sigma-compact-subgroup}}\end{unitnotes}
+
+\section{Torus lattices}
+\begin{standing}Only a finite-dimensional real normed vector space and a discrete additive subgroup are assumed; compactness is required solely for the full-span conclusion.\end{standing}
+\begin{lemma}[Discrete subgroups of finite-dimensional real vector spaces are lattices in their span]\label{oa:rt6-discrete-vector-subgroup-lattice}
+Here is a direct lattice proof. In the real span \(W\) of the closed discrete subgroup \(\Lambda\), a bounded set meets \(\Lambda\) finitely. If \(\Lambda\neq\{0\}\), choose a nonzero element \(\lambda_1\) of shortest length. Then \(\Lambda\cap\mathbb R\lambda_1=\mathbb Z\lambda_1\): subtract an integer multiple to leave a shorter remainder on that line. Orthogonally project to \(\lambda_1^\perp\). The projected subgroup is discrete. Otherwise it would contain distinct nonzero points tending to zero; lift them to \(\Lambda\), and subtract multiples of \(\lambda_1\) so their parallel coordinates lie in \([0,1]\lambda_1\). These distinct lifts lie in a bounded set, a contradiction. A discrete subgroup of a vector space is closed, since sufficiently close elements have difference in an identity neighbourhood containing no nonzero subgroup point.
+
+Induct on \(\dim W\) for the projected subgroup, whose real span has dimension one less. Lift its integer basis to \(\lambda_2,\ldots,\lambda_s\in\Lambda\). Every element of \(\Lambda\) differs from an integer combination of these lifts by an element of \(\mathbb Z\lambda_1\). Independence of the projected basis and then of \(\lambda_1\) proves that these vectors are also real-linearly independent. The trivial subgroup supplies the induction base. Thus \(\Lambda=\sum_{j=1}^s\mathbb Z\lambda_j\), with \(s=\dim W\). If \(W\neq\mathfrak t\), the continuous surjection
+\[
+\mathfrak t/\Lambda\longrightarrow\mathfrak t/W
+\]
+would map a compact space onto a nonzero real vector space. Hence \(s=r\). Sending a lattice basis to the standard basis gives \(\mathbb R^r/\mathbb Z^r\).
+\end{lemma}
+\begin{proof}
+Here is a direct lattice proof. In the real span \(W\) of the closed discrete subgroup \(\Lambda\), a bounded set meets \(\Lambda\) finitely. If \(\Lambda\neq\{0\}\), choose a nonzero element \(\lambda_1\) of shortest length. Then \(\Lambda\cap\mathbb R\lambda_1=\mathbb Z\lambda_1\): subtract an integer multiple to leave a shorter remainder on that line. Orthogonally project to \(\lambda_1^\perp\). The projected subgroup is discrete. Otherwise it would contain distinct nonzero points tending to zero; lift them to \(\Lambda\), and subtract multiples of \(\lambda_1\) so their parallel coordinates lie in \([0,1]\lambda_1\). These distinct lifts lie in a bounded set, a contradiction. A discrete subgroup of a vector space is closed, since sufficiently close elements have difference in an identity neighbourhood containing no nonzero subgroup point.
+
+Induct on \(\dim W\) for the projected subgroup, whose real span has dimension one less. Lift its integer basis to \(\lambda_2,\ldots,\lambda_s\in\Lambda\). Every element of \(\Lambda\) differs from an integer combination of these lifts by an element of \(\mathbb Z\lambda_1\). Independence of the projected basis and then of \(\lambda_1\) proves that these vectors are also real-linearly independent. The trivial subgroup supplies the induction base. Thus \(\Lambda=\sum_{j=1}^s\mathbb Z\lambda_j\), with \(s=\dim W\). If \(W\neq\mathfrak t\), the continuous surjection
+\[
+\mathfrak t/\Lambda\longrightarrow\mathfrak t/W
+\]
+would map a compact space onto a nonzero real vector space. Hence \(s=r\). Sending a lattice basis to the standard basis gives \(\mathbb R^r/\mathbb Z^r\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}06.\allowbreak{}md:\allowbreak{}25-\allowbreak{}31}
+\unituses{\texttt{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions\textasciitilde{}DG-\allowbreak{}FND\textasciitilde{}src\textasciitilde{}local-\allowbreak{}tools-\allowbreak{}for-\allowbreak{}bundles-\allowbreak{}and-\allowbreak{}transport\#\allowbreak{}2}}\end{unitnotes}
 
 \section{Translations and haar integrals}
 \begin{standing}G is a locally compact Hausdorff topological group: multiplication and inversion are continuous. C\_c(G) denotes complex continuous functions with compact support; C\_c\textasciicircum{}+(G) denotes the nonzero nonnegative members.\end{standing}
