@@ -228,3 +228,93 @@ This interval adds the complete subgroup/quotient lesson, almost-periodic and LC
 The bounded van Kampen1935 Lemma6 repair is now proved using compact tail intersections rather than invalid subsequence extraction. The original dual topology agrees with compact-open topology under the stated normal form. Wider structural and original-priority gates remain open. Idempotent-probability history distinguishes Kawada–Ito1940 compact-separable scope, Rudin1959 compact-support reduction and Pym1962 general locally compact scope; Kelley1958 remains unread. External papers, scans, extracts and unchanged attachments are excluded.
 
 The06:13:11UTC hourly review, recorded06:14:38, found138 original unread-to-read transitions and95 recovered additions against05:13, with no regressions. Consecutive no-movement reviews remain zero. No hourly review is due at this checkpoint gate. The next hourly review and checkpoint are both07:13:11UTC (08:13:11CET). This entry records readiness, not a successful-save receipt.
+
+
+### Checkpoint08 saved successfully
+
+Success receipt recorded at 2026-11-28T06:28:43.171916+00:00. The scheduled archive has 2,762 members and 10,967,780 bytes, SHA256 d9e428643bb3c6c549f24d23c226ec9327bf6a30ac2c1a8f2c26ee6ffddefcf4. Its native file identity is libfile_e8dacb0c23f08191a6004fdb7a67482a. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_08_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T07:13:11Z; next progress review: 2026-11-28T07:13:11Z.
+
+
+### 2026-11-28 08:13 Europe/Berlin — checkpoint09 ready
+
+Readiness recorded at 2026-11-28T07:02:57.448243+00:00, for the scheduled07:13:11UTC gate. Canonical writers are frozen. Structural validation accounts for all20,494 original records: 1,629 original records read, 834 recovered rows, 2,463 reviewed rows, 2,009 rows without a duplicate alias, 454 aliases, 7,477 reviewed relations and 4,723 valid source cuts. The selected dependency graph has 0 cyclic components. These are organization counts and structural checks; full proof certificates, completed chapters and completed parts remain zero.
+
+This interval completes source-read organization of all20 Poisson originals, with27 recovered components, exact duplicate choices, adelic test-space estimates, heat differentiation and sampling bounds. The theta numerical example has an exact-rational certificate. Original sampling passages distinguish J.M.Whittaker1927 real L2 cardinal interpolation from Shannon1949 and from the stronger modern quantitative formulation. Earlier and full-scope priority remain open.
+
+Further sealed batches cover the full totally disconnected/profinite/solenoid lesson, the exact Lebesgue-number provider, compact Weyl-group arguments and the bounded local vector-valued integration/tensor material. Root-system companion comparisons have their own exact reading scope. Nonunital lifting, local Radon completion, Hilbert-valued completeness, tensor norms and Rademacher nonseparability retain their actual hypotheses and targeted post-exposure check types. No new whole-proof certificate is claimed.
+
+The hourly review is due at the same07:13:11UTC gate and must run before the archive is packaged. Its actual dated inventory and movement decision will be appended then; readiness does not claim that review occurred early. External papers, scans, extracts, unchanged attachments and earlier checkpoint ZIPs are excluded. The next hourly review is08:13:11UTC (09:13:11CET), and the next checkpoint is07:58:11UTC (08:58:11CET). This entry records readiness, not a successful-save receipt.
+
+### 2026-11-28 08:13 Europe/Berlin — hourly progress review
+
+Compared with the06:13 UTC dated inventory, 105 original records changed from unread to source-read and proposed. The baseline was 1524 reviewed original records; the current validated count is 1629. Recovered rows increased from 717 to 834. No original row regressed. Each changed key is retained in audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261128T071311Z.tsv.
+
+The aggregate contains 2463 reviewed rows, 2009 homes and 454 aliases. Every open part, chapter and unit is listed in audit/PROGRESS_OPEN_ROWS_20261128T071311Z.tsv with its status and strongest recorded gate. Structural validation passes for 21328 accountable rows and 4723 exact cuts; the selected proof graph has 0 cyclic components. These statements do not certify mathematical completion.
+
+Part I organization, whole-proof checking with dependencies, original credit and the full gap census remain open. Full certificates, completed parts and completed chapters remain zero. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is09:13:11 CET and the next checkpoint is08:58:11 CET.
+
+
+### Checkpoint09 saved successfully
+
+Success receipt recorded at 2026-11-28T07:13:51.567269+00:00. The scheduled archive has 3,010 members and 11,735,481 bytes, SHA256 1ecee180e221a6b600b5984592f1f0996c7886498c40b6d414131c5b5be0b936. Its native file identity is libfile_14df606260e48191ad58f7cacc63f29b. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_09_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T07:58:11Z; next progress review: 2026-11-28T08:13:11Z.
+
+
+### 2026-11-28 08:58 Europe/Berlin — checkpoint10 ready
+
+Readiness recorded at 2026-11-28T07:51:38.025886+00:00 for the scheduled07:58:11UTC gate. Canonical writers are frozen. The current assembly has 1,718 read original records, 923 recovered rows, 2,641 reviewed rows, 2,171 rows without an alias, 470 aliases and 8,131 reviewed relations. Validation checks 5,073 source cuts and preserves all20,494 original records. The selected proof graph has 0 cyclic components. These are organization and structural counts; completed chapters, parts and full recursive proof certificates remain zero.
+
+The interval adds the full Wiener lesson, bounded Tauberian Sections0–4, the complete remaining root-system texts and Weyl-integration/Euclidean-measure continuation, weak-sequence/convex-hull organization, and the full LCA spectral-representation source. The missed spectral Exercise8.3 is recovered. Stable proof homes are preserved for Plancherel cyclicity and weighted finite-Radon regularity while clearer complete native proofs are selected. The latter underwent a separate bounded scope/provider review.
+
+Historical evidence now includes the verified1915 sinc-formula antecedent with precise scope tests, and qualified Grothendieck1952/1955 formulations with the1966 inspected printing disclosed. The Euclidean standing-assumption contamination in vector integration was repaired. The weak-hull zero-functional strict estimate and the Tauberian measurable-substitution provider gap are recorded at their actual proof-fragment scope. No broader theorem is declared false from those local findings. The weak11 double-annihilator home proposal remains pending after this save.
+
+No hourly review is due at this checkpoint gate. The next review is08:13:11UTC (09:13:11CET), using the07:13:11 dated inventory; the no-progress counter remains0 from the last review. The next checkpoint is08:43:11UTC (09:43:11CET). Earlier archives, unchanged attached sources, external scans, papers and extraction text are excluded. This is readiness only; the actual successful-save receipt is recorded separately.
+
+
+### Checkpoint10 saved successfully
+
+Success receipt recorded at 2026-11-28T07:58:47.892350+00:00. The scheduled archive has 3,286 members and 12,515,148 bytes, SHA256 bf3ffd43eae65385c26c0337e5f287943a085c2e5b575911cb325003196fb567. Its native file identity is libfile_243988faf7c08191b3e052192c6ff0d3. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_10_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T08:43:11Z; next progress review: 2026-11-28T08:13:11Z.
+
+### 2026-11-28 09:13 Europe/Berlin — hourly progress review
+
+Compared with the07:13 UTC dated inventory, 105 original records changed from unread to source-read and proposed. The baseline was 1629 reviewed original records; the current validated count is 1734. Recovered rows increased from 834 to 927. No original row regressed. Each changed key is retained in audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261128T081311Z.tsv.
+
+The aggregate contains 2661 reviewed rows, 2190 homes and 471 aliases. Every open part, chapter and unit is listed in audit/PROGRESS_OPEN_ROWS_20261128T081311Z.tsv with its status and strongest recorded gate. Structural validation passes for 21421 accountable rows and 5104 exact cuts; the selected proof graph has 0 cyclic components. These statements do not certify mathematical completion.
+
+Part I organization, whole-proof checking with dependencies, original credit and the full gap census remain open. Full certificates, completed parts and completed chapters remain zero. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is10:13:11 CET and the next checkpoint is09:43:11 CET.
+
+
+### 2026-11-28 09:43 Europe/Berlin — checkpoint11 ready
+
+Readiness recorded at 2026-11-28T08:41:00.962479+00:00 for the scheduled08:43:11UTC gate. Canonical tables are frozen. The validated assembly has 1,788 source-read originals, 1,008 recovered rows, 2,796 reviewed rows, 2,323 rows without an alias, 473 aliases and 8,628 reviewed relations. All20,494 original keys are retained. The validator checks 5,357 cuts; the selected graph has 0 cyclic components. These are organization and structural counts. Full proof certificates, completed chapters and completed parts remain0.
+
+The interval adds the complete Banach-holomorphy companion, analytic strips sections2–8, the remaining complete Tauberian/synthesis source, full unitary-character and integral character-lattice sources, and compact-separation/Borel-regularity foundations. Existing stable homes are preserved for double annihilators and Nelson while clearer exact-scope proofs are selected. BH3 now refers to the actual spectral/positive-generator components instead of the original AE theorem bundle. The independent analytic-strip review repaired the noninjective square-root cutoff and exact Hilbert-provider numbering.
+
+Original Nelson1959 Lemma5.1 and its complete583–585 proof were visually checked, with closed versus derived nonclosed scope retained. The historical Malliavin order-two imaginary-part convention failure is a proof-fragment caveat, while the attached real-part argument is valid. Schwartz1948 remains an original-source access gate. The point-mass translation example identifies a nonsingularity requirement for a later L-infinity application; the independent compact separation lemma remains valid. Raw sources, scans, page payloads and source extractions stay outside the archive.
+
+The08:13:11UTC review was recorded at08:14:35UTC after recovery from a context transition; the scheduled and actual times are both retained. Its105 original row-status changes and93 recovered rows give no-progress count0. No hourly review is due at this checkpoint gate. The next review is09:13:11UTC (10:13:11CET) against the08:13 dated inventory. The next checkpoint is09:28:11UTC (10:28:11CET). Private preparations for Banach functional calculus, highest weights and Borel/Radon decomposition do not count as serialized original-row movement. This entry records readiness only; actual creation and saving have separate receipts.
+
+
+### Checkpoint11 saved successfully
+
+Success receipt recorded at 2026-11-28T08:43:33.552476+00:00. The scheduled archive has 3,612 members and 13,394,878 bytes, SHA256 03c548d1b08459ffd734424be1693307710c6af4f69b9f9d78b52c6aeaf768ba. Its native file identity is libfile_3cb3ee759aec8191ae5818415d0a36d7. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_11_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T09:28:11Z; next progress review: 2026-11-28T09:13:11Z.
+
+### 2026-11-28 10:13 Europe/Berlin — hourly progress review
+
+Compared with the08:13 UTC dated inventory, 104 original records changed from unread to source-read and proposed. The baseline was 1734 reviewed original records; the current validated count is 1838. Recovered rows increased from 927 to 1077. No original row regressed. Each changed key is retained in audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261128T091311Z.tsv.
+
+The aggregate contains 2915 reviewed rows, 2438 homes and 477 aliases. Every open part, chapter and unit is listed in audit/PROGRESS_OPEN_ROWS_20261128T091311Z.tsv with its status and strongest recorded gate. Structural validation passes for 21571 accountable rows and 5577 exact cuts; the selected proof graph has 0 cyclic components. These statements do not certify mathematical completion.
+
+Part I organization, whole-proof checking with dependencies, original credit and the full gap census remain open. Full certificates, completed parts and completed chapters remain zero. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is11:13:11 CET and the next checkpoint is10:28:11 CET.
+
+
+### 2026-11-28 10:28 Europe/Berlin — checkpoint12 ready
+
+Readiness recorded at 2026-11-28T09:24:06.181646+00:00 for the scheduled09:28:11UTC gate. Canonical tables are frozen. The validated assembly has 1,851 source-read originals, 1,095 recovered rows, 2,946 reviewed rows, 2,469 rows without an alias, 477 aliases and 9,075 reviewed relations. All20,494 original keys remain accounted for. The validator checks 5,636 source cuts; the selected graph has 0 cyclic components. These are organization and structural counts, not mathematical completion. Full certificates, completed chapters and completed parts remain0.
+
+The interval organizes the full analytic-kernel and elementary exponential sources, the first scalar/bounded-power strip providers, Banach holomorphic functional calculus, compact highest-weight preliminaries, an exact enveloping-algebra universal property, Radon parts, support/carrier facts and the club-filter ordinal example. The last has a precise wording correction: the complement of a bounded set contains a closed unbounded tail; it need not itself be closed. Its null-singleton probability has a measure atom, so it is not mislabeled atomless. Neighboring unorganized source clauses retain their exposure state.
+
+Exact Cauchy prerequisites now select the attached exponential group/derivative/kernel and the separately normalized inverse-tangent integral. The saved prospective outline is unchanged, and the added reciprocal-integral bridge is dated after source exposure. The absent scalar-boundary source is replaced by explicit proved consequences of the available Cauchy results. The native bounded-transform strip proof remains selected, with the separately reviewed spectral-band route retained as an alternative. Dense-range positivity and actual power domains remain explicit.
+
+Eight Rieffel–Van Daele1977 credits distinguish the exact scalar strip lemma, the modular operator-method antecedents and the broader derived modern formulations. The relevant original printed pages were read and visually checked; no whole-paper read or unwarranted sole priority is claimed. Raw attached sources, original PDFs/scans and source text extractions are excluded from the archive. Authored proofs, exact commands/outputs, hashes, page receipts and citations are retained.
+
+The09:13:11UTC hourly review was recorded at09:13:20UTC. It compares the08:13 inventory and records104 original unread-to-source-read changes,150 recovered rows and no regressions, leaving the no-progress counter at0. Private work is not counted as canonical original-row movement. The next hourly review and checkpoint both fall at10:13:11UTC (11:13:11CET). The next review must compare against the09:13 dated open-row inventory. This entry records readiness only; actual archive creation and saving have separate receipts.

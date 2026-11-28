@@ -1638,6 +1638,22 @@ Take \(X=(\mathbb R^2,\|\cdot\|_\infty)\). Write a functional as
 The upper bound follows from the triangle inequality on the unit square. For equality choose \(x=\operatorname{sgn}(a)\) and \(y=\operatorname{sgn}(b)\), allowing either coordinate to be zero if its coefficient is zero. Thus the dual ball is the diamond with vertices \((1,0),(0,1),(-1,0),(0,-1)\). The separate tests on the two coordinate vectors give only the square \(|a|\leq1,|b|\leq1\). The point \((1,1)\) passes those two tests but has functional norm \(2\), since \(f_{1,1}(1,1)=2\). The full Alaoglu construction imposes bounds at every vector and the linearity equations, not just separate bounds at two selected vectors.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}second-\allowbreak{}adjoint.\allowbreak{}md:\allowbreak{}352-\allowbreak{}357}\end{unitnotes}
+\begin{standing}E is real or complex normed, without completeness; radius r is finite and nonnegative.\end{standing}
+\begin{lemma}[Weak-star compactness of finite-radius dual balls]\label{oa:ws-alaoglu-finite-balls-navigation}
+For any normed space \(E\), its dual closed unit ball is compact for \(\sigma(E^*,E)\). Every dual ball of finite radius is compact in that topology as well.
+\end{lemma}
+\begin{proof}
+Put \(D_x=\{z\in\mathbb F:|z|\leq\|x\|\}\) for \(x\in E\). Each disk is compact. The product compactness theorem makes \(P=\prod_{x\in E}D_x\) compact in its product topology. Inside it, impose all the closed equations
+
+\[
+a_{x+y}=a_x+a_y,\qquad a_{\lambda x}=\lambda a_x
+\quad(x,y\in E,\ \lambda\in\mathbb F).
+\]
+
+Their common solution set is closed and therefore compact. Its points are exactly the linear functions \(f(x)=a_x\) with \(|f(x)|\leq\|x\|\), hence exactly \(B_{E^*}\). The restricted product topology is convergence on each \(x\), which is the weak-star topology in the statement. Scaling gives any positive finite radius; the radius-zero ball is a singleton. Completeness of \(E\) is not needed. Applying this with \(E=X^*\) gives precisely the bidual compactness used in Theorem 2.1. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}43-\allowbreak{}43}
+\unituses{\ref{oa:banach-alaoglu-dual-ball-compactness}}\end{unitnotes}
 
 \section{Ultrafilters, products and compactness}
 \begin{standing}Filters are proper: they do not contain the empty set. The ambient set theory includes the axiom of choice.\end{standing}
@@ -1737,6 +1753,27 @@ For the last statement, apply this to the convex hull of \(\{x_n:n\ge1\}\). The 
 \unitcredit{Stanisław Mazur, \emph{Über konvexe Mengen in linearen normierten Räumen} (1933); Studia Mathematica 4 (1933), 70–84. DOI: 10.\allowbreak{}4064/\allowbreak{}sm-\allowbreak{}4-\allowbreak{}1-\allowbreak{}70-\allowbreak{}84}
 \unituses{\ref{oa:locally-convex-separation-and-extension}}
 \unitalso{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}93-\allowbreak{}93}\end{unitnotes}
+\begin{standing}Real or complex normed spaces; the linear subspace need not be closed or complete.\end{standing}
+\begin{lemma}[Norming, convex closures and relative weak topologies]\label{oa:ws-norming-and-weak-closure-navigation}
+Every bounded linear functional on a subspace of a real or complex normed space extends to the whole space with the same norm. Consequently
+
+\[
+\|x\|=\sup_{f\in B_{X^*}}|f(x)|,
+\]
+
+the map \(J\) is isometric, every norm-closed convex set is weakly closed, and a convex set has the same norm and weak closures. The relative weak topology on a linear subspace is its own weak topology.
+\end{lemma}
+\begin{proof}
+For a real functional \(g\) of norm \(c\), apply the cited algebraic Hahn--Banach argument to the sublinear function \(p(x)=c\|x\|\). The resulting extension \(G\) satisfies \(G(x)\leq c\|x\|\) and, on applying this to \(-x\), \(|G(x)|\leq c\|x\|\). Its norm equals that of its restriction.
+
+For a complex functional \(g\), first extend \(\operatorname{Re}g\) as a real functional \(G\) with this same bound. Define \(f(x)=G(x)-iG(ix)\). Real linearity gives \(f(ix)=if(x)\), so \(f\) is complex linear; on the original subspace this formula equals \(g\). Given \(x\), choose a scalar \(\lambda\) of modulus one with \(\lambda f(x)=|f(x)|\). Then \(|f(x)|=G(\lambda x)\leq c\|x\|\). Thus it is a norm-preserving extension.
+
+For nonzero \(x\), the functional on its scalar span taking \(x\) to \(\|x\|\) has norm one. Extending it proves the displayed norm equality; the opposite inequality follows from the definition of the dual norm. The same equality proves that \(J\) is isometric.
+
+If \(x\) is outside a norm-closed convex set \(C\), strict separation of the compact singleton \(\{x\}\) from \(C\) supplies a real continuous linear functional separating them. In the complex case it is the real part of a complex functional, by the formula just used. This gives a weak neighborhood of \(x\) disjoint from \(C\), so \(C\) is weakly closed. Empty sets cause no exception. The norm closure of a convex set is convex and therefore weakly closed; together with the fact that the weak topology is weaker than the norm topology, this gives equality of the two closures. Finally, every subspace functional extends, and every restriction of a whole-space functional is continuous on the subspace. Their tests therefore define the same relative weak topology. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}15-\allowbreak{}21}
+\unituses{\ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:mazur-weak-and-norm-convex-closures}, \ref{oa:weak-topology-on-subspace-agrees}}\end{unitnotes}
 \begin{standing}The scalar field is R or C. All vector spaces and linear maps use that field unless specified otherwise. Locally convex topologies are vector topologies described by continuous seminorms; Hausdorffness is not added. Convexity uses real coefficients.\end{standing}
 \begin{theorem}[Convex closures for compatible locally convex topologies]\label{oa:compatible-locally-convex-topologies-convex-closures}
 Let \((X,\tau)\) be a locally convex space with continuous dual \(X^*\). A convex set \(C\subseteq X\) has the same closure for \(\tau\) and for \(\sigma(X,X^*)\). Consequently, two locally convex topologies on \(X\) with the same continuous linear functionals have the same closed convex sets.
@@ -1754,21 +1791,12 @@ Let \(E\) be a normed space.
 2. For a subspace \(N\subseteq E^*\), the weak* closure of \(N\) is \((N_\perp)^\perp\).
 \end{theorem}
 \begin{proof}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  The set \((L^\perp)_\perp\) is norm closed and contains \(L\). If \(x\notin\overline L\), the previous lesson, Corollary 2.3(3), gives \(\varphi\in L^\perp\) with \(\varphi(x)\ne0\), so \(x\notin(L^\perp)_\perp\).
-\item
-  The set \((N_\perp)^\perp\) is weak* closed and contains \(N\). Let \(\psi\) lie outside the weak* closure \(\overline N\), a weak* closed subspace. The weak* topology is locally convex. By the previous lesson, Corollary 6.4(2), there is a weak* continuous functional \(F\) with \(\operatorname{Re}F(\psi)>t\ge\operatorname{Re}F(\overline N)\) for some \(t\).
-\end{enumerate}
+For the first equality in (1), replace \(M\) by its closure. On \(E/M\) define \(\|x+M\|=\inf_{m\in M}\|x-m\|\). Translation by an element of \(M\) leaves the infimum unchanged; homogeneity follows by rescaling \(M\), and the triangle inequality follows by adding two approximating elements of \(M\). If this infimum is zero, closedness gives \(x\in M\). Thus it is a norm, and if \(x\notin M\) then \(\|x+M\|>0\). The functional taking \(z(x+M)\) to \(z\) is bounded on that one-dimensional subspace. Extend it and compose with the contractive quotient map. It annihilates \(M\) but not \(x\).
 
-Since \(\overline N\) is a subspace, \(F\) vanishes on it: if \(F(\varphi)\neq0\) for some \(\varphi\in\overline N\), suitable multiples \(s\varphi\) would make \(\operatorname{Re}F(s\varphi)\) as large as we like. So \(t\ge0\) and \(\operatorname{Re}F(\psi)>0\).
-
-By Corollary 1.3, \(F=j(x)\) for some \(x\in E\). Then \(x\in N_\perp\) and \(\psi(x)\ne0\), so \(\psi\notin(N_\perp)^\perp\). \(\square\)
+For the second equality, assume \(J\) is weak-star closed and \(\ell_0\notin J\). A basic neighbourhood disjoint from \(J\) tests finitely many \(x_1,\ldots,x_m\in E\). Let \(T\ell=(\ell(x_1),\ldots,\ell(x_m))\). The linear subspace \(T(J)\subset\mathbb C^m\) is closed. To see this directly, choose an orthonormal basis for this finite-dimensional subspace by successive orthogonal projection; convergence of coordinates shows that limits stay in its span. The forbidden neighbourhood implies \(T\ell_0\notin T(J)\). Orthogonally projecting \(T\ell_0\) onto \(T(J)^\perp\) gives a complex linear functional on \(\mathbb C^m\) which vanishes on \(T(J)\) but not at \(T\ell_0\). Write it as \(z\mapsto\sum c_jz_j\). Then \(x=\sum c_jx_j\) belongs to \({}^\perp J\), while \(\ell_0(x)\ne0\). The same argument applied to the weak-star closure proves the general statement. The finite-dimensional orthogonal projection used here is a case of Hilbert Corollary 2.2. \(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}109-\allowbreak{}111}
-\unituses{\ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:locally-convex-separation-and-extension}, \ref{oa:weak-and-weak-star-continuous-duals}}
+\unituses{\ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:hilbert-orthogonal-projection}}
 \unitalso{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}109-\allowbreak{}111}\end{unitnotes}
 \begin{standing}The scalar field is R or C. All vector spaces and linear maps use that field unless specified otherwise. Weak means sigma(E,E*), and the unit sphere and ball refer to the given norm.\end{standing}
 \begin{exercise}[Weak closure of the unit sphere in infinite dimension]\label{oa:weak-closure-of-an-infinite-dimensional-unit-sphere}
@@ -1821,7 +1849,8 @@ y\longmapsto(f_1(y),f_2(y),\ldots)
 is a continuous injection from a weakly compact set into a countable product of scalar spaces. A continuous bijection from a compact space to a Hausdorff image is a homeomorphism: images of closed sets are compact and hence closed. The product is metrizable, so the compact set is metrizable. The zero space is immediate. \(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}second-\allowbreak{}adjoint.\allowbreak{}md:\allowbreak{}184-\allowbreak{}190}
-\unituses{\ref{oa:finite-dimensional-norm-equivalence-and-compactness}, \ref{oa:sequence-span-separable-and-dense-sphere}, \ref{oa:countable-product-scalar-metric}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:compact-closed-in-hausdorff-space}}\end{unitnotes}
+\unituses{\ref{oa:finite-dimensional-norm-equivalence-and-compactness}, \ref{oa:sequence-span-separable-and-dense-sphere}, \ref{oa:countable-product-scalar-metric}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:compact-closed-in-hausdorff-space}}
+\unitalso{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}56-\allowbreak{}62}\end{unitnotes}
 \begin{standing}I is the power set of N, X=l¹(I), and X*=l∞(I) is paired by summation.\end{standing}
 \begin{exercise}[A weak-star compact dual ball need not be sequentially compact]\label{oa:weak-star-compact-ball-not-sequentially-compact}
 Let \(I\) be the set of all subsets of \(\mathbb N\), take \(X=\ell^1(I)\), and regard \(X^*\) as \(\ell^\infty(I)\). For \(n\geq1\), put
@@ -1910,7 +1939,7 @@ Hence \(\Psi=0\), that is, \(\Phi=jx\in j(E)\).
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}201-\allowbreak{}204}
 \unitcredit{V. Šmulian, \emph{Über lineare topologische Räume} (1940); Satz 5, p.435 (sequential/\allowbreak{}countable compactness component; historical terminology differs); Recueil Mathématique [Mat. Sbornik] N.S. 7(49)(3) (1940), 425–448; W. F. Eberlein, \emph{Weak Compactness in Banach Spaces} (1947); Proceedings of the National Academy of Sciences USA 33(3) (1947), 51–53. DOI: 10.\allowbreak{}1073/\allowbreak{}pnas.\allowbreak{}33.\allowbreak{}3.\allowbreak{}51}
 \unituses{\ref{oa:pointwise-limits-and-weak-boundedness}, \ref{oa:banach-alaoglu-dual-ball-compactness}, \ref{oa:finite-functionals-norm-a-finite-bidual-subspace}, \ref{oa:mazur-weak-and-norm-convex-closures}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:canonical-bidual-embedding-weak-topological-embedding}, \ref{oa:compact-finite-intersection-and-subnet-principles}}
-\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}second-\allowbreak{}adjoint.\allowbreak{}md:\allowbreak{}206-\allowbreak{}212; harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}201-\allowbreak{}204}\end{unitnotes}
+\unitalso{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}78-\allowbreak{}84; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}second-\allowbreak{}adjoint.\allowbreak{}md:\allowbreak{}206-\allowbreak{}212; harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}201-\allowbreak{}204}\end{unitnotes}
 \begin{standing}The space is l¹(N), with weak topology defined by all bounded linear functionals.\end{standing}
 \begin{exercise}[The l¹ unit vectors have no weak cluster point]\label{oa:unit-vectors-l1-no-weak-cluster-point}
 In \(X=\ell^1(\mathbb N)\), let \(e_n\) be the coordinate unit vectors. Prove that \((e_n)\) has no weak accumulation point in \(X\), although every term has norm \(1\).
@@ -1964,6 +1993,29 @@ Let \(E=c_0\), the null sequences with the supremum norm. Show that \(\delta_n\t
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}250-\allowbreak{}250}
 \unituses{\ref{oa:isometric-dual-of-c0}}
 \unitalso{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}topologies-\allowbreak{}tychonoff-\allowbreak{}banach-\allowbreak{}alaoglu-\allowbreak{}mazur-\allowbreak{}bipolars-\allowbreak{}krein-\allowbreak{}milman-\allowbreak{}and-\allowbreak{}eberlein-\allowbreak{}smulian.\allowbreak{}md:\allowbreak{}250-\allowbreak{}250}\end{unitnotes}
+\begin{standing}X is real or complex Banach; I is arbitrary, including empty. Boundedness means a finite nonnegative uniform bound exists.\end{standing}
+\begin{exercise}[Weakly compact synthesis maps from arbitrary ell1]\label{oa:ws-weakly-compact-synthesis-operators}
+\par\noindent\textbf{Exercise 6.3 --- Weakly compact synthesis maps (advanced)}\par 
+
+Let \((k_i)_{i\in I}\) be a bounded family in a Banach space \(X\). Define
+
+\[
+T:\ell^1(I)\longrightarrow X,\qquad Ta=\sum_{i\in I}a_i k_i.
+\]
+
+Prove that \(T\) is weakly compact, meaning that the image of its closed unit ball is relatively weakly compact, exactly when the family \(\{k_i:i\in I\}\) is relatively weakly compact. Give a weakly compact synthesis map that is not compact in norm.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} An \(\ell^1(I)\) vector has countable support, and the sum converges in norm with bound \(\|Ta\|\leq R\|a\|_1\), where \(R=\sup_i\|k_i\|\). If \(T\) is weakly compact, its columns \(Te_i=k_i\) belong to the image of its unit ball and are relatively weakly compact.
+
+Conversely let \(K\) be the weakly compact closure of the columns. Over the real field, let \(S=K\cup(-K)\cup\{0\}\). Over the complex field, let \(S=\{\lambda k:|\lambda|=1,\ k\in K\}\cup\{0\}\). The scalar multiplication map from the unit circle times \(K\) is weakly continuous, as seen by applying each functional, so \(S\) is weakly compact in either case. Theorem 4.1 makes its closed convex hull \(D\) weakly compact.
+
+For \(\|a\|_1\leq1\), each finite partial sum of \(Ta\) belongs to \(D\): use weights \(|a_i|\), vectors \((a_i/|a_i|)k_i\) for the nonzero coefficients, and place the remaining weight on \(0\). The norm limit \(Ta\) also belongs to \(D\). Thus \(T(B_{\ell^1(I)})\subseteq D\), proving weak compactness.
+
+Take \(I=\mathbb N\), \(X=\ell^2\), and \(k_i=e_i\). Exercise 6.1 supplies their relatively weakly compact closure, so the inclusion \(\ell^1\to\ell^2\) is weakly compact. Its unit-ball image contains the unit vectors, at pairwise distance \(\sqrt2\), and is therefore not relatively norm compact. No countability restriction on \(I\) was needed in the equivalence.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}227-\allowbreak{}235}
+\unituses{\ref{oa:finite-subsums-countable-positive-support}, \ref{oa:absolute-norm-series-converge-unconditionally}, \ref{oa:tychonoff-product-compactness}, \ref{oa:finite-dimensional-norm-equivalence-and-compactness}, \ref{oa:ws-krein-weakly-compact-convex-hull}, \ref{oa:ws-uncountable-hilbert-convex-hull-example}}\end{unitnotes}
 
 \section{Weakly compact sets and norm diameter}
 \begin{standing}The scalar field is R or C unless the statement restricts it; duals consist of bounded scalar-linear functionals. The ambient set-theoretic foundation includes the axiom of choice, as assumed at lesson line 19. Weak topology means sigma(E,E*), the initial topology of all bounded linear functionals; diameter is measured by the norm.\end{standing}
@@ -2020,6 +2072,111 @@ So \(c_0(I)^{**}=\ell^\infty(I)\). Through the diagonal operators of Example 2.2
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}616-\allowbreak{}620}
 \unituses{\ref{oa:banach-absolutely-summable-arbitrary-families}, \ref{oa:arbitrary-index-diagonal-operators}, \ref{oa:trace-basis-independence-and-cyclicity}}\end{unitnotes}
+
+\section{Banach space principles}
+\begin{standing}Y is Banach and Z normed for the operator statement; the space containing the weakly compact set may be incomplete.\end{standing}
+\begin{lemma}[Uniform boundedness and weak-compact norm boundedness]\label{oa:ws-uniform-boundedness-navigation}
+Let \(Y\) be Banach and \(Z\) normed. If a family \(\mathcal T\) of bounded linear maps \(Y\to Z\) satisfies \(\sup_{T\in\mathcal T}\|Ty\|<\infty\) for every \(y\in Y\), then \(\sup_{T\in\mathcal T}\|T\|<\infty\). In particular every weakly compact subset of a normed space is norm bounded.
+\end{lemma}
+\begin{proof}
+For positive integers \(n\), the sets
+
+\[
+E_n=\{y:\|Ty\|\leq n\text{ for every }T\in\mathcal T\}
+\]
+
+are closed and cover \(Y\). The full Baire argument cited above gives an open ball \(B(y_0,r)\subseteq E_N\). For \(\|h\|<r\) and \(T\in\mathcal T\), both \(y_0+h\) and \(y_0\) belong to \(E_N\), and hence \(\|Th\|\leq2N\). Substituting \(h=tv\) for \(\|v\|=1\) and \(0<t<r\), then letting \(t\) tend to \(r\), gives \(\|T\|\leq2N/r\), uniformly in \(T\). The zero-space and empty-family cases are immediate.
+
+For the final assertion, \(X^*\) is Banach even when \(X\) is incomplete: a norm-Cauchy sequence of functionals has a pointwise linear limit, with the same uniform bounds, and the Cauchy estimates on the unit ball give norm convergence to that limit. If \(K\subseteq X\) is weakly compact, each \(f\in X^*\) is bounded on \(K\). Apply the first assertion on \(Y=X^*\) to the evaluation maps \(Jk:X^*\to\mathbb F\), \(k\in K\). Lemma 0.1 gives \(\|Jk\|=\|k\|\), proving the required bound. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}31-\allowbreak{}31}
+\unituses{\ref{oa:banach-steinhaus-uniform-boundedness}, \ref{oa:weak-boundedness-implies-norm-boundedness}}\end{unitnotes}
+
+\section{Banach tensor norms}
+\begin{standing}Gamma is compact Hausdorff; E is complex Banach. This assertion uses no measure.\end{standing}
+\begin{proposition}[Continuous Banach-valued functions and the injective tensor norm]\label{oa:vv-continuous-vector-injective-tensor}
+Let \(\Gamma\) be compact, and let \(C_E(\Gamma)\) be the continuous functions \(\Gamma\to E\) with \(\|f\|_\infty=\sup_\gamma\|f(\gamma)\|\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(C(\Gamma)\otimes E\) is dense in \(C_E(\Gamma)\).
+\item
+  On \(C(\Gamma)\otimes E\), \(\|\cdot\|_\infty\) equals the \emph{injective cross-norm}, defined for \(u=\sum_if_i\otimes a_i\) by
+  \(\lambda(u)=\sup\{|\sum_i\varphi(f_i)x^*(a_i)|:\ \varphi\in C(\Gamma)^*,\ x^*\in E^*,\ \|\varphi\|,\|x^*\|\leq1\}\). Hence \(C_E(\Gamma)=C(\Gamma)\otimes_\lambda E\), the completion of \(C(\Gamma)\otimes E\) for \(\lambda\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  Let \(f\in C_E(\Gamma)\) and \(\varepsilon>0\). The open sets \(U_\gamma=\{\gamma':\|f(\gamma')-f(\gamma)\|<\varepsilon\}\) cover \(\Gamma\). Choose a finite subcover \(U_{\gamma_1},\ldots,U_{\gamma_m}\) and a partition of unity \(g_1,\ldots,g_m\) subordinate to it. Then \(\|f(\gamma)-\sum_jg_j(\gamma)f(\gamma_j)\|\leq\sum_jg_j(\gamma)\|f(\gamma)-f(\gamma_j)\|<\varepsilon\).
+\item
+  Let \(\varphi\) and \(x^*\) be in the unit balls. Then \(\sum_i\varphi(f_i)x^*(a_i)=\varphi\big(\sum_ix^*(a_i)f_i\big)\), and \(|\sum_ix^*(a_i)f_i(\gamma)|=|x^*(u(\gamma))|\leq\|u(\gamma)\|\). So \(\lambda(u)\leq\|u\|_\infty\). Taking \(\varphi\) to be evaluation at \(\gamma\) gives \(|x^*(u(\gamma))|\leq\lambda(u)\) for every \(x^*\), so \(\|u(\gamma)\|\leq\lambda(u)\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}219-\allowbreak{}223}
+\unituses{\ref{oa:compact-subordinate-finite-partition}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:normed-space-completion-and-extension}}\end{unitnotes}
+\begin{standing}E and F are complex Banach spaces; the algebraic tensor product has its defining bilinear universal property.\end{standing}
+\begin{definition}[The projective tensor norm and completion]\label{oa:vv-projective-banach-tensor-definition}
+For Banach spaces \(E,F\), the \emph{projective cross-norm} of \(u\in E\otimes F\) is \(\|u\|_\gamma=\inf\sum_i\|e_i\|\|f_i\|\), the infimum over all representations \(u=\sum_ie_i\otimes f_i\). The completion is \(E\otimes_\gamma F\).
+\end{definition}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}253-\allowbreak{}253}
+\unituses{\ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:normed-space-completion-and-extension}, \ref{oa:finite-dimensional-hausdorff-vector-topology}}\end{unitnotes}
+\begin{standing}E and F are complex Banach spaces; the algebraic tensor product has its defining bilinear universal property.\end{standing}
+\begin{proposition}[The dual of a projective tensor product]\label{oa:vv-projective-tensor-dual}
+Let \(E\) and \(F\) be Banach spaces. The map \(\phi\mapsto\Phi(\phi)\), \(\Phi(\phi)(e)(f)=\phi(e\otimes f)\), is an isometric isomorphism of \((E\otimes_\gamma F)^*\) onto \(B(E,F^*)\).
+\end{proposition}
+\begin{proof}
+\(|\phi(e\otimes f)|\leq\|\phi\|\|e\|\|f\|\), so \(\|\Phi(\phi)\|\leq\|\phi\|\). Conversely, for \(R\in B(E,F^*)\) the formula \(\phi_R(\sum_ie_i\otimes f_i)=\sum_iR(e_i)(f_i)\) is well defined on the algebraic tensor product, since it comes from a bilinear map. It satisfies \(|\phi_R(u)|\leq\|R\|\sum_i\|e_i\|\|f_i\|\) for every representation of \(u\), so \(\|\phi_R\|\leq\|R\|\). The two maps are inverse to each other. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}275-\allowbreak{}275}
+\unituses{\ref{oa:vv-projective-banach-tensor-definition}, \ref{oa:normed-space-completion-and-extension}}\end{unitnotes}
+\begin{standing}Gamma is locally compact Hausdorff; mu is compact-finite outer-regular Borel Radon with compact inner approximation on finite Borel sets. Measurability means compact Lusin measurability, equality is locally almost everywhere, and the integral is the supremum of compact-restricted integrals. It need not equal the original Borel integral on every Borel set. E is complex Banach and h is complex Hilbert. No global sigma-finiteness or separability unless stated.\end{standing}
+\begin{exercise}[The injective norm can be smaller than the vector L1 norm]\label{oa:vv-injective-norm-too-small-for-l1}
+In \(L^1([0,1])\otimes E\), with \(E=\mathbb C^2\) under the maximum norm and standard basis \(\epsilon_1,\epsilon_2\), let \(u=1_{[0,1/2)}\otimes\epsilon_1+1_{[1/2,1]}\otimes\epsilon_2\). Show that \(\|u\|_1=\|u\|_\gamma=1\), but that the injective norm, defined as in Proposition 5.2 with \(L^1\) in place of \(C(\Gamma)\), is \(\lambda(u)=\tfrac12\). So \(L^1\otimes_\lambda E\neq L^1_E\) in general, and the projective norm in Theorem 5.6 is essential.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} \(\|u(\gamma)\|=1\) for every \(\gamma\), so \(\|u\|_1=1\), and \(\|u\|_\gamma=1\) by Theorem 5.6. The dual of \(L^1\) is \(L^\infty\), and the dual of \((\mathbb C^2,\max)\) is \(\mathbb C^2\) with the norm \(|c_1|+|c_2|\). So \(\lambda(u)=\sup|c_1\int_0^{1/2}g+c_2\int_{1/2}^1g|\) over \(\|g\|_\infty\leq1\) and \(|c_1|+|c_2|\leq1\). Each integral is at most \(\tfrac12\) in modulus, so \(\lambda(u)\leq\tfrac12\). Equality holds for \(g=1\) and \(c=(1,0)\).
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}476-\allowbreak{}476}
+\unituses{\ref{oa:vv-continuous-vector-injective-tensor}, \ref{oa:vv-local-l1-projective-tensor}, \ref{oa:vv-local-radon-l1-duality}}\end{unitnotes}
+
+\section{Duality and annihilators}
+\begin{standing}E is a complex normed space; no completeness is assumed. M is a complex linear subspace of E and J a complex linear subspace of its continuous dual. The weak-star topology on E* is pointwise convergence on E. Choice, in the form of Zorn's lemma, is part of the source's set-theoretic standing.\end{standing}
+\begin{lemma}[Norm-preserving extension and the two double-annihilator identities]\label{oa:ha-tauberian-1-norm-preserving-extension-and-the-two-double-annihilator-identities}
+A bounded complex linear functional on a subspace extends to the whole normed space with the same norm. Consequently
+\begin{equation*}
+{}^\perp(M^\perp)=\overline M
+ \quad\text{for a linear }M\subset E,\qquad
+ ({}^\perp J)^\perp=\overline J^{\,w^*}
+ \quad\text{for a linear }J\subset E^*.
+\tag{1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+First consider a real linear functional \(r\) on a real subspace \(V\), with \(|r(v)|\le C\|v\|\). For \(x\notin V\), an extension with value \(a\) at \(x\) exists precisely when
+\[
+ \sup_{v\in V}\{r(v)-C\|v-x\|\}
+ \le a\le
+ \inf_{w\in V}\{C\|w+x\|-r(w)\}.
+\]
+The left terms do not exceed the right terms: \(r(v)+r(w)\le C\|v+w\|\le C\|v-x\|+C\|w+x\|\). Both bounds are finite, by taking one test vector to be zero. Choose \(a\) between them. These inequalities give \(|r(v)+ta|\le C\|v+tx\|\) for \(t=1,-1\), and then for all real \(t\ne0\) by rescaling \(v\); \(t=0\) is the original bound. Thus \(r(v+tx)=r(v)+ta\) is an admissible extension. For \(C=0\), simply use the zero functional.
+
+Order all such extensions by restriction. A chain has the consistent functional on the union of its domains as an upper bound: any two vectors lie together in some member of the chain. Zorn's lemma, in our set-theoretic basis with choice, gives a maximal extension, and the one-dimensional step shows its domain is the whole underlying real space.
+
+For a complex functional \(\ell\), extend \(r=\operatorname{Re}\ell\) in this way, and set \(L(x)=r(x)-i r(ix)\). Real linearity and \(L(ix)=iL(x)\) give complex linearity; on the original complex subspace this equals \(\ell\). Choose a scalar \(\zeta\) of modulus one with \(\zeta L(x)=|L(x)|\). Then
+\(|L(x)|=r(\zeta x)\le C\|x\|\).
+The extension therefore preserves the norm.
+
+For the first equality in (1), replace \(M\) by its closure. On \(E/M\) define \(\|x+M\|=\inf_{m\in M}\|x-m\|\). Translation by an element of \(M\) leaves the infimum unchanged; homogeneity follows by rescaling \(M\), and the triangle inequality follows by adding two approximating elements of \(M\). If this infimum is zero, closedness gives \(x\in M\). Thus it is a norm, and if \(x\notin M\) then \(\|x+M\|>0\). The functional taking \(z(x+M)\) to \(z\) is bounded on that one-dimensional subspace. Extend it and compose with the contractive quotient map. It annihilates \(M\) but not \(x\).
+
+For the second equality, assume \(J\) is weak-star closed and \(\ell_0\notin J\). A basic neighbourhood disjoint from \(J\) tests finitely many \(x_1,\ldots,x_m\in E\). Let \(T\ell=(\ell(x_1),\ldots,\ell(x_m))\). The linear subspace \(T(J)\subset\mathbb C^m\) is closed. To see this directly, choose an orthonormal basis for this finite-dimensional subspace by successive orthogonal projection; convergence of coordinates shows that limits stay in its span. The forbidden neighbourhood implies \(T\ell_0\notin T(J)\). Orthogonally projecting \(T\ell_0\) onto \(T(J)^\perp\) gives a complex linear functional on \(\mathbb C^m\) which vanishes on \(T(J)\) but not at \(T\ell_0\). Write it as \(z\mapsto\sum c_jz_j\). Then \(x=\sum c_jx_j\) belongs to \({}^\perp J\), while \(\ell_0(x)\ne0\). The same argument applied to the weak-star closure proves the general statement. The finite-dimensional orthogonal projection used here is a case of Hilbert Corollary 2.2. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}tauberian-\allowbreak{}theorems-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}synthesis.\allowbreak{}md:\allowbreak{}27-\allowbreak{}32}
+\unituses{\ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:double-annihilator-closure-identities}}\end{unitnotes}
 
 \section{Finite dimensional algebra}
 \begin{standing}The scalar field is R or C and the vector space under discussion has a finite basis; independent lists have finite length, and a spanning set may be arbitrary but the extracted basis is finite.\end{standing}
@@ -2099,6 +2256,49 @@ Put \(C=\sup_n|\nu_n|(\Gamma)\) and \(\sigma_n=\sum_\gamma|\nu_n(\{\gamma\})|\).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}330-\allowbreak{}330}
 \unituses{\ref{oa:full-dual-of-bounded-measurable-quotient}}\end{unitnotes}
+
+\section{Hahn banach applications}
+\begin{standing}The domain is all bounded complex functions on (0,1]; no measurability or shift invariance is required.\end{standing}
+\begin{lemma}[A conjugation-preserving limit functional at zero]\label{oa:vv-germ-limit-at-zero}
+Let \(\Gamma=\mathbb R^n\) with Lebesgue measure. Let \(L\) be a \emph{Banach limit at \(0\)}: a linear functional on the bounded functions \(h:(0,1]\to\mathbb C\) with \(L(\bar h)=\overline{L(h)}\) and \(|L(h)|\leq\limsup_{r\to0}|h(r)|\), and with \(L(h)=\lim_{r\to0}h(r)\) whenever the limit exists. For \(F\in L^\infty(\mathbb R^n)\), put
+\end{lemma}
+\begin{proof}
+\emph{Existence of \(L\).} On bounded real functions, \(p(h)=\limsup_{r\to0}h(r)\) is sublinear. The limit functional, on the functions that have a limit, is dominated by \(p\). The Hahn--Banach theorem extends it to a linear \(L_{\mathbb R}\leq p\), so \(-p(-h)\leq L_{\mathbb R}(h)\leq p(h)\). Put \(L(h)=L_{\mathbb R}(\operatorname{Re}h)+iL_{\mathbb R}(\operatorname{Im}h)\). Then \(L(\bar h)=\overline{L(h)}\). Write \(L(h)=e^{i\theta}|L(h)|\). Then \(|L(h)|=L(e^{-i\theta}h)=L_{\mathbb R}(\operatorname{Re}(e^{-i\theta}h))\leq\limsup|h|\).
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}161-\allowbreak{}161}
+\unituses{\ref{oa:hahn-banach-real-domination}}\end{unitnotes}
+
+\section{Hahn banach separation}
+\begin{standing}V is a real vector space, p is a finite real sublinear function, and a linear f on a subspace satisfies f<=p.\end{standing}
+\begin{lemma}[Real sublinear extension with the exact one-dimensional admissible interval]\label{oa:analytic-kernel-real-hahn-banach-occurrence}
+Let \(p\) be a finite sublinear function on a real vector space, and \(f\leq p\) a linear functional on a subspace \(D\). For \(x\notin D\), an extension with value \(a\) at \(x\) is dominated by \(p\) exactly when
+
+\[
+\sup_{d\in D}\{f(d)-p(d-x)\}\leq a
+\leq\inf_{e\in D}\{p(e+x)-f(e)\}.
+\]
+
+Every left expression is at most every right expression: use
+\(f(d+e)\leq p(d+e)\leq p(d-x)+p(e+x)\).
+The bounds are finite on the required side by taking \(d=0\) or \(e=0\). A real \(a\) between them therefore exists. Positive and negative scalar multiples of \(x\) reduce the domination check to these two inequalities. Order all dominated extensions by inclusion. A chain has its union as a dominated extension, so the maximal principle gives an extension to the whole space; otherwise the one-dimensional construction would enlarge it.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}33-\allowbreak{}42}
+\unituses{\ref{oa:hahn-banach-real-domination}}\end{unitnotes}
+\begin{standing}E is a real locally convex space, or the underlying real space of a complex locally convex space. p is a continuous seminorm. Hausdorffness is required only for separation of distinct points.\end{standing}
+\begin{lemma}[Continuous real functionals recover continuous seminorms]\label{oa:continuous-seminorms-attained-by-real-functionals}
+In particular, for a seminorm \(p\) and a vector \(v\), start on \(\mathbb Rv\) with \(f(tv)=t p(v)\). The extension satisfies \(|f|\leq p\) and \(f(v)=p(v)\). If \(p\) is continuous, this functional is continuous. It follows that continuous real functionals recover every continuous seminorm and separate points in a Hausdorff locally convex space. On a complex normed space, extend a real functional \(f\) and set \(L(x)=f(x)-if(ix)\). Direct substitution proves complex linearity and \(\operatorname{Re}L=f\). If \(|f(x)|\leq\|x\|\), rotate \(x\) by a scalar of modulus one so that \(L\) has nonnegative real value; then \(|L(x)|\leq\|x\|\). Starting with \(f(v)=\|v\|\) gives \(L(v)=\|v\|\). Thus complex continuous functionals of norm at most one recover the norm as well. These are the separation and norming statements used below.
+\end{lemma}
+\begin{proof}
+In particular, for a seminorm \(p\) and a vector \(v\), start on \(\mathbb Rv\) with \(f(tv)=t p(v)\). The extension satisfies \(|f|\leq p\) and \(f(v)=p(v)\). If \(p\) is continuous, this functional is continuous. It follows that continuous real functionals recover every continuous seminorm and separate points in a Hausdorff locally convex space. On a complex normed space, extend a real functional \(f\) and set \(L(x)=f(x)-if(ix)\). Direct substitution proves complex linearity and \(\operatorname{Re}L=f\). If \(|f(x)|\leq\|x\|\), rotate \(x\) by a scalar of modulus one so that \(L\) has nonnegative real value; then \(|L(x)|\leq\|x\|\). Starting with \(f(v)=\|v\|\) gives \(L(v)=\|v\|\). Thus complex continuous functionals of norm at most one recover the norm as well. These are the separation and norming statements used below.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}44-\allowbreak{}44}
+\unituses{\ref{oa:hahn-banach-seminorm-extension}}\end{unitnotes}
+\begin{standing}Scalar Banach spaces are complex unless real scalars are explicitly specified. Hilbert inner products are linear in the first variable; Hilbert spaces need not be separable. Unbounded operators retain their actual domains.\end{standing}
+\begin{lemma}[Complex norming functionals from the real extension theorem]\label{oa:analytic-kernel-complex-norming-occurrence}
+In particular, for a seminorm \(p\) and a vector \(v\), start on \(\mathbb Rv\) with \(f(tv)=t p(v)\). The extension satisfies \(|f|\leq p\) and \(f(v)=p(v)\). If \(p\) is continuous, this functional is continuous. It follows that continuous real functionals recover every continuous seminorm and separate points in a Hausdorff locally convex space. On a complex normed space, extend a real functional \(f\) and set \(L(x)=f(x)-if(ix)\). Direct substitution proves complex linearity and \(\operatorname{Re}L=f\). If \(|f(x)|\leq\|x\|\), rotate \(x\) by a scalar of modulus one so that \(L\) has nonnegative real value; then \(|L(x)|\leq\|x\|\). Starting with \(f(v)=\|v\|\) gives \(L(v)=\|v\|\). Thus complex continuous functionals of norm at most one recover the norm as well. These are the separation and norming statements used below.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}44-\allowbreak{}44}
+\unituses{\ref{oa:hahn-banach-norm-duality-consequences}}\end{unitnotes}
 
 \section{Maximal tori}
 \begin{standing}For an empty family every vector is admissible. The source gives the nonzero-polynomial justification; the elementary nonvanishing expansion is authored separately.\end{standing}
@@ -2190,6 +2390,17 @@ Let \((g_n)\) be a sequence in \(\ell^1(\mathbb N)\) that converges weakly to \(
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}940-\allowbreak{}940}
 \unituses{\ref{oa:arbitrary-index-sequence-dualities}}\end{unitnotes}
+
+\section{Separability and duality}
+\begin{standing}E is complex Banach; F is a separable closed linear subspace, including the zero subspace.\end{standing}
+\begin{lemma}[A countable ambient dual family norms a separable subspace]\label{oa:vv-countable-dual-norming-family}
+Conversely, fix \(K\) and \(\varepsilon>0\). The set \(K\setminus K_\infty\) lies in a Borel null set \(Z\subseteq K\). By (R), take a compact \(C\subseteq K\setminus Z\) with \(\mu(K\setminus C)<\varepsilon/2\). Let \(F\) be the closed linear span of \(f(C)\); it is separable. Choose a dense sequence \((y_m)\) in \(F\). By the Hahn--Banach theorem, choose \(x_m^*\in E^*\) with \(\|x_m^*\|\leq1\) and \(x_m^*(y_m)=\|y_m\|\). Then \(\|y\|=\sup_k|x_k^*(y)|\) for every \(y\in F\). Indeed, given \(\delta>0\), choose \(k\) with \(\|y-y_k\|<\delta\); then \(|x_k^*(y)|\geq\|y_k\|-\delta\geq\|y\|-2\delta\). Put \(g_m(\gamma)=\sup_k|x_k^*(f(\gamma))-x_k^*(y_m)|\). Each \(g_m\) is \(\mu\)-measurable: the functions \(|x_k^*(f(\cdot))-x_k^*(y_m)|\) are measurable by condition 1, their finite maxima by Lemma 1.2(2), and the supremum is the pointwise limit of these maxima (Lemma 1.2(3)). On \(C\), where \(f(\gamma)-y_m\in F\), \(g_m\) equals \(\|f(\gamma)-y_m\|\). Choose compacts \(C_m\subseteq C\) with \(g_m|_{C_m}\) continuous and \(\mu(C\setminus C_m)<\varepsilon2^{-m-1}\), and let \(C_0=\bigcap_mC_m\). Then \(\mu(K\setminus C_0)<\varepsilon\). We claim \(f|_{C_0}\) is continuous. Let \(\gamma_0\in C_0\) and \(\delta>0\), and choose \(m\) with \(\|f(\gamma_0)-y_m\|<\delta\). Since \(g_m\) is continuous on \(C_0\), some neighbourhood \(V\) of \(\gamma_0\) has \(g_m<\delta\) on \(V\cap C_0\). There \(\|f(\gamma)-f(\gamma_0)\|\leq g_m(\gamma)+g_m(\gamma_0)<2\delta\). \(\square\)
+\end{lemma}
+\begin{proof}
+Conversely, fix \(K\) and \(\varepsilon>0\). The set \(K\setminus K_\infty\) lies in a Borel null set \(Z\subseteq K\). By (R), take a compact \(C\subseteq K\setminus Z\) with \(\mu(K\setminus C)<\varepsilon/2\). Let \(F\) be the closed linear span of \(f(C)\); it is separable. Choose a dense sequence \((y_m)\) in \(F\). By the Hahn--Banach theorem, choose \(x_m^*\in E^*\) with \(\|x_m^*\|\leq1\) and \(x_m^*(y_m)=\|y_m\|\). Then \(\|y\|=\sup_k|x_k^*(y)|\) for every \(y\in F\). Indeed, given \(\delta>0\), choose \(k\) with \(\|y-y_k\|<\delta\); then \(|x_k^*(y)|\geq\|y_k\|-\delta\geq\|y\|-2\delta\). Put \(g_m(\gamma)=\sup_k|x_k^*(f(\gamma))-x_k^*(y_m)|\). Each \(g_m\) is \(\mu\)-measurable: the functions \(|x_k^*(f(\cdot))-x_k^*(y_m)|\) are measurable by condition 1, their finite maxima by Lemma 1.2(2), and the supremum is the pointwise limit of these maxima (Lemma 1.2(3)). On \(C\), where \(f(\gamma)-y_m\in F\), \(g_m\) equals \(\|f(\gamma)-y_m\|\). Choose compacts \(C_m\subseteq C\) with \(g_m|_{C_m}\) continuous and \(\mu(C\setminus C_m)<\varepsilon2^{-m-1}\), and let \(C_0=\bigcap_mC_m\). Then \(\mu(K\setminus C_0)<\varepsilon\). We claim \(f|_{C_0}\) is continuous. Let \(\gamma_0\in C_0\) and \(\delta>0\), and choose \(m\) with \(\|f(\gamma_0)-y_m\|<\delta\). Since \(g_m\) is continuous on \(C_0\), some neighbourhood \(V\) of \(\gamma_0\) has \(g_m<\delta\) on \(V\cap C_0\). There \(\|f(\gamma)-f(\gamma_0)\|\leq g_m(\gamma)+g_m(\gamma_0)<2\delta\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}
+\unituses{\ref{oa:hahn-banach-norm-duality-consequences}}\end{unitnotes}
 
 \section{Weak hilbert balls}
 \begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. R≥0. Weak topology is pointwise convergence against bounded linear functionals, equivalently the inner-product coordinates.\end{standing}

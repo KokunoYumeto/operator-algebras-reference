@@ -3,7 +3,7 @@
 \chaptermark{Convexity and integral representations (Choquet}
 \label{oa:OA.1.09}
 \begin{chapterintro}
-The reviewed portion studies compact convex sets through affine functions, barycentres, Jensen inequalities and the Choquet order. It distinguishes the metrizable extreme-point representation from the weaker Baire pseudosupport conclusion needed without metrizability, and records the exact simplex criteria. The remaining applications, duplicate comparisons and standard-material census remain open.
+The reviewed portion studies compact convex sets through affine functions, barycentres, Jensen inequalities and the Choquet order. It distinguishes the metrizable extreme-point representation from the weaker Baire pseudosupport conclusion needed without metrizability, and records the exact simplex criteria. The remaining applications, duplicate comparisons and standard-material census remain open. The reviewed weak-compactness continuation constructs the compact probability-measure space and barycentres before claiming convex-hull compactness. Completeness and uncountable-index examples retain their hypotheses; a strict zero-functional error estimate is repaired to its valid non-strict form without refuting the main theorem.
 \end{chapterintro}
 
 \section{Extreme points of compact convex sets}
@@ -720,6 +720,59 @@ The first step is \(f\leq\overline f\). The second is Corollary 4.3, applied to 
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}326-\allowbreak{}329}
 \unituses{\ref{oa:extreme-points-as-the-intersection-of-boundary-sets}, \ref{oa:complex-c0-dual-and-total-variation}}\end{unitnotes}
 
+\section{Compact convex averages}
+\begin{standing}E is real or complex locally convex, K is compact and convex, x:R to K is continuous, and x\_r in K represents the g\_r-weighted scalar integrals. p is a continuous seminorm.\end{standing}
+\begin{lemma}[Any represented Gaussian average satisfies the sharp continuous-seminorm estimate]\label{oa:compact-convex-gaussian-seminorm-estimate}
+For every continuous seminorm \(p\), the norming real functionals proved in MA-02 give
+
+\begin{equation*}
+p(x_r-x(0))\leq\int g_r(t)p(x(t)-x(0))dt.
+\tag{MA.35}
+\end{equation*}
+
+Indeed (MA.34) bounds each functional dominated by \(p\), and their supremum is the seminorm. The scalar function on the right is bounded because \(K\) is compact. It is small near zero by continuity, while the Gaussian mass outside any fixed neighbourhood tends to zero by (MA.7). This proves convergence in every continuous seminorm. Those same functionals show uniqueness in the Hausdorff case and uniqueness in the Hausdorff quotient otherwise. In a Banach space, MA-02's norm integral satisfies (MA.34), so uniqueness identifies it with \(x_r\).
+\end{lemma}
+\begin{proof}
+Indeed (MA.34) bounds each functional dominated by \(p\), and their supremum is the seminorm. The scalar function on the right is bounded because \(K\) is compact. It is small near zero by continuity, while the Gaussian mass outside any fixed neighbourhood tends to zero by (MA.7). This proves convergence in every continuous seminorm. Those same functionals show uniqueness in the Hausdorff case and uniqueness in the Hausdorff quotient otherwise. In a Banach space, MA-02's norm integral satisfies (MA.34), so uniqueness identifies it with \(x_r\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}363-\allowbreak{}370}
+\unituses{\ref{oa:continuous-seminorms-attained-by-real-functionals}}\end{unitnotes}
+\begin{standing}E is real or complex locally convex, possibly non-Hausdorff and incomplete. K is a compact convex subset, x:R to K is continuous, and r>0. Continuous functionals are real linear on the underlying real space.\end{standing}
+\begin{theorem}[Gaussian averages exist and converge in arbitrary compact convex ranges]\label{oa:compact-convex-gaussian-barycentres}
+Let \(E\) be a real or complex locally convex space, \(K\subset E\) compact and convex, and \(x:\mathbb R\to K\) continuous. Completeness and Hausdorffness are not required for existence. For \(r>0\) there is \(x_r\in K\) such that
+
+\begin{equation*}
+\ell(x_r)=\int g_r(t)\ell(x(t))dt
+\quad\text{for every continuous real linear functional }\ell.
+\tag{MA.34}
+\end{equation*}
+
+Every such choice tends to \(x(0)\) as \(r\to\infty\). In a Hausdorff space it is unique, and in a Banach space it equals the norm integral.
+\end{theorem}
+\begin{proof}
+For a direct construction, partition \([-n,n)\) into intervals of length \(1/n\). Assign to the left endpoint of each interval its scalar Gaussian mass, and assign the remaining mass to \(x(0)\). The resulting finite convex combination \(y_n\) belongs to \(K\). For every continuous real \(\ell\), its integrand is \(\ell(x(\lfloor nt\rfloor/n))\) on \([-n,n)\) and \(\ell(x(0))\) outside. It converges pointwise to \(\ell(x(t))\) and is bounded by the maximum of \(|\ell|\) on \(K\). Scalar dominated convergence proves that \(\ell(y_n)\) tends to the right side of (MA.34). The closed subsets \(\overline{\{y_n:n\geq N\}}^{K}\) of the compact space \(K\) have the finite intersection property. Any point in their intersection satisfies all these scalar limits: every closed scalar interval about a limit contains a sufficiently late tail and hence its closure. This proves existence even if compactness is not sequential compactness.
+
+For every continuous seminorm \(p\), the norming real functionals proved in MA-02 give
+
+\begin{equation*}
+p(x_r-x(0))\leq\int g_r(t)p(x(t)-x(0))dt.
+\tag{MA.35}
+\end{equation*}
+
+Indeed (MA.34) bounds each functional dominated by \(p\), and their supremum is the seminorm. The scalar function on the right is bounded because \(K\) is compact. It is small near zero by continuity, while the Gaussian mass outside any fixed neighbourhood tends to zero by (MA.7). This proves convergence in every continuous seminorm. Those same functionals show uniqueness in the Hausdorff case and uniqueness in the Hausdorff quotient otherwise. In a Banach space, MA-02's norm integral satisfies (MA.34), so uniqueness identifies it with \(x_r\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}351-\allowbreak{}359}
+\unituses{\ref{oa:continuous-seminorms-attained-by-real-functionals}, \ref{oa:compact-convex-gaussian-seminorm-estimate}, \ref{oa:gaussian-normalization-transform-moments}, \ref{oa:fatou-and-dominated-convergence-arbitrary-measure}, \ref{oa:analytic-kernel-improper-norm-integral-occurrence}}\end{unitnotes}
+\begin{standing}E=c00(N) with its ell2 norm, v,w in E and h:R to[0,1] continuous.\end{standing}
+\begin{example}[A compact segment keeps Gaussian averages inside an incomplete normed space]\label{oa:incomplete-space-compact-segment-gaussian-average}
+Let \(E=c_{00}(\mathbb N)\) with its \(\ell^2\) norm, choose \(v,w\in E\), and put \(x(t)=(1-h(t))v+h(t)w\) for continuous \(h:\mathbb R\to[0,1]\). Its range is in the compact segment joining \(v,w\). For \(c_r=\int g_rh\), the vector \(x_r=(1-c_r)v+c_rw\) remains in that segment and satisfies (MA.34). The scalar Gaussian estimate gives \(c_r\to h(0)\). Thus the integral stays in this incomplete space because its compact convex range supplies existence, as proved in MA-10.
+\end{example}
+\begin{proof}
+\textbf{4. An average inside an incomplete space.} Let \(E=c_{00}(\mathbb N)\) with its \(\ell^2\) norm, choose \(v,w\in E\), and put \(x(t)=(1-h(t))v+h(t)w\) for continuous \(h:\mathbb R\to[0,1]\). Its range is in the compact segment joining \(v,w\). For \(c_r=\int g_rh\), the vector \(x_r=(1-c_r)v+c_rw\) remains in that segment and satisfies (MA.34). The scalar Gaussian estimate gives \(c_r\to h(0)\). Thus the integral stays in this incomplete space because its compact convex range supplies existence, as proved in MA-10.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}400-\allowbreak{}400}
+\unituses{\ref{oa:gaussian-normalization-transform-moments}}\end{unitnotes}
+
 \section{Compact convexity and faces}
 \begin{standing}E is any complex normed space, not necessarily complete or separable; E* is its bounded complex-linear dual. Weak-star means sigma(E*,E), with arbitrary nets and real convex coefficients. The axiom of choice is used where stated; no sequential replacement of a net is assumed. The compact convex set is nonempty, and the specified point lies outside it.\end{standing}
 \begin{lemma}[Evaluation strictly separates a point from a weak-star compact convex set]\label{oa:dcc-weak-star-compact-strict-separation}
@@ -1008,3 +1061,180 @@ Suppose \(\mu\) is simplicial and \(\operatorname{Aff}(K)\) is not dense. By the
 The equivalence (ii)\(\Leftrightarrow\)(iii) uses nothing about C\(^*\)-algebras: it is Proposition 11.2, which holds for every compact convex set. The implication (i)\(\Rightarrow\)(iii) cannot be reversed. Here is an explicit simplicial measure that is not orthogonal.
 \end{remark}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}667-\allowbreak{}667}\end{unitnotes}
+
+\section{Weakly compact convex hulls}
+\begin{standing}K is compact Hausdorff; the empty case gives an empty probability space. No metrizability or countability.\end{standing}
+\begin{lemma}[Radon probability measures form a compact convex set]\label{oa:ws-compact-radon-probability-space}
+Let \(R=\sup_{k\in K}\|k\|<\infty\), by uniform boundedness. Regard \(K\) as a compact space with its weak topology. Let \(P(K)\) be its Radon probability measures, with the topology of their integrals against continuous functions. Riesz representation identifies \(P(K)\) with the positive functionals of value one on \(1\) in \(C(K)^*\). It is a weak-star closed subset of the dual unit ball, so Banach--Alaoglu makes it compact.
+\end{lemma}
+\begin{proof}
+Let \(R=\sup_{k\in K}\|k\|<\infty\), by uniform boundedness. Regard \(K\) as a compact space with its weak topology. Let \(P(K)\) be its Radon probability measures, with the topology of their integrals against continuous functions. Riesz representation identifies \(P(K)\) with the positive functionals of value one on \(1\) in \(C(K)^*\). It is a weak-star closed subset of the dual unit ball, so Banach--Alaoglu makes it compact.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}126-\allowbreak{}126}
+\unituses{\ref{oa:positive-cc-functional-radon-representation}, \ref{oa:radon-inner-regularity-on-sigma-finite-sets}, \ref{oa:sw-order-unit-bound-positive-compact-functional}, \ref{oa:banach-alaoglu-dual-ball-compactness}, \ref{oa:compact-closed-in-hausdorff-space}}\end{unitnotes}
+\begin{standing}Y is real or complex separable Banach; K is nonempty weakly compact, possibly nonconvex; mu is a Radon Borel probability on K.\end{standing}
+\begin{lemma}[Barycentres constructed by norm limits before convex-hull compactness]\label{oa:ws-norm-constructed-barycentres}
+Completeness supplies a limit \(b(\mu)\in Y\), and
+
+\[
+f(b(\mu))=\int_K f(k)\,d\mu(k)\qquad(f\in Y^*).
+\]
+
+These identities determine the vector uniquely, independently of the partitions and choices. They also show that \(b:P(K)\to Y\) is continuous for the weak topology, because every \(f|_K\) is continuous. It is affine, and \(b(\delta_k)=k\).
+\end{lemma}
+\begin{proof}
+We construct the barycenter of each \(\mu\in P(K)\) in \(Y\). Norm-closed balls are weakly closed, by separation. A norm-open ball is the countable union of concentric closed balls of smaller radii, so it is weakly Borel. Since \(Y\) is separable, this also makes every norm-open subset weakly Borel. Choose a norm-dense sequence \((k_j)\) in \(K\).
+
+Fix \(\eta>0\). Partition \(K\) into disjoint Borel sets
+
+\[
+A_j=\{k\in K:\|k-k_j\|<\eta\}
+\mathbin{\big\backslash}\bigcup_{i<j}\{k\in K:\|k-k_i\|<\eta\}.
+\]
+
+Their union is \(K\). Choose \(N\) so that the remaining set \(B=K\setminus\bigcup_{j\leq N}A_j\) has \(\mu(B)<\eta/(1+2R)\), by countable additivity. The vector
+
+\[
+b_\eta=\sum_{j\leq N}\mu(A_j)k_j+\mu(B)k_1
+\]
+
+is a finite convex combination of points of \(K\). For \(f\in Y^*\), integrating the differences on the sets of this partition gives
+
+\[
+\left|f(b_\eta)-\int_Kf(k)\,d\mu(k)\right|
+\leq\|f\|\bigl(\eta+2R\mu(B)\bigr)<2\eta\|f\|.
+\]
+
+Take \(\eta=2^{-m}\). For two such approximants, Hahn--Banach norming gives
+
+\[
+\|b_{2^{-m}}-b_{2^{-l}}\|
+\leq2(2^{-m}+2^{-l}).
+\]
+
+Completeness supplies a limit \(b(\mu)\in Y\), and
+
+\[
+f(b(\mu))=\int_K f(k)\,d\mu(k)\qquad(f\in Y^*).
+\]
+
+These identities determine the vector uniquely, independently of the partitions and choices. They also show that \(b:P(K)\to Y\) is continuous for the weak topology, because every \(f|_K\) is continuous. It is affine, and \(b(\delta_k)=k\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}157-\allowbreak{}163}
+\unituses{\ref{oa:weak-boundedness-implies-norm-boundedness}, \ref{oa:ws-separable-weak-norm-borel-equality}, \ref{oa:separable-metric-spaces-and-their-subspaces-are-second-countable}, \ref{oa:measure-continuity-below-and-finite-above}, \ref{oa:complex-integral-linearity-and-modulus}, \ref{oa:hahn-banach-norm-duality-consequences}}\end{unitnotes}
+\begin{standing}Y is real or complex, separable and Banach; K is nonempty and weakly compact. K need not be convex or norm compact.\end{standing}
+\begin{lemma}[The closed convex hull of a separable weakly compact set is weakly compact]\label{oa:ws-separable-krein-convex-hull}
+Let \(Y\) be separable and Banach, and let \(K\subseteq Y\) be nonempty and weakly compact. Its norm-closed convex hull is weakly compact.
+\end{lemma}
+\begin{proof}
+Let \(R=\sup_{k\in K}\|k\|<\infty\), by uniform boundedness. Regard \(K\) as a compact space with its weak topology. Let \(P(K)\) be its Radon probability measures, with the topology of their integrals against continuous functions. Riesz representation identifies \(P(K)\) with the positive functionals of value one on \(1\) in \(C(K)^*\). It is a weak-star closed subset of the dual unit ball, so Banach--Alaoglu makes it compact.
+
+We construct the barycenter of each \(\mu\in P(K)\) in \(Y\). Norm-closed balls are weakly closed, by separation. A norm-open ball is the countable union of concentric closed balls of smaller radii, so it is weakly Borel. Since \(Y\) is separable, this also makes every norm-open subset weakly Borel. Choose a norm-dense sequence \((k_j)\) in \(K\).
+
+Fix \(\eta>0\). Partition \(K\) into disjoint Borel sets
+
+\[
+A_j=\{k\in K:\|k-k_j\|<\eta\}
+\mathbin{\big\backslash}\bigcup_{i<j}\{k\in K:\|k-k_i\|<\eta\}.
+\]
+
+Their union is \(K\). Choose \(N\) so that the remaining set \(B=K\setminus\bigcup_{j\leq N}A_j\) has \(\mu(B)<\eta/(1+2R)\), by countable additivity. The vector
+
+\[
+b_\eta=\sum_{j\leq N}\mu(A_j)k_j+\mu(B)k_1
+\]
+
+is a finite convex combination of points of \(K\). For \(f\in Y^*\), integrating the differences on the sets of this partition gives
+
+\[
+\left|f(b_\eta)-\int_Kf(k)\,d\mu(k)\right|
+\leq\|f\|\bigl(\eta+2R\mu(B)\bigr)<2\eta\|f\|.
+\]
+
+Take \(\eta=2^{-m}\). For two such approximants, Hahn--Banach norming gives
+
+\[
+\|b_{2^{-m}}-b_{2^{-l}}\|
+\leq2(2^{-m}+2^{-l}).
+\]
+
+Completeness supplies a limit \(b(\mu)\in Y\), and
+
+\[
+f(b(\mu))=\int_K f(k)\,d\mu(k)\qquad(f\in Y^*).
+\]
+
+These identities determine the vector uniquely, independently of the partitions and choices. They also show that \(b:P(K)\to Y\) is continuous for the weak topology, because every \(f|_K\) is continuous. It is affine, and \(b(\delta_k)=k\).
+
+Its image \(D\) is therefore weakly compact and convex and contains \(K\). Being weakly closed, it contains the norm-closed convex hull of \(K\). Conversely every barycenter was a norm limit of finite convex combinations, so \(D\) is contained in that hull. They are equal. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}124-\allowbreak{}124}
+\unituses{\ref{oa:ws-compact-radon-probability-space}, \ref{oa:ws-norm-constructed-barycentres}, \ref{oa:mazur-weak-and-norm-convex-closures}, \ref{oa:compact-closed-in-hausdorff-space}}\end{unitnotes}
+\begin{standing}X is real or complex Banach; K may be empty; no separability assumption on X or K.\end{standing}
+\begin{theorem}[Krein compactness of closed convex hulls]\label{oa:ws-krein-weakly-compact-convex-hull}
+If \(K\) is weakly compact in a Banach space \(X\), then
+
+\[
+C=\overline{\operatorname{co}K}^{\|\cdot\|}
+ =\overline{\operatorname{co}K}^{\rm weak}
+\]
+
+is weakly compact.
+\end{theorem}
+\begin{proof}
+The equality follows from Hahn--Banach separation. For empty \(K\), both hulls are empty and compact. Otherwise take a sequence \((x_n)\subseteq C\). For each \(n,m\geq1\), choose a finite convex combination \(c_{n,m}\) of points of \(K\) with \(\|x_n-c_{n,m}\|<2^{-m}\). The points appearing in all these combinations form a countable set \(S\subseteq K\).
+
+Let \(Y=\overline{\operatorname{span}S}^{\|\cdot\|}\). It is a closed separable Banach subspace, hence weakly closed. Thus \(K_0=K\cap Y\) is weakly compact in \(Y\). Every \(x_n\) lies in the norm-closed convex hull of \(K_0\), which is weakly compact by Lemma 3.1. Theorem 2.1 gives a subsequence converging weakly in \(Y\), hence in \(X\). Its limit lies in \(C\), since \(C\) is weakly closed.
+
+Every sequence in \(C\) therefore has a weakly convergent subsequence. Theorem 2.1 makes \(C\) relatively weakly compact; its weak closedness makes it compact. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}171-\allowbreak{}178}
+\unituses{\ref{oa:mazur-weak-and-norm-convex-closures}, \ref{oa:ws-separable-krein-convex-hull}, \ref{oa:eberlein-smulian-banach-space-equivalence}, \ref{oa:sequence-span-separable-and-dense-sphere}, \ref{oa:closed-linear-subspaces-weakly-closed}, \ref{oa:weak-topology-on-subspace-agrees}}\end{unitnotes}
+\begin{standing}A is any relatively weakly compact subset of a real or complex Banach space; emptyA is allowed.\end{standing}
+\begin{corollary}[Convexification preserves relative weak compactness]\label{oa:ws-relative-weak-compact-convexification}
+For a relatively weakly compact set, first take its weak closure. The same conclusion holds for its closed convex hull.
+\end{corollary}
+\begin{proof}
+For a relatively weakly compact set, first take its weak closure. The same conclusion holds for its closed convex hull.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}186-\allowbreak{}186}
+\unituses{\ref{oa:ws-krein-weakly-compact-convex-hull}, \ref{oa:mazur-weak-and-norm-convex-closures}}\end{unitnotes}
+\begin{standing}Gamma is an infinite index set; real or complex ell2(Gamma), with real nonnegative coefficients for convexity.\end{standing}
+\begin{exercise}[An uncountable weakly compact Hilbert convex hull]\label{oa:ws-uncountable-hilbert-convex-hull-example}
+\par\noindent\textbf{Exercise 6.1 --- An uncountable weakly compact hull (basic)}\par 
+
+For an infinite set \(\Gamma\), let \(e_\gamma\) be the unit vectors of \(\ell^2(\Gamma)\). Prove that \(K=\{0\}\cup\{e_\gamma:\gamma\in\Gamma\}\) is weakly compact and identify its closed convex hull. Show that the hull is not norm compact. If \(\Gamma\) is uncountable, show that its weak topology is not metrizable.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Every vector \(h\in\ell^2(\Gamma)\) has only finitely many coordinates of modulus at least any prescribed positive number. Consequently every weak neighborhood of \(0\) contains all but finitely many of the \(e_\gamma\). Each \(e_\gamma\) is isolated in \(K\) by its coordinate functional. In any open cover, a member containing \(0\) leaves only finitely many unit vectors to cover. This proves compactness.
+
+The hull is
+
+\[
+C=\left\{x\in\ell^2(\Gamma):x_\gamma\geq0,\ 
+\sup_{F\subseteq\Gamma,\ F\text{ finite}}\sum_{\gamma\in F}x_\gamma\leq1\right\}.
+\]
+
+The displayed inequalities persist under norm limits of convex combinations. Conversely, a vector in this set has countable support: the sets of coordinates of modulus at least \(1/n\) are finite. Its finite truncations converge in \(\ell^2\) and are convex combinations of the corresponding unit vectors and \(0\). Thus this is the norm-closed convex hull. Theorem 4.1 makes it weakly compact. Distinct unit vectors have norm distance \(\sqrt2\), so it is not norm compact.
+
+If the weak topology had a countable neighborhood base at \(0\), choose inside each member a basic neighborhood determined by finitely many dual vectors. Their supports have countable union. Choose \(\gamma\) outside that union. Then \(e_\gamma\) lies in every member of the proposed base, whereas the weak neighborhood \(\{x:|x_\gamma|<1/2\}\) excludes it. This contradicts the defining refinement property of a base. Hence the weak topology is not metrizable.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}198-\allowbreak{}200}
+\unituses{\ref{oa:arbitrary-hilbert-direct-sum-complete}, \ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:finite-subsums-countable-positive-support}, \ref{oa:ws-krein-weakly-compact-convex-hull}}\end{unitnotes}
+\begin{standing}The ambient normed space is c00(N), hence incomplete; closures are taken inside it.\end{standing}
+\begin{exercise}[Completeness is necessary for convex-hull compactness]\label{oa:ws-incomplete-convex-hull-counterexample}
+\par\noindent\textbf{Exercise 6.2 --- Why completeness is needed (intermediate)}\par 
+
+Equip the finite-support space \(E=c_{00}(\mathbb N)\) with the \(\ell^2\) norm. Show that \(K=\{0\}\cup\{e_n/n:n\geq1\}\) is norm compact in \(E\), but that its norm-closed convex hull in \(E\) is not weakly compact.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The sequence \(e_n/n\) converges to \(0\) in norm, so the same finite-cover argument as for a convergent sequence proves norm compactness. For each \(N\), the vector
+
+\[
+x_N=\sum_{n=1}^N\frac{2^{-n}}n e_n
+\]
+
+is a convex combination of points of \(K\), assigning the remaining weight to \(0\). If its hull were weakly compact, the sequence, regarded as a net, would have a convergent subnet with limit \(x\in E\). Every coordinate functional is continuous for the \(\ell^2\) norm. Its values along every subnet therefore force \(x_n=2^{-n}/n\) for all \(n\). That vector has infinite support and does not belong to \(E\), a contradiction. The ambient completion contains this limit, while the incomplete space does not. This pinpoints the role of Banach completeness in Lemma 3.1 and Theorem 4.1.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}weak-\allowbreak{}sequences-\allowbreak{}and-\allowbreak{}convex-\allowbreak{}hull-\allowbreak{}compactness.\allowbreak{}md:\allowbreak{}215-\allowbreak{}217}
+\unituses{\ref{oa:compact-finite-intersection-and-subnet-principles}}\end{unitnotes}

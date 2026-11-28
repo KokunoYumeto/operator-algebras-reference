@@ -52,6 +52,31 @@ If these hypotheses hold for every unitary of the commutant \(M'\) of a von Neum
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}closed-\allowbreak{}positive-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}283-\allowbreak{}283}
 \unituses{\ref{oa:form-invariant-unitary-commutes-with-operator}, \ref{oa:four-unitaries-span-unital-operator-algebra}, \ref{oa:finite-vector-bicommutant-approximation}, \ref{oa:self-adjoint-affiliation-spectral-projections}}\end{unitnotes}
 
+\section{Analytic algebra membership}
+\begin{standing}All scalar spaces are complex. Hilbert inner products are linear in the first argument. Hilbert spaces need not be separable. Every unbounded operator carries its actual domain. N is a von Neumann subalgebra of B(H). Phi takes bounded-operator values and all matrix coefficient functions are continuous on S(a) and holomorphic inside. Phi(t) belongs to N on the real boundary.\end{standing}
+\begin{lemma}[Weak-operator holomorphic strip continuation preserves von Neumann algebra membership]\label{oa:weak-operator-strip-stays-in-von-neumann-algebra}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  (\emph{Membership in a von Neumann algebra.}) Let \(N\subseteq B(H)\) be a von Neumann algebra and \(\Phi:\mathbb S(a)\to B(H)\) a function such that every \(z\mapsto\langle\Phi(z)\xi,\eta\rangle\) is continuous on \(\mathbb S(a)\) and holomorphic inside. If \(\Phi(t)\in N\) for all real \(t\), then \(\Phi(z)\in N\) for all \(z\in\mathbb S(a)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Let \(m'\in N'\) and \(\xi,\eta\in H\). The function \(z\mapsto\langle\Phi(z)m'\xi,\eta\rangle-\langle\Phi(z)\xi,m'^*\eta\rangle\) is continuous, holomorphic inside and zero on the real line, since \(\Phi(t)\) commutes with \(m'\). By boundary uniqueness it vanishes, so \(\Phi(z)\) commutes with \(N'\) and \(\Phi(z)\in N''=N\) by the bicommutant theorem. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}242-\allowbreak{}242}
+\unituses{\ref{oa:banach-closed-strip-boundary-uniqueness}, \ref{oa:finite-vector-bicommutant-approximation}}\end{unitnotes}
+
 \section{Continuous functionals}
 \begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. M is a complex linear subspace of B(H), not assumed closed. Continuity is with each topology restricted to M; functionals are complex linear.\end{standing}
 \begin{theorem}[Continuous linear functionals for plain and sigma operator topologies]\label{oa:continuous-duals-of-operator-topologies}
@@ -192,7 +217,8 @@ These simultaneous finite-vector conditions are exactly a neighborhood basis for
 Selecting approximants with finite sets increasing and error decreasing gives a directed net; this argument supplies no uniform norm bound and requires no countable cofinal set. We have explicitly used \(I\in\mathcal B\). Without it, the zero algebra on a nonzero space is already a counterexample to (BK.2).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}99-\allowbreak{}105}
-\unituses{\ref{oa:complex-projection-from-real-projection}, \ref{oa:rectangular-adjoints-and-cstar-norm}, \ref{oa:commutant-basic-operator-topologies}, \ref{oa:hilbert-valued-square-summable-direct-sums}}\end{unitnotes}
+\unituses{\ref{oa:complex-projection-from-real-projection}, \ref{oa:rectangular-adjoints-and-cstar-norm}, \ref{oa:commutant-basic-operator-topologies}, \ref{oa:hilbert-valued-square-summable-direct-sums}}
+\unitalso{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}28-\allowbreak{}28}\end{unitnotes}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. The algebra is complex, unital and star closed.\end{standing}
 \begin{corollary}[Equivalent concrete von Neumann algebra definitions]\label{oa:concrete-von-neumann-characterizations}
 A concrete von Neumann algebra is therefore equivalently a unital \emph{-algebra \(M=M''\), a strongly closed unital }-algebra, or a weakly closed one. It is norm closed, and the calculus constructed in BK-01 stays inside it.
@@ -211,6 +237,33 @@ Commuting with all unitaries therefore implies commuting with every element of t
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}278-\allowbreak{}278}
 \unituses{\ref{oa:commutant-basic-operator-topologies}, \ref{oa:concrete-von-neumann-characterizations}, \ref{oa:four-unitaries-span-unital-operator-algebra}}\end{unitnotes}
+\begin{standing}A is a self-adjoint operator algebra on arbitrary H, and I belongs to its strong closure.\end{standing}
+\begin{lemma}[A self-adjoint algebra with identity in its strong closure generates its bicommutant]\label{oa:strong-unit-nonunital-bicommutant}
+Any other star representation extending \(\rho\) satisfies the same identity by multiplication. The vectors \(\rho(f)u\) span a dense subspace, so this identity forces uniqueness. Its value at \(1\) is \(I\) by nondegeneracy. Finally, (9) and Lemma 1.1 show that the von Neumann algebra generated by \(\rho(C_0(X))\) is \(\rho(C_0(X))''\): adjoining \(I\) does not change its strong closure or commutant. \(\square\)
+\end{lemma}
+\begin{proof}
+Any other star representation extending \(\rho\) satisfies the same identity by multiplication. The vectors \(\rho(f)u\) span a dense subspace, so this identity forces uniqueness. Its value at \(1\) is \(I\) by nondegeneracy. Finally, (9) and Lemma 1.1 show that the von Neumann algebra generated by \(\rho(C_0(X))\) is \(\rho(C_0(X))''\): adjoining \(I\) does not change its strong closure or commutant. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}182-\allowbreak{}182}
+\unituses{\ref{oa:finite-vector-bicommutant-approximation}}\end{unitnotes}
+
+\section{Gaussian operator topology averages}
+\begin{standing}Scalar Banach spaces are complex unless real scalars are explicitly specified. Hilbert inner products are linear in the first variable; Hilbert spaces need not be separable. Unbounded operators retain their actual domains. N is a von Neumann algebra in B(H), X(t) is strongly continuous in N and uniformly bounded. In the covariance clause V is a strongly continuous unitary group normalizing N and X(t)=V(t)XV(-t) for X in N.\end{standing}
+\begin{lemma}[Gaussian operator averages stay in a von Neumann algebra and retain real covariance]\label{oa:von-neumann-gaussian-average-membership-and-covariance}
+If \(X(t)\) is strongly continuous in a von Neumann algebra \(N\subset B(H)\), with \(\sup_t\|X(t)\|\leq C\), then
+
+\begin{equation*}
+X_r(z)=\int g_r(t-z)X(t)dt
+\tag{MA.47}
+\end{equation*}
+
+is a vectorwise strong integral in \(N\), satisfies \(\|X_r(z)\|\leq Ce^{r(\operatorname{Im}z)^2}\), and is operator-norm entire. Finite sums lie in \(N\), and their strong limits commute with every member of \(N'\): pass each fixed bounded operator through the vector limits. Since \(N=N''\), those limits stay in \(N\). The uniform tail bound handles the infinite interval. The derivative majorant above also proves convergence of the scalar kernel difference quotients in \(L^1\); multiplying that difference by \(C\) through (MA.5) proves operator-norm differentiability. For \(X(t)=V(t)XV(-t)\), where a unitary group normalizes \(N\), the same substitution proves real covariance. These results do not assign an undefined imaginary conjugation to an unsmoothed operator.
+\end{lemma}
+\begin{proof}
+is a vectorwise strong integral in \(N\), satisfies \(\|X_r(z)\|\leq Ce^{r(\operatorname{Im}z)^2}\), and is operator-norm entire. Finite sums lie in \(N\), and their strong limits commute with every member of \(N'\): pass each fixed bounded operator through the vector limits. Since \(N=N''\), those limits stay in \(N\). The uniform tail bound handles the infinite interval. The derivative majorant above also proves convergence of the scalar kernel difference quotients in \(L^1\); multiplying that difference by \(C\) through (MA.5) proves operator-norm differentiability. For \(X(t)=V(t)XV(-t)\), where a unitary group normalizes \(N\), the same substitution proves real covariance. These results do not assign an undefined imaginary conjugation to an unsmoothed operator.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}514-\allowbreak{}521}
+\unituses{\ref{oa:strong-operator-gaussian-averages-norm-entire}, \ref{oa:finite-vector-bicommutant-approximation}}\end{unitnotes}
 
 \section{Metrizability}
 \begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. All boundedness is in operator norm. In (a), (zeta\_n) is dense in the unit ball of separable H. Part (b) concerns the closed unit ball of nonseparable H.\end{standing}

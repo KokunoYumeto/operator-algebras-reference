@@ -1790,6 +1790,30 @@ and in the same way \(\operatorname{Tr}(yx)=\sum_j\sum_i\langle x\varepsilon_j,\
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}1578-\allowbreak{}1578}
 \unituses{\ref{oa:hilbert-schmidt-products-and-factorization}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:banach-absolutely-summable-arbitrary-families}, \ref{oa:volterra-singular-values-and-trace-obstruction}}\end{unitnotes}
 
+\section{Bounded operator identities}
+\begin{standing}A is bounded and λ is a positive real number; no finite-\allowbreak{}dimensional, compactness or separability hypothesis is needed for this norm calculation.\end{standing}
+\begin{lemma}[A positive commutator weight cannot be killed by the adjoint]\label{oa:rt7-positive-commutator-weight-obstruction}
+\emph{Proof.} For the adjoint operators on \(\mathfrak g_{\mathbb C}\), metric invariance gives
+\[
+(\operatorname{ad}U)^*=-\operatorname{ad}(\overline U).
+\]
+Thus \(\operatorname{ad}E\) and \(\operatorname{ad}F\) are adjoints, while \(\operatorname{ad}H\) is self-adjoint.
+
+If \(v\in\mathfrak g_\alpha\) is orthogonal to \(E\), the same bracket computation used above gives \([v,\overline E]=0\): its pairing with \(Z\in\mathfrak t\) is \(ia(Z)b(v,\overline E)=0\), and it lies in \(\mathfrak t_{\mathbb C}\). Therefore \((\operatorname{ad}F)v=0\), while \((\operatorname{ad}H)v=2v\). Write \(A=\operatorname{ad}E\), \(B=\operatorname{ad}F=A^*\). Relation (2.3) implies
+\[
+2\|v\|^2=((AB-BA)v,v)=\|Bv\|^2-\|Av\|^2\leq0.
+\]
+\end{lemma}
+\begin{proof}
+If \(v\in\mathfrak g_\alpha\) is orthogonal to \(E\), the same bracket computation used above gives \([v,\overline E]=0\): its pairing with \(Z\in\mathfrak t\) is \(ia(Z)b(v,\overline E)=0\), and it lies in \(\mathfrak t_{\mathbb C}\). Therefore \((\operatorname{ad}F)v=0\), while \((\operatorname{ad}H)v=2v\). Write \(A=\operatorname{ad}E\), \(B=\operatorname{ad}F=A^*\). Relation (2.3) implies
+\[
+2\|v\|^2=((AB-BA)v,v)=\|Bv\|^2-\|Av\|^2\leq0.
+\]
+Hence \(v=0\). There is no nonzero vector orthogonal to \(E\) in that root space, proving dimension one. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}07.\allowbreak{}md:\allowbreak{}84-\allowbreak{}92}
+\unituses{\ref{oa:bounded-sesquilinear-form-representation}}\end{unitnotes}
+
 \section{Compact metric duals}
 \begin{standing}K is a compact metrizable group and μ is Haar probability measure with its ordinary completion.\end{standing}
 \begin{lemma}[L2 of normalized Haar measure on a compact metric group is separable]\label{oa:compact-metric-haar-l2-separable}
@@ -1903,6 +1927,30 @@ Let \(\mu\) be a finite measure and \(h>0\) almost everywhere with \(\int h\,d\m
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}110-\allowbreak{}110}
 \unituses{\ref{oa:density-measure-change-of-integral}, \ref{oa:nonnegative-zero-integral-criterion}, \ref{oa:scalar-l2-inner-product-norm}, \ref{oa:finite-tuple-measurability-continuous-composition}, \ref{oa:null-modifications-preserve-measurable-integrals}}\end{unitnotes}
 
+\section{Hilbert valued integration}
+\begin{standing}Gamma is locally compact Hausdorff; mu is compact-finite outer-regular Borel Radon with compact inner approximation on finite Borel sets. Measurability means compact Lusin measurability, equality is locally almost everywhere, and the integral is the supremum of compact-restricted integrals. It need not equal the original Borel integral on every Borel set. E is complex Banach and h is complex Hilbert. No global sigma-finiteness or separability unless stated.\end{standing}
+\begin{corollary}[Hilbert-valued local L2 is a Hilbert space]\label{oa:vv-local-hilbert-valued-l2}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \(L^2_{\mathfrak h}(\Gamma,\mu)\) is a Hilbert space with \(\langle f,g\rangle=\int\langle f(\gamma),g(\gamma)\rangle\,d\mu\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  is the case \(E=\mathbb C\). (2) follows by polarization; the integrand is \(\mu\)-measurable, and integrable by the Cauchy--Schwarz inequality. (3) The two spaces consist of the same functions, by Proposition 4.3(2), and have the same null sets, by Proposition 4.3(1); the inner products are given by the same integral. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}248-\allowbreak{}248}
+\unituses{\ref{oa:vv-local-vector-lp-function-model}, \ref{oa:local-measurability-operations-and-borel-versions}, \ref{oa:holder-minkowski-arbitrary-measures}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
 \section{Maximal tori}
 \begin{standing}Finite dimension; the zero-dimensional Hilbert space and empty family are included. Invariant subspaces reduce skew-adjoint operators, which justifies restriction in the induction.\end{standing}
 \begin{lemma}[Simultaneous diagonalization of commuting skew-adjoint operators]\label{oa:rt6-commuting-skew-adjoint-simultaneous-diagonalization}
@@ -1955,6 +2003,75 @@ For \(0<c<\|g\|_\infty\), the measurable set \(S=\{|g|>c\}\) has positive measur
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}237-\allowbreak{}237}
 \unituses{\ref{oa:sigma-algebras-measures-and-outer-measures}, \ref{oa:simple-and-nonnegative-integral-construction}, \ref{oa:scalar-l2-hilbert-completeness}}\end{unitnotes}
 
+\section{Multiplication operators}
+\begin{standing}X is a locally compact Hausdorff group with full completed locally determined Haar measure; h is bounded and continuous.\end{standing}
+\begin{lemma}[A continuous bounded Haar multiplier has its exact supremum norm]\label{oa:continuous-haar-multiplier-norm}
+where \(M_hv=hv\). Its norm is \(\|\widehat f\|_\infty\). Indeed the upper bound is immediate. If \(b<\|h\|_\infty\) for continuous \(h\), the open set \(\{|h|>b\}\) is nonempty and has positive Haar measure. Inner regularity supplies a compact subset \(K\) of positive finite measure; testing on \(1_K\) gives \(\|M_h\|\geq b\). These Haar properties are proved in nonabelian Haar Theorem 3.1. Let \(b\) increase to the supremum. Thus the reduced and full norms agree, proving (3). \(\square\)
+\end{lemma}
+\begin{proof}
+where \(M_hv=hv\). Its norm is \(\|\widehat f\|_\infty\). Indeed the upper bound is immediate. If \(b<\|h\|_\infty\) for continuous \(h\), the open set \(\{|h|>b\}\) is nonempty and has positive Haar measure. Inner regularity supplies a compact subset \(K\) of positive finite measure; testing on \(1_K\) gives \(\|M_h\|\geq b\). These Haar properties are proved in nonabelian Haar Theorem 3.1. Let \(b\) increase to the supremum. Thus the reduced and full norms agree, proving (3). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}74-\allowbreak{}74}
+\unituses{\ref{oa:ng-complete-locally-determined-haar-domain}}\end{unitnotes}
+\begin{standing}X is an LCA group with full completed locally determined Haar integration. h is an L-infinity class and a representative bounded by its essential norm is chosen.\end{standing}
+\begin{lemma}[Compact continuous Haar multipliers approximate bounded multipliers strongly with the same norm bound]\label{oa:haar-compact-multiplier-strong-density}
+It remains to show that continuous multipliers generate all of \(\mathcal M\). Fix \(h\in L^\infty(X)\), with a representative bounded by \(M\), and finitely many \(u_1,\ldots,u_n\in L^2(X)\). Put
+\(w=\sum_j|u_j|^2\in L^1(X)\). The positive finite measure \(d\nu=w\,d\mu\) on Borel sets is Radon by HA-LCA-03, Lemma 4.1. Both \(w\) and \(hw\) have Borel representatives by the earlier Haar support lemma. Dividing these representatives where \(w>0\), and setting the quotient to zero elsewhere, gives a Borel version of \(h\) for \(\nu\); modify it on its \(\nu\)-null exceptional set by clipping to the disk of radius \(M\). This justifies using \(h\) as an element of \(L^2(\nu)\), even though the original full-Haar representative need not be globally Borel.
+
+By Hilbert Proposition 6.2, choose \(a\in C_c(X)\) approximating \(h\) in \(L^2(\nu)\). Clip \(a\) radially to the closed disk of radius \(M\), obtaining \(b\in C_c(X)\) with \(\|b\|_\infty\leq M\). For \(M=0\) take \(b=0\). Since \(|h|\leq M\),
+\[
+ |b-h|\leq|b-a|+|a-h|\leq2|a-h|.
+\]
+Consequently the approximation can achieve
+\begin{equation*}
+\sum_{j=1}^n\|(M_b-M_h)u_j\|_2^2
+ =\int_X|b-h|^2\,d\nu<\varepsilon^2.
+\tag{18}
+\end{equation*}
+Directing by finite vector sets and tolerances proves strong approximation of \(M_h\) by continuous compactly supported multipliers, with the common norm bound \(M\).
+\end{lemma}
+\begin{proof}
+It remains to show that continuous multipliers generate all of \(\mathcal M\). Fix \(h\in L^\infty(X)\), with a representative bounded by \(M\), and finitely many \(u_1,\ldots,u_n\in L^2(X)\). Put
+\(w=\sum_j|u_j|^2\in L^1(X)\). The positive finite measure \(d\nu=w\,d\mu\) on Borel sets is Radon by HA-LCA-03, Lemma 4.1. Both \(w\) and \(hw\) have Borel representatives by the earlier Haar support lemma. Dividing these representatives where \(w>0\), and setting the quotient to zero elsewhere, gives a Borel version of \(h\) for \(\nu\); modify it on its \(\nu\)-null exceptional set by clipping to the disk of radius \(M\). This justifies using \(h\) as an element of \(L^2(\nu)\), even though the original full-Haar representative need not be globally Borel.
+
+By Hilbert Proposition 6.2, choose \(a\in C_c(X)\) approximating \(h\) in \(L^2(\nu)\). Clip \(a\) radially to the closed disk of radius \(M\), obtaining \(b\in C_c(X)\) with \(\|b\|_\infty\leq M\). For \(M=0\) take \(b=0\). Since \(|h|\leq M\),
+\[
+ |b-h|\leq|b-a|+|a-h|\leq2|a-h|.
+\]
+Consequently the approximation can achieve
+\begin{equation*}
+\sum_{j=1}^n\|(M_b-M_h)u_j\|_2^2
+ =\int_X|b-h|^2\,d\nu<\varepsilon^2.
+\tag{18}
+\end{equation*}
+Directing by finite vector sets and tolerances proves strong approximation of \(M_h\) by continuous compactly supported multipliers, with the common norm bound \(M\).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}283-\allowbreak{}295}
+\unituses{\ref{oa:l1-densities-finite-radon-isometric-embedding}, \ref{oa:ng-sigma-compact-borel-representatives}, \ref{oa:ha-hilbert-l2-full-domain-cc-density}}\end{unitnotes}
+\begin{standing}Gamma is locally compact Hausdorff; mu is compact-finite outer-regular Borel Radon with compact inner approximation on finite Borel sets. Measurability means compact Lusin measurability, equality is locally almost everywhere, and the integral is the supremum of compact-restricted integrals. It need not equal the original Borel integral on every Borel set. E is complex Banach and h is complex Hilbert. No global sigma-finiteness or separability unless stated.\end{standing}
+\begin{proposition}[Isometric multiplication by local L-infinity functions]\label{oa:vv-local-scalar-multiplication-isometry}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \(\pi_0(g)f=gf\) defines an isometric unital \(*\)-isomorphism \(\pi_0\) of \(L^\infty\) onto an algebra of operators on \(L^2(\Gamma,\mu)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Clearly \(\|\pi_0(g)\|\leq\|g\|_\infty\). With \(A\) and \(K\) as in (2), the vector \(1_{A\cap K}\) gives \(\|\pi_0(g)1_{A\cap K}\|\geq c\|1_{A\cap K}\|\). The algebraic properties hold pointwise. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}100-\allowbreak{}100}
+\unituses{\ref{oa:local-measurability-operations-and-borel-versions}, \ref{oa:local-integral-sum-over-compact-pieces}, \ref{oa:vv-local-hilbert-valued-l2}}\end{unitnotes}
+
 \section{Operator topologies}
 \begin{standing}Xi→X and Yi→Y strongly along the same directed set, and sup\_i ||Xi||<∞. The maps have compatible Hilbert-space source and target spaces.\end{standing}
 \begin{lemma}[Strong products converge when the left factors are uniformly bounded]\label{oa:strong-product-left-uniform-bound}
@@ -1974,6 +2091,27 @@ Write \(U_i=I-2iR_i\), \(U=I-2iR\). These are the unitary Cayley transforms. The
 \]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}spectral-\allowbreak{}calculus-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}391-\allowbreak{}396}\end{unitnotes}
+
+\section{Orthogonal reflections}
+\begin{standing}E is a real inner-product space and α is nonzero. The displayed decomposition proves the formula in arbitrary dimension; no completeness, finite dimension, or root system is required.\end{standing}
+\begin{lemma}[Orthogonal reflection in a real hyperplane]\label{oa:finite-root-real-orthogonal-reflection-formula}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  For every \(\alpha\in\Phi\), its orthogonal reflection
+  \begin{equation*}
+s_\alpha(x)=x-\langle x,\alpha^\vee\rangle\alpha,
+  \qquad \alpha^\vee=\frac{2\alpha}{(\alpha,\alpha)},
+  \qquad \langle x,\alpha^\vee\rangle=(x,\alpha^\vee)
+\tag{1.1}
+\end{equation*}
+\end{itemize}
+\end{lemma}
+\begin{proof}
+is excluded. Formula (1.1) fixes \(\alpha^\perp\), negates \(\alpha\), is orthogonal, and squares to the identity: write \(x=x_\perp+c\alpha\) to verify every assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}08.\allowbreak{}md:\allowbreak{}14-\allowbreak{}19}\end{unitnotes}
 
 \section{Orthogonal sums}
 \begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. The index set is arbitrary. Nonnegative sums are suprema of finite subsums; vector sums are nets over finite subsets.\end{standing}
@@ -2204,6 +2342,16 @@ Thus \(\|P_a-P_b\|\le2\|a-b\|\).
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}01.\allowbreak{}md:\allowbreak{}126-\allowbreak{}136}
 \unituses{\ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
+\section{Real inner product independence}
+\begin{standing}The ambient space is any real inner-product space, with no completeness or finite ambient dimension required. Distinct family indices have nonpositive pairings; a common γ has strictly positive pairing with every member. The empty family is independent.\end{standing}
+\begin{lemma}[Obtuse vectors in a common positive halfspace are independent]\label{oa:root-cont-positive-halfspace-independence}
+To prove independence, separate a linear relation into two positive combinations with disjoint supports, \(v=u\). Pairwise nonpositive inner products give \((v,u)\le0\), hence \(v=u=0\). A nonempty positive combination cannot be zero because its pairing with \(\gamma\) is positive. This is precisely the positive-halfspace hypothesis; pairwise nonpositive inner products alone would not suffice, as \(a,-a\) demonstrate. The indecomposables span because all roots are sums of them or negatives of such sums. They therefore form a basis; the previously obtained integral expansions and their negatives have the required signs.
+\end{lemma}
+\begin{proof}
+To prove independence, separate a linear relation into two positive combinations with disjoint supports, \(v=u\). Pairwise nonpositive inner products give \((v,u)\le0\), hence \(v=u=0\). A nonempty positive combination cannot be zero because its pairing with \(\gamma\) is positive. This is precisely the positive-halfspace hypothesis; pairwise nonpositive inner products alone would not suffice, as \(a,-a\) demonstrate. The indecomposables span because all roots are sums of them or negatives of such sums. They therefore form a basis; the previously obtained integral expansions and their negatives have the required signs.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}08.\allowbreak{}md:\allowbreak{}374-\allowbreak{}374}\end{unitnotes}
 
 \section{Unitary averages and fixed vectors}
 \begin{standing}U is a unitary representation of an arbitrary abstract group on a complex Hilbert space H. e0 is the orthogonal projection onto the common fixed-vector subspace. No separability, amenability or continuity assumption is required.\end{standing}

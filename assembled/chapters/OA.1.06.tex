@@ -370,6 +370,21 @@ For any real \(t\), choose the integer \(k\) with \(k\tau\le t<(k+1)\tau\). Peri
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}characters-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dual-\allowbreak{}group.\allowbreak{}md:\allowbreak{}61-\allowbreak{}61}
 \unituses{\ref{oa:circle-exponential-parametrization-kernel}, \ref{oa:coordinate-compactness-and-elementary-continuity}, \ref{oa:polish-compact-hausdorff-injection-homeomorphism}}\end{unitnotes}
 
+\section{Compact group actions}
+\begin{standing}Only a compact topological group, a metric space and a continuous isometric action are used in the extracted argument. No assertion identifying the quotient topology is added.\end{standing}
+\begin{lemma}[Compact isometric group actions give a metric on the orbit set]\label{oa:rt7-compact-isometric-orbit-metric}
+The Weyl group also measures how far two conjugacy classes in the Lie algebra lie apart. Let \(B\) be any invariant positive inner product on \(\mathfrak g\), and give the orbit space the distance
+\[
+d([X],[Y])=\min_{g\in G}\|X-\operatorname{Ad}_gY\|_B.
+\]
+Compactness attains the minimum. Invariance and composition prove the triangle inequality; a zero minimum means that the orbits coincide. Thus this is a metric on the set of adjoint orbits.
+\end{lemma}
+\begin{proof}
+Compactness attains the minimum. Invariance and composition prove the triangle inequality; a zero minimum means that the orbits coincide. Thus this is a metric on the set of adjoint orbits.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}07.\allowbreak{}md:\allowbreak{}160-\allowbreak{}164}
+\unituses{\texttt{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions\textasciitilde{}DG-\allowbreak{}FND\textasciitilde{}src\textasciitilde{}local-\allowbreak{}tools-\allowbreak{}for-\allowbreak{}bundles-\allowbreak{}and-\allowbreak{}transport\#\allowbreak{}2}}\end{unitnotes}
+
 \section{Compact group components}
 \begin{standing}G is a compact Hausdorff group, not necessarily abelian, and U is a clopen neighbourhood of its identity.\end{standing}
 \begin{lemma}[A clopen identity neighbourhood contains an open stabilizer subgroup]\label{oa:compact-group-clopen-stabilizer-open}
@@ -1275,6 +1290,15 @@ First choose \(h\) and then a sufficiently late \(d\). This proves convergence f
 \unituses{\ref{oa:ng-complete-locally-determined-haar-domain}, \ref{oa:ng-representatives-density-and-product-localization}, \ref{oa:dcc-bounded-dual-net-dense-test-extension}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
 
 \section{Full haar domains}
+\begin{standing}G is a locally compact Hausdorff abelian group with the full completed locally determined Haar measure, and f is a continuous absolutely integrable scalar function.\end{standing}
+\begin{lemma}[Every continuous integrable function is supported in an open sigma-compact subgroup]\label{oa:continuous-l1-open-sigma-compact-support}
+For later use, every continuous integrable function on \(G\) also satisfies the required support condition. Indeed, fix an open sigma-compact subgroup \(J\). A coset on which \(f\) is nonzero has strictly positive integral of \(|f|\), by continuity and full support. There can be only countably many such cosets: those with mass greater than \(1/n\) are finite for each \(n\). Adjoining one representative from each to \(J\) generates an open sigma-compact subgroup containing the nonzero set of \(f\). Thus the continuous functions used below are legitimate representatives. \(\square\)
+\end{lemma}
+\begin{proof}
+For later use, every continuous integrable function on \(G\) also satisfies the required support condition. Indeed, fix an open sigma-compact subgroup \(J\). A coset on which \(f\) is nonzero has strictly positive integral of \(|f|\), by continuity and full support. There can be only countably many such cosets: those with mass greater than \(1/n\) are finite for each \(n\). Adjoining one representative from each to \(J\) generates an open sigma-compact subgroup containing the nonzero set of \(f\). Thus the continuous functions used below are legitimate representatives. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}66-\allowbreak{}66}
+\unituses{\ref{oa:ng-complete-locally-determined-haar-domain}, \ref{oa:ng-common-sigma-compact-subgroup}, \ref{oa:uncountable-counting-integrable-support}}\end{unitnotes}
 \begin{standing}G is a locally compact Hausdorff group and f belongs to C0(G).\end{standing}
 \begin{lemma}[C0 functions have sigma-compact nonzero sets contained in an open sigma-compact subgroup]\label{oa:c0-functions-eligible-haar-representatives}
 Inversion on \(G\) gives \(\widehat f\in L^1(\Gamma)\) and \(\int_\Gamma\widehat f\,d\xi=f(0)\). Moreover \(\widehat f\in C_0(\Gamma)\), by the earlier general \(L^1\) transform theorem. Its nonzero set is the countable union of compact sets \(\{|\widehat f|\ge1/n\}\), so it is an eligible representative for Theorem 4.1 on \(\Gamma\). Its coset integrals are the everywhere finite values in (19). Hence
@@ -2552,6 +2576,12 @@ Finally let \(M\) be the closed orbit span of \(\xi\). If \(\eta\in M^\perp\), e
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}nonabelian-\allowbreak{}haar-\allowbreak{}integration.\allowbreak{}md:\allowbreak{}498-\allowbreak{}513}
 \unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:bounded-sesquilinear-form-representation}, \ref{oa:ng-representatives-density-and-product-localization}, \ref{oa:ng-modular-l1-banach-star-algebra}, \ref{oa:ng-full-domain-modular-change-of-variables}, \ref{oa:ng-self-adjoint-two-sided-approximate-identity}, \ref{oa:hilbert-orthogonal-projection}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, Gamma its compact-\allowbreak{}convergence character dual, and H an arbitrary complex Hilbert space. No separability, sigma-compactness or sigma-finiteness is assumed. Haar integration uses the complete locally determined domain. Inner products are linear in the first variable. The Fourier transform uses conjugate gamma(x), whereas the integrated unitary representation uses pi(x). PVMs are normalized and strongly countably additive on the Borel sigma-algebra. Regularity means that each finite positive scalar vector measure is Radon; it does not assert a countable compact exhaustion.\end{standing}
+\begin{corollary}[Bounded nondegenerate L1 representations recover their LCA group representation]\label{oa:lca-bounded-l1-representation-correspondence}
+Integration is a bijection between strongly continuous unitary representations of \(G\) and bounded nondegenerate star representations of \(L^1(G)\), on a fixed Hilbert space.
+\end{corollary}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}247-\allowbreak{}247}
+\unituses{\ref{oa:l1-unitary-representation-correspondence}}\end{unitnotes}
 
 \section{Invariant positive integrals}
 \begin{standing}S is any locally compact Hausdorff group, not necessarily abelian. J:Cc(S)→C is complex linear, positive on nonnegative real functions, nonzero and left translation invariant. The target measure is the complete locally determined Haar domain.\end{standing}
@@ -4317,6 +4347,24 @@ This cannot represent \(P_1[0]=0\). The diagonal is not contained in any open si
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}subgroups-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}annihilators.\allowbreak{}md:\allowbreak{}233-\allowbreak{}233}
 \unituses{\ref{oa:ng-complete-locally-determined-haar-domain}, \ref{oa:full-domain-weil-quotient-integration}, \ref{oa:positive-compact-lifts-for-coset-averaging}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, H is closed, Q=G/H and q is the quotient map. A=H perpendicular is identified topologically with the dual of Q. Haar measures dx,dh,dz satisfy Weil integration on Cc(G). The measure da on A is dual to dz. All Haar domains are the full completed locally determined domains, with no countability assumption. The Fourier transform conjugates its character. L1 classes and their pointwise representatives are distinguished. Literal coset integration uses an eligible Borel representative supported in an open sigma-compact subgroup, or an explicitly stated permitted variant.\end{standing}
+\begin{lemma}[Haar-null quotient sets have Haar-null inverse images]\label{oa:quotient-haar-null-set-pullback}
+If \(N\) is Haar-null in the full completed domain of \(Q\), then \(q^{-1}(N)\) is Haar-null in the full domain of \(G\).
+\end{lemma}
+\begin{proof}
+First let \(U\subseteq G\) be relatively compact and open. Its compact image \(q(\overline U)\) is contained in an open sigma-compact subgroup \(J\) of \(Q\): adjoining a compact identity neighbourhood and taking finite sums and differences gives such a subgroup, by the general Haar reading, Lemma 1.1. On \(J\), the full Haar domain is the completion of the sigma-compact Borel Haar measure. Thus \(N\cap J\) is contained in a Borel null set \(N_0\subseteq J\), which is also Borel in \(Q\).
+
+Apply HA-LCA-10, Theorem 4.1, to the Borel function
+\(1_U(x)1_{N_0}(q(x))\). It has finite integral and is zero outside a relatively compact set, so its representative satisfies the theorem's condition. Its coset integral is
+\[
+ 1_{N_0}(z)\,dh\{h:x+h\in U\}.
+\]
+The second factor is finite for every coset, since its section is contained in a compact subset of \(H\). Consequently the integral over \(Q\) is zero. Hence \(U\cap q^{-1}(N)\), a subset of a Haar-null Borel set, is measurable and null.
+
+Choose an open sigma-compact subgroup of \(G\). Each of its cosets has a countable cover by relatively compact open sets, so its intersection with \(q^{-1}(N)\) is null by the preceding paragraph. The full Haar domain and measure are the completed sum over these open cosets, as proved in the general Haar reading, Theorem 3.1. All component measures are zero; their sum is zero, even if there are uncountably many components. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}25-\allowbreak{}25}
+\unituses{\ref{oa:ng-common-sigma-compact-subgroup}, \ref{oa:ng-complete-locally-determined-haar-domain}, \ref{oa:full-domain-weil-quotient-integration}, \ref{oa:closed-lca-quotient-and-character-descent}}\end{unitnotes}
 
 \section{Regular unitary representations}
 \begin{standing}G is an arbitrary locally compact Hausdorff group with left Haar measure; R\_g f(t)=f(tg). L2 is taken with its usual Haar Hilbert-space structure. Continuity is topological strong operator continuity, with no sequence or countability reduction. The modular convention is ||R\_g ξ||2=Δ(g)\textasciicircum{}(-\allowbreak{}1/\allowbreak{}2)||ξ||2.\allowbreak{}\end{standing}
@@ -4443,6 +4491,16 @@ Let \(C\) be a compact neighbourhood of \(e\) and \(U=C\cap C^{-1}\), a compact 
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}297-\allowbreak{}297}
 \unituses{\ref{oa:open-closed-sigma-compact-subgroup}}\end{unitnotes}
+
+\section{Topological subgroups}
+\begin{standing}No Hausdorffness, compactness, metrizability or Lie hypothesis is needed for the extracted closed-preimage argument. The printed application uses convergent sequences in a Lie group.\end{standing}
+\begin{lemma}[The normalizer of a closed subgroup is closed]\label{oa:rt7-closed-subgroup-normalizer-is-closed}
+\emph{Proof.} The normalizer is closed: if \(g_j\to g\) with \(g_jTg_j^{-1}=T\), closedness of \(T\) gives \(gTg^{-1}\subset T\), and using \(g_j^{-1}\to g^{-1}\) gives equality. It is therefore a compact Lie group.
+\end{lemma}
+\begin{proof}
+The normalizer is closed: if \(g_j\to g\) with \(g_jTg_j^{-1}=T\), closedness of \(T\) gives \(gTg^{-1}\subset T\), and using \(g_j^{-1}\to g^{-1}\) gives equality. It is therefore a compact Lie group.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}07.\allowbreak{}md:\allowbreak{}26-\allowbreak{}26}\end{unitnotes}
 
 \section{Torus lattices}
 \begin{standing}Only a finite-dimensional real normed vector space and a discrete additive subgroup are assumed; compactness is required solely for the full-span conclusion.\end{standing}

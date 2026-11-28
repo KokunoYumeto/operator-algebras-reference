@@ -3,7 +3,7 @@
 \chaptermark{Spectral theory of bounded and unbounded}
 \label{oa:OA.1.03}
 \begin{chapterintro}
-The reviewed portion constructs bounded Borel calculus from cyclic scalar L2 representations and then recovers self-adjoint operators through the Cayley transform. Spectral integrals retain their maximal domains, so product closures, square roots, inverses and complex powers can be used without formal domain cancellation. Operator cores and form cores are distinguished, and generalized resolvents describe increasing closed-form limits even when the finite-energy domain is not dense. Strong convergence statements keep their uniform bounds and sequence or net hypotheses explicit. The chapter remains partial; all-source comparison, original attribution and the standard-material gap census remain open.
+The reviewed portion develops Banach algebras, spectrum, resolvents, characters and holomorphic functional calculus. The calculus retains its actual unital and zero-algebra conventions, nested contours, nonunital quotient condition, spectral mapping, interpolation and perturbation estimates. Principal logarithm branch assumptions and the distinction between scalar spectral containment and equality are explicit. Positive symmetric operators have a separate dense-range criterion for essential self-adjointness, distinct from its entire-group application. Original priority, the remaining source comparisons, full coverage and ordered proof checking remain open.
 \end{chapterintro}
 
 \section{Closed operators, domains and bounded cutoffs}
@@ -3335,6 +3335,15 @@ Put \(y=x_0^{-1}(x_0-x)\), so \(\|y\|\leq\|x_0^{-1}\|\|x-x_0\|<1\) and \(x=x_0(1
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}109-\allowbreak{}121}
 \unituses{\ref{oa:neumann-series-with-unnormalized-unit}}\end{unitnotes}
+\begin{standing}A is a unital complex C-star algebra, including the zero algebra. A1 is the forced unitization, p is the left-\allowbreak{}multiplication seminorm and N=max(p,absolute scalar part).\end{standing}
+\begin{exercise}[The forced unitization of a unital C-star algebra is a direct sum]\label{oa:banach-the-forced-unitization-of-a-unital-c-star-algebra-is-a-direct-sum}
+Let \(A\) be a C*-algebra with identity \(1_A\), and let \(N(a+\lambda)=\max\big(p(a+\lambda),|\lambda|\big)\) on \(A_1\), as in Proposition 3.4. Show that \(p(a+\lambda)=\|a+\lambda1_A\|\), and that \((a,\lambda)\mapsto(a+\lambda1_A,\lambda)\) is an isometric \(*\)-isomorphism of \((A_1,N)\) onto \(A\oplus\mathbb C\) with the norm \(\max(\|b\|,|\mu|)\). Conclude that \((A_1,N)\) is a C*-algebra, without using the inequality of Proposition 3.4(2).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} For \(b\in A\), \((a+\lambda)b=(a+\lambda1_A)b\), so \(p(a+\lambda)\) is the norm of left multiplication by the element \(a+\lambda1_A\) of \(A\), which is \(\|a+\lambda1_A\|\) by Proposition 3.4(1). So \(N(a+\lambda)=\max(\|a+\lambda1_A\|,|\lambda|)\), which is the norm of the image \((a+\lambda1_A,\lambda)\). The map is an algebra isomorphism by Proposition 3.3(3), and it preserves the involution because \((a+\lambda1_A)^*=a^*+\bar\lambda1_A\). The algebra \(A\oplus\mathbb C\) with componentwise operations and the maximum norm is a C*-algebra, because the C*-identity holds in each component. So \((A_1,N)\) is a C*-algebra.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}1034-\allowbreak{}1034}
+\unituses{\ref{oa:left-regular-c-star-unitization-norm}, \ref{oa:unitization-algebra-sum-norm-and-product-description}}\end{unitnotes}
 \begin{standing}Algebras are complex and associative; commutativity, an identity and completeness are imposed only where stated. The zero algebra is unital with identity0. A general unital Banach algebra is not assumed to satisfy ||1||=1. The intrinsic spectrum uses an identity in A; quasi-spectrum and radius are defined for arbitrary algebras through the forced unitization. The scalar spectral radius is the supremum of absolute values in the quasi-spectrum.\end{standing}
 \begin{definition}[Spectrum, forced-unitization quasi-spectrum and spectral radius]\label{oa:spectrum-quasispectrum-and-radius-conventions}
 Let \(A\) be unital and \(x\in A\). The \emph{spectrum} of \(x\) is
@@ -4715,6 +4724,385 @@ If \(\mu\notin f(\sigma(T))\), applying the calculus to \(1/(f-\mu)\) gives an i
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}66-\allowbreak{}74}
 \unituses{\ref{oa:selfadjoint-interval-continuous-calculus}, \ref{oa:selfadjoint-spectrum-approximate-eigenvectors}, \ref{oa:interval-calculus-vanishing-on-spectrum}, \ref{oa:continuous-extension-from-real-compact-set}}\end{unitnotes}
 
+\section{Exponentials and the invertible group}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The algebra is nontrivial. Principal logarithms are used only when the relevant spectrum is contained in the slit plane; the inverse log-exp identity uses the strip with imaginary part strictly between minus pi and pi. Commutativity is assumed only for the final single-exponential conclusion.\end{standing}
+\begin{proposition}[Exponentials, principal logarithms and the identity component]\label{oa:hfc-exponentials-principal-logarithms-and-the-identity-component}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\exp x=\sum_{n\geq0}x^n/n!\) converges absolutely, and it is the calculus of \(\lambda\mapsto e^\lambda\). If \(xy=yx\), then \(\exp(x+y)=\exp x\exp y\). Hence \(\exp(-x)=(\exp x)^{-1}\), \(\exp(A)\subseteq G(A)\), and \(t\mapsto\exp(tx)\) is a norm-continuous homomorphism from \((\mathbb R,+)\) into \(G(A)\).
+\item
+  Let \(G_0(A)\) be the connected component of \(1\) in \(G(A)\), the \emph{principal component}. It is an open and closed normal subgroup of \(G(A)\), and it consists of the elements that can be joined to \(1\) by a continuous path in \(G(A)\). It contains \(\exp(A)\). The quotient \(G(A)/G_0(A)\) is the \emph{index group}.
+\item
+  If \(\sigma_A(x)\subseteq D\), put \(\log x=\operatorname{Log}(x)\), the calculus of \(\operatorname{Log}\). Then \(\exp(\log x)=x\). If \(r(x-1)<1\), then \(\log x=-\sum_{n\geq1}(1-x)^n/n\).
+\item
+  If \(\sigma_A(x)\) lies in the strip \(S=\{|\operatorname{Im}\lambda|<\pi\}\), then \(\sigma_A(\exp x)\subseteq D\) and \(\log(\exp x)=x\).
+\item
+  \(G_0(A)\) is the subgroup generated by \(\exp(A)\). If \(A\) is commutative, \(G_0(A)=\exp(A)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(\|x^n/n!\|\leq\|x\|^n/n!\) for \(n\geq1\). Proposition 6.8, with \(c=0\) and \(\rho_0=\infty\), identifies \(\exp x\) with the calculus of \(e^\lambda\). For commuting \(x\) and \(y\), the Cauchy product of the two absolutely convergent series is allowed, and the binomial theorem turns it into \(\sum_n(x+y)^n/n!\). Also \(\exp0=1\). For continuity, \[
+  \begin{gathered}
+  \|\exp(tx)-\exp(t_0x)\|\\
+  \leq\|\exp(t_0x)\|\,\|\exp((t-t_0)x)-1\|\\
+  \leq\|\exp(t_0x)\|\big(e^{|t-t_0|\|x\|}-1\big).
+  \end{gathered}
+  \]
+\item
+  \(G(A)\) is open (Proposition 2.2), so each of its points has a ball around it inside \(G(A)\), and balls are convex. Hence the path components of \(G(A)\) are open. Each is also closed in \(G(A)\), since its complement is a union of path components. So the path component of \(1\) is connected, open and closed in \(G(A)\); it is therefore the connected component \(G_0(A)\). If \(\alpha\) and \(\beta\) are paths in \(G(A)\) from \(1\) to \(a\) and to \(b\), then \(t\mapsto\alpha(t)\beta(t)\) and \(t\mapsto\alpha(t)^{-1}\) are paths from \(1\) to \(ab\) and to \(a^{-1}\); the second is continuous because inversion is continuous (Proposition 2.2). For \(c\in G(A)\), \(t\mapsto c\alpha(t)c^{-1}\) is a path from \(1\) to \(cac^{-1}\). So \(G_0(A)\) is a normal subgroup. The path \(t\mapsto\exp(tx)\), \(0\leq t\leq1\), joins \(1\) to \(\exp x\).
+\item
+  By the composition rule, Theorem 6.10(3), with \(f=\operatorname{Log}\) and \(g=\exp\), \(\exp(\log x)=(\exp\circ\operatorname{Log})(x)=x\), because \(\exp\circ\operatorname{Log}\) is the identity function on \(D\). If \(r(x-1)<1\), Proposition 6.8 with \(c=1\) and \(\rho_0=1\) gives the series.
+\item
+  By the spectral mapping theorem, Theorem 6.10(2), \(\sigma_A(\exp x)=\exp(\sigma_A(x))\). For \(\lambda=a+ib\) with \(|b|<\pi\), \(e^\lambda=e^ae^{ib}\) is not in \((-\infty,0]\). So \(\sigma_A(\exp x)\subseteq D\). By Theorem 6.10(3) with \(f=\exp\) and \(g=\operatorname{Log}\), \(\log(\exp x)=(\operatorname{Log}\circ\exp)(x)\). On the open set \(S\supseteq\sigma_A(x)\), \(\operatorname{Log}\circ\exp\) is the identity function, so \((\operatorname{Log}\circ\exp)(x)=x\) by Proposition 6.5(2) and Theorem 6.7.
+\item
+  Let \(\Gamma_e\) be the subgroup generated by \(\exp(A)\). By (1) and (2), \(\Gamma_e\subseteq G_0(A)\). If \(\|y-1\|<1\), then \(r(y-1)<1\), so \(\sigma_A(y)\) lies in the disc \(|\lambda-1|<1\), inside \(D\), and \(y=\exp(\log y)\in\exp(A)\) by (3). If \(g\in\Gamma_e\) and \(\|z-g\|<1/\|g^{-1}\|\), then \(\|g^{-1}z-1\|<1\), so \(z=g(g^{-1}z)\in\Gamma_e\). So \(\Gamma_e\) is open. Its complement in \(G_0(A)\) is a union of cosets \(g\Gamma_e\), each open, so \(\Gamma_e\) is also closed in \(G_0(A)\). Since \(G_0(A)\) is connected, \(\Gamma_e=G_0(A)\). If \(A\) is commutative, \(\exp(A)\) is already a subgroup by (1), so \(G_0(A)=\exp(A)\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}631-\allowbreak{}635}
+\unituses{\ref{oa:absolute-banach-algebra-products-and-regrouping}, \ref{oa:hfc-spectral-radius-power-series-calculus-with-absolute-norm-convergence}, \ref{oa:invertible-group-open-and-inversion-continuous}, \ref{oa:normed-algebra-continuity-and-c-star-examples}, \ref{oa:hfc-holomorphic-invertibility-spectral-mapping-and-composition}, \ref{oa:hfc-contour-independence-germ-dependence-commutants-and-characters}, \ref{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}, \ref{oa:hfc-principal-logarithm-holomorphy-and-its-local-power-series}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}}\end{unitnotes}
+\begin{standing}The algebra is C(T) with pointwise operations and the supremum norm, where T is the complex unit circle. The proposed logarithm must be continuous on the circle.\end{standing}
+\begin{example}[The circle coordinate has no continuous logarithm]\label{oa:hfc-the-circle-coordinate-has-no-continuous-logarithm}
+Let \(A=C(\mathbb T)\), the continuous functions on the unit circle, and let \(z\) be the identity function. It is invertible, with inverse \(\bar z\). By (5), \(G_0(A)=\exp(A)\), and \(\exp g=e^{g}\) pointwise. Suppose \(z=e^{g}\) with \(g\in C(\mathbb T)\), and put \(h(t)=g(e^{it})-it\) for \(t\in[0,2\pi]\). Then \(e^{h(t)}=1\), so \(h\) takes values in \(2\pi i\mathbb Z\); being continuous, it is constant. But \(h(2\pi)=g(1)-2\pi i\neq g(1)=h(0)\). So \(z\notin G_0(A)\), and the index group of \(C(\mathbb T)\) is not trivial.
+\end{example}
+\begin{proof}
+\textbf{Example 7.2} (a nontrivial index group). Let \(A=C(\mathbb T)\), the continuous functions on the unit circle, and let \(z\) be the identity function. It is invertible, with inverse \(\bar z\). By (5), \(G_0(A)=\exp(A)\), and \(\exp g=e^{g}\) pointwise. Suppose \(z=e^{g}\) with \(g\in C(\mathbb T)\), and put \(h(t)=g(e^{it})-it\) for \(t\in[0,2\pi]\). Then \(e^{h(t)}=1\), so \(h\) takes values in \(2\pi i\mathbb Z\); being continuous, it is constant. But \(h(2\pi)=g(1)-2\pi i\neq g(1)=h(0)\). So \(z\notin G_0(A)\), and the index group of \(C(\mathbb T)\) is not trivial.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}651-\allowbreak{}651}
+\unituses{\ref{oa:hfc-exponentials-principal-logarithms-and-the-identity-component}, \texttt{ext:\allowbreak{}The complex exponential and the circle, Theorems 2–4 and Proposition 6 (named prerequisite unavailable in supplied corpus)}}\end{unitnotes}
+
+\section{Holomorphic functional calculus}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. It is unital; the zero algebra is allowed unless explicitly excluded. No normalization of the identity norm is assumed. x and y commute. The maximal commutative subalgebra contains the ambient identity, x and y.\end{standing}
+\begin{lemma}[A commuting pair lies in a closed inverse-closed commutative subalgebra]\label{oa:banach-a-commuting-pair-lies-in-a-closed-inverse-closed-commutative-subalgebra}
+\emph{Solution.} The subalgebra generated by \(1,x,y\) is commutative, and the union of a chain of commutative subalgebras is commutative. By Zorn's lemma there is a maximal commutative subalgebra \(B\) containing \(1,x,y\). Its closure is commutative, by continuity of multiplication, so \(B\) is closed. If \(b\in B\) is invertible in \(A\), then \(b^{-1}\) commutes with every \(c\in B\) (multiply \(cb=bc\) by \(b^{-1}\) on both sides), so the algebra generated by \(B\) and \(b^{-1}\) is commutative, and maximality gives \(b^{-1}\in B\). Hence \(\sigma_B(b)=\sigma_A(b)\) for \(b\in B\). Since \(B\) is a commutative unital Banach algebra, Theorem 11.1(2) gives \[
+\begin{gathered}
+\sigma_A(x+y)\\
+=\sigma_B(x+y)\\
+=\{\omega(x)+\omega(y):\omega\in\operatorname{Ch}(B)\}\\
+\subseteq\sigma_B(x)+\sigma_B(y)\\
+=\sigma_A(x)+\sigma_A(y),
+\end{gathered}
+\] and the same for \(xy\). Without commutativity, \(E_{12}+E_{21}\) has spectrum \(\{1,-1\}\), while \(\sigma(E_{12})+\sigma(E_{21})=\{0\}\). Also \(E_{12}E_{21}=E_{11}\) has spectrum \(\{0,1\}\), whereas \(\sigma(E_{12})\sigma(E_{21})=\{0\}\).
+\end{lemma}
+\begin{proof}
+\emph{Solution.} The subalgebra generated by \(1,x,y\) is commutative, and the union of a chain of commutative subalgebras is commutative. By Zorn's lemma there is a maximal commutative subalgebra \(B\) containing \(1,x,y\). Its closure is commutative, by continuity of multiplication, so \(B\) is closed. If \(b\in B\) is invertible in \(A\), then \(b^{-1}\) commutes with every \(c\in B\) (multiply \(cb=bc\) by \(b^{-1}\) on both sides), so the algebra generated by \(B\) and \(b^{-1}\) is commutative, and maximality gives \(b^{-1}\in B\). Hence \(\sigma_B(b)=\sigma_A(b)\) for \(b\in B\). Since \(B\) is a commutative unital Banach algebra, Theorem 11.1(2) gives \[
+\begin{gathered}
+\sigma_A(x+y)\\
+=\sigma_B(x+y)\\
+=\{\omega(x)+\omega(y):\omega\in\operatorname{Ch}(B)\}\\
+\subseteq\sigma_B(x)+\sigma_B(y)\\
+=\sigma_A(x)+\sigma_A(y),
+\end{gathered}
+\] and the same for \(xy\). Without commutativity, \(E_{12}+E_{21}\) has spectrum \(\{1,-1\}\), while \(\sigma(E_{12})+\sigma(E_{21})=\{0\}\). Also \(E_{12}E_{21}=E_{11}\) has spectrum \(\{0,1\}\), whereas \(\sigma(E_{12})\sigma(E_{21})=\{0\}\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}1016-\allowbreak{}1016}
+\unituses{\ref{oa:zorn-maximality-from-choice}, \ref{oa:normed-algebra-continuity-and-c-star-examples}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. x is an algebra element and f is holomorphic on an open neighbourhood U of its intrinsic spectrum. The chosen cycle surrounds that spectrum in U.\end{standing}
+\begin{definition}[The contour definition of holomorphic functional calculus]\label{oa:hfc-the-contour-definition-of-holomorphic-functional-calculus}
+Let \(A\) be a unital Banach algebra, \(x\in A\), \(U\subseteq\mathbb C\) open with \(\sigma_A(x)\subseteq U\), and \(f\in H(U)\). Choose a cycle \(\Gamma\) that surrounds \(\sigma_A(x)\) in \(U\), which exists by Theorem 6.2, and put
+\begin{equation*}
+\begin{gathered}
+f(x)\\
+=\frac1{2\pi i}\int_\Gamma f(\lambda)\,(\lambda-x)^{-1}\,d\lambda\\
+=\frac1{2\pi i}\int_\Gamma f(\lambda)\,R_x(\lambda)\,d\lambda .
+\end{gathered}
+\tag{6.1}
+\end{equation*}
+The integrand is continuous on \(\Gamma^*\), because \(\Gamma^*\subseteq\rho_A(x)\) and the resolvent is continuous there (Proposition 4.4(5)).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}476-\allowbreak{}485}
+\unituses{\ref{oa:polygonal-cycle-surrounds-compact-set}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. It is unital; the zero algebra is allowed unless explicitly excluded. No normalization of the identity norm is assumed. x and y commute for the asserted inclusions. The two counterexamples take place in the algebra of complex2 by2 matrices.\end{standing}
+\begin{exercise}[Spectral sum and product inclusions for commuting elements]\label{oa:banach-spectral-sum-and-product-inclusions-for-commuting-elements}
+Let \(A\) be a unital Banach algebra and \(x,y\in A\) with \(xy=yx\). Show that \(\sigma_A(x+y)\subseteq\sigma_A(x)+\sigma_A(y)\) and \(\sigma_A(xy)\subseteq\sigma_A(x)\sigma_A(y)\), and that commutativity cannot be dropped.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The subalgebra generated by \(1,x,y\) is commutative, and the union of a chain of commutative subalgebras is commutative. By Zorn's lemma there is a maximal commutative subalgebra \(B\) containing \(1,x,y\). Its closure is commutative, by continuity of multiplication, so \(B\) is closed. If \(b\in B\) is invertible in \(A\), then \(b^{-1}\) commutes with every \(c\in B\) (multiply \(cb=bc\) by \(b^{-1}\) on both sides), so the algebra generated by \(B\) and \(b^{-1}\) is commutative, and maximality gives \(b^{-1}\in B\). Hence \(\sigma_B(b)=\sigma_A(b)\) for \(b\in B\). Since \(B\) is a commutative unital Banach algebra, Theorem 11.1(2) gives \[
+\begin{gathered}
+\sigma_A(x+y)\\
+=\sigma_B(x+y)\\
+=\{\omega(x)+\omega(y):\omega\in\operatorname{Ch}(B)\}\\
+\subseteq\sigma_B(x)+\sigma_B(y)\\
+=\sigma_A(x)+\sigma_A(y),
+\end{gathered}
+\] and the same for \(xy\). Without commutativity, \(E_{12}+E_{21}\) has spectrum \(\{1,-1\}\), while \(\sigma(E_{12})+\sigma(E_{21})=\{0\}\). Also \(E_{12}E_{21}=E_{11}\) has spectrum \(\{0,1\}\), whereas \(\sigma(E_{12})\sigma(E_{21})=\{0\}\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}1014-\allowbreak{}1014}
+\unituses{\ref{oa:banach-a-commuting-pair-lies-in-a-closed-inverse-closed-commutative-subalgebra}, \ref{oa:gelfand-representation-commutative-banach-algebras}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. x is fixed and the scalar holomorphic functions and all surrounding cycles satisfy Definition 6.4. Each mentioned scalar functional is bounded; each mentioned character is nonzero and complex multiplicative.\end{standing}
+\begin{proposition}[Contour independence, germ dependence, commutants and characters]\label{oa:hfc-contour-independence-germ-dependence-commutants-and-characters}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every cycle that surrounds \(\sigma_A(x)\) in \(U\) gives the same element \(f(x)\).
+\item
+  If \(f\in H(U)\) and \(g\in H(V)\) agree on an open set \(W\) with \(\sigma_A(x)\subseteq W\subseteq U\cap V\), then \(f(x)=g(x)\). So \(f(x)\) depends only on the germ of \(f\) at \(\sigma_A(x)\), and (6.1) defines \(f(x)\) for every \(f\) holomorphic on some neighbourhood of \(\sigma_A(x)\). These functions form an algebra, with the operations taken on the intersection of the domains.
+\item
+  For \(\varphi\in A^*\), \(\varphi(f(x))=\frac1{2\pi i}\int_\Gamma f(\lambda)\,\varphi(R_x(\lambda))\,d\lambda\).
+\item
+  \(f(x)\) commutes with every element of \(A\) that commutes with \(x\).
+\item
+  If \(\chi:A\to\mathbb C\) is a unital homomorphism, then \(\chi(f(x))=f(\chi(x))\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Let \(\Gamma\) and \(\Gamma'\) both surround \(\sigma_A(x)\) in \(U\). Put \(V=U\setminus\sigma_A(x)\), an open set, and let \(\Gamma-\Gamma'\) be the cycle formed by the paths of \(\Gamma\) and the reversed paths of \(\Gamma'\). It lies in \(V\). For \(\alpha\notin V\), either \(\alpha\notin U\), where both indices are \(0\), or \(\alpha\in\sigma_A(x)\), where both are \(1\); so \(\operatorname{Ind}_{\Gamma-\Gamma'}(\alpha)=0\). The map \(\lambda\mapsto f(\lambda)R_x(\lambda)\) from \(V\) to \(A\) becomes holomorphic after any functional is applied (Proposition 4.4(5)). By Cauchy's theorem 6.1, its integral over \(\Gamma-\Gamma'\) is \(0\).
+\item
+  A cycle that surrounds \(\sigma_A(x)\) in \(W\) also surrounds it in \(U\) and in \(V\), because its index is \(0\) off \(W\). Compute both \(f(x)\) and \(g(x)\) with it.
+\item
+  and (4) Functionals and multiplications pass through the integral, and every \(R_x(\lambda)\) commutes with the elements that commute with \(x\) (Proposition 4.4(4)).
+\item
+  \(\chi\) is continuous, because a character of a Banach algebra has norm at most \(1\) (Proposition 10.3(1); its proof does not use the calculus). Applying \(\chi\) to \((\lambda-x)R_x(\lambda)=1\) gives \(\chi(R_x(\lambda))=(\lambda-\chi(x))^{-1}\). Also \(\chi(x)\in\sigma_A(x)\): otherwise \(\chi(x)-x\) would be invertible, and \(1=\chi\big((\chi(x)-x)(\chi(x)-x)^{-1}\big)=0\). By Cauchy's theorem 6.1 for the scalar function \(f\) at the point \(\chi(x)\),
+  \[
+  \begin{gathered}
+  \chi(f(x))\\
+  =\frac1{2\pi i}\int_\Gamma\frac{f(\lambda)}{\lambda-\chi(x)}\,d\lambda\\
+  =f(\chi(x))\operatorname{Ind}_\Gamma(\chi(x))\\
+  =f(\chi(x)).\\
+  \square
+  \end{gathered}
+  \]
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}488-\allowbreak{}492}
+\unituses{\ref{oa:weak-holomorphy-banach-valued-cauchy-taylor-liouville}, \ref{oa:polygonal-cycle-surrounds-compact-set}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:banach-algebra-characters-are-contractive}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The positive circle has centre c and positive radius r, the spectrum lies in its open disc, and its closed disc lies in the holomorphy domain U.\end{standing}
+\begin{corollary}[A circle inside the holomorphy domain is a valid calculus contour]\label{oa:hfc-a-circle-inside-the-holomorphy-domain-is-a-valid-calculus-contour}
+Let \(C=\partial D(c,r)\) be positively oriented, with \(\sigma_A(x)\subseteq D(c,r)\) and \(\bar D(c,r)\subseteq U\). Then Lemma 1.1 of the Cauchy lesson gives index \(1\) on the spectrum and \(0\) outside \(U\), so this one circle surrounds \(\sigma_A(x)\) in \(U\). More generally a single closed path with these two index conditions is a surrounding cycle and may be used in (6.1). The precise index conditions are all the calculus needs.
+\end{corollary}
+\begin{proof}
+\textbf{Remark 6.6} (one circle or one path). Let \(C=\partial D(c,r)\) be positively oriented, with \(\sigma_A(x)\subseteq D(c,r)\) and \(\bar D(c,r)\subseteq U\). Then Lemma 1.1 of the Cauchy lesson gives index \(1\) on the spectrum and \(0\) outside \(U\), so this one circle surrounds \(\sigma_A(x)\) in \(U\). More generally a single closed path with these two index conditions is a surrounding cycle and may be used in (6.1). The precise index conditions are all the calculus needs.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}508-\allowbreak{}508}
+\unituses{\ref{oa:cycle-index-integer-constancy-circle-square}}\end{unitnotes}
+\begin{standing}The algebra is the scalar complex field, x=0, a is a nonzero complex number, U is the plane with a removed, and f(lambda)=1/\allowbreak{}(lambda-\allowbreak{}a).\allowbreak{}\end{standing}
+\begin{example}[A contour enclosing an excluded pole gives the wrong functional calculus]\label{oa:hfc-a-contour-enclosing-an-excluded-pole-gives-the-wrong-functional-calculus}
+The requirement that the region bounded by \(C\) lie in \(U\) cannot be dropped. Take \(A=\mathbb C\), \(x=0\), \(a\neq0\), \(U=\mathbb C\setminus\{a\}\) and \(f(\lambda)=1/(\lambda-a)\). The circle \(|\lambda|=|a|/2\) gives \(\frac1{2\pi i}\oint f(\lambda)\lambda^{-1}\,d\lambda=-1/a\), while the circle \(|\lambda|=2|a|\) gives \(-1/a+1/a=0\). If the second circle were allowed, it would give \(f(x)=0\) and, for \(g(\lambda)=\lambda-a\), \(g(x)=-a\), but \((fg)(x)=1\); so the product rule of Theorem 6.7 below would fail.
+\end{example}
+\begin{proof}
+The requirement that the region bounded by \(C\) lie in \(U\) cannot be dropped. Take \(A=\mathbb C\), \(x=0\), \(a\neq0\), \(U=\mathbb C\setminus\{a\}\) and \(f(\lambda)=1/(\lambda-a)\). The circle \(|\lambda|=|a|/2\) gives \(\frac1{2\pi i}\oint f(\lambda)\lambda^{-1}\,d\lambda=-1/a\), while the circle \(|\lambda|=2|a|\) gives \(-1/a+1/a=0\). If the second circle were allowed, it would give \(f(x)=0\) and, for \(g(\lambda)=\lambda-a\), \(g(x)=-a\), but \((fg)(x)=1\); so the product rule of Theorem 6.7 below would fail.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}510-\allowbreak{}510}
+\unituses{\ref{oa:cycle-index-integer-constancy-circle-square}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}}\end{unitnotes}
+\begin{standing}A is a complex Banach algebra without an identity, A1 is its forced unitization, j is the ideal embedding and q is the scalar quotient character. The function f is holomorphic on a neighbourhood of the quasi-spectrum of x, equivalently the intrinsic spectrum of j(x), which contains zero.\end{standing}
+\begin{corollary}[Nonunital holomorphic calculus lands in the original algebra exactly when f(0)=0]\label{oa:hfc-nonunital-holomorphic-calculus-lands-in-the-original-algebra-exactly-when-f-0-0}
+\emph{Nonunital algebras.} If \(A\) has no identity, apply the calculus in \(A_1\) to \(j(x)\), whose spectrum is \(\sigma'_A(x)\). Since \(q\) is a unital homomorphism with \(q(j(x))=0\), part (5) gives \(q(f(x))=f(0)\). So \(f(x)\in j(A)\) exactly when \(f(0)=0\). The next lesson proves the analogue for the continuous functional calculus of a normal element of a C*-algebra.
+\end{corollary}
+\begin{proof}
+\emph{Nonunital algebras.} If \(A\) has no identity, apply the calculus in \(A_1\) to \(j(x)\), whose spectrum is \(\sigma'_A(x)\). Since \(q\) is a unital homomorphism with \(q(j(x))=0\), part (5) gives \(q(f(x))=f(0)\). So \(f(x)\in j(A)\) exactly when \(f(0)=0\). The next lesson proves the analogue for the continuous functional calculus of a normal element of a C*-algebra.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}514-\allowbreak{}514}
+\unituses{\ref{oa:unitization-algebra-sum-norm-and-product-description}, \ref{oa:hfc-contour-independence-germ-dependence-commutants-and-characters}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. x is fixed, U is open and contains the intrinsic spectrum, and H(U) carries compact-uniform convergence.\end{standing}
+\begin{theorem}[Holomorphic functional calculus is a continuous unital homomorphism]\label{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}
+Let \(A\) be a unital Banach algebra, \(x\in A\), and \(U\supseteq\sigma_A(x)\) open. The map \(f\mapsto f(x)\) from \(H(U)\) to \(A\) is a unital algebra homomorphism: it is linear, \((fg)(x)=f(x)g(x)\), \(1(x)=1\), and \(u(x)=x\) for \(u(\lambda)=\lambda\). So \(p(x)\) has its usual meaning for every polynomial \(p\). The map is continuous: if \(f_n\to f\) uniformly on compact subsets of \(U\), then \(f_n(x)\to f(x)\). Any two elements \(f(x),g(x)\) commute.
+\end{theorem}
+\begin{proof}
+Linearity is clear.
+
+\emph{Products.} Choose a cycle \(\Gamma_2\) that surrounds \(\sigma_A(x)\) in \(U\). The set \(K_2=K_{\Gamma_2}\), defined after Lemma 6.3, is compact and lies in \(U\); choose a cycle \(\Gamma_1\) that surrounds \(K_2\) in \(U\). Since \(\sigma_A(x)\subseteq K_2\), \(\Gamma_1\) also surrounds \(\sigma_A(x)\) in \(U\). Moreover \(\Gamma_1^*\cap\Gamma_2^*=\varnothing\), \(\operatorname{Ind}_{\Gamma_2}(\lambda)=0\) for \(\lambda\in\Gamma_1^*\) (such \(\lambda\) lie outside \(K_2\)), and \(\operatorname{Ind}_{\Gamma_1}(\mu)=1\) for \(\mu\in\Gamma_2^*\subseteq K_2\). By the resolvent identity, for \(\lambda\in\Gamma_1^*\) and \(\mu\in\Gamma_2^*\),
+\begin{equation*}
+R_x(\lambda)R_x(\mu)=\frac{R_x(\mu)-R_x(\lambda)}{\lambda-\mu}.
+\tag{6.2}
+\end{equation*}
+With the rules for integrals stated at the start of this section,
+\[
+\begin{gathered}
+f(x)g(x)\\
+=\frac1{(2\pi i)^2}\int_{\Gamma_1}\int_{\Gamma_2}f(\lambda)g(\mu)R_x(\lambda)R_x(\mu)\,d\mu\,d\lambda\\
+=I_1-I_2,
+\end{gathered}
+\]
+where
+\[
+\begin{gathered}
+I_1\\
+=\frac1{(2\pi i)^2}\int_{\Gamma_2}g(\mu)R_x(\mu)\Big(\int_{\Gamma_1}\frac{f(\lambda)}{\lambda-\mu}\,d\lambda\Big)d\mu,\\
+I_2\\
+=\frac1{(2\pi i)^2}\int_{\Gamma_1}f(\lambda)R_x(\lambda)\Big(\int_{\Gamma_2}\frac{g(\mu)}{\lambda-\mu}\,d\mu\Big)d\lambda .
+\end{gathered}
+\]
+By Cauchy's theorem 6.1 for \(g\), the inner integral of \(I_2\) is \(-2\pi i\operatorname{Ind}_{\Gamma_2}(\lambda)g(\lambda)=0\), so \(I_2=0\). By Cauchy's theorem 6.1 for \(f\), the inner integral of \(I_1\) is \(2\pi i\operatorname{Ind}_{\Gamma_1}(\mu)f(\mu)=2\pi i f(\mu)\). So \(I_1=\frac1{2\pi i}\int_{\Gamma_2}f(\mu)g(\mu)R_x(\mu)\,d\mu=(fg)(x)\).
+
+\emph{The functions \(1\) and \(u\).} Both are entire, so by Proposition 6.5(2) we may compute them with \(U=\mathbb C\) and \(\Gamma\) the positively oriented circle \(|\lambda|=\rho\), where \(\rho>\|x\|\). By Lemma 6.3, and since \(\sigma_A(x)\) lies in the disc of radius \(\|x\|\) (Proposition 4.4(1)), \(\Gamma\) surrounds \(\sigma_A(x)\) in \(\mathbb C\). By (4.1), \(\lambda^mR_x(\lambda)=\sum_nx^n\lambda^{m-n-1}\) uniformly on \(\Gamma^*\), and \(\frac1{2\pi i}\oint\lambda^{m-n-1}\,d\lambda\) is \(1\) if \(n=m\) and \(0\) otherwise. So \(1(x)=x^0=1\) and \(u(x)=x\).
+
+\emph{Continuity.} With one fixed \(\Gamma\), \[
+\begin{gathered}
+\|f_n(x)-f(x)\|\\
+\leq\frac{\ell(\Gamma)}{2\pi}\sup_{\Gamma^*}|f_n-f|\,\sup_{\Gamma^*}\|R_x\|.
+\end{gathered}
+\]
+
+\emph{Commutation.} \(f(x)g(x)=(fg)(x)=(gf)(x)=g(x)f(x)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}518-\allowbreak{}518}
+\unituses{\ref{oa:hfc-index-one-regions-and-compact-filled-cycle-sets}, \ref{oa:polygonal-cycle-surrounds-compact-set}, \ref{oa:weak-holomorphy-banach-valued-cauchy-taylor-liouville}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:hfc-contour-independence-germ-dependence-commutants-and-characters}, \ref{oa:cycle-index-integer-constancy-circle-square}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The scalar series is centered at c and has convergence radius rho0 strictly larger than the spectral radius of x-c times the identity.\end{standing}
+\begin{proposition}[Spectral-radius power-series calculus with absolute norm convergence]\label{oa:hfc-spectral-radius-power-series-calculus-with-absolute-norm-convergence}
+Let \(f(\lambda)=\sum_nc_n(\lambda-c)^n\) converge for \(|\lambda-c|<\rho_0\), and let \(r(x-c)<\rho_0\). Then \(\sigma_A(x)\) lies in the disc \(|\lambda-c|<\rho_0\), and \(f(x)=\sum_nc_n(x-c)^n\), with the series converging absolutely in norm. In particular, the calculus of \(\lambda\mapsto e^\lambda\) is \(\exp x=\sum_nx^n/n!\) (Section 7).
+\end{proposition}
+\begin{proof}
+By parts (5) and (1) of Proposition 4.2, \(\sigma_A(x)=c+\sigma_A(x-c)\) lies in \(|\lambda-c|\leq r(x-c)\). Choose \(\rho\) with \(r(x-c)<\rho<\rho_0\), and let \(\Gamma\) be the positively oriented circle \(|\lambda-c|=\rho\). By Lemma 6.3 it surrounds \(\sigma_A(x)\) in the disc \(\{|\lambda-c|<\rho_0\}\). The series of \(f\) converges uniformly on \(\Gamma^*\). Integrating term by term, and using the theorem for the polynomials \((\lambda-c)^n\), gives \(f(x)=\sum_nc_n(x-c)^n\); the partial sums converge in norm.
+
+To prove absolute convergence, choose \(q\) with \(r(x-c)<q<\rho_0\). The spectral radius formula gives \(\|(x-c)^n\|\leq q^n\) for all sufficiently large \(n\). Enlarging a constant to cover the finitely many remaining powers, including \(n=0\), gives \(C\geq1\) such that \(\|(x-c)^n\|\leq Cq^n\) for every \(n\geq0\). Choose \(Q\) with \(q<Q<\rho_0\). Convergence of the scalar series at \(c+Q\) implies that its terms are bounded: \(|c_n|Q^n\leq B\) for some \(B>0\) and every \(n\). Consequently
+\[
+\begin{gathered}
+\sum_{n\geq0}\|c_n(x-c)^n\|\\
+\leq CB\sum_{n\geq0}(q/Q)^n\\
+=\frac{CB}{1-q/Q}<\infty.
+\end{gathered}
+\] \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}559-\allowbreak{}559}
+\unituses{\ref{oa:algebraic-spectrum-identities}, \ref{oa:cycle-index-integer-constancy-circle-square}, \ref{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}, \ref{oa:spectral-radius-formula-general-banach-algebras}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. N is nonzero with N squared equal to zero, alpha is complex, and x=alpha times the identity plus N. The scalar function is holomorphic near alpha.\end{standing}
+\begin{example}[A nilpotent direction makes holomorphic calculus depend on derivatives]\label{oa:hfc-a-nilpotent-direction-makes-holomorphic-calculus-depend-on-derivatives}
+Let \(x=\alpha+N\) with \(N^2=0\) and \(N\neq0\), for instance a \(2\times2\) Jordan block. Then \(\sigma_A(x)=\{\alpha\}\) (the spectrum of \(N\) is not empty and \(r(N)=0\)), and by the proposition \(f(x)=f(\alpha)+f'(\alpha)N\) for every \(f\) holomorphic near \(\alpha\). So \(f(x)\) is not determined by the values of \(f\) on \(\sigma_A(x)\).
+\end{example}
+\begin{proof}
+\textbf{Example 6.9.} Let \(x=\alpha+N\) with \(N^2=0\) and \(N\neq0\), for instance a \(2\times2\) Jordan block. Then \(\sigma_A(x)=\{\alpha\}\) (the spectrum of \(N\) is not empty and \(r(N)=0\)), and by the proposition \(f(x)=f(\alpha)+f'(\alpha)N\) for every \(f\) holomorphic near \(\alpha\). So \(f(x)\) is not determined by the values of \(f\) on \(\sigma_A(x)\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}572-\allowbreak{}572}
+\unituses{\ref{oa:nonempty-spectrum-nontrivial-banach-algebra}, \ref{oa:spectral-radius-formula-general-banach-algebras}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:hfc-spectral-radius-power-series-calculus-with-absolute-norm-convergence}, \ref{oa:holomorphy-taylor-expansion-cauchy-estimates}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. f is holomorphic on an open neighbourhood of the spectrum of x. For composition, g is holomorphic on an open neighbourhood of the image spectrum f(spectrum(x)).\end{standing}
+\begin{theorem}[Holomorphic invertibility, spectral mapping and composition]\label{oa:hfc-holomorphic-invertibility-spectral-mapping-and-composition}
+Let \(A\) be a unital Banach algebra, \(x\in A\), \(U\supseteq\sigma_A(x)\) open, and \(f\in H(U)\).
+1. \(f(x)\) is invertible if and only if \(f\) has no zero on \(\sigma_A(x)\). Then \(f(x)^{-1}=(1/f)(x)\), where \(1/f\) is holomorphic on the open set \(\{\lambda\in U:f(\lambda)\neq0\}\supseteq\sigma_A(x)\).
+2. (\emph{Spectral mapping theorem.}) \(\sigma_A(f(x))=f(\sigma_A(x))\).
+3. (\emph{Composition.}) Let \(V\supseteq f(\sigma_A(x))\) be open and \(g\in H(V)\). Then \(g\circ f\) is holomorphic on \(U\cap f^{-1}(V)\), which contains \(\sigma_A(x)\), and \((g\circ f)(x)=g(f(x))\).
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  If \(f\) has no zero on \(\sigma_A(x)\), then \(1/f\) is holomorphic on \(W=\{\lambda\in U:f(\lambda)\neq0\}\supseteq\sigma_A(x)\), and \(f\cdot(1/f)=1\) on \(W\). By Theorem 6.7 and Proposition 6.5(2), \(f(x)(1/f)(x)=(1/f)(x)f(x)=1\). Conversely, let \(f(\alpha)=0\) with \(\alpha\in\sigma_A(x)\). The Taylor expansion of \(f\) at \(\alpha\) (from Cauchy's theorem 6.1) has no constant term. So \(k(\lambda)=f(\lambda)/(\lambda-\alpha)\) for \(\lambda\neq\alpha\), with \(k(\alpha)=f'(\alpha)\), defines \(k\in H(U)\), and \(f(\lambda)=(\lambda-\alpha)k(\lambda)\). By Theorem 6.7, \(f(x)=(x-\alpha)k(x)=k(x)(x-\alpha)\). If \(f(x)\) had an inverse \(w\), then \(k(x)w\) would be a right inverse and \(wk(x)\) a left inverse of the noninvertible element \(x-\alpha\).
+\item
+  For \(\beta\in\mathbb C\), \((f-\beta)(x)=f(x)-\beta\) by Theorem 6.7. By (1), \(\beta\in\sigma_A(f(x))\) if and only if \(f-\beta\) has a zero on \(\sigma_A(x)\), that is, \(\beta\in f(\sigma_A(x))\).
+\item
+  The set \(U_0=U\cap f^{-1}(V)\) is open, contains \(\sigma_A(x)\), and \(g\circ f\in H(U_0)\). By (2), \(f(\sigma_A(x))=\sigma_A(f(x))\). Choose a cycle \(\Gamma_V\) that surrounds \(f(\sigma_A(x))\) in \(V\). The set \(O=O_{\Gamma_V}\), defined after Lemma 6.3, is open, lies in \(V\), and contains \(f(\sigma_A(x))\). So \(W=U\cap f^{-1}(O)\) is an open subset of \(U_0\) that contains \(\sigma_A(x)\). Choose a cycle \(\Gamma_W\) that surrounds \(\sigma_A(x)\) in \(W\). For \(\zeta\in\Gamma_V^*\) and \(\lambda\in W\) we have \(f(\lambda)\in O\), so \(f(\lambda)\neq\zeta\). Thus \(\lambda\mapsto(\zeta-f(\lambda))^{-1}\) is holomorphic on \(W\), and by (1), applied in \(W\),
+  \[
+  (\zeta-f(x))^{-1}=\frac1{2\pi i}\int_{\Gamma_W}(\zeta-f(\lambda))^{-1}R_x(\lambda)\,d\lambda .
+  \]
+  Since \(\Gamma_V\) surrounds \(\sigma_A(f(x))\) in \(V\), inserting this and exchanging the order of integration (the integrand is continuous on \(\Gamma_V^*\times\Gamma_W^*\)) gives
+  \[
+  \begin{gathered}
+  g(f(x))\\
+  =\frac1{2\pi i}\int_{\Gamma_V}g(\zeta)(\zeta-f(x))^{-1}\,d\zeta\\
+  =\frac1{2\pi i}\int_{\Gamma_W}\Big(\frac1{2\pi i}\int_{\Gamma_V}\frac{g(\zeta)}{\zeta-f(\lambda)}\,d\zeta\Big)R_x(\lambda)\,d\lambda .
+  \end{gathered}
+  \]
+  For \(\lambda\in\Gamma_W^*\), \(f(\lambda)\in O\subseteq V\setminus\Gamma_V^*\), so by Cauchy's theorem 6.1 the inner integral is \(g(f(\lambda))\operatorname{Ind}_{\Gamma_V}(f(\lambda))=g(f(\lambda))\). Hence \[
+  \begin{gathered}
+  g(f(x))\\
+  =\frac1{2\pi i}\int_{\Gamma_W}(g\circ f)(\lambda)R_x(\lambda)\,d\lambda\\
+  =(g\circ f)(x),
+  \end{gathered}
+  \] by Proposition 6.5(2). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}576-\allowbreak{}579}
+\unituses{\ref{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}, \ref{oa:hfc-contour-independence-germ-dependence-commutants-and-characters}, \ref{oa:holomorphy-taylor-expansion-cauchy-estimates}, \ref{oa:polygonal-cycle-surrounds-compact-set}, \ref{oa:hfc-index-one-regions-and-compact-filled-cycle-sets}, \ref{oa:weak-holomorphy-banach-valued-cauchy-taylor-liouville}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. It is unital; the zero algebra is allowed unless explicitly excluded. No normalization of the identity norm is assumed. The algebra is nontrivial and commutative, as in the source context. w is an element with w to a positive integer power equal to the identity.\end{standing}
+\begin{lemma}[Finite-order invertible elements in the commutative algebra admit logarithms]\label{oa:banach-finite-order-invertible-elements-in-the-commutative-algebra-admit-logarithms}
+\emph{Solution.} By Proposition 7.1(5), \(x^n=\exp y\) for some \(y\). Put \(z=\exp(y/n)\in G_0(A)\) and \(w=xz^{-1}\). Since \(A\) is commutative, \(w^n=x^nz^{-n}=\exp(y)\exp(-y)=1\). By the spectral mapping theorem (Theorem 6.10(2)), \(\{\lambda^n:\lambda\in\sigma_A(w)\}=\sigma_A(w^n)=\{1\}\), so \(\sigma_A(w)\) lies in the finite set of \(n\)-th roots of unity. Choose \(0<\rho<1\) so small that the open discs of radius \(\rho\) around these roots are disjoint (for \(n\geq2\), adjacent roots are \(2\sin(\pi/n)\) apart, so \(\rho=1/2\) is too large once \(n\geq7\)). Write each root as \(\zeta=e^{i\theta}\) with \(\theta\) real. On the disc around \(\zeta\), \(|\lambda/\zeta-1|=|\lambda-\zeta|<\rho<1\), so \(L(\lambda)=\operatorname{Log}(\lambda/\zeta)+i\theta\) is holomorphic there and \(e^{L(\lambda)}=(\lambda/\zeta)\zeta=\lambda\). Together these functions define \(L\in H(U)\) on the union \(U\) of the discs, with \(\exp\circ L=\) identity. By the composition rule, Theorem 6.10(3), \(\exp(L(w))=w\), so \(w\in\exp(A)=G_0(A)\), and \(x=wz\in G_0(A)\). The set \(U\) is not connected, so this uses the calculus over cycles.
+\end{lemma}
+\begin{proof}
+\emph{Solution.} By Proposition 7.1(5), \(x^n=\exp y\) for some \(y\). Put \(z=\exp(y/n)\in G_0(A)\) and \(w=xz^{-1}\). Since \(A\) is commutative, \(w^n=x^nz^{-n}=\exp(y)\exp(-y)=1\). By the spectral mapping theorem (Theorem 6.10(2)), \(\{\lambda^n:\lambda\in\sigma_A(w)\}=\sigma_A(w^n)=\{1\}\), so \(\sigma_A(w)\) lies in the finite set of \(n\)-th roots of unity. Choose \(0<\rho<1\) so small that the open discs of radius \(\rho\) around these roots are disjoint (for \(n\geq2\), adjacent roots are \(2\sin(\pi/n)\) apart, so \(\rho=1/2\) is too large once \(n\geq7\)). Write each root as \(\zeta=e^{i\theta}\) with \(\theta\) real. On the disc around \(\zeta\), \(|\lambda/\zeta-1|=|\lambda-\zeta|<\rho<1\), so \(L(\lambda)=\operatorname{Log}(\lambda/\zeta)+i\theta\) is holomorphic there and \(e^{L(\lambda)}=(\lambda/\zeta)\zeta=\lambda\). Together these functions define \(L\in H(U)\) on the union \(U\) of the discs, with \(\exp\circ L=\) identity. By the composition rule, Theorem 6.10(3), \(\exp(L(w))=w\), so \(w\in\exp(A)=G_0(A)\), and \(x=wz\in G_0(A)\). The set \(U\) is not connected, so this uses the calculus over cycles.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}1032-\allowbreak{}1032}
+\unituses{\ref{oa:hfc-holomorphic-invertibility-spectral-mapping-and-composition}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:hfc-principal-logarithm-holomorphy-and-its-local-power-series}, \ref{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}, \ref{oa:exact-exponential-kernel-and-circle}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. It is unital; the zero algebra is allowed unless explicitly excluded. No normalization of the identity norm is assumed. The algebra is nontrivial and commutative. x is invertible and x to a positive integer power lies in the identity component of the invertible group.\end{standing}
+\begin{exercise}[The index group of a commutative Banach algebra is torsion free]\label{oa:banach-the-index-group-of-a-commutative-banach-algebra-is-torsion-free}
+Let \(A\) be a commutative nontrivial unital Banach algebra. Show that if \(x\in G(A)\) and \(x^n\in G_0(A)\) for some \(n\geq1\), then \(x\in G_0(A)\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} By Proposition 7.1(5), \(x^n=\exp y\) for some \(y\). Put \(z=\exp(y/n)\in G_0(A)\) and \(w=xz^{-1}\). Since \(A\) is commutative, \(w^n=x^nz^{-n}=\exp(y)\exp(-y)=1\). By the spectral mapping theorem (Theorem 6.10(2)), \(\{\lambda^n:\lambda\in\sigma_A(w)\}=\sigma_A(w^n)=\{1\}\), so \(\sigma_A(w)\) lies in the finite set of \(n\)-th roots of unity. Choose \(0<\rho<1\) so small that the open discs of radius \(\rho\) around these roots are disjoint (for \(n\geq2\), adjacent roots are \(2\sin(\pi/n)\) apart, so \(\rho=1/2\) is too large once \(n\geq7\)). Write each root as \(\zeta=e^{i\theta}\) with \(\theta\) real. On the disc around \(\zeta\), \(|\lambda/\zeta-1|=|\lambda-\zeta|<\rho<1\), so \(L(\lambda)=\operatorname{Log}(\lambda/\zeta)+i\theta\) is holomorphic there and \(e^{L(\lambda)}=(\lambda/\zeta)\zeta=\lambda\). Together these functions define \(L\in H(U)\) on the union \(U\) of the discs, with \(\exp\circ L=\) identity. By the composition rule, Theorem 6.10(3), \(\exp(L(w))=w\), so \(w\in\exp(A)=G_0(A)\), and \(x=wz\in G_0(A)\). The set \(U\) is not connected, so this uses the calculus over cycles.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}1030-\allowbreak{}1030}
+\unituses{\ref{oa:hfc-exponentials-principal-logarithms-and-the-identity-component}, \ref{oa:banach-finite-order-invertible-elements-in-the-commutative-algebra-admit-logarithms}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The annulus example uses the unit circle as spectrum and an annular scalar domain. Only the separate character-based alternative assumes the algebra is commutative.\end{standing}
+\begin{remark}[Why one path fails on an annulus and the commutative character proof]\label{oa:hfc-why-one-path-fails-on-an-annulus-and-the-commutative-character-proof}
+The proof of (1) uses the function \(1/f\), which is holomorphic only where \(f\) has no zero. There may be no single closed curve that encloses \(\sigma_A(x)\) and has its inside in that domain, although the conclusion is true. For example, in \(A=C(\mathbb T)\) with \(x(z)=z\), \(f(\lambda)=\lambda\) and \(h=1/f\), every closed path \(C\) disjoint from \(\mathbb T\) and having index \(1\) on \(\mathbb T\) also has index \(1\) at \(0\), where \(h(\lambda)=1/\lambda\) is not defined. Indeed, the connected image of \(C\) lies entirely inside or entirely outside the unit circle. In the first case \(\mathbb T\) lies in its unbounded complementary component, so its index would be zero. In the second case the closed unit disc is a connected set disjoint from \(C\), so the index is constant there and equals \(1\) at \(0\). The cycle made of the circles \(|\lambda|=2\) and \(|\lambda|=1/2\), the second one reversed, surrounds \(\mathbb T\) in \(\mathbb C\setminus\{0\}\), and (1) gives \(h(x)=x^{-1}\).
+
+\emph{Characters.} For commutative \(A\), (2) also follows from Proposition 6.5(5) and the description of the spectrum by characters in Theorem 11.1: \[
+\begin{gathered}
+\sigma_A(f(x))\\
+=\{\chi(f(x))\}\\
+=\{f(\chi(x))\}\\
+=f(\sigma_A(x)),
+\end{gathered}
+\] with \(\chi\) running over the characters.
+\end{remark}
+\begin{proof}
+\textbf{Remark 6.11} (cycles are needed). The proof of (1) uses the function \(1/f\), which is holomorphic only where \(f\) has no zero. There may be no single closed curve that encloses \(\sigma_A(x)\) and has its inside in that domain, although the conclusion is true. For example, in \(A=C(\mathbb T)\) with \(x(z)=z\), \(f(\lambda)=\lambda\) and \(h=1/f\), every closed path \(C\) disjoint from \(\mathbb T\) and having index \(1\) on \(\mathbb T\) also has index \(1\) at \(0\), where \(h(\lambda)=1/\lambda\) is not defined. Indeed, the connected image of \(C\) lies entirely inside or entirely outside the unit circle. In the first case \(\mathbb T\) lies in its unbounded complementary component, so its index would be zero. In the second case the closed unit disc is a connected set disjoint from \(C\), so the index is constant there and equals \(1\) at \(0\). The cycle made of the circles \(|\lambda|=2\) and \(|\lambda|=1/2\), the second one reversed, surrounds \(\mathbb T\) in \(\mathbb C\setminus\{0\}\), and (1) gives \(h(x)=x^{-1}\).
+
+\emph{Characters.} For commutative \(A\), (2) also follows from Proposition 6.5(5) and the description of the spectrum by characters in Theorem 11.1: \[
+\begin{gathered}
+\sigma_A(f(x))\\
+=\{\chi(f(x))\}\\
+=\{f(\chi(x))\}\\
+=f(\sigma_A(x)),
+\end{gathered}
+\] with \(\chi\) running over the characters.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}603-\allowbreak{}612}
+\unituses{\ref{oa:cycle-index-integer-constancy-circle-square}, \ref{oa:hfc-holomorphic-invertibility-spectral-mapping-and-composition}, \ref{oa:hfc-contour-independence-germ-dependence-commutants-and-characters}, \ref{oa:gelfand-representation-commutative-banach-algebras}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The algebra is nontrivial. P is a product of finitely many distinct scalar linear factors and P(x)=0. The scalar function f is holomorphic near all roots.\end{standing}
+\begin{exercise}[Simple-root polynomial interpolation in holomorphic calculus]\label{oa:hfc-simple-root-polynomial-interpolation-in-holomorphic-calculus}
+Let \(P(\lambda)=(\lambda-\alpha_1)\cdots(\lambda-\alpha_n)\) with distinct \(\alpha_i\), and let \(x\) be an element of a nontrivial unital Banach algebra with \(P(x)=0\). Show that \(\sigma_A(x)\subseteq\{\alpha_1,\dots,\alpha_n\}\), and that \(f(x)=Q(x)\) for every \(f\) holomorphic near these points, where \(Q\) is the polynomial of degree less than \(n\) with \(Q(\alpha_i)=f(\alpha_i)\). Compute the idempotent \(e\) of Example 6.12.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} By the spectral mapping theorem (Theorem 6.10(2)), \(P(\sigma_A(x))=\sigma_A(P(x))=\sigma_A(0)=\{0\}\), so \(\sigma_A(x)\subseteq\{\alpha_1,\dots,\alpha_n\}\). Let \(U\) be a union of small disjoint discs around the \(\alpha_i\) on which \(f\) is holomorphic. The function \(f-Q\) vanishes at each \(\alpha_i\), and each \(\alpha_i\) is a simple zero of \(P\). So, as in the proof of Theorem 6.10(1), \(k=(f-Q)/P\) extends holomorphically across each \(\alpha_i\), and \(f-Q=Pk\) on \(U\). By Theorem 6.7, \(f(x)-Q(x)=P(x)k(x)=0\). For the matrix of Example 6.12, \((x-1)(x-2)=0\); with \(f(1)=0\) and \(f(2)=1\) we get \(Q(\lambda)=\lambda-1\), so \(e=x-1\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}1026-\allowbreak{}1026}
+\unituses{\ref{oa:hfc-holomorphic-invertibility-spectral-mapping-and-composition}, \ref{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:holomorphy-taylor-expansion-cauchy-estimates}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The intrinsic spectrum is the union of two nonempty disjoint compact sets. The associated locally constant scalar function is defined on disjoint open neighbourhoods of them.\end{standing}
+\begin{example}[Disconnected spectra produce nontrivial commuting idempotents]\label{oa:hfc-disconnected-spectra-produce-nontrivial-commuting-idempotents}
+Let \(A\) be a unital Banach algebra, and let \(x\in A\) have spectrum \(\sigma_A(x)=K_0\cup K_1\), where \(K_0\) and \(K_1\) are disjoint, compact and nonempty. Choose disjoint open sets \(U_0\supseteq K_0\) and \(U_1\supseteq K_1\), and let \(f\) be \(0\) on \(U_0\) and \(1\) on \(U_1\). Then \(f\in H(U_0\cup U_1)\) and \(f^2=f\). The element \(e=f(x)\) satisfies \(e^2=e\) (Theorem 6.7), \(ex=xe\) (Proposition 6.5(4)), and \(\sigma_A(e)=f(\sigma_A(x))=\{0,1\}\) (Theorem 6.10); so \(e\neq0\) and \(e\neq1\). No single closed curve whose closed inside lies in \(U_0\cup U_1\) encloses \(\sigma_A(x)\): the closed region bounded by it is connected, so it lies in \(U_0\) or in \(U_1\). So \(e\) is out of reach of a calculus built on one closed curve. For the matrix \(x=\begin{pmatrix}1&1\\0&2\end{pmatrix}\), with \(K_0=\{1\}\) and \(K_1=\{2\}\), Exercise 3 at the end of the lesson gives \(e=x-1=\begin{pmatrix}0&1\\0&1\end{pmatrix}\), which is indeed idempotent.
+\end{example}
+\begin{proof}
+\textbf{Example 6.12.} Let \(A\) be a unital Banach algebra, and let \(x\in A\) have spectrum \(\sigma_A(x)=K_0\cup K_1\), where \(K_0\) and \(K_1\) are disjoint, compact and nonempty. Choose disjoint open sets \(U_0\supseteq K_0\) and \(U_1\supseteq K_1\), and let \(f\) be \(0\) on \(U_0\) and \(1\) on \(U_1\). Then \(f\in H(U_0\cup U_1)\) and \(f^2=f\). The element \(e=f(x)\) satisfies \(e^2=e\) (Theorem 6.7), \(ex=xe\) (Proposition 6.5(4)), and \(\sigma_A(e)=f(\sigma_A(x))=\{0,1\}\) (Theorem 6.10); so \(e\neq0\) and \(e\neq1\). No single closed curve whose closed inside lies in \(U_0\cup U_1\) encloses \(\sigma_A(x)\): the closed region bounded by it is connected, so it lies in \(U_0\) or in \(U_1\). So \(e\) is out of reach of a calculus built on one closed curve. For the matrix \(x=\begin{pmatrix}1&1\\0&2\end{pmatrix}\), with \(K_0=\{1\}\) and \(K_1=\{2\}\), Exercise 3 at the end of the lesson gives \(e=x-1=\begin{pmatrix}0&1\\0&1\end{pmatrix}\), which is indeed idempotent.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}616-\allowbreak{}616}
+\unituses{\ref{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}, \ref{oa:hfc-contour-independence-germ-dependence-commutants-and-characters}, \ref{oa:hfc-holomorphic-invertibility-spectral-mapping-and-composition}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:hfc-simple-root-polynomial-interpolation-in-holomorphic-calculus}, \ref{oa:distance-to-nonempty-set-is-one-lipschitz}, \ref{oa:compact-real-extreme-values}, \ref{oa:compact-closed-in-hausdorff-space}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The single-circle and excluded-pole clauses use their separately stated domains. The nonunital clause is interpreted in the forced unitization, with quotient character and embedded ideal.\end{standing}
+\begin{remark}[Single-contour hypotheses and nonunital calculus: navigation]\label{oa:hfc-single-contour-hypotheses-and-nonunital-calculus-navigation}
+Let \(C=\partial D(c,r)\) be positively oriented, with \(\sigma_A(x)\subseteq D(c,r)\) and \(\bar D(c,r)\subseteq U\). Then Lemma 1.1 of the Cauchy lesson gives index \(1\) on the spectrum and \(0\) outside \(U\), so this one circle surrounds \(\sigma_A(x)\) in \(U\). More generally a single closed path with these two index conditions is a surrounding cycle and may be used in (6.1). The precise index conditions are all the calculus needs.
+
+The requirement that the region bounded by \(C\) lie in \(U\) cannot be dropped. Take \(A=\mathbb C\), \(x=0\), \(a\neq0\), \(U=\mathbb C\setminus\{a\}\) and \(f(\lambda)=1/(\lambda-a)\). The circle \(|\lambda|=|a|/2\) gives \(\frac1{2\pi i}\oint f(\lambda)\lambda^{-1}\,d\lambda=-1/a\), while the circle \(|\lambda|=2|a|\) gives \(-1/a+1/a=0\). If the second circle were allowed, it would give \(f(x)=0\) and, for \(g(\lambda)=\lambda-a\), \(g(x)=-a\), but \((fg)(x)=1\); so the product rule of Theorem 6.7 below would fail.
+
+Even with this requirement, one curve reaches fewer functions than cycles do. If \(\sigma_A(x)\) has two separated pieces, the function that is \(0\) near one piece and \(1\) near the other is holomorphic near \(\sigma_A(x)\), but no single curve whose inside lies in its domain encloses both pieces. Example 6.12 uses exactly this function.
+
+\emph{Nonunital algebras.} If \(A\) has no identity, apply the calculus in \(A_1\) to \(j(x)\), whose spectrum is \(\sigma'_A(x)\). Since \(q\) is a unital homomorphism with \(q(j(x))=0\), part (5) gives \(q(f(x))=f(0)\). So \(f(x)\in j(A)\) exactly when \(f(0)=0\). The next lesson proves the analogue for the continuous functional calculus of a normal element of a C*-algebra.
+\end{remark}
+\begin{proof}
+\textbf{Remark 6.6} (one circle or one path). Let \(C=\partial D(c,r)\) be positively oriented, with \(\sigma_A(x)\subseteq D(c,r)\) and \(\bar D(c,r)\subseteq U\). Then Lemma 1.1 of the Cauchy lesson gives index \(1\) on the spectrum and \(0\) outside \(U\), so this one circle surrounds \(\sigma_A(x)\) in \(U\). More generally a single closed path with these two index conditions is a surrounding cycle and may be used in (6.1). The precise index conditions are all the calculus needs.
+
+The requirement that the region bounded by \(C\) lie in \(U\) cannot be dropped. Take \(A=\mathbb C\), \(x=0\), \(a\neq0\), \(U=\mathbb C\setminus\{a\}\) and \(f(\lambda)=1/(\lambda-a)\). The circle \(|\lambda|=|a|/2\) gives \(\frac1{2\pi i}\oint f(\lambda)\lambda^{-1}\,d\lambda=-1/a\), while the circle \(|\lambda|=2|a|\) gives \(-1/a+1/a=0\). If the second circle were allowed, it would give \(f(x)=0\) and, for \(g(\lambda)=\lambda-a\), \(g(x)=-a\), but \((fg)(x)=1\); so the product rule of Theorem 6.7 below would fail.
+
+Even with this requirement, one curve reaches fewer functions than cycles do. If \(\sigma_A(x)\) has two separated pieces, the function that is \(0\) near one piece and \(1\) near the other is holomorphic near \(\sigma_A(x)\), but no single curve whose inside lies in its domain encloses both pieces. Example 6.12 uses exactly this function.
+
+\emph{Nonunital algebras.} If \(A\) has no identity, apply the calculus in \(A_1\) to \(j(x)\), whose spectrum is \(\sigma'_A(x)\). Since \(q\) is a unital homomorphism with \(q(j(x))=0\), part (5) gives \(q(f(x))=f(0)\). So \(f(x)\in j(A)\) exactly when \(f(0)=0\). The next lesson proves the analogue for the continuous functional calculus of a normal element of a C*-algebra.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}508-\allowbreak{}514}
+\unituses{\ref{oa:hfc-a-circle-inside-the-holomorphy-domain-is-a-valid-calculus-contour}, \ref{oa:hfc-a-contour-enclosing-an-excluded-pole-gives-the-wrong-functional-calculus}, \ref{oa:hfc-nonunital-holomorphic-calculus-lands-in-the-original-algebra-exactly-when-f-0-0}, \ref{oa:hfc-disconnected-spectra-produce-nontrivial-commuting-idempotents}}\end{unitnotes}
+
 \section{Locally convex topologies}
 \begin{standing}G is a locally compact Hausdorff space. C\_K denotes the continuous complex functions with support in a compact K, with the uniform norm. Cc is their union.\end{standing}
 \begin{lemma}[The seminorm construction of the locally convex inductive topology on Cc]\label{oa:compact-support-inductive-topology-seminorms}
@@ -5111,6 +5499,17 @@ Let \(A_{\mathbb R}\) be the set of real functions in \(A\). For \(f\in A\), sel
 \begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}329-\allowbreak{}336}
 \unituses{\ref{oa:real-c0-stone-weierstrass}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:compact-closed-in-hausdorff-space}}\end{unitnotes}
 
+\section{Selfadjointness and range tests}
+\begin{standing}K is densely defined, positive and symmetric on a complex Hilbert space; ran(I+K) is dense.\end{standing}
+\begin{lemma}[A positive symmetric operator with dense range of identity plus the operator is essentially self-adjoint]\label{oa:positive-symmetric-dense-shift-range-essential-selfadjoint}
+If \(K=U(-ia)\) is positive symmetric on \(D\), it is essentially self-adjoint. Indeed, symmetry on a dense domain proves closability: if \(\xi_n\to0\) and \(K\xi_n\to y\), then \(\langle y,\eta\rangle=\lim\langle\xi_n,K\eta\rangle=0\) for \(\eta\in D\), so \(y=0\). Its closure remains positive symmetric and satisfies \(\|(I+\overline K)\xi\|\geq\|\xi\|\). This bound and closedness make its range closed: a convergent image sequence gives convergent first coordinates and then graph convergence. Equation (MA.41) makes the range all of \(H\). For \(\eta\in D(K^*)\), solve \((I+\overline K)\xi=(I+K^*)\eta\). The difference \(\eta-\xi\) is in the kernel of \(I+K^*\), which is the orthogonal complement of the range of \(I+\overline K\). It is zero. Thus \(D(K^*)\subset D(\overline K)\), proving self-adjointness of the closure. This argument proves the needed core conclusion directly.
+\end{lemma}
+\begin{proof}
+If \(K=U(-ia)\) is positive symmetric on \(D\), it is essentially self-adjoint. Indeed, symmetry on a dense domain proves closability: if \(\xi_n\to0\) and \(K\xi_n\to y\), then \(\langle y,\eta\rangle=\lim\langle\xi_n,K\eta\rangle=0\) for \(\eta\in D\), so \(y=0\). Its closure remains positive symmetric and satisfies \(\|(I+\overline K)\xi\|\geq\|\xi\|\). This bound and closedness make its range closed: a convergent image sequence gives convergent first coordinates and then graph convergence. Equation (MA.41) makes the range all of \(H\). For \(\eta\in D(K^*)\), solve \((I+\overline K)\xi=(I+K^*)\eta\). The difference \(\eta-\xi\) is in the kernel of \(I+K^*\), which is the orthogonal complement of the range of \(I+\overline K\). It is zero. Thus \(D(K^*)\subset D(\overline K)\), proving self-adjointness of the closure. This argument proves the needed core conclusion directly.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}analytic-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}484-\allowbreak{}484}
+\unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:dense-operator-range-annihilator-adjoint-kernel}}\end{unitnotes}
+
 \section{Spectral convergence}
 \begin{standing}Hilbert spaces are complex, complete and of arbitrary dimension, with inner product linear first; the zero space is allowed. Operator equality includes equality of actual domains.\end{standing}
 \begin{lemma}[An integrable scalar majorant gives spectral convergence on a fixed vector]\label{oa:vector-dominated-spectral-convergence}
@@ -5324,6 +5723,432 @@ The second and third parts of this proof start only from (SK.27). Thus strong co
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}spectral-\allowbreak{}calculus-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}426-\allowbreak{}426}
 \unituses{\ref{oa:two-resolvents-czero-calculus-convergence}, \ref{oa:czero-to-bounded-continuous-spectral-convergence}}\end{unitnotes}
+
+\section{Spectral measures on locally compact spaces}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made.\end{standing}
+\begin{lemma}[A PVM gives bounded Borel integration and exact vector norm identities]\label{oa:pvm-bounded-borel-integration}
+A PVM determines a unital star homomorphism \(h\mapsto P(h)\) on the bounded Borel functions, satisfying
+\begin{equation*}
+\langle P(h)u,v\rangle=\int_X h\,d\mu_{u,v},\qquad
+ \|P(h)u\|^2=\int_X|h|^2\,d\mu_u,\qquad
+ \|P(h)\|\leq\|h\|_\infty,
+\tag{5}
+\end{equation*}
+where \(\mu_{u,v}(B)=\langle P(B)u,v\rangle\). For a regular PVM these complex measures are finite Radon measures, and a uniformly bounded net converging uniformly on compact subsets yields strongly convergent spectral integrals. For any PVM, the same conclusion holds for a uniformly bounded pointwise convergent sequence.
+\end{lemma}
+\begin{proof}
+For disjoint \(B,C\), write \(E=P(B)\), \(F=P(C)\). Since \(E+F\) is a projection, \(EF+FE=0\). Multiplication on the right by \(F\) shows \(EF=-FEF\), which is self-adjoint; therefore \(EF=FE\), and the displayed identity gives \(EF=0\). Decomposing two general sets into their intersection and disjoint differences proves
+\(P(B)P(C)=P(B\cap C)\).
+
+For a simple Borel function \(h=\sum_j c_j1_{B_j}\) on a disjoint finite partition, set \(P(h)=\sum_jc_jP(B_j)\). Orthogonality proves (5), multiplication and the adjoint law. Subdividing the bounded range of any Borel function into squares of arbitrarily small diameter gives uniform simple approximations. The operator norm bound extends the definition and all these identities.
+
+Polarization expresses \(\mu_{u,v}\) as a finite linear combination of positive scalar measures. Its variation is finite; more precisely for disjoint \(B_j\),
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}83-\allowbreak{}89}
+\unituses{\ref{oa:finite-positive-bounded-integration-extension}, \ref{oa:bounded-complex-measure-integral}, \ref{oa:hilbert-adjoints-and-numerical-radius}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made.\end{standing}
+\begin{lemma}[PVM coefficient measures have bounded variation and inherit scalar regularity]\label{oa:pvm-finite-radon-coefficient-measures}
+where \(\mu_{u,v}(B)=\langle P(B)u,v\rangle\). For a regular PVM these complex measures are finite Radon measures, and a uniformly bounded net converging uniformly on compact subsets yields strongly convergent spectral integrals. For any PVM, the same conclusion holds for a uniformly bounded pointwise convergent sequence.
+\end{lemma}
+\begin{proof}
+Polarization expresses \(\mu_{u,v}\) as a finite linear combination of positive scalar measures. Its variation is finite; more precisely for disjoint \(B_j\),
+\[
+ \sum_j|\langle P(B_j)u,v\rangle|
+ \leq\Big(\sum_j\|P(B_j)u\|^2\Big)^{1/2}
+      \Big(\sum_j\|P(B_j)v\|^2\Big)^{1/2}
+ \leq\|u\|\|v\|.
+\]
+Thus its total variation is at most \(\|u\|\|v\|\). Polarization also gives Radon regularity from that of the positive scalar measures; finite variation and linear combinations are covered by finite-Radon Lemma 4.1 and Theorem 4.3.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}89-\allowbreak{}89}
+\unituses{\ref{oa:pvm-bounded-borel-integration}, \ref{oa:summable-positive-radon-family}, \ref{oa:positive-semidefinite-form-identities}, \ref{oa:finite-complex-variation-positive-measure}, \ref{oa:finite-radon-variation-domination}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made. P is regular; the Borel functions and their limit have a common finite uniform bound and converge uniformly on every compact subset.\end{standing}
+\begin{lemma}[Uniformly bounded compact-uniform nets converge strongly under a regular PVM]\label{oa:regular-pvm-compact-uniform-net-convergence}
+where \(\mu_{u,v}(B)=\langle P(B)u,v\rangle\). For a regular PVM these complex measures are finite Radon measures, and a uniformly bounded net converging uniformly on compact subsets yields strongly convergent spectral integrals. For any PVM, the same conclusion holds for a uniformly bounded pointwise convergent sequence.
+\end{lemma}
+\begin{proof}
+If \(|h_\alpha|,|h|\leq M\), choose compact \(K\) with \(\mu_u(X\setminus K)<\delta\). Then
+\begin{equation*}
+\|(P(h_\alpha)-P(h))u\|^2
+ \leq \mu_u(K)\sup_K|h_\alpha-h|^2+4M^2\delta.
+\tag{6}
+\end{equation*}
+This proves the net assertion. For sequences, (5) and the proved dominated convergence theorem prove the pointwise assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}89-\allowbreak{}89}
+\unituses{\ref{oa:pvm-bounded-borel-integration}, \ref{oa:finite-complex-radon-tails-completion}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made. The sequence of Borel functions and its pointwise limit have a common finite uniform bound.\end{standing}
+\begin{lemma}[Bounded pointwise sequences converge strongly under any PVM]\label{oa:pvm-bounded-pointwise-sequence-convergence}
+where \(\mu_{u,v}(B)=\langle P(B)u,v\rangle\). For a regular PVM these complex measures are finite Radon measures, and a uniformly bounded net converging uniformly on compact subsets yields strongly convergent spectral integrals. For any PVM, the same conclusion holds for a uniformly bounded pointwise convergent sequence.
+\end{lemma}
+\begin{proof}
+This proves the net assertion. For sequences, (5) and the proved dominated convergence theorem prove the pointwise assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}89-\allowbreak{}89}
+\unituses{\ref{oa:pvm-bounded-borel-integration}, \ref{oa:ha-dominated-convergence-representative-navigation}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made.\end{standing}
+\begin{lemma}[Bounded PVM integration, convergence and Radon regularity: components]\label{oa:pvm-integration-regularity-navigation}
+A PVM determines a unital star homomorphism \(h\mapsto P(h)\) on the bounded Borel functions, satisfying
+\begin{equation*}
+\langle P(h)u,v\rangle=\int_X h\,d\mu_{u,v},\qquad
+ \|P(h)u\|^2=\int_X|h|^2\,d\mu_u,\qquad
+ \|P(h)\|\leq\|h\|_\infty,
+\tag{5}
+\end{equation*}
+where \(\mu_{u,v}(B)=\langle P(B)u,v\rangle\). For a regular PVM these complex measures are finite Radon measures, and a uniformly bounded net converging uniformly on compact subsets yields strongly convergent spectral integrals. For any PVM, the same conclusion holds for a uniformly bounded pointwise convergent sequence.
+
+If \(\mu\) is finite Radon and \(w\geq0\) is integrable, \(w\mu\) is finite Radon. A sum of positive finite Radon measures whose total masses have finite sum is finite Radon.
+\end{lemma}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}83-\allowbreak{}91}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff and H is an arbitrary complex Hilbert space. A star representation is complex linear and preserves multiplication and adjoints; nondegenerate means its image applied to H has dense linear span.\end{standing}
+\begin{lemma}[A C0 star representation is contractive without an assumed continuity bound]\label{oa:c0-star-representation-elementary-contractivity}
+We first prove contractivity, without assuming it in the definition. If \(M=\|f\|_\infty>0\), put
+\(g=(M^2-|f|^2)^{1/2}-M\in C_0(X)\). It is real and
+\(g^2+2Mg=-|f|^2\). Applying \(\rho\) gives
+\[
+ (MI+\rho(g))^*(MI+\rho(g))=M^2I-\rho(f)^*\rho(f)\geq0.
+\]
+Hence \(\|\rho(f)\|\leq M\). The case \(M=0\) is immediate.
+\end{lemma}
+\begin{proof}
+We first prove contractivity, without assuming it in the definition. If \(M=\|f\|_\infty>0\), put
+\(g=(M^2-|f|^2)^{1/2}-M\in C_0(X)\). It is real and
+\(g^2+2Mg=-|f|^2\). Applying \(\rho\) gives
+\[
+ (MI+\rho(g))^*(MI+\rho(g))=M^2I-\rho(f)^*\rho(f)\geq0.
+\]
+Hence \(\|\rho(f)\|\leq M\). The case \(M=0\) is immediate.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}134-\allowbreak{}140}
+\unituses{\ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff and H is an arbitrary complex Hilbert space. A star representation is complex linear and preserves multiplication and adjoints; nondegenerate means its image applied to H has dense linear span. rho is nondegenerate; compact subsets are directed by inclusion.\end{standing}
+\begin{lemma}[Compact cutoffs approximate the identity strongly in nondegenerate C0 representations]\label{oa:c0-compact-cutoff-approximate-identity}
+For each compact \(K\subseteq X\), choose \(e_K\in C_c(X)\) with
+\(0\leq e_K\leq1\) and \(e_K=1\) on \(K\), using finite-Radon Lemma 1.3. Ordered by inclusion of compact sets, these cutoffs satisfy \(e_Kf\to f\) uniformly for every \(f\in C_0(X)\): outside a sufficiently large compact set \(f\) is uniformly small, and on that set the product is exact. Nondegeneracy and the uniform operator bound imply
+\begin{equation*}
+\rho(e_K)u\longrightarrow u\quad(u\in\mathcal H).
+\tag{9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For each compact \(K\subseteq X\), choose \(e_K\in C_c(X)\) with
+\(0\leq e_K\leq1\) and \(e_K=1\) on \(K\), using finite-Radon Lemma 1.3. Ordered by inclusion of compact sets, these cutoffs satisfy \(e_Kf\to f\) uniformly for every \(f\in C_0(X)\): outside a sufficiently large compact set \(f\) is uniformly small, and on that set the product is exact. Nondegeneracy and the uniform operator bound imply
+\begin{equation*}
+\rho(e_K)u\longrightarrow u\quad(u\in\mathcal H).
+\tag{9}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}142-\allowbreak{}146}
+\unituses{\ref{oa:compact-cutoff-with-prescribed-support}, \ref{oa:c0-star-representation-elementary-contractivity}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff and H is an arbitrary complex Hilbert space. A star representation is complex linear and preserves multiplication and adjoints; nondegenerate means its image applied to H has dense linear span. rho is nondegenerate and v is an arbitrary vector; the zero cyclic subspace is allowed.\end{standing}
+\begin{lemma}[A cyclic C0 representation has a finite Radon scalar L2 model]\label{oa:cyclic-c0-representation-lch-model}
+For \(v\in\mathcal H\), the cyclic subspace
+\(\mathcal H_v=\overline{\rho(C_0(X))v}\) contains \(v\) by (9). It and its orthogonal complement are invariant under \(\rho\), since the algebra is self-adjoint. The functional
+\(\ell_v(f)=\langle\rho(f)v,v\rangle\) is bounded and positive: for \(f\geq0\), its square root lies in \(C_0(X)\), and
+\(\ell_v(f)=\|\rho(\sqrt f)v\|^2\). The proved finite positive Riesz theorem supplies a finite Radon measure \(\nu_v\) with \(\ell_v(f)=\int f\,d\nu_v\). Thus
+\begin{equation*}
+\|\rho(f)v\|^2=\int_X|f|^2\,d\nu_v.
+\tag{10}
+\end{equation*}
+By Hilbert Proposition 6.2, \(C_c(X)\), hence \(C_0(X)\), is dense in \(L^2(\nu_v)\). Formula (10) extends \(f\mapsto\rho(f)v\) to a unitary \(W_v:L^2(\nu_v)\to\mathcal H_v\). On its dense continuous subspace, multiplication by \(a\in C_0(X)\) corresponds to \(\rho(a)\); boundedness extends this to all vectors.
+\end{lemma}
+\begin{proof}
+For \(v\in\mathcal H\), the cyclic subspace
+\(\mathcal H_v=\overline{\rho(C_0(X))v}\) contains \(v\) by (9). It and its orthogonal complement are invariant under \(\rho\), since the algebra is self-adjoint. The functional
+\(\ell_v(f)=\langle\rho(f)v,v\rangle\) is bounded and positive: for \(f\geq0\), its square root lies in \(C_0(X)\), and
+\(\ell_v(f)=\|\rho(\sqrt f)v\|^2\). The proved finite positive Riesz theorem supplies a finite Radon measure \(\nu_v\) with \(\ell_v(f)=\int f\,d\nu_v\). Thus
+\begin{equation*}
+\|\rho(f)v\|^2=\int_X|f|^2\,d\nu_v.
+\tag{10}
+\end{equation*}
+By Hilbert Proposition 6.2, \(C_c(X)\), hence \(C_0(X)\), is dense in \(L^2(\nu_v)\). Formula (10) extends \(f\mapsto\rho(f)v\) to a unitary \(W_v:L^2(\nu_v)\to\mathcal H_v\). On its dense continuous subspace, multiplication by \(a\in C_0(X)\) corresponds to \(\rho(a)\); boundedness extends this to all vectors.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}148-\allowbreak{}155}
+\unituses{\ref{oa:c0-star-representation-elementary-contractivity}, \ref{oa:c0-compact-cutoff-approximate-identity}, \ref{oa:positive-finite-c0-radon-representation}, \ref{oa:completed-finite-radon-regularity}, \ref{oa:ha-hilbert-l2-full-domain-cc-density}, \ref{oa:ha-hilbert-completion-dense-extension}, \ref{oa:hilbert-orthogonal-projection}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff and H is an arbitrary complex Hilbert space. A star representation is complex linear and preserves multiplication and adjoints; nondegenerate means its image applied to H has dense linear span. rho is nondegenerate; on the zero Hilbert space use the empty family.\end{standing}
+\begin{lemma}[Every nondegenerate C0 representation is an arbitrary orthogonal cyclic sum]\label{oa:c0-representation-arbitrary-cyclic-sum}
+Choose a maximal family of mutually orthogonal nonzero cyclic subspaces, using the maximal principle and the Hilbert direct-sum construction. Its orthogonal complement is invariant. If nonzero, a vector there produces another nonzero cyclic subspace by (9), contradicting maximality. Hence
+\begin{equation*}
+\mathcal H=\bigoplus_{j\in J}\mathcal H_{v_j}
+ \cong\bigoplus_{j\in J}L^2(\nu_{v_j}).
+\tag{11}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Choose a maximal family of mutually orthogonal nonzero cyclic subspaces, using the maximal principle and the Hilbert direct-sum construction. Its orthogonal complement is invariant. If nonzero, a vector there produces another nonzero cyclic subspace by (9), contradicting maximality. Hence
+\begin{equation*}
+\mathcal H=\bigoplus_{j\in J}\mathcal H_{v_j}
+ \cong\bigoplus_{j\in J}L^2(\nu_{v_j}).
+\tag{11}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}157-\allowbreak{}160}
+\unituses{\ref{oa:cyclic-c0-representation-lch-model}, \ref{oa:ha-hilbert-direct-sum-internal-external}, \ref{oa:zorn-maximality-from-choice}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made. P is regular; rho(f)=P(f) for f in C0(X).\end{standing}
+\begin{lemma}[A regular PVM and its continuous integrals have the same commutant]\label{oa:regular-pvm-continuous-commutant}
+Moreover
+\begin{equation*}
+\rho(C_0(X))'=\{P(B):B\text{ Borel}\}',
+\tag{8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Suppose \(T\rho(f)=\rho(f)T\) for all \(f\). Then
+\[
+ \int f\,d\mu_{Tu,v}
+ =\langle\rho(f)Tu,v\rangle
+ =\langle\rho(f)u,T^*v\rangle
+ =\int f\,d\mu_{u,T^*v}.
+\]
+Complex Riesz uniqueness gives \(P(B)T=TP(B)\). Conversely, commuting with every projection implies commuting with simple spectral integrals and their uniform limits. This proves (8).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}127-\allowbreak{}130}
+\unituses{\ref{oa:pvm-finite-radon-coefficient-measures}, \ref{oa:pvm-bounded-borel-integration}, \ref{oa:complex-c0-dual-and-total-variation}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made. rho(f)=P(f) on C0(X) is nondegenerate.\end{standing}
+\begin{lemma}[A nondegenerate PVM calculus extends uniquely to Cb]\label{oa:c0-unique-bounded-continuous-extension}
+and there is a unique unital star representation
+\(\overline\rho:C_b(X)\to B(\mathcal H)\) extending \(\rho\). It is given by \(\overline\rho(h)=P(h)\).
+\end{lemma}
+\begin{proof}
+Lemma 3.0 supplies \(\overline\rho(h)=P(h)\), with
+\(\overline\rho(h)\rho(f)=\rho(hf)\).
+Any other star representation extending \(\rho\) satisfies the same identity by multiplication. The vectors \(\rho(f)u\) span a dense subspace, so this identity forces uniqueness. Its value at \(1\) is \(I\) by nondegeneracy. Finally, (9) and Lemma 1.1 show that the von Neumann algebra generated by \(\rho(C_0(X))\) is \(\rho(C_0(X))''\): adjoining \(I\) does not change its strong closure or commutant. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}131-\allowbreak{}132}
+\unituses{\ref{oa:pvm-bounded-borel-integration}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff and H is an arbitrary complex Hilbert space. A star representation is complex linear and preserves multiplication and adjoints; nondegenerate means its image applied to H has dense linear span.\end{standing}
+\begin{theorem}[A nondegenerate C0 representation has a unique regular spectral measure]\label{oa:regular-pvm-of-c0-representation}
+Let \(X\) be locally compact Hausdorff and let
+\(\rho:C_0(X)\to B(\mathcal H)\) be a nondegenerate star representation, meaning
+\(\overline{\operatorname{span}\rho(C_0(X))\mathcal H}=\mathcal H\).
+There is a unique normalized regular PVM \(P\) with
+\begin{equation*}
+\rho(f)=P(f)\quad(f\in C_0(X)).
+\tag{7}
+\end{equation*}
+Moreover
+\begin{equation*}
+\rho(C_0(X))'=\{P(B):B\text{ Borel}\}',
+\tag{8}
+\end{equation*}
+and there is a unique unital star representation
+\(\overline\rho:C_b(X)\to B(\mathcal H)\) extending \(\rho\). It is given by \(\overline\rho(h)=P(h)\).
+\end{theorem}
+\begin{proof}
+We first prove contractivity, without assuming it in the definition. If \(M=\|f\|_\infty>0\), put
+\(g=(M^2-|f|^2)^{1/2}-M\in C_0(X)\). It is real and
+\(g^2+2Mg=-|f|^2\). Applying \(\rho\) gives
+\[
+ (MI+\rho(g))^*(MI+\rho(g))=M^2I-\rho(f)^*\rho(f)\geq0.
+\]
+Hence \(\|\rho(f)\|\leq M\). The case \(M=0\) is immediate.
+
+For each compact \(K\subseteq X\), choose \(e_K\in C_c(X)\) with
+\(0\leq e_K\leq1\) and \(e_K=1\) on \(K\), using finite-Radon Lemma 1.3. Ordered by inclusion of compact sets, these cutoffs satisfy \(e_Kf\to f\) uniformly for every \(f\in C_0(X)\): outside a sufficiently large compact set \(f\) is uniformly small, and on that set the product is exact. Nondegeneracy and the uniform operator bound imply
+\begin{equation*}
+\rho(e_K)u\longrightarrow u\quad(u\in\mathcal H).
+\tag{9}
+\end{equation*}
+
+For \(v\in\mathcal H\), the cyclic subspace
+\(\mathcal H_v=\overline{\rho(C_0(X))v}\) contains \(v\) by (9). It and its orthogonal complement are invariant under \(\rho\), since the algebra is self-adjoint. The functional
+\(\ell_v(f)=\langle\rho(f)v,v\rangle\) is bounded and positive: for \(f\geq0\), its square root lies in \(C_0(X)\), and
+\(\ell_v(f)=\|\rho(\sqrt f)v\|^2\). The proved finite positive Riesz theorem supplies a finite Radon measure \(\nu_v\) with \(\ell_v(f)=\int f\,d\nu_v\). Thus
+\begin{equation*}
+\|\rho(f)v\|^2=\int_X|f|^2\,d\nu_v.
+\tag{10}
+\end{equation*}
+By Hilbert Proposition 6.2, \(C_c(X)\), hence \(C_0(X)\), is dense in \(L^2(\nu_v)\). Formula (10) extends \(f\mapsto\rho(f)v\) to a unitary \(W_v:L^2(\nu_v)\to\mathcal H_v\). On its dense continuous subspace, multiplication by \(a\in C_0(X)\) corresponds to \(\rho(a)\); boundedness extends this to all vectors.
+
+Choose a maximal family of mutually orthogonal nonzero cyclic subspaces, using the maximal principle and the Hilbert direct-sum construction. Its orthogonal complement is invariant. If nonzero, a vector there produces another nonzero cyclic subspace by (9), contradicting maximality. Hence
+\begin{equation*}
+\mathcal H=\bigoplus_{j\in J}\mathcal H_{v_j}
+ \cong\bigoplus_{j\in J}L^2(\nu_{v_j}).
+\tag{11}
+\end{equation*}
+On this sum define \(P(B)=\bigoplus_j M_{1_B}\). These are projections, normalized, and countably additive strongly: for \(u=(u_j)\), the squared norm of a disjoint-union tail is the tail of the finite measure
+\[
+ \mu_u(B)=\sum_j\int_B|u_j|^2\,d\nu_{v_j},\qquad
+ \mu_u(X)=\sum_j\|u_j\|_2^2=\|u\|^2.
+\]
+Each vector has only countably many nonzero coordinates, by the finite-sum definition of its squared norm. Lemma 3.0 shows that each weighted measure and their sum are Radon. Thus \(P\) is regular and (7) holds.
+
+If another regular PVM satisfies (7), its scalar measures have the same integrals on \(C_0(X)\). Uniqueness in the finite complex Riesz theorem makes all matrix-coefficient measures equal, so all projections agree.
+
+Suppose \(T\rho(f)=\rho(f)T\) for all \(f\). Then
+\[
+ \int f\,d\mu_{Tu,v}
+ =\langle\rho(f)Tu,v\rangle
+ =\langle\rho(f)u,T^*v\rangle
+ =\int f\,d\mu_{u,T^*v}.
+\]
+Complex Riesz uniqueness gives \(P(B)T=TP(B)\). Conversely, commuting with every projection implies commuting with simple spectral integrals and their uniform limits. This proves (8).
+
+Lemma 3.0 supplies \(\overline\rho(h)=P(h)\), with
+\(\overline\rho(h)\rho(f)=\rho(hf)\).
+Any other star representation extending \(\rho\) satisfies the same identity by multiplication. The vectors \(\rho(f)u\) span a dense subspace, so this identity forces uniqueness. Its value at \(1\) is \(I\) by nondegeneracy. Finally, (9) and Lemma 1.1 show that the von Neumann algebra generated by \(\rho(C_0(X))\) is \(\rho(C_0(X))''\): adjoining \(I\) does not change its strong closure or commutant. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}120-\allowbreak{}132}
+\unituses{\ref{oa:c0-representation-arbitrary-cyclic-sum}, \ref{oa:completed-finite-radon-regularity}, \ref{oa:integrable-density-finite-radon-measure}, \ref{oa:summable-positive-radon-family}, \ref{oa:ha-hilbert-l2-full-domain-cc-density}, \ref{oa:pvm-bounded-borel-integration}, \ref{oa:pvm-finite-radon-coefficient-measures}, \ref{oa:complex-c0-dual-and-total-variation}, \ref{oa:regular-pvm-continuous-commutant}, \ref{oa:c0-unique-bounded-continuous-extension}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made. g is a bounded Borel function.\end{standing}
+\begin{lemma}[Applying a bounded spectral integral weights the scalar vector measure]\label{oa:pvm-scalar-measure-of-bounded-integral-vector}
+The identity
+\(d\mu_{P(g)u}=|g|^2\,d\mu_u\) follows by multiplying the bounded spectral integrals. Hence \(P(E_n)u\in D(A)\), and these vectors tend to \(u\). The domain is dense. Since each \(A_n\) is bounded self-adjoint, passing to limits in its matrix coefficients proves symmetry of \(A\).
+\end{lemma}
+\begin{proof}
+The identity
+\(d\mu_{P(g)u}=|g|^2\,d\mu_u\) follows by multiplying the bounded spectral integrals. Hence \(P(E_n)u\in D(A)\), and these vectors tend to \(u\). The domain is dense. Since each \(A_n\) is bounded self-adjoint, passing to limits in its matrix coefficients proves symmetry of \(A\).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}391-\allowbreak{}392}
+\unituses{\ref{oa:pvm-bounded-borel-integration}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space and W is a unitary operator. The spectral space is the complex unit circle with its Borel sets; regularity is scalar finite-Radon regularity.\end{standing}
+\begin{lemma}[A unitary operator has a unique regular circle spectral measure]\label{oa:unitary-circle-regular-spectral-measure}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  For every unitary operator \(W\), there is a unique normalized regular PVM \(P_W\) on the complex unit circle with
+  \begin{equation*}
+W=P_W(z),\qquad W^n=P_W(z^n)\quad(n\in\mathbb Z).
+\tag{27}
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The characters of \(\mathbb R\) and \(\mathbb Z\), including their dual topologies, were proved in HA-LCA-02, Theorem 3.1 and Corollary 3.2. SNAG for \(\mathbb R\), followed by Lemma 7.0 with \(h(\xi)=2\pi\xi\), gives (26), self-adjointness and the exact derivative domain. SNAG for the automatically continuous representation \(n\mapsto W^n\) of discrete \(\mathbb Z\) gives (27). A PVM with \(W=P_W(z)\) also gives every integral power by multiplicativity and adjoints, so SNAG uniqueness proves its uniqueness.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}440-\allowbreak{}443}
+\unituses{\ref{oa:snag-regular-pvm-arbitrary-lca}, \ref{oa:integer-character-circle-dual}, \ref{oa:pvm-bounded-borel-integration}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, Gamma its compact-\allowbreak{}convergence character dual, and H an arbitrary complex Hilbert space. No separability, sigma-compactness or sigma-finiteness is assumed. Haar integration uses the complete locally determined domain. Inner products are linear in the first variable. The Fourier transform uses conjugate gamma(x), whereas the integrated unitary representation uses pi(x). PVMs are normalized and strongly countably additive on the Borel sigma-algebra. Regularity means that each finite positive scalar vector measure is Radon; it does not assert a countable compact exhaustion.\end{standing}
+\begin{corollary}[Stone, unitary operators and compact groups: component navigation]\label{oa:snag-familiar-cases-navigation}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Every strongly continuous unitary group \(U_t\), \(t\in\mathbb R\), has a unique self-adjoint generator \(H\) with \(U_t=e^{itH}\). If \(P\) is its SNAG measure in the coordinate \(\gamma_\xi(t)=e^{2\pi it\xi}\), then
+  \begin{equation*}
+H=P(2\pi\xi),\qquad
+   D(H)=\left\{u:\int_{\mathbb R}(2\pi\xi)^2\,d\mu_u(\xi)
+                      <\infty\right\}.
+\tag{26}
+\end{equation*}
+  Every self-adjoint \(H\) gives such a group, whose norm derivative domain is exactly \(D(H)\).
+\item
+  For every unitary operator \(W\), there is a unique normalized regular PVM \(P_W\) on the complex unit circle with
+  \begin{equation*}
+W=P_W(z),\qquad W^n=P_W(z^n)\quad(n\in\mathbb Z).
+\tag{27}
+\end{equation*}
+\item
+  If \(G\) is compact, every representation has the orthogonal decomposition
+  \begin{equation*}
+\mathcal H=\bigoplus_{\gamma\in\widehat G}\mathcal H_\gamma,
+   \qquad
+   \mathcal H_\gamma
+    =\{u:\pi(x)u=\gamma(x)u\text{ for all }x\in G\}
+    =P(\{\gamma\})\mathcal H.
+\tag{28}
+\end{equation*}
+  If \(G\) is discrete, its spectral PVM is on the compact space \(\widehat G\).
+\end{enumerate}
+\end{corollary}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}430-\allowbreak{}454}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff abelian group, Gamma its compact-\allowbreak{}convergence character dual, and H an arbitrary complex Hilbert space. No separability, sigma-compactness or sigma-finiteness is assumed. Haar integration uses the complete locally determined domain. Inner products are linear in the first variable. The Fourier transform uses conjugate gamma(x), whereas the integrated unitary representation uses pi(x). PVMs are normalized and strongly countably additive on the Borel sigma-algebra. Regularity means that each finite positive scalar vector measure is Radon; it does not assert a countable compact exhaustion.\end{standing}
+\begin{example}[Translation and rotation conventions: component navigation]\label{oa:translation-rotation-sign-navigation}
+For \(G=\mathbb R\), with
+\(\widehat f(\xi)=\int f(s)e^{-2\pi is\xi}\,ds\), left translation has
+\begin{equation*}
+P_\lambda(B)=\mathcal F^{-1}M_{1_{-B}}\mathcal F,\qquad
+ \mathcal F H\mathcal F^{-1}=-2\pi M_\xi,\qquad
+ D(H)=\{f:\xi\widehat f(\xi)\in L^2(\mathbb R)\}.
+\tag{30}
+\end{equation*}
+On \(C_c^1(\mathbb R)\), \(Hf=if'\). For left rotation on \(L^2(\mathbb T)\), the character \(e_n(s)=e^{2\pi ins}\) spans the eigenspace with representation character \(t\mapsto e^{-2\pi int}\).
+\end{example}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}496-\allowbreak{}503}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made. W is a unitary from H to another Hilbert space and Q(B)=W P(B) W*.\end{standing}
+\begin{lemma}[Unitary transport preserves a regular PVM and all bounded spectral integrals]\label{oa:unitary-transport-of-general-regular-pvm}
+\(W\pi_1(x)W^*=\pi_2(x)\). Set \(Q(B)=WP_1(B)W^*\). It is a normalized PVM. Its scalar measure at \(u\in\mathcal H_2\) is the scalar measure of \(P_1\) at \(W^*u\), hence is finite Radon. For simple Borel functions, and then uniform limits, \(Q(h)=WP_1(h)W^*\). Consequently \(Q(\gamma\mapsto\gamma(x))=\pi_2(x)\). SNAG uniqueness gives \(Q=P_2\).
+\end{lemma}
+\begin{proof}
+\(W\pi_1(x)W^*=\pi_2(x)\). Set \(Q(B)=WP_1(B)W^*\). It is a normalized PVM. Its scalar measure at \(u\in\mathcal H_2\) is the scalar measure of \(P_1\) at \(W^*u\), hence is finite Radon. For simple Borel functions, and then uniform limits, \(Q(h)=WP_1(h)W^*\). Consequently \(Q(\gamma\mapsto\gamma(x))=\pi_2(x)\). SNAG uniqueness gives \(Q=P_2\).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}564-\allowbreak{}564}
+\unituses{\ref{oa:pvm-bounded-borel-integration}}\end{unitnotes}
+
+\section{Spectral perturbation}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. x0 is an algebra element and U is any open set containing its spectrum. The zero algebra and U equal to the whole plane are treated separately.\end{standing}
+\begin{theorem}[Upper semicontinuity of spectra with a resolvent neighbourhood bound]\label{oa:hfc-upper-semicontinuity-of-spectra-with-a-resolvent-neighbourhood-bound}
+Let \(A\) be a unital Banach algebra and \(U\subseteq\mathbb C\) open. The set \(E_U=\{x\in A:\sigma_A(x)\subseteq U\}\) is open. More precisely, if \(\sigma_A(x_0)\subseteq U\), then \(M=\sup_{\lambda\notin U}\|R_{x_0}(\lambda)\|\) is finite, and \(\sigma_A(x)\subseteq U\) whenever \(M\|x-x_0\|<1\).
+\end{theorem}
+\begin{proof}
+If \(A=\{0\}\), every spectrum is empty and \(E_U=A\); all resolvents have norm zero, so take \(M=0\). If \(U=\mathbb C\), take \(M=0\) (the supremum of an empty family of nonnegative numbers); there is nothing to prove. Otherwise \(F=\mathbb C\setminus U\) is closed and contained in \(\rho_A(x_0)\). The continuous function \(\lambda\mapsto\|R_{x_0}(\lambda)\|\) is bounded on the compact set \(F\cap\{|\lambda|\leq\|x_0\|+1\}\), and by the bound of Proposition 4.4(1) it is at most \(c_1\) when \(|\lambda|\geq\|x_0\|+1\). So \(M<\infty\). If \(M\|x-x_0\|<1\) and \(\lambda\in F\), then \[
+\begin{gathered}
+\|(\lambda-x)-(\lambda-x_0)\|\\
+=\|x-x_0\|<1/\|R_{x_0}(\lambda)\|,
+\end{gathered}
+\] so \(\lambda-x\) is invertible by Proposition 2.2. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}655-\allowbreak{}655}
+\unituses{\ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:invertible-group-open-and-inversion-continuous}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:compact-real-extreme-values}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. The algebra is nontrivial, U contains zero, and the compact spectral constraint is K=\{0\}.\end{standing}
+\begin{example}[A fixed compact spectral locus need not be open]\label{oa:hfc-a-fixed-compact-spectral-locus-need-not-be-open}
+The set \(A_K\) need not be open: in a nontrivial algebra, for \(K=\{0\}\), it contains \(0\) but no \(\varepsilon1\) with \(\varepsilon\neq0\). So continuity on the open set \(E_U\) is the stronger statement.
+\end{example}
+\begin{proof}
+The set \(A_K\) need not be open: in a nontrivial algebra, for \(K=\{0\}\), it contains \(0\) but no \(\varepsilon1\) with \(\varepsilon\neq0\). So continuity on the open set \(E_U\) is the stronger statement.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}666-\allowbreak{}666}
+\unituses{\ref{oa:algebraic-spectrum-identities}}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. x and y are algebra elements and lambda belongs to both resolvent sets.\end{standing}
+\begin{lemma}[Second resolvent identity for two algebra elements]\label{oa:hfc-second-resolvent-identity-for-two-algebra-elements}
+\begin{equation*}
+\begin{gathered}
+R_x(\lambda)-R_{x_0}(\lambda)\\
+=R_x(\lambda)\,(x-x_0)\,R_{x_0}(\lambda)
+\end{gathered}
+\tag{8.1}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}669-\allowbreak{}674}\end{unitnotes}
+\begin{standing}The algebra is complex, associative and complete for a submultiplicative norm. An identity is present; the zero algebra with 1=0 is allowed unless the row explicitly assumes a nontrivial algebra. No normalization of the identity norm is imposed. f is holomorphic on the open set U. E\_U consists of elements whose intrinsic spectra lie in U, and K is any compact subset of U for the restriction clause.\end{standing}
+\begin{theorem}[Local Lipschitz dependence of holomorphic calculus on the element]\label{oa:hfc-local-lipschitz-dependence-of-holomorphic-calculus-on-the-element}
+Let \(f\in H(U)\). The map \(x\mapsto f(x)\) is continuous on the open set \(E_U\), and it is locally Lipschitz: each \(x_0\in E_U\) has \(\delta>0\) and \(L\) with \(\|f(x)-f(x_0)\|\leq L\|x-x_0\|\) for \(\|x-x_0\|<\delta\). In particular, for a compact \(K\subseteq U\), the map is continuous on \(A_K=\{x:\sigma_A(x)\subseteq K\}\), which is contained in \(E_U\).
+
+The set \(A_K\) need not be open: in a nontrivial algebra, for \(K=\{0\}\), it contains \(0\) but no \(\varepsilon1\) with \(\varepsilon\neq0\). So continuity on the open set \(E_U\) is the stronger statement.
+\end{theorem}
+\begin{proof}
+If \(A=\{0\}\), the calculus is identically zero and the estimate holds with \(\delta=L=1\). Otherwise choose a cycle \(\Gamma\) that surrounds \(\sigma_A(x_0)\) in \(U\). The open set \(O_\Gamma\), defined after Lemma 6.3, contains \(\sigma_A(x_0)\) and lies in \(U\). By Theorem 8.1 there is \(\delta_1>0\) with \(\sigma_A(x)\subseteq O_\Gamma\) for \(\|x-x_0\|<\delta_1\). For such \(x\), \(\Gamma\) surrounds \(\sigma_A(x)\) in \(U\), so \(f(x)\) and \(f(x_0)\) are integrals over the same \(\Gamma\). Let \(M_\Gamma=\max_{\Gamma^*}\|R_{x_0}\|\), and suppose also \(\|x-x_0\|\leq1/(2M_\Gamma)\). Then (2.3), applied to \(\lambda-x_0\) and \(\lambda-x\), gives \(\|R_x(\lambda)\|\leq2M_\Gamma\) on \(\Gamma^*\). The second resolvent identity
+\begin{equation*}
+\begin{gathered}
+R_x(\lambda)-R_{x_0}(\lambda)\\
+=R_x(\lambda)\,(x-x_0)\,R_{x_0}(\lambda)
+\end{gathered}
+\tag{8.1}
+\end{equation*}
+then gives \(\|R_x(\lambda)-R_{x_0}(\lambda)\|\leq2M_\Gamma^2\|x-x_0\|\) on \(\Gamma^*\). Hence \(\|f(x)-f(x_0)\|\leq\frac{\ell(\Gamma)}{\pi}\big(\sup_{\Gamma^*}|f|\big)M_\Gamma^2\,\|x-x_0\|\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}664-\allowbreak{}666}
+\unituses{\ref{oa:polygonal-cycle-surrounds-compact-set}, \ref{oa:hfc-index-one-regions-and-compact-filled-cycle-sets}, \ref{oa:hfc-upper-semicontinuity-of-spectra-with-a-resolvent-neighbourhood-bound}, \ref{oa:invertible-group-open-and-inversion-continuous}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:hfc-second-resolvent-identity-for-two-algebra-elements}, \ref{oa:compact-real-extreme-values}}\end{unitnotes}
+\begin{standing}The Hilbert space is complex ell2(Z) with its standard orthonormal basis. The weight sequence is bounded, and the parameter t is complex. Spectra are taken in the unital algebra of bounded operators.\end{standing}
+\begin{example}[Weighted shifts show failure of spectrum continuity]\label{oa:hfc-weighted-shifts-show-failure-of-spectrum-continuity}
+On \(\ell^2(\mathbb Z)\) with orthonormal basis \((e_n)\), a bounded sequence \(w=(w_n)\) defines the weighted shift \(W_we_n=w_ne_{n+1}\). It maps the basis to orthogonal vectors, so \(\|W_w\|=\sup_n|w_n|\). Also \(W_w^ke_n=w_nw_{n+1}\cdots w_{n+k-1}e_{n+k}\), so \(\|W_w^k\|\) is the supremum of the products of \(k\) consecutive weights. For \(t\in\mathbb C\) let \(W_t\) have weights \(w_0=t\) and \(w_n=1\) for \(n\neq0\). Then \(\|W_t-W_0\|=|t|\).
+- \emph{\(\sigma(W_0)\) is the closed unit disc.} \(\|W_0\|=1\). For \(|\lambda|<1\), the vector \(v=\sum_{n\leq0}\lambda^{-n}e_n\) lies in \(\ell^2(\mathbb Z)\), and \(W_0v=\sum_{n\leq-1}\lambda^{-n}e_{n+1}=\lambda v\). So every \(\lambda\) with \(|\lambda|<1\) is an eigenvalue, and the closed spectrum contains the closed disc.
+- \emph{For \(t\neq0\), \(\sigma(W_t)\) lies in the unit circle.} Every product of \(k\) consecutive weights contains the weight \(t\) at most once, so \(\|W_t^k\|\leq\max(1,|t|)\) and \(r(W_t)\leq1\) by the spectral radius formula (5.1). \(W_t\) is invertible, with \(W_t^{-1}e_{n+1}=w_n^{-1}e_n\), and the same count gives \(\|W_t^{-k}\|\leq\max(1,1/|t|)\), so \(r(W_t^{-1})\leq1\). By Proposition 4.2(4), \(\sigma(W_t)\) lies in \(\{|\lambda|\geq1\}\), hence in the circle.
+
+So \(W_t\to W_0\) in norm while every \(\sigma(W_t)\), \(t\neq0\), stays in the circle and \(\sigma(W_0)\) is the whole disc. A small perturbation can make the spectrum much smaller; by Theorem 8.1, it can never make it much larger. Theorem 8.1 cannot be improved to continuity.
+\end{example}
+\begin{proof}
+\textbf{Example 8.3} (the spectrum is not continuous). On \(\ell^2(\mathbb Z)\) with orthonormal basis \((e_n)\), a bounded sequence \(w=(w_n)\) defines the weighted shift \(W_we_n=w_ne_{n+1}\). It maps the basis to orthogonal vectors, so \(\|W_w\|=\sup_n|w_n|\). Also \(W_w^ke_n=w_nw_{n+1}\cdots w_{n+k-1}e_{n+k}\), so \(\|W_w^k\|\) is the supremum of the products of \(k\) consecutive weights. For \(t\in\mathbb C\) let \(W_t\) have weights \(w_0=t\) and \(w_n=1\) for \(n\neq0\). Then \(\|W_t-W_0\|=|t|\).
+- \emph{\(\sigma(W_0)\) is the closed unit disc.} \(\|W_0\|=1\). For \(|\lambda|<1\), the vector \(v=\sum_{n\leq0}\lambda^{-n}e_n\) lies in \(\ell^2(\mathbb Z)\), and \(W_0v=\sum_{n\leq-1}\lambda^{-n}e_{n+1}=\lambda v\). So every \(\lambda\) with \(|\lambda|<1\) is an eigenvalue, and the closed spectrum contains the closed disc.
+- \emph{For \(t\neq0\), \(\sigma(W_t)\) lies in the unit circle.} Every product of \(k\) consecutive weights contains the weight \(t\) at most once, so \(\|W_t^k\|\leq\max(1,|t|)\) and \(r(W_t)\leq1\) by the spectral radius formula (5.1). \(W_t\) is invertible, with \(W_t^{-1}e_{n+1}=w_n^{-1}e_n\), and the same count gives \(\|W_t^{-k}\|\leq\max(1,1/|t|)\), so \(r(W_t^{-1})\leq1\). By Proposition 4.2(4), \(\sigma(W_t)\) lies in \(\{|\lambda|\geq1\}\), hence in the circle.
+
+So \(W_t\to W_0\) in norm while every \(\sigma(W_t)\), \(t\neq0\), stays in the circle and \(\sigma(W_0)\) is the whole disc. A small perturbation can make the spectrum much smaller; by Theorem 8.1, it can never make it much larger. Theorem 8.1 cannot be improved to continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}678-\allowbreak{}682}
+\unituses{\ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:spectral-radius-formula-general-banach-algebras}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:nonempty-spectrum-nontrivial-banach-algebra}, \ref{oa:normed-algebra-continuity-and-c-star-examples}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:normed-space-completion-and-extension}}\end{unitnotes}
 
 \section{Spectral radius and character spaces}
 \begin{standing}Algebras are associative and complex, with complex bilinear multiplication. Banach-algebra norms are complete and submultiplicative. The normalized unital convention at source104 is retained wherever a norm-one or isometry assertion is used: the algebra is nonzero and its identity has norm one. A is a normalized nonzero unital Banach algebra. The Neumann assertion assumes ||b||<1; the resolvent bound assumes |z|>||a||.\end{standing}
@@ -5620,6 +6445,43 @@ r(x)\\
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}356-\allowbreak{}364}
 \unituses{\ref{oa:unitization-algebra-sum-norm-and-product-description}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:holomorphic-annular-circle-means}, \ref{oa:nonempty-spectrum-nontrivial-banach-algebra}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:compact-real-extreme-values}, \ref{oa:compactness-intervals-tubes-and-metric-spaces}}\end{unitnotes}
 
+\section{Spectral variation}
+\begin{standing}n≥1; a\_i,b\_i are real eigenvalues counted with multiplicity. The unitary action and Hilbert–Schmidt norm are finite dimensional.\end{standing}
+\begin{theorem}[Optimal unitary orbit distance for Hermitian matrices]\label{oa:rt7-hermitian-optimal-unitary-orbit-distance}
+For \(U(n)\), choose \(B(X,Y)=-\operatorname{tr}(XY)\) on skew-Hermitian matrices. If \(A,B_0\) are Hermitian matrices with real eigenvalues \(a_i,b_i\), the result reads
+\[
+\min_{u\in U(n)}\|A-uB_0u^{-1}\|_{\mathrm{HS}}^2
+=\min_{\sigma\in S_n}\sum_i(a_i-b_{\sigma(i)})^2.
+\]
+\end{theorem}
+\begin{proof}
+For \(U(n)\), choose \(B(X,Y)=-\operatorname{tr}(XY)\) on skew-Hermitian matrices. If \(A,B_0\) are Hermitian matrices with real eigenvalues \(a_i,b_i\), the result reads
+\[
+\min_{u\in U(n)}\|A-uB_0u^{-1}\|_{\mathrm{HS}}^2
+=\min_{\sigma\in S_n}\sum_i(a_i-b_{\sigma(i)})^2.
+\]
+Ordering both eigenvalue lists the same way gives the minimum. Indeed a crossed pair costs an additional \(2(a_i-a_j)(b_i-b_j)\geq0\); successive removal of inversions proves the claim. Taking \(u=I\) then gives the Hoffman--Wielandt bound
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}07.\allowbreak{}md:\allowbreak{}183-\allowbreak{}187}
+\unituses{\ref{oa:rt7-adjoint-quotient-isometry}, \ref{oa:rt7-unitary-roots-and-permutation-weyl-group}, \ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:rectangular-hilbert-schmidt-conjugate-tensor}}\end{unitnotes}
+\begin{standing}Repeated eigenvalues are allowed. This is the Hermitian ordered-list case, not a statement for arbitrary nonnormal matrices.\end{standing}
+\begin{corollary}[The ordered Hermitian eigenvalue perturbation bound]\label{oa:rt7-ordered-hermitian-hoffman-wielandt-bound}
+Ordering both eigenvalue lists the same way gives the minimum. Indeed a crossed pair costs an additional \(2(a_i-a_j)(b_i-b_j)\geq0\); successive removal of inversions proves the claim. Taking \(u=I\) then gives the Hoffman--Wielandt bound
+\[
+\sum_i(a_i-b_i)^2\leq\|A-B_0\|_{\mathrm{HS}}^2
+\]
+for the ordered lists. Repeated eigenvalues cause no exception. The Weyl quotient records both the conjugacy class and the optimal distance between classes.
+\end{corollary}
+\begin{proof}
+Ordering both eigenvalue lists the same way gives the minimum. Indeed a crossed pair costs an additional \(2(a_i-a_j)(b_i-b_j)\geq0\); successive removal of inversions proves the claim. Taking \(u=I\) then gives the Hoffman--Wielandt bound
+\[
+\sum_i(a_i-b_i)^2\leq\|A-B_0\|_{\mathrm{HS}}^2
+\]
+for the ordered lists. Repeated eigenvalues cause no exception. The Weyl quotient records both the conjugacy class and the optimal distance between classes.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}07.\allowbreak{}md:\allowbreak{}188-\allowbreak{}192}
+\unituses{\ref{oa:rt7-hermitian-optimal-unitary-orbit-distance}}\end{unitnotes}
+
 \section{Supports and polar decomposition}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. a is positive in a concrete unital von Neumann algebra M. Epsilon tends to zero through positive reals.\end{standing}
 \begin{theorem}[Support projections from continuous resolvent cutoffs]\label{oa:support-from-continuous-resolvents}
@@ -5739,6 +6601,109 @@ This proves closedness because each point \(x\in\overline H\) is the limit of a 
 This proves closedness because each point \(x\in\overline H\) is the limit of a net in \(H\): direct the neighbourhoods of \(x\) by reverse inclusion and choose one point of \(H\) in each. The resulting net converges to \(x\) by the definition of convergence. No first-countability assumption is involved. \(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}pontryagin-\allowbreak{}duality-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}335-\allowbreak{}335}\end{unitnotes}
+
+\section{Unbounded operator domains}
+\begin{standing}B is a densely defined linear operator between complex Hilbert spaces; the adjoint uses its full natural domain.\end{standing}
+\begin{lemma}[The orthogonal complement of a densely defined operator range is its adjoint kernel]\label{oa:dense-operator-range-annihilator-adjoint-kernel}
+For any densely defined \(B\), its adjoint definition directly gives
+\((\operatorname{ran}B)^\perp=\ker B^*\). In particular
+\end{lemma}
+\begin{proof}
+For any densely defined \(B\), its adjoint definition directly gives
+\((\operatorname{ran}B)^\perp=\ker B^*\). In particular
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}408-\allowbreak{}409}\end{unitnotes}
+\begin{standing}A is a densely defined symmetric operator on a complex Hilbert space and ran(A+i)=ran(A-\allowbreak{}i)=H.\allowbreak{}\end{standing}
+\begin{lemma}[A densely defined symmetric operator with both nonreal shifted ranges onto is self-adjoint]\label{oa:symmetric-surjective-nonreal-resolvents}
+For any densely defined \(B\), its adjoint definition directly gives
+\((\operatorname{ran}B)^\perp=\ker B^*\). In particular
+\(\ker(A^*-i)=(\operatorname{ran}(A+i))^\perp=\{0\}\).
+If \(v\in D(A^*)\), let \(w=R_-(A^*-i)v\in D(A)\).
+Then \((A^*-i)(v-w)=0\), so \(v=w\in D(A)\). Symmetry gives the reverse domain inclusion, proving self-adjointness. This argument supplies the onto-resolvent criterion rather than citing it.
+\end{lemma}
+\begin{proof}
+For any densely defined \(B\), its adjoint definition directly gives
+\((\operatorname{ran}B)^\perp=\ker B^*\). In particular
+\(\ker(A^*-i)=(\operatorname{ran}(A+i))^\perp=\{0\}\).
+If \(v\in D(A^*)\), let \(w=R_-(A^*-i)v\in D(A)\).
+Then \((A^*-i)(v-w)=0\), so \(v=w\in D(A)\). Symmetry gives the reverse domain inclusion, proving self-adjointness. This argument supplies the onto-resolvent criterion rather than citing it.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}408-\allowbreak{}412}
+\unituses{\ref{oa:dense-operator-range-annihilator-adjoint-kernel}}\end{unitnotes}
+\begin{standing}X is locally compact Hausdorff, H is an arbitrary complex Hilbert space with inner product linear in its first entry, and P is a normalized strongly countably additive projection-valued Borel measure. Regularity is required only where explicitly stated. No countability assumption is made. h is a finite real Borel function. Operator equalities include equality of domains.\end{standing}
+\begin{lemma}[Real measurable spectral integration is self-adjoint and has the exact exponential derivative domain]\label{oa:real-pvm-integrals-full-generator-domain}
+Let \(P\) be a PVM and \(h:X\to\mathbb R\) a finite Borel function. Put
+\begin{equation*}
+D(A)=\left\{u:\int_Xh^2\,d\mu_u<\infty\right\},\qquad
+ Au=\lim_{n\to\infty}P(h1_{\{|h|\leq n\}})u.
+\tag{23}
+\end{equation*}
+Then \(A\) is densely defined and self-adjoint. The operators
+\(U_t=P(e^{ith})\) form a strongly continuous unitary group, and
+\begin{equation*}
+D(A)=\left\{u:\lim_{t\to0}\frac{U_tu-u}{t}
+                    \text{ exists in norm}\right\},\qquad
+ \left.\frac{d}{dt}U_tu\right|_{t=0}=iAu.
+\tag{24}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Write \(E_n=\{|h|\leq n\}\), \(A_n=P(h1_{E_n})\). The measure inequalities
+\(\mu_{\alpha u}=|\alpha|^2\mu_u\) and
+\(\mu_{u+v}\leq2\mu_u+2\mu_v\), obtained from norms of projections, show that \(D(A)\) is linear. Formula (5) shows that \(A_nu\) is Cauchy exactly when the corresponding \(h^2\)-tails tend to zero, and gives
+\[
+ \|Au\|^2=\int h^2\,d\mu_u.
+\]
+The identity
+\(d\mu_{P(g)u}=|g|^2\,d\mu_u\) follows by multiplying the bounded spectral integrals. Hence \(P(E_n)u\in D(A)\), and these vectors tend to \(u\). The domain is dense. Since each \(A_n\) is bounded self-adjoint, passing to limits in its matrix coefficients proves symmetry of \(A\).
+
+The bounded operators
+\[
+ R_\pm=P((h\pm i)^{-1})
+\]
+map \(\mathcal H\) into \(D(A)\), because
+\(\int h^2\,d\mu_{R_\pm u}
+ =\int h^2/(h^2+1)\,d\mu_u\leq\|u\|^2\).
+Multiplying the bounded truncations and passing to the limit gives
+\begin{equation*}
+(A\pm i)R_\pm=I,\qquad R_\pm(A\pm i)u=u\quad(u\in D(A)).
+\tag{25}
+\end{equation*}
+For example \(AR_\pm=P(h/(h\pm i))\), by dominated convergence, which proves the first identity; commuting \(R_\pm\) with \(A_n\) proves the second.
+
+For any densely defined \(B\), its adjoint definition directly gives
+\((\operatorname{ran}B)^\perp=\ker B^*\). In particular
+\(\ker(A^*-i)=(\operatorname{ran}(A+i))^\perp=\{0\}\).
+If \(v\in D(A^*)\), let \(w=R_-(A^*-i)v\in D(A)\).
+Then \((A^*-i)(v-w)=0\), so \(v=w\in D(A)\). Symmetry gives the reverse domain inclusion, proving self-adjointness. This argument supplies the onto-resolvent criterion rather than citing it.
+
+Multiplicativity of bounded spectral integration gives the group and unitary laws for \(U_t\). For strong continuity, split the finite measure \(\mu_u\) into \(E_n\) and its complement. The latter has mass tending to zero; on \(E_n\), \(e^{ith}\to1\) uniformly as \(t\to0\). Formula (5) proves continuity.
+
+For \(u\in D(A)\), elementary integration of the scalar exponential, proved in Banach calculus Lemma 1.2, gives
+\[
+ \left|\frac{e^{ith}-1}{t}\right|\leq|h|,
+ \qquad \frac{e^{ith}-1}{t}\longrightarrow ih.
+\]
+Formula (5), the defining truncation limit and dominated convergence with bound \(4h^2\) prove (24) in this direction. More explicitly, subtract \(iA_nu\), apply (5), and pass \(n\to\infty\) in the \(L^2(\mu_u)\) expressions. Conversely, if the norm derivative exists, its difference quotients have bounded norms. Along any nonzero real sequence \(t_k\to0\), Fatou's lemma gives
+\[
+ \int h^2\,d\mu_u
+ \leq\liminf_k\int\left|\frac{e^{it_kh}-1}{t_k}\right|^2d\mu_u
+ <\infty.
+\]
+Thus \(u\in D(A)\), and the derivative has the already computed value. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}372-\allowbreak{}382}
+\unituses{\ref{oa:pvm-bounded-borel-integration}, \ref{oa:pvm-bounded-pointwise-sequence-convergence}, \ref{oa:pvm-scalar-measure-of-bounded-integral-vector}, \ref{oa:symmetric-surjective-nonreal-resolvents}, \ref{oa:ha-nonnegative-construction-mct-navigation}, \ref{oa:ha-positive-integral-rules-navigation}, \ref{oa:ha-dominated-convergence-representative-navigation}, \ref{oa:elementary-banach-riemann-calculus}}\end{unitnotes}
+\begin{standing}A is a densely defined linear operator between Hilbert spaces; no closability assumption on A is needed for its adjoint to be closed.\end{standing}
+\begin{lemma}[The adjoint of a densely defined operator is closed]\label{oa:densely-defined-adjoint-is-closed}
+To include the converse in the first assertion, we construct the calculus of an arbitrary self-adjoint \(H\). An adjoint is closed: if \(v_n\to v\) and \(A^*v_n\to w\), then
+\(\langle Au,v\rangle=\langle u,w\rangle\) for all \(u\in D(A)\), so \(v\in D(A^*)\) and \(A^*v=w\). Thus \(H\) is closed. Symmetry gives
+\end{lemma}
+\begin{proof}
+To include the converse in the first assertion, we construct the calculus of an arbitrary self-adjoint \(H\). An adjoint is closed: if \(v_n\to v\) and \(A^*v_n\to w\), then
+\(\langle Au,v\rangle=\langle u,w\rangle\) for all \(u\in D(A)\), so \(v\in D(A^*)\) and \(A^*v=w\). Thus \(H\) is closed. Symmetry gives
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}spectral-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}458-\allowbreak{}459}\end{unitnotes}
 
 \section{Uniform approximation}
 \begin{standing}The interval [a,b] is a closed bounded real interval with a≤b. The target function is continuous and real valued; coefficients of the approximating polynomials are real.\end{standing}
@@ -6036,3 +7001,90 @@ Given \(\varepsilon>0\), choose \(\delta\) with \(2M\delta<\varepsilon/2\) when 
 \(\sup_C|(\ell-\ell_0)(x)|<\varepsilon\). If \(M=0\), every functional is zero and the assertion is immediate. Conversely each singleton \(\{x\}\) is norm-compact, so uniform convergence on compact test sets includes every evaluation required for weak-star convergence. These neighbourhood comparisons prove equality of the two topologies, and hence the statement for arbitrary nets. \(\square\)
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}raikovs-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}raikov-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}20-\allowbreak{}20}\end{unitnotes}
+
+\section{Wiener algebra and fourier series}
+\begin{standing}h is a continuous complex function of real period one; its Fourier coefficients are computed with Lebesgue measure on[0,1].\end{standing}
+\begin{lemma}[Continuous periodic functions are determined by their Fourier coefficients]\label{oa:banach-continuous-periodic-functions-are-determined-by-their-fourier-coefficients}
+A continuous \(1\)-periodic function \(h\) with \(\hat h(n)=0\) for all \(n\) is zero.
+\end{lemma}
+\begin{proof}
+The Fejér kernel \(F_N=\sum_{|n|\leq N}\big(1-\frac{|n|}{N+1}\big)e_n\) equals \(\frac1{N+1}\big|\sum_{k=0}^Ne_k\big|^2\geq0\) and has integral \(1\) over \([0,1]\). Since \(|\sum_{k=0}^Ne_k(t)|=|\sin((N+1)\pi t)/\sin(\pi t)|\), for \(0<\delta<1/2\) and \(\delta\leq t\leq1-\delta\) we have \(F_N(t)\leq1/\big((N+1)\sin^2(\pi\delta)\big)\). The function \(\sigma_N(s)=\int_0^1h(s-t)F_N(t)\,dt\) equals \(\sum_{|n|\leq N}\big(1-\frac{|n|}{N+1}\big)\hat h(n)e_n(s)=0\). On the other hand, reading \(t\) modulo \(1\),
+\[
+\begin{gathered}
+|\sigma_N(s)-h(s)|\\
+\leq\int_0^1|h(s-t)-h(s)|F_N(t)\,dt\\
+\leq\sup_{|t|\leq\delta}|h(s-t)-h(s)|+\frac{2\|h\|_\infty}{(N+1)\sin^2(\pi\delta)} .
+\end{gathered}
+\]
+By uniform continuity the first term is small for small \(\delta\); then the second is small for large \(N\). So \(h=\lim_N\sigma_N=0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}972-\allowbreak{}972}
+\unituses{\ref{oa:preperiod-sine-cosine-identities}, \ref{oa:exact-exponential-kernel-and-circle}, \ref{oa:inverse-tangent-branch-and-square-index-integral}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:compact-metric-continuous-functions-bounded-uniform}, \ref{oa:compact-boxes-bounded-uniformly-continuous-maps}, \ref{oa:exponential-direct-difference-quotient}}\end{unitnotes}
+\begin{standing}A is ell1 of the nonnegative integers, with convolution product and the sum norm. delta\_n are the coordinate unit vectors.\end{standing}
+\begin{exercise}[The convolution algebra of nonnegative integer sequences has disk spectrum]\label{oa:banach-the-convolution-algebra-of-nonnegative-integer-sequences-has-disk-spectrum}
+(medium; the algebra \(\ell^1(\mathbb Z_{\geq0})\)). Let \(A\) be the space of sequences \((x_n)_{n\geq0}\) with \(\|x\|=\sum_n|x_n|<\infty\), with the product \((xy)_n=\sum_{k=0}^nx_ky_{n-k}\). Let \(\delta_m\) be the sequence with \(1\) in place \(m\) and \(0\) elsewhere. Show that \(\operatorname{Ch}(A)\) is homeomorphic to the closed unit disc \(\bar{\mathbb D}\), with Gelfand transform \(\hat x(z)=\sum_nx_nz^n\); that \(A\) is semisimple; and that \(\sigma_A(\delta_1)=\bar{\mathbb D}\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} \(A\) is a commutative unital Banach algebra, with identity \(\delta_0\); submultiplicativity follows by rearranging absolutely convergent double series, as in Proposition 13.2(1). Also \(\delta_1^n=\delta_n\), and \(x=\sum_nx_n\delta_n\) in norm. For a character \(\omega\), \(z=\omega(\delta_1)\) satisfies \(|z|\leq\|\delta_1\|=1\), because characters have norm at most \(1\) (Proposition 10.3(1)), and by continuity \(\omega(x)=\sum_nx_nz^n\). Conversely, for \(|z|\leq1\), \(x\mapsto\sum_nx_nz^n\) is a character, by the Cauchy product formula for absolutely convergent series. So \(\omega\mapsto\omega(\delta_1)\) is a bijection of \(\operatorname{Ch}(A)\) onto \(\bar{\mathbb D}\). It is weak* continuous, and \(\operatorname{Ch}(A)\) is compact (Proposition 10.3(2)), so it is a homeomorphism. If \(\hat x=0\) on \(\bar{\mathbb D}\), then \(x_n=\frac1{2\pi}\int_0^{2\pi}\hat x(e^{i\theta})e^{-in\theta}\,d\theta=0\) for all \(n\), integrating the uniformly convergent series term by term; so \(A\) is semisimple. Finally \(\sigma_A(\delta_1)=\hat\delta_1(\operatorname{Ch}(A))=\bar{\mathbb D}\) by Theorem 11.1(2).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}1010-\allowbreak{}1010}
+\unituses{\ref{oa:absolute-banach-algebra-products-and-regrouping}, \ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:banach-algebra-characters-are-contractive}, \ref{oa:weak-star-compact-character-space-with-zero}, \ref{oa:polish-compact-hausdorff-injection-homeomorphism}, \ref{oa:gelfand-representation-commutative-banach-algebras}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:exact-exponential-kernel-and-circle}, \ref{oa:exponential-direct-difference-quotient}}\end{unitnotes}
+\begin{standing}The circle has its usual topology; the comparison interval is a nondegenerate closed bounded real interval. Degenerate intervals differ already in cardinality.\end{standing}
+\begin{lemma}[The circle is not homeomorphic to a closed real interval]\label{oa:banach-the-circle-is-not-homeomorphic-to-a-closed-real-interval}
+Part (5) identifies the character space with the circle. This is different from the closed interval: removing an interior point disconnects the interval, whereas removing any point leaves the circle connected.
+\end{lemma}
+\begin{proof}
+Part (5) identifies the character space with the circle. This is different from the closed interval: removing an interior point disconnects the interval, whereas removing any point leaves the circle connected.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}992-\allowbreak{}992}
+\unituses{\ref{oa:exact-exponential-kernel-and-circle}, \ref{oa:intermediate-value-nested-intervals}}\end{unitnotes}
+\begin{standing}W consists of continuous complex functions of real period one whose Fourier coefficients are absolutely summable; its norm is that coefficient sum. Fourier coefficients use e\_n(s)=exp(2 pi i n s). Character space carries the relative weak-star topology.\end{standing}
+\begin{proposition}[Wiener algebra reconstruction, characters and inverse closure]\label{oa:banach-wiener-algebra-reconstruction-characters-and-inverse-closure}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(f\in W\), \(f(s)=\sum_n\hat f(n)e_n(s)\), uniformly in \(s\), and \(\|f\|_\infty\leq\|f\|_W\). \(W\) is a commutative unital Banach algebra under pointwise multiplication, with \(\widehat{fg}(n)=\sum_k\hat f(k)\hat g(n-k)\). The map \(f\mapsto(\hat f(n))_n\) is an isometric algebra isomorphism of \(W\) onto \(\ell^1(\mathbb Z)\) with convolution.
+\item
+  For each \(t\in\mathbb R/\mathbb Z\), \(\omega_t(f)=f(t)\) is a character of \(W\).
+\item
+  \(e_1\) is invertible in \(W\), and \(\|e_1\|_W=\|e_1^{-1}\|_W=1\). For every character \(\omega\), \(|\omega(e_1)|=1\), so \(\omega(e_1)=e^{2\pi it}\) for exactly one \(t=t_\omega\in[0,1)\).
+\item
+  \(\omega(f)=f(t_\omega)\) for every \(f\in W\).
+\item
+  \(t\mapsto\omega_t\) is a homeomorphism of the circle \(\mathbb R/\mathbb Z\) onto \(\operatorname{Ch}(W)\). The Gelfand transform of \(f\) is \(f\) itself, seen on the circle. \(W\) is semisimple, and its Gelfand representation is not isometric.
+\item
+  (\emph{Wiener's lemma.}) If \(f\in W\) has no zero, then \(1/f\in W\): the Fourier coefficients of \(1/f\) are absolutely summable.
+\end{enumerate}
+
+Part (5) identifies the character space with the circle. This is different from the closed interval: removing an interior point disconnects the interval, whereas removing any point leaves the circle connected.
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Since \(\sum_n|\hat f(n)|<\infty\), the series \(\sum_n\hat f(n)e_n\) converges uniformly to a continuous periodic function \(g\), whose coefficients are \(\hat f(n)\) (integrate term by term). By Lemma 13.1, \(f=g\), and \(|f(s)|\leq\sum_n|\hat f(n)|\). For \(f,g\in W\), the product of the two absolutely convergent series may be rearranged: \(fg=\sum_nc_ne_n\) with \(c_n=\sum_k\hat f(k)\hat g(n-k)\) and \(\sum_n|c_n|\leq\|f\|_W\|g\|_W\). This series converges uniformly, so \(\widehat{fg}(n)=c_n\), \(fg\in W\) and \(\|fg\|_W\leq\|f\|_W\|g\|_W\). The map \(f\mapsto(\hat f(n))\) is linear, isometric and multiplicative into \(\ell^1(\mathbb Z)\) with convolution. It is onto, because for \(c\in\ell^1(\mathbb Z)\) the function \(\sum_nc_ne_n\) lies in \(W\) and has coefficients \(c\). The space \(\ell^1(\mathbb Z)\) is \(L^1\) for counting measure and is complete by Theorem 3.2 of the measure-tools lesson. Thus \(W\) is complete. The constant \(1=e_0\) is the identity, of norm \(1\).
+\item
+  Evaluation is linear and multiplicative, and \(\omega_t(1)=1\).
+\item
+  \(e_1e_{-1}=1\), and both have norm \(1\). Characters have norm at most \(1\) (Proposition 10.3(1)), so \(|\omega(e_1)|\leq1\) and \(|\omega(e_1)|^{-1}=|\omega(e_{-1})|\leq1\).
+\item
+  \(\omega(e_n)=\omega(e_1)^n=e^{2\pi int_\omega}\) for all \(n\in\mathbb Z\), negative \(n\) through inverses. The partial sums of \(\sum_n\hat f(n)e_n\) converge to \(f\) in \(W\), because the tails of \(\sum_n|\hat f(n)|\) tend to \(0\). Since \(\omega\) is continuous (Proposition 10.3(1)), \(\omega(f)=\sum_n\hat f(n)e^{2\pi int_\omega}=f(t_\omega)\) by (1).
+\item
+  By (3) and (4), \(\omega=\omega_{t_\omega}\), so \(t\mapsto\omega_t\) is onto \(\operatorname{Ch}(W)\). It is one-to-one because \(e_1\) separates the points of the circle, and it is weak* continuous because \(t\mapsto f(t)\) is continuous for each \(f\). A continuous bijection from a compact space onto a Hausdorff space is a homeomorphism. The Gelfand transform of \(f\) sends \(\omega_t\) to \(f(t)\), so it vanishes only when \(f=0\), and \(W\) is semisimple. Its Gelfand norm is \(\|f\|_\infty\). For \(f=e_0+e_1-e_2\), multiplying by \(e_{-1}\) gives \[
+  \begin{gathered}
+  |f(s)|\\
+  =|e^{-2\pi is}+1-e^{2\pi is}|\\
+  =|1-2i\sin(2\pi s)|\\
+  \leq\sqrt5,
+  \end{gathered}
+  \] while \(\|f\|_W=3\).
+\item
+  If \(f\) has no zero, then the Gelfand transform of \(f\) has no zero on \(\operatorname{Ch}(W)\), by (5). Since the spectrum of \(f\) is the range of its Gelfand transform (Theorem 11.1(2)), \(0\notin\sigma_W(f)\). So \(f\) has an inverse \(g\in W\), and \(fg=1\) pointwise gives \(g=1/f\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}985-\allowbreak{}992}
+\unituses{\ref{oa:banach-continuous-periodic-functions-are-determined-by-their-fourier-coefficients}, \ref{oa:absolute-banach-algebra-products-and-regrouping}, \ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:bounded-function-completeness-and-c0-uniform-closure}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:banach-algebra-characters-are-contractive}, \ref{oa:weak-star-compact-character-space-with-zero}, \ref{oa:polish-compact-hausdorff-injection-homeomorphism}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:exact-exponential-kernel-and-circle}, \ref{oa:preperiod-sine-cosine-identities}, \ref{oa:gelfand-representation-commutative-banach-algebras}, \ref{oa:banach-the-circle-is-not-homeomorphic-to-a-closed-real-interval}, \ref{oa:exponential-direct-difference-quotient}}\end{unitnotes}
