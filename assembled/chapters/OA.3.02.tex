@@ -1,0 +1,186 @@
+% OA OA.3.02: Preduals, normal functionals and normal maps, polar decomposition of functionals. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Preduals, normal functionals and normal maps, polar decomposition of functionals}
+\chaptermark{Preduals}
+\label{oa:OA.3.02}
+\begin{chapterintro}
+The reviewed fragments use trace-class duality to identify preduals and to control normal functionals on concrete operator spaces. They make the trace pairing and the relevant weak-star topology explicit. The full chapter on preduals, polar decomposition and normal maps remains unorganized.
+\end{chapterintro}
+
+\section{Normal maps from commutative algebras}
+\begin{standing}mu is a finite positive measure; L is a norm-dense linear subspace of a complex Hilbert space H. T:L-infinity(mu)->B(H) is bounded and complex linear. Every coefficient with both vectors in L is represented by an L1 density.\end{standing}
+\begin{lemma}[Normality tested by coefficients on a dense vector subspace]\label{oa:normality-test-from-a-dense-vector-subspace}
+Let \(\mu\in M^+(X)\) and let \(\kappa:L^\infty(X,\mu)\to B(H)\) be a bounded linear map. Suppose that for \(\eta,\zeta\) in a dense subspace \(D\subseteq H\) the functional \(f\mapsto\langle\kappa(f)\eta,\zeta\rangle\) has the form \(f\mapsto\int fu\,d\mu\) with \(u\in L^1(\mu)\). Then the same holds for all \(\eta,\zeta\in H\), and for all sums \(f\mapsto\sum_n\langle\kappa(f)\eta_n,\zeta_n\rangle\) with \(\sum_n\|\eta_n\|^2<\infty\) and \(\sum_n\|\zeta_n\|^2<\infty\). So \(\kappa\) is continuous from the weak\(^*\) topology of \(L^\infty(\mu)\) to the \(\sigma\)-weak topology; we call it \emph{normal}.
+\end{lemma}
+\begin{proof}
+The map sending \(u\in L^1(\mu)\) to the functional \(f\mapsto\int fu\,d\mu\) is isometric (test with \(f=\bar u/|u|\) where \(u\neq0\)), so its range \(N\) is norm-closed in \(L^\infty(\mu)^*\). If \(\eta_k\to\eta\) and \(\zeta_k\to\zeta\) with \(\eta_k,\zeta_k\in D\), then \[
+\begin{gathered}
+|\langle\kappa(f)\eta,\zeta\rangle\\
+-\langle\kappa(f)\eta_k,\zeta_k\rangle|\\
+\leq\|\kappa\|\|f\|(\|\eta-\eta_k\|\|\zeta\|\\
++\|\eta_k\|\|\zeta-\zeta_k\|)
+\end{gathered}
+\], a norm convergence of functionals. So the limit lies in \(N\). The series converges in norm because \(\sum_n\|\eta_n\|\|\zeta_n\|<\infty\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:532-532}
+\unituses{\ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:l1-dual-sigma-finite-density}, \ref{oa:absolute-norm-series-converge-unconditionally}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
+\section{Operator topologies}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. Coefficient tests use two square-summable sequences in arbitrary H. The implication from WOT to ultraweak convergence assumes a uniformly operator-norm-bounded net.\end{standing}
+\begin{proposition}[Ultraweak coefficient tests and bounded weak convergence]\label{oa:bounded-weak-ultraweak-coefficient-tests}
+The ultraweak topology is defined by the coefficient sums
+
+\begin{equation*}
+\omega_{\xi,\eta}(x)=\sum_{n=1}^{\infty}\langle x\xi_n,\eta_n\rangle,
+\qquad
+\sum_n\|\xi_n\|^2<\infty,\quad
+\sum_n\|\eta_n\|^2<\infty .
+\tag{BK.3}
+\end{equation*}
+
+They converge absolutely by Cauchy--Schwarz, with norm bound
+\(\|x\|(\sum\|\xi_n\|^2)^{1/2}(\sum\|\eta_n\|^2)^{1/2}\).
+This definition permits nonseparable \(H\); the sequences belong to each individual test, not to a chosen basis.
+
+If \(x_i\to x\) weakly and \(\sup_i\|x_i\|<\infty\), then \(x_i\to x\) ultraweakly. Indeed set \(D=\sup_i\|x_i\|+\|x\|\). The coefficient tail after \(N\), evaluated at \(x_i-x\), is bounded uniformly by
+\end{proposition}
+\begin{proof}
+They converge absolutely by Cauchy--Schwarz, with norm bound
+\(\|x\|(\sum\|\xi_n\|^2)^{1/2}(\sum\|\eta_n\|^2)^{1/2}\).
+This definition permits nonseparable \(H\); the sequences belong to each individual test, not to a chosen basis.
+
+If \(x_i\to x\) weakly and \(\sup_i\|x_i\|<\infty\), then \(x_i\to x\) ultraweakly. Indeed set \(D=\sup_i\|x_i\|+\|x\|\). The coefficient tail after \(N\), evaluated at \(x_i-x\), is bounded uniformly by
+
+\[
+D\left(\sum_{n>N}\|\xi_n\|^2\right)^{1/2}
+ \left(\sum_{n>N}\|\eta_n\|^2\right)^{1/2}.
+\]
+
+Choose \(N\) for the tail, then a common directed tail for the finitely many leading coefficients. This proves convergence of the whole sum. Bounded strong convergence is a special case.
+
+Fixed multiplication is ultraweakly continuous without a bound on the varying net: testing \(rx\) replaces \(\eta_n\) by \(r^*\eta_n\), while testing \(xr\) replaces \(\xi_n\) by \(r\xi_n\); both replacement sequences are square summable. Single-term sequences show that ultraweak convergence implies weak operator convergence. In particular a weakly closed \(M\) is ultraweakly closed. These arguments do not identify the topologies on unbounded sets or prove a general characterization of normal maps.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:126-140}
+\unituses{\ref{oa:rectangular-adjoints-and-cstar-norm}, \ref{oa:real-complex-inner-product-inequalities-rc}}\end{unitnotes}
+
+\section{Preduals of subspaces}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. M is a sigma-weakly closed complex linear subspace of B(H). M\_* uses the norm inherited from M*, and M\_perp is taken in the normal predual.\end{standing}
+\begin{theorem}[Preduals of sigma-weakly closed operator subspaces]\label{oa:preduals-of-ultraweakly-closed-subspaces}
+Let \(M\subseteq B(H)\) be a \(\sigma\)-weakly closed linear subspace. Let \(M_*\) be the space of \(\sigma\)-weakly continuous linear functionals on \(M\) and \(M_\sim\) the space of weakly continuous ones, both with the norm of \(M^*\), and let \(M_\perp=\{\omega\in B(H)_*:\omega|_M=0\}\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Restriction \(\omega\mapsto\omega|_M\) maps \(B(H)_*\) onto \(M_*\), and it induces an isometric isomorphism of \(B(H)_*/M_\perp\) onto \(M_*\). In particular \(M_*\) is complete, and it is a norm-closed subspace of \(M^*\).
+\item
+  The map sending \(x\in M\) to the functional \(\varphi\mapsto\varphi(x)\) is an isometric isomorphism of \(M\) onto \((M_*)^*\). Under it, \(\sigma(M,M_*)\) is the \(\sigma\)-weak topology restricted to \(M\).
+\item
+  \(M_\sim\) is norm dense in \(M_*\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Restriction maps onto \(M_*\) by Theorem 9.1(ii), and its kernel is \(M_\perp\). Let \(\omega\in B(H)_*\). By Background 5(f), the quotient norm \(\|\omega+M_\perp\|\) is the supremum of \(|g(\omega+M_\perp)|\) over the unit ball of \((B(H)_*/M_\perp)^*\). By Background 5(e), with \(X=B(H)_*\) and \(X^*=B(H)\) (Theorem 6.2(c)), this dual is isometrically \[
+  \begin{gathered}
+  (M_\perp)^\perp\\
+  =\{x\in B(H):\omega'(x)=0\ \text{for all}\ \omega'\in M_\perp\},
+  \end{gathered}
+  \] and \((M_\perp)^\perp\) is the \(\sigma\)-weak closure of \(M\), which is \(M\). Hence
+  \[
+  \begin{gathered}
+  \|\omega+M_\perp\|\\
+  =\sup\{|\omega(x)|:\ x\in M,\ \|x\|\le1\}\\
+  =\|\omega|_M\|_{M^*}.
+  \end{gathered}
+  \]
+  So restriction induces an isometry of the Banach space \(B(H)_*/M_\perp\) onto \(M_*\).
+\item
+  By (a) and Background 5(e), \((M_*)^*\cong(B(H)_*/M_\perp)^*\cong(M_\perp)^\perp=M\) isometrically. Following an element \(x\in M\) through these identifications, it acts on \(\omega|_M\) by \(\omega|_M\mapsto\omega(x)\), which is evaluation at \(x\). The topology \(\sigma(M,M_*)\) is pointwise convergence on the restrictions of normal functionals, which is the restricted \(\sigma\)-weak topology.
+\item
+  By Theorem 9.1(i), \(M_\sim\) consists of the restrictions of elements of \(F_*\). Since \(F_*\) is norm dense in \(B(H)_*\) (Theorem 6.2(d)) and restriction is contractive and onto \(M_*\), the image of \(F_*\) is dense in \(M_*\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1064-1070}
+\unituses{\ref{oa:continuous-duals-of-operator-topologies}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:double-annihilator-closure-identities}, \ref{oa:dual-of-a-normed-quotient}, \ref{oa:trace-predual-normal-functional-series}, \ref{oa:banach-quotient-completeness}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. M is a sigma-weakly closed complex linear subspace. omega is an arbitrary complex-linear functional, not initially assumed bounded.\end{standing}
+\begin{theorem}[Normality is determined by continuity on the unit ball]\label{oa:normality-from-unit-ball-continuity}
+Let \(M\subseteq B(H)\) be a \(\sigma\)-weakly closed subspace, \(M_1=M\cap B(H)_1\), and \(\omega\) a linear functional on \(M\). The following are equivalent: (1) \(\omega\) is \(\sigma\)-weakly continuous on \(M\); (2) \(\omega\) is weakly continuous on \(M_1\); (3) \(\omega\) is strongly continuous on \(M_1\); (4) \(\omega\) is strongly\(^*\) continuous on \(M_1\). No boundedness of \(\omega\) is assumed.
+\end{theorem}
+\begin{proof}
+(1)\(\Rightarrow\)(2): on \(M_1\) the \(\sigma\)-weak and weak topologies coincide (Lemma 8.5). (2)\(\Rightarrow\)(3)\(\Rightarrow\)(4): Proposition 8.3.
+
+(4)\(\Rightarrow\)(2): The set \(M_1\) is \(\sigma\)-weakly closed in \(B(H)_1\), which is \(\sigma\)-weakly compact by the Banach--Alaoglu theorem (\(B(H)=\mathcal L^1(H)^*\), Theorem 5.4). So \(M_1\) is \(\sigma\)-weakly compact, hence weakly compact (the weak topology is coarser and Hausdorff), hence weakly closed, hence strongly\(^*\) closed. For \(c\in\mathbb R\), the set \(\{x\in M_1:\operatorname{Re}\omega(x)\le c\}\) is convex and closed in \(M_1\) for the strong\(^*\) topology, so it is strongly\(^*\) closed in \(B(H)\). The weak and strong\(^*\) topologies have the same continuous linear functionals (Theorem 9.1(i) with \(M=B(H)\)), so by Background 5(c) this convex set is weakly closed. The same holds for the sets where \(\operatorname{Re}\omega\ge c\), \(\operatorname{Im}\omega\le c\) and \(\operatorname{Im}\omega\ge c\). A real function whose sublevel and superlevel sets are all closed is continuous; so \(\operatorname{Re}\omega\) and \(\operatorname{Im}\omega\) are weakly continuous on \(M_1\).
+
+(2)\(\Rightarrow\)(1): For \(r>0\), \(\ker\omega\cap rM_1=r(\ker\omega\cap M_1)\) is weakly closed, being the zero set of a weakly continuous function on the weakly closed set \(M_1\), rescaled. It is therefore \(\sigma\)-weakly closed. By Theorem 9.4(b), \(M\) is the dual of the Banach space \(M_*\), its weak\(^*\) topology is the restricted \(\sigma\)-weak topology, and its closed unit ball is \(M_1\). The Krein--Šmulian theorem shows that the convex set \(\ker\omega\) is \(\sigma\)-weakly closed in \(M\). A linear functional with closed kernel is continuous (Background 5(h)). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1091-1091}
+\unituses{\ref{oa:bounded-set-operator-topology-identifications}, \ref{oa:operator-topology-comparison}, \ref{oa:banach-alaoglu-dual-ball-compactness}, \ref{oa:trace-class-dual-bounded-operators}, \ref{oa:continuous-duals-of-operator-topologies}, \ref{oa:compatible-locally-convex-topologies-convex-closures}, \ref{oa:preduals-of-ultraweakly-closed-subspaces}, \ref{oa:krein-smulian-theorem}, \ref{oa:closed-kernel-functional-continuity}}\end{unitnotes}
+
+\section{Trace class predual}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{definition}[Normal functionals and the predual of B(H)]\label{oa:normal-functionals-trace-definition}
+A linear functional \(\omega\) on \(B(H)\) is \emph{normal} if \(\omega(x)=\operatorname{Tr}(xt)\) for some \(t\in\mathcal L^1(H)\). By Theorem 5.4 the operator \(t\) is unique; we write \(t=t_\omega\). The normal functionals form a subspace \(B(H)_*\) of \(B(H)^*\), with the norm of \(B(H)^*\); it is the \emph{predual} of \(B(H)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:695-695}
+\unituses{\ref{oa:trace-class-dual-bounded-operators}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{theorem}[The trace-class predual and normal vector-functional series]\label{oa:trace-predual-normal-functional-series}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(t\mapsto\operatorname{Tr}(\cdot\,t)\) is an isometric isomorphism of \(\mathcal L^1(H)\) onto \(B(H)_*\). In particular \(B(H)_*\) is a norm-closed subspace of \(B(H)^*\).
+\item
+  Restriction to \(K(H)\) is an isometric isomorphism of \(B(H)_*\) onto \(K(H)^*\). So every bounded functional on \(K(H)\) has exactly one normal extension to \(B(H)\), and it has the same norm.
+\item
+  The map sending \(a\in B(H)\) to the functional \(\omega\mapsto\omega(a)\) is an isometric isomorphism of \(B(H)\) onto \((B(H)_*)^*\).
+\item
+  Every \(\omega\in B(H)_*\) can be written \(\omega=\sum_ns_n\omega_{f_n,e_n}\) with orthonormal families \((e_n)\), \((f_n)\) and \(\sum s_n=\|\omega\|\), or equivalently \(\omega=\sum_n\omega_{\xi_n,\eta_n}\) with \(\sum\|\xi_n\|^2=\sum\|\eta_n\|^2=\|\omega\|\), the series converging in norm. Conversely, if \(\sum_n\|\xi_n\|\,\|\eta_n\|<\infty\), then \(\sum_n\omega_{\xi_n,\eta_n}\) converges in norm to an element of \(B(H)_*\) of norm at most \(\sum\|\xi_n\|\,\|\eta_n\|\). In particular the finite sums of vector functionals are norm dense in \(B(H)_*\).
+\item
+  For \(\omega\in B(H)_*\), \(\omega(x)=\operatorname{Tr}(xt_\omega)=\operatorname{Tr}(t_\omega x)\) and \(\omega(1)=\operatorname{Tr}(t_\omega)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  For \(t\in\mathcal L^1(H)\), \(\|\operatorname{Tr}(\cdot\,t)\|_{B(H)^*}\le\|t\|_1\) by (4.3). Its restriction to \(K(H)\) is \(\varphi_t\), of norm \(\|t\|_1\) by Theorem 5.2, so the norm is exactly \(\|t\|_1\). Injectivity follows, and \(B(H)_*\) is complete, hence closed. (b) follows from (a) and Theorem 5.2. (c) is Theorem 5.4 transported by (a). (d) With (2.1) for \(t_\omega\), \(xt_\omega=\sum_ns_n\theta_{xf_n,e_n}\) and (4.2) give \(\omega(x)=\sum_ns_n\langle xf_n,e_n\rangle\) for every \(x\in B(H)\), and \(\sum s_n=\|t_\omega\|_1=\|\omega\|\). For the second form put \(\xi_n=s_n^{1/2}f_n\), \(\eta_n=s_n^{1/2}e_n\). For the converse, \(t=\sum_n\theta_{\xi_n,\eta_n}\) is of trace class with \(\|t\|_1\le\sum\|\xi_n\|\,\|\eta_n\|\) (Corollary 4.4(d)), and \(\operatorname{Tr}(xt)=\sum_n\langle x\xi_n,\eta_n\rangle\) by (4.2). The partial sums of the first form are finite sums of vector functionals. (e) is (4.3). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:699-707}
+\unituses{\ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:compact-operator-dual-trace-class}, \ref{oa:trace-class-dual-bounded-operators}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-class-ideal-and-nuclear-series}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{proposition}[Positive and Hermitian normal functionals and their decompositions]\label{oa:positive-hermitian-normal-functionals}
+Let \(\omega\in B(H)_*\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\omega\) is positive, that is \(\omega(x^*x)\ge0\) for all \(x\), if and only if \(t_\omega\ge0\). Then \(\omega=\sum_ns_n\omega_{e_n}\) for an orthonormal family \((e_n)\) and numbers \(s_n>0\) with \(\sum s_n=\omega(1)=\|\omega\|\); equivalently \(\omega=\sum_n\omega_{\zeta_n}\) with \(\sum\|\zeta_n\|^2=\omega(1)\).
+\item
+  \(\omega\) is hermitian, that is \(\omega(x^*)=\overline{\omega(x)}\) for all \(x\), if and only if \(t_\omega\) is self-adjoint. A hermitian \(\omega\) is a difference \(\omega=\omega_1-\omega_2\) of positive normal functionals with \(\|\omega\|=\|\omega_1\|+\|\omega_2\|\).
+\item
+  Every normal functional can be written \(\omega_1-\omega_2+i(\omega_3-\omega_4)\) with positive normal functionals \(\omega_1,\dots,\omega_4\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write \(t=t_\omega\). (a) If \(\omega\ge0\), then by (4.4) \(\langle t\xi,\xi\rangle=\operatorname{Tr}(t\theta_{\xi,\xi})=\omega(\theta_{\xi,\xi})\ge0\), since \(\theta_{\xi,\xi}=\|\xi\|^2p\) with \(p=p^*p\) a projection (Lemma 1.4(c)). Conversely, if \(t\ge0\), Theorem 2.3(e) gives \(t=\sum_ns_n\theta_{e_n,e_n}\), so \(\omega(x)=\sum_ns_n\langle xe_n,e_n\rangle\) and \(\omega(x^*x)=\sum_ns_n\|xe_n\|^2\ge0\). Then \(\|\omega\|=\|t\|_1=\operatorname{Tr}(t)=\omega(1)\), and \(\zeta_n=s_n^{1/2}e_n\) gives the second form.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\item
+  \(\omega(x^*)=\operatorname{Tr}(x^*t)\), while \(\overline{\omega(x)}=\operatorname{Tr}((xt)^*)=\operatorname{Tr}(t^*x^*)=\operatorname{Tr}(x^*t^*)\) by Theorem 4.6. So \(\omega\) is hermitian exactly when \(\operatorname{Tr}(y(t-t^*))=0\) for all \(y\in B(H)\). Taking \(y=\theta_{\xi,\eta}\) and using (4.3) and (4.4), this says \(\langle(t-t^*)\xi,\eta\rangle=0\) for all \(\xi,\eta\), that is, \(t=t^*\). Then Proposition 4.8 writes \(t=h_1-h_2\) with \(h_k\ge0\) and \(\|t\|_1=\operatorname{Tr}(h_1)+\operatorname{Tr}(h_2)\); put \(\omega_k=\operatorname{Tr}(\cdot\,h_k)\).
+\item
+  Proposition 4.8. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:711-717}
+\unituses{\ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:trace-class-positive-parts}, \ref{oa:trace-predual-normal-functional-series}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is infinite-dimensional for properness. Normal means trace-class representable in this lesson.\end{standing}
+\begin{remark}[Normal functionals form a proper dual subspace in infinite dimension]\label{oa:normal-dual-properness-roadmap}
+When \(H\) is infinite-dimensional, \(B(H)_*\) is a proper subspace of \(B(H)^*\). By Theorem 6.2(b), a normal functional that vanishes on \(K(H)\) is zero, while Proposition 10.5(b) below produces states of \(B(H)\) that vanish on \(K(H)\). Sections 8 and 9 show that the normal functionals are exactly the linear functionals that are continuous for the \(\sigma\)-weak topology. The name \emph{normal} refers to an order property, continuity along bounded increasing nets, which is treated in the lesson The universal enveloping von Neumann algebra of a C*-algebra, and W*-algebras.
+\end{remark}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:725-725}
+\unituses{\ref{oa:trace-predual-normal-functional-series}, \ref{oa:singular-states-are-limits-of-vector-states}, \ref{oa:continuous-duals-of-operator-topologies}}\end{unitnotes}

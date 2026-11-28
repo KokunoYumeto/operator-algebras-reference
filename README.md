@@ -4,6 +4,32 @@ Every result of the standard material on operator algebras, from Banach and Hilb
 statement and its proof, a label and later a permanent tag, its place in a fixed order of parts and chapters, the
 results it rests on, and the original authors credited. Free to use, under CC0 1.0.
 
+
+## The assembled chapters (working state)
+
+[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (669 pages) is the reference as far as the review
+has reached: 19 chapters with 1204 units, 1095 of them with their proofs, and 400
+restatements listed under the unit that is their home. It is the review's checkpoint 04 (28 November 2026), and it
+grows as the review goes on.
+
+- **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
+  Markdown to LaTeX by pandoc and not rewritten. Left out are only the lesson's own heading of a statement or proof
+  (the environment prints one) and its links to other lesson files (a unit's references are its "Uses" line). Where a
+  cut ended or began inside a displayed formula, it was carried to the line that closes or opens the display (the
+  list is in [`assembled/CUTS_EXTENDED.txt`](assembled/CUTS_EXTENDED.txt)). Where the review's statement and proof cuts
+  overlap, the overlapping lines appear in both.
+- **Beside each unit:** its standing assumptions, the credit where the review gives one, its uses (as references to the
+  units of this build), the lesson lines it comes from, and its restatements in other lessons.
+- **The review** is in [`review/`](review/): the units with their cuts, kinds, chapters, standing assumptions, proof
+  states and credits; the dependency edges; the chapter outlines; the gaps against the standard material; the check
+  events; the ledger and report. It is done by GPT-6 Astra in ChatGPT Pro mode, reading the lessons; it has not yet
+  reached every lesson, and the proof checks of its later passes are still to come. Tags are minted after the review.
+- **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
+  from the review's tables; the PDF builds with pdfLaTeX with no errors and no overfull boxes. Formulas written for
+  MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
+  Unicode symbols declared), with the same mathematics. A figure in SVG is named, not drawn.
+- The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
+
 ## Why
 
 This mathematics matters, but much of it lives in dense research literature that few readers can reach or find their
@@ -47,3 +73,4 @@ chapters will appear in `chapters/` part by part, and the site after them.
 our own.
 
 Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026.
+

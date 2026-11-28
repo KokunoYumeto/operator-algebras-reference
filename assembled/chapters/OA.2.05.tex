@@ -1,0 +1,65 @@
+% OA OA.2.05: Tensor products of C*-algebras, nuclearity, exactness. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Tensor products of C*-algebras, nuclearity, exactness}
+\chaptermark{Tensor products of C*-algebras}
+\label{oa:OA.2.05}
+\begin{chapterintro}
+The reviewed portion develops continuous functions with algebra values. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Continuous functions with algebra values}
+\begin{standing}X is compact Hausdorff and A is a unital complex C-star algebra. C(X,A) carries the uniform norm and pointwise operations.\end{standing}
+\begin{proposition}[Continuous C-star algebra valued functions and finite elementary approximation]\label{oa:continuous-c-star-algebra-valued-functions}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mathcal D\) is a unital C\(^*\)-algebra, and the span \(\mathcal F\) of the \(f\otimes a\) is dense in it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(\|F^*F\|=\sup_x\|F(x)\|^2\), and completeness follows from uniform convergence: a sup-norm Cauchy sequence has a pointwise limit in the Banach space \(A\), the Cauchy estimate passes to the limit uniformly, and a uniform limit of continuous maps is continuous. Given \(F\) and \(\varepsilon>0\), cover \(X\) by finitely many open sets \(U_k\ni x_k\) with \(\|F(y)-F(x_k)\|<\varepsilon\) on \(U_k\), and take a partition of unity \((u_k)\) subordinate to this cover (constructed explicitly in the background below from Urysohn functions). Then \(\|F-\sum_ku_k\otimes F(x_k)\|\leq\varepsilon\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:960-960}
+\unituses{\ref{oa:finite-partitions-of-unity-on-compact-hausdorff-spaces}}\end{unitnotes}
+\begin{standing}X is compact Hausdorff and A is a unital complex C-star algebra. C(X,A) carries the uniform norm and pointwise operations. The two unital representations of C(X) and A act on the same Hilbert space and have commuting ranges.\end{standing}
+\begin{proposition}[Commuting representations extend to continuous algebra valued functions]\label{oa:extending-commuting-representations-to-continuous-algebra-valued-functions}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Let \(\theta:C(X)\to B(H)\) be a unital \(*\)-homomorphism and \(\pi\) a unital representation of \(A\) on \(H\) with \(\theta(C(X))\subseteq\pi(A)'\). There is exactly one representation \(\tilde\pi\) of \(\mathcal D\) with \(\tilde\pi(f\otimes a)=\theta(f)\pi(a)\), and \(\tilde\pi(\mathcal D)'=\pi(A)'\cap\theta(C(X))'\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Let \(F=\sum_{i=1}^mf_i\otimes a_i\) and \(\delta>0\). Choose a partition of unity \((u_k)_{k\leq n}\) and points \(x_k\) with \(|f_i(y)-f_i(x_k)|<\delta\) for \(y\in\operatorname{supp}u_k\) and all \(i\). Then
+  \[
+  \begin{gathered}
+  \sum_i\theta(f_i)\pi(a_i)\\
+  =\sum_k\theta(u_k)\pi(F(x_k))\\
+  +\sum_i\theta(g_i)\pi(a_i),\\
+  g_i\\
+  =\sum_ku_k\,(f_i-f_i(x_k)),
+  \end{gathered}
+  \]
+  and \(\|g_i\|\leq\delta\). The operator \[
+  \begin{gathered}
+  T\\
+  =\sum_k\theta(u_k)\pi(F(x_k))\\
+  =\sum_k\theta(u_k)^{1/2}\pi(F(x_k))\theta(u_k)^{1/2}
+  \end{gathered}
+  \] equals \(R^*DR\), where \(R\eta=(\theta(u_k)^{1/2}\eta)_k\) maps \(H\) into \(H^n\) with \(\|R\|\leq1\) (because \(\sum_k\theta(u_k)=1\)), and \(D=\operatorname{diag}(\pi(F(x_k)))\). So \(\|T\|\leq\max_k\|F(x_k)\|\leq\|F\|\), and \(\|\sum_i\theta(f_i)\pi(a_i)\|\leq\|F\|+\delta\sum_i\|a_i\|\). Letting \(\delta\to0\) shows that \(\tilde\pi\) is well defined and contractive on \(\mathcal F\). It is a \(*\)-homomorphism there, because \(\theta(f)\) commutes with \(\pi(b)\); it extends to \(\mathcal D\) by (1). The image is the closed span of \(\theta(C(X))\pi(A)\), which contains \(\pi(A)\) and \(\theta(C(X))\); this gives the commutant.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:961-961}
+\unituses{\ref{oa:continuous-c-star-algebra-valued-functions}, \ref{oa:finite-partitions-of-unity-on-compact-hausdorff-spaces}, \texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#64}}\end{unitnotes}

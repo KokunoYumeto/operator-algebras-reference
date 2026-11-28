@@ -1,0 +1,122 @@
+% OA OA.2.01: Banach algebras, spectrum, Gelfand theory, functional calculus. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Banach algebras, spectrum, Gelfand theory, functional calculus}
+\chaptermark{Banach algebras}
+\label{oa:OA.2.01}
+\begin{chapterintro}
+The reviewed fragment records an absolutely convergent Banach-algebra series argument encountered among the analytic prerequisites. The spectrum, Gelfand theory and full functional-calculus development have not yet been organized as this part.
+\end{chapterintro}
+
+\section{Absolutely convergent Banach-algebra series}
+\begin{standing}The space is a Banach algebra with submultiplicative norm; the two factor series are absolutely summable. The binomial clause assumes the two elements commute.\end{standing}
+\begin{lemma}[Products and regroupings of absolutely convergent Banach-algebra series]\label{oa:products-of-absolutely-convergent-series}
+We also fix the norm-series operation used below. If \(\sum_j\|x_j\|<\infty\), finite subsums form a norm-Cauchy net, since their complementary norm sum can be made arbitrarily small; completeness supplies its limit. Any countable regrouping has the same limit: first keep a finite set with small complementary norm sum, then keep the finitely many groups containing its terms. For two such series in a Banach algebra, the complementary norm sum outside a finite rectangle is bounded by
+\((\sum_{j\notin J}\|x_j\|)\sum_k\|y_k\|+\sum_j\|x_j\|(\sum_{k\notin K}\|y_k\|)\).
+It tends to zero. Rectangular partial sums converge to the product by continuity of multiplication, so their double sum and regroupings equal that product. For commuting \(x,y\), induction on \(n\), using Pascal's identity, proves the binomial formula for \((x+y)^n\). Together these observations justify every product and regrouping of exponential series used here.
+\end{lemma}
+\begin{proof}
+We also fix the norm-series operation used below. If \(\sum_j\|x_j\|<\infty\), finite subsums form a norm-Cauchy net, since their complementary norm sum can be made arbitrarily small; completeness supplies its limit. Any countable regrouping has the same limit: first keep a finite set with small complementary norm sum, then keep the finitely many groups containing its terms. For two such series in a Banach algebra, the complementary norm sum outside a finite rectangle is bounded by
+\((\sum_{j\notin J}\|x_j\|)\sum_k\|y_k\|+\sum_j\|x_j\|(\sum_{k\notin K}\|y_k\|)\).
+It tends to zero. Rectangular partial sums converge to the product by continuity of multiplication, so their double sum and regroupings equal that product. For commuting \(x,y\), induction on \(n\), using Pascal's identity, proves the binomial formula for \((x+y)^n\). Together these observations justify every product and regrouping of exponential series used here.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:31-33}
+\unituses{\ref{oa:absolute-norm-series-converge-unconditionally}}\end{unitnotes}
+
+\section{Involutions and c star norms}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. A is an involutive Banach algebra; the definitions of unitary elements require A unital.\end{standing}
+\begin{definition}[Self-adjoint, normal and unitary elements and projections]\label{oa:self-adjoint-normal-unitary-projection-definitions}
+In an involutive Banach algebra \(A\), call \(x\) \emph{self-adjoint} (or \emph{hermitian}) if \(x^*=x\), and \emph{normal} if \(x^*x=xx^*\). If \(A\) is unital, \(x\) is \emph{unitary} if \(x^*x=xx^*=1\). A \emph{projection} is an element \(p\) with \(p=p^*=p^2\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:35-35}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:39-39; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:35-35}\end{unitnotes}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. The unitary norm-one assertion requires A nontrivial; projection norms are zero or one.\end{standing}
+\begin{proposition}[Cartesian decomposition, normality and unitary/projection norms]\label{oa:cartesian-decomposition-and-c-star-unit-norms}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Cartesian decomposition.}) Every \(x\in A\) can be written in exactly one way as \(x=x_1+ix_2\) with \(x_1,x_2\in A_h\), namely \(x_1=\frac12(x+x^*)\) and \(x_2=\frac1{2i}(x-x^*)\). Moreover \(\|x_1\|\leq\|x\|\) and \(\|x_2\|\leq\|x\|\). The set \(A_h\) is a closed real subspace, and \(A=A_h\oplus iA_h\) as real Banach spaces.
+\item
+  \(x\) is normal exactly when \(x_1\) and \(x_2\) commute. Self-adjoint and unitary elements are normal.
+\item
+  If \(A\) is unital, then \(1\in A_h\), and \(U(A)\) is a closed subgroup of \(G(A)\) with \(u^{-1}=u^*\in U(A)\). If \(A\) is a nontrivial unital C*-algebra, then \(\|u\|=1\) for every unitary \(u\).
+\item
+  In a C*-algebra, every projection has norm \(0\) or \(1\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  If \(x=x_1+ix_2\) with \(x_1,x_2\) self-adjoint, then \(x^*=x_1-ix_2\), and solving gives the two formulas. Conversely, these formulas define self-adjoint elements with \(x_1+ix_2=x\). Since the involution is isometric, \(\|x_1\|\leq\frac12(\|x\|+\|x^*\|)=\|x\|\), and the same holds for \(x_2\). \(A_h\) is the set of fixed points of the continuous real-linear map \(x\mapsto x^*\), so it is closed.
+\item
+  Expanding gives
+  \[
+  \begin{gathered}
+  x^*x\\
+  =x_1^2+x_2^2+i(x_1x_2-x_2x_1),\\
+  xx^*\\
+  =x_1^2+x_2^2-i(x_1x_2-x_2x_1).
+  \end{gathered}
+  \]
+  So \(x^*x=xx^*\) exactly when \(x_1x_2=x_2x_1\). A self-adjoint element commutes with its adjoint, and so does a unitary \(u\), since \(u^*u=1=uu^*\).
+\item
+  The adjoint \(1^*\) is again an identity, because \(1^*x=(x^*1)^*=x\) and \(x1^*=(1x^*)^*=x\); so \(1^*=1\). If \(u,v\) are unitary, then \((uv)^*(uv)=v^*u^*uv=1\) and \((uv)(uv)^*=1\); and \(u^{-1}=u^*\) is unitary. If unitaries \(u_n\) converge to \(u\), continuity of the product and of the involution gives \(u^*u=uu^*=1\). In a nontrivial unital C*-algebra, \(\|u\|^2=\|u^*u\|=\|1\|=1\).
+\item
+  \(\|p\|=\|p^*p\|=\|p\|^2\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:37-41}
+\unituses{\ref{oa:self-adjoint-normal-unitary-projection-definitions}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:41-45; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:37-41}\end{unitnotes}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. The radius of zero in the zero algebra is zero; all other spectra used here are quasi-spectra where appropriate.\end{standing}
+\begin{theorem}[Normal spectral radius and uniqueness of the C*-norm]\label{oa:normal-element-spectral-radius-and-unique-c-star-norm}
+Let \(A\) be a C*-algebra.
+1. For \(h\in A_h\), \(\|h^{2^k}\|=\|h\|^{2^k}\) for all \(k\geq0\), and \(r(h)=\|h\|\).
+2. For every normal \(x\in A\), \(r(x)=\|x\|\).
+3. For every \(x\in A\), \(\|x\|^2=\|x^*x\|=r(x^*x)\).
+4. (\emph{The norm is determined by the algebra.}) If an algebra with involution is a C*-algebra for two norms, the two norms are equal.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(\|h^2\|=\|h^*h\|=\|h\|^2\), and \(h^{2^k}\) is again self-adjoint, so induction gives the first claim. The spectral radius formula \(r(h)=\lim_n\|h^n\|^{1/n}\), taken along \(n=2^k\), gives \(r(h)=\|h\|\).
+\item
+  The element \(x^*x\) is self-adjoint, so \(\|x\|^2=\|x^*x\|=r(x^*x)\) by (1). If \(x\) is normal, \(x^*\) and \(x\) commute, and the spectral radius is submultiplicative on commuting elements (a corollary of the spectral radius formula); so \(r(x^*x)\leq r(x^*)r(x)\). In \(\widetilde A\), \(\lambda-x\) has an inverse \(w\) exactly when \(\bar\lambda-x^*\) has the inverse \(w^*\). So \(\sigma'_A(x^*)=\overline{\sigma'_A(x)}\) and \(r(x^*)=r(x)\). Hence \(\|x\|^2\leq r(x)^2\leq\|x\|^2\), where the last step uses \(r(x)\leq\|x\|\) (the spectrum is compact).
+\item
+  This was shown in the proof of (2).
+\item
+  The quasi-spectrum of an element depends only on the algebra, because invertibility in \(A_1\) is an algebraic property. So the spectral radius \(r\) does not depend on the norm. By (3), both norms satisfy \(\|x\|^2=r(x^*x)\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:59-63}
+\unituses{\ref{oa:spectral-radius-formula-general-banach-algebras}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:forced-algebraic-unitization}, \ref{oa:left-regular-c-star-unitization-norm}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:63-67; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:59-63}\end{unitnotes}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. The self-adjoint intrinsic-spectrum endpoint assertion assumes A unital and nontrivial.\end{standing}
+\begin{proposition}[Spectra of adjoints, unitaries and self-adjoint elements]\label{oa:c-star-adjoint-unitary-self-adjoint-spectra}
+Let \(A\) be a C*-algebra.
+1. For every \(x\in A\), \(\sigma'_A(x^*)=\{\bar\lambda:\lambda\in\sigma'_A(x)\}\).
+2. If \(A\) is unital and \(u\in U(A)\), then \(\sigma_A(u)\subseteq\mathbb T=\{\lambda:|\lambda|=1\}\).
+3. For \(h\in A_h\), \(\sigma'_A(h)\subseteq[-\|h\|,\|h\|]\), and \(\sigma'_A(h)\) contains \(\|h\|\) or \(-\|h\|\). If \(A\) is unital and nontrivial, the same holds for \(\sigma_A(h)\).
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  was shown in the proof of Theorem 1.3(2).
+\item
+  In the zero algebra \(\sigma_A(u)=\varnothing\). Otherwise \(\|u\|=\|u^{-1}\|=1\) by Proposition 1.2(3). The spectrum of an element lies in the closed disc whose radius is its norm (the spectrum is compact), and \(\sigma_A(u^{-1})=\{\lambda^{-1}:\lambda\in\sigma_A(u)\}\) (spectrum and quasi-spectrum). So \(\sigma_A(u)\) and \(\sigma_A(u^{-1})\) lie in the closed unit disc, and every \(\lambda\in\sigma_A(u)\) has \(|\lambda|\leq1\) and \(|\lambda|^{-1}\leq1\).
+\item
+  Work in the nontrivial unital C*-algebra \(\widetilde A\). Put \(u=\exp(ih)=\sum_n(ih)^n/n!\) (the exponential). The involution is continuous and conjugate linear, so applying it to the partial sums gives \(u^*=\exp(-ih)\). Since \(ih\) and \(-ih\) commute, \(\exp(ih)\exp(-ih)=\exp(-ih)\exp(ih)=1\). So \(u\) is unitary, and by the spectral mapping theorem and (2),
+  \[
+  \{e^{i\lambda}:\lambda\in\sigma'_A(h)\}=\sigma_{\widetilde A}(u)\subseteq\mathbb T .
+  \]
+  Since \(|e^{i\lambda}|=e^{-\operatorname{Im}\lambda}\), every \(\lambda\in\sigma'_A(h)\) is real. By Theorem 1.3, \(r(h)=\|h\|\). The quasi-spectrum is compact and not empty (the spectrum is compact), so the supremum \(\|h\|\) of \(|\lambda|\) over it is attained. For nontrivial unital \(A\), \(\sigma_A(h)\) is not empty (the spectrum is not empty) and \(\sigma'_A(h)=\sigma_A(h)\cup\{0\}\). If \(h\neq0\), the point of modulus \(\|h\|\) lies in \(\sigma_A(h)\); if \(h=0\), then \(\sigma_A(h)=\{0\}\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:72-75}
+\unituses{\ref{oa:normal-element-spectral-radius-and-unique-c-star-norm}, \ref{oa:cartesian-decomposition-and-c-star-unit-norms}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:algebraic-spectrum-identities}, \texttt{foundations-of-von-neumann-algebras/banach-algebras-spectrum-holomorphic-functional-calculus-and-gelfand-theory\#37}, \texttt{foundations-of-von-neumann-algebras/banach-algebras-spectrum-holomorphic-functional-calculus-and-gelfand-theory\#34}, \ref{oa:nonempty-spectrum-nontrivial-banach-algebra}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:76-79; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:72-75}\end{unitnotes}

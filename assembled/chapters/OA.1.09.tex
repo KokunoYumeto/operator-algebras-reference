@@ -1,0 +1,811 @@
+% OA OA.1.09: Convexity and integral representations (Choquet, barycentres). Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Convexity and integral representations (Choquet, barycentres)}
+\chaptermark{Convexity and integral representations (Choquet}
+\label{oa:OA.1.09}
+\begin{chapterintro}
+The reviewed portion studies compact convex sets through affine functions, barycentres, Jensen inequalities and the Choquet order. It distinguishes the metrizable extreme-point representation from the weaker Baire pseudosupport conclusion needed without metrizability, and records the exact simplex criteria. The remaining applications, duplicate comparisons and standard-material census remain open.
+\end{chapterintro}
+
+\section{Extreme points of compact convex sets}
+\begin{standing}The scalar field is R or C. All vector spaces and linear maps use that field unless specified otherwise. Convex combinations use real weights. An extreme point is defined by the impossibility of a nontrivial two-point convex representation. The axiom of choice is assumed for the minimal-face argument.\end{standing}
+\begin{theorem}[Krein–Milman generation of a compact convex set]\label{oa:krein-milman-compact-convex-generation}
+Let \(X\) be a Hausdorff locally convex space and \(K\subseteq X\) a nonempty compact convex set. Then \(K\) has an extreme point, and \(K\) is the closed convex hull of its extreme points.
+\end{theorem}
+\begin{proof}
+\emph{Faces contain extreme points.} Faces of \(K\), ordered by reverse inclusion, satisfy the hypothesis of Zorn's lemma. The intersection of a chain is nonempty, by compactness and the finite intersection property, and it is closed and a face. So there is a minimal face \(F\).
+
+Suppose \(F\) has two points \(x\ne y\). Choose a continuous \(\varphi\) with \(\operatorname{Re}\varphi(x)\ne\operatorname{Re}\varphi(y)\); this exists by the previous lesson, Corollary 6.4(1), replacing \(\varphi\) by \(i\varphi\) if needed. The set \(F'=\{z\in F:\operatorname{Re}\varphi(z)=\max_F\operatorname{Re}\varphi\}\) is then:
+- nonempty, because \(F\) is compact;
+- closed, and a face of \(F\), hence of \(K\): if \(tx'+(1-t)y'\in F'\) with \(x',y'\in K\), then \(x',y'\in F\) because \(F\) is a face, and both attain the maximum, since a strict average of two values at most the maximum equals the maximum only if both do;
+- smaller than \(F\), since it cannot contain both \(x\) and \(y\).
+
+This contradicts minimality. So \(F=\{e\}\), and \(e\) is an extreme point of \(K\), because \(\{e\}\) is a face.
+
+\emph{The closed convex hull.} Let \(C\) be the closed convex hull of the extreme points; it lies in \(K\). If some \(x\in K\setminus C\) existed, the previous lesson, Theorem 6.3, would give a continuous \(\varphi\) and \(t\) with \(\operatorname{Re}\varphi<t\) on \(C\) and \(\operatorname{Re}\varphi(x)>t\).
+
+The set \(F=\{z\in K:\operatorname{Re}\varphi(z)=\max_K\operatorname{Re}\varphi\}\) is a face of \(K\) disjoint from \(C\), because its points have \(\operatorname{Re}\varphi\ge\operatorname{Re}\varphi(x)>t\). By the first part, applied to the compact convex set \(F\), it contains an extreme point of \(F\), which is an extreme point of \(K\) because \(F\) is a face, and so lies in \(C\). This is a contradiction. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/weak-topologies-tychonoff-banach-alaoglu-mazur-bipolars-krein-milman-and-eberlein-smulian.md:167-167}
+\unitcredit{Mark Krein, David Milman, \emph{On extreme points of regular convex sets} (1940); Studia Mathematica 9 (1940), 133–138. DOI: 10.4064/sm-9-1-133-138}
+\unituses{\ref{oa:zorn-maximality-from-choice}, \ref{oa:locally-convex-separation-and-extension}, \ref{oa:strict-separation-compact-closed-convex}, \ref{oa:compact-finite-intersection-and-subnet-principles}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/weak-topologies-tychonoff-banach-alaoglu-mazur-bipolars-krein-milman-and-eberlein-smulian.md:167-167; foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:118-118}\end{unitnotes}
+\begin{standing}The scalar field is R or C. All vector spaces and linear maps use that field unless specified otherwise. Convex combinations use real weights. Closure and compactness are taken in the stated locally convex topology.\end{standing}
+\begin{theorem}[Milman converse for a compact generating set]\label{oa:milman-converse-for-compact-generators}
+Let \(X\) be a Hausdorff locally convex space, \(Q\subseteq X\) compact, and suppose that the closed convex hull \(K\) of \(Q\) is compact. Then every extreme point of \(K\) lies in \(Q\).
+\end{theorem}
+\begin{proof}
+Let \(e\in K\) be extreme, and suppose \(e\notin Q\).
+
+\emph{A neighbourhood that keeps \(e\) away from \(Q\).} For each \(q\in Q\), \(e-q\neq0\). Since \(X\) is Hausdorff and locally convex, there is a convex balanced open neighbourhood \(U_q\) of \(0\) with \(e-q\notin U_q+U_q\). Finitely many sets \(q_j+U_{q_j}\) cover \(Q\). Put \(W=\bigcap_jU_{q_j}\). Then \(e\notin Q+W\): if \(e=q+w\) with \(q\in q_j+U_{q_j}\) and \(w\in W\), then \(e-q_j\in U_{q_j}+U_{q_j}\).
+- Choose a convex balanced open neighbourhood \(W'\) of \(0\) with \(W'+W'\subseteq W\), and let \(V\) be the closure of \(W'\). Then \(V\) is closed and convex, and \(V\subseteq W'+W'\subseteq W\), because every point of the closure of \(W'\) lies in \(y+W'\) for some \(y\in W'\). So \(e\notin Q+V\).
+
+\emph{Splitting \(K\).} Finitely many sets \(p_k+W'\), \(p_k\in Q\), cover \(Q\). Let \(K_k\) be the closed convex hull of \(Q\cap(p_k+V)\).
+- \(K_k\subseteq p_k+V\), because \(p_k+V\) is closed and convex. And \(K_k\subseteq K\) is closed, hence compact.
+- The convex hull \(K'\) of \(K_1\cup\dots\cup K_n\) is the image of the compact set \(K_1\times\dots\times K_n\times\Delta_n\), where \(\Delta_n\) is the simplex of weights, under the continuous map \((x_1,\dots,x_n,t)\mapsto\sum_kt_kx_k\). So \(K'\) is compact, hence closed. It is convex and contains \(Q\), so it contains \(K\).
+
+\emph{Conclusion.} So \(e=\sum_kt_kx_k\) with \(x_k\in K_k\) and weights \(t_k\). Since \(e\) is extreme in \(K\), \(e=x_k\) for every \(k\) with \(t_k>0\): if \(0<t_1<1\), write \(e=t_1x_1+(1-t_1)y\) with \(y\in K\), so \(x_1=y=e\), and continue with \(y\). Hence \(e\in K_k\subseteq p_k+V\subseteq Q+V\) for some \(k\), a contradiction. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/weak-topologies-tychonoff-banach-alaoglu-mazur-bipolars-krein-milman-and-eberlein-smulian.md:182-182}
+\unitcredit{David Milman, \emph{Characteristics of extremal points of regularly convex sets} (1947); Doklady Akademii Nauk SSSR 57(2) (1947), 119–122}
+\unituses{\ref{oa:tychonoff-product-compactness}, \ref{oa:finite-dimensional-hausdorff-vector-topology}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/weak-topologies-tychonoff-banach-alaoglu-mazur-bipolars-krein-milman-and-eberlein-smulian.md:182-182}\end{unitnotes}
+\begin{standing}The scalar field is R or C. All vector spaces and linear maps use that field unless specified otherwise. l1 and c0 are the scalar summable and null-sequence spaces with their usual norms. Extreme means real convex extremality. Isometric isomorphism means linear, bijective and norm preserving.\end{standing}
+\begin{exercise}[Extreme points of the l1 and c0 unit balls]\label{oa:extreme-points-of-l1-and-c0-unit-balls}
+Show that the closed unit ball of \(\ell^1\) has extreme points \(\{\lambda\delta_n:|\lambda|=1\}\), but that the closed unit ball of \(c_0\) has none. Deduce that \(c_0\) is not isometrically isomorphic to the dual of any normed space.
+\end{exercise}
+\begin{proof}
+\emph{Solution.}
+- \emph{\(\ell^1\):} if \(\|x\|_1<1\), choose \(0<\varepsilon<1-\|x\|_1\); the distinct vectors \(x\pm\varepsilon\delta_1\) belong to the ball and average to \(x\). If \(\|x\|_1=1\) and \(x_i,x_j\ne0\) with \(i\ne j\), put \(u_i=x_i/|x_i|\), \(u_j=x_j/|x_j|\), and choose \(0<\varepsilon<\min(|x_i|,|x_j|)\). The two vectors \(x\pm\varepsilon(u_i\delta_i-u_j\delta_j)\) both have norm one, since their two altered coordinate magnitudes add to \(|x_i|+|x_j|\). They are distinct and average to \(x\). The remaining points are \(\lambda\delta_n\), \(|\lambda|=1\), and these are extreme: if \(\lambda\delta_n=(x+y)/2\) with \(\|x\|_1,\|y\|_1\leq1\), multiply the nth coordinate by \(\bar\lambda\). The real parts of both resulting numbers are at most one and average to one, so both numbers equal one. Hence \(x_n=y_n=\lambda\), and the norm bounds force every other coordinate of \(x,y\) to vanish.
+- \emph{\(c_0\):} given \(x\) in the unit ball, \(|x_k|<1/2\) for some \(k\). Then \(x\pm\frac12\delta_k\) are in the ball and average to \(x\).
+- \emph{Deduction:} the unit ball of a dual space is weak* compact and convex (Theorem 3.1), so by Theorem 6.1 it has extreme points. A linear isometric isomorphism preserves convex combinations and therefore extreme points of balls. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/weak-topologies-tychonoff-banach-alaoglu-mazur-bipolars-krein-milman-and-eberlein-smulian.md:257-257}
+\unituses{\ref{oa:banach-alaoglu-dual-ball-compactness}, \ref{oa:krein-milman-compact-convex-generation}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/weak-topologies-tychonoff-banach-alaoglu-mazur-bipolars-krein-milman-and-eberlein-smulian.md:257-257}\end{unitnotes}
+
+\section{Barycentres and Jensen inequalities}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Existence and uniqueness of barycentres]\label{oa:existence-and-uniqueness-of-barycentres}
+For every \(\mu\in M_1^+(K)\) there is exactly one \(y\in K\) with
+\[
+p(y)=\int_Kp\,d\mu\qquad\text{for all }p\in E^*.
+\]
+\end{lemma}
+\begin{proof}
+Uniqueness holds because \(E^*\) separates points. For a finite set \(F\subseteq E^*\) let \(K_F=\{y\in K:\ p(y)=\mu(p)\text{ for }p\in F\}\), a closed subset of \(K\). It is nonempty. Indeed, let \(T(y)=(p(y))_{p\in F}\in\mathbb R^F\); \(T(K)\) is compact and convex. If \(m=(\mu(p))_{p\in F}\) were not in \(T(K)\), separation in \(\mathbb R^F\) would give \(c\in\mathbb R^F\) with \(\sum_pc_pm_p>\max_{y\in K}\sum_pc_pp(y)\). But \(\sum_pc_pm_p=\mu(\sum_pc_pp)\) is at most that maximum, since \(\mu\) is a probability measure. Since \(K_{F_1}\cap K_{F_2}=K_{F_1\cup F_2}\), the family \((K_F)\) has the finite intersection property, and compactness gives a point in all of them. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:164-167}
+\unituses{\ref{oa:strict-separation-compact-closed-convex}, \ref{oa:locally-convex-separation-and-extension}, \ref{oa:compact-finite-intersection-and-subnet-principles}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[Barycentres and representing probability measures]\label{oa:barycentre-and-representing-measure}
+This \(y\) is the \emph{barycentre} (or resultant) \(r(\mu)\) of \(\mu\), and \(\mu\) \emph{represents} \(y\). We write \(M_y(K)\) for the set of probability measures on \(K\) that represent \(y\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:171-171}
+\unituses{\ref{oa:existence-and-uniqueness-of-barycentres}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[The barycentre identity for every continuous affine function]\label{oa:barycentre-integrates-all-continuous-affine-functions}
+\begin{equation*}
+\begin{gathered}
+a(r(\mu))\\
+=\int_Ka\,d\mu\\
+(a\in\operatorname{Aff}(K)).
+\end{gathered}
+\tag{3.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Both sides of the next formula are continuous in \(a\) for the uniform norm and agree on \(\operatorname{Aff}_E(K)\) (use \(\mu(1)=1\)). By Lemma 1.2 they agree on \(\operatorname{Aff}(K)\):
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:174-181}
+\unituses{\ref{oa:ambient-affine-functions-are-uniformly-dense}, \ref{oa:existence-and-uniqueness-of-barycentres}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{proposition}[Support, Jensen inequality, extreme points and continuity of barycentres]\label{oa:barycentre-support-jensen-and-extreme-points}
+Let \(\mu\in M_1^+(K)\) and \(x=r(\mu)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(C\subseteq K\) is closed and convex and \(\mu(K\setminus C)=0\), then \(x\in C\).
+\item
+  (\emph{Jensen's inequality.}) \(g(x)\leq\int g\,d\mu\) for every \(g\in\mathcal L(K)\), and \(h(x)\geq\int h\,d\mu\) whenever \(-h\in\mathcal L(K)\).
+\item
+  (\emph{Bauer's criterion.}) A point \(x\in K\) is extreme if and only if \(M_x(K)=\{\delta_x\}\).
+\item
+  \(r:M_1^+(K)\to K\) is affine, continuous and onto.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  If \(x\notin C\), separation gives \(p\in E^*\) with \(p(x)>\sup_Cp\). But \(p(x)=\int_Cp\,d\mu\leq\sup_Cp\).
+\item
+  For each \(a\in\operatorname{Aff}_E(K)\) with \(a\leq g\), (3.1) gives \(a(x)=\mu(a)\leq\int g\,d\mu\). Take the supremum and use (1.1). The second claim is the first for \(-h\).
+\item
+  If \(x=ty+(1-t)z\) with \(y\neq z\) and \(0<t<1\), then \(t\delta_y+(1-t)\delta_z\) is a second measure in \(M_x(K)\). Conversely let \(x\) be extreme, \(\mu\in M_x(K)\), and suppose \(\mu\neq\delta_x\). The support of \(\mu\) carries \(\mu\) (Proposition 2.1(3)), and \(\mu\) is a probability measure other than \(\delta_x\); so \(\operatorname{supp}\mu\) is not contained in \(\{x\}\), and there is \(y\in\operatorname{supp}\mu\) with \(y\neq x\). Pick a closed convex neighbourhood \(W\) of \(y\) in \(E\) with \(x\notin W\), and put \(C=W\cap K\) and \(t=\mu(C)>0\). If \(t=1\), then \(x\in C\) by (1), which is false. If \(0<t<1\), the probability measures \(\mu_1=t^{-1}\mu|_C\) and \(\mu_2=(1-t)^{-1}\mu|_{K\setminus C}\) have barycentres \(x_1\in C\) (by (1)) and \(x_2\in K\), and \(x=tx_1+(1-t)x_2\) by (3.1), because \(E^*\) separates points. Extremality gives \(x=x_1\in C\), again false.
+\item
+  \(r\) is affine by (3.1), and \(r(\delta_x)=x\). For \(p\in E^*\), \(p\circ r(\mu)=\mu(p|_K)\) is weak\(^*\)-continuous in \(\mu\). So \(r\) is continuous into \(K\) with the weak topology \(\sigma(E,E^*)\). On the compact set \(K\) this topology coincides with the given one, since the identity from \(K\) to \((K,\sigma(E,E^*))\) is a continuous bijection from a compact space onto a Hausdorff space. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:183-188}
+\unitcredit{Heinz Bauer, \emph{Un problème de Dirichlet pour la frontière de Šilov d’un espace compact} (1958); Bauer uniqueness criterion, Proposition 3.3(3) only; Comptes rendus de l’Académie des sciences, Paris 247 (1958), 843–846; announcement identified in Bishop–de Leeuw (1959), Lemma4.1 p.315 and bibliography [2] p.331}
+\unituses{\ref{oa:existence-and-uniqueness-of-barycentres}, \ref{oa:barycentre-integrates-all-continuous-affine-functions}, \ref{oa:affine-minorants-of-lower-semicontinuous-convex-functions}, \ref{oa:support-of-a-finite-radon-measure}, \ref{oa:locally-convex-separation-and-extension}, \ref{oa:continuous-dual-of-a-weak-topology}, \ref{oa:radon-inner-regularity-on-sigma-finite-sets}}\end{unitnotes}
+
+\section{Metrizable Choquet representation}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[Strictly convex functions]\label{oa:strictly-convex-function}
+\(f:K\to\mathbb R\) is \emph{strictly convex} if \(f(tx+(1-t)y)<tf(x)+(1-t)f(y)\) whenever \(x\neq y\) and \(0<t<1\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:337-337}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[A strictly convex continuous function detects the extreme boundary]\label{oa:strict-convexity-detects-the-extreme-boundary}
+If \(f\in\mathcal P(K)\) is strictly convex, then \(\partial_eK=B_f\). Hence if a strictly convex continuous function exists, \(\partial_eK\) is a \(G_\delta\) set.
+\end{lemma}
+\begin{proof}
+\(\partial_eK\subseteq B_f\) by Lemma 5.2. If \(x=ty+(1-t)z\) with \(y\neq z\) and \(0<t<1\), then, since \(\overline f\) is concave and \(\overline f\geq f\),
+\[
+\begin{gathered}
+\overline f(x)\\
+\geq t\overline f(y)+(1-t)\overline f(z)\\
+\geq tf(y)+(1-t)f(z)>f(x),
+\end{gathered}
+\]
+so \(x\notin B_f\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:339-339}
+\unituses{\ref{oa:extreme-points-as-the-intersection-of-boundary-sets}, \ref{oa:affine-envelope-properties}, \ref{oa:boundary-sets-are-g-delta}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished. K is metrizable. This extra assumption is not silently transferred to subsequent nonmetrizable results.\end{standing}
+\begin{lemma}[Existence of a strictly convex continuous function in the metrizable case]\label{oa:strictly-convex-functions-on-metrizable-compact-convex-sets}
+If \(K\) is metrizable, there is a strictly convex \(f\in\mathcal P(K)\).
+\end{lemma}
+\begin{proof}
+A compact metric \(K\) has a dense sequence: choose finite \(1/n\)-nets and take their countable union, as in Lemma 5.0 of the Hilbert-space lesson. First, \(C(K)\) is separable. Let \(d\) be a metric and \((x_n)\) a dense sequence. The functions \(d(\cdot,x_n)\) separate points, so the algebra they generate together with \(1\) is dense, by the real Stone--Weierstrass theorem; its combinations with rational coefficients form a countable dense set. A separable metric space has a countable base of balls about a dense sequence with positive rational radii. Intersect these balls with a subset and choose a point in every nonempty intersection; the chosen countable set is dense in that subset. Thus \(\mathcal P(K)\setminus\{0\}\) contains a sequence \((f_n)\) that is dense in \(\mathcal P(K)\) (the constant \(1\) shows that \(\mathcal P(K)\neq\{0\}\)). Put \(f=\sum_n2^{-n}\|f_n\|^{-1}f_n\), a uniformly convergent series of convex functions, so \(f\in\mathcal P(K)\).
+
+Suppose \(f(x)=tf(y)+(1-t)f(z)\) with \(x=ty+(1-t)z\), \(y\neq z\), \(0<t<1\). Each \(f_n\) satisfies ``\(\leq\)'', and the weighted sum is an equality, so \(f_n(x)=tf_n(y)+(1-t)f_n(z)\) for every \(n\). By density this holds for every \(g\in\mathcal P(K)\). Take \(a\in\operatorname{Aff}_E(K)\) with \(a(y)\neq a(z)\). Then \(a\) and \(a^2\) are in \(\mathcal P(K)\), and
+\[
+\begin{gathered}
+a(x)^2\\
+=ta(y)^2+(1-t)a(z)^2,\\
+a(x)\\
+=ta(y)+(1-t)a(z),
+\end{gathered}
+\]
+which contradicts the strict convexity of \(s\mapsto s^2\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:351-351}
+\unituses{\ref{oa:metric-compactness-completeness-total-boundedness}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:locally-convex-separation-and-extension}, \ref{oa:separable-metric-spaces-and-their-subspaces-are-second-countable}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished. K is metrizable. This extra assumption is not silently transferred to subsequent nonmetrizable results.\end{standing}
+\begin{theorem}[Choquet representation on a metrizable compact convex set]\label{oa:choquet-metrizable-representation-theorem}
+Let \(K\) be metrizable. Then \(\partial_eK\) is a \(G_\delta\) set, and \(|\mu|(K\setminus\partial_eK)=0\) for each boundary measure \(\mu\). Hence each point of \(K\) has a representing probability measure that is carried by \(\partial_eK\).
+\end{theorem}
+\begin{proof}
+Take \(f\) as in Lemma 6.3. By Lemma 6.2, \(B_f=\partial_eK\), and a boundary measure \(\mu\) has \(|\mu|(K\setminus B_f)=0\). The second claim follows from Theorem 5.4(2). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:366-366}
+\unitcredit{Gustave Choquet, \emph{Existence et unicité des représentations intégrales au moyen des points extrémaux dans les cônes convexes} (1956); Théorème 1, §6, printed p.41 (metrizable existence); Séminaire Bourbaki, exposé 139, December 1956; collected volume 4 (1958), pp.33–47. Numdam: SB\_1956-1958\_\_4\_\_33\_0}
+\unituses{\ref{oa:strictly-convex-functions-on-metrizable-compact-convex-sets}, \ref{oa:strict-convexity-detects-the-extreme-boundary}, \ref{oa:boundary-measures-and-maximal-measures}}\end{unitnotes}
+
+\section{The Choquet order}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Density and lattice closure of differences of continuous convex functions]\label{oa:differences-of-convex-functions-are-dense}
+\(\mathcal P(K)-\mathcal P(K)\) is a linear subspace of \(C(K)\), dense for the sup norm, and it is closed under \(\vee\) and \(\wedge\).
+\end{lemma}
+\begin{proof}
+\(\mathcal P(K)\) is a convex cone that is closed under \(\vee\). So \(\mathcal P(K)-\mathcal P(K)\) is a linear subspace. If \(f_i=g_i-h_i\) with \(g_i,h_i\in\mathcal P(K)\), then
+\[
+\begin{gathered}
+f_1\vee f_2\\
+=\bigl((g_1+h_2)\vee(g_2+h_1)\bigr)\\
+-(h_1+h_2)\\
+\in\mathcal P(K)-\mathcal P(K),
+\end{gathered}
+\]
+and \(f_1\wedge f_2=-((-f_1)\vee(-f_2))\). The subspace contains the constants and \(\operatorname{Aff}_E(K)\), which separates the points of \(K\). By Stone's lattice lemma, a linear subspace of \(C(K)\) that is closed under \(\vee\) and \(\wedge\), contains the constants and separates points is dense. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:202-202}
+\unituses{\ref{oa:compact-and-nonunital-linear-lattice-density}, \ref{oa:locally-convex-separation-and-extension}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Lower semicontinuous convex functions as increasing finite affine maxima]\label{oa:convex-functions-as-increasing-finite-affine-maxima}
+Let \(f\in\mathcal L(K)\). The set \(D_f\) of functions \(a_1\vee\dots\vee a_n\), with \(n\geq1\) and \(a_i\in\operatorname{Aff}_E(K)\), \(a_i\leq f\), is a subset of \(\mathcal P(K)\) that is directed upward and has pointwise supremum \(f\). So \(f\) is the pointwise limit of an increasing net in \(\mathcal P(K)\).
+\end{lemma}
+\begin{proof}
+\(D_f\) is nonempty, because some constant lies below \(f\) (see the proof of Lemma 1.1), and it is directed by \(\vee\). Its supremum is \(f\) by (1.1). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:215-215}
+\unituses{\ref{oa:affine-minorants-of-lower-semicontinuous-convex-functions}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{corollary}[Convex integral inequalities extend to semicontinuous functions]\label{oa:convex-integral-order-extends-to-semicontinuous-functions}
+Let \(\mu,\nu\in M^+(K)\) with \(\mu(f)\leq\nu(f)\) for every \(f\in\mathcal P(K)\). Then \(\int g\,d\mu\leq\int g\,d\nu\) for every \(g\in\mathcal L(K)\), and \(\int h\,d\mu\geq\int h\,d\nu\) whenever \(-h\in\mathcal L(K)\).
+\end{corollary}
+\begin{proof}
+Let \(g\in\mathcal L(K)\), and index the increasing net of Lemma 4.2 by \(D_g\) itself. Its members are continuous, so the monotone-net property, Proposition 2.1(2), applies to both measures and gives \(\int g\,d\mu=\sup_{d\in D_g}\mu(d)\leq\sup_{d\in D_g}\nu(d)=\int g\,d\nu\). The second claim is the first for \(g=-h\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:219-219}
+\unituses{\ref{oa:convex-functions-as-increasing-finite-affine-maxima}, \ref{oa:radon-monotone-convergence-for-lower-semicontinuous-nets}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[Choquet order, affine equivalence and maximal measures]\label{oa:choquet-order-and-affine-equivalence}
+For \(\mu,\nu\in M(K)\) we write \(\mu\prec\nu\) (\(\nu\) \emph{majorizes} \(\mu\)) if \(\mu(f)\leq\nu(f)\) for every \(f\in\mathcal P(K)\). We write \(\mu\sim\nu\) if \(\mu(a)=\nu(a)\) for every \(a\in\operatorname{Aff}(K)\). A measure is \emph{maximal} if it is maximal for \(\prec\) in \(M^+(K)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:223-223}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{proposition}[Partial order, mass and barycentre properties of the Choquet order]\label{oa:choquet-order-basic-properties}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\prec\) is a partial order on \(M(K)\), and \(\mu\prec\nu\) implies \(\mu\sim\nu\).
+\item
+  If \(\mu,\nu\in M^+(K)\) and \(\mu\prec\nu\), then \(\mu(1)=\nu(1)\); if \(\mu\) is a probability measure, so is \(\nu\), and \(r(\mu)=r(\nu)\).
+\item
+  \(\delta_{r(\mu)}\prec\mu\) for every \(\mu\in M_1^+(K)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Reflexivity and transitivity are clear. If \(\mu\prec\nu\prec\mu\), the two measures agree on \(\mathcal P(K)\), hence on \(C(K)\), because \(\mathcal P(K)-\mathcal P(K)\) is dense (Lemma 4.1). If \(\mu\prec\nu\) and \(a\in\operatorname{Aff}(K)\), then \(a\) and \(-a\) are both convex, so \(\mu(a)=\nu(a)\). (2) \(\pm1\in\mathcal P(K)\), so \(\mu(1)=\nu(1)\); and barycentres are determined by the values on \(\operatorname{Aff}(K)\), which agree by (1). (3) is Jensen's inequality, Proposition 3.3(2). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:225-229}
+\unituses{\ref{oa:differences-of-convex-functions-are-dense}, \ref{oa:barycentre-support-jensen-and-extreme-points}, \ref{oa:barycentre-integrates-all-continuous-affine-functions}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Every positive measure has a maximal Choquet majorant]\label{oa:existence-of-maximal-majorizing-measures}
+Every chain in \((M^+(K),\prec)\) has an upper bound. Hence every \(\nu\in M^+(K)\) is majorized by a maximal measure.
+\end{lemma}
+\begin{proof}
+Let \(\mathcal T\) be a nonempty chain, indexed by itself as a directed set. All its members have the same mass \(c\), by Proposition 4.5(2). For \(f\in\mathcal P(K)\), the net \((\mu(f))_{\mu\in\mathcal T}\) increases and is bounded by \(c\|f\|\), so it converges. By linearity the net converges for \(f\in\mathcal P(K)-\mathcal P(K)\). For \(f\in C(K)\) and \(\varepsilon>0\) pick such a \(g\) with \(\|f-g\|<\varepsilon\); then \(|\mu(f)-\mu'(f)|\leq2c\varepsilon+|\mu(g)-\mu'(g)|\), so the net is Cauchy. The limit \(\lambda(f)\) is a positive linear functional, so \(\lambda\in M^+(K)\), and \(\mu\prec\lambda\) for every \(\mu\in\mathcal T\). Zorn's lemma, applied to \(\{\mu:\nu\prec\mu\}\), gives a maximal element there. It is maximal in \(M^+(K)\), because anything above it is above \(\nu\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:233-233}
+\unituses{\ref{oa:choquet-order-basic-properties}, \ref{oa:differences-of-convex-functions-are-dense}, \ref{oa:zorn-maximality-from-choice}, \ref{oa:positive-cc-functional-radon-representation}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Attaining an envelope integral with a majorizing measure]\label{oa:envelope-integral-attainment-by-a-majorizing-measure}
+For every \(\mu\in M^+(K)\) and \(f\in C(K)\) there is \(\nu\in M^+(K)\) with \(\mu\prec\nu\) and \(\nu(f)=\mu(\overline f)\).
+\end{lemma}
+\begin{proof}
+For \(g\in C(K)\), \(\overline g\) is a bounded usc function (Proposition 1.5), so \(\Psi(g)=\int\overline g\,d\mu\) is defined. By Proposition 1.5(3), \(\Psi\) is sublinear: \(\Psi(g+h)\leq\Psi(g)+\Psi(h)\) and \(\Psi(tg)=t\Psi(g)\) for \(t\geq0\). On the line \(\mathbb Rf\) put \(\nu_0(tf)=t\mu(\overline f)\). Then \(\nu_0\leq\Psi\) there. For \(t\geq0\) this is equality. For \(t<0\), \(0=\overline{tf+|t|f}\leq\overline{tf}+|t|\overline f\) gives \(t\overline f\leq\overline{tf}\), and we integrate. By the Hahn--Banach extension theorem, \(\nu_0\) extends to a linear \(\nu\) on \(C(K)\) with \(\nu\leq\Psi\). If \(g\leq0\), then \(\overline g\leq0\), so \(\nu(g)\leq0\): \(\nu\) is positive. If \(g\in\mathcal P(K)\), then \(\overline{-g}=-g\) (Proposition 1.5(4)), so \(-\nu(g)=\nu(-g)\leq\mu(\overline{-g})=-\mu(g)\), that is, \(\mu(g)\leq\nu(g)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:237-237}
+\unituses{\ref{oa:affine-envelope-properties}, \ref{oa:hahn-banach-real-domination}, \ref{oa:positive-cc-functional-radon-representation}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{corollary}[Upper envelopes as maxima over representing measures]\label{oa:upper-envelope-as-a-maximal-representing-integral}
+For \(x\in K\) and \(f\in C(K)\),
+\[
+\overline f(x)=\max\{\nu(f):\ \nu\in M_x(K)\}.
+\]
+If \(f\in\mathcal P(K)\), the maximum is attained at a maximal measure.
+\end{corollary}
+\begin{proof}
+For \(\nu\in M_x(K)\), Jensen's inequality for the usc concave \(\overline f\) gives \(\nu(f)\leq\nu(\overline f)\leq\overline f(x)\). Lemma 4.7 with \(\mu=\delta_x\) gives \(\nu\succ\delta_x\) with \(\nu(f)=\overline f(x)\), and \(\nu\in M_x(K)\) by Proposition 4.5(2). If \(f\) is convex, a maximal \(\nu'\succ\nu\) (Lemma 4.6) lies in \(M_x(K)\) and has \(\nu'(f)\geq\nu(f)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:241-245}
+\unituses{\ref{oa:envelope-integral-attainment-by-a-majorizing-measure}, \ref{oa:barycentre-support-jensen-and-extreme-points}, \ref{oa:choquet-order-basic-properties}, \ref{oa:existence-of-maximal-majorizing-measures}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Choquet order characterized by finite measure decompositions]\label{oa:choquet-order-through-finite-measure-decompositions}
+For \(\mu,\nu\in M^+(K)\) the following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mu\prec\nu\).
+\item
+  Whenever \(\mu=\sum_{i=1}^n\mu_i\) with \(\mu_i\in M^+(K)\), there are \(\nu_i\in M^+(K)\) with \(\nu=\sum_i\nu_i\) and \(\nu_i\sim\mu_i\) for each \(i\).
+\end{enumerate}
+
+If (1) holds, the \(\nu_i\) in (2) can be chosen with \(\mu_i\prec\nu_i\).
+\end{lemma}
+\begin{proof}
+(1)\(\Rightarrow\)(2): On \(C(K)^n\) with the norm \(\|\vec f\|=\max_i\|f_i\|\) put \(\Psi(\vec f)=\sum_i\mu_i(\overline{f_i})\). It is sublinear by Proposition 1.5(3), as in the proof of Lemma 4.7. On the diagonal \(\Delta=\{(f,\dots,f)\}\) put \(\Psi_0(f,\dots,f)=\nu(f)\). Then
+\[
+\begin{gathered}
+\Psi_0(f,\dots,f)\\
+=\nu(f)\\
+\leq\nu(\overline f)\\
+\leq\mu(\overline f)\\
+=\Psi(f,\dots,f),
+\end{gathered}
+\]
+where the middle step is Corollary 4.3 applied to \(-\overline f\in\mathcal L(K)\), and the last step uses \(\sum_i\mu_i=\mu\). The Hahn--Banach theorem gives a linear extension \(\Lambda\) of \(\Psi_0\) to \(C(K)^n\) with \(\Lambda\leq\Psi\). Since \(\|\overline{f_i}\|_\infty\leq\|f_i\|\), we get \(\Lambda(\vec f)\leq\sum_i\|\mu_i\|\|f_i\|\leq\|\mu\|\|\vec f\|\); with \(-\vec f\), \(|\Lambda(\vec f)|\leq\|\mu\|\|\vec f\|\). So \(\Lambda\) is bounded, each map \(f\mapsto\Lambda(0,\dots,f,\dots,0)\) is a measure \(\nu_i\in M(K)\), and \(\Lambda(\vec f)=\sum_i\nu_i(f_i)\). Moreover \(\sum_i\|\nu_i\|=\|\Lambda\|\leq\|\mu\|\) (choose \(f_i\) of norm \(\leq1\) with \(\nu_i(f_i)\) close to \(\|\nu_i\|\)). With \(\vec1=(1,\dots,1)\), and \(\nu(1)=\mu(1)\) by Proposition 4.5(2): \[
+\begin{gathered}
+\sum_i\nu_i(1)\\
+=\Lambda(\vec1)\\
+=\nu(1)\\
+=\mu(1)\\
+=\|\mu\|\\
+\geq\sum_i\|\nu_i\|
+\end{gathered}
+\]. Since \(\nu_i(1)\leq\|\nu_i\|\) for each \(i\), all these are equalities, and a real measure with \(\nu_i(1)=\|\nu_i\|\) is positive. For \(f\in C(K)\), \(\nu_i(f)=\Lambda(0,\dots,f,\dots,0)\leq\mu_i(\overline f)\) (note \(\overline0=0\)). For \(f\in\mathcal P(K)\), applying this to \(-f\) and using \(\overline{-f}=-f\) gives \(\mu_i(f)\leq\nu_i(f)\). So \(\mu_i\prec\nu_i\), hence \(\mu_i\sim\nu_i\). Finally \(\sum_i\nu_i=\nu\) because \(\Lambda\) extends \(\Psi_0\).
+
+(2)\(\Rightarrow\)(1): Let \(f\in\mathcal P(K)\) and \(\varepsilon>0\). Each point of \(K\) has a closed convex neighbourhood in \(E\) on which \(f\) varies by less than \(\varepsilon\) (continuity and local convexity). By compactness there are closed convex \(G_1,\dots,G_n\subseteq K\) that cover \(K\) with \(|f(y)-f(z)|<\varepsilon\) for \(y,z\in G_i\). Let \(A_i=G_i\setminus\bigcup_{j<i}G_j\) and \(\mu_i=\mu|_{A_i}\). By (2), \(\nu=\sum_i\nu_i\) with \(\nu_i\sim\mu_i\); so \(\nu_i(K)=\mu_i(K)\). For \(\mu_i\neq0\), the normalized \(\mu_i\) and \(\nu_i\) have the same barycentre \(x_i\), and \(x_i\in G_i\) by Proposition 3.3(1). Then \(\mu_i(f)\leq\mu_i(K)(f(x_i)+\varepsilon)=\nu_i(K)(f(x_i)+\varepsilon)\), and Jensen's inequality gives \(\nu_i(K)f(x_i)\leq\nu_i(f)\). Summing, \(\mu(f)\leq\nu(f)+\varepsilon\nu(K)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:253-258}
+\unituses{\ref{oa:affine-envelope-properties}, \ref{oa:convex-integral-order-extends-to-semicontinuous-functions}, \ref{oa:hahn-banach-real-domination}, \ref{oa:complex-c0-dual-and-total-variation}, \ref{oa:choquet-order-basic-properties}, \ref{oa:barycentre-support-jensen-and-extreme-points}, \ref{oa:radon-inner-regularity-on-sigma-finite-sets}}\end{unitnotes}
+
+\section{Choquet simplices}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[A simplex defined by the lattice order on the affine dual]\label{oa:choquet-simplex}
+\(K\) is a \emph{simplex} if \(\operatorname{Aff}(K)^*\) is a vector lattice for the dual order: \(\psi\geq0\) when \(\psi(a)\geq0\) for every \(a\geq0\) in \(\operatorname{Aff}(K)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:421-421}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Positive functionals and restriction to continuous affine functions]\label{oa:positive-functionals-on-continuous-affine-functions}
+(Positive functionals on \(\operatorname{Aff}(K)\)).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\psi\in\operatorname{Aff}(K)^*\) is positive if and only if \(\psi=t\delta_x\) with \(t\geq0\) and \(x\in K\).
+\item
+  The restriction \(R(\mu)=\mu|_{\operatorname{Aff}(K)}\) is a positive linear map of \(M(K)\) onto \(\operatorname{Aff}(K)^*\), and \(R(\mu)=\mu(1)\delta_{r(\mu)}\) for \(0\neq\mu\in M^+(K)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Let \(\psi\geq0\). From \(-\|a\|\leq a\leq\|a\|\), \(|\psi(a)|\leq\psi(1)\|a\|\). If \(\psi(1)=0\), then \(\psi=0\). Otherwise extend \(\psi\) by the Hahn--Banach theorem to \(\tilde\psi\in C(K)^*\) with \(\|\tilde\psi\|=\psi(1)=\tilde\psi(1)\). Such a functional is positive: for \(0\leq g\leq1\), \(\|1-2g\|\leq1\) gives \(\tilde\psi(1)-2\tilde\psi(g)\leq\tilde\psi(1)\). So \(\tilde\psi/\psi(1)\) is a probability measure with some barycentre \(x\), and \(\psi(a)=\psi(1)a(x)\) by (3.1). (2) \(R\) is onto because every functional on \(\operatorname{Aff}(K)\) extends to \(C(K)\) (Hahn--Banach); the formula is (3.1). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:423-426}
+\unituses{\ref{oa:hahn-banach-real-domination}, \ref{oa:positive-cc-functional-radon-representation}, \ref{oa:complex-c0-dual-and-total-variation}, \ref{oa:existence-and-uniqueness-of-barycentres}, \ref{oa:barycentre-integrates-all-continuous-affine-functions}}\end{unitnotes}
+\begin{standing}The underlying ordered real vector space is a vector lattice. All listed elements are nonnegative, and the family is finite.\end{standing}
+\begin{lemma}[Finite Riesz decomposition in a vector lattice]\label{oa:riesz-finite-decomposition-in-a-vector-lattice}
+In a vector lattice, let \(p_1,\dots,p_m,q_1,q_2\geq0\) with \(\sum_jp_j=q_1+q_2\). Then there are \(p_{jk}\geq0\) with \(p_j=p_{j1}+p_{j2}\) and \(\sum_jp_{jk}=q_k\).
+\end{lemma}
+\begin{proof}
+Induction on \(m\); \(m=1\) is trivial. Put \(P'=\sum_{j\geq2}p_j\), \(p_{11}=p_1\wedge q_1\), \(p_{12}=p_1-p_{11}\), \(r_1=q_1-p_{11}\) and \(r_2=q_2-p_{12}\). Then \(p_{11},p_{12},r_1\geq0\) and \(r_1+r_2=P'\). Also \(p_{12}=(p_1-q_1)\vee0\), and \(p_1-q_1=q_2-P'\leq q_2\), so \(p_{12}\leq q_2\vee0=q_2\) and \(r_2\geq0\). Apply the induction hypothesis to \(P'=r_1+r_2\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:430-430}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{theorem}[Choquet–Meyer characterization of simplices by unique maximal measures]\label{oa:choquet-meyer-simplex-characterization}
+The following are equivalent.
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \tightlist
+  \item
+    \(K\) is a simplex.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    Every \(x\in K\) is the barycentre of exactly one boundary probability measure (equivalently, \(M_x(K)\) has exactly one maximal element).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    \(\overline f\) is affine for every \(f\in\mathcal P(K)\).
+  \end{enumerate}
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(a)\(\Rightarrow\)(c). Let \(f\in\mathcal P(K)\) and \(x=ty+(1-t)z\) with \(0<t<1\). Since \(\overline f\) is concave, we must show \(\overline f(x)\leq t\overline f(y)+(1-t)\overline f(z)\). By Corollary 4.8, \(\overline f(x)=\sup\{\nu(f):\ \nu\in M_x(K)\}\). Discrete measures suffice: given \(\nu\in M_x(K)\) and \(\varepsilon>0\), cover \(K\) by closed convex \(G_1,\dots,G_n\) on each of which \(f\) varies by less than \(\varepsilon\), put \(A_i=G_i\setminus\bigcup_{j<i}G_j\), and let \(x_i\in G_i\) be the barycentre of \(\nu|_{A_i}/\nu(A_i)\) (when \(\nu(A_i)>0\)). Then \(\nu'=\sum_i\nu(A_i)\delta_{x_i}\in M_x(K)\) and \(|\nu(f)-\nu'(f)|\leq\varepsilon\). So let \(\nu'=\sum_jc_j\delta_{x_j}\in M_x(K)\). In \(\operatorname{Aff}(K)^*\) we have \(\sum_jc_j\delta_{x_j}=\delta_x=t\delta_y+(1-t)\delta_z\). By the Riesz decomposition (Lemma 7.3) and Lemma 7.2(1), \(c_j\delta_{x_j}=c_{j1}\delta_{x_{j1}}+c_{j2}\delta_{x_{j2}}\) with \(\sum_jc_{j1}\delta_{x_{j1}}=t\delta_y\) and \(\sum_jc_{j2}\delta_{x_{j2}}=(1-t)\delta_z\). Evaluating at \(1\) and at affine functions gives \(c_j=c_{j1}+c_{j2}\) and \(c_jx_j=c_{j1}x_{j1}+c_{j2}x_{j2}\), so convexity of \(f\) gives \(c_jf(x_j)\leq c_{j1}f(x_{j1})+c_{j2}f(x_{j2})\). The measure \(t^{-1}\sum_jc_{j1}\delta_{x_{j1}}\) lies in \(M_y(K)\), so \(\sum_jc_{j1}f(x_{j1})\leq t\overline f(y)\), and likewise for \(z\). Hence \(\nu'(f)\leq t\overline f(y)+(1-t)\overline f(z)\).
+
+(c)\(\Rightarrow\)(b). Existence is Theorem 5.4(2). Let \(\mu,\nu\) be boundary probability measures with barycentre \(x\), and \(f\in\mathcal P(K)\). Then \(\mu(f)=\mu(\overline f)\), since \(\mu\) is carried by \(B_f\), where \(\overline f=f\). The function \(-\overline f\) is real-valued, lsc and affine, so by Lemma 1.3 it is the limit of an increasing net \((a_i)\) in \(\operatorname{Aff}_E(K)\). By the monotone-net property, Proposition 2.1(2), and by (3.1), \(\mu(-\overline f)=\sup_i\mu(a_i)=\sup_ia_i(x)=-\overline f(x)\). So \(\mu(f)=\overline f(x)=\nu(f)\), and \(\mu=\nu\) by Lemma 4.1.
+
+(b)\(\Rightarrow\)(a). Let \(\mathcal B\) be the set of boundary measures, a linear subspace of \(M(K)\) closed under \(\vee\) and \(\wedge\) (Proposition 5.5(1)). So \(\mathcal B\) is a vector lattice, and it suffices to show that \(R|_{\mathcal B}\) is an order isomorphism onto \(\operatorname{Aff}(K)^*\). \emph{Onto:} given \(\psi=R(\mu)\), majorize \(\mu^\pm\) by maximal measures \(m^\pm\) (Lemma 4.6), which are boundary measures by Theorem 5.4; then \(R(m^\pm)=R(\mu^\pm)\) by Proposition 4.5(1), and \(\psi=R(m^+-m^-)\). \emph{One-to-one:} if \(\mu\in\mathcal B\) and \(R(\mu)=0\), then \(\mu^+\) and \(\mu^-\) are positive boundary measures with the same mass \(c\) and, if \(c>0\), the same barycentre; by (b), \(\mu^+=\mu^-\), so \(\mu=0\). \emph{Order:} \(R\) is positive. If \(\mu\in\mathcal B\) and \(R(\mu)\geq0\), then \(R(\mu)=c\delta_x\) (Lemma 7.2(1)), and \(c\,m_x\), with \(m_x\) the boundary probability measure at \(x\), satisfies \(R(cm_x)=R(\mu)\); so \(\mu=cm_x\geq0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:434-438}
+\unitcredit{Gustave Choquet, Paul-André Meyer, \emph{Existence et unicité des représentations intégrales dans les convexes compacts quelconques} (1963); Théorème 11, pp.145–147; Annales de l’Institut Fourier 13(1) (1963), 139–154. DOI:10.5802/aif.135}
+\unituses{\ref{oa:upper-envelope-as-a-maximal-representing-integral}, \ref{oa:riesz-finite-decomposition-in-a-vector-lattice}, \ref{oa:positive-functionals-on-continuous-affine-functions}, \ref{oa:barycentre-support-jensen-and-extreme-points}, \ref{oa:boundary-measures-and-maximal-measures}, \ref{oa:increasing-affine-minorant-nets}, \ref{oa:radon-monotone-convergence-for-lower-semicontinuous-nets}, \ref{oa:barycentre-integrates-all-continuous-affine-functions}, \ref{oa:differences-of-convex-functions-are-dense}, \ref{oa:lattice-and-band-properties-of-boundary-measures}, \ref{oa:existence-of-maximal-majorizing-measures}, \ref{oa:choquet-order-basic-properties}}\end{unitnotes}
+
+\section{Affine functions and envelopes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Affine minorants of lower semicontinuous convex functions]\label{oa:affine-minorants-of-lower-semicontinuous-convex-functions}
+Let \(f\in\mathcal L(K)\). For every \(x\in K\),
+\begin{equation*}
+\begin{gathered}
+f(x)\\
+=\sup\{a(x):\\
+\ \\
+a\in\operatorname{Aff}_E(K),\ a\\
+\leq f\ \text{on }K\}.
+\end{gathered}
+\tag{1.1}
+\end{equation*}
+
+The value \(+\infty\) is allowed; Lemma 4.2 needs this case.
+\end{lemma}
+\begin{proof}
+The right side is at most \(f(x)\). Fix a real \(\beta<f(x)\); we find \(a\in\operatorname{Aff}_E(K)\) with \(a\leq f\) and \(a(x)>\beta\). First, some affine function lies below \(f\): an lsc function on a compact set attains its infimum, which is \(>-\infty\), so a constant works. If \(f\equiv+\infty\), every constant is a minorant and we are done. Otherwise let
+\[ M=\{(y,t)\in K\times\mathbb R:\ f(y)\leq t\}\subseteq E\times\mathbb R . \]
+\(M\) is convex because \(f\) is convex. It is closed: if \((y_i,t_i)\to(y,t)\) with \((y_i,t_i)\in M\), then \(y\in K\) and \(f(y)\leq\liminf f(y_i)\leq t\). Also \(M\neq\varnothing\) and \((x,\beta)\notin M\). The dual of \(E\times\mathbb R\) consists of the maps \((y,t)\mapsto p(y)+\lambda t\) with \(p\in E^*\), \(\lambda\in\mathbb R\). By the separation theorem, applied to the compact set \(\{(x,\beta)\}\) and the closed convex set \(M\), there are such \(p,\lambda\) and a real \(\gamma\) with
+\[
+\begin{gathered}
+p(x)+\lambda\beta<\gamma<p(y)+\lambda t\\
+\text{for all }(y,t)\in M .
+\end{gathered}
+\]
+Since \((y,t)\in M\) implies \((y,t+s)\in M\) for \(s\geq0\), we get \(\lambda\geq0\).
+
+If \(\lambda>0\), put \(a=(\gamma-p)/\lambda\) on \(K\). For \(y\) with \(f(y)<\infty\), the point \((y,f(y))\) lies in \(M\), so \(f(y)>a(y)\); where \(f=+\infty\) there is nothing to check. And \(a(x)>\beta\).
+
+If \(\lambda=0\), then \(p(x)<\gamma<p(y)\) for every \(y\) with \(f(y)<\infty\). Take any affine minorant \(a_0\in\operatorname{Aff}_E(K)\) of \(f\), and put \(a_s=a_0+s(\gamma-p)\) for \(s>0\). Where \(f<\infty\) we have \(\gamma-p<0\), so \(a_s\leq a_0\leq f\); elsewhere \(f=+\infty\). Since \(\gamma-p(x)>0\), a large \(s\) gives \(a_s(x)>\beta\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:40-52}
+\unituses{\ref{oa:strict-separation-compact-closed-convex}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Density of restrictions of ambient affine functions]\label{oa:ambient-affine-functions-are-uniformly-dense}
+(Density of \(\operatorname{Aff}_E(K)\)). \(\operatorname{Aff}_E(K)\) is uniformly dense in \(\operatorname{Aff}(K)\).
+\end{lemma}
+\begin{proof}
+Let \(a\in\operatorname{Aff}(K)\) and \(\varepsilon>0\). The graphs \(G_1=\{(y,a(y)):y\in K\}\) and \(G_2=\{(y,a(y)-\varepsilon):y\in K\}\) are compact convex subsets of \(E\times\mathbb R\), since \(a\) is continuous and affine, and they are disjoint. Separating them gives \(p\in E^*\), \(\lambda\in\mathbb R\) and \(\gamma\) with \(p(y)+\lambda(a(y)-\varepsilon)<\gamma<p(y)+\lambda a(y)\) for all \(y\in K\). Subtracting gives \(\lambda\varepsilon>0\), so \(\lambda>0\), and then \(a(y)-\varepsilon<(\gamma-p(y))/\lambda<a(y)\). So \(b=(\gamma-p)/\lambda\) on \(K\) lies in \(\operatorname{Aff}_E(K)\) and \(\|a-b\|\leq\varepsilon\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:69-69}
+\unituses{\ref{oa:strict-separation-compact-closed-convex}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Increasing affine minorant nets for finite lower semicontinuous affine functions]\label{oa:increasing-affine-minorant-nets}
+Let \(f:K\to\mathbb R\) be lsc and affine. Then \(I=\{g\in\operatorname{Aff}_E(K):\ g<f\ \text{on }K\}\) is directed upward, and \(\sup I=f\) pointwise. So \(f\) is the pointwise limit of an increasing net in \(\operatorname{Aff}_E(K)\).
+\end{lemma}
+\begin{proof}
+By Lemma 1.1, for \(\varepsilon>0\) every affine minorant \(a\) of \(f\) gives \(a-\varepsilon\in I\); so \(\sup I=f\). Let \(g_1,g_2\in I\). After adding a constant to \(f,g_1,g_2\) we may assume that \(g_1,g_2>0\). Put
+\[
+\begin{gathered}
+M\\
+=\{(y,t):\\
+\ y\in K,\ f(y)\\
+\leq t\},\\
+M_i\\
+=\{(y,t):\\
+\ y\in K,\ 0\\
+\leq t\\
+\leq g_i(y)\}\\
+(i\\
+=1,2).
+\end{gathered}
+\]
+\(M\) is closed and convex, and \(M_1,M_2\) are compact and convex, so the convex hull \(D\) of \(M_1\cup M_2\) is compact (it is the image of \(M_1\times M_2\times[0,1]\)). \(D\) misses \(M\): a point of \(D\) is \(s(y_1,t_1)+(1-s)(y_2,t_2)\) with \(t_i\leq g_i(y_i)<f(y_i)\), and since \(f\) is affine, \(st_1+(1-s)t_2<f(sy_1+(1-s)y_2)\). Separation gives \(p\), \(\lambda\), \(\gamma\) with \(p(y)+\lambda t<\gamma\) on \(D\) and \(p(y)+\lambda t>\gamma\) on \(M\). As in the proof of Lemma 1.1, \(\lambda\geq0\). If \(\lambda=0\), then \(p<\gamma\) on \(K\) (use \((y,0)\in M_1\)) and \(p>\gamma\) on \(K\) (use \((y,f(y))\in M\)), which is absurd. So \(\lambda>0\), and \(g=(\gamma-p)/\lambda\) on \(K\) satisfies \(g_1,g_2<g<f\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:73-73}
+\unituses{\ref{oa:affine-minorants-of-lower-semicontinuous-convex-functions}, \ref{oa:strict-separation-compact-closed-convex}, \ref{oa:tychonoff-product-compactness}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[Upper and lower affine envelopes]\label{oa:upper-and-lower-affine-envelopes}
+Let \(X\subseteq K\) be nonempty. For \(g:X\to[-\infty,+\infty]\) bounded above, the \emph{upper envelope} is
+\begin{equation*}
+\begin{gathered}
+\overline g(x)\\
+=\inf\{a(x):\\
+\ a\in\operatorname{Aff}(K),\ a\\
+\geq g\ \text{on }X\}\\
+(x\in K),
+\end{gathered}
+\tag{1.2}
+\end{equation*}
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:93-103}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Affine envelopes may use ambient affine functions]\label{oa:ambient-affine-envelope-equivalence}
+and for \(g\) bounded below the \emph{lower envelope} is \(\underline g(x)=\sup\{a(x):\ a\in\operatorname{Aff}(K),\ a\leq g\ \text{on }X\}\). Both are defined on all of \(K\). The set \(X\) is arbitrary; we mostly use \(X=K\). By Lemma 1.2 the same envelopes arise if \(a\) runs only through \(\operatorname{Aff}_E(K)\): an \(a\in\operatorname{Aff}(K)\) with \(a\geq g\) is within \(\varepsilon\) of some \(b\in\operatorname{Aff}_E(K)\), and then \(b+\varepsilon\geq g\) and \(b+\varepsilon\leq a+2\varepsilon\).
+\end{lemma}
+\begin{proof}
+and for \(g\) bounded below the \emph{lower envelope} is \(\underline g(x)=\sup\{a(x):\ a\in\operatorname{Aff}(K),\ a\leq g\ \text{on }X\}\). Both are defined on all of \(K\). The set \(X\) is arbitrary; we mostly use \(X=K\). By Lemma 1.2 the same envelopes arise if \(a\) runs only through \(\operatorname{Aff}_E(K)\): an \(a\in\operatorname{Aff}(K)\) with \(a\geq g\) is within \(\varepsilon\) of some \(b\in\operatorname{Aff}_E(K)\), and then \(b+\varepsilon\geq g\) and \(b+\varepsilon\leq a+2\varepsilon\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:104-104}
+\unituses{\ref{oa:ambient-affine-functions-are-uniformly-dense}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{proposition}[Order, semicontinuity and convexity of affine envelopes]\label{oa:affine-envelope-properties}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\underline g\in\mathcal L(K)\), and \(-\overline g\in\mathcal L(K)\). That is, \(\overline g\) is concave and upper semicontinuous (usc) with values in \([-\infty,+\infty)\).
+\item
+  For \(g\) bounded on \(X=K\): \(\underline g\leq g\leq\overline g\). For \(g\in C(K)\): \(-\|g\|\leq\underline g\leq g\leq\overline g\leq\|g\|\).
+\item
+  For bounded \(g,h\) on \(K\): \(g\leq h\) implies \(\overline g\leq\overline h\); \(\overline{g+h}\leq\overline g+\overline h\); \(\overline{tg}=t\overline g\) for \(t\geq0\); \(\overline{g+b}=\overline g+b\) for \(b\in\operatorname{Aff}(K)\); and \(\overline{-g}=-\underline g\).
+\item
+  If \(h\in\mathcal L(K)\) then \(\underline h=h\). If \(g:K\to[-\infty,\infty)\) and \(-g\in\mathcal L(K)\), then \(\overline g=g\). In particular \(\overline f=f\) for \(f\in-\mathcal P(K)\) and \(\overline a=a\) for \(a\in\operatorname{Aff}(K)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  A supremum of continuous affine functions is convex and lsc; the family is nonempty because \(g\) is bounded below, so \(\underline g>-\infty\). The statement for \(\overline g\) is the same applied to \(-g\), since \(\overline g=-\underline{(-g)}\) directly from the definitions (\(a\geq g\) on \(X\) exactly when \(-a\leq-g\) there). (2) The first claim is immediate from the definitions, and the constants \(\pm\|g\|\) are affine. (3) If \(a\geq g\) and \(b'\geq h\) are affine, then \(a+b'\geq g+h\); take infima. For \(t>0\), \(a\geq g\) exactly when \(ta\geq tg\). For \(t=0\): the constant \(0\) is an affine majorant of the function \(0\), and every affine majorant of \(0\) is \(\geq0\), so \(\overline0=0\). The last two claims are direct. (4) The first claim is Lemma 1.1. For the second apply Lemma 1.1 to \(-g\) and use (3). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:106-111}
+\unituses{\ref{oa:affine-minorants-of-lower-semicontinuous-convex-functions}, \ref{oa:ambient-affine-envelope-equivalence}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{proposition}[The evaluation embedding into the dual of continuous affine functions]\label{oa:evaluation-embedding-in-affine-dual}
+\begin{itemize}
+\tightlist
+\item
+  (\emph{\(K\) inside \(\operatorname{Aff}(K)^*\).}) The map \(x\mapsto\delta_x\), \(\delta_x(a)=a(x)\), maps \(K\) affinely and homeomorphically onto a convex set in \(\operatorname{Aff}(K)^*\) that is weak\(^*\)-compact. It is one-to-one because \(\operatorname{Aff}_E(K)\) separates points, continuous because each \(a\) is continuous, and a homeomorphism because \(K\) is compact. So nothing is lost if \(E\) is replaced by \(\operatorname{Aff}(K)^*\) with its weak\(^*\) topology.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+\begin{itemize}
+\tightlist
+\item
+  (\emph{\(K\) inside \(\operatorname{Aff}(K)^*\).}) The map \(x\mapsto\delta_x\), \(\delta_x(a)=a(x)\), maps \(K\) affinely and homeomorphically onto a convex set in \(\operatorname{Aff}(K)^*\) that is weak\(^*\)-compact. It is one-to-one because \(\operatorname{Aff}_E(K)\) separates points, continuous because each \(a\) is continuous, and a homeomorphism because \(K\) is compact. So nothing is lost if \(E\) is replaced by \(\operatorname{Aff}(K)^*\) with its weak\(^*\) topology.
+\end{itemize}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:117-117}
+\unituses{\ref{oa:locally-convex-separation-and-extension}, \ref{oa:continuous-dual-of-a-weak-topology}}\end{unitnotes}
+
+\section{Baire pseudosupport}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished. The sequence of lower semicontinuous convex functions has a common finite upper bound. Each function is therefore real-valued; its limsup can equal minus infinity.\end{standing}
+\begin{lemma}[A uniformly upper bounded convex limsup has the same supremum on extreme points]\label{oa:limsup-convex-maximum-on-extreme-points}
+Let \(K\) be any compact convex set, and \((f_n)\) a sequence in \(\mathcal L(K)\) with \(\sup_n\sup_Kf_n<\infty\). Put \(f=\limsup_nf_n\). Then \(\sup_{\partial_eK}f=\sup_Kf\).
+\end{lemma}
+\begin{proof}
+Let \(\alpha=\sup_{\partial_eK}f\) and \(x\in K\). The \(f_n\) are real-valued, since they are bounded above. By Lemma 1.1 there are \(a_n\in\operatorname{Aff}_E(K)\) with \(a_n\leq f_n\) and \(a_n(x)>f_n(x)-1/n\). Each \(a_n\) is the restriction of a continuous affine function on \(E\), again written \(a_n\). Let \(\Phi(y)=(a_n(y))_{n\geq1}\in\mathbb R^{\mathbb N}\). With the product topology, \(\mathbb R^{\mathbb N}\) is locally convex and has a compatible metric. The map \(\Phi\) is affine and continuous, so \(K'=\Phi(K)\) is compact, convex and metrizable. Let \(p_n\) be the \(n\)-th coordinate, so \(a_n=p_n\circ\Phi\).
+
+Let \(y'\in\partial_eK'\). The set \(K\cap\Phi^{-1}(y')\) is a nonempty closed face of \(K\) (see the Conventions), so by the Krein--Milman theorem it has an extreme point \(y\), and \(y\) is extreme in \(K\), because an extreme point of a face is an extreme point of \(K\). Hence
+\[
+\begin{gathered}
+\limsup_np_n(y')\\
+=\limsup_na_n(y)\\
+\leq\limsup_nf_n(y)\\
+=f(y)\\
+\leq\alpha .
+\end{gathered}
+\]
+By Theorem 6.4, applied to the metrizable set \(K'\), there is \(\mu\in M_1^+(K')\) with \(r(\mu)=\Phi(x)\) and \(\mu(K'\setminus\partial_eK')=0\). The \(p_n\) are bounded above on \(K'\), uniformly in \(n\), because the \(a_n\) are bounded above by the \(f_n\). By Fatou's lemma applied to \(C-p_n\geq0\),
+\[
+\begin{gathered}
+f(x)\\
+=\limsup_na_n(x)\\
+=\limsup_n\int_{K'}p_n\,d\mu\\
+\leq\int_{\partial_eK'}\limsup_np_n\,d\mu\\
+\leq\alpha .
+\end{gathered}
+\]
+The first equality uses \(f_n(x)-1/n<a_n(x)\leq f_n(x)\), and the second uses \(p_n(\Phi(x))=\int p_n\,d\mu\), since \(p_n\) is linear. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:371-371}
+\unituses{\ref{oa:affine-minorants-of-lower-semicontinuous-convex-functions}, \ref{oa:krein-milman-compact-convex-generation}, \ref{oa:choquet-metrizable-representation-theorem}, \ref{oa:barycentre-integrates-all-continuous-affine-functions}, \texttt{harmonic-analysis-on-locally-compact-groups/measure-and-hilbert-space-tools\#4}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished. No metrizability is assumed. Pseudo-support means zero mass on every Baire set disjoint from the extreme points; it does not assert Borel measurability of the extreme boundary.\end{standing}
+\begin{theorem}[Boundary measures annihilate Baire sets disjoint from the extreme boundary]\label{oa:boundary-measures-annihilate-baire-sets-missing-extreme-points}
+If \(\mu\) is a boundary measure on \(K\), then \(|\mu|(B)=0\) for every Baire set \(B\subseteq K\) with \(B\cap\partial_eK=\varnothing\).
+\end{theorem}
+\begin{proof}
+\(|\mu|\) is a positive boundary measure, since Definition 5.3 depends only on \(|\mu|\). First let \(C\) be a zero set disjoint from \(\partial_eK\), say \(C=Z(h)\) with \(h\geq0\). The functions \(f_n=\max(0,1-nh)\in C(K)\) satisfy \(0\leq f_n\leq1\), \(f_n=1\) on \(C\), and \(f_n\to0\) pointwise off \(C\). The lower envelopes \(\underline{f_n}\) lie in \(\mathcal L(K)\) and are bounded by \(1\). Since \(\overline{-f_n}=-\underline{f_n}\), the boundary set \(B_{-f_n}\) is \(\{\underline{f_n}=f_n\}\); it contains \(\partial_eK\) (Lemma 5.2) and carries \(|\mu|\). So on \(\partial_eK\) we have \(\limsup_n\underline{f_n}=\limsup_nf_n=0\), and Lemma 6.5 gives \(\limsup_n\underline{f_n}\leq0\) on \(K\). By Fatou's lemma,
+\[
+\begin{gathered}
+|\mu|(C)\\
+\leq\limsup_n|\mu|(f_n)\\
+=\limsup_n|\mu|(\underline{f_n})\\
+\leq|\mu|\bigl(\limsup_n\underline{f_n}\bigr)\\
+\leq0 .
+\end{gathered}
+\]
+For a general Baire set \(B\) disjoint from \(\partial_eK\), every zero set \(Z\subseteq B\) is null, and \(|\mu|(B)=0\) by the regularity in Proposition 2.1(4)(c). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:399-399}
+\unituses{\ref{oa:extreme-points-as-the-intersection-of-boundary-sets}, \ref{oa:limsup-convex-maximum-on-extreme-points}, \ref{oa:baire-zero-sets-regularity-and-radon-extension}, \texttt{harmonic-analysis-on-locally-compact-groups/measure-and-hilbert-space-tools\#4}, \ref{oa:affine-envelope-properties}, \ref{oa:boundary-measure}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished. No metrizability is assumed. Pseudo-support means zero mass on every Baire set disjoint from the extreme points; it does not assert Borel measurability of the extreme boundary.\end{standing}
+\begin{corollary}[Bishop–de Leeuw representation with Baire pseudo-support]\label{oa:bishop-de-leeuw-baire-representation}
+By Theorems 5.4 and 6.6, every maximal probability measure vanishes on every Baire set that misses \(\partial_eK\); one says that it is \emph{pseudoconcentrated} on \(\partial_eK\). So every point of \(K\) is the barycentre of a probability measure that is pseudoconcentrated on \(\partial_eK\). For metrizable \(K\) this is the same as being carried by \(\partial_eK\) (Theorem 6.4), because then \(\partial_eK\) is a \(G_\delta\) set and every Borel set is a Baire set. For nonmetrizable \(K\) the set \(\partial_eK\) need not be a Borel set, even when \(K\) is a simplex, so the Baire form is the natural statement.
+\end{corollary}
+\begin{proof}
+\textbf{Remark 6.7} (The Bishop--de Leeuw theorem). By Theorems 5.4 and 6.6, every maximal probability measure vanishes on every Baire set that misses \(\partial_eK\); one says that it is \emph{pseudoconcentrated} on \(\partial_eK\). So every point of \(K\) is the barycentre of a probability measure that is pseudoconcentrated on \(\partial_eK\). For metrizable \(K\) this is the same as being carried by \(\partial_eK\) (Theorem 6.4), because then \(\partial_eK\) is a \(G_\delta\) set and every Borel set is a Baire set. For nonmetrizable \(K\) the set \(\partial_eK\) need not be a Borel set, even when \(K\) is a simplex, so the Baire form is the natural statement.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:413-413}
+\unitcredit{Errett Bishop, Karel de Leeuw, \emph{The representations of linear functionals by measures on sets of extreme points} (1959); Theorem 5.6, p.323; Baire pseudo-support interpretation independently stated by Choquet (1960), p.333; Annales de l’Institut Fourier 9 (1959), 305–331. DOI:10.5802/aif.95}
+\unituses{\ref{oa:boundary-measures-and-maximal-measures}, \ref{oa:boundary-measures-annihilate-baire-sets-missing-extreme-points}, \ref{oa:choquet-metrizable-representation-theorem}, \ref{oa:baire-zero-sets-regularity-and-radon-extension}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished. No metrizability is assumed. Pseudo-support means zero mass on every Baire set disjoint from the extreme points; it does not assert Borel measurability of the extreme boundary.\end{standing}
+\begin{remark}[Non-Borel extreme boundaries, including in simplices]\label{oa:non-borel-extreme-boundaries-can-occur}
+By Theorems 5.4 and 6.6, every maximal probability measure vanishes on every Baire set that misses \(\partial_eK\); one says that it is \emph{pseudoconcentrated} on \(\partial_eK\). So every point of \(K\) is the barycentre of a probability measure that is pseudoconcentrated on \(\partial_eK\). For metrizable \(K\) this is the same as being carried by \(\partial_eK\) (Theorem 6.4), because then \(\partial_eK\) is a \(G_\delta\) set and every Borel set is a Baire set. For nonmetrizable \(K\) the set \(\partial_eK\) need not be a Borel set, even when \(K\) is a simplex, so the Baire form is the natural statement.
+
+For a non-Borel extreme boundary, the Baire pseudo-support statement above is the precise conclusion.
+\end{remark}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:413-415}\end{unitnotes}
+
+\section{Boundary measures}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[Boundary sets of continuous functions]\label{oa:boundary-set-of-a-continuous-function}
+For \(f\in C(K)\) the \emph{boundary set} is \(B_f=\{x\in K:\ \overline f(x)=f(x)\}\), with the upper envelope \(\overline f\) of (1.2).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:287-287}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Boundary sets are G-delta]\label{oa:boundary-sets-are-g-delta}
+Since \(\overline f-f\geq0\) is usc, \(B_f=\bigcap_n\{\overline f-f<1/n\}\) is a \(G_\delta\) set.
+\end{lemma}
+\begin{proof}
+Since \(\overline f-f\geq0\) is usc, \(B_f=\bigcap_n\{\overline f-f<1/n\}\) is a \(G_\delta\) set.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:289-289}
+\unituses{\ref{oa:affine-envelope-properties}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{lemma}[Extreme points as the intersection of boundary sets]\label{oa:extreme-points-as-the-intersection-of-boundary-sets}
+\(\partial_eK=\bigcap_{f\in C(K)}B_f\).
+\end{lemma}
+\begin{proof}
+Let \(x\in\partial_eK\) and \(f\in C(K)\). Corollary 4.8 gives \(\nu\in M_x(K)\) with \(\nu(f)=\overline f(x)\). By Bauer's criterion, Proposition 3.3(3), \(\nu=\delta_x\); so \(\overline f(x)=f(x)\).
+
+Conversely, let \(x\) lie in every \(B_f\), and let \(\nu\in M_x(K)\). For \(f\in C(K)\) we have \(x\in B_f\cap B_{-f}\), and \(\overline{-f}=-\underline f\), so \(\underline f(x)=f(x)=\overline f(x)\). Jensen's inequality for the lsc convex \(\underline f\) and the usc concave \(\overline f\) gives
+\[
+\begin{gathered}
+f(x)\\
+=\underline f(x)\\
+\leq\nu(\underline f)\\
+\leq\nu(f)\\
+\leq\nu(\overline f)\\
+\leq\overline f(x)\\
+=f(x).
+\end{gathered}
+\]
+So \(\nu(f)=f(x)\) for all \(f\), that is, \(\nu=\delta_x\). By Bauer's criterion, \(x\) is extreme. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:291-291}
+\unituses{\ref{oa:upper-envelope-as-a-maximal-representing-integral}, \ref{oa:barycentre-support-jensen-and-extreme-points}, \ref{oa:affine-envelope-properties}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[Boundary measures]\label{oa:boundary-measure}
+\(\mu\in M(K)\) is a \emph{boundary measure} if \(|\mu|(K\setminus B_f)=0\) for every \(f\in C(K)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:309-309}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{theorem}[Boundary measures characterize maximal measures and represent every point]\label{oa:boundary-measures-and-maximal-measures}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A measure \(\mu\in M^+(K)\) is maximal if and only if it is a boundary measure.
+\item
+  Every point of \(K\) is the barycentre of a boundary probability measure.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Let \(\mu\) be maximal and \(f\in C(K)\). Lemma 4.7 gives \(\nu\succ\mu\) with \(\nu(f)=\mu(\overline f)\); maximality gives \(\nu=\mu\). So \(\int(\overline f-f)\,d\mu=0\) with \(\overline f-f\geq0\), and \(\mu(K\setminus B_f)=0\).
+\end{enumerate}
+
+Conversely let \(\mu\) be a boundary measure and \(\nu\in M^+(K)\) with \(\mu\prec\nu\). For \(f\in\mathcal P(K)\):
+\[
+\nu(f)\leq\nu(\overline f)\leq\mu(\overline f)=\mu(f)\leq\nu(f).
+\]
+The first step is \(f\leq\overline f\). The second is Corollary 4.3, applied to \(-\overline f\in\mathcal L(K)\). The third holds because \(\overline f=f\) \(\mu\)-almost everywhere, and the fourth is \(\mu\prec\nu\). So \(\mu\) and \(\nu\) agree on \(\mathcal P(K)\), and \(\mu=\nu\) because \(\mathcal P(K)-\mathcal P(K)\) is dense (Lemma 4.1).
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  By Lemma 4.6, \(\delta_x\) is majorized by a maximal \(\mu\). By (1) it is a boundary measure, and by Proposition 4.5(2) it represents \(x\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:311-314}
+\unituses{\ref{oa:envelope-integral-attainment-by-a-majorizing-measure}, \ref{oa:convex-integral-order-extends-to-semicontinuous-functions}, \ref{oa:differences-of-convex-functions-are-dense}, \ref{oa:existence-of-maximal-majorizing-measures}, \ref{oa:choquet-order-basic-properties}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{proposition}[Lattice properties of boundary measures and measures on extreme points]\label{oa:lattice-and-band-properties-of-boundary-measures}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The positive boundary measures form a convex cone. If \(0\leq\nu\leq\mu\) and \(\mu\) is a boundary measure, so is \(\nu\). A measure \(\mu\) is a boundary measure exactly when \(\mu^+\) and \(\mu^-\) are, and the boundary measures form a linear subspace of \(M(K)\) that is closed under \(\vee\) and \(\wedge\).
+\item
+  If \(|\mu|\) is concentrated on a Borel set \(B\subseteq\partial_eK\), then \(\mu\) is a boundary measure.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(|\mu+\nu|\leq|\mu|+|\nu|\), \(|t\mu|=|t||\mu|\), and \(\mu^\pm\leq|\mu|=\mu^++\mu^-\). The lattice operations of \(M(K)\) satisfy \(\mu\vee\nu=\tfrac12(\mu+\nu+|\mu-\nu|)\). (2) \(B\subseteq\partial_eK\subseteq B_f\) by Lemma 5.2. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:326-329}
+\unituses{\ref{oa:extreme-points-as-the-intersection-of-boundary-sets}, \ref{oa:complex-c0-dual-and-total-variation}}\end{unitnotes}
+
+\section{Real convex functions}
+\begin{standing}h is continuous convex on an open real interval. The converse assumes a C1 function with increasing derivative; the C2 consequence has nonnegative second derivative.\end{standing}
+\begin{lemma}[Right derivatives and integral recovery of a convex function]\label{oa:convex-right-derivative-integral}
+Let \(h\) be continuous and convex on an open real interval \(I\). Its right derivative exists and is finite at each \(r\in I\), and equals
+\[
+ d(r)=\inf_{\substack{s\in I\\s>r}}
+              \frac{h(s)-h(r)}{s-r}.
+\]
+It is increasing and right-continuous. For \(a<b\) in \(I\),
+\begin{equation*}
+d(a)\le\frac{h(b)-h(a)}{b-a}\le d(b),\qquad
+h(b)-h(a)=\int_a^b d(r)\,dr.
+\tag{3.1}
+\end{equation*}
+
+Conversely, a \(C^1\) function with increasing derivative is convex. In particular a \(C^2\) function with nonnegative second derivative is convex.
+\end{lemma}
+\begin{proof}
+For \(u<v<w\), write \(v\) as the convex combination
+\(((w-v)u+(v-u)w)/(w-u)\).
+The convex inequality rearranges to
+\begin{equation*}
+\frac{h(v)-h(u)}{v-u}
+ \le\frac{h(w)-h(u)}{w-u}
+ \le\frac{h(w)-h(v)}{w-v}.
+\tag{3.2}
+\end{equation*}
+For fixed \(r\), slopes to points on its right decrease as those points decrease to \(r\). They are bounded below by the slope from any fixed point on its left to \(r\), and bounded above, near \(r\), by the slope to any fixed point on its right. Thus the infimum is finite and is the right derivative. Formula (3.2), with \(a,b\) as its first two points and any point beyond \(b\) as its third, gives the two inequalities in (3.1) after taking infima. These also give \(d(a)\le d(b)\).
+
+If \(r_n\downarrow r\), monotonicity gives a limit \(\ell\ge d(r)\). For fixed \(s>r\) and all large \(n\),
+\(d(r_n)\le(h(s)-h(r_n))/(s-r_n)\).
+Continuity of \(h\) gives \(\ell\le(h(s)-h(r))/(s-r)\). Taking the infimum over \(s>r\) shows \(\ell\le d(r)\). Monotonicity then proves right continuity for the full right-hand limit.
+
+On a partition \(a=x_0<\cdots<x_n=b\), the chord bounds give
+\[
+ \sum_j d(x_{j-1})(x_j-x_{j-1})
+ \le h(b)-h(a)
+ \le\sum_j d(x_j)(x_j-x_{j-1}).
+\]
+The bounded monotone function \(d\) has both endpoint sums tending to its integral by Lemma 1.1. This proves (3.1).
+
+For the converse, let \(u<v<w\). The fundamental theorem expresses the slopes on \([u,v]\) and \([v,w]\) as averages of the derivative on those intervals. An increasing derivative has every value on the first interval at most every value on the second; hence the first average is at most the second. Multiplying by the positive interval lengths and rearranging gives
+\[
+ h(v)\le\frac{w-v}{w-u}h(u)+\frac{v-u}{w-u}h(w),
+\]
+which is the convex inequality. If \(h''\ge0\) and is continuous, the fundamental theorem applied to \(h'\) makes \(h'\) increasing, proving the final assertion. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-LCA/prerequisites/src/real-variable-calculations.md:195-206}
+\unituses{\ref{oa:riemann-lebesgue-continuous-monotone-agreement}, \ref{oa:elementary-banach-riemann-calculus}}\end{unitnotes}
+
+\section{Simplex examples}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{example}[Maximal measures on a square and a triangle]\label{oa:maximal-measures-on-a-square-and-a-triangle}
+Let \(K\) be the square with vertices \(v_1=(0,0)\), \(v_2=(1,0)\), \(v_3=(1,1)\), \(v_4=(0,1)\), and \(c\) its centre. \(K\) is metrizable, so maximal measures live on the four vertices (Theorem 6.4), and every measure on the vertices is a boundary measure (Proposition 5.5(2)). A measure \(\sum_ip_i\delta_{v_i}\) represents \(c\) exactly when \(p_1=p_3\), \(p_2=p_4\) and \(p_1+p_2=\frac12\). So the maximal measures in \(M_c(K)\) form the segment \(t\cdot\frac12(\delta_{v_1}+\delta_{v_3})+(1-t)\cdot\frac12(\delta_{v_2}+\delta_{v_4})\), \(t\in[0,1]\), and the square is not a simplex. For \(f(x,y)=(x-y)^2\), which is convex, \(\overline f(v_1)=\overline f(v_3)=0\), while \(\overline f(c)=\max_t(1-t)=1\) by Corollary 4.8; so \(\overline f\) is not affine on the diagonal, as condition (c) of Theorem 7.4 predicts. In a triangle, barycentric coordinates are unique, every point has one maximal measure, and the triangle is a simplex.
+\end{example}
+\begin{proof}
+\textbf{Example 7.5} (The square and the triangle). Let \(K\) be the square with vertices \(v_1=(0,0)\), \(v_2=(1,0)\), \(v_3=(1,1)\), \(v_4=(0,1)\), and \(c\) its centre. \(K\) is metrizable, so maximal measures live on the four vertices (Theorem 6.4), and every measure on the vertices is a boundary measure (Proposition 5.5(2)). A measure \(\sum_ip_i\delta_{v_i}\) represents \(c\) exactly when \(p_1=p_3\), \(p_2=p_4\) and \(p_1+p_2=\frac12\). So the maximal measures in \(M_c(K)\) form the segment \(t\cdot\frac12(\delta_{v_1}+\delta_{v_3})+(1-t)\cdot\frac12(\delta_{v_2}+\delta_{v_4})\), \(t\in[0,1]\), and the square is not a simplex. For \(f(x,y)=(x-y)^2\), which is convex, \(\overline f(v_1)=\overline f(v_3)=0\), while \(\overline f(c)=\max_t(1-t)=1\) by Corollary 4.8; so \(\overline f\) is not affine on the diagonal, as condition (c) of Theorem 7.4 predicts. In a triangle, barycentric coordinates are unique, every point has one maximal measure, and the triangle is a simplex.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:446-446}
+\unituses{\ref{oa:choquet-metrizable-representation-theorem}, \ref{oa:lattice-and-band-properties-of-boundary-measures}, \ref{oa:upper-envelope-as-a-maximal-representing-integral}, \ref{oa:choquet-meyer-simplex-characterization}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{example}[A nonconvex objective need not attain its maximum at a maximal measure]\label{oa:nonconvex-objective-need-not-maximize-on-boundary-measures}
+For nonconvex \(f\) the maximum need not be attained at a maximal measure. Let \(K\) be a square, \(x\) its centre, and \(f\in C(K)\) a bump with \(f(x)=1\) that vanishes near the four vertices. Then \(\overline f(x)\geq f(x)=1\), but every maximal measure in \(M_x(K)\) lives on the vertices (Example 7.5) and gives \(f\) the value \(0\).
+\end{example}
+\begin{proof}
+\textbf{Remark 4.9.} For nonconvex \(f\) the maximum need not be attained at a maximal measure. Let \(K\) be a square, \(x\) its centre, and \(f\in C(K)\) a bump with \(f(x)=1\) that vanishes near the four vertices. Then \(\overline f(x)\geq f(x)=1\), but every maximal measure in \(M_x(K)\) lives on the vertices (Example 7.5) and gives \(f\) the value \(0\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:249-249}
+\unituses{\ref{oa:maximal-measures-on-a-square-and-a-triangle}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{exercise}[Choquet order on an interval and its unique maximal representing measures]\label{oa:choquet-order-on-an-interval}
+Let \(K=[0,1]\). Show that for \(\mu,\nu\in M_1^+(K)\), \(\mu\prec\nu\) if and only if \(r(\mu)=r(\nu)\) and \(\int(t-s)^+d\mu(t)\leq\int(t-s)^+d\nu(t)\) for every \(s\in[0,1]\). Deduce that \((1-x)\delta_0+x\delta_1\) is the only maximal measure in \(M_x(K)\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Necessity: \(t\mapsto(t-s)^+\) is convex, and \(\mu\prec\nu\) forces equal barycentres (Proposition 4.5(2)). Sufficiency: a continuous convex \(f\) on \([0,1]\) is the uniform limit of its piecewise linear interpolants at the points \(k/N\), which are convex and have the form \(\alpha+\beta t+\sum_kc_k(t-s_k)^+\) with \(c_k\geq0\) (the jumps of the slope). Integrate: the affine part has the same integral against \(\mu\) and \(\nu\), and each \(c_k(t-s_k)^+\) has the larger integral against \(\nu\). For the last claim, \(\partial_eK=\{0,1\}\), and the only probability measure on \(\{0,1\}\) with barycentre \(x\) is \((1-x)\delta_0+x\delta_1\); every maximal measure lives on \(\{0,1\}\) (Theorem 6.4). So \([0,1]\) is a simplex, by Theorem 7.4.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:448-448}
+\unituses{\ref{oa:choquet-order-basic-properties}, \ref{oa:choquet-metrizable-representation-theorem}, \ref{oa:choquet-meyer-simplex-characterization}}\end{unitnotes}
+
+\section{Simplicial measures}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{definition}[Simplicial representing measures]\label{oa:simplicial-representing-measure}
+A measure \(\mu\in M_x(K)\) is \emph{simplicial} if it is an extreme point of the convex set \(M_x(K)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:653-653}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{proposition}[Simplicial measures characterized by density of affine functions in L1]\label{oa:simplicial-measures-and-l-one-density}
+For \(\mu\in M_x(K)\), \(\mu\) is simplicial if and only if \(\operatorname{Aff}(K)\) is dense in the real space \(L^1(K,\mu)\).
+\end{proposition}
+\begin{proof}
+Suppose \(\operatorname{Aff}(K)\) is dense, and \(\mu=\frac12(\mu_1+\mu_2)\) with \(\mu_i\in M_x(K)\). Then \(\mu_i\leq2\mu\), so \(\mu_i=h_i\mu\) with \(0\leq h_i\leq2\) (Proposition 2.1(5)). For \(a\in\operatorname{Aff}(K)\), (3.1) gives \(\int a(h_i-1)\,d\mu=a(x)-a(x)=0\). The functional \(g\mapsto\int g(h_i-1)\,d\mu\) is continuous on \(L^1\) and vanishes on a dense set, so \(h_i=1\) and \(\mu_i=\mu\).
+
+Suppose \(\mu\) is simplicial and \(\operatorname{Aff}(K)\) is not dense. By the Hahn--Banach theorem and the duality \(L^1(\mu)^*=L^\infty(\mu)\) there is a real \(h\in L^\infty(\mu)\), \(h\neq0\), with \(\int ah\,d\mu=0\) for all \(a\in\operatorname{Aff}(K)\); scale it so that \(\|h\|_\infty\leq1\). Then \(\mu\pm h\mu\) are positive, and they lie in \(M_x(K)\) because \(\int a(1\pm h)\,d\mu=a(x)\). Since \(\mu=\frac12((\mu+h\mu)+(\mu-h\mu))\), extremality gives \(h\mu=0\), which is false. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:655-655}
+\unituses{\ref{oa:bounded-radon-nikodym-on-a-compact-space}, \ref{oa:barycentre-integrates-all-continuous-affine-functions}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:l1-dual-sigma-finite-density}}\end{unitnotes}
+\begin{standing}E is a real locally convex Hausdorff topological vector space; K is a nonempty compact convex subset of E. E* is the continuous real dual. Aff(K) consists of continuous real affine functions, Aff\_E(K) of restrictions of ambient continuous affine functions, P(K) of continuous convex functions, and L(K) of lower semicontinuous convex functions with values in (-infinity,+infinity]. M(K) denotes finite real signed Radon measures with total variation norm; M\_1\textasciicircum{}+(K) denotes probability measures. Measure topology is weak-star from C(K). Baire and Borel sigma-algebras are distinguished.\end{standing}
+\begin{remark}[Scope of the general simplicial-measure criterion]\label{oa:scope-of-the-simplicial-measure-criterion}
+The equivalence (ii)\(\Leftrightarrow\)(iii) uses nothing about C\(^*\)-algebras: it is Proposition 11.2, which holds for every compact convex set. The implication (i)\(\Rightarrow\)(iii) cannot be reversed. Here is an explicit simplicial measure that is not orthogonal.
+\end{remark}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:667-667}\end{unitnotes}

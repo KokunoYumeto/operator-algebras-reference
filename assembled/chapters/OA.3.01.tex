@@ -1,0 +1,627 @@
+% OA OA.3.01: Topologies on B(H), bicommutant theorem, Kaplansky density. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Topologies on B(H), bicommutant theorem, Kaplansky density}
+\chaptermark{Topologies on B(H)}
+\label{oa:OA.3.01}
+\begin{chapterintro}
+The reviewed fragments identify the coefficient and trace tests defining operator topologies, their continuous functionals and their behavior on bounded sets. Affiliation arguments record exactly how commutant-unitary invariance gives spectral membership. Bicommutant and density material is being resolved at its actual source; this does not yet complete the von Neumann algebra part.
+\end{chapterintro}
+
+\section{Commutants and affiliated operators}
+\begin{standing}H is a complex Hilbert space; M⊂B(H) is a unital von Neumann algebra. T is a closed operator with unitary-invariant domain under M′ and Tuξ=uTξ there. e∈M is a bounded projection with eH⊂D(T).\end{standing}
+\begin{proposition}[A bounded cutoff of an affiliated operator belongs to its von Neumann algebra]\label{oa:affiliated-operator-cutoff-belongs-to-algebra}
+When \(H=K\), let \(M\subset B(H)\) be a von Neumann algebra, assume that \(T\) is affiliated with \(M\), and suppose \(e\in M\). Here affiliation means that for every unitary \(u\in M'\), one has \(uD(T)=D(T)\) and \(Tu\xi=uT\xi\) for \(\xi\in D(T)\). Since \(e\) commutes with \(u\), for every \(\xi\in H\) we obtain
+\end{proposition}
+\begin{proof}
+\begin{equation*}
+\begin{aligned}
+ (Te)u\xi&=T(ue\xi)\\
+ &=u(Te)\xi.
+ \end{aligned}
+\tag{CG.9}
+\end{equation*}
+
+Every argument of \(T\) in this identity belongs to its domain. The already established boundedness of \(Te\), together with unitary spanning in BK08 applied to \(M'\), shows that \(Te\) commutes with all of \(M'\). By BK02, \(Te\in M''=M\). Thus the cutoff is a bounded member of the same algebra, precisely as required in MT07.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/banach-closed-graph.md:112-112}
+\unituses{\ref{oa:bounded-cutoff-of-closed-operator}, \ref{oa:four-unitaries-span-unital-operator-algebra}, \ref{oa:finite-vector-bicommutant-approximation}}\end{unitnotes}
+\begin{standing}Hilbert spaces are complex, complete and of arbitrary dimension, with inner product linear first; the zero space is allowed. Operator equality includes equality of actual domains. b commutes with a bounded normal T and T*. For algebra membership, T lies in a unital von Neumann algebra N.\end{standing}
+\begin{lemma}[A commutant is preserved by bounded Borel calculus]\label{oa:commutants-preserved-borel-calculus}
+If a bounded operator \(b\) commutes with a bounded normal \(T\) and \(T^*\), then it commutes with every bounded Borel function of \(T\). It commutes first with the continuous calculus. For open-set indicators, use the continuous approximants in SK-04 and pass to their strong limits; multiplication by fixed \(b\) is strongly continuous. The same Dynkin-class argument and bounded simple approximation give all Borel functions. In particular, if \(T\) lies in a von Neumann algebra \(N\), every such function belongs to \(N\): it commutes with \(N'\), so the bicommutant theorem applies.
+\end{lemma}
+\begin{proof}
+If a bounded operator \(b\) commutes with a bounded normal \(T\) and \(T^*\), then it commutes with every bounded Borel function of \(T\). It commutes first with the continuous calculus. For open-set indicators, use the continuous approximants in SK-04 and pass to their strong limits; multiplication by fixed \(b\) is strongly continuous. The same Dynkin-class argument and bounded simple approximation give all Borel functions. In particular, if \(T\) lies in a von Neumann algebra \(N\), every such function belongs to \(N\): it commutes with \(N'\), so the bicommutant theorem applies.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/spectral-calculus-kernel.md:337-337}
+\unituses{\ref{oa:normal-spectrum-star-polynomial-density}, \ref{oa:open-indicators-continuous-increasing-approximation}, \ref{oa:pi-lambda-measurable-generation}, \ref{oa:commutant-basic-operator-topologies}, \ref{oa:finite-vector-bicommutant-approximation}}\end{unitnotes}
+\begin{standing}Hilbert spaces are complex, complete and of arbitrary dimension, with inner product linear first; the zero space is allowed. Operator equality includes equality of actual domains. N is a unital von Neumann algebra and A is self-adjoint.\end{standing}
+\begin{theorem}[Self-adjoint affiliation is equivalent to spectral projections in the algebra]\label{oa:self-adjoint-affiliation-spectral-projections}
+For a self-adjoint \(A\), say that \(A\) is affiliated with \(N\) when every unitary \(v\in N'\) maps \(D(A)\) onto itself and \(Avx=vAx\) there. Equation (SK.22) gives \(vE_A(S)=E_A(S)v\). The four-unitary span from OA-MOD-BK-08 and the bicommutant theorem give \(E_A(S)\in N\), and hence every bounded Borel function of \(A\) lies in \(N\). Conversely, if all its spectral projections belong to \(N\), the scalar-domain test and spectral cutoffs show that each such unitary preserves its domain and commutes with its action. These are equivalent descriptions at arbitrary dimension.
+\end{theorem}
+\begin{proof}
+For a self-adjoint \(A\), say that \(A\) is affiliated with \(N\) when every unitary \(v\in N'\) maps \(D(A)\) onto itself and \(Avx=vAx\) there. Equation (SK.22) gives \(vE_A(S)=E_A(S)v\). The four-unitary span from OA-MOD-BK-08 and the bicommutant theorem give \(E_A(S)\in N\), and hence every bounded Borel function of \(A\) lies in \(N\). Conversely, if all its spectral projections belong to \(N\), the scalar-domain test and spectral cutoffs show that each such unitary preserves its domain and commutes with its action. These are equivalent descriptions at arbitrary dimension.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/spectral-calculus-kernel.md:339-339}
+\unituses{\ref{oa:unitary-antiunitary-spectral-transport}, \ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:four-unitaries-span-unital-operator-algebra}, \ref{oa:finite-vector-bicommutant-approximation}}\end{unitnotes}
+\begin{standing}M⊂B(H) is a unital von Neumann algebra; q is densely defined and closed. Every unitary of M′ preserves D(q) and its diagonal.\end{standing}
+\begin{corollary}[Commutant-unitary invariance of a form gives affiliation]\label{oa:commutant-invariant-form-affiliation}
+If these hypotheses hold for every unitary of the commutant \(M'\) of a von Neumann algebra \(M\subseteq B(H)\), then \(A\) is affiliated with \(M\): its spectral projections belong to \(M\). Indeed \((I+A)^{-1}\) commutes with every such unitary, hence with \(M'\), and lies in \(M''=M\). Every element of a unital C*-algebra is a linear combination of unitaries; for a self-adjoint contraction \(b\), use the unitary \(b+i(1-b^2)^{1/2}\). Bounded Borel calculus in \(M\) completes the claim. This is a conditional symmetry test, not a claim that every form constructed from weights is invariant under a specified commutant.
+\end{corollary}
+\begin{proof}
+If these hypotheses hold for every unitary of the commutant \(M'\) of a von Neumann algebra \(M\subseteq B(H)\), then \(A\) is affiliated with \(M\): its spectral projections belong to \(M\). Indeed \((I+A)^{-1}\) commutes with every such unitary, hence with \(M'\), and lies in \(M''=M\). Every element of a unital C*-algebra is a linear combination of unitaries; for a self-adjoint contraction \(b\), use the unitary \(b+i(1-b^2)^{1/2}\). Bounded Borel calculus in \(M\) completes the claim. This is a conditional symmetry test, not a claim that every form constructed from weights is invariant under a specified commutant.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/closed-positive-forms.md:283-283}
+\unituses{\ref{oa:form-invariant-unitary-commutes-with-operator}, \ref{oa:four-unitaries-span-unital-operator-algebra}, \ref{oa:finite-vector-bicommutant-approximation}, \ref{oa:self-adjoint-affiliation-spectral-projections}}\end{unitnotes}
+
+\section{Continuous functionals}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. M is a complex linear subspace of B(H), not assumed closed. Continuity is with each topology restricted to M; functionals are complex linear.\end{standing}
+\begin{theorem}[Continuous linear functionals for plain and sigma operator topologies]\label{oa:continuous-duals-of-operator-topologies}
+Let \(M\subseteq B(H)\) be a linear subspace and \(\omega\) a linear functional on \(M\). Continuity refers to the topologies restricted to \(M\).
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  The following are equivalent: (1) \(\omega\) is weakly continuous; (2) \(\omega\) is strongly continuous; (3) \(\omega\) is strongly\(^*\) continuous; (4) there are finitely many vectors \(\xi_k,\eta_k\) with \(\omega(x)=\sum_k\langle x\xi_k,\eta_k\rangle\) for \(x\in M\).
+\item
+  The following are equivalent: (1) \(\omega\) is \(\sigma\)-weakly continuous; (2) \(\omega\) is \(\sigma\)-strongly continuous; (3) \(\omega\) is \(\sigma\)-strongly\(^*\) continuous; (4) there are square-summable sequences \((\xi_n)\), \((\eta_n)\) with \(\omega(x)=\sum_n\langle x\xi_n,\eta_n\rangle\) for \(x\in M\); (5) \(\omega\) is the restriction of a normal functional on \(B(H)\).
+\end{enumerate}
+
+In particular, for \(M=B(H)\), the continuous linear functionals of the weak, strong and strong\(^*\) topologies are the elements of \(F_*\), and those of the three \(\sigma\)-topologies are the normal functionals.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  (1)\(\Rightarrow\)(2)\(\Rightarrow\)(3) because the topologies get finer (Proposition 8.3), and (4)\(\Rightarrow\)(1) is clear. (3)\(\Rightarrow\)(4): By continuity at \(0\) and Lemma 8.2(c), there are vectors \(\xi_1,\dots,\xi_m\) and \(\delta>0\) such that \(|\omega(x)|<1\) for all \(x\in M\) with \(q(x)<\delta\), where \(q(x)=(\sum_j\|x\xi_j\|^2+\|x^*\xi_j\|^2)^{1/2}\). By homogeneity \(|\omega(x)|\le\delta^{-1}q(x)\) on \(M\): if \(q(x)=0\), then \(q(sx)<\delta\) for all \(s>0\), so \(|\omega(x)|<1/s\) for all \(s\), and \(\omega(x)=0\). Let \(\mathcal K=H^m\oplus\overline H^m\) and
+  \[
+  J(x)=(x\xi_1,\dots,x\xi_m,\ \overline{x^*\xi_1},\dots,\overline{x^*\xi_m}).
+  \]
+  The map \(J:M\to\mathcal K\) is complex linear, because \((cx)^*\xi=\bar cx^*\xi\) and \(\overline{\bar cv}=c\bar v\) in \(\overline H\); and \(\|J(x)\|=q(x)\). So \(\omega=\tilde\omega\circ J\) for a well-defined linear functional \(\tilde\omega\) on \(J(M)\) with \(|\tilde\omega(v)|\le\delta^{-1}\|v\|\). Extend \(\tilde\omega\) by continuity to the closure of \(J(M)\) and by \(0\) on its orthogonal complement. The Riesz theorem gives \(\eta_1,\dots,\eta_m,\zeta_1,\dots,\zeta_m\in H\) with
+  \[
+  \begin{gathered}
+  \omega(x)\\
+  =\sum_j\langle x\xi_j,\eta_j\rangle+\sum_j\langle\overline{x^*\xi_j},\overline{\zeta_j}\rangle\\
+  =\sum_j\langle x\xi_j,\eta_j\rangle+\sum_j\langle\zeta_j,x^*\xi_j\rangle\\
+  =\sum_j\langle x\xi_j,\eta_j\rangle+\sum_j\langle x\zeta_j,\xi_j\rangle .
+  \end{gathered}
+  \]
+  This is (4).
+\item
+  (1)\(\Rightarrow\)(2)\(\Rightarrow\)(3) by Proposition 8.3. (3)\(\Rightarrow\)(4): the same argument, with a square-summable sequence \((\xi_n)\) in place of \(\xi_1,\dots,\xi_m\) and \(\mathcal K=\ell^2(\mathbb N;H)\oplus\ell^2(\mathbb N;\overline H)\), gives square-summable \((\eta_n)\), \((\zeta_n)\) with \(\omega(x)=\sum_n\langle x\xi_n,\eta_n\rangle+\sum_n\langle x\zeta_n,\xi_n\rangle\) on \(M\); interleaving the two sums gives one pair of square-summable sequences. (4)\(\Rightarrow\)(5): \(\sum_n\omega_{\xi_n,\eta_n}\) is normal by Theorem 6.2(d), since \(\sum\|\xi_n\|\,\|\eta_n\|<\infty\) by Cauchy--Schwarz. (5)\(\Rightarrow\)(1) holds by the definition of the \(\sigma\)-weak topology. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1001-1007}
+\unituses{\ref{oa:operator-topology-comparison}, \ref{oa:operator-topology-square-summable-seminorms}, \ref{oa:hilbert-valued-square-summable-direct-sums}, \ref{oa:conjugate-hilbert-space-convention}, \ref{oa:hilbert-orthogonal-projection}, \ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:trace-predual-normal-functional-series}}\end{unitnotes}
+
+\section{Convex closures}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. C is convex. The relative-space assertion is for sigma-weakly closed complex linear subspaces, or the real space B(H)\_sa.\end{standing}
+\begin{theorem}[Convex closures and bounded-ball tests in operator topologies]\label{oa:operator-topology-convex-closures}
+Let \(C\subseteq B(H)\) be convex.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(C\) has the same closure in the \(\sigma\)-weak, \(\sigma\)-strong and \(\sigma\)-strong\(^*\) topologies, and the same closure in the weak, strong and strong\(^*\) topologies.
+\item
+  The following are equivalent: (1) \(C\) is \(\sigma\)-weakly closed; (2) \(C\) is \(\sigma\)-strongly closed; (3) \(C\) is \(\sigma\)-strongly\(^*\) closed; (4) \(C\cap rB(H)_1\) is weakly closed for every \(r>0\); (5) \(C\cap rB(H)_1\) is strongly closed for every \(r>0\); (6) \(C\cap rB(H)_1\) is strongly\(^*\) closed for every \(r>0\).
+\item
+  The same holds for convex subsets of a \(\sigma\)-weakly closed subspace \(M\), and for convex subsets of \(B(H)_{\mathrm{sa}}\), with the relative topologies.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  By Theorem 9.1 with \(M=B(H)\), the three \(\sigma\)-topologies have the same continuous linear functionals, namely the normal ones, and the three plain topologies all have \(F_*\). Apply Background 5(c).
+\item
+  (1)\(\Leftrightarrow\)(2)\(\Leftrightarrow\)(3) by (a). (1)\(\Rightarrow\)(4): \(rB(H)_1\) is \(\sigma\)-weakly closed, since \(\|x\|=\sup\{|\omega(x)|:\omega\in B(H)_*,\ \|\omega\|\le1\}\) by Theorem 6.2(c). So \(C\cap rB(H)_1\) is a \(\sigma\)-weakly closed subset of the \(\sigma\)-weakly compact set \(rB(H)_1\), hence \(\sigma\)-weakly compact, hence weakly compact and weakly closed. (4)\(\Rightarrow\)(5)\(\Rightarrow\)(6): a set closed in a coarser topology is closed in a finer one. (6)\(\Rightarrow\)(4): \(C\cap rB(H)_1\) is convex and strongly\(^*\) closed, hence weakly closed by (a). (4)\(\Rightarrow\)(1): each \(C\cap rB(H)_1\) is weakly closed, hence \(\sigma\)-weakly closed. Since \(B(H)=\mathcal L^1(H)^*\) with the \(\sigma\)-weak topology as weak\(^*\) topology, the Krein--Šmulian theorem shows that \(C\) is \(\sigma\)-weakly closed.
+\item
+  Let \(M\) be a \(\sigma\)-weakly closed subspace, or \(M=B(H)_{\mathrm{sa}}\), which is a \(\sigma\)-weakly closed real subspace because the adjoint is \(\sigma\)-weakly continuous (Proposition 8.6(b)). For \(C\subseteq M\) and each of the six topologies, the closure of \(C\) in \(M\) is its closure in \(B(H)\) intersected with \(M\); so the equalities of (a) hold for closures in \(M\). Since \(M\) is \(\sigma\)-weakly closed, it is closed in all three \(\sigma\)-topologies, so \(C\) is closed in \(M\) for one of them exactly when it is closed in \(B(H)\). Finally \(M\cap rB(H)_1\) is \(\sigma\)-weakly compact, hence weakly closed, so a subset of \(C\cap rB(H)_1\) is closed in \(M\) for one of the plain topologies exactly when it is closed in \(B(H)\). So (b) holds for \(C\) with the relative topologies. \(\square\)
+\end{enumerate}
+
+\textbf{Corollary 9.7.}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1099-1105}
+\unituses{\ref{oa:continuous-duals-of-operator-topologies}, \ref{oa:compatible-locally-convex-topologies-convex-closures}, \ref{oa:trace-predual-normal-functional-series}, \ref{oa:banach-alaoglu-dual-ball-compactness}, \ref{oa:krein-smulian-theorem}, \ref{oa:operator-topology-continuity-of-operations}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{corollary}[Compact operator balls, closed subspaces and Hermitian continuous duals]\label{oa:operator-unit-ball-compactness-and-real-duals}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  The unit ball \(B(H)_1\) is \(\sigma\)-weakly compact and weakly compact, and so are \(\{x\in B(H)_{\mathrm{sa}}:\|x\|\le1\}\) and \(\{x:0\le x\le1\}\).
+\item
+  A linear subspace of \(B(H)\) is \(\sigma\)-weakly closed if and only if it is \(\sigma\)-strongly\(^*\) closed, if and only if its intersection with the unit ball is weakly closed.
+\item
+  On \(B(H)_{\mathrm{sa}}\) the \(\sigma\)-strong and \(\sigma\)-strong\(^*\) topologies coincide. The real-valued real-linear functionals on \(B(H)_{\mathrm{sa}}\) that are continuous for this topology, or for the \(\sigma\)-weak topology, are exactly the restrictions of hermitian normal functionals.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Banach--Alaoglu, since \(B(H)=\mathcal L^1(H)^*\). The two sets are \(\sigma\)-weakly closed subsets of the unit ball: the conditions \(\langle x\xi,\xi\rangle\in\mathbb R\) for all \(\xi\) (which means \(x=x^*\), by Lemma 1.2) and \(0\le\langle x\xi,\xi\rangle\le\|\xi\|^2\) are \(\sigma\)-weakly closed. Weak compactness follows since the weak topology is coarser.
+\item
+  Theorem 9.6(b) with \(r\) scaled out: for a subspace \(C\), \(C\cap rB(H)_1=r(C\cap B(H)_1)\).
+\item
+  For \(h\) self-adjoint, \(p_\omega(h^*)=p_\omega(h)\). Let \(\rho\) be a real-linear functional on \(B(H)_{\mathrm{sa}}\) that is \(\sigma\)-strongly continuous. As in the proof of Theorem 9.1, \(|\rho(h)|\le Cp(h)\) for a single \(\sigma\)-strong seminorm \(p\). Define \(\omega(x)=\rho(\operatorname{Re}x)+i\rho(\operatorname{Im}x)\), with \(\operatorname{Re}x=\frac12(x+x^*)\) and \(\operatorname{Im}x=\frac1{2i}(x-x^*)\). Since \(\operatorname{Re}(ix)=-\operatorname{Im}x\) and \(\operatorname{Im}(ix)=\operatorname{Re}x\), we get \(\omega(ix)=i\omega(x)\), so \(\omega\) is complex linear. Also \(p(\operatorname{Re}x)\) and \(p(\operatorname{Im}x)\) are at most \(\frac12(p(x)+p(x^*))\), so \(|\omega(x)|\le C(p(x)+p(x^*))\) and \(\omega\) is \(\sigma\)-strongly\(^*\) continuous, hence normal by Theorem 9.1(ii). It is hermitian and restricts to \(\rho\). Conversely, a hermitian normal functional is real on \(B(H)_{\mathrm{sa}}\) and \(\sigma\)-weakly continuous, hence also \(\sigma\)-strongly continuous. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1115-1119}
+\unituses{\ref{oa:banach-alaoglu-dual-ball-compactness}, \ref{oa:trace-class-dual-bounded-operators}, \ref{oa:polarization-hermitian-diagonal-test}, \ref{oa:operator-topology-convex-closures}, \ref{oa:operator-topology-square-summable-seminorms}, \ref{oa:continuous-duals-of-operator-topologies}}\end{unitnotes}
+
+\section{Double commutant}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. S is an arbitrary subset of B(H); the unital star-algebra conclusion for S prime assumes S is star closed.\end{standing}
+\begin{proposition}[Commutants, strong and weak topology, and fixed multiplication]\label{oa:commutant-basic-operator-topologies}
+For \(S\subset B(H)\), let \(S'=\{r:rs=sr\ \text{for all }s\in S\}\).
+Strong convergence means norm convergence on each fixed Hilbert vector; weak operator convergence means convergence of every matrix coefficient. Cauchy--Schwarz gives strong implies weak. Fixed left and right multiplication are continuous for both topologies: for strong convergence test
+\(r(x_i-x)\xi\) and \((x_i-x)r\xi\); for weak convergence move \(r\) to \(r^*\eta\) in the first coefficient and to \(r\xi\) in the second. Thus a commutant is weakly closed. If \(S\) is \emph{-closed, taking adjoints of its commutation equations also makes \(S'\) a unital }-algebra.
+\end{proposition}
+\begin{proof}
+Strong convergence means norm convergence on each fixed Hilbert vector; weak operator convergence means convergence of every matrix coefficient. Cauchy--Schwarz gives strong implies weak. Fixed left and right multiplication are continuous for both topologies: for strong convergence test
+\(r(x_i-x)\xi\) and \((x_i-x)r\xi\); for weak convergence move \(r\) to \(r^*\eta\) in the first coefficient and to \(r\xi\) in the second. Thus a commutant is weakly closed. If \(S\) is \emph{-closed, taking adjoints of its commutation equations also makes \(S'\) a unital }-algebra.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:95-97}
+\unituses{\ref{oa:rectangular-adjoints-and-cstar-norm}}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. B is a complex unital star-subalgebra of B(H), not necessarily norm closed. H has arbitrary dimension.\end{standing}
+\begin{theorem}[Finite-vector approximation and the bicommutant theorem]\label{oa:finite-vector-bicommutant-approximation}
+Every unital *-subalgebra \(\mathcal B\subset B(H)\), whether or not norm closed, satisfies
+
+\begin{equation*}
+\overline{\mathcal B}^{\mathrm{SOT}}
+=\overline{\mathcal B}^{\mathrm{WOT}}=\mathcal B''.
+\tag{BK.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Only the inclusion from right to left needs proof. Fix \(T\in\mathcal B''\), a finite list \(\xi_1,\ldots,\xi_n\), and an error \(\varepsilon>0\). On \(H^n\), let \(D(b)\) act diagonally and put
+
+\[
+\Xi=(\xi_1,\ldots,\xi_n),\qquad
+L=\overline{\{D(b)\Xi:b\in\mathcal B\}}.
+\]
+
+This is a closed linear subspace invariant under \(D(\mathcal B)\) and their adjoints. Its orthogonal complement is also invariant, by the adjoint pairing; hence its orthogonal projection \(P\) commutes with every \(D(b)\). In block matrix entries this says \(P_{jk}\in\mathcal B'\).
+Consequently \(D(T)P=PD(T)\). Unitality puts \(\Xi\) in \(L\), so
+\(PD(T)\Xi=D(T)\Xi\). Membership of \(D(T)\Xi\) in \(L\) supplies one \(b\in\mathcal B\) with
+\(\sum_j\|(b-T)\xi_j\|^2<\varepsilon^2\).
+These simultaneous finite-vector conditions are exactly a neighborhood basis for the strong topology, proving \(T\) belongs to the strong closure. The other inclusions follow from weak closedness of \(\mathcal B''\).
+
+Selecting approximants with finite sets increasing and error decreasing gives a directed net; this argument supplies no uniform norm bound and requires no countable cofinal set. We have explicitly used \(I\in\mathcal B\). Without it, the zero algebra on a nonzero space is already a counterexample to (BK.2).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:99-105}
+\unituses{\ref{oa:complex-projection-from-real-projection}, \ref{oa:rectangular-adjoints-and-cstar-norm}, \ref{oa:commutant-basic-operator-topologies}, \ref{oa:hilbert-valued-square-summable-direct-sums}}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. The algebra is complex, unital and star closed.\end{standing}
+\begin{corollary}[Equivalent concrete von Neumann algebra definitions]\label{oa:concrete-von-neumann-characterizations}
+A concrete von Neumann algebra is therefore equivalently a unital \emph{-algebra \(M=M''\), a strongly closed unital }-algebra, or a weakly closed one. It is norm closed, and the calculus constructed in BK-01 stays inside it.
+\end{corollary}
+\begin{proof}
+A concrete von Neumann algebra is therefore equivalently a unital \emph{-algebra \(M=M''\), a strongly closed unital }-algebra, or a weakly closed one. It is norm closed, and the calculus constructed in BK-01 stays inside it.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:122-122}
+\unituses{\ref{oa:finite-vector-bicommutant-approximation}, \ref{oa:selfadjoint-isometric-continuous-calculus}, \ref{oa:commutant-basic-operator-topologies}}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. M is a concrete unital von Neumann algebra, and the tested map is a bounded operator on the same Hilbert space.\end{standing}
+\begin{corollary}[Commuting with commutant unitaries implies algebra membership]\label{oa:commutant-unitary-membership-test}
+Commuting with all unitaries therefore implies commuting with every element of the algebra. In particular a bounded map commuting with every unitary in \(M'\) belongs to \(M''=M\). This proves the algebra-membership test used for contractions first constructed on closures of operator ranges.
+\end{corollary}
+\begin{proof}
+Commuting with all unitaries therefore implies commuting with every element of the algebra. In particular a bounded map commuting with every unitary in \(M'\) belongs to \(M''=M\). This proves the algebra-membership test used for contractions first constructed on closures of operator ranges.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:278-278}
+\unituses{\ref{oa:commutant-basic-operator-topologies}, \ref{oa:concrete-von-neumann-characterizations}, \ref{oa:four-unitaries-span-unital-operator-algebra}}\end{unitnotes}
+
+\section{Metrizability}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. All boundedness is in operator norm. In (a), (zeta\_n) is dense in the unit ball of separable H. Part (b) concerns the closed unit ball of nonseparable H.\end{standing}
+\begin{proposition}[Metrizability on bounded operator sets is equivalent to separability]\label{oa:bounded-operator-topology-metrizability}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If \(H\) is separable, each of the six topologies weak, strong, strong\(^*\), \(\sigma\)-weak, \(\sigma\)-strong and \(\sigma\)-strong\(^*\) is metrizable on every bounded subset of \(B(H)\). Explicitly, let \((\zeta_n)\) be dense in the unit ball of \(H\) and put
+  \[
+  \begin{gathered}
+  d_w(x,y)\\
+  =\sum_{n,m}2^{-n-m}|\langle(x-y)\zeta_n,\zeta_m\rangle|,\\
+  d_s(x,y)\\
+  =\sum_n2^{-n}\|(x-y)\zeta_n\|,\\
+  d_{s^*}(x,y)\\
+  =d_s(x,y)+d_s(x^*,y^*).
+  \end{gathered}
+  \]
+  On each ball \(rB(H)_1\), \(d_w\) induces the weak and \(\sigma\)-weak topology, \(d_s\) the strong and \(\sigma\)-strong topology, and \(d_{s^*}\) the strong\(^*\) and \(\sigma\)-strong\(^*\) topology.
+\item
+  If \(H\) is not separable, none of the six topologies is metrizable on \(B(H)_1\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  The series converge on bounded sets, and each \(d\) is a metric: if \(d_w(x,y)=0\), then \(\langle(x-y)\zeta_n,\zeta_m\rangle=0\) for all \(n,m\), and \(x=y\) by density. Let \((x_\alpha)\) be a net in \(rB(H)_1\) and \(x\in rB(H)_1\). If \(x_\alpha\to x\) weakly, each term of \(d_w(x_\alpha,x)\) tends to \(0\), and the terms with \(n+m>N\) contribute at most \(2r\sum_{n+m>N}2^{-n-m}\), uniformly in \(\alpha\); so \(d_w(x_\alpha,x)\to0\). Conversely, if \(d_w(x_\alpha,x)\to0\), then \(\langle(x_\alpha-x)\zeta_n,\zeta_m\rangle\to0\) for all \(n,m\). For \(\xi,\eta\) in the unit ball choose \(\zeta_n,\zeta_m\) close to them; then \[
+  \begin{gathered}
+  |\langle(x_\alpha-x)\xi,\eta\rangle|\\
+  \le|\langle(x_\alpha-x)\zeta_n,\zeta_m\rangle|\\
+  +2r(\|\xi-\zeta_n\|+\|\eta-\zeta_m\|),
+  \end{gathered}
+  \] so \(x_\alpha\to x\) weakly. The same argument works for \(d_s\) and \(d_{s^*}\), and Lemma 8.5 transfers the result to the \(\sigma\)-topologies.
+\item
+  The finite-rank projections form a directed set under \(p\le p'\). Along it, \((1-p)\xi=0\) as soon as \(\xi\in pH\), so the net \(1-p\) in \(B(H)_1\) tends to \(0\) strongly\(^*\), hence in each of the six topologies (on \(B(H)_1\) the strong\(^*\) topology is the finest of them, by Lemma 8.5). If one of the six topologies were metrizable on \(B(H)_1\), some sequence \(1-p_k\) would tend to \(0\) in it, hence weakly. Then \(\|(1-p_k)\xi\|^2=\langle(1-p_k)\xi,\xi\rangle\to0\) for every \(\xi\), so every \(\xi\) lies in the closure of \(\bigcup_kp_kH\), which is separable. This contradicts the nonseparability of \(H\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1131-1144}
+\unituses{\ref{oa:bounded-set-operator-topology-identifications}, \ref{oa:operator-topology-comparison}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is infinite-dimensional; e\_n are nonzero mutually orthogonal projections and c\_n>0. In (c), e\_n have rank one. The no-convergent-subsequence claim additionally assumes c\_n tends to infinity.\end{standing}
+\begin{proposition}[All six nonnorm operator topologies fail first countability on infinite-dimensional B(H)]\label{oa:operator-topologies-not-first-countable}
+Let \(H\) be infinite-dimensional, let \((e_n)\) be a sequence of nonzero mutually orthogonal projections, let \(c_n>0\), and let \(A=\{c_ne_n:n\ge1\}\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If \(\sum_nc_n^{-2}=\infty\), then \(0\) is an accumulation point of \(A\) for the \(\sigma\)-strong\(^*\) topology, and hence for all six topologies.
+\item
+  If \(\sum_nc_n^{-1}=\infty\), then \(0\) is an accumulation point of \(A\) for the \(\sigma\)-weak topology.
+\item
+  Let \(e_n=\theta_{\xi_n,\xi_n}\) for an orthonormal sequence \((\xi_n)\). If \(\sum_nc_n^{-2}<\infty\), then \(0\) is not in the strong closure of \(A\); if \(\sum_nc_n^{-1}<\infty\), then \(0\) is not in the weak closure of \(A\).
+\item
+  If \(c_n\to\infty\), no subsequence of \((c_ne_n)\) converges weakly.
+\item
+  None of the six topologies is metrizable on \(B(H)\); indeed none of them has a countable base of neighbourhoods at \(0\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  By Lemma 8.2(c), every \(\sigma\)-strong\(^*\) neighbourhood of \(0\) contains a set \(\{x:p_\omega(x)^2+p_\omega(x^*)^2<\varepsilon^2\}\) with \(\omega\in B(H)_*^+\). Since \(e_n=e_n^*=e_n^*e_n\), \(p_\omega(c_ne_n)^2+p_\omega(c_ne_n^*)^2=2c_n^2\omega(e_n)\). Now \(\sum_n\omega(e_n)\le\omega(1)<\infty\), because \(e_1+\dots+e_m\le1\). If \(2c_n^2\omega(e_n)\ge\varepsilon^2\) held for all \(n\ge N\), then \(\omega(e_n)\ge\frac{\varepsilon^2}2c_n^{-2}\) would not be summable. So infinitely many \(c_ne_n\) lie in the neighbourhood. The other five topologies are coarser.
+\item
+  A basic \(\sigma\)-weak neighbourhood of \(0\) is \(\{x:|\omega_j(x)|<\varepsilon,\ j\le m\}\) with \(\omega_j\in B(H)_*\). By Proposition 6.3(c) each \(\omega_j\) is a combination \(\sum_lc_{jl}\omega_{jl}\) of positive normal functionals; put \(\omega=\sum_{j,l}|c_{jl}|\omega_{jl}\). Then \(|\omega_j(e_n)|\le\omega(e_n)\) and \(\sum_n\omega(e_n)<\infty\). As in (a), \(c_n\omega(e_n)<\varepsilon\) for infinitely many \(n\).
+\item
+  If \(\sum c_n^{-2}<\infty\), the vector \(\xi=\sum_nc_n^{-1}\xi_n\) exists and \(\|c_ne_n\xi\|=c_nc_n^{-1}=1\) for all \(n\); so the strong neighbourhood \(\{x:\|x\xi\|<1\}\) of \(0\) misses \(A\). If \(\sum c_n^{-1}<\infty\), the vector \(\xi=\sum_nc_n^{-1/2}\xi_n\) exists and \(\langle c_ne_n\xi,\xi\rangle=1\) for all \(n\).
+\item
+  A weakly convergent sequence \((x_k)\) is bounded. Indeed, for each \(\xi\) the functionals \(\eta\mapsto\langle\eta,x_k\xi\rangle\) are bounded at each point, so \(\sup_k\|x_k\xi\|<\infty\) by uniform boundedness; applying uniform boundedness again gives \(\sup_k\|x_k\|<\infty\). But \(\|c_ne_n\|=c_n\to\infty\).
+\item
+  Take \(c_n=\sqrt n\). By (a), \(0\) lies in the closure of \(A\) for each of the six topologies. If one of them had a countable neighbourhood base at \(0\), some sequence \((a_k)\) in \(A\) would converge to \(0\) in it, hence weakly. A sequence in \(A\) that takes some value \(c_me_m\ne0\) infinitely often cannot converge to \(0\), since the topology is Hausdorff. So \((a_k)\) has a subsequence of the form \((c_{n_k}e_{n_k})\) with \(n_k\) strictly increasing, which converges weakly to \(0\). This contradicts (d). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1156-1166}
+\unituses{\ref{oa:operator-topology-square-summable-seminorms}, \ref{oa:positive-hermitian-normal-functionals}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:banach-steinhaus-uniform-boundedness}, \ref{oa:operator-topology-comparison}}\end{unitnotes}
+
+\section{Operator topologies}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{definition}[Seven locally convex topologies on B(H)]\label{oa:seven-operator-topologies}
+Each topology below is the locally convex topology on \(B(H)\) generated by the listed seminorms. Here \(\xi,\eta\in H\), and \(\omega\) runs through \(B(H)_*\), or through the positive elements \(B(H)_*^+\) of \(B(H)_*\) where stated.
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{0.5000\linewidth}
+  >{\raggedright\arraybackslash}p{0.5000\linewidth}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+topology
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+seminorms
+\end{minipage} \\
+\midrule\noalign{}
+
+\bottomrule\noalign{}
+
+weak & \(x\mapsto\lvert\langle x\xi,\eta\rangle\rvert\) \\
+strong & \(x\mapsto\lVert x\xi\rVert\) \\
+strong\(^*\) & \(x\mapsto(\lVert x\xi\rVert^2+\lVert x^*\xi\rVert^2)^{1/2}\) \\
+\(\sigma\)-weak & \(x\mapsto\lvert\omega(x)\rvert\), \(\omega\in B(H)_*\) \\
+\(\sigma\)-strong & \(x\mapsto p_\omega(x)=\omega(x^*x)^{1/2}\), \(\omega\in B(H)_*^+\) \\
+\(\sigma\)-strong\(^*\) & \(x\mapsto(p_\omega(x)^2+p_\omega(x^*)^2)^{1/2}\), \(\omega\in B(H)_*^+\) \\
+norm & \(x\mapsto\lVert x\rVert\) \\
+\end{tabular}\par
+}
+
+The norm topology is also called the uniform topology, the \(\sigma\)-weak topology the ultraweak topology, and the \(\sigma\)-strong topology the ultrastrong topology. By definition the \(\sigma\)-weak topology is \(\sigma(B(H),B(H)_*)\), the weak\(^*\) topology of \(B(H)\) as the dual of \(B(H)_*\), or equivalently of \(\mathcal L^1(H)\). The weak topology is \(\sigma(B(H),F_*)\), where \(F_*\) denotes the space of finite sums of vector functionals \(\omega_{\xi,\eta}\).
+
+\textbf{Lemma 8.2} (equivalent seminorms).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:906-920}
+\unituses{\ref{oa:trace-predual-normal-functional-series}, \ref{oa:positive-hermitian-normal-functionals}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{lemma}[Equivalent square-summable seminorms for operator topologies]\label{oa:operator-topology-square-summable-seminorms}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  For \(\omega\in B(H)_*^+\) write \(\omega=\sum_n\omega_{\zeta_n}\) with \(\sum\|\zeta_n\|^2<\infty\) (Proposition 6.3(a)). Then \(p_\omega(x)=(\sum_n\|x\zeta_n\|^2)^{1/2}\), and \(p_\omega\) is a seminorm. Conversely, for every square-summable sequence \((\xi_n)\), \((\sum_n\|x\xi_n\|^2)^{1/2}=p_\omega(x)\) with \(\omega=\sum_n\omega_{\xi_n}\in B(H)_*^+\). So the \(\sigma\)-strong topology is generated by the seminorms \(x\mapsto(\sum_n\|x\xi_n\|^2)^{1/2}\), and the \(\sigma\)-strong\(^*\) topology by \(x\mapsto(\sum_n\|x\xi_n\|^2+\|x^*\xi_n\|^2)^{1/2}\), with \((\xi_n)\) square summable.
+\item
+  The \(\sigma\)-weak topology is generated by the seminorms \(x\mapsto|\sum_n\langle x\xi_n,\eta_n\rangle|\) with \((\xi_n)\), \((\eta_n)\) square summable.
+\item
+  In each of the strong, strong\(^*\), \(\sigma\)-strong and \(\sigma\)-strong\(^*\) topologies, finitely many of the defining seminorms are dominated by a single seminorm of the same kind. So every neighbourhood of \(x_0\) contains a set \(\{x:p(x-x_0)<\varepsilon\}\) with one seminorm \(p\) of that kind; for the strong topology \(p\) can be taken as \((\sum_{j\le m}\|x\xi_j\|^2)^{1/2}\) for finitely many vectors, and similarly for the strong\(^*\) topology.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \[
+  \begin{gathered}
+  p_\omega(x)^2\\
+  =\omega(x^*x)\\
+  =\sum_n\langle x^*x\zeta_n,\zeta_n\rangle\\
+  =\sum_n\|x\zeta_n\|^2.
+  \end{gathered}
+  \] This is the square of the norm of the vector \((x\zeta_n)_n\) of \(\ell^2(\mathbb N;H)\), which depends linearly on \(x\); so \(p_\omega\) is a seminorm. The converse holds because \(\sum_n\omega_{\xi_n}\) is normal and positive by Theorem 6.2(d) and Proposition 6.3(a). (b) is Theorem 6.2(d). (c) For vectors, concatenate the finite families or the square-summable sequences; for positive normal functionals, \(p_{\omega_1}^2+\dots+p_{\omega_k}^2=p_{\omega_1+\dots+\omega_k}^2\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:922-926}
+\unituses{\ref{oa:positive-hermitian-normal-functionals}, \ref{oa:trace-predual-normal-functional-series}, \ref{oa:hilbert-valued-square-summable-direct-sums}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{proposition}[Comparison of the seven operator topologies]\label{oa:operator-topology-comparison}
+In the table
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{0.2500\linewidth}
+  >{\raggedright\arraybackslash}p{0.2500\linewidth}
+  >{\raggedright\arraybackslash}p{0.2500\linewidth}
+  >{\raggedright\arraybackslash}p{0.2500\linewidth}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+weak type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+strong type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+strong\(^*\) type
+\end{minipage} \\
+\midrule\noalign{}
+
+\bottomrule\noalign{}
+
+plain & weak & strong & strong\(^*\) \\
+\(\sigma\) & \(\sigma\)-weak & \(\sigma\)-strong & \(\sigma\)-strong\(^*\) \\
+\end{tabular}\par
+}
+
+each topology is finer than the topologies to its left and than the topology above it, and the norm topology is finer than all six. So the weak topology is the coarsest and the \(\sigma\)-strong\(^*\) topology the finest of the six.
+\end{proposition}
+\begin{proof}
+A topology given by seminorms is finer than another if each seminorm of the second is dominated by finitely many seminorms of the first. Now \(|\langle x\xi,\eta\rangle|\le\|x\xi\|\,\|\eta\|\) and \[
+\begin{gathered}
+|\sum_n\langle x\xi_n,\eta_n\rangle|\\
+\le(\sum_n\|x\xi_n\|^2)^{1/2}(\sum_n\|\eta_n\|^2)^{1/2};
+\end{gathered}
+\] a starred seminorm dominates the unstarred one; a plain seminorm is the \(\sigma\)-seminorm of a sequence with one nonzero term; and \(p_\omega(x)\le\omega(1)^{1/2}\|x\|\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:937-944}
+\unituses{\ref{oa:operator-topology-square-summable-seminorms}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. The subset is bounded in operator norm, not merely bounded in an unspecified weaker topology. Nets and their stated limit lie in that subset.\end{standing}
+\begin{lemma}[Plain and sigma operator topologies agree on norm-bounded sets]\label{oa:bounded-set-operator-topology-identifications}
+On every bounded subset of \(B(H)\), the weak and \(\sigma\)-weak topologies coincide, the strong and \(\sigma\)-strong topologies coincide, and the strong\(^*\) and \(\sigma\)-strong\(^*\) topologies coincide.
+\end{lemma}
+\begin{proof}
+Let \(\mathcal B\) be bounded, say \(\|x\|\le r\) for \(x\in\mathcal B\). Topologies are determined by their convergent nets, and each \(\sigma\)-topology is finer than its plain version. So it suffices to show: if a net \((x_\alpha)\) in \(\mathcal B\) converges to \(x\in\mathcal B\) in a plain topology, it converges in the \(\sigma\)-version. \emph{Weak.} Let \(\omega\in B(H)_*\) and \(\varepsilon>0\). By Theorem 6.2(d) there is a finite sum \(\omega_0\) of vector functionals with \(\|\omega-\omega_0\|<\varepsilon\). Then \(|\omega(x_\alpha-x)|\le2r\varepsilon+|\omega_0(x_\alpha-x)|\), and the last term tends to \(0\). \emph{Strong.} For square-summable \((\xi_n)\) and every \(N\),
+\[
+\begin{gathered}
+\sum_n\|(x_\alpha-x)\xi_n\|^2\\
+\le\sum_{n\le N}\|(x_\alpha-x)\xi_n\|^2+4r^2\sum_{n>N}\|\xi_n\|^2 .
+\end{gathered}
+\]
+Choose \(N\) so that the tail is small; the finitely many remaining terms tend to \(0\). \emph{Strong\(^*\).} Apply the same estimate to \(x_\alpha^*-x^*\) as well. \(\square\)
+
+\textbf{Proposition 8.6} (continuity of the operations).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:963-963}
+\unituses{\ref{oa:trace-predual-normal-functional-series}, \ref{oa:operator-topology-square-summable-seminorms}, \ref{oa:operator-topology-comparison}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. The unstarred product assertion assumes sup\_alpha ||x\_alpha||<infinity. The starred product assertion assumes both nets bounded. Infinite dimensionality is assumed for both discontinuity claims.\end{standing}
+\begin{proposition}[Continuity of adjoints and multiplication in operator topologies]\label{oa:operator-topology-continuity-of-operations}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  For fixed \(a,b\in B(H)\), the map \(x\mapsto axb\) is continuous for all seven topologies. In particular multiplication is separately continuous in each of them.
+\item
+  The adjoint \(x\mapsto x^*\) is continuous for the norm, weak, \(\sigma\)-weak, strong\(^*\) and \(\sigma\)-strong\(^*\) topologies. If \(H\) is infinite-dimensional, it is not continuous for the strong or the \(\sigma\)-strong topology, not even on the unit ball.
+\item
+  If \(x_\alpha\to x\) and \(y_\alpha\to y\) strongly (resp. \(\sigma\)-strongly) and \(\sup_\alpha\|x_\alpha\|<\infty\), then \(x_\alpha y_\alpha\to xy\) strongly (resp. \(\sigma\)-strongly). If both nets are bounded and converge strongly\(^*\) (resp. \(\sigma\)-strongly\(^*\)), then \(x_\alpha y_\alpha\to xy\) strongly\(^*\) (resp. \(\sigma\)-strongly\(^*\)).
+\item
+  If \(H\) is infinite-dimensional, multiplication is not jointly continuous for the weak or the \(\sigma\)-weak topology, not even on the unit ball.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \(\|axb\xi\|\le\|a\|\,\|x(b\xi)\|\) and \(\sum_n\|axb\xi_n\|^2\le\|a\|^2\sum_n\|x(b\xi_n)\|^2\), where \((b\xi_n)\) is again square summable; \(\langle axb\xi_n,\eta_n\rangle=\langle x(b\xi_n),a^*\eta_n\rangle\); and \((axb)^*=b^*x^*a^*\) handles the starred seminorms. (b) \(\sum_n\langle x^*\xi_n,\eta_n\rangle=\overline{\sum_n\langle x\eta_n,\xi_n\rangle}\), and the starred seminorms are unchanged by \(x\mapsto x^*\). The counterexample is Example 8.4(b), which lies in the unit ball. (c) \[
+  \begin{gathered}
+  \|(x_\alpha y_\alpha-xy)\xi\|\\
+  \le\|x_\alpha\|\,\|(y_\alpha-y)\xi\|+\|(x_\alpha-x)y\xi\|,
+  \end{gathered}
+  \] and the same estimate holds in \(\ell^2(\mathbb N;H)\) for square-summable \((\xi_n)\), with \((y\xi_n)\) square summable. For the adjoints use \((x_\alpha y_\alpha)^*=y_\alpha^*x_\alpha^*\) and the bound on \(\|y_\alpha\|\). (d) Choose an orthonormal sequence in \(H\), let \(L\) be its closed span and \(p_L\) its projection. On \(L\cong\ell^2\) let \(S\delta_k=\delta_{k+1}\), and extend \(S\) by zero on \(L^\perp\). Then \(S^{*n}S^n=p_L\ne0\) for all \(n\geq1\), while both powers have norm at most one. In the following estimate use the coordinates of the \(L\)-components of \(\xi,\eta\). But \(S^n\to0\) and \(S^{*n}\to0\) weakly: \[
+  \begin{gathered}
+  |\langle S^n\xi,\eta\rangle|\\
+  =|\sum_k\xi_k\overline{\eta_{k+n}}|\\
+  \le\|\xi\|(\sum_{k>n}|\eta_k|^2)^{1/2}\to0,
+  \end{gathered}
+  \] and \(\langle S^{*n}\xi,\eta\rangle=\overline{\langle S^n\eta,\xi\rangle}\). By Lemma 8.5 the convergence is also \(\sigma\)-weak. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:976-982}
+\unituses{\ref{oa:operator-topology-square-summable-seminorms}, \ref{oa:strict-operator-topology-examples}, \ref{oa:bounded-set-operator-topology-identifications}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+
+\section{Operator topology examples}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is infinite-dimensional and (xi\_n) is orthonormal.\end{standing}
+\begin{example}[An infinite-rank normal functional separates sigma from plain topologies]\label{oa:sigma-operator-topologies-strictly-finer}
+Let \(H\) be infinite-dimensional, \((\xi_n)\) orthonormal, and \(\omega=\sum_n2^{-n}\omega_{\xi_n}\). Then \(\omega\) is normal, so it is \(\sigma\)-weakly continuous. It is not strongly\(^*\) continuous: otherwise, by Theorem 9.1(i), \(\omega=\sum_{k\le m}\omega_{\xi'_k,\eta'_k}\), and then \(t_\omega=\sum_{k\le m}\theta_{\xi'_k,\eta'_k}\) would have finite rank (Theorem 6.2(a)), whereas \(t_\omega=\sum_n2^{-n}\theta_{\xi_n,\xi_n}\) has infinite rank. Since each \(\sigma\)-topology is finer than its plain version (Proposition 8.3) and \(\omega\) is continuous for the \(\sigma\)-weak topology but not for the strong\(^*\) topology, no \(\sigma\)-topology equals its plain version: the \(\sigma\)-weak topology differs from the weak one, the \(\sigma\)-strong from the strong, and the \(\sigma\)-strong\(^*\) from the strong\(^*\).
+\end{example}
+\begin{proof}
+\textbf{Example 9.2} (the \(\sigma\)-topologies are strictly finer). Let \(H\) be infinite-dimensional, \((\xi_n)\) orthonormal, and \(\omega=\sum_n2^{-n}\omega_{\xi_n}\). Then \(\omega\) is normal, so it is \(\sigma\)-weakly continuous. It is not strongly\(^*\) continuous: otherwise, by Theorem 9.1(i), \(\omega=\sum_{k\le m}\omega_{\xi'_k,\eta'_k}\), and then \(t_\omega=\sum_{k\le m}\theta_{\xi'_k,\eta'_k}\) would have finite rank (Theorem 6.2(a)), whereas \(t_\omega=\sum_n2^{-n}\theta_{\xi_n,\xi_n}\) has infinite rank. Since each \(\sigma\)-topology is finer than its plain version (Proposition 8.3) and \(\omega\) is continuous for the \(\sigma\)-weak topology but not for the strong\(^*\) topology, no \(\sigma\)-topology equals its plain version: the \(\sigma\)-weak topology differs from the weak one, the \(\sigma\)-strong from the strong, and the \(\sigma\)-strong\(^*\) from the strong\(^*\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1026-1026}
+\unituses{\ref{oa:continuous-duals-of-operator-topologies}, \ref{oa:trace-predual-normal-functional-series}, \ref{oa:operator-topology-comparison}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. The strictness examples assume H infinite-dimensional and a countable orthonormal sequence. The final finite-dimensional observation is a separate case.\end{standing}
+\begin{example}[Rank-one examples distinguish operator topologies]\label{oa:strict-operator-topology-examples}
+Let \(H\) be infinite-dimensional and \((\xi_n)\) an orthonormal sequence.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \emph{Norm and \(\sigma\)-strong\(^*\).} The projections \(e_n=\theta_{\xi_n,\xi_n}\) tend to \(0\) \(\sigma\)-strongly\(^*\), although \(\|e_n\|=1\). Indeed \(p_\omega(e_n)^2=\omega(e_n)\), and \(\sum_n\omega(e_n)\le\omega(1)\) for \(\omega\in B(H)_*^+\) because \(e_1+\dots+e_m\le1\).
+\item
+  \emph{Starred and unstarred.} \(\theta_{\xi_1,\xi_n}\to0\) \(\sigma\)-strongly: for square-summable \((\zeta_k)\), \(\sum_k\|\theta_{\xi_1,\xi_n}\zeta_k\|^2=\sum_k|\langle\zeta_k,\xi_n\rangle|^2\to0\) by dominated convergence, since each term tends to \(0\) by Bessel's inequality and is at most \(\|\zeta_k\|^2\). But \(\theta_{\xi_1,\xi_n}^*=\theta_{\xi_n,\xi_1}\) and \(\|\theta_{\xi_n,\xi_1}\xi_1\|=1\), so the sequence does not tend to \(0\) strongly\(^*\). So the strong\(^*\) topology is finer than the strong one without being equal to it, and the same holds for the \(\sigma\)-strong\(^*\) and \(\sigma\)-strong topologies.
+\item
+  \emph{Strong type and weak type.} \(\theta_{\xi_n,\xi_1}\to0\) \(\sigma\)-weakly: for \(\omega\in B(H)_*\), (4.4) gives \(\omega(\theta_{\xi_n,\xi_1})=\operatorname{Tr}(\theta_{\xi_n,\xi_1}t_\omega)=\langle\xi_n,t_\omega^*\xi_1\rangle\to0\). But \(\|\theta_{\xi_n,\xi_1}\xi_1\|=1\), so there is no strong convergence to \(0\).
+\end{enumerate}
+
+Example 9.2 below shows that each \(\sigma\)-topology is strictly finer than its plain version. If \(H\) is finite-dimensional, all seven topologies coincide: for an orthonormal basis \(\varepsilon_1,\dots,\varepsilon_d\), \(x=\sum_{i,j}\langle x\varepsilon_j,\varepsilon_i\rangle\theta_{\varepsilon_i,\varepsilon_j}\), so \(\|x\|\le\sum_{i,j}|\langle x\varepsilon_j,\varepsilon_i\rangle|\), and the weak topology is already the norm topology.
+\end{example}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \emph{Norm and \(\sigma\)-strong\(^*\).} The projections \(e_n=\theta_{\xi_n,\xi_n}\) tend to \(0\) \(\sigma\)-strongly\(^*\), although \(\|e_n\|=1\). Indeed \(p_\omega(e_n)^2=\omega(e_n)\), and \(\sum_n\omega(e_n)\le\omega(1)\) for \(\omega\in B(H)_*^+\) because \(e_1+\dots+e_m\le1\).
+\item
+  \emph{Starred and unstarred.} \(\theta_{\xi_1,\xi_n}\to0\) \(\sigma\)-strongly: for square-summable \((\zeta_k)\), \(\sum_k\|\theta_{\xi_1,\xi_n}\zeta_k\|^2=\sum_k|\langle\zeta_k,\xi_n\rangle|^2\to0\) by dominated convergence, since each term tends to \(0\) by Bessel's inequality and is at most \(\|\zeta_k\|^2\). But \(\theta_{\xi_1,\xi_n}^*=\theta_{\xi_n,\xi_1}\) and \(\|\theta_{\xi_n,\xi_1}\xi_1\|=1\), so the sequence does not tend to \(0\) strongly\(^*\). So the strong\(^*\) topology is finer than the strong one without being equal to it, and the same holds for the \(\sigma\)-strong\(^*\) and \(\sigma\)-strong topologies.
+\item
+  \emph{Strong type and weak type.} \(\theta_{\xi_n,\xi_1}\to0\) \(\sigma\)-weakly: for \(\omega\in B(H)_*\), (4.4) gives \(\omega(\theta_{\xi_n,\xi_1})=\operatorname{Tr}(\theta_{\xi_n,\xi_1}t_\omega)=\langle\xi_n,t_\omega^*\xi_1\rangle\to0\). But \(\|\theta_{\xi_n,\xi_1}\xi_1\|=1\), so there is no strong convergence to \(0\).
+\end{enumerate}
+
+Example 9.2 below shows that each \(\sigma\)-topology is strictly finer than its plain version. If \(H\) is finite-dimensional, all seven topologies coincide: for an orthonormal basis \(\varepsilon_1,\dots,\varepsilon_d\), \(x=\sum_{i,j}\langle x\varepsilon_j,\varepsilon_i\rangle\theta_{\varepsilon_i,\varepsilon_j}\), so \(\|x\|\le\sum_{i,j}|\langle x\varepsilon_j,\varepsilon_i\rangle|\), and the weak topology is already the norm topology.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:953-961}
+\unituses{\ref{oa:positive-hermitian-normal-functionals}, \ref{oa:operator-topology-square-summable-seminorms}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \texttt{harmonic-analysis-on-locally-compact-groups/measure-and-hilbert-space-tools\#4}, \ref{oa:sigma-operator-topologies-strictly-finer}, \ref{oa:rank-one-operators-and-vector-functionals}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. All x\_alpha and x are bounded normal operators, and x\_alpha converges strongly to x.\end{standing}
+\begin{exercise}[The adjoint is strongly continuous on normal operators]\label{oa:adjoint-continuity-on-normal-operators}
+Show that the adjoint is strongly continuous on the set of normal operators: if \(x_\alpha\) and \(x\) are normal and \(x_\alpha\to x\) strongly, then \(x_\alpha^*\to x^*\) strongly. Compare with Proposition 8.6(b).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} For a normal operator \(y\), \(\|y^*\xi\|^2=\langle yy^*\xi,\xi\rangle=\langle y^*y\xi,\xi\rangle=\|y\xi\|^2\). Hence
+\[
+\begin{gathered}
+\|(x_\alpha^*-x^*)\xi\|^2\\
+=\|x_\alpha\xi\|^2-2\operatorname{Re}\langle x_\alpha^*\xi,x^*\xi\rangle+\|x^*\xi\|^2\\
+=\|x_\alpha\xi\|^2-2\operatorname{Re}\langle\xi,x_\alpha x^*\xi\rangle+\|x\xi\|^2 .
+\end{gathered}
+\]
+As \(x_\alpha\to x\) strongly, \(\|x_\alpha\xi\|\to\|x\xi\|\) and \(x_\alpha x^*\xi\to xx^*\xi\). So the right side tends to \(2\|x\xi\|^2-2\langle\xi,xx^*\xi\rangle=2\|x\xi\|^2-2\|x^*\xi\|^2=0\). The operators \(\theta_{\xi_1,\xi_n}\) of Example 8.4(b) are not normal, so there is no contradiction.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1566-1566}
+\unituses{\ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. S is the unilateral shift on countably infinite ell-two. The approximants are unitary operators on that same space.\end{standing}
+\begin{exercise}[The unilateral shift is a strong limit of unitaries but stays norm distance at least one away]\label{oa:unilateral-shift-strong-unitary-approximation}
+Let \(S\) be the unilateral shift on \(\ell^2\). Show that \(S\) is a strong limit of unitary operators, so that the unitary group is not strongly closed, but that \(\|S-u\|\ge1\) for every unitary \(u\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Let \(u_n\) be the unitary with \(u_n\delta_j=\delta_{j+1}\) for \(j\le n\), \(u_n\delta_{n+1}=\delta_1\), and \(u_n\delta_j=\delta_j\) for \(j>n+1\). For a finitely supported \(\xi\), \(u_n\xi=S\xi\) as soon as \(n\) exceeds its support. Since all these operators have norm one and finitely supported vectors are dense, \(u_n\to S\) strongly. For a unitary \(u\), \(\|S-u\|=\|u^*S-1\|\). The operator \(u^*S\) is an isometry whose range \(u^*(S\ell^2)\) is a proper subspace, so it is not invertible and \(0\) lies in its spectrum. Then \(-1\) lies in the spectrum of \(u^*S-1\), and the norm of an operator is at least its spectral radius (lesson Banach algebras, spectrum, holomorphic functional calculus and Gelfand theory). So \(\|S-u\|\ge1\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1599-1599}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}}\end{unitnotes}
+
+\section{Reductions and commutants}
+\begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
+\begin{lemma}[Commutants and weak closedness of von Neumann algebra reductions]\label{oa:commutants-of-reduced-von-neumann-algebras}
+Let \(\mathcal N\) be a von Neumann algebra on \(H\), \(e\) a projection, and \(\mathcal N_e=\{exe|_{eH}:\ x\in\mathcal N\}\subseteq B(eH)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(e\in\mathcal N'\), then \((\mathcal N_e)'=(\mathcal N')_e\), and \(x\mapsto x|_{eH}\) is a \(*\)-homomorphism of \(\mathcal N\) onto \(\mathcal N_e\).
+\item
+  If \(e\in\mathcal N\), then \((\mathcal N_e)'=(\mathcal N')_e\).
+\item
+  In both cases \(\mathcal N_e\) is a von Neumann algebra on \(eH\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  Here \(exe=xe\), so \(x\mapsto x|_{eH}\) is a \(*\)-homomorphism. If \(y\in\mathcal N'\), then \(eye|_{eH}\) commutes with every \(xe|_{eH}\). Conversely, let \(T\in B(eH)\) commute with \(\mathcal N_e\), and let \(\tilde T=Te\) (zero on \((1-e)H\)). Each \(x\in\mathcal N\) leaves \(eH\) and \((1-e)H\) invariant, so \(\tilde T\in\mathcal N'\) and \(T=e\tilde Te|_{eH}\).
+\item
+  The inclusion ``\(\supseteq\)'' is direct. Let \(T\in B(eH)\) commute with every \(exe|_{eH}\). For \(x_1,\dots,x_n\in\mathcal N\) and \(\eta_1,\dots,\eta_n\in eH\), the matrix \(X=[ex_j^*x_ie]_{j,i}\) acts on \((eH)^n\) and is positive, since \(\langle X\vec\eta,\vec\eta\rangle=\|\sum_ix_i\eta_i\|^2\). The operator \(T^{(n)}=T\oplus\dots\oplus T\) commutes with \(X\), hence with \(X^{1/2}\). So
+  \[
+  \begin{gathered}
+  \Bigl\|\sum_ix_iT\eta_i\Bigr\|^2\\
+  =\langle T^{(n)*}T^{(n)}X\vec\eta,\vec\eta\rangle\\
+  =\|T^{(n)}X^{1/2}\vec\eta\|^2\\
+  \leq\|T\|^2\Bigl\|\sum_ix_i\eta_i\Bigr\|^2 .
+  \end{gathered}
+  \]
+  So \(y(\sum_ix_i\eta_i)=\sum_ix_iT\eta_i\) defines a bounded operator on the closed span \([\mathcal NeH]\); extend it by \(0\) on the orthogonal complement. For \(z\in\mathcal N\) the formula gives \(yz=zy\) on \([\mathcal NeH]\); the complement is \(\mathcal N\)-invariant and \(y\) vanishes there. So \(y\) commutes with \(\mathcal N\). For \(\eta\in eH\), \(y\eta=y(e\eta)=eT\eta=T\eta\). So \(T=eye|_{eH}\) with \(y\in\mathcal N'\).
+\item
+  If \(e\in\mathcal N'\), apply (2) to the von Neumann algebra \(\mathcal N'\), which contains \(e\): \(((\mathcal N')_e)'=(\mathcal N'')_e=\mathcal N_e\). If \(e\in\mathcal N\), apply (1) to \(\mathcal N'\) in the same way. So \(\mathcal N_e\) is a commutant. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:702-706}
+\unituses{\texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#41}, \texttt{foundations-of-von-neumann-algebras/the-double-commutant-theorem\#18}}\end{unitnotes}
+
+\section{Ultraweak topology}
+\begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
+\begin{lemma}[Bounded weak–ultraweak agreement and separate multiplication continuity]\label{oa:bounded-weak-ultraweak-agreement-and-multiplication}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  On a norm-bounded set, the weak and \(\sigma\)-weak topologies agree. Multiplication by a fixed operator on either side is continuous for the \(\sigma\)-weak topology. Multiplication by a fixed \(g\in L^\infty(\mu)\) is continuous for \(\sigma(L^\infty,L^1)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  A \(\sigma\)-weak test is \(T\mapsto\sum_n\langle T\eta_n,\zeta_n\rangle\), with the two vector sequences square summable. On a ball of radius \(M\), its tail is bounded uniformly by \(M\sum_{n>N}\|\eta_n\|\|\zeta_n\|\), which tends to zero by Cauchy--Schwarz. It is a uniform limit there of weakly continuous finite sums, proving the topology equality. For fixed \(a,b\), the test after \(T\mapsto aTb\) has vectors \(b\eta_n,a^*\zeta_n\), again square summable; this proves continuity. Finally, \(\int (gf)u\,d\mu=\int f(gu)\,d\mu\), with \(gu\in L^1\), proves the last assertion. These are also the bounded-net and multiplication arguments of Lemma 1.2 of the double-commutant lesson. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:519-519}
+\unituses{\ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
+\section{Weak and strong operator topologies}
+\begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
+\begin{lemma}[Weak operator compactness of bounded weakly closed sets]\label{oa:weak-operator-compactness-of-bounded-closed-sets}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The closed unit ball of \(B(H)\) is compact in the weak operator topology. Consequently every bounded weakly closed set of operators is weakly compact.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Map an operator of norm at most one to all its coefficients \(\langle T\eta,\zeta\rangle\), in the product of the closed discs of radii \(\|\eta\|\|\zeta\|\), indexed by \((\eta,\zeta)\in H^2\). The product is compact by Tychonoff's theorem. Its points belonging to the image are exactly the coefficient arrays that are linear in \(\eta\) and conjugate-linear in \(\zeta\). These identities are closed conditions. Every such array is a bounded sesquilinear form, with bound one supplied by the discs, and is therefore the coefficient array of an operator of norm at most one by Hilbert representation for bounded forms, Theorem 3.1. The coefficient map is injective, and the weak operator topology is precisely the topology it induces from the product. Its closed image is compact. A bounded weakly closed set lies in a scalar multiple of this compact ball and is closed there.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:517-517}
+\unituses{\ref{oa:tychonoff-product-compactness}, \ref{oa:bounded-sesquilinear-form-representation}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
+\begin{lemma}[Weak and strong operator duals and closures of convex sets]\label{oa:operator-weak-and-strong-duals-and-convex-closures}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  The weakly continuous and strongly continuous linear functionals on \(B(H)\) are exactly the finite sums of vector functionals. Every convex set has the same weak and strong closures.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  By the duality theorem for weak topologies, Theorem 1.2, the weakly continuous linear functionals are the finite sums of vector functionals. They are strongly continuous by Cauchy--Schwarz. Conversely, strong continuity of a linear functional \(F\) gives finitely many vectors \(\eta_1,\dots,\eta_n\) and \(C>0\) with \(|F(T)|\leq C\max_i\|T\eta_i\|\): use a basic neighbourhood on which \(|F|<1\) and scale \(T\); when all \(T\eta_i=0\), scaling forces \(F(T)=0\). Thus \(F\) factors as a bounded linear functional on the subspace of \(H^n\) consisting of \(R(T)=(T\eta_i)_i\). Its bound for the Hilbert product norm follows from \(\max_i\|T\eta_i\|\leq\|R(T)\|\). Extend it to \(H^n\) by Hahn--Banach, and apply the Riesz--Fréchet theorem, Theorem 2.3, to obtain vectors \(\zeta_i\) with
+  \[
+  F(T)=\sum_{i=1}^n\langle T\eta_i,\zeta_i\rangle .
+  \]
+  The real continuous linear functionals are the real parts of these: for a real-linear \(G\), use the complex-linear functional \(F(T)=G(T)-iG(iT)\). Hence the two locally convex topologies also have the same real continuous functionals. Theorem 4.2 on closures of convex sets, whose proof separates a point from a closed convex set, gives the closure equality.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:518-518}
+\unituses{\ref{oa:continuous-dual-of-a-weak-topology}, \ref{oa:hahn-banach-norm-duality-consequences}, \ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:compatible-locally-convex-topologies-convex-closures}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. G is an arbitrary abstract group acting by star automorphisms; no topological continuity or amenability is assumed. phi is an invariant state when its GNS objects are used; the complete invariant state space can be empty.\end{standing}
+\begin{lemma}[Compact convex operator orbit closures]\label{oa:compact-convex-operator-orbit-closures}
+For \(\varphi\in\mathfrak S^G\) and \(a\in A\) let \(C_a\) be the weak operator closure of \(\pi_\varphi(K_G(a))\). It is convex and bounded, hence weakly compact, and it equals the strong closure, because a convex set of operators has the same weak and strong closures. Also \(C_a\subseteq\pi_\varphi(A)''\). We use three conditions.
+\end{lemma}
+\begin{proof}
+For \(\varphi\in\mathfrak S^G\) and \(a\in A\) let \(C_a\) be the weak operator closure of \(\pi_\varphi(K_G(a))\). It is convex and bounded, hence weakly compact, and it equals the strong closure, because a convex set of operators has the same weak and strong closures. Also \(C_a\subseteq\pi_\varphi(A)''\). We use three conditions.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1293-1293}
+\unituses{\ref{oa:weak-operator-compactness-of-bounded-closed-sets}, \ref{oa:operator-weak-and-strong-duals-and-convex-closures}, \texttt{foundations-of-von-neumann-algebras/the-double-commutant-theorem\#18}}\end{unitnotes}

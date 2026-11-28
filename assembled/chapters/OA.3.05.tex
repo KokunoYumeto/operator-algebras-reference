@@ -1,0 +1,854 @@
+% OA OA.3.05: Abelian von Neumann algebras, multiplicity, direct integrals, central decomposition. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Abelian von Neumann algebras, multiplicity, direct integrals, central decomposition}
+\chaptermark{Abelian von Neumann algebras}
+\label{oa:OA.3.05}
+\begin{chapterintro}
+The reviewed fragments describe concrete multiplication and atomic abelian algebras encountered in spectral examples. They give working models for commutants and diagonal actions. General multiplicity, direct integrals and central decomposition remain later-part work.
+\end{chapterintro}
+
+\section{Multiplication operators and their commutants}
+\begin{standing}(Z,Sigma,nu) is a sigma-finite measure space. Lp spaces and multiplication functions are taken modulo almost-everywhere equality. The inner product on L² is integral xi times conjugate eta.\end{standing}
+\begin{theorem}[Multiplication operators form a maximal abelian algebra]\label{oa:multiplication-algebra-maximal-abelian}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(f\mapsto m_f\) is an isometric unital \(*\)-homomorphism from \(L^\infty(\nu)\) into \(B(L^2(\nu))\).
+\item
+  An operator \(T\in B(L^2(\nu))\) commutes with every \(m_f\) if and only if \(T=m_g\) for some \(g\in L^\infty(\nu)\). So the algebra \(\{m_f:f\in L^\infty(\nu)\}\) equals its own commutant: it is \emph{maximal abelian}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  \(\|f\xi\|_2\le\|f\|_\infty\|\xi\|_2\), and \(\langle f\xi,\eta\rangle=\langle\xi,\bar f\eta\rangle\). For \(\varepsilon>0\), the set \(\{|f|>\|f\|_\infty-\varepsilon\}\) has positive measure. Since \(\nu\) is \(\sigma\)-finite, it contains a set \(E\) with \(0<\nu(E)<\infty\). Then \(\|f1_E\|_2\ge(\|f\|_\infty-\varepsilon)\|1_E\|_2\). So \(\|m_f\|=\|f\|_\infty\).
+\item
+  \emph{Reduction to a finite measure.} Write \(Z\) as a disjoint union of sets \(Z_n\in\Sigma\) of finite measure. Let \(w=\sum_n2^{-n}(1+\nu(Z_n))^{-1}1_{Z_n}\). Then \(w>0\) everywhere, and \(\lambda=w\,\nu\) is a finite measure with the same null sets as \(\nu\).
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  So \(L^\infty(\lambda)=L^\infty(\nu)\).
+\item
+  \(V\xi=w^{-1/2}\xi\) is a unitary from \(L^2(\nu)\) onto \(L^2(\lambda)\), with inverse \(\xi\mapsto w^{1/2}\xi\).
+\item
+  \(Vm_fV^{-1}=m_f\).
+\end{itemize}
+
+So we may assume \(\nu(Z)<\infty\). Then \(1\in L^2(\nu)\), and \(L^\infty(\nu)\subseteq L^2(\nu)\).
+
+\emph{The function \(g\).} Let \(T\) commute with every \(m_f\), and put \(g=T1\in L^2(\nu)\). For \(f\in L^\infty(\nu)\),
+\[
+Tf=Tm_f1=m_fT1=fg .
+\]
+- \emph{\(g\) is essentially bounded.} For \(c>\|T\|\) let \(E=\{|g|>c\}\). Then \(c^2\nu(E)\le\|1_Eg\|_2^2=\|T1_E\|_2^2\le\|T\|^2\nu(E)\), so \(\nu(E)=0\). Hence \(\|g\|_\infty\le\|T\|\).
+- \emph{\(T=m_g\).} The two operators agree on \(L^\infty(\nu)\), which contains the simple functions. These are dense in \(L^2(\nu)\) Theorem 3.2 of the measure-tools lesson.
+
+The converse holds because the algebra is commutative. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:337-339}
+\unituses{\ref{oa:holder-minkowski-arbitrary-measures}, \ref{oa:lp-complete-simple-finite-measure-support}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:337-339; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:337-339}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group. μ is a nonzero left Haar measure on G in the stipulated Radon convention. Radon means a Borel measure finite on compact sets, outer regular on every Borel set, and inner regular on open sets; inner regularity on arbitrary Borel sets is not assumed. G0 is a fixed open σ-compact subgroup, necessarily closed; Y contains one representative of each left coset C\_y=yG0. No global σ-finiteness, second countability or countability of Y is assumed. L∞ uses locally Borel functions, a common bound outside a locally null set, and equality modulo locally null differences as in Definition13.2. For 1≤p<∞, Lp(μ) uses Borel representatives modulo μ-null equality. Sigma-finite support means the nonzero set, not closed topological support. L2 is complex with inner product linear in the first variable.\end{standing}
+\begin{theorem}[The local multiplication algebra of an arbitrary Haar space]\label{oa:haar-local-multiplication-maximal-abelian-algebra}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  The map \(f\mapsto m_f\), \(m_f\xi=f\xi\), is an isometric \(*\)-isomorphism of \(L^\infty(G)\) onto a von Neumann algebra on \(L^2(G)\) that is maximal abelian.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  By (2), \(m_f\) is bounded with \(\|m_f\|\leq\|f\|_\infty\). If \(c<\|f\|_\infty\), the set \(\{|f|>c\}\) is not locally null, so for some Borel \(F\) of finite measure the set \(D=\{|f|>c\}\cap F\) has \(\mu(D)>0\); then \(\|m_f1_D\|_2^2\geq c^2\mu(D)=c^2\|1_D\|_2^2\). So \(m\) is isometric. Clearly \(m_{fg}=m_fm_g\) and \(m_{\bar f}=m_f^*\). Let \(T\) commute with every \(m_f\). Then \(T\) commutes with the projections \(P_y=m_{1_{yG_0}}\), so it maps each \(H_y=P_yL^2(G)\cong L^2(yG_0,\mu)\) into itself. On \(H_y\) it commutes with multiplication by every bounded Borel function on \(yG_0\) (extended by \(0\), such a function lies in \(L^\infty(G)\)). On a \(\sigma\)-finite measure space the multiplication operators form a maximal abelian algebra (Hilbert spaces and compact operators, Theorem 9.1). Applied to the \(\sigma\)-finite measure space \(yG_0\), this shows that \(T|_{H_y}\) is multiplication by a bounded Borel function \(f_y\) on \(yG_0\), which we may take with \(|f_y|\leq\|T\|\) by the norm formula just proved. Let \(f=f_y\) on \(yG_0\); then \(f\in L^\infty(G)\). A vector \(\xi\in L^2(G)\) lives on countably many cosets (Proposition 3.1(4) and Proposition 13.1(3)), so \(\xi=\sum_jP_{y_j}\xi\) and \(T\xi=\sum_jf_{y_j}P_{y_j}\xi=f\xi\). So \(T=m_f\). Thus \(m(L^\infty)'\subseteq m(L^\infty)\), and the reverse inclusion holds because \(m(L^\infty)\) is abelian. Hence \(m(L^\infty)'=m(L^\infty)\), which is maximal abelian, and \(m(L^\infty)''=m(L^\infty)\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:680-680}
+\unituses{\ref{oa:haar-local-multipliers-and-l1-duality}, \ref{oa:haar-cosets-and-sigma-finiteness}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:multiplication-algebra-maximal-abelian}, \ref{oa:commutant-basic-operator-topologies}}\end{unitnotes}
+
+\section{Abelian compressions and cyclicity}
+\begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
+\begin{lemma}[The commutant of an abelian cyclic algebra is commutative]\label{oa:commutant-of-an-abelian-cyclic-algebra}
+Let \(\mathfrak A\subseteq B(H)\) be a commutative \(*\)-algebra (not necessarily closed) with a cyclic vector \(\xi\). Then \(\mathfrak A'\) is commutative and \(\mathfrak A'=\mathfrak A''\). If \(\mathfrak A\) is a von Neumann algebra, then \(\mathfrak A'=\mathfrak A\): it is maximal abelian.
+\end{lemma}
+\begin{proof}
+For \(a\in\mathfrak A\), \(\|a^*\xi\|^2=\langle aa^*\xi,\xi\rangle=\langle a^*a\xi,\xi\rangle=\|a\xi\|^2\). So \(J(a\xi)=a^*\xi\) is a well-defined conjugate-linear isometry on \(\mathfrak A\xi\). It extends to a conjugate-linear isometry \(J\) of \(H\) onto \(H\) with \(J^2=1\), and \(\langle J\eta,J\zeta\rangle=\langle\zeta,\eta\rangle\). For \(c,b\in\mathfrak A\), \(Jc^*(b\xi)=b^*c\xi=cb^*\xi=cJ(b\xi)\), so \(Jc^*=cJ\). Let \(T\in\mathfrak A'\). Then \(JTJ(b\xi)=J(b^*T\xi)=bJT\xi\) and \(T^*(b\xi)=bT^*\xi\). Moreover \(JT\xi=T^*\xi\), since for \(c\in\mathfrak A\)
+\[
+\begin{gathered}
+\langle JT\xi,c\xi\rangle\\
+=\langle JT\xi,J(c^*\xi)\rangle\\
+=\langle c^*\xi,T\xi\rangle\\
+=\langle c^*T^*\xi,\xi\rangle\\
+=\langle T^*\xi,c\xi\rangle .
+\end{gathered}
+\]
+So \(JTJ=T^*\) on a dense set, hence everywhere. For \(S,T\in\mathfrak A'\): \[
+\begin{gathered}
+T^*S^*\\
+=(ST)^*\\
+=J(ST)J\\
+=(JSJ)(JTJ)\\
+=S^*T^*
+\end{gathered}
+\], and \(\mathfrak A'\) is commutative. Then \(\mathfrak A'\subseteq\mathfrak A''\); and \(\mathfrak A\subseteq\mathfrak A'\) gives \(\mathfrak A''\subseteq\mathfrak A'\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:680-680}
+\unituses{\ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
+\begin{lemma}[Commuting compressions and abelian subalgebras of a cyclic commutant]\label{oa:commuting-compressions-and-abelian-subalgebras}
+Let \(\mathcal M\) be a unital \(*\)-algebra of operators on \(H\) with a cyclic vector \(\xi_0\).
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \tightlist
+  \item
+    If \(\mathcal A\subseteq\mathcal M'\) is a commutative \(*\)-algebra and \(e\) is the projection onto \([\mathcal A\xi_0]\), then \(e\mathcal Me\) is commutative, that is, \(e\mathcal Me\subseteq(e\mathcal Me)'\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    If \(e\) is a projection with \(e\xi_0=\xi_0\) and \(e\mathcal Me\) is commutative, then \(\mathcal A=\mathcal M'\cap\{e\}'\) is a commutative von Neumann algebra, \(e\) is the projection onto \([\mathcal A\xi_0]\), and \(x\mapsto x|_{eH}\) is a \(*\)-isomorphism of \(\mathcal A\) onto the maximal abelian algebra \((e\mathcal Me|_{eH})'\) of \(eH\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    The maps \(\mathcal A\mapsto[\mathcal A\xi_0]\) and \(e\mapsto\mathcal M'\cap\{e\}'\) are inverse bijections. One side is the set of commutative von Neumann algebras contained in \(\mathcal M'\); the other is the set of projections \(e\) with \(e\xi_0=\xi_0\) and \(e\mathcal Me\) commutative.
+  \end{enumerate}
+\end{itemize}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(e\in\mathcal A'\), because \([\mathcal A\xi_0]\) is invariant under the self-adjoint set \(\mathcal A\). The restrictions \(\mathcal A_e=\{a|_{eH}\}\) form a commutative \(*\)-algebra on \(eH\) with cyclic vector \(e\xi_0\): since \(a(1-e)\xi_0=(1-e)a\xi_0=0\), we have \(a\xi_0=ae\xi_0\), so \(\mathcal A_e(e\xi_0)=\mathcal A\xi_0\) is dense in \(eH\). (If \(1\in\mathcal A\), then \(e\xi_0=\xi_0\).) By Lemma 12.1, \((\mathcal A_e)'\) is commutative. For \(x\in\mathcal M\) and \(a\in\mathcal A\), \((exe)(ae)=exae=eaxe=(ae)(exe)\). So \(e\mathcal Me|_{eH}\subseteq(\mathcal A_e)'\), which is commutative; and \(e\mathcal Me\) vanishes on \((1-e)H\).
+\item
+  Let \(S=\{exe|_{eH}:\ x\in\mathcal M\}\), a commuting self-adjoint set that contains \(1_{eH}\). The vector \(\xi_0\) is cyclic for \(S\) in \(eH\), because \(e\mathcal M\xi_0\) is dense in \(eH\) and \(exe\xi_0=ex\xi_0\). By Lemma 12.1, applied to the algebra generated by \(S\), \(S'\) is commutative and \(S'=S''\); so \(S'\) is maximal abelian on \(eH\). The set \(\mathcal A\) is the commutant of \(\mathcal M\cup\{e\}\), a von Neumann algebra. Restriction \(r(x)=x|_{eH}\) is a \(*\)-homomorphism of \(\mathcal A\) into \(S'\). It is one-to-one: \(r(x)=0\) gives \(x\xi_0=0\), and \(\xi_0\) is separating for \(\mathcal M'\). It is onto \(S'\): let \(y\in S'\). For \(m\in\mathcal M\), the positive operator \(s=em^*me|_{eH}\) lies in \(S\), so \(y^*y\) commutes with \(s\) and with \(s^{1/2}\); also \(y\xi_0\in eH\). Hence
+  \[
+  \begin{gathered}
+  \|my\xi_0\|^2\\
+  =\langle em^*me\,y\xi_0,y\xi_0\rangle\\
+  =\langle y^*y\,(em^*me)\xi_0,\xi_0\rangle\\
+  \leq\|y\|^2\langle em^*me\xi_0,\xi_0\rangle\\
+  =\|y\|^2\|m\xi_0\|^2 .
+  \end{gathered}
+  \]
+  So \(x_y(m\xi_0)=my\xi_0\) defines a bounded operator on \(H\), and \(x_y\in\mathcal M'\). Also \(x_{y^*}=x_y^*\): both sides of \(\langle x_ym\xi_0,m'\xi_0\rangle=\langle m\xi_0,x_{y^*}m'\xi_0\rangle\) equal \(\langle y\,(em'^*me)\xi_0,\xi_0\rangle\). For \(m_1,m_2\in\mathcal M\),
+  \[
+  \begin{gathered}
+  \langle x_ym_1\xi_0,em_2\xi_0\rangle\\
+  =\langle(em_2^*e)(em_1e)\,y\xi_0,\xi_0\rangle\\
+  =\langle y\,em_1\xi_0,em_2\xi_0\rangle ,
+  \end{gathered}
+  \]
+  because \(y\) commutes with the elements \(em_ie|_{eH}\) of \(S\). So \(ex_y=ye\) as operators on \(H\). Applying this to \(y^*\) and taking adjoints gives \(x_ye=ey\), where \(ey\) means \(y\) on \(eH\) and \(0\) on \((1-e)H\). So \(x_y\) commutes with \(e\), lies in \(\mathcal A\), and \(r(x_y)=y\). Finally \([\mathcal A\xi_0]=[S'\xi_0]\supseteq[S\xi_0]=eH\), and \(\mathcal A\xi_0=\mathcal Ae\xi_0\subseteq eH\).
+\item
+  By (a) and (b) both maps land in the right sets, and \(e\mapsto\mathcal M'\cap\{e\}'\mapsto e\) is the identity by (b). Let \(\mathcal A\subseteq\mathcal M'\) be an abelian von Neumann algebra and \(e=[\mathcal A\xi_0]\). Clearly \(\mathcal A\subseteq\mathcal B=\mathcal M'\cap\{e\}'\), and \(\mathcal B\) is abelian by (b). By Lemma 12.2(1) and (3), \(\mathcal A_e\) is a von Neumann algebra on \(eH\), and it has the cyclic vector \(\xi_0\), so it is maximal abelian (Lemma 12.1). For \(x\in\mathcal B\), \(x|_{eH}\) commutes with \(\mathcal A_e\), so \(x|_{eH}=a|_{eH}\) for some \(a\in\mathcal A\), and \(x=a\) because restriction is one-to-one on \(\mathcal B\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:723-727}
+\unituses{\ref{oa:commutant-of-an-abelian-cyclic-algebra}, \ref{oa:commutants-of-reduced-von-neumann-algebras}, \texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#41}, \texttt{foundations-of-von-neumann-algebras/the-double-commutant-theorem\#47}}\end{unitnotes}
+
+\section{Atomic abelian algebras}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. The diagonal algebra is relative to a fixed orthonormal basis indexed by any set I. Coordinatewise convergence is asserted on its operator-norm unit ball.\end{standing}
+\begin{exercise}[The diagonal algebra has ell-one predual and coordinatewise bounded convergence]\label{oa:diagonal-algebra-predual}
+Let \((\varepsilon_i)_{i\in I}\) be an orthonormal basis and \(\mathcal D=\{d_\lambda:\lambda\in\ell^\infty(I)\}\) (Example 2.2). Show that \(\mathcal D\) is \(\sigma\)-weakly closed, that \(\omega\mapsto(\omega(d_{\delta_i}))_i\) is an isometric isomorphism of \(\mathcal D_*\) onto \(\ell^1(I)\), and that on the unit ball of \(\mathcal D\) the \(\sigma\)-weak topology is the topology of coordinatewise convergence of \(\lambda\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} An operator \(x\) lies in \(\mathcal D\) exactly when \(\langle x\varepsilon_i,\varepsilon_j\rangle=0\) for all \(i\ne j\): then \(x\varepsilon_i=\langle x\varepsilon_i,\varepsilon_i\rangle\varepsilon_i\) and \(x=d_\lambda\) with \(\lambda_i=\langle x\varepsilon_i,\varepsilon_i\rangle\), \(|\lambda_i|\le\|x\|\). So \(\mathcal D\) is the intersection of the kernels of the \(\sigma\)-weakly continuous functionals \(\omega_{\varepsilon_i,\varepsilon_j}\), \(i\ne j\). For \(\omega\in B(H)_*\) with \(t=t_\omega\), computing the trace in the basis \((\varepsilon_i)\) gives \(\omega(d_\lambda)=\operatorname{Tr}(d_\lambda t)=\sum_i\lambda_i\alpha_i\) with \(\alpha_i=\langle t\varepsilon_i,\varepsilon_i\rangle=\omega(d_{\delta_i})\), and \(\sum_i|\alpha_i|\le\|t\|_1\) by Theorem 4.6. Since \(\|d_\lambda\|=\|\lambda\|_\infty\), the norm of \(\omega|_{\mathcal D}\) is the norm of the functional \(\lambda\mapsto\sum_i\lambda_i\alpha_i\) on \(\ell^\infty(I)\). This is \(\|\alpha\|_1\): it is at most \(\|\alpha\|_1\), and its restriction to \(c_0(I)\) already has norm \(\|\alpha\|_1\) by Example 5.1(a). Every \(\alpha\in\ell^1(I)\) arises, from \(t=d_\alpha\). By Theorem 9.4(a) the elements of \(\mathcal D_*\) are the restrictions \(\omega|_{\mathcal D}\), so \(\omega|_{\mathcal D}\mapsto\alpha\) is an isometric isomorphism onto \(\ell^1(I)\). On the unit ball, \(\sigma\)-weak convergence \(d_{\lambda^\beta}\to d_\lambda\) means \(\sum_i\lambda^\beta_i\alpha_i\to\sum_i\lambda_i\alpha_i\) for all \(\alpha\in\ell^1(I)\); for a bounded net this holds as soon as it holds for \(\alpha\in c_{00}(I)\), which is dense, that is, for coordinatewise convergence.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1595-1595}
+\unituses{\ref{oa:arbitrary-index-diagonal-operators}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:arbitrary-index-sequence-dualities}, \ref{oa:preduals-of-ultraweakly-closed-subspaces}, \ref{oa:trace-class-singular-value-characterization}}\end{unitnotes}
+
+\section{Central decomposition}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{definition}[Central measures and factorial states]\label{oa:central-measure-and-factorial-state}
+The \emph{central measure} of \(\varphi\in\mathfrak S\) is the orthogonal \(\mu\in M_\varphi(\mathfrak S)\) with \(\mathcal C_\mu=\mathcal Z_\varphi=\pi_\varphi(A)''\cap\pi_\varphi(A)'\); it exists and is unique by Theorem 13.1. A state \(\varphi\) is \emph{factorial} (or primary) if \(\pi_\varphi(A)''\) is a factor. We write \(\operatorname{Fac}(A)\) for the set of factorial states. Pure states are factorial, since \(\pi_\varphi(A)'=\mathbb C1\) (Proposition 8.1(4)).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1067-1067}
+\unituses{\ref{oa:orthogonal-measure-abelian-commutant-correspondence}}\end{unitnotes}
+\begin{standing}Two unital C-star subalgebras commute and generate the ambient unital C-star algebra. The given state is factorial.\end{standing}
+\begin{lemma}[Restriction of factorial states to commuting generating algebras]\label{oa:restriction-of-a-factorial-state-to-a-commuting-generator}
+Let \(C\) be a C\(^*\)-algebra with unit, and let \(A_1,A_2\subseteq C\) be C\(^*\)-subalgebras that contain the unit of \(C\), commute with each other, and together generate \(C\). If \(\rho\) is a factorial state of \(C\), then \(\rho|_{A_1}\) is a factorial state of \(A_1\).
+\end{lemma}
+\begin{proof}
+Let \(\pi=\pi_\rho\) on \(H\), with cyclic vector \(\xi\), and \(\mathcal M=\pi(C)''\), a factor. Let \(\mathcal Z_1=\pi(A_1)''\cap\pi(A_1)'\). Since \(\pi(A_2)\subseteq\pi(A_1)'\), we have \(\pi(A_1)''\subseteq\pi(A_2)'\). So \(\mathcal Z_1\) commutes with \(\pi(A_1)\) and \(\pi(A_2)\), hence with \(\pi(C)\), and \(\mathcal Z_1\subseteq\mathcal M'\cap\mathcal M=\mathbb C1\). Thus \(\pi(A_1)''\) is a factor, and so is \(\mathcal N=\pi(A_1)'\), which has the same centre. Let \(e\in\mathcal N\) be the projection onto \([\pi(A_1)\xi]\). By the uniqueness of the GNS construction, the GNS representation of \(\psi=\rho|_{A_1}\) is \(a\mapsto\pi(a)|_{eH}\). Restriction to \(eH\) is weakly continuous, so \(\{\pi(a)|_{eH}:\ a\in A_1\}\) and \((\pi(A_1)'')_e\) have the same commutant. By Lemma 12.2(1), applied to the von Neumann algebra \(\pi(A_1)''\), whose commutant \(\mathcal N\) contains \(e\), this commutant is \(\mathcal N_e\). By Lemma 20.2, \(\mathcal N_e\) is a factor. So \(\pi_\psi(A_1)'\), and with it \(\pi_\psi(A_1)''\), is a factor. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1073-1073}
+\unituses{\ref{oa:commutants-of-reduced-von-neumann-algebras}, \ref{oa:nonzero-corners-of-a-factor-are-factors}, \texttt{foundations-of-von-neumann-algebras/representations-and-positive-functionals-the-gns-construction-and-the-gelfand-naimark\#25}, \texttt{foundations-of-von-neumann-algebras/the-double-commutant-theorem\#18}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{theorem}[Central measures are Baire-pseudosupported on factorial states]\label{oa:central-measure-is-pseudosupported-on-factorial-states}
+The central measure \(\mu\) of \(\varphi\in\mathfrak S\) satisfies \(\mu(B)=0\) for every Baire set \(B\subseteq\mathfrak S\) with \(B\cap\operatorname{Fac}(A)=\varnothing\).
+\end{theorem}
+\begin{proof}
+Write \(\pi,H,\xi\) for \(\varphi\) and \(\mathcal Z=\mathcal Z_\varphi\). Let \(A_1\) be the norm closure of \(\pi(A)\), \(A_2=\pi(A)'\), and \(C\subseteq B(H)\) the C\(^*\)-algebra they generate. Then \(C'=\pi(A)'\cap\pi(A)''=\mathcal Z\). The vector state \(\psi(x)=\langle x\xi,\xi\rangle\) on \(C\) has GNS triple \((\mathrm{id},H,\xi)\), because \(\xi\) is cyclic for \(A_1\). Its commutant \(\mathcal Z\) is abelian, so by Theorem 15.2 the orthogonal measure \(\nu\) on \(\mathfrak S(C)\) with \(\mathcal C_\nu=\mathcal Z\) is the only maximal measure representing \(\psi\). Being maximal, it is a boundary measure (Theorem 5.4), so by Theorem 6.6 it vanishes on every Baire set that misses \(P(C)\).
+
+Let \(\Phi:\mathfrak S(C)\to\mathfrak S(A)\), \(\Phi(\rho)=\rho\circ\pi\), a continuous affine map. If \(\rho\in P(C)\), then \(\rho|_{A_1}\) is factorial by Lemma 20.3, and so is \(\rho\circ\pi\): the GNS representation of \(\rho\circ\pi\) is that of \(\rho|_{A_1}\) composed with \(\pi\), and \(\pi(A)\) is norm-dense in \(A_1\), so the two bicommutants agree. Thus \(\Phi(P(C))\subseteq\operatorname{Fac}(A)\).
+
+We show \(\Phi_*\nu=\mu\). First, \(\int\hat a\,d\Phi_*\nu=\int\widehat{\pi(a)}\,d\nu=\psi(\pi(a))=\varphi(a)\). For \(g\in L^\infty(\Phi_*\nu)\), the class of \(g\circ\Phi\) in \(L^\infty(\nu)\) is well defined, since \(\Phi_*\nu(N)=\nu(\Phi^{-1}(N))\) for Borel \(N\) (Proposition 2.1(7); here \(\Phi\) need not be one-to-one). The operator \(\kappa_\nu(g\circ\Phi)\) lies in \(\mathcal Z\subseteq\pi(A)'\), and
+\[
+\begin{gathered}
+\langle\kappa_\nu(g\circ\Phi)\pi(a)\xi,\xi\rangle\\
+=\int(g\circ\Phi)\,\widehat{\pi(a)}\,d\nu\\
+=\int g\hat a\,d\Phi_*\nu .
+\end{gathered}
+\]
+By the uniqueness in Proposition 9.2, \(\kappa_{\Phi_*\nu}(g)=\kappa_\nu(g\circ\Phi)\). This is multiplicative, so \(\Phi_*\nu\) is orthogonal. It also shows \(\mathcal C_{\Phi_*\nu}\subseteq\mathcal C_\nu=\mathcal Z\), but not equality, since \(g\mapsto g\circ\Phi\) need not map onto \(L^\infty(\nu)\); so we compare with \(\mu\) directly. By (10.1) for \(\nu\), \(\kappa_{\Phi_*\nu}(\hat a)\xi=\kappa_\nu(\widehat{\pi(a)})\xi=e\pi(a)\xi\), where \(e\) is the projection onto \([\mathcal Z\xi]\). By (10.1) for \(\mu\), \(\kappa_\mu(\hat a)\xi=e\pi(a)\xi\) as well, since \(\mathcal C_\mu=\mathcal Z\). The separating vector \(\xi\) gives \(\kappa_{\Phi_*\nu}(\hat a)=\kappa_\mu(\hat a)\), and the uniqueness part of the proof of Theorem 13.1 gives \(\Phi_*\nu=\mu\).
+
+Now let \(B\) be a Baire set missing \(\operatorname{Fac}(A)\). Then \(\Phi^{-1}(B)\) is a Baire set (Proposition 2.1(4)(b)) that misses \(P(C)\), because \(\Phi(P(C))\subseteq\operatorname{Fac}(A)\). So \(\mu(B)=\nu(\Phi^{-1}(B))=0\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1077-1077}
+\unituses{\ref{oa:abelian-commutant-and-unique-maximal-measure}, \ref{oa:boundary-measures-and-maximal-measures}, \ref{oa:boundary-measures-annihilate-baire-sets-missing-extreme-points}, \ref{oa:restriction-of-a-factorial-state-to-a-commuting-generator}, \ref{oa:representing-measure-commutant-map}, \ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:continuous-pushforward-of-radon-measures}, \ref{oa:baire-zero-sets-regularity-and-radon-extension}, \ref{oa:hilbert-space-of-an-orthogonal-measure}, \ref{oa:pure-states-extremality-and-scalar-commutant}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. A is separable, so its compact state space is metrizable.\end{standing}
+\begin{corollary}[Central measures concentrate on factorial states for a separable algebra]\label{oa:central-measure-concentrates-on-factorial-states-in-the-separable-case}
+If \(A\) is separable, the central measure of every state is concentrated on \(\operatorname{Fac}(A)\).
+\end{corollary}
+\begin{proof}
+\(\mathfrak S\) is metrizable, so the Borel set \(\mathfrak S\setminus\operatorname{Fac}(A)\) is a Baire set (Proposition 2.1(4)(d)). Apply Theorem 20.4. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1181-1181}
+\unituses{\ref{oa:factorial-states-form-an-f-sigma-delta-set}, \ref{oa:central-measure-is-pseudosupported-on-factorial-states}, \ref{oa:baire-zero-sets-regularity-and-radon-extension}, \ref{oa:maximal-pure-state-representations}}\end{unitnotes}
+
+\section{Cyclic and multiplication representations}
+\begin{standing}The measure is finite and positive; completed representatives give the same Lp classes. No topological countability assumption is imposed.\end{standing}
+\begin{remark}[Finite-measure commutants from a dense bounded-function family]\label{oa:finite-measure-dense-multiplier-commutant}
+The proof of (3) uses only one property of \(C_0(\Omega)\): it consists of bounded functions and is dense in \(L^2\). So for every finite measure space \((X,\Sigma,\nu)\) and every set \(S\) of bounded measurable functions whose span is dense in \(L^2(X,\nu)\), the commutant of \(\{M_s:s\in S\}\) is \(\{M_f:f\in L^\infty(X,\nu)\}\). Taking \(S=L^\infty\), the algebra \(L^\infty(X,\nu)\) is maximal abelian on \(L^2(X,\nu)\) for every finite measure. Proposition 3.2a extends this argument to sigma-finite measures and to arbitrary Radon measures on locally compact spaces. Example 1.4 shows that it fails for some measure spaces.
+\end{remark}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Let \(T\) commute with every \(M_x\), \(x\in C_0(\Omega)\), and put \(g=T1\in L^2(\Omega,\mu)\). For \(x\in C_0(\Omega)\), \(Tx=TM_x1=M_xT1=xg\). Let \(h\) be a bounded completed measurable function, and choose \(x_n\in C_0(\Omega)\) with \(x_n\to h\) in \(L^2(\Omega,\mu)\). Then \(Tx_n\to Th\) in \(L^2\), and \(x_ng\to hg\) in \(L^1\) by the Cauchy--Schwarz inequality. Choose a subsequence whose squared \(L^2\) errors in the first convergence and \(L^1\) errors in the second have finite sums. Monotone convergence shows that both error series are finite almost everywhere, so this subsequence converges almost everywhere in both cases and gives \(Th=hg\). Let \(c>\|T\|\) and \(E=\{|g|>c\}\). Then
+  \[
+  c^2\mu(E)\le\int_E|g|^2\,d\mu=\|T1_E\|^2\le\|T\|^2\mu(E),
+  \]
+  so \(\mu(E)=0\). Hence \(g\in L^\infty(\Omega,\mu)\) with \(\|g\|_\infty\le\|T\|\). The operators \(T\) and \(M_g\) agree on the bounded functions, which are dense in \(L^2\), so \(T=M_g\).
+\end{enumerate}
+
+Write \(\mathcal A=\{M_f:f\in L^\infty\}\). We have shown \(\pi_\mu(C_0(\Omega))'\subseteq\mathcal A\), and the converse inclusion holds because multiplication operators commute. \(\mathcal A\) is abelian, so \(\mathcal A\subseteq\mathcal A'\). Since \(\pi_\mu(C_0(\Omega))\subseteq\mathcal A\), taking commutants gives \(\mathcal A'\subseteq\pi_\mu(C_0(\Omega))'=\mathcal A\). So \(\mathcal A'=\mathcal A\), and \(\pi_\mu(C_0(\Omega))''=\mathcal A'=\mathcal A\). Clearly \(\|M_f\|\le\|f\|_\infty\). If \(c<\|f\|_\infty\), the set \(F=\{|f|>c\}\) has positive measure and \(\|M_f1_F\|\ge c\|1_F\|\), so \(\|M_f\|=\|f\|_\infty\). The algebraic properties hold pointwise. \(\square\)
+
+\textbf{Remark 3.2} (Finite measure spaces). The proof of (3) uses only one property of \(C_0(\Omega)\): it consists of bounded functions and is dense in \(L^2\). So for every finite measure space \((X,\Sigma,\nu)\) and every set \(S\) of bounded measurable functions whose span is dense in \(L^2(X,\nu)\), the commutant of \(\{M_s:s\in S\}\) is \(\{M_f:f\in L^\infty(X,\nu)\}\). Taking \(S=L^\infty\), the algebra \(L^\infty(X,\nu)\) is maximal abelian on \(L^2(X,\nu)\) for every finite measure. Proposition 3.2a extends this argument to sigma-finite measures and to arbitrary Radon measures on locally compact spaces. Example 1.4 shows that it fails for some measure spaces.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:202-202}
+\unituses{\ref{oa:holder-minkowski-arbitrary-measures}, \ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:nonnegative-integral-additivity-and-series}, \ref{oa:finite-nonnegative-integral-finite-almost-everywhere}, \ref{oa:semifinite-measure-multiplication-norm-test}}\end{unitnotes}
+\begin{standing}Ω is LCH and μ is finite positive Radon. The constant1 belongs to L2 but need not belong to C0 when Ω is noncompact.\end{standing}
+\begin{theorem}[Cyclic C0 representations of a finite Radon measure]\label{oa:cyclic-c0-finite-radon-representation}
+(Cyclic representations of \(C_0(\Omega)\)). Let \(\Omega\) be locally compact, with a finite positive Radon measure \(\mu\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The constant function \(1\) is a cyclic vector for \(\pi_\mu\), and \(\langle\pi_\mu(x)1,1\rangle=\int x\,d\mu\) for \(x\in C_0(\Omega)\).
+\item
+  Let \(\pi\) be a representation of \(C_0(\Omega)\) on \(H\) with a cyclic vector \(\xi\) such that \(\langle\pi(x)\xi,\xi\rangle=\int x\,d\mu\) for all \(x\). Then there is exactly one unitary \(U:L^2(\Omega,\mu)\to H\) with \(U\pi_\mu(x)=\pi(x)U\) for all \(x\) and \(U1=\xi\).
+\item
+  \[
+  \begin{gathered}
+  \pi_\mu(C_0(\Omega))'\\
+  =\{M_f:f\in L^\infty(\Omega,\mu)\}\\
+  =\pi_\mu(C_0(\Omega))''.
+  \end{gathered}
+  \] So the von Neumann algebra generated by \(\pi_\mu(C_0(\Omega))\) is the algebra of multiplications by \(L^\infty(\Omega,\mu)\), it is maximal abelian, and \(f\mapsto M_f\) is an isometric \(*\)-isomorphism of \(L^\infty(\Omega,\mu)\) onto it.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  Since \(\mu\) is finite, \(1\in L^2(\Omega,\mu)\) and \(\pi_\mu(C_0(\Omega))1=C_0(\Omega)\), which contains \(C_c(\Omega)\) and is therefore dense in \(L^2(\Omega,\mu)\) by the density theorem for Radon measures in Haar measure on locally compact groups. The formula is the definition of \(\pi_\mu\).
+\item
+  For \(x\in C_0(\Omega)\), \(\|\pi(x)\xi\|^2=\langle\pi(\bar xx)\xi,\xi\rangle=\int|x|^2d\mu=\|x\|_{L^2}^2\). So \(x\mapsto\pi(x)\xi\), defined on the dense subspace \(C_0(\Omega)\) of \(L^2(\Omega,\mu)\), is well defined and isometric, and its range \(\pi(C_0(\Omega))\xi\) is dense in \(H\). It extends to a unitary \(U\). For \(x,y\in C_0(\Omega)\), \(U\pi_\mu(x)y=\pi(xy)\xi=\pi(x)Uy\), and by density \(U\pi_\mu(x)=\pi(x)U\). For every \(x\), \(\langle U1,\pi(x)\xi\rangle=\langle U1,Ux\rangle=\int\bar x\,d\mu=\langle\xi,\pi(x)\xi\rangle\), since \(\langle\pi(\bar x)\xi,\xi\rangle=\int\bar x\,d\mu\). The vectors \(\pi(x)\xi\) are dense, so \(U1=\xi\). Any unitary with the two properties maps \(x=\pi_\mu(x)1\) to \(\pi(x)\xi\), so it equals \(U\).
+\item
+  Let \(T\) commute with every \(M_x\), \(x\in C_0(\Omega)\), and put \(g=T1\in L^2(\Omega,\mu)\). For \(x\in C_0(\Omega)\), \(Tx=TM_x1=M_xT1=xg\). Let \(h\) be a bounded completed measurable function, and choose \(x_n\in C_0(\Omega)\) with \(x_n\to h\) in \(L^2(\Omega,\mu)\). Then \(Tx_n\to Th\) in \(L^2\), and \(x_ng\to hg\) in \(L^1\) by the Cauchy--Schwarz inequality. Choose a subsequence whose squared \(L^2\) errors in the first convergence and \(L^1\) errors in the second have finite sums. Monotone convergence shows that both error series are finite almost everywhere, so this subsequence converges almost everywhere in both cases and gives \(Th=hg\). Let \(c>\|T\|\) and \(E=\{|g|>c\}\). Then
+  \[
+  c^2\mu(E)\le\int_E|g|^2\,d\mu=\|T1_E\|^2\le\|T\|^2\mu(E),
+  \]
+  so \(\mu(E)=0\). Hence \(g\in L^\infty(\Omega,\mu)\) with \(\|g\|_\infty\le\|T\|\). The operators \(T\) and \(M_g\) agree on the bounded functions, which are dense in \(L^2\), so \(T=M_g\).
+\end{enumerate}
+
+Write \(\mathcal A=\{M_f:f\in L^\infty\}\). We have shown \(\pi_\mu(C_0(\Omega))'\subseteq\mathcal A\), and the converse inclusion holds because multiplication operators commute. \(\mathcal A\) is abelian, so \(\mathcal A\subseteq\mathcal A'\). Since \(\pi_\mu(C_0(\Omega))\subseteq\mathcal A\), taking commutants gives \(\mathcal A'\subseteq\pi_\mu(C_0(\Omega))'=\mathcal A\). So \(\mathcal A'=\mathcal A\), and \(\pi_\mu(C_0(\Omega))''=\mathcal A'=\mathcal A\). Clearly \(\|M_f\|\le\|f\|_\infty\). If \(c<\|f\|_\infty\), the set \(F=\{|f|>c\}\) has positive measure and \(\|M_f1_F\|\ge c\|1_F\|\), so \(\|M_f\|=\|f\|_\infty\). The algebraic properties hold pointwise. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:176-186}
+\unituses{\ref{oa:radon-lp-compact-function-density}, \ref{oa:finite-measure-dense-multiplier-commutant}, \ref{oa:scalar-l2-hilbert-completeness}}\end{unitnotes}
+\begin{standing}The sigma-finite branch uses the ordinary measure and equality almost everywhere. The arbitrary Radon branch uses the compact-local convention and local integral, explicitly recorded at218; it is not a claim about arbitrary outer-regular Borel L∞ modulo globally null sets.\end{standing}
+\begin{proposition}[Maximal abelian multiplication for sigma-finite and local Radon models]\label{oa:sigma-finite-and-local-radon-multiplication-models}
+Multiplication gives an isometric unital \(*\)-isomorphism of \(L^\infty\) onto a maximal abelian von Neumann algebra on \(L^2\) in either of the following settings: an arbitrary sigma-finite measure space, or a positive Radon measure on a locally compact Hausdorff space, with measurable functions and equality understood locally in the second setting.
+\end{proposition}
+\begin{proof}
+For a sigma-finite measure space, partition the space into countably many measurable sets \(E_i\) of finite measure. The projections \(P_i=M_{1_{E_i}}\) are pairwise orthogonal and their sum is \(1\) strongly, because the squared norm of the omitted tail is the tail of the convergent series \(\sum_i\int_{E_i}|\xi|^2\). If \(T\) commutes with every bounded multiplication, it commutes with these projections. On \(P_iL^2=L^2(E_i)\), Remark 3.2 gives \(T|_{P_iL^2}=M_{g_i}\) with \(\|g_i\|_\infty\leq\|T\|\). Choose measurable representatives bounded everywhere by \(\|T\|\), and glue them on the \(E_i\). The resulting bounded measurable \(g\) satisfies \(T=M_g\), first on finite sums of the subspaces and then on all of \(L^2\) by continuity. The multiplication algebra is therefore its own commutant. Its operator norm equals the essential supremum norm: a level set of positive measure meets some \(E_i\) in a set of positive finite measure, and the indicator of that intersection tests the required lower bound.
+
+For a Radon measure, Lemma 2.1 of the vector-valued-functions lesson proves a decomposition into pairwise disjoint compact pieces \(K_i\), with locally null complement \(N\), such that every compact set meets only countably many pieces. Its gluing assertion says that scalar functions measurable on the pieces are locally measurable after being set to zero on \(N\); Lemma 1.2(4) identifies measurability on each compact piece with completed Borel measurability. These conclusions use only Radon regularity and Zorn's lemma, and their full proofs are given there. Lemma 2.3(2)--(3) of the same lesson proves
+\[
+\|\xi\|_2^2=\sum_i\int_{K_i}|\xi|^2\,d\mu.
+\]
+Thus \(L^2\) is the Hilbert sum of the finite-measure spaces \(L^2(K_i)\). The identification is onto: a square-summable family of piecewise \(L^2\) classes has only countably many nonzero components; choose completed measurable representatives on those pieces, put zero on all others and on \(N\), and apply the scalar gluing assertion. The displayed integral identity gives its squared norm and its prescribed components. In the compact-set approximation used by that gluing proof, a test set of measure zero needs no pieces: take the approximating compact subset to be empty, with error zero. For a test set of positive measure, the list of meeting pieces is nonempty, and the finite-tail approximation uses an integer \(J\geq1\). In particular every vector has only countably many nonzero components, and the finite partial sums of \(P_i=M_{1_{K_i}}\) converge strongly to \(1\).
+
+Again an operator commuting with every multiplication restricts on each piece to \(M_{g_i}\), by Remark 3.2. Truncate representatives on each piece so that \(|g_i|\leq\|T\|\) everywhere. The gluing assertion gives a locally measurable bounded function \(g\), zero on \(N\), and the Hilbert-sum identity gives \(T=M_g\). Conversely all scalar multiplications commute, so the multiplication algebra equals its commutant and is a von Neumann algebra. If \(0<c<\|g\|_\infty\), the level set \(\{|g|>c\}\) is not locally null. It therefore meets a compact set in a completed measurable set \(F\) with \(0<\mu(F)<\infty\); testing on \(1_F\) gives \(\|M_g\|\geq c\). Together with the upper bound this proves isometry and faithfulness. If the norm is zero, the assertion is immediate. No lifting or general decomposable-operator theorem is used. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:206-206}
+\unituses{\ref{oa:finite-measure-dense-multiplier-commutant}, \ref{oa:local-measurability-operations-and-borel-versions}, \ref{oa:disjoint-compact-piece-radon-decomposition}, \ref{oa:local-integral-sum-over-compact-pieces}, \ref{oa:local-lp-classes-and-bounded-representatives}, \ref{oa:arbitrary-hilbert-direct-sum-complete}, \ref{oa:finite-subsums-countable-positive-support}, \ref{oa:semifinite-measure-multiplication-norm-test}, \ref{oa:local-integral-as-supremum-over-compacts}}\end{unitnotes}
+\begin{standing}The partition is part of the hypothesis: S is measurable exactly when all S∩E\_i are measurable, and μ(S)=sup finite sums μ(S∩E\_i). No countability of the index family is assumed; this is the stated strictly localizable setting.\end{standing}
+\begin{proposition}[Maximal abelian multiplication under finite-piece gluing]\label{oa:strictly-localizable-multiplication-model}
+Let \((X,\Sigma,\mu)\) admit a partition \((E_i)_{i\in I}\) into measurable sets of finite measure such that a set \(S\subseteq X\) belongs to \(\Sigma\) exactly when each \(S\cap E_i\) is measurable, and then
+\[
+\mu(S)=\sum_{i\in I}\mu(S\cap E_i).
+\]
+The sum means the supremum of the finite partial sums. Such a measure space is called \emph{strictly localizable}. No countability of \(I\) is required. Multiplication is an isometric unital *-isomorphism of \(L^\infty(X,\mu)\) onto a maximal abelian von Neumann algebra on \(L^2(X,\mu)\).
+\end{proposition}
+\begin{proof}
+Integrals of nonnegative simple functions split over the pieces by the measure identity. Increasing simple approximations and monotone convergence give the same identity for every nonnegative measurable function. In particular,
+\[
+\begin{gathered}
+L^2(X,\mu)=\bigoplus_{i\in I}L^2(E_i,\mu),\\
+\|\xi\|_2^2=\sum_i\|\xi|_{E_i}\|_2^2.
+\end{gathered}
+\]
+Each square-summable family has only countably many nonzero components: for every positive integer \(n\), only finitely many components have squared norm at least \(1/n\). Representatives on those components glue measurably by the partition hypothesis. Thus the displayed identification is onto, and the finite sums of \(P_i=M_{1_{E_i}}\) tend strongly to the identity.
+
+Suppose \(T\) commutes with every multiplication. It commutes with every \(P_i\), so its restriction \(T_i\) acts on \(L^2(E_i)\) and commutes with all bounded multipliers there; a function on \(E_i\), extended by zero, is measurable on \(X\). The finite-measure argument of Remark 3.2 gives \(T_i=M_{g_i}\) with \(\|g_i\|_\infty\leq\|T\|\). Choose measurable representatives bounded everywhere by \(\|T\|\), putting zero on their measurable exceptional null sets. Piecewise gluing yields a measurable bounded \(g\) on \(X\). On finite-component vectors \(T=M_g\), and density gives this equality on all of \(L^2\). Hence the multiplication algebra is its own commutant, and consequently is weakly closed.
+
+For \(0<c<\|g\|_\infty\), the measurable set \(S=\{|g|>c\}\) has positive measure. The measure identity gives an \(i\) with \(0<\mu(S\cap E_i)<\infty\). Testing \(M_g\) on \(1_{S\cap E_i}\) gives \(\|M_g\|\geq c\). The reverse inequality follows from \(\int|g\xi|^2\leq\|g\|_\infty^2\int|\xi|^2\), proving isometry. Algebra, adjoint and identity are preserved pointwise. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:220-224}
+\unituses{\ref{oa:finite-measure-dense-multiplier-commutant}, \ref{oa:strict-finite-piece-nonnegative-integral-splitting}, \ref{oa:strict-finite-piece-l2-hilbert-sum}, \ref{oa:semifinite-measure-multiplication-norm-test}}\end{unitnotes}
+\begin{standing}M is a concrete abelian von Neumann algebra with a cyclic vector; μ is its finite vector-functional measure on the compact spectrum.\end{standing}
+\begin{corollary}[A cyclic abelian von Neumann algebra is maximal abelian]\label{oa:cyclic-abelian-vna-multiplication-and-continuous-versions}
+Suppose that the abelian von Neumann algebra \(M\subseteq B(H)\) has a cyclic vector \(\xi\). Let \(K\) be the spectrum of \(M\), write \(x\mapsto\hat x\) for the Gelfand isomorphism of \(M\) onto \(C(K)\), and let \(\mu\) be the Radon measure on \(K\) with \(\int\hat x\,d\mu=\langle x\xi,\xi\rangle\). Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  there is a unitary \(U:L^2(K,\mu)\to H\) with \(U1=\xi\) and \(UM_{\hat x}U^*=x\) for \(x\in M\);
+\item
+  \(M\) is maximal abelian, \(M'=M\);
+\item
+  every bounded Borel function on \(K\) agrees \(\mu\)-almost everywhere with a continuous function.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Since \(M\) is a unital abelian C*-algebra, \(K\) is compact and \(M\cong C(K)\). The map \(\pi(\hat x)=x\) is a representation of \(C(K)\) on \(H\) with cyclic vector \(\xi\), and \(\langle\pi(\hat x)\xi,\xi\rangle=\int\hat x\,d\mu\). Theorem 3.1(2) gives (1). By Theorem 3.1(3), \(M'=U\pi_\mu(C(K))'U^*\) is abelian, so \(M'\subseteq M''=M\). Since \(M\) is abelian, \(M\subseteq M'\). Hence \(M=M'\). Finally \[
+\begin{gathered}
+U\pi_\mu(C(K))U^*\\
+=M\\
+=M'\\
+=U\{M_f:f\in L^\infty\}U^*,
+\end{gathered}
+\] so every \(M_f\) is some \(M_{\hat x}\), which is (3). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:243-247}
+\unituses{\ref{oa:cyclic-c0-finite-radon-representation}, \ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:positive-cc-functional-radon-representation}, \ref{oa:finite-vector-bicommutant-approximation}}\end{unitnotes}
+\begin{standing}Both measures are finite positive Radon on the same LCH space. The density regularity step is the finite-measure LCH lemma AB73, not the strict-positive continuous-density theorem.\end{standing}
+\begin{corollary}[Equivalent finite Radon measures give equivalent C0 representations]\label{oa:finite-radon-measure-equivalence-and-cyclic-models}
+Let \(\Omega\) be locally compact, and let \(\mu\) and \(\nu\) be finite positive Radon measures on it. The representations \(\pi_\mu\) and \(\pi_\nu\) are unitarily equivalent if and only if \(\mu\) and \(\nu\) have the same null sets.
+\end{corollary}
+\begin{proof}
+Suppose they have the same null sets. By the Radon--Nikodym theorem (see Background) \(\nu=h\mu\) with \(h\ge0\) integrable. The set \(\{h=0\}\) is \(\nu\)-null, hence \(\mu\)-null. The map \(V\xi=h^{1/2}\xi\) from \(L^2(\Omega,\nu)\) to \(L^2(\Omega,\mu)\) is isometric, since \(\int|\xi|^2d\nu=\int|\xi|^2h\,d\mu\). It is onto, since \(\eta=V(h^{-1/2}\eta)\) for \(\eta\in L^2(\Omega,\mu)\). It commutes with every multiplication operator, so \(V\pi_\nu(x)=\pi_\mu(x)V\).
+
+Conversely, let \(U:L^2(\Omega,\mu)\to L^2(\Omega,\nu)\) be unitary with \(U\pi_\mu(x)=\pi_\nu(x)U\), and put \(g=U^*1\in L^2(\Omega,\mu)\). For \(x\in C_0(\Omega)\),
+\[
+\begin{gathered}
+\int x\,d\nu\\
+=\langle\pi_\nu(x)1,1\rangle\\
+=\langle U\pi_\mu(x)U^*1,1\rangle\\
+=\langle\pi_\mu(x)g,g\rangle\\
+=\int x|g|^2d\mu .
+\end{gathered}
+\]
+The finite measure \(\lambda=|g|^2\mu\) is again a Radon measure. Indeed, for \(\varepsilon>0\) there is \(\delta>0\) with \(\lambda(E)<\varepsilon\) whenever \(\mu(E)<\delta\), because \(|g|^2\) is integrable. So the outer regularity and the inner regularity of \(\mu\) pass to \(\lambda\). By the uniqueness in the Riesz representation theorem, \(\nu=\lambda\), so every \(\mu\)-null set is \(\nu\)-null. By symmetry the converse holds. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:260-260}
+\unituses{\ref{oa:radon-nikodym-sigma-finite-hilbert-proof}, \ref{oa:equivalent-weighted-l2-representations}, \ref{oa:integrable-density-finite-radon-measure}, \ref{oa:positive-cc-functional-radon-representation}}\end{unitnotes}
+\begin{standing}δ is the point mass at1/2; m is interval Lebesgue measure.\end{standing}
+\begin{example}[Adding an atom changes the interval multiplication representation]\label{oa:atom-added-lebesgue-representation-example}
+On \([0,1]\) let \(m\) be Lebesgue measure and \(\delta_{1/2}\) the point mass at \(\frac12\). The measures \(m+\delta_{1/2}\) and \(2m+3\delta_{1/2}\) have the same null sets, so their multiplication representations are equivalent. The measures \(m\) and \(m+\delta_{1/2}\) do not, and indeed \(\pi_{m+\delta_{1/2}}(C[0,1])''\) contains a rank-one projection, multiplication by \(1_{\{1/2\}}\), while \(\pi_m(C[0,1])''=L^\infty[0,1]\) contains none.
+\end{example}
+\begin{proof}
+\textbf{Example 3.5.} On \([0,1]\) let \(m\) be Lebesgue measure and \(\delta_{1/2}\) the point mass at \(\frac12\). The measures \(m+\delta_{1/2}\) and \(2m+3\delta_{1/2}\) have the same null sets, so their multiplication representations are equivalent. The measures \(m\) and \(m+\delta_{1/2}\) do not, and indeed \(\pi_{m+\delta_{1/2}}(C[0,1])''\) contains a rank-one projection, multiplication by \(1_{\{1/2\}}\), while \(\pi_m(C[0,1])''=L^\infty[0,1]\) contains none.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:276-276}
+\unituses{\ref{oa:finite-radon-measure-equivalence-and-cyclic-models}, \ref{oa:cyclic-c0-finite-radon-representation}, \ref{oa:lebesgue-interval-cover-construction-and-radon-regularity}, \ref{oa:hg-lebesgue-bounded-interval-masses}, \ref{oa:nonnegative-integral-additivity-and-series}}\end{unitnotes}
+
+\section{Measurability of factorial states}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. The algebraic tensor product A tensor A carries its projective norm gamma. N is the kernel of algebraic multiplication; no completion is required.\end{standing}
+\begin{lemma}[Algebraic tensor tests for the commutant and dominated functionals]\label{oa:tensor-tests-for-dominated-functionals-and-the-commutant}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(|\Phi_{\omega,T}(u)|\leq\|T\|\gamma(u)\).
+\item
+  \(\Phi_{\omega,T}(N)=\{0\}\) if and only if \(T\in\pi(A)'\).
+\item
+  A linear functional \(\Phi\) on \(A\odot A\) equals \(\Phi_\rho\) for some \(\rho\in I(\omega)\) if and only if \(\Phi(N)=\{0\}\) and \(0\leq\Phi(x^*\otimes x)\leq\omega(x^*x)\) for all \(x\in A\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(|\langle\pi(x)T\pi(y)\xi,\xi\rangle|\leq\|x\|\|T\|\|y\|\). (2) If \(T\in\pi(A)'\), then \(\Phi_{\omega,T}(u)=\langle T\pi(\operatorname{mul}(u))\xi,\xi\rangle\). Conversely, \(x\otimes y-xy\otimes1\in N\) gives \(\langle T\pi(y)\xi,\pi(x^*)\xi\rangle=\langle\pi(y)T\xi,\pi(x^*)\xi\rangle\) for all \(x\), so \(T\pi(y)\xi=\pi(y)T\xi\). Then \(T\pi(y)\pi(z)\xi=\pi(yz)T\xi=\pi(y)T\pi(z)\xi\), so \(T\pi(y)=\pi(y)T\). (3) \(\operatorname{mul}\) is onto (\(x=\operatorname{mul}(x\otimes1)\)), so \(\Phi(N)=0\) means \(\Phi=\rho\circ\operatorname{mul}\) with \(\rho(x)=\Phi(x\otimes1)\) linear. The inequalities say \(0\leq\rho(x^*x)\leq\omega(x^*x)\). A positive functional on a C\(^*\)-algebra is bounded, so \(\rho\in I(\omega)\). The converse is clear. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1127-1129}
+\unituses{\texttt{foundations-of-von-neumann-algebras/representations-and-positive-functionals-the-gns-construction-and-the-gelfand-naimark\#12}, \ref{oa:star-homomorphisms-spectral-contractivity}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. The algebraic tensor product A tensor A carries its projective norm gamma. N is the kernel of algebraic multiplication; no completion is required. The indicated star subalgebra and tensor-kernel test set are norm dense in the respective normed spaces; the finite-test quantifiers stay in the stated order.\end{standing}
+\begin{lemma}[Factoriality characterized by finite tensor tests]\label{oa:finite-tensor-test-for-factoriality}
+Let \(N_0\) be a \(\gamma\)-dense subset of \(N\), and \(A_0\) a dense \(*\)-subalgebra of \(A\) over \(\mathbb Q+i\mathbb Q\). A state \(\omega\) is factorial exactly when the following holds. For every \(\varepsilon>0\) and \(x\in A_0\) there are \(\delta>0\) and \(u_1,\dots,u_n\in N_0\) such that, for every \(h\in A_0\) with \(0\leq h\leq1\),
+\[
+\begin{gathered}
+\max_i|\Phi_{\omega,h}(u_i)|<\delta\\
+\Longrightarrow\\
+|\omega(x^*hx)-\omega(h)\omega(x^*x)|<\varepsilon .
+\end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+\emph{If the condition fails, \(\omega\) is not factorial.} Then there are \(\varepsilon>0\) and \(x\in A_0\) such that for every pair \(\lambda=(\delta,F)\), with \(\delta>0\) and \(F\subseteq N_0\) finite, some \(h_\lambda\in A_0\) with \(0\leq h_\lambda\leq1\) has \(|\Phi_{\omega,h_\lambda}(u)|<\delta\) for \(u\in F\) and \(|\omega(x^*h_\lambda x)-\omega(h_\lambda)\omega(x^*x)|\geq\varepsilon\). Direct the pairs by \((\delta,F)\leq(\delta',F')\) if \(\delta'\leq\delta\) and \(F\subseteq F'\). The operators \(\pi(h_\lambda)\) lie in the weakly compact set \(\{T\in\pi(A)'':\ 0\leq T\leq1\}\), so a subnet converges weakly to some \(T\) there. Each \(T\mapsto\Phi_{\omega,T}(u)\) is weakly continuous, so \(\Phi_{\omega,T}(u)=0\) for \(u\in N_0\), hence for \(u\in N\) by Lemma 21.1(1). By Lemma 21.1(2), \(T\in\pi(A)'\), so \(T\in\mathcal Z_\omega\). But \(|\langle T\pi(x)\xi,\pi(x)\xi\rangle-\langle T\xi,\xi\rangle\|\pi(x)\xi\|^2|\geq\varepsilon\), so \(T\) is not a scalar, and \(\mathcal Z_\omega\neq\mathbb C1\).
+
+\emph{If the condition holds, \(\omega\) is factorial.} Let \(T\in\mathcal Z_\omega\) with \(0\leq T\leq1\). By the bicommutant theorem and Kaplansky's density theorem, \(2T-1\) is the strong limit of a net of self-adjoint contractions \(\pi(b_j)\), \(b_j\in A_h\). Replace \(b_j\) by \(c_j=g(b_j)\) with \(g(t)=\max(-1,\min(t,1))\): then \(\|c_j\|\leq1\) and \(\pi(c_j)=g(\pi(b_j))=\pi(b_j)\). So \(h_j=\frac12(1+c_j)\) satisfies \(0\leq h_j\leq1\) and \(\pi(h_j)\to T\) strongly. Positive contractions of \(A_0\) are norm-dense among those of \(A\). Indeed, let \(0\leq h\leq1\), \(0<\eta<1/4\), and let \(k\in A_0\) be self-adjoint with \(\|k-h^{1/2}\|<\eta\) (self-adjoint elements of \(A_0\) are dense in \(A_h\)). Then \(\|k^2-h\|\leq2\eta+\eta^2\). Choose a rational \(r\) with \((1+\eta)^{-2}-\eta\leq r\leq(1+\eta)^{-2}\). Then \(rk^2\in A_0\), \(0\leq rk^2\leq1\), and \(\|rk^2-h\|\leq(2\eta+\eta^2)+(1-r)\leq5\eta+\eta^2\). Replacing \(h_j\) by such an element of \(A_0\) within norm distance \(1/m\), and indexing the new net by the pairs \((j,m)\), ordered componentwise, we may take \(h_j\in A_0\). For \(u=\sum_ix_i\otimes y_i\in N\), \[
+\begin{gathered}
+\Phi_{\omega,h_j}(u)\\
+=\sum_i\langle\pi(h_j)\pi(y_i)\xi,\pi(x_i)^*\xi\rangle\to\Phi_{\omega,T}(u)\\
+=0
+\end{gathered}
+\]. Given \(\varepsilon\) and \(x\in A_0\), take \(\delta\) and \(u_1,\dots,u_n\) from the condition. For large \(j\), \(|\omega(x^*h_jx)-\omega(h_j)\omega(x^*x)|<\varepsilon\), and in the limit \(|\langle T\pi(x)\xi,\pi(x)\xi\rangle-\langle T\xi,\xi\rangle\|\pi(x)\xi\|^2|\leq\varepsilon\). So the quadratic form of \(S=T-\langle T\xi,\xi\rangle1\) vanishes on \(\pi(A_0)\xi\). This set is dense and closed under combinations with coefficients in \(\mathbb Q+i\mathbb Q\), which is enough for polarization; so \(S=0\). The positive contractions span \(\mathcal Z_\omega\), so \(\mathcal Z_\omega=\mathbb C1\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1133-1140}
+\unituses{\ref{oa:tensor-tests-for-dominated-functionals-and-the-commutant}, \ref{oa:weak-operator-compactness-of-bounded-closed-sets}, \texttt{foundations-of-von-neumann-algebras/kaplansky-s-density-theorem-and-its-consequences\#26}, \ref{oa:normal-continuous-functional-calculus}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. A is separable, so its compact state space is metrizable.\end{standing}
+\begin{theorem}[Factorial states form an F-sigma-delta set for a separable algebra]\label{oa:factorial-states-form-an-f-sigma-delta-set}
+If \(A\) is separable, \(\operatorname{Fac}(A)\) is a Borel subset of \(\mathfrak S\); in fact an \(F_{\sigma\delta}\) set.
+\end{theorem}
+\begin{proof}
+Let \(A_0\) be a countable dense \(*\)-subalgebra over \(\mathbb Q+i\mathbb Q\) (generate one from a countable dense set). Finite sums of tensors \(a\otimes b\), with \(a,b\in A_0\), form a countable \(\gamma\)-dense set in \(A\odot A\): approximate both factors in every finite representation and use \(\gamma(x\otimes y-a\otimes b)\leq\|x-a\|\|y\|+\|a\|\|y-b\|\). Its subset \(N\) is therefore separable by the countable-base argument in Lemma 6.3, and has a countable \(\gamma\)-dense subset \(N_0\). For \(m,n\geq1\), \(h\in A_0\) with \(0\leq h\leq1\), \(u=(u_1,\dots,u_r)\in N_0^r\) and \(x\in A_0\), let
+\[
+\begin{gathered}
+\mathfrak S(m;n;h;u;x)\\
+=\Bigl\{\omega\in\mathfrak S:\\
+\ \max_{1\leq i\leq r}|\Phi_{\omega,h}(u_i)|\\
+\geq\tfrac1m\ \\
+\text{ or }\ |\omega(x^*hx)-\omega(h)\omega(x^*x)|\\
+\leq\tfrac1n\Bigr\}.
+\end{gathered}
+\]
+Both conditions are closed in \(\omega\), because \(\Phi_{\omega,h}(u_i)=\omega(c_i)\) for a fixed \(c_i\in A\) (if \(u_i=\sum_jx_j\otimes y_j\), then \(c_i=\sum_jx_jhy_j\)), so the set is closed. With \(\varepsilon=1/n\) and \(\delta=1/m\), Lemma 21.2 says exactly
+\begin{equation*}
+\begin{gathered}
+\operatorname{Fac}(A)\\
+=\bigcap_{n\geq1}\ \bigcap_{x\in A_0}\ \\
+\bigcup_{m\geq1}\ \bigcup_{r\geq1,\ u\in N_0^r}\ \\
+\bigcap_{h\in A_0,\ 0\leq h\leq1}\mathfrak S(m;n;h;u;x).
+\end{gathered}
+\tag{21.1}
+\end{equation*}
+(The passage between ``\(<\varepsilon\)'' and ``\(\leq1/n\)'', and between arbitrary \(\delta>0\) and \(1/m\), is harmless because both are quantified over all values.) The innermost intersection is closed, the countable union is \(F_\sigma\), and the outer countable intersection is \(F_{\sigma\delta}\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1152-1152}
+\unituses{\ref{oa:finite-tensor-test-for-factoriality}, \ref{oa:separable-metric-spaces-and-their-subspaces-are-second-countable}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. A=C1+K(l2); the test state is half a vector state plus half the quotient character.\end{standing}
+\begin{example}[Interchanging the factoriality-test quantifiers admits a nonfactorial state]\label{oa:factoriality-test-quantifiers-cannot-be-interchanged}
+In (21.1) the intersection over \(h\) must come after the unions over \(m\) and \(u\). If it is placed before them, then \(m\) and \(u\) may depend on \(h\), and the set becomes too large. \emph{Example.} Let \(H=\ell^2\), \(A=\mathbb C1+K(H)\), \(\xi\in H\) a unit vector, \(\chi(k+\lambda1)=\lambda\), and \(\omega=\frac12(\omega_\xi+\chi)\). On \(H\oplus\mathbb C\) the representation \(k+\lambda1\mapsto(k+\lambda)\oplus\lambda\) with the cyclic vector \((\xi,1)/\sqrt2\) is the GNS representation of \(\omega\), and \(\pi_\omega(A)''=B(H)\oplus\mathbb C\). Its centre \(\mathbb C\oplus\mathbb C\) is not trivial, so \(\omega\notin\operatorname{Fac}(A)\). Yet \(\omega\) lies in the set with the intersection over \(h\) placed first. Fix \(n\), \(h\) and \(x\). If \(\Phi_{\omega,h}\neq0\) on \(N\), it is nonzero at some \(u\in N_0\) (Lemma 21.1(1) and the density of \(N_0\)), and a large \(m\) puts \(\omega\) in \(\mathfrak S(m;n;h;u;x)\). If \(\Phi_{\omega,h}=0\) on \(N\), then \(\pi_\omega(h)=(k+\lambda)\oplus\lambda\) is central (Lemma 21.1(2)), so \(k+\lambda1\in\mathbb C1_H\), which forces \(k=0\) as \(H\) is infinite-dimensional; then \(\pi_\omega(h)\) is a scalar, \(\omega(x^*hx)=\omega(h)\omega(x^*x)\), and again \(\omega\in\mathfrak S(m;n;h;u;x)\).
+\end{example}
+\begin{proof}
+\textbf{Remark 21.4} (The order of the quantifiers). In (21.1) the intersection over \(h\) must come after the unions over \(m\) and \(u\). If it is placed before them, then \(m\) and \(u\) may depend on \(h\), and the set becomes too large. \emph{Example.} Let \(H=\ell^2\), \(A=\mathbb C1+K(H)\), \(\xi\in H\) a unit vector, \(\chi(k+\lambda1)=\lambda\), and \(\omega=\frac12(\omega_\xi+\chi)\). On \(H\oplus\mathbb C\) the representation \(k+\lambda1\mapsto(k+\lambda)\oplus\lambda\) with the cyclic vector \((\xi,1)/\sqrt2\) is the GNS representation of \(\omega\), and \(\pi_\omega(A)''=B(H)\oplus\mathbb C\). Its centre \(\mathbb C\oplus\mathbb C\) is not trivial, so \(\omega\notin\operatorname{Fac}(A)\). Yet \(\omega\) lies in the set with the intersection over \(h\) placed first. Fix \(n\), \(h\) and \(x\). If \(\Phi_{\omega,h}\neq0\) on \(N\), it is nonzero at some \(u\in N_0\) (Lemma 21.1(1) and the density of \(N_0\)), and a large \(m\) puts \(\omega\) in \(\mathfrak S(m;n;h;u;x)\). If \(\Phi_{\omega,h}=0\) on \(N\), then \(\pi_\omega(h)=(k+\lambda)\oplus\lambda\) is central (Lemma 21.1(2)), so \(k+\lambda1\in\mathbb C1_H\), which forces \(k=0\) as \(H\) is infinite-dimensional; then \(\pi_\omega(h)\) is a scalar, \(\omega(x^*hx)=\omega(h)\omega(x^*x)\), and again \(\omega\in\mathfrak S(m;n;h;u;x)\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1179-1179}
+\unituses{\ref{oa:tensor-tests-for-dominated-functionals-and-the-commutant}, \texttt{foundations-of-von-neumann-algebras/representations-and-positive-functionals-the-gns-construction-and-the-gelfand-naimark\#25}}\end{unitnotes}
+
+\section{Multiplicity free states}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{theorem}[Abelian GNS commutant is equivalent to a unique maximal representing measure]\label{oa:abelian-commutant-and-unique-maximal-measure}
+For \(\varphi\in\mathfrak S\) the following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\pi_\varphi(A)'\) is abelian.
+\item
+  \(M_\varphi(\mathfrak S)\) has exactly one maximal measure.
+\end{enumerate}
+
+In that case the maximal measure is the orthogonal measure \(\mu\) with \(\mathcal C_\mu=\pi_\varphi(A)'\), and \(\nu\prec\mu\) for every \(\nu\in M_\varphi(\mathfrak S)\).
+\end{theorem}
+\begin{proof}
+(1)\(\Rightarrow\)(2): By Theorem 13.1 there is an orthogonal \(\mu\) with \(\mathcal C_\mu=\pi(A)'\). Let \(\nu\in M_\varphi(\mathfrak S)\); we check condition (2) of Lemma 4.10 for the pair \(\nu,\mu\). If \(\nu=\sum_i\nu_i\) with \(\nu_i\geq0\), then \(\nu_i=g_i\nu\) with \(0\leq g_i\leq1\) and \(\sum_ig_i=1\). The operators \(\kappa_\nu(g_i)\) are positive, lie in \(\pi(A)'=\mathcal C_\mu\), and add up to \(1\). Since \(\kappa_\mu\) is a \(*\)-isomorphism onto \(\mathcal C_\mu\), \(\kappa_\nu(g_i)=\kappa_\mu(f_i)\) with \(f_i\geq0\) and \(\sum_if_i=1\). With \(\mu_i=f_i\mu\), \(\mu_i(\hat a)=\langle\kappa_\mu(f_i)\pi(a)\xi,\xi\rangle=\nu_i(\hat a)\), so \(\mu_i\sim\nu_i\). Lemma 4.10 gives \(\nu\prec\mu\). So \(\mu\) majorizes all of \(M_\varphi(\mathfrak S)\). It is maximal: if \(\mu\prec\lambda\), then \(\lambda\in M_\varphi(\mathfrak S)\) (Proposition 4.5(2)), so \(\lambda\prec\mu\) and \(\lambda=\mu\). Any maximal \(\nu\in M_\varphi(\mathfrak S)\) satisfies \(\nu\prec\mu\), hence \(\nu=\mu\).
+
+(2)\(\Rightarrow\)(1): Let \(\mu\) be the unique maximal measure in \(M_\varphi(\mathfrak S)\). Every \(\lambda\in M_\varphi(\mathfrak S)\) is majorized by a maximal measure (Lemma 4.6), which is \(\mu\).
+
+\emph{Step 1: \(\kappa_\mu\) is one-to-one.} If \(\mu=\frac12(\mu_1+\mu_2)\) in \(M_\varphi(\mathfrak S)\), then \(\mu_1,\mu_2\prec\mu\), so \(\mu(f)\geq\mu_i(f)\) for \(f\in\mathcal P(\mathfrak S)\), while \(\mu(f)\) is their average. So \(\mu_1=\mu_2=\mu\) on \(\mathcal P(\mathfrak S)\), and hence everywhere (Lemma 4.1). Thus \(\mu\) is simplicial, and \(\mathcal A_{\mathbb C}\) is dense in \(L^1(\mu)\) (Proposition 11.3). If \(\kappa_\mu(f)=0\), then \(\int f\hat a\,d\mu=0\) for all \(a\), so \(f=0\).
+
+\emph{Step 2: \(\kappa_\mu\) maps \(\{0\leq f\leq1\}\) onto \(\{h\in\pi(A)':\ 0\leq h\leq1\}\).} Positivity gives ``into''. Let \(0\leq h\leq1\) in \(\pi(A)'\). The bicommutant \(\mathcal C=\{h\}''\) is abelian and lies in \(\pi(A)'\). Let \(\nu\) be the orthogonal measure with \(\mathcal C_\nu=\mathcal C\) (Theorem 13.1). For \(g\in C(\mathfrak S)\) put \(\nu_1(g)=\langle\kappa_\nu(g)h\xi,\xi\rangle\) and \(\nu_2(g)=\langle\kappa_\nu(g)(1-h)\xi,\xi\rangle\). These are positive measures, because \(\kappa_\nu(g)\geq0\) commutes with \(h\) and \(1-h\) when \(g\geq0\); and \(\nu=\nu_1+\nu_2\). Since \(\nu\prec\mu\), Lemma 4.10 gives \(\mu=\mu_1+\mu_2\) with \(\mu_i\sim\nu_i\), and \(\mu_1=g\mu\) with \(0\leq g\leq1\). For \(a\in A\), using \(h\xi\in[\mathcal C\xi]=e_\nu H\) and (10.1),
+\[
+\begin{gathered}
+\langle\kappa_\mu(g)\pi(a)\xi,\xi\rangle\\
+=\mu_1(\hat a)\\
+=\nu_1(\hat a)\\
+=\langle\kappa_\nu(\hat a)e_\nu h\xi,\xi\rangle\\
+=\langle e_\nu\pi(a)e_\nu h\xi,\xi\rangle\\
+=\langle h\pi(a)\xi,\xi\rangle .
+\end{gathered}
+\]
+So \(\kappa_\mu(g)=h\).
+
+\emph{Step 3.} By Steps 1--2, \(\kappa_\mu\) is an affine bijection of \(\{0\leq f\leq1\}\) onto \(\{0\leq h\leq1\}\subseteq\pi(A)'\). The indicator functions \(\chi_E\) are extreme in the first set (if \(\chi_E=\frac12(f_1+f_2)\) with \(0\leq f_i\leq1\), then \(f_i=\chi_E\) almost everywhere). So each \(\kappa_\mu(\chi_E)\) is extreme in the second set, hence a projection by Lemma 15.1. The proof of (3)\(\Rightarrow\)(1) in Theorem 10.2 used only this, so \(\kappa_\mu\) is multiplicative. Its range contains every positive contraction of \(\pi(A)'\), and these span \(\pi(A)'\); so \(\pi(A)'=\kappa_\mu(L^\infty)\) is abelian. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:820-825}
+\unituses{\ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:choquet-order-through-finite-measure-decompositions}, \ref{oa:choquet-order-basic-properties}, \ref{oa:existence-of-maximal-majorizing-measures}, \ref{oa:differences-of-convex-functions-are-dense}, \ref{oa:orthogonal-measures-are-simplicial}, \ref{oa:extreme-positive-contractions-are-projections}, \ref{oa:orthogonality-of-measures-and-multiplicativity}, \ref{oa:commutant-radon-nikodym-map-for-a-state}, \ref{oa:bounded-radon-nikodym-on-a-compact-space}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{definition}[Multiplicity-free states]\label{oa:multiplicity-free-state}
+A representation \(\pi\) of \(A\) is \emph{multiplicity-free} if \(\pi(A)'\) is abelian.
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:848-848}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{corollary}[Unique maximal pure-state representation of a multiplicity-free state]\label{oa:multiplicity-free-pure-state-representation}
+So a state is multiplicity-free (its GNS representation is) exactly when its maximal representing measure is unique. That measure is orthogonal and vanishes on Baire sets that miss \(P(A)\) (Proposition 8.1(5)).
+\end{corollary}
+\begin{proof}
+So a state is multiplicity-free (its GNS representation is) exactly when its maximal representing measure is unique. That measure is orthogonal and vanishes on Baire sets that miss \(P(A)\) (Proposition 8.1(5)).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:850-850}
+\unituses{\ref{oa:abelian-commutant-and-unique-maximal-measure}, \ref{oa:maximal-pure-state-representations}}\end{unitnotes}
+
+\section{Orthogonal and simplicial measures}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{corollary}[Orthogonal measures are simplicial and evaluation functions are L2 dense]\label{oa:orthogonal-measures-are-simplicial}
+Let \(\mu\in M_\varphi(\mathfrak S)\), and consider: (i) \(\mu\) is orthogonal; (ii) \(\mathcal A_{\mathbb C}=\{\hat a:\ a\in A\}\) is dense in \(L^1(\mathfrak S,\mu)\) (complex scalars); (iii) \(\mu\) is simplicial. Then (i)\(\Rightarrow\)(ii)\(\Leftrightarrow\)(iii). Under (i), \(\mathcal A_{\mathbb C}\) is even dense in \(L^2(\mathfrak S,\mu)\).
+\end{corollary}
+\begin{proof}
+(i)\(\Rightarrow\)(ii): By (10.1), \(V_\mu(\hat a)=\kappa_\mu(\hat a)\xi=e_\mu\pi(a)\xi\). These vectors are dense in \(e_\mu H=V_\mu(L^2)\), because \(\pi(A)\xi\) is dense in \(H\). \(V_\mu\) is an isometry onto \(e_\mu H\), so \(\mathcal A_{\mathbb C}\) is dense in \(L^2(\mu)\), and hence in \(L^1(\mu)\), since \(\|g\|_1\leq\|g\|_2\) for a probability measure.
+
+(ii)\(\Leftrightarrow\)(iii): By Proposition 8.1(2), \(\operatorname{Aff}(\mathfrak S)=\{\hat h:\ h\in A_h\}\), and \(\mathcal A_{\mathbb C}=\operatorname{Aff}(\mathfrak S)+i\operatorname{Aff}(\mathfrak S)\). The complex span of a set of real functions is dense in complex \(L^1\) exactly when the set is dense in real \(L^1\): approximate real and imaginary parts separately, and conversely note \(\|g-\operatorname{Re}u\|_1\leq\|g-u\|_1\) for real \(g\). Now apply Proposition 11.2. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:661-661}
+\unituses{\ref{oa:kadison-affine-representation-of-the-self-adjoint-part}, \ref{oa:simplicial-measures-and-l-one-density}, \ref{oa:hilbert-space-of-an-orthogonal-measure}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+
+\section{Orthogonal measure correspondence}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{theorem}[Orthogonal measures correspond to abelian von Neumann subalgebras of the commutant]\label{oa:orthogonal-measure-abelian-commutant-correspondence}
+Let \(\varphi\in\mathfrak S\), and let \(\mathcal C\subseteq\pi_\varphi(A)'\) be a commutative von Neumann algebra. Then exactly one orthogonal \(\mu\in M_\varphi(\mathfrak S)\) has \(\mathcal C_\mu=\mathcal C\). So \(\mu\mapsto\mathcal C_\mu\) maps the orthogonal measures in \(M_\varphi(\mathfrak S)\) bijectively onto the commutative von Neumann algebras contained in \(\pi_\varphi(A)'\).
+\end{theorem}
+\begin{proof}
+Write \(\pi,H,\xi\), and let \(e\) be the projection onto \([\mathcal C\xi]\); \(e\in\mathcal C'\), and \(\xi\) is separating for \(\mathcal C\subseteq\pi(A)'\).
+
+\emph{Step 1: the compression.} By Lemma 12.2, \(\mathcal C_e\) is a von Neumann algebra on \(eH\), and \(x\mapsto x_e=x|_{eH}\) is a \(*\)-homomorphism of \(\mathcal C\) onto it; it is one-to-one because \(\xi\) is separating. \(\mathcal C_e\) is abelian with cyclic vector \(\xi\), hence maximal abelian by Lemma 12.1: \((\mathcal C_e)'=\mathcal C_e\). Also \((\mathcal C_e)'=(\mathcal C')_e\) by Lemma 12.2(1). Since \(\pi(A)\subseteq\mathcal C'\), each \(e\pi(a)e|_{eH}\) lies in \(\mathcal C_e\). So there is a unique \(\theta(a)\in\mathcal C\) with \(\theta(a)e=e\pi(a)e\); in particular \(\theta(a)\xi=e\pi(a)\xi\). The map \(\theta:A\to\mathcal C\) is linear, unital and positive: \(x\mapsto x_e\) is an isometric \(*\)-isomorphism of \(\mathcal C\) onto \(\mathcal C_e\), so it reflects positivity.
+
+\emph{Step 2: the measure.} By the Gelfand representation (the commutative Gelfand--Naimark theorem), \(\mathcal C\cong C(\Omega)\) for its spectrum \(\Omega\); write \(\Gamma\) for this isomorphism. For a character \(\chi\in\Omega\), \(\chi\circ\theta\) is a state, and \(t:\chi\mapsto\chi\circ\theta\) is continuous from \(\Omega\) to \(\mathfrak S\). So \(\bar\theta(g)=\Gamma^{-1}(g\circ t)\) is a unital \(*\)-homomorphism \(C(\mathfrak S)\to\mathcal C\), and \(\bar\theta(\hat a)=\theta(a)\). Let \(\mu\in M_1^+(\mathfrak S)\) be the measure \(g\mapsto\langle\bar\theta(g)\xi,\xi\rangle\). Then \(\int\hat a\,d\mu=\langle\theta(a)\xi,\xi\rangle=\langle e\pi(a)\xi,\xi\rangle=\varphi(a)\), so \(\mu\in M_\varphi(\mathfrak S)\).
+
+\emph{Step 3: \(\kappa_\mu=\bar\theta\) on \(C(\mathfrak S)\).} For \(g\in C(\mathfrak S)\) and \(a\in A\), using \(\bar\theta(\bar g)\xi\in eH\),
+\[
+\begin{gathered}
+\langle\bar\theta(g)\pi(a)\xi,\xi\rangle\\
+=\langle\pi(a)\xi,e\bar\theta(\bar g)\xi\rangle\\
+=\langle\theta(a)\xi,\bar\theta(\bar g)\xi\rangle\\
+=\langle\bar\theta(g\hat a)\xi,\xi\rangle\\
+=\int g\hat a\,d\mu .
+\end{gathered}
+\]
+By the uniqueness in Proposition 9.2, \(\kappa_\mu(g)=\bar\theta(g)\). So \(\kappa_\mu\) is multiplicative on \(C(\mathfrak S)\). It is normal, \(C(\mathfrak S)\) is weak\(^*\)-dense in \(L^\infty(\mu)\) (Proposition 2.1(6)), and multiplication is separately continuous in both topologies; so \(\kappa_\mu\) is multiplicative on \(L^\infty\). Thus \(\mu\) is orthogonal, and \(\mathcal C_\mu\subseteq\mathcal C\), since \(\mathcal C\) is weakly closed.
+
+\emph{Step 4: \(\mathcal C_\mu=\mathcal C\).} By (10.1), \([\mathcal C_\mu\xi]\supseteq[\kappa_\mu(\mathcal A_{\mathbb C})\xi]=[e\pi(A)\xi]=eH\), so \(e_\mu=e\). For \(y\in\mathcal C\), \(y\xi\in eH=e_\mu H\), and the \(L^2\) criterion, Proposition 10.4(3), gives \(y\in\mathcal C_\mu\).
+
+\emph{Uniqueness.} Let \(\mu,\nu\) be orthogonal with \(\mathcal C_\mu=\mathcal C_\nu=\mathcal C\). Then \(e_\mu=e_\nu=e\), and (10.1) gives \(\kappa_\mu(\hat a)\xi=e\pi(a)\xi=\kappa_\nu(\hat a)\xi\), so \(\kappa_\mu(\hat a)=\kappa_\nu(\hat a)\) (separating vector). The restrictions of \(\kappa_\mu\) and \(\kappa_\nu\) to \(C(\mathfrak S)\) are \(*\)-homomorphisms that agree on \(\mathcal A_{\mathbb C}\). This set contains \(1\), is closed under conjugation (\(\overline{\hat a}=\widehat{a^*}\)), and separates the points of \(\mathfrak S\), so it generates a dense subalgebra, by the complex Stone--Weierstrass theorem. So \(\kappa_\mu=\kappa_\nu\) on \(C(\mathfrak S)\), and \(\mu(g)=\langle\kappa_\mu(g)\xi,\xi\rangle=\nu(g)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:757-757}
+\unituses{\ref{oa:commutants-of-reduced-von-neumann-algebras}, \ref{oa:commutant-of-an-abelian-cyclic-algebra}, \ref{oa:representing-measure-commutant-map}, \ref{oa:hilbert-space-of-an-orthogonal-measure}, \ref{oa:continuous-functions-are-weak-star-dense-in-l-infinity}, \ref{oa:bounded-weak-ultraweak-agreement-and-multiplication}, \ref{oa:weak-star-continuity-of-l-infinity-multiplication}, \ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:positive-cc-functional-radon-representation}, \ref{oa:complex-c0-stone-weierstrass}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{theorem}[Choquet order of orthogonal measures through projections and algebra inclusion]\label{oa:choquet-order-of-orthogonal-measures}
+Let \(\varphi\in\mathfrak S\) and let \(\mu,\nu\in M_\varphi(\mathfrak S)\) be orthogonal. The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mu\prec\nu\).
+\item
+  \(\int\omega(h)^2\,d\mu(\omega)\leq\int\omega(h)^2\,d\nu(\omega)\) for every \(h\in A_h\).
+\item
+  \(\mathcal C_\mu\subseteq\mathcal C_\nu\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1)\(\Rightarrow\)(2): \(\hat h\) is real and affine, so \(\hat h^2\) is convex and continuous.
+
+(2)\(\Rightarrow\)(3): For \(a=h+ik\) with \(h,k\in A_h\), \(|\hat a|^2=\hat h^2+\hat k^2\). By (10.1) and the isometry \(V_\mu\),
+\[
+\begin{gathered}
+\|e_\mu\pi(a)\xi\|^2\\
+=\|\kappa_\mu(\hat a)\xi\|^2\\
+=\int|\hat a|^2\,d\mu\\
+\leq\int|\hat a|^2\,d\nu\\
+=\|e_\nu\pi(a)\xi\|^2 .
+\end{gathered}
+\]
+So \(\langle e_\mu\eta,\eta\rangle\leq\langle e_\nu\eta,\eta\rangle\) on the dense set \(\pi(A)\xi\), hence \(e_\mu\leq e_\nu\). For \(x\in\mathcal C_\mu\subseteq\pi(A)'\), \(x\xi\in e_\mu H\subseteq e_\nu H\), and the \(L^2\) criterion, Proposition 10.4(3), gives \(x\in\mathcal C_\nu\).
+
+(3)\(\Rightarrow\)(1): We check condition (2) of Lemma 4.10. Let \(\mu=\sum_i\mu_i\) with \(\mu_i\geq0\). By Proposition 2.1(5), \(\mu_i=f_i\mu\) with \(0\leq f_i\leq1\) and \(\sum_if_i=1\). Since \(\kappa_\mu(f_i)\in\mathcal C_\nu\) and \(\kappa_\nu\) is an isomorphism onto \(\mathcal C_\nu\), there are \(g_i\in L^\infty(\nu)\) with \(\kappa_\nu(g_i)=\kappa_\mu(f_i)\); then \(0\leq g_i\leq1\) and \(\sum_ig_i=1\). Put \(\nu_i=g_i\nu\). Then \(\sum_i\nu_i=\nu\) and \[
+\begin{gathered}
+\nu_i(\hat a)\\
+=\langle\kappa_\nu(g_i)\pi(a)\xi,\xi\rangle\\
+=\langle\kappa_\mu(f_i)\pi(a)\xi,\xi\rangle\\
+=\mu_i(\hat a)
+\end{gathered}
+\]. Since \(\operatorname{Aff}(\mathfrak S)=\{\hat h\}\) (Proposition 8.1(2)), \(\nu_i\sim\mu_i\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:785-789}
+\unituses{\ref{oa:hilbert-space-of-an-orthogonal-measure}, \ref{oa:choquet-order-through-finite-measure-decompositions}, \ref{oa:bounded-radon-nikodym-on-a-compact-space}, \ref{oa:kadison-affine-representation-of-the-self-adjoint-part}}\end{unitnotes}
+
+\section{Orthogonal measure examples}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. A=M2(C); the normalized trace is the Bloch-ball centre. The displayed atoms are distinct rank-one states.\end{standing}
+\begin{example}[Bloch-ball examples separating simplicial, maximal and orthogonal measures]\label{oa:bloch-ball-simplicial-measures-need-not-be-orthogonal}
+Let \(A=M_2(\mathbb C)\). For \(v\in\mathbb R^3\) with \(|v|\leq1\) let \(\rho_v=\frac12(1+v_1\sigma_1+v_2\sigma_2+v_3\sigma_3)\), with the Pauli matrices \(\sigma_i\), and \(\omega_v(a)=\operatorname{tr}(\rho_va)\). Every state is some \(\omega_v\), and \(\omega_v\) is pure exactly when \(|v|=1\). For density matrices, \(\omega_\rho\leq\omega_{\rho'}\) if and only if \(\rho\leq\rho'\). Let \(v^{(1)},v^{(2)},v^{(3)}\) be unit vectors in the \(v_1v_3\)-plane at mutual angles of \(120^\circ\), so \(\sum_kv^{(k)}=0\), and let \(\mu=\frac13\sum_k\delta_{\omega_{v^{(k)}}}\). It represents the tracial state \(\tau=\omega_0\).
+\end{example}
+\begin{proof}
+\begin{itemize}
+\tightlist
+\item
+  \emph{\(\mu\) is simplicial.} \(L^1(\mu)\) is \(\mathbb C^3\). The functions \(\hat1,\hat\sigma_1,\hat\sigma_3\) give the vectors \((1,1,1)\), \((v^{(k)}_1)_k\), \((v^{(k)}_3)_k\), which are independent because the three points are not collinear. So (ii) holds.
+\item
+  \emph{\(\mu\) is not orthogonal.} Take \(E=\{\omega_{v^{(1)}}\}\). The density of \(3\varphi_{E^c}=\omega_{v^{(2)}}+\omega_{v^{(3)}}\) is \(1-\frac12v^{(1)}\cdot\sigma\), with eigenvalues \(\frac12\) and \(\frac32\). Let \(\psi=\frac16\omega_{v^{(1)}}\), with density \(\frac1{12}(1+v^{(1)}\cdot\sigma)\). In the eigenbasis of \(v^{(1)}\cdot\sigma\) the densities of \(\psi\), \(\varphi_E\) and \(\varphi_{E^c}\) are \(\operatorname{diag}(\frac16,0)\), \(\operatorname{diag}(\frac13,0)\) and \(\operatorname{diag}(\frac16,\frac12)\). So \(0\neq\psi\leq\varphi_E\) and \(\psi\leq\varphi_{E^c}\).
+\end{itemize}
+
+By contrast, \(\frac12(\delta_{\omega_v}+\delta_{\omega_{-v}})\) with \(|v|=1\) is orthogonal: \(\rho_v\) and \(\rho_{-v}\) are orthogonal rank-one projections, and a positive matrix below multiples of both is \(0\). The normalized surface measure on the sphere \(\{\omega_v:|v|=1\}\) also represents \(\tau\), by symmetry. It is maximal, since it lives on \(\partial_e\mathfrak S\) and is therefore a boundary measure (Proposition 5.5(2) and Theorem 5.4). But it is not orthogonal: \(\kappa\) would embed the infinite-dimensional \(L^\infty\) of the sphere into the four-dimensional \(\pi_\tau(A)'\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:669-669}
+\unituses{\ref{oa:lattice-and-band-properties-of-boundary-measures}, \ref{oa:boundary-measures-and-maximal-measures}, \ref{oa:simplicial-measures-and-l-one-density}, \ref{oa:orthogonality-of-measures-and-multiplicativity}, \ref{oa:hilbert-space-of-an-orthogonal-measure}, \ref{oa:pure-states-extremality-and-scalar-commutant}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{example}[Atomic and diffuse maximal orthogonal decompositions of one state]\label{oa:inequivalent-maximal-orthogonal-pure-state-measures}
+Different maximal abelian subalgebras give different measures, and they need not be conjugate. Let \(H=\ell^2\), \(A=\mathbb C1+K(H)\), \((e_n)\) its standard orthonormal basis, and
+\[
+\begin{gathered}
+\varphi(a)=\sum_{n\geq1}2^{-n}\langle ae_n,e_n\rangle,\\
+\zeta=\sum_{n\geq1}2^{-n/2}e_n\otimes e_n\in H\otimes\ell^2.
+\end{gathered}
+\]
+\end{example}
+\begin{proof}
+The representation \(\pi(a)=a\otimes1\) and vector \(\zeta\) give \(\varphi\). Write \(E_{ij}\) for the rank-one operator with \(E_{ij}e_k=\delta_{jk}e_i\). Then
+\[
+\pi(2^{j/2}E_{ij})\zeta=e_i\otimes e_j.
+\]
+Finite linear combinations of these vectors are dense, so \(\zeta\) is cyclic. If \(T\) commutes with all \(E_{ij}\otimes1\), commuting with \(E_{jj}\otimes1\) first gives \(T(e_j\otimes v)=e_j\otimes S_jv\). Commuting with \(E_{ij}\otimes1\) gives \(S_i=S_j\), and \(\|S_j\|\leq\|T\|\). Thus \(T=1\otimes S\) for a bounded \(S\) on \(\ell^2\); the converse commutation is immediate. Therefore \(\pi_\varphi(A)'=1\otimes B(\ell^2)\).
+
+The diagonal algebra in \(B(\ell^2)\) is maximal abelian: an operator commuting with every one-dimensional coordinate projection is diagonal. It has minimal projections, namely those coordinate projections. In contrast, identify the separable infinite-dimensional Hilbert space \(L^2[0,1]\) with \(\ell^2\), and take its maximal abelian multiplication algebra. Its projections are multiplication by indicators \(1_E\), modulo null sets. If \(E\) has positive Lebesgue measure, the function \(F(t)=|E\cap[0,t]|\) satisfies \(|F(t)-F(s)|\leq|t-s|\), \(F(0)=0\) and \(F(1)=|E|\). The intermediate value theorem provides \(t\) with \(F(t)=|E|/2\). Consequently \(1_{E\cap[0,t]}\) is a nonzero proper subprojection of \(1_E\). This algebra has no minimal projections. Unitary conjugacy preserves minimal projections, so these two maximal abelian algebras are not conjugate.
+
+Their orthogonal measures are different by Theorem 13.1, and both are concentrated on \(P(A)\) by Theorem 19.1(3), since \(A\) is separable. The centre \(\mathcal Z_\varphi=\pi_\varphi(A)''\cap\pi_\varphi(A)'\), on the other hand, is determined by \(\varphi\) alone. This leads to the central measure.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1048-1053}
+\unituses{\ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:maximal-abelian-joint-commutants-give-ergodic-decompositions}, \ref{oa:multiplication-algebra-maximal-abelian}, \texttt{foundations-of-von-neumann-algebras/representations-and-positive-functionals-the-gns-construction-and-the-gelfand-naimark\#25}, \ref{oa:lp-complete-simple-finite-measure-support}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{example}[Maximal and central measures for states of a commutative algebra]\label{oa:commutative-state-central-and-maximal-measures}
+Let \(A=C(X)\), \(X\) compact Hausdorff, so \(\mathfrak S=M_1^+(X)\), and let \(\varphi=m\). The GNS representation is multiplication on \(L^2(X,m)\), and \(\pi(A)'=\{M_g:\ g\in L^\infty(m)\}\), because \(C(X)\) is weak\(^*\)-dense in \(L^\infty(m)\) and the multiplication operators by \(L^\infty(m)\) form a maximal abelian algebra. This is abelian, so \(m\) has exactly one maximal measure (Theorem 15.2). It is \(\iota_*m\), with \(\iota(x)=\delta_x\): indeed \(\int\hat g\,d\iota_*m=m(g)\), and \(\kappa_{\iota_*m}(G)=M_{G\circ\iota}\) is multiplicative with range \(\pi(A)'\). Since \(\pi(A)'=\pi(A)''\cap\pi(A)'\), it is also the central measure. It is concentrated on the closed set \(\iota(X)=P(A)\), for every \(X\), metrizable or not.
+\end{example}
+\begin{proof}
+\textbf{Example 22.1} (Commutative algebras). Let \(A=C(X)\), \(X\) compact Hausdorff, so \(\mathfrak S=M_1^+(X)\), and let \(\varphi=m\). The GNS representation is multiplication on \(L^2(X,m)\), and \(\pi(A)'=\{M_g:\ g\in L^\infty(m)\}\), because \(C(X)\) is weak\(^*\)-dense in \(L^\infty(m)\) and the multiplication operators by \(L^\infty(m)\) form a maximal abelian algebra. This is abelian, so \(m\) has exactly one maximal measure (Theorem 15.2). It is \(\iota_*m\), with \(\iota(x)=\delta_x\): indeed \(\int\hat g\,d\iota_*m=m(g)\), and \(\kappa_{\iota_*m}(G)=M_{G\circ\iota}\) is multiplicative with range \(\pi(A)'\). Since \(\pi(A)'=\pi(A)''\cap\pi(A)'\), it is also the central measure. It is concentrated on the closed set \(\iota(X)=P(A)\), for every \(X\), metrizable or not.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1187-1187}
+\unituses{\ref{oa:abelian-commutant-and-unique-maximal-measure}, \ref{oa:continuous-functions-are-weak-star-dense-in-l-infinity}, \ref{oa:normality-test-from-a-dense-vector-subspace}, \ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:continuous-pushforward-of-radon-measures}, \ref{oa:multiplication-algebra-maximal-abelian}, \ref{oa:positive-cc-functional-radon-representation}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. A=Mn(C) with integer n>=1, and tau=tr/n. The n>=2 hypothesis belongs only to the separated many-maximal-measures assertion \#113.\end{standing}
+\begin{example}[GNS, central measure and basis measures of the matrix trace for n at least one]\label{oa:matrix-trace-gns-central-and-basis-measures}
+Let \(A=M_n(\mathbb C)\) and \(\tau=\frac1n\operatorname{tr}\). The GNS space is \(M_n\) with \(\langle X,Y\rangle=\tau(Y^*X)\), \(\pi\) is left multiplication, \(\xi=1\), and \(\pi(A)'\) is the right multiplications \(R_y\), a copy of \(M_n\). The centre of \(\pi(A)''\) is trivial, so \(\tau\) is factorial and its central measure is \(\delta_\tau\). For the maximal abelian algebra \(\mathcal C=\{R_d:\ d\text{ diagonal}\}\), the construction in the proof of Theorem 13.1 gives \(e\) = the projection onto the diagonal matrices, \(\theta(a)=R_{\operatorname{diag}(a)}\), characters \(\chi_i(R_d)=d_{ii}\), \(\chi_i\circ\theta=\omega_{e_i}\), and \(\mu=\frac1n\sum_i\delta_{\omega_{e_i}}\). It is concentrated on pure states (Theorem 19.1). Conjugating \(\mathcal C\) by a unitary \(R_w\) gives the measure \(\frac1n\sum_i\delta_{\omega_{w^*e_i}}\) for another orthonormal basis; since \(\pi(A)'\) is not abelian, \(\tau\) has many maximal measures (Theorem 15.2), including non-orthogonal ones (compare Example 11.5).
+\end{example}
+\begin{proof}
+\textbf{Example 22.2} (The trace on \(M_n\)). Let \(A=M_n(\mathbb C)\) and \(\tau=\frac1n\operatorname{tr}\). The GNS space is \(M_n\) with \(\langle X,Y\rangle=\tau(Y^*X)\), \(\pi\) is left multiplication, \(\xi=1\), and \(\pi(A)'\) is the right multiplications \(R_y\), a copy of \(M_n\). The centre of \(\pi(A)''\) is trivial, so \(\tau\) is factorial and its central measure is \(\delta_\tau\). For the maximal abelian algebra \(\mathcal C=\{R_d:\ d\text{ diagonal}\}\), the construction in the proof of Theorem 13.1 gives \(e\) = the projection onto the diagonal matrices, \(\theta(a)=R_{\operatorname{diag}(a)}\), characters \(\chi_i(R_d)=d_{ii}\), \(\chi_i\circ\theta=\omega_{e_i}\), and \(\mu=\frac1n\sum_i\delta_{\omega_{e_i}}\). It is concentrated on pure states (Theorem 19.1). Conjugating \(\mathcal C\) by a unitary \(R_w\) gives the measure \(\frac1n\sum_i\delta_{\omega_{w^*e_i}}\) for another orthonormal basis; since \(\pi(A)'\) is not abelian, \(\tau\) has many maximal measures (Theorem 15.2), including non-orthogonal ones (compare Example 11.5).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1189-1189}
+\unituses{\ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:maximal-abelian-joint-commutants-give-ergodic-decompositions}, \ref{oa:pure-states-extremality-and-scalar-commutant}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. A=Mn(C), integer n>=2, tau=tr/n. This additional hypothesis qualifies only the corrected final assertion of Example22.2.\end{standing}
+\begin{example}[For n at least two the matrix trace has many maximal measures, including nonorthogonal ones]\label{oa:matrix-trace-has-many-maximal-measures-for-n-at-least-two}
+Let \(A=M_n(\mathbb C)\) and \(\tau=\frac1n\operatorname{tr}\). The GNS space is \(M_n\) with \(\langle X,Y\rangle=\tau(Y^*X)\), \(\pi\) is left multiplication, \(\xi=1\), and \(\pi(A)'\) is the right multiplications \(R_y\), a copy of \(M_n\). The centre of \(\pi(A)''\) is trivial, so \(\tau\) is factorial and its central measure is \(\delta_\tau\). For the maximal abelian algebra \(\mathcal C=\{R_d:\ d\text{ diagonal}\}\), the construction in the proof of Theorem 13.1 gives \(e\) = the projection onto the diagonal matrices, \(\theta(a)=R_{\operatorname{diag}(a)}\), characters \(\chi_i(R_d)=d_{ii}\), \(\chi_i\circ\theta=\omega_{e_i}\), and \(\mu=\frac1n\sum_i\delta_{\omega_{e_i}}\). It is concentrated on pure states (Theorem 19.1). Conjugating \(\mathcal C\) by a unitary \(R_w\) gives the measure \(\frac1n\sum_i\delta_{\omega_{w^*e_i}}\) for another orthonormal basis; since \(\pi(A)'\) is not abelian, \(\tau\) has many maximal measures (Theorem 15.2), including non-orthogonal ones (compare Example 11.5).
+\end{example}
+\begin{proof}
+\textbf{Example 22.2} (The trace on \(M_n\)). Let \(A=M_n(\mathbb C)\) and \(\tau=\frac1n\operatorname{tr}\). The GNS space is \(M_n\) with \(\langle X,Y\rangle=\tau(Y^*X)\), \(\pi\) is left multiplication, \(\xi=1\), and \(\pi(A)'\) is the right multiplications \(R_y\), a copy of \(M_n\). The centre of \(\pi(A)''\) is trivial, so \(\tau\) is factorial and its central measure is \(\delta_\tau\). For the maximal abelian algebra \(\mathcal C=\{R_d:\ d\text{ diagonal}\}\), the construction in the proof of Theorem 13.1 gives \(e\) = the projection onto the diagonal matrices, \(\theta(a)=R_{\operatorname{diag}(a)}\), characters \(\chi_i(R_d)=d_{ii}\), \(\chi_i\circ\theta=\omega_{e_i}\), and \(\mu=\frac1n\sum_i\delta_{\omega_{e_i}}\). It is concentrated on pure states (Theorem 19.1). Conjugating \(\mathcal C\) by a unitary \(R_w\) gives the measure \(\frac1n\sum_i\delta_{\omega_{w^*e_i}}\) for another orthonormal basis; since \(\pi(A)'\) is not abelian, \(\tau\) has many maximal measures (Theorem 15.2), including non-orthogonal ones (compare Example 11.5).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1189-1189}
+\unituses{\ref{oa:matrix-trace-gns-central-and-basis-measures}, \ref{oa:bloch-ball-simplicial-measures-need-not-be-orthogonal}, \ref{oa:lattice-and-band-properties-of-boundary-measures}, \ref{oa:boundary-measures-and-maximal-measures}, \ref{oa:orthogonality-of-measures-and-multiplicativity}, \ref{oa:commutant-radon-nikodym-map-for-a-state}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{example}[Dirac representing measures, purity and factoriality]\label{oa:dirac-representing-measures-purity-and-factoriality}
+For every state, \(\delta_\varphi\) is orthogonal with \(\mathcal C_{\delta_\varphi}=\mathbb C1\), since \(\kappa_{\delta_\varphi}(f)=f(\varphi)1\). It is maximal exactly when \(\varphi\) is pure (Lemma 5.2 and Theorem 5.4), and then \(M_\varphi(\mathfrak S)=\{\delta_\varphi\}\) (Bauer's criterion, Proposition 3.3(3)). The central measure is \(\delta_\varphi\) exactly when \(\mathcal Z_\varphi=\mathbb C1\), that is, when \(\varphi\) is factorial (Theorem 13.1).
+\end{example}
+\begin{proof}
+\textbf{Example 22.3} (Trivial cases). For every state, \(\delta_\varphi\) is orthogonal with \(\mathcal C_{\delta_\varphi}=\mathbb C1\), since \(\kappa_{\delta_\varphi}(f)=f(\varphi)1\). It is maximal exactly when \(\varphi\) is pure (Lemma 5.2 and Theorem 5.4), and then \(M_\varphi(\mathfrak S)=\{\delta_\varphi\}\) (Bauer's criterion, Proposition 3.3(3)). The central measure is \(\delta_\varphi\) exactly when \(\mathcal Z_\varphi=\mathbb C1\), that is, when \(\varphi\) is factorial (Theorem 13.1).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1191-1191}
+\unituses{\ref{oa:representing-measure-commutant-map}, \ref{oa:extreme-points-as-the-intersection-of-boundary-sets}, \ref{oa:boundary-measures-and-maximal-measures}, \ref{oa:barycentre-support-jensen-and-extreme-points}, \ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:pure-states-extremality-and-scalar-commutant}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{remark}[Index of further integral-representation examples]\label{oa:index-of-further-integral-representation-examples}
+Other small, explicit examples in this lesson: a simplicial measure that is not orthogonal (Example 11.5); a state with abelian \(\pi_\varphi(A)'\) whose face has a closure that is not a simplex (Proposition 16.1(5)); a state that is not factorial but lies in the set of Remark 21.4, where the intersection over \(h\) comes first; and the invariant states in the proof of Theorem 23.2, in Theorem 23.4(3) and in Example 23.6.
+\end{remark}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1193-1193}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. A=Mn(C) with integer n>=1, and tau=tr/n. The n>=2 hypothesis belongs only to the separated many-maximal-measures assertion \#113.\end{standing}
+\begin{exercise}[Orthogonal measures of the matrix trace and refinement of projection partitions]\label{oa:orthogonal-measures-of-the-matrix-trace}
+In Example 22.2, show that the orthogonal measures of \(\tau\) are exactly the measures \(\sum_k\frac{\operatorname{tr}p_k}{n}\delta_{\omega_k}\), where \(p_1,\dots,p_m\) are nonzero orthogonal projections with \(\sum_kp_k=1\) and \(\omega_k=\operatorname{tr}(p_k\,\cdot)/\operatorname{tr}p_k\). Show that such a measure is maximal exactly when every \(p_k\) has rank one, and that one of them majorizes another exactly when its partition refines the other's.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} An abelian \(*\)-subalgebra of \(\pi(A)'=\{R_y\}\) is \(\{R_d:\ d\in D\}\) for an abelian \(*\)-subalgebra \(D\) of \(M_n\), and \(D\) is the span of the minimal projections \(p_k\) of \(D\), which add up to \(1\). As in Example 22.2, \(e\) is the orthogonal projection onto \(D\), namely \(X\mapsto\sum_k\frac{\operatorname{tr}(p_kX)}{\operatorname{tr}p_k}p_k\); so \(\theta(a)=R_{d(a)}\) with \(d(a)=\sum_k\omega_k(a)p_k\). The characters are \(R_d\mapsto\) (coefficient of \(p_k\)), with \(\chi_k\circ\theta=\omega_k\), and \(\langle\xi p_k,\xi\rangle=\operatorname{tr}p_k/n\). Theorem 13.1 gives the measure, and every orthogonal measure arises this way. If all \(p_k\) have rank one, the \(\omega_k\) are pure, and the measure is a boundary measure (Proposition 5.5(2)), hence maximal (Theorem 5.4). If some \(p_k\) has rank \(\geq2\), \(\omega_k\) is not pure, and since \(\mathfrak S\) is metrizable a maximal measure would live on \(P(A)\) (Theorem 6.4); so the measure is not maximal. The order statement is Theorem 14.1: \(\mathcal C_\mu\subseteq\mathcal C_\nu\) means that the partition of \(\nu\) refines that of \(\mu\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1195-1195}
+\unituses{\ref{oa:matrix-trace-gns-central-and-basis-measures}, \ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:lattice-and-band-properties-of-boundary-measures}, \ref{oa:boundary-measures-and-maximal-measures}, \ref{oa:choquet-metrizable-representation-theorem}, \ref{oa:choquet-order-of-orthogonal-measures}, \ref{oa:pure-states-extremality-and-scalar-commutant}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{exercise}[Pure and factorial states characterized through representing measures]\label{oa:pure-and-factorial-states-through-their-measures}
+Show: (a) \(\varphi\) is pure if and only if \(M_\varphi(\mathfrak S)=\{\delta_\varphi\}\); (b) \(\varphi\) is factorial exactly when its central measure is \(\delta_\varphi\); (c) if \(\varphi\) is factorial but not pure, then \(\delta_\varphi\) is orthogonal but not maximal.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} (a) Bauer's criterion (Proposition 3.3(3)) with \(P(A)=\partial_e\mathfrak S\). (b) The central measure is the orthogonal measure with \(\mathcal C_\mu=\mathcal Z_\varphi\), and \(\delta_\varphi\) is the orthogonal measure with \(\mathcal C=\mathbb C1\) (Example 22.3); by the bijection of Theorem 13.1, they coincide exactly when \(\mathcal Z_\varphi=\mathbb C1\). (c) \(\delta_\varphi\) is always orthogonal; by (a) there is another measure in \(M_\varphi(\mathfrak S)\), and a maximal one majorizing \(\delta_\varphi\) differs from it, since \(\delta_\varphi\) is not a boundary measure (Lemma 5.2: \(\varphi\notin\partial_e\mathfrak S=\bigcap_fB_f\)). Example 22.2 (\(\tau\) on \(M_n\), \(n\geq2\)) is such a state.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1199-1199}
+\unituses{\ref{oa:barycentre-support-jensen-and-extreme-points}, \ref{oa:dirac-representing-measures-purity-and-factoriality}, \ref{oa:orthogonal-measure-abelian-commutant-correspondence}, \ref{oa:extreme-points-as-the-intersection-of-boundary-sets}, \ref{oa:matrix-trace-gns-central-and-basis-measures}, \ref{oa:pure-states-extremality-and-scalar-commutant}, \ref{oa:existence-of-maximal-majorizing-measures}}\end{unitnotes}
+
+\section{Orthogonal representing measures}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{proposition}[The positive normal commutant map associated with a representing measure]\label{oa:representing-measure-commutant-map}
+Let \(\mu\in M^+_1(\mathfrak S)\) have barycentre \(\varphi\), and write \(\pi,H,\xi\) for its GNS triple. There is exactly one linear map \(\kappa_\mu:L^\infty(\mathfrak S,\mu)\to\pi(A)'\) with
+\begin{equation*}
+\begin{gathered}
+\langle\kappa_\mu(f)\pi(a)\xi,\xi\rangle\\
+=\int_{\mathfrak S}f(\omega)\,\omega(a)\,d\mu(\omega)\\
+(f\in L^\infty(\mathfrak S,\mu),\ a\in A).
+\end{gathered}
+\tag{9.1}
+\end{equation*}
+It is positive, \(\kappa_\mu(1)=1\), \(\|\kappa_\mu(f)\|\leq\|f\|_\infty\) for every complex \(f\in L^\infty(\mu)\), and \(\kappa_\mu\) is normal.
+\end{proposition}
+\begin{proof}
+An operator \(x\in\pi(A)'\) is determined by the functional \(\Theta_\varphi(x)(a)=\langle\pi(a)x\xi,\xi\rangle=\langle x\pi(a)\xi,\xi\rangle\) (Proposition 8.1(3)). This gives uniqueness. For existence let \(\kappa'(f)(a)=\int f\hat a\,d\mu\). If \(0\leq f\leq c\), then \(\kappa'(f)\) is a positive functional and \(\kappa'(f)\leq c\varphi\), because \(\omega(a^*a)\geq0\). By Proposition 8.1(3) there is a unique \(x_f\in\pi(A)'\) with \(\Theta_\varphi(x_f)=\kappa'(f)\), and \(0\leq x_f\leq c\). Every \(f\in L^\infty\) is a combination \(\sum_{k=0}^3i^kf_k\) with \(f_k\geq0\), so \(\kappa'(f)\) lies in the range of \(\Theta_\varphi\), and \(\kappa_\mu=\Theta_\varphi^{-1}\circ\kappa'\) is linear, positive and satisfies (9.1). \(\kappa_\mu(1)=1\) because \(\kappa'(1)=\varphi=\Theta_\varphi(1)\). For real \(f\), \(-\|f\|\leq f\leq\|f\|\) gives \(-\|f\|\leq\kappa_\mu(f)\leq\|f\|\).
+
+The norm estimate also holds for complex functions. The Cauchy--Schwarz inequality for each state, followed by the integral Cauchy--Schwarz inequality, gives
+\[
+\begin{gathered}
+\left|\int f(\omega)\,\omega(b^*a)\,d\mu(\omega)\right|\\
+\leq \|f\|_\infty\int\omega(a^*a)^{1/2}\omega(b^*b)^{1/2}\,d\mu(\omega)\\
+\leq \|f\|_\infty\varphi(a^*a)^{1/2}\varphi(b^*b)^{1/2}.
+\end{gathered}
+\]
+Since \(\pi(A)\xi\) is dense in \(H\), this bounds every matrix coefficient of \(\kappa_\mu(f)\) and proves \(\|\kappa_\mu(f)\|\leq\|f\|_\infty\). In particular the complex-linear map satisfies the boundedness hypothesis of Lemma 9.1.
+
+Finally, for \(\eta=\pi(a)\xi\) and \(\zeta=\pi(b)\xi\),
+\[
+\langle\kappa_\mu(f)\eta,\zeta\rangle=\langle\kappa_\mu(f)\pi(b^*a)\xi,\xi\rangle=\int f\,\widehat{b^*a}\,d\mu ,
+\]
+and \(\widehat{b^*a}\) is bounded and continuous. The normality test, Lemma 9.1, applies with \(D=\pi(A)\xi\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:543-552}
+\unituses{\ref{oa:commutant-radon-nikodym-map-for-a-state}, \ref{oa:normality-test-from-a-dense-vector-subspace}, \texttt{foundations-of-von-neumann-algebras/representations-and-positive-functionals-the-gns-construction-and-the-gelfand-naimark\#8}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{proposition}[Orthogonality of representing measures and multiplicativity of their commutant maps]\label{oa:orthogonality-of-measures-and-multiplicativity}
+Let \(\mu\in M_1^+(\mathfrak S)\) with barycentre \(\varphi\). The following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\kappa_\mu\) is multiplicative.
+\item
+  \(\kappa_\mu(\chi_E)\kappa_\mu(1-\chi_E)=0\) for every Borel set \(E\subseteq\mathfrak S\).
+\item
+  For every Borel set \(E\), the functionals \(\varphi_E(a)=\int_E\omega(a)\,d\mu(\omega)\) and \(\varphi_{E^c}=\varphi-\varphi_E\) are \emph{orthogonal}: a positive \(\psi\) with \(\psi\leq\varphi_E\) and \(\psi\leq\varphi_{E^c}\) is \(0\).
+\end{enumerate}
+
+In this case \(\kappa_\mu\) is a \(*\)-isomorphism of \(L^\infty(\mathfrak S,\mu)\) onto its range, \(\|\kappa_\mu(f)\|=\|f\|_\infty\), and \(\|\kappa_\mu(f)\xi_\varphi\|^2=\int|f|^2\,d\mu\).
+\end{proposition}
+\begin{proof}
+(1)\(\Rightarrow\)(2): \(\chi_E(1-\chi_E)=0\).
+
+(2)\(\Rightarrow\)(3): Put \(p=\kappa_\mu(\chi_E)\); then \(\kappa_\mu(1-\chi_E)=1-p\) and \(p(1-p)=0\), so \(p\) is a projection. We have \(\varphi_E=\Theta_\varphi(p)\) and \(\varphi_{E^c}=\Theta_\varphi(1-p)\). If \(0\leq\psi\leq\varphi_E\) and \(\psi\leq\varphi_{E^c}\), then \(\psi\leq\varphi\), so \(\psi=\Theta_\varphi(x)\) with \(x\geq0\) (Proposition 8.1(3)). Since \(\Theta_\varphi\) reflects order, \(x\leq p\) and \(x\leq1-p\). By Lemma 10.1(1), \(x=0\).
+
+(3)\(\Rightarrow\)(1): Fix \(E\), and let \(p=\kappa_\mu(\chi_E)\), \(q=\kappa_\mu(1-\chi_E)\). If \(x\in\pi(A)'\) and \(0\leq x\leq p\), \(0\leq x\leq q\), then \(\Theta_\varphi(x)\) lies below \(\varphi_E\) and \(\varphi_{E^c}\), so \(x=0\). By Lemma 10.1(3), \(x=pq\) is such an element, so \(pq=0\), and \(p=p(p+q)=p^2\). Thus \(\kappa_\mu(\chi_E)\) is a projection for every Borel \(E\). If \(G\cap H=\varnothing\), then \(\kappa_\mu(\chi_G)+\kappa_\mu(\chi_H)=\kappa_\mu(\chi_{G\cup H})\) is a projection, so the two are orthogonal (Lemma 10.1(2)). For Borel \(E,F\), write \(\chi_E=\chi_{E\cap F}+\chi_{E\setminus F}\) and \(\chi_F=\chi_{E\cap F}+\chi_{F\setminus E}\), and expand:
+\[
+\kappa_\mu(\chi_E)\kappa_\mu(\chi_F)=\kappa_\mu(\chi_{E\cap F})=\kappa_\mu(\chi_E\chi_F).
+\]
+So \(\kappa_\mu\) is multiplicative on simple functions, which are norm-dense in \(L^\infty\); and \(\kappa_\mu\) is bounded.
+
+Now let \(\kappa_\mu\) be multiplicative. Positivity gives \(\kappa_\mu(\bar f)=\kappa_\mu(f)^*\), so \(\kappa_\mu\) is a \(*\)-homomorphism, and \(\|\kappa_\mu(f)\xi\|^2=\langle\kappa_\mu(|f|^2)\xi,\xi\rangle=\int|f|^2d\mu\) by (9.1) with \(a=1\). Hence \(\kappa_\mu\) is one-to-one. For the norm: \(\|\kappa_\mu(f)\|^2=\|\kappa_\mu(|f|^2)\|\leq\|f\|_\infty^2\). For \(f=0\) the norm equality is immediate. If \(\|f\|_\infty>0\), take \(0<\varepsilon<\|f\|_\infty\); then the set \(E=\{|f|\geq\|f\|_\infty-\varepsilon\}\) has positive measure, \(p=\kappa_\mu(\chi_E)\) is a nonzero projection, and \(p\kappa_\mu(|f|^2)p=\kappa_\mu(\chi_E|f|^2)\geq(\|f\|_\infty-\varepsilon)^2p\). So \(\|\kappa_\mu(f)p\|\geq\|f\|_\infty-\varepsilon\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:584-590}
+\unituses{\ref{oa:commutant-radon-nikodym-map-for-a-state}, \ref{oa:representing-measure-commutant-map}, \ref{oa:positive-operators-below-complementary-projections}, \texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#21}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{definition}[Orthogonal measures and their associated commutative algebras]\label{oa:orthogonal-measure-and-associated-commutative-algebra}
+\(\mu\in M_1^+(\mathfrak S)\) is \emph{orthogonal} if the conditions of Theorem 10.2 hold. Its \emph{associated abelian algebra} is \(\mathcal C_\mu=\kappa_\mu(L^\infty(\mathfrak S,\mu))\subseteq\pi_\varphi(A)'\).
+
+The algebra \(\mathcal C_\mu\) is commutative, because \(\kappa_\mu\) is a \(*\)-homomorphism on the commutative algebra \(L^\infty\). The next proposition shows that it is weakly closed, and it collects tools used later.
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:604-606}
+\unituses{\ref{oa:orthogonality-of-measures-and-multiplicativity}}\end{unitnotes}
+\begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated.\end{standing}
+\begin{proposition}[The L2 realization, projection and von Neumann algebra of an orthogonal measure]\label{oa:hilbert-space-of-an-orthogonal-measure}
+Let \(\mu\) be orthogonal with barycentre \(\varphi\), and write \(\pi,H,\xi\) for its GNS triple.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The map \(V_\mu:f\mapsto\kappa_\mu(f)\xi\), \(f\in L^\infty(\mu)\), extends to an isometry \(V_\mu:L^2(\mathfrak S,\mu)\to H\), and \(\kappa_\mu(g)V_\mu=V_\mu M_g\) for \(g\in L^\infty(\mu)\), where \(M_g\) is multiplication by \(g\).
+\item
+  Let \(e_\mu\) be the projection onto \(V_\mu(L^2)\). Then \(V_\mu(L^2)=[\mathcal C_\mu\xi]\), the closed span of \(\mathcal C_\mu\xi\), and \(e_\mu\in\mathcal C_\mu'\).
+\item
+  (\emph{The \(L^2\) criterion.}) \(\mathcal C_\mu=\{y\in\pi(A)':\ y\xi\in e_\mu H\}\).
+\item
+  \(\mathcal C_\mu\) is a von Neumann algebra (commutative), and \(\xi\) is separating for it.
+\item
+  For every \(a\in A\),
+  \begin{equation*}
+\begin{gathered}
+  \kappa_\mu(\hat a)\xi\\
+  =e_\mu\pi(a)\xi\\
+  \text{and}\\
+  e_\mu\pi(a)e_\mu\\
+  =\kappa_\mu(\hat a)e_\mu .
+  \end{gathered}
+\tag{10.1}
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  The isometry is the last claim of Theorem 10.2. The intertwining holds on \(L^\infty\) by multiplicativity, and both sides are continuous on \(L^2\). (2) \(\kappa_\mu(L^\infty)\xi\) is dense in the range of \(V_\mu\), which is closed. The range is invariant under the self-adjoint set \(\mathcal C_\mu\), so \(e_\mu\) commutes with it.
+\item
+  The inclusion ``\(\subseteq\)'' is clear. Let \(y\in\pi(A)'\) with \(y\xi\in e_\mu H\); so \(y\xi=V_\mu f\) with \(f\in L^2(\mu)\). Let \(E_n=\{|f|\leq n\}\). By (1), \(\kappa_\mu(\chi_{E_n})y\xi=V_\mu(\chi_{E_n}f)=\kappa_\mu(\chi_{E_n}f)\xi\). Both \(\kappa_\mu(\chi_{E_n})y\) and \(\kappa_\mu(\chi_{E_n}f)\) lie in \(\pi(A)'\), for which \(\xi\) is separating, so they are equal. Hence \(\|\chi_{E_n}f\|_\infty=\|\kappa_\mu(\chi_{E_n}f)\|\leq\|y\|\) for every \(n\), so \(|f|\leq\|y\|\) almost everywhere. Then \(f\in L^\infty\), \(\kappa_\mu(f)\xi=V_\mu f=y\xi\), and \(y=\kappa_\mu(f)\).
+\item
+  \(\mathcal C_\mu\) is a commutative \(*\)-algebra. Let \(y\) be in its weak closure. Then \(y\in\pi(A)'\), and \(y\xi\) lies in the weak closure of \(\mathcal C_\mu\xi\), hence in \(e_\mu H\). By (3), \(y\in\mathcal C_\mu\). So \(\mathcal C_\mu\) is weakly closed and contains \(1\); by von Neumann's bicommutant theorem it is a von Neumann algebra. \(\xi\) is separating because \(\mathcal C_\mu\subseteq\pi(A)'\).
+\item
+  For \(f\in L^\infty\),
+  \[
+  \begin{gathered}
+  \langle\kappa_\mu(\hat a)\xi,\kappa_\mu(f)\xi\rangle\\
+  =\int\bar f\hat a\,d\mu\\
+  =\langle\kappa_\mu(\bar f)\pi(a)\xi,\xi\rangle\\
+  =\langle\pi(a)\xi,\kappa_\mu(f)\xi\rangle .
+  \end{gathered}
+  \]
+  So \(\kappa_\mu(\hat a)\xi-\pi(a)\xi\) is orthogonal to \(e_\mu H\), while \(\kappa_\mu(\hat a)\xi\in e_\mu H\). This is the first formula. For the second, let \(x\in\mathcal C_\mu\). Then \[
+  \begin{gathered}
+  e_\mu\pi(a)e_\mu x\xi\\
+  =e_\mu x\pi(a)\xi\\
+  =x\,e_\mu\pi(a)\xi\\
+  =x\kappa_\mu(\hat a)\xi\\
+  =\kappa_\mu(\hat a)e_\mu x\xi
+  \end{gathered}
+  \]. The vectors \(x\xi\) are dense in \(e_\mu H\), and both sides vanish on \((1-e_\mu)H\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:608-624}
+\unituses{\ref{oa:orthogonality-of-measures-and-multiplicativity}, \ref{oa:representing-measure-commutant-map}, \ref{oa:lp-complete-simple-finite-measure-support}, \texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#41}, \texttt{foundations-of-von-neumann-algebras/the-double-commutant-theorem\#47}, \ref{oa:mazur-weak-and-norm-convex-closures}}\end{unitnotes}

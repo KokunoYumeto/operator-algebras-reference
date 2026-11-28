@@ -1,0 +1,540 @@
+% OA OA.2.02: C*-algebras: order, approximate units, ideals, quotients, unitization. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{C*-algebras: order, approximate units, ideals, quotients, unitization}
+\chaptermark{C*-algebras}
+\label{oa:OA.2.02}
+\begin{chapterintro}
+The reviewed fragments concern positivity on Hilbert space and operator ideals arising from compact, singular-value and trace-class analysis. They supply examples and prerequisites for the later general C*-algebra theory. This chapter's approximate units, abstract ideals, quotients and unitization census has not yet been performed.
+\end{chapterintro}
+
+\section{Positivity of bounded operators}
+\begin{standing}H is a complex Hilbert space, T∈B(H), and abstract positivity means self-adjoint with spectrum in [0,∞). The zero Hilbert space is handled separately in the source; use the usual zero-algebra positivity convention.\end{standing}
+\begin{proposition}[Spectral positivity agrees with nonnegative quadratic forms]\label{oa:operator-positivity-quadratic-form-criterion-cf}
+If \(T\in B(H)\) is abstractly positive, write \(T=S^*S\) by Section 7; then \(\langle T\xi,\xi\rangle=\|S\xi\|^2\ge0\). Conversely, suppose that all these quadratic values are real and nonnegative. Reality forces \(T=T^*\): apply the complex polarization identity to the sesquilinear form of \(T-T^*\), whose diagonal is zero. The identity itself follows by expanding the four diagonals at \(\xi\pm\eta\) and \(\xi\pm i\eta\). For a real \(\lambda<0\), Cauchy--Schwarz gives
+
+\[\|(T-\lambda1)\xi\|\|\xi\|
+\ge\langle(T-\lambda1)\xi,\xi\rangle
+\ge|\lambda|\|\xi\|^2.\]
+
+This lower bound makes the range closed: a Cauchy sequence of images has Cauchy preimages. The range is dense, since a vector perpendicular to it is annihilated by the self-adjoint \(T-\lambda1\) and the same lower bound forces that vector to vanish. Therefore \(T-\lambda1\) is bijective with bounded inverse. All negative real numbers are outside the spectrum; all nonreal numbers already are outside it by Section 3. Thus \(T\ge0\) in the abstract sense. This proves the concrete part of F2.
+\end{proposition}
+\begin{proof}
+If \(T\in B(H)\) is abstractly positive, write \(T=S^*S\) by Section 7; then \(\langle T\xi,\xi\rangle=\|S\xi\|^2\ge0\). Conversely, suppose that all these quadratic values are real and nonnegative. Reality forces \(T=T^*\): apply the complex polarization identity to the sesquilinear form of \(T-T^*\), whose diagonal is zero. The identity itself follows by expanding the four diagonals at \(\xi\pm\eta\) and \(\xi\pm i\eta\). For a real \(\lambda<0\), Cauchy--Schwarz gives
+
+\[\|(T-\lambda1)\xi\|\|\xi\|
+\ge\langle(T-\lambda1)\xi,\xi\rangle
+\ge|\lambda|\|\xi\|^2.\]
+
+This lower bound makes the range closed: a Cauchy sequence of images has Cauchy preimages. The range is dense, since a vector perpendicular to it is annihilated by the self-adjoint \(T-\lambda1\) and the same lower bound forces that vector to vanish. Therefore \(T-\lambda1\) is bijective with bounded inverse. All negative real numbers are outside the spectrum; all nonreal numbers already are outside it by Section 3. Thus \(T\ge0\) in the abstract sense. This proves the concrete part of F2.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:180-186}
+\unituses{\texttt{OA-FLOW/OA-FLOW-CF\#3}, \texttt{OA-FLOW/OA-FLOW-CF\#7}, \ref{oa:cauchy-schwarz-hilbert-cf}, \ref{oa:hilbert-adjoint-and-cstar-identity-cf}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
+\section{Compact-operator ideals and quotients}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. An ideal means a complex-linear two-sided algebraic ideal of B(H), without an assumed closure or adjoint condition. The minimal closed ideal is meant among nonzero ideals.\end{standing}
+\begin{proposition}[Finite-rank and compact operators are the minimal nonzero ideals]\label{oa:finite-rank-minimal-operator-ideal}
+Every nonzero ideal \(J\) of \(B(H)\) contains \(F(H)\). So \(F(H)\) is the smallest nonzero ideal, and \(K(H)\) is the smallest nonzero closed ideal.
+\end{proposition}
+\begin{proof}
+Take \(x\in J\), \(x\ne0\), and \(\xi\) with \(x\xi\ne0\). By Lemma 1.4(b), \(x\theta_{\xi,\xi}x^*=\theta_{x\xi,x\xi}\in J\). For the unit vector \(\eta=x\xi/\|x\xi\|\), the projection \(\theta_{\eta,\eta}\) is a multiple of it, so it lies in \(J\). For arbitrary \(\zeta,\upsilon\in H\), Lemma 1.4(b) gives \(\theta_{\zeta,\upsilon}=\theta_{\zeta,\eta}\,\theta_{\eta,\eta}\,\theta_{\eta,\upsilon}\in J\). By Lemma 1.4(d), \(F(H)\subseteq J\). A closed nonzero ideal therefore contains the closure of \(F(H)\), which is \(K(H)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:731-731}
+\unitcredit{John W. Calkin, \emph{Two-Sided Ideals and Congruences in the Ring of Bounded Operators in Hilbert Space} (1941); Theorem 1.7, p. 847, gives finite-rank inclusion for every nonzero ideal in the separable setting. The lesson treats arbitrary Hilbert dimension; that extension is checked locally, not claimed as the exact original scope.; https://www.math.nagoya-u.ac.jp/\textasciitilde{}richard/teaching/s2017/Calkin\_1941.pdf}
+\unituses{\ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:compact-operators-and-finite-rank-approximation}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is separable and infinite-dimensional; a is a noncompact bounded operator. Ideals are algebraic two-sided linear ideals, with no closure assumption.\end{standing}
+\begin{proposition}[A noncompact operator on separable H generates the identity]\label{oa:noncompact-operator-generates-identity}
+Let \(H\) be separable and infinite-dimensional, and let \(a\in B(H)\) be noncompact. There are \(b,c\in B(H)\) with \(bac=1\). Consequently every proper ideal of \(B(H)\) is contained in \(K(H)\); so \(K(H)\) is the largest proper ideal, and the closed ideals of \(B(H)\) are exactly \(0\), \(K(H)\) and \(B(H)\).
+\end{proposition}
+\begin{proof}
+First, \(a^*a\) is not compact. Otherwise, let \((\zeta_k)\) be a sequence with \(\|\zeta_k\|\le M\), and pass to a subsequence along which \(a^*a\zeta_k\) converges. Since
+\[
+\begin{gathered}
+\|a(\zeta_k-\zeta_l)\|^2\\
+=\langle a^*a(\zeta_k-\zeta_l),\zeta_k-\zeta_l\rangle\\
+\le2M\,\|a^*a(\zeta_k-\zeta_l)\|,
+\end{gathered}
+\]
+\((a\zeta_k)\) is a Cauchy sequence along it, so \(a\) would be compact. By Lemma 7.2 there are \(\varepsilon>0\) and an infinite-rank projection \(e\) with \(\varepsilon e\le a^*a\). For \(\xi\in eH\), \(\|a\xi\|^2=\langle a^*a\xi,\xi\rangle\ge\varepsilon\langle e\xi,\xi\rangle=\varepsilon\|\xi\|^2\). The space \(eH\) is infinite-dimensional and separable, like \(H\), so there is an isometry \(c\) of \(H\) onto \(eH\): send an orthonormal basis of \(H\) onto one of \(eH\). Then \(\|ac\xi\|\ge\varepsilon^{1/2}\|\xi\|\) for all \(\xi\). So \(ac\) is injective with closed range \(L=acH\). Define \(b\) as the inverse of \(ac\) on \(L\) and \(0\) on \(L^\perp\); then \(\|b\|\le\varepsilon^{-1/2}\) and \(bac=1\). If an ideal \(J\) contains a noncompact \(a\), then \(1=bac\in J\) and \(J=B(H)\). With Proposition 7.1 this gives the last statement. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:739-739}
+\unitcredit{John W. Calkin, \emph{Two-Sided Ideals and Congruences in the Ring of Bounded Operators in Hilbert Space} (1941); Theorem 1.4, pp. 841–842: every proper ideal consists of compact operators on separable H. The constructive bac=1 formulation is the lesson proof, not claimed as a separately located original statement.; https://www.math.nagoya-u.ac.jp/\textasciitilde{}richard/teaching/s2017/Calkin\_1941.pdf}
+\unituses{\ref{oa:noncompact-positive-spectral-corner}, \ref{oa:finite-rank-minimal-operator-ideal}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:hilbert-orthogonal-projection}, \ref{oa:metric-compactness-completeness-total-boundedness}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is nonseparable; J consists of operators whose ranges are contained in some separable closed subspace.\end{standing}
+\begin{example}[Separable-range operators give a larger proper ideal on nonseparable H]\label{oa:nonseparable-separable-range-counterexample}
+Let \(H\) be nonseparable, and let \(J\) be the set of operators whose range lies in a separable closed subspace. If \(x,y\in J\), then \((x+y)H\) lies in the closed span of two separable subspaces, which is separable; \(axH\) lies in the closure of \(a\) applied to a separable subspace, which is separable; and \(xaH\subseteq xH\). So \(J\) is an ideal. It does not contain \(1\), and it contains the projection onto any separable infinite-dimensional subspace, which is not compact. So \(K(H)\) is not the largest proper ideal, and Proposition 7.3 fails without separability.
+\end{example}
+\begin{proof}
+\textbf{Example 7.4} (separability is needed). Let \(H\) be nonseparable, and let \(J\) be the set of operators whose range lies in a separable closed subspace. If \(x,y\in J\), then \((x+y)H\) lies in the closed span of two separable subspaces, which is separable; \(axH\) lies in the closure of \(a\) applied to a separable subspace, which is separable; and \(xaH\subseteq xH\). So \(J\) is an ideal. It does not contain \(1\), and it contains the projection onto any separable infinite-dimensional subspace, which is not compact. So \(K(H)\) is not the largest proper ideal, and Proposition 7.3 fails without separability.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:751-751}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:compact-operators-vanish-on-orthonormal-sequences}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is infinite-dimensional, possibly nonseparable. A representation means a *-homomorphism into B(K), with K separable in (b); nondegeneracy is not assumed. Simplicity is asserted only when H is separable.\end{standing}
+\begin{proposition}[The Calkin algebra, a diagonal quotient, and absence of separable representations]\label{oa:calkin-algebra-and-separable-representations}
+Let \(H\) be infinite-dimensional, \(Q(H)=B(H)/K(H)\) the Calkin algebra, and \(q:B(H)\to Q(H)\) the quotient map. \(Q(H)\) is a C*-algebra, as a quotient of a C*-algebra by a closed ideal (lesson on C*-algebras, Section 15).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Fix an orthonormal sequence \(\xi\). The map \(\lambda\mapsto q(d^\xi_\lambda)\) induces an isometric \(*\)-isomorphism of \(\ell^\infty/c_0\) onto a C*-subalgebra of \(Q(H)\).
+\item
+  Every representation of \(Q(H)\) on a separable Hilbert space is zero. If \(H\) is separable, \(Q(H)\) is simple: its only closed ideals are \(0\) and \(Q(H)\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\lambda\mapsto d^\xi_\lambda\) is a \(*\)-homomorphism \(\ell^\infty\to B(H)\), so \(\lambda\mapsto q(d^\xi_\lambda)\) is a \(*\)-homomorphism with kernel \(\{\lambda:d^\xi_\lambda\in K(H)\}=c_0\). The induced map on \(\ell^\infty/c_0\) is an injective \(*\)-homomorphism between C*-algebras, hence isometric with closed range (lesson on C*-algebras, Section 4).
+\item
+  If \(H\) is separable, the closed ideals of \(Q(H)\) correspond to the closed ideals of \(B(H)\) that contain \(K(H)\), which are \(K(H)\) and \(B(H)\) by Proposition 7.3; so \(Q(H)\) is simple. Let \(\pi:Q(H)\to B(K)\) be a nonzero \(*\)-representation, where \(K\) is a separable Hilbert space.
+\end{enumerate}
+
+\emph{Case 1: \(H\) separable.} The kernel of \(\pi\) is a closed ideal, not all of \(Q(H)\), so \(\pi\) is injective. Choose an uncountable family \((A_\iota)_{\iota\in\Omega}\) of infinite subsets of \(\mathbb N\) with \(A_\iota\cap A_\kappa\) finite for \(\iota\ne\kappa\). (Number the finite words in the letters \(0,1\) by \(\mathbb N\), and for each infinite \(0\)--\(1\) sequence \(\iota\) let \(A_\iota\) be the set of numbers of its initial segments.) The elements \(P_\iota=q(d^\xi_{1_{A_\iota}})\) are projections, nonzero because \(1_{A_\iota}\notin c_0\), and \(P_\iota P_\kappa=q(d^\xi_{1_{A_\iota\cap A_\kappa}})=0\) for \(\iota\ne\kappa\). So the \(\pi(P_\iota)\) are uncountably many nonzero mutually orthogonal projections on \(K\). Unit vectors in their ranges form an uncountable orthonormal family in the separable space \(K\), which is impossible.
+
+\emph{Case 2: \(H\) nonseparable.} Theorem 8.5 of the Hahn--Banach lesson proves that every uncountable set can be partitioned into uncountably many subsets, each in bijection with the whole set. Apply it to an orthonormal basis of \(H\). Let \(P_\iota\) be the projection onto the closed span of the \(\iota\)-th subfamily, and \(v_\iota\) an isometry of \(H\) onto \(P_\iota H\); then \(v_\iota^*P_\iota v_\iota=1\). The map \(\pi\circ q\) is a nonzero \(*\)-representation of \(B(H)\). If \(\pi(q(P_\iota))=0\), then \(\pi(q(1))=\pi(q(v_\iota^*P_\iota v_\iota))=0\) and \(\pi\circ q=0\). So the \(\pi(q(P_\iota))\) are uncountably many nonzero mutually orthogonal projections on \(K\), which is again impossible. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:888-892}
+\unituses{\texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#61}, \texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#21}, \ref{oa:arbitrary-index-diagonal-operators}, \ref{oa:noncompact-operator-generates-identity}, \ref{oa:well-ordering-and-infinite-cardinal-products}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+\begin{standing}H is a nonzero complex Hilbert space, with inner product linear in the first variable. B(H) denotes its bounded operators. For self-adjoint h, S=sigma(h) is compact in the real norm interval; f(h) for continuous f is the unital isometric continuous functional calculus. Positive operator order agrees with nonnegative quadratic forms.\end{standing}
+\begin{theorem}[Calkin classification of closed ideals of B(H)]\label{oa:calkin-closed-ideals-bounded-operators}
+Let \(H\) be a separable infinite-dimensional Hilbert space. The closed two-sided ideals of \(B(H)\) are \(\{0\}\), \(K(H)\) and \(B(H)\).
+\end{theorem}
+\begin{proof}
+\(K(H)\) is a closed ideal (the Hilbert-space lesson, Theorem 5.1). It is not \(B(H)\), since an orthonormal sequence has no convergent subsequence, so the identity is not compact. Let \(J\neq\{0\}\) be a closed two-sided ideal.
+
+\emph{\(J\) contains \(K(H)\).} Take \(x\in J\) and \(\zeta\in H\) with \(x\zeta\neq0\). For \(\alpha,\beta\in H\),
+\[
+\theta_{\alpha,x\zeta}\,x\,\theta_{\zeta,\beta}=\|x\zeta\|^2\,\theta_{\alpha,\beta}.
+\]
+Indeed, both sides send \(\gamma\) to \(\langle\gamma,\beta\rangle\|x\zeta\|^2\alpha\). So \(J\) contains every rank-one operator, hence every finite-rank operator. Since \(J\) is closed, \(K(H)\subseteq J\) (the Hilbert-space lesson, Theorem 5.1(3)).
+
+\emph{If \(J\neq K(H)\), then \(J=B(H)\).} Take \(x\in J\setminus K(H)\).
+- \emph{\(a=x^*x\in J\) is positive and not compact.} Suppose \(a\) were compact. Let \((\xi_n)\) be bounded, with \(\|\xi_n\|\leq M\). Some subsequence has \(a\xi_n\) convergent, and along it
+\[
+\begin{gathered}
+\|x(\xi_n-\xi_m)\|^2\\
+=\langle a(\xi_n-\xi_m),\xi_n-\xi_m\rangle\\
+\leq2M\|a(\xi_n-\xi_m)\|\to0 .
+\end{gathered}
+\]
+So \(x\) would be compact, a contradiction.
+- \emph{A spectral projection of infinite rank.} For \(\varepsilon>0\) let \(E_\varepsilon=1_{[\varepsilon,\infty)}(a)\). The function \(\lambda1_{[0,\varepsilon)}(\lambda)\) is at most \(\varepsilon\) on \([0,\infty)\), so \(\|a-aE_\varepsilon\|\leq\varepsilon\) by Theorem 3.1. If every \(E_\varepsilon\) had finite rank, then every \(aE_\varepsilon\) would have finite rank, and \(a\) would be compact. So some \(E=E_\varepsilon\) has infinite-dimensional range.
+- \emph{\(E\in J\).} Let \(g(\lambda)=\lambda^{-1}1_{[\varepsilon,\infty)}(\lambda)\), a bounded Borel function on \([0,\infty)\). Then \(g(a)a=(g\iota)(a)=E\). So \(E\in J\).
+- \emph{The identity is in \(J\).} \(EH\) is a closed infinite-dimensional subspace of the separable space \(H\), so it is separable. So \(EH\) and \(H\) both have countably infinite orthonormal bases \((f_n)\) and \((e_n)\) (the Hilbert-space lesson, Theorem 4.1(4)). The operator \(v\) with \(ve_n=f_n\) is an isometry (Theorem 4.1(2) of that lesson). Since \(Ev=v\), we get \(1=v^*v=v^*Ev\in J\). So \(J=B(H)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:384-384}
+\unitcredit{John Williams Calkin, \emph{Two-Sided Ideals and Congruences in the Ring of Bounded Operators in Hilbert Space} (1941); Theorems 1.4 and 1.7, together with norm density of finite-rank operators in compact operators; Annals of Mathematics, second series, 42(4) (1941), 839–873; Theorem 1.4 pp. 841–842, Theorem 1.7 p. 847.}
+\unituses{\ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:hilbert-adjoints-and-numerical-radius}, \ref{oa:bounded-borel-functional-calculus-f44c2908}}
+\unitalso{representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:384-384}\end{unitnotes}
+\begin{standing}H is a nonzero complex Hilbert space, with inner product linear in the first variable. B(H) denotes its bounded operators. For self-adjoint h, S=sigma(h) is compact in the real norm interval; f(h) for continuous f is the unital isometric continuous functional calculus. Positive operator order agrees with nonnegative quadratic forms.\end{standing}
+\begin{exercise}[The separable Calkin algebra is simple]\label{oa:calkin-algebra-is-simple}
+Let \(H\) be separable and infinite-dimensional. Show that \(B(H)/K(H)\) has no closed two-sided ideals other than \(\{0\}\) and itself.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Let \(q\) be the quotient map and \(I\) a closed two-sided ideal of the quotient.
+- \(q^{-1}(I)\) is a closed two-sided ideal of \(B(H)\) that contains \(K(H)\). By Calkin's theorem it is \(K(H)\) or \(B(H)\).
+- Since \(q\) is surjective, \(I=q(q^{-1}(I))\), which is \(\{0\}\) or the whole quotient. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:486-486}
+\unituses{\ref{oa:calkin-closed-ideals-bounded-operators}}
+\unitalso{representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:486-486}\end{unitnotes}
+\begin{standing}H is a nonzero complex Hilbert space, with inner product linear in the first variable. B(H) denotes its bounded operators. For self-adjoint h, S=sigma(h) is compact in the real norm interval; f(h) for continuous f is the unital isometric continuous functional calculus. Positive operator order agrees with nonnegative quadratic forms.\end{standing}
+\begin{exercise}[A proper ideal between compact and bounded operators on a nonseparable Hilbert space]\label{oa:nonseparable-separable-range-ideal}
+Let \(H\) be a Hilbert space that is not separable. Let \(J\) be the norm closure of the set of operators whose range is separable. Show that \(J\) is a closed two-sided ideal with \(K(H)\subsetneq J\subsetneq B(H)\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.}
+- \emph{An ideal.} If \(x\) has separable range, so do \(yx\) (a continuous image of a separable set) and \(xy\) (its range lies in that of \(x\)). If \(x\) and \(x'\) have separable ranges, so does \(x+x'\). So these operators form a two-sided ideal, and its closure \(J\) is a closed two-sided ideal.
+- \emph{\(K(H)\subseteq J\).} A compact operator has separable range (the proof of the Hilbert-space lesson, Theorem 5.1(3)).
+- \emph{\(K(H)\neq J\).} The projection onto the closed span of a countably infinite orthonormal family has separable range, and it is not compact.
+- \emph{\(J\neq B(H)\).} Suppose \(\|1-x\|<1\) for some \(x\) with separable range. Then \(x\) is invertible (Neumann series), so its range is \(H\), which is not separable. So \(1\notin J\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:492-492}
+\unituses{\ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:neumann-series-with-unnormalized-unit}}
+\unitalso{representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:492-492}\end{unitnotes}
+
+\section{Commutative c star representation}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. A is abelian; its character space has the weak* topology.\end{standing}
+\begin{theorem}[Commutative Gelfand–Naimark representation]\label{oa:commutative-c-star-gelfand-naimark}
+For an abelian C*-algebra \(A\), put \(\Omega=\operatorname{Ch}(A)\).
+1. Every character of \(A\) is a \(*\)-homomorphism: \(\omega(x^*)=\overline{\omega(x)}\).
+2. The Gelfand representation \(\mathcal G(x)=\hat x\) is an isometric \(*\)-isomorphism of \(A\) onto \(C_0(\Omega)\). In particular \(A\) is semisimple.
+3. If \(A\) is unital, \(\Omega\) is compact and \(A\cong C(\Omega)\).
+\end{theorem}
+\begin{proof}
+Every element of \(A\) is normal. The Gelfand representation satisfies \(\|\hat x\|_\infty=r(x)\), and \(r(x)=\|x\|\) by Theorem 1.3. Thus \(\mathcal G\) is an isometric homomorphism, and in particular injective. Let \(h\in A_h\) and \(\omega\in\Omega\). Then \(\omega(h)\in\sigma'_A(h)\), because characters take their values in the quasi-spectrum (characters are contractive), and \(\sigma'_A(h)\) is real by Proposition 1.5(3). For \(x=x_1+ix_2\) as in Proposition 1.2, \(\omega(x^*)=\omega(x_1)-i\omega(x_2)=\overline{\omega(x)}\). This is (1), and it says \(\widehat{x^*}=\overline{\hat x}\). The image \(\mathcal G(A)\) is complete, hence closed. It is a self-adjoint subalgebra of \(C_0(\Omega)\). It separates the points of \(\Omega\), since distinct characters differ at some \(x\), and it vanishes nowhere, since characters are not zero. By the Stone--Weierstrass theorem, \(\mathcal G(A)=C_0(\Omega)\). Part (3) holds because the character space of a unital commutative Banach algebra is compact (characters are contractive). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:91-94}
+\unitcredit{Israel M. Gelfand, Mark A. Neumark, \emph{On the imbedding of normed rings into the ring of operators in Hilbert space} (1943); Qualified attribution: the unital commutative representation is supported by section2 Lemma1, pp199–200. This is not an original-priority claim for the entire modern nonunital bundle.; https://www.mathnet.ru/php/archive.phtml?jrnid=sm\&option\_lang=eng\&paperid=6155\&wshow=paper}
+\unituses{\ref{oa:normal-element-spectral-radius-and-unique-c-star-norm}, \ref{oa:c-star-adjoint-unitary-self-adjoint-spectra}, \ref{oa:cartesian-decomposition-and-c-star-unit-norms}, \ref{oa:gelfand-representation-commutative-banach-algebras}, \ref{oa:character-contractivity-and-topology-source-bundle}, \ref{oa:complex-c0-stone-weierstrass}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:95-98; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:91-94}\end{unitnotes}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. Omega and Omega-prime are locally compact Hausdorff; an algebra isomorphism is complex-linear and multiplicative.\end{standing}
+\begin{proposition}[Characters of C0 and recovery of the locally compact space]\label{oa:c0-character-space-and-algebraic-reconstruction}
+(The characters of \(C_0(\Omega)\)). Let \(\Omega\) be an LCH space, and let \(\operatorname{ev}_p(f)=f(p)\) for \(p\in\Omega\) and \(f\in C_0(\Omega)\).
+1. \(p\mapsto\operatorname{ev}_p\) is a homeomorphism of \(\Omega\) onto \(\operatorname{Ch}(C_0(\Omega))\) with the weak* topology. Under it, the Gelfand transform of \(f\) is \(f\) itself.
+2. Two LCH spaces \(\Omega\) and \(\Omega'\) are homeomorphic if and only if \(C_0(\Omega)\) and \(C_0(\Omega')\) are isomorphic as algebras; a \(*\)-isomorphism is not needed.
+3. Every abelian C*-algebra \(A\) is \(*\)-isomorphic to \(C_0(\Omega)\) for an LCH space \(\Omega\), unique up to homeomorphism; one choice is \(\Omega=\operatorname{Ch}(A)\).
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  This is proved in the characters of \(C_0(\Omega)\), by a compactness argument that uses no measure theory. Remark 2.3 gives a second proof.
+\item
+  If \(\Phi:C_0(\Omega)\to C_0(\Omega')\) is an algebra isomorphism, then \(\chi\mapsto\chi\circ\Phi\) is a bijection of \(\operatorname{Ch}(C_0(\Omega'))\) onto \(\operatorname{Ch}(C_0(\Omega))\). It and its inverse \(\chi'\mapsto\chi'\circ\Phi^{-1}\) are weak* continuous, because they are continuous in each evaluation. Composing with the homeomorphisms of (1) gives a homeomorphism \(\Omega'\to\Omega\). The converse is clear: a homeomorphism \(\tau\) gives \(f\mapsto f\circ\tau\).
+\item
+  Existence is Theorem 2.1; uniqueness is (2). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:101-104}
+\unituses{\ref{oa:characters-of-c0-are-point-evaluations}, \ref{oa:commutative-c-star-gelfand-naimark}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:104-107; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:101-104}\end{unitnotes}
+
+\section{Continuous functional calculus}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. A is unital and x is normal; S is the intrinsic spectrum in A. Functions are continuous on S. Part6 requires commutation with x and x*. Part7 assumes the same unit.\end{standing}
+\begin{theorem}[Continuous functional calculus for a normal element]\label{oa:normal-continuous-functional-calculus}
+Let \(A\) be a unital C*-algebra, \(x\in A\) normal, \(S=\sigma_A(x)\), and \(\iota\in C(S)\) the function \(\iota(\lambda)=\lambda\).
+1. There is exactly one unital \(*\)-homomorphism \(\Phi_x:C(S)\to A\) with \(\Phi_x(\iota)=x\). It is an isometric \(*\)-isomorphism of \(C(S)\) onto \(C^*(1,x)\). We write \(f(x)=\Phi_x(f)\).
+2. For \(f,g\in C(S)\) and scalars \(\alpha,\beta\): \((\alpha f+\beta g)(x)=\alpha f(x)+\beta g(x)\), \((fg)(x)=f(x)g(x)\), \(\bar f(x)=f(x)^*\), \(1(x)=1\), and \(p(x)=\sum c_{jk}x^j(x^*)^k\) for \(p(\lambda)=\sum c_{jk}\lambda^j\bar\lambda^k\).
+3. (\emph{Spectral mapping.}) \(\sigma_A(f(x))=f(S)\), and \(f(x)\) is normal.
+4. \(\|f(x)\|=\|f\|_S\).
+5. (\emph{Composition.}) If \(g\in C(f(S))\), then \((g\circ f)(x)=g(f(x))\).
+6. \(f(x)\) commutes with every \(y\in A\) that commutes with \(x\) and \(x^*\).
+7. (\emph{Independence of the algebra.}) If \(B\) is a unital C*-subalgebra of \(A\) containing \(x\), the calculus of \(x\) in \(B\) is the same map.
+8. (\emph{Characters.}) If \(D\) is a commutative unital C*-subalgebra containing \(x\) and \(\chi\in\operatorname{Ch}(D)\), then \(\chi(f(x))=f(\chi(x))\).
+9. (\emph{Real form.}) If \(f\) is real, \(f(x)\) is self-adjoint. For \(x\in A_h\), \(f\mapsto f(x)\) maps \(C(S;\mathbb R)\) isometrically onto the self-adjoint part of \(C^*(1,x)\).
+10. (\emph{Agreement with the holomorphic calculus.}) If \(F\) is holomorphic on an open set \(U\supseteq S\), the element \(F(x)\) given by the holomorphic functional calculus equals \(\Phi_x(F|_S)\).
+\end{theorem}
+\begin{proof}
+If \(A=\{0\}\), then \(S=\varnothing\), \(C(S)=\{0\}\), and everything is trivial. Let \(A\) be nontrivial.
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \emph{Existence.} \(B=C^*(1,x)\) is a commutative unital C*-algebra (Definition 3.1). Put \(\Omega=\operatorname{Ch}(B)\), a compact space, and \(\psi(\omega)=\omega(x)\). By Theorem 2.1, \(\mathcal G_B:B\to C(\Omega)\) is an isometric \(*\)-isomorphism. The map \(\psi\) is continuous, and \(\psi(\Omega)=\sigma_B(x)\), because in a unital commutative Banach algebra the spectrum of an element is the range of its Gelfand transform (the Gelfand representation). By spectral permanence (Theorem 3.2(1)), \(\sigma_B(x)=S\). The map \(\psi\) is injective: if \(\omega(x)=\omega'(x)\), then also \(\omega(x^*)=\omega'(x^*)\) by Theorem 2.1(1), and \(\omega(1)=\omega'(1)=1\); so \(\omega\) and \(\omega'\) agree on the polynomials in \(x\) and \(x^*\), which are dense in \(B\), and characters are continuous (characters are contractive). A continuous bijection of a compact space onto a Hausdorff space is a homeomorphism. So \(f\mapsto f\circ\psi\) is an isometric \(*\)-isomorphism of \(C(S)\) onto \(C(\Omega)\), and \(\Phi_x(f)=\mathcal G_B^{-1}(f\circ\psi)\) is an isometric \(*\)-isomorphism of \(C(S)\) onto \(B\). It is unital, and \(\Phi_x(\iota)=\mathcal G_B^{-1}(\hat x)=x\).
+  \emph{Uniqueness.} A unital \(*\)-homomorphism \(\Phi':C(S)\to A\) with \(\Phi'(\iota)=x\) agrees with \(\Phi_x\) on the polynomials in \(\iota\) and \(\bar\iota\), which are dense in \(C(S)\) (density results). It is contractive by Theorem 4.2. So \(\Phi'=\Phi_x\).
+\item
+  holds because \(\Phi_x\) is a unital \(*\)-homomorphism with \(\Phi_x(\bar\iota)=x^*\).
+\item
+  \(\sigma_A(f(x))=\sigma_B(f(x))\) by Theorem 3.2(1), and this equals \(\sigma_{C(S)}(f)\) because \(\Phi_x\) is an algebra isomorphism onto \(B\). In \(C(S)\), \(f-\mu\) is invertible exactly when it has no zero on \(S\), so \(\sigma_{C(S)}(f)=f(S)\). Images of commuting elements commute, so \(f(x)\) is normal.
+\item
+  \(\Phi_x\) is isometric.
+\item
+  By (3), \(f(x)\) is normal with spectrum \(f(S)\). The map \(g\mapsto(g\circ f)(x)\) is a unital \(*\)-homomorphism \(C(f(S))\to A\) that sends \(\iota\) to \(f(x)\). By the uniqueness in (1), applied to \(f(x)\), it is \(g\mapsto g(f(x))\).
+\item
+  \(y\) commutes with every polynomial in \(x\) and \(x^*\), hence with their limits.
+\item
+  \(\sigma_B(x)=\sigma_A(x)\) by Theorem 3.2(1). The calculus of \(x\) in \(B\) is a unital \(*\)-homomorphism into \(A\) sending \(\iota\) to \(x\); apply the uniqueness in (1).
+\item
+  \(\chi\) restricts to a character of \(C^*(1,x)\subseteq D\), since \(\chi(1)=1\). So \(\chi\circ\Phi_x\) is a character of \(C(S)\), hence evaluation at some \(s\in S\) (Proposition 2.2(1)), and \(s=\chi(\Phi_x(\iota))=\chi(x)\).
+\item
+  If \(f=\bar f\), then \(f(x)^*=\bar f(x)=f(x)\). If \(y\in C^*(1,x)\) is self-adjoint and \(y=f(x)\), then \(\bar f(x)=y^*=y=f(x)\), and injectivity gives \(f=\bar f\).
+\item
+  For \(\lambda\notin S\), both \((\lambda-x)^{-1}\) and \(\Phi_x((\lambda-\iota)^{-1})\) are inverses of \(\lambda-x\), so they are equal. Choose a cycle \(\Gamma\) that surrounds \(S\) in \(U\), as in the definition of the holomorphic calculus. The map \(\lambda\mapsto F(\lambda)(\lambda-\iota)^{-1}\) from \(\Gamma^*\) to \(C(S)\) is continuous. At each \(s\in S\), \(\frac1{2\pi i}\) times its integral takes the value \(\frac1{2\pi i}\int_\Gamma F(\lambda)(\lambda-s)^{-1}\,d\lambda=F(s)\), by Cauchy's integral formula, since \(\operatorname{Ind}_\Gamma(s)=1\); here evaluation at \(s\) is a bounded functional, so it passes through the integral. The bounded linear map \(\Phi_x\) also passes through the integral, so
+  \[
+  \begin{gathered}
+  \Phi_x(F|_S)\\
+  =\frac1{2\pi i}\int_\Gamma F(\lambda)\,\Phi_x\big((\lambda-\iota)^{-1}\big)\,d\lambda\\
+  =\frac1{2\pi i}\int_\Gamma F(\lambda)(\lambda-x)^{-1}\,d\lambda\\
+  =F(x).\\
+  \square
+  \end{gathered}
+  \]
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:261-271}
+\unituses{\ref{oa:generated-c-star-subalgebras}, \ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:c-star-spectral-permanence}, \ref{oa:star-homomorphisms-spectral-contractivity}, \ref{oa:c0-character-space-and-algebraic-reconstruction}, \ref{oa:gelfand-representation-commutative-banach-algebras}, \ref{oa:character-contractivity-and-topology-source-bundle}, \texttt{foundations-of-von-neumann-algebras/banach-algebras-spectrum-holomorphic-functional-calculus-and-gelfand-theory\#28}, \texttt{foundations-of-von-neumann-algebras/banach-algebras-spectrum-holomorphic-functional-calculus-and-gelfand-theory\#29}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:cauchy-integral-theorem-index-zero-cycles}, \ref{oa:polygonal-cycle-surrounds-compact-set}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:264-274; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:261-271}\end{unitnotes}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. The competing map is a unital algebra homomorphism C(S)->C*(1,x), sending the coordinate function to x.\end{standing}
+\begin{remark}[Algebraic uniqueness of the calculus into its generated algebra]\label{oa:algebraic-uniqueness-of-generated-normal-calculus}
+The uniqueness in (1) holds even among unital algebra homomorphisms of \(C(S)\) \emph{into} \(C^*(1,x)\) that send \(\iota\) to \(x\), with no continuity or \(*\) assumed. If \(\Phi'\) is one, \(\sigma=\Phi_x^{-1}\circ\Phi'\) is a unital algebra endomorphism of \(C(S)\) fixing \(\iota\). For \(s\in S\), \(\operatorname{ev}_s\circ\sigma\) is a character, so it is \(\operatorname{ev}_t\) for some \(t\) (Proposition 2.2), and \(t=\operatorname{ev}_s(\sigma(\iota))=s\). So \(\sigma\) is the identity.
+\end{remark}
+\begin{proof}
+\textbf{Remark 5.2.} The uniqueness in (1) holds even among unital algebra homomorphisms of \(C(S)\) \emph{into} \(C^*(1,x)\) that send \(\iota\) to \(x\), with no continuity or \(*\) assumed. If \(\Phi'\) is one, \(\sigma=\Phi_x^{-1}\circ\Phi'\) is a unital algebra endomorphism of \(C(S)\) fixing \(\iota\). For \(s\in S\), \(\operatorname{ev}_s\circ\sigma\) is a character, so it is \(\operatorname{ev}_t\) for some \(t\) (Proposition 2.2), and \(t=\operatorname{ev}_s(\sigma(\iota))=s\). So \(\sigma\) is the identity.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:296-296}
+\unituses{\ref{oa:normal-continuous-functional-calculus}, \ref{oa:c0-character-space-and-algebraic-reconstruction}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:299-299; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:296-296}\end{unitnotes}
+
+\section{Operator sequence ideals}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is separable and infinite-dimensional. Diagonal operators may be placed on any orthonormal sequence and extended by zero on its complement. E is a linear subspace of c0.\end{standing}
+\begin{definition}[Characteristic sequence spaces and symmetric solid subspaces]\label{oa:symmetric-solid-sequence-spaces}
+For an ideal \(J\) of \(B(H)\) let \(E(J)\) be the set of \(\lambda\in\ell^\infty\) such that \(d^\xi_\lambda\in J\) for some orthonormal sequence \(\xi\). A linear subspace \(E\) of \(c_0\) is \emph{solid} if \(\mu\in E\) whenever \(\lambda\in E\) and \(|\mu_n|\le|\lambda_n|\) for all \(n\); solid subspaces are the ideals of \(c_0\) in the sense of ordered vector spaces. A solid subspace is \emph{symmetric} if \((\lambda_{\pi(n)})_n\in E\) for every \(\lambda\in E\) and every bijection \(\pi\) of \(\mathbb N\). For a symmetric solid subspace \(E\) let
+\[
+J(E)=\{x\in K(H):\ s(x)\in E\}.
+\]
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:759-762}
+\unituses{\ref{oa:arbitrary-index-diagonal-operators}, \ref{oa:singular-values-of-compact-operators}}\end{unitnotes}
+\begin{standing}E is a nonzero symmetric solid linear subspace of c0; domination is allowed after an injection from the nonzero support.\end{standing}
+\begin{lemma}[Subsequences, zero insertion and doubling in symmetric solid spaces]\label{oa:solid-symmetric-sequence-rearrangements}
+Let \(E\ne0\) be a symmetric solid subspace of \(c_0\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(E\) contains \(c_{00}\).
+\item
+  Let \(\lambda\in E\) and \(\mu\in c_0\), and suppose there is an injective map \(\sigma\) from \(S=\{n:\mu_n\ne0\}\) into \(\mathbb N\) with \(|\mu_n|\le|\lambda_{\sigma(n)}|\) for \(n\in S\). Then \(\mu\in E\).
+\end{enumerate}
+
+In particular, \(E\) contains every subsequence of each of its elements, every sequence obtained from one of its elements by inserting zeros or by prefixing finitely many terms, and the sequence \((\lambda_1,\lambda_1,\lambda_2,\lambda_2,\dots)\) for each \(\lambda\in E\).
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Some \(\lambda\in E\) has a coordinate \(\lambda_m\ne0\). Then \(|\delta_m|\le|\lambda/\lambda_m|\) coordinatewise, so \(\delta_m\in E\); by symmetry every \(\delta_n\in E\), and \(E\) is a subspace.
+\item
+  If \(S\) is finite, \(\mu\in c_{00}\subseteq E\). Suppose \(S\) is infinite, and first assume that \(\mathbb N\setminus S\) and \(\mathbb N\setminus\sigma(S)\) are both infinite. Then \(\sigma\) extends to a bijection \(\pi\) of \(\mathbb N\) (map \(\mathbb N\setminus S\) bijectively onto \(\mathbb N\setminus\sigma(S)\)). The sequence \(\rho=(\lambda_{\pi(n)})_n\) lies in \(E\) by symmetry, and \(|\mu_n|\le|\rho_n|\) for all \(n\), so \(\mu\in E\) by solidity. In general, list \(S=\{k_1<k_2<\cdots\}\) and put \(S_1=\{k_1,k_3,\dots\}\), \(S_2=\{k_2,k_4,\dots\}\). For \(i=1,2\) the complement of \(S_i\) contains \(S_{3-i}\) and the complement of \(\sigma(S_i)\) contains \(\sigma(S_{3-i})\), so both are infinite, and the first case gives \(\mu1_{S_i}\in E\). Hence \(\mu=\mu1_{S_1}+\mu1_{S_2}\in E\).
+\end{enumerate}
+
+For the examples: a subsequence \((\lambda_{n_k})_k\) uses \(\sigma(k)=n_k\); inserting zeros uses the inverse of the placement map; prefixing finitely many terms gives a sequence in \(c_{00}\) plus a sequence of the previous kind; and \((\lambda_1,\lambda_1,\lambda_2,\lambda_2,\dots)\) is the sum of the two sequences that carry \(\lambda_n\) at the places \(2n-1\) and \(2n\) respectively. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:764-770}
+\unituses{\ref{oa:cantor-schroeder-bernstein}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is separable and infinite-dimensional. J is a nonzero proper algebraic two-sided ideal. E is a nonzero symmetric solid linear subspace of c0.\end{standing}
+\begin{theorem}[Calkin correspondence between operator ideals and symmetric solid sequence spaces]\label{oa:calkin-algebraic-ideal-sequence-correspondence}
+Let \(H\) be separable and infinite-dimensional. For every nonzero proper ideal \(J\) of \(B(H)\), \(E(J)\) is a nonzero symmetric solid subspace of \(c_0\); for every nonzero symmetric solid subspace \(E\) of \(c_0\), \(J(E)\) is a nonzero proper ideal; and the maps \(J\mapsto E(J)\) and \(E\mapsto J(E)\) are inverse to each other. Moreover, \(\lambda\in E(J)\) if and only if \(d^\xi_\lambda\in J\) for every orthonormal sequence \(\xi\), and \(x\in J\) if and only if \(x\) is compact and \(s(x)\in E(J)\).
+
+Under this correspondence \(c_{00}\), \(\ell^1\), \(\ell^2\) and \(c_0\) correspond to \(F(H)\), \(\mathcal L^1(H)\), \(\mathcal L^2(H)\) and \(K(H)\), by Theorems 3.3(b) and 4.3(b).
+\end{theorem}
+\begin{proof}
+\emph{Step 1: \(E(J)\) does not depend on the orthonormal sequence.} Let \(d^\xi_\lambda\in J\) and let \(\eta\) be another orthonormal sequence. The operator \(v\zeta=\sum_n\langle\zeta,\xi_n\rangle\eta_n\) has norm at most \(1\), maps \(\xi_n\) to \(\eta_n\), and \(v^*\zeta=\sum_n\langle\zeta,\eta_n\rangle\xi_n\). Then \(vd^\xi_\lambda v^*\zeta=\sum_n\lambda_n\langle\zeta,\eta_n\rangle\eta_n=d^\eta_\lambda\zeta\), so \(d^\eta_\lambda\in J\).
+
+\emph{Step 2: \(E(J)\) is a nonzero symmetric solid subspace of \(c_0\).} By Proposition 7.3, \(J\subseteq K(H)\), so \(E(J)\subseteq c_0\). Using one orthonormal sequence for all elements, \(d^\xi_{\lambda+\mu}=d^\xi_\lambda+d^\xi_\mu\) and \(d^\xi_{c\lambda}=cd^\xi_\lambda\) show that \(E(J)\) is a subspace. If \(|\mu|\le|\lambda|\) coordinatewise, put \(\beta_n=\mu_n/\lambda_n\) when \(\lambda_n\ne0\) and \(\beta_n=0\) otherwise; then \(\beta\in\ell^\infty\) and \(d^\xi_\mu=d^\xi_\beta d^\xi_\lambda\in J\). For a bijection \(\pi\), \(d^\xi_{\lambda\circ\pi}=d^\eta_\lambda\) with the orthonormal sequence \(\eta_m=\xi_{\pi^{-1}(m)}\), which lies in \(J\) by Step 1. Finally \(F(H)\subseteq J\) by Proposition 7.1, so \(\delta_1\in E(J)\).
+
+\emph{Step 3: \(J(E)\) is a nonzero proper ideal.} Let \(x,y\in J(E)\). By Proposition 2.5(b) with \(m=n\), \(s_{2n-1}(x+y)\le s_n(x)+s_n(y)\), and \(s_{2n}(x+y)\le s_{2n-1}(x+y)\). So, coordinatewise,
+\[
+\begin{gathered}
+s(x+y)\\
+\le D\big(s(x)+s(y)\big),\\
+D(\alpha)\\
+=(\alpha_1,\alpha_1,\alpha_2,\alpha_2,\dots).
+\end{gathered}
+\]
+By Lemma 7.6, \(D(s(x)+s(y))\in E\), and by solidity \(s(x+y)\in E\). Also \(s(cx)=|c|\,s(x)\), and \(s(axb)\le\|a\|\,\|b\|\,s(x)\) by Proposition 2.5(a). So \(J(E)\) is an ideal. It contains \(F(H)\), because \(c_{00}\subseteq E\), and it lies in \(K(H)\ne B(H)\).
+
+\emph{Step 4: \(E(J(E))=E\).} Let \(\lambda\in c_0\) and let \(\xi\) be an orthonormal sequence. By Example 2.6, \(s(d^\xi_\lambda)\) lists the nonzero \(|\lambda_n|\) in decreasing order. So there are injective maps \(\sigma\) from the support of \(s(d^\xi_\lambda)\) into \(\mathbb N\) with \(s_k(d^\xi_\lambda)=|\lambda_{\sigma(k)}|\), and \(\tau\) from the support of \(\lambda\) into \(\mathbb N\) with \(|\lambda_n|=s_{\tau(n)}(d^\xi_\lambda)\). If \(\lambda\in E\), then \(s(d^\xi_\lambda)\in E\) by Lemma 7.6(b) with \(\sigma\), so \(d^\xi_\lambda\in J(E)\) and \(\lambda\in E(J(E))\). If \(\lambda\in E(J(E))\), then \(d^\eta_\lambda\in J(E)\) for some \(\eta\), so \(s(d^\eta_\lambda)\in E\), and Lemma 7.6(b) with \(\tau\) gives \(\lambda\in E\).
+
+\emph{Step 5: \(J(E(J))=J\).} Let \(x\in J\). Then \(x\) is compact. Write \(x\) as in (2.1). If the family \((e_n)\) is finite, extend it to an orthonormal sequence, which is possible since \(H\) is infinite-dimensional. By Theorem 2.3(b),(d), \(|x|=vx\in J\) and \(|x|=d^e_{s(x)}\). So \(s(x)\in E(J)\) and \(x\in J(E(J))\). Conversely, if \(x\in J(E(J))\), then \(s(x)\in E(J)\), so \(|x|=d^e_{s(x)}\in J\) by Step 1, and \(x=v^*|x|\in J\) by Theorem 2.3(d).
+
+The last two statements of the theorem are Step 1 and Step 5. \(\square\)
+
+\textbf{Proposition 7.7A (algebraic sequence ideals and solidity).}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:778-781}
+\unitcredit{John W. Calkin, \emph{Two-Sided Ideals and Congruences in the Ring of Bounded Operators in Hilbert Space} (1941); Published spectral ideal correspondence, Theorem 1.6, p. 842. The modern symmetric-solid formulation is matched in substance; the source explicitly acknowledges von Neumann for this theorem.; https://www.math.nagoya-u.ac.jp/\textasciitilde{}richard/teaching/s2017/Calkin\_1941.pdf; John von Neumann, \emph{Ideal characterization communicated to Calkin and recorded in Calkin, Two-Sided Ideals and Congruences} (1941); Acknowledged for Theorem 1.6 on pp. 839 and 842. This year is the publication of the recorded result; the date of communication is unresolved.; https://www.math.nagoya-u.ac.jp/\textasciitilde{}richard/teaching/s2017/Calkin\_1941.pdf}
+\unituses{\ref{oa:noncompact-operator-generates-identity}, \ref{oa:finite-rank-minimal-operator-ideal}, \ref{oa:singular-values-as-approximation-numbers}, \ref{oa:solid-symmetric-sequence-rearrangements}, \ref{oa:diagonal-singular-values}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:trace-class-singular-value-characterization}}\end{unitnotes}
+\begin{standing}E is an algebraic linear ideal in c0 in part (b), not assumed stable under all ell-infinity multipliers. m\_k=2\textasciicircum{}(2\textasciicircum{}k), a\_k=1/m\_k and finite sums use convergent coefficient sequences. No claim of original authorship for the counterexample is established.\end{standing}
+\begin{proposition}[A permutation-invariant algebraic c0 ideal need not be solid]\label{oa:algebraic-c0-ideal-need-not-be-solid}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  A linear subspace \(E\subseteq c_0\) is solid if and only if it is stable under multiplication by every \(b\in\ell^\infty\). Thus the sequence spaces in Theorem 7.7 are exactly the nonzero permutation-invariant ideals of \(\ell^\infty\) contained in \(c_0\).
+\item
+  Being an algebraic ideal of \(c_0\), invariant under permutations, subsequences and adjoining arbitrary finite prefixes, does \textbf{not} suffice. There is even such a self-adjoint ideal invariant under arbitrary insertions of zeros which is not solid and cannot equal \(E(J)\) for any operator ideal \(J\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (a), if \(E\) is solid and \(b\) is bounded, then \(|b\lambda|\le\|b\|_\infty|\lambda|\) gives \(b\lambda\in E\). Conversely, if \(|\mu_n|\le|\lambda_n|\), set \(b_n=\mu_n/\lambda_n\) where \(\lambda_n\ne0\), and \(b_n=0\) otherwise. Then \(b\in\ell^\infty\), \(\mu=b\lambda\), and bounded-multiplier stability gives solidity. Apply Theorem 7.7 for the last assertion.
+
+For (b), let \(c\) denote the algebra of convergent complex sequences. Set
+\[
+\begin{gathered}
+m_k=2^{2^k},\qquad a_k=m_k^{-1},\qquad N_0=0,\\
+N_k=\sum_{j=1}^k m_j,\qquad
+B_k=\{N_{k-1}+1,\ldots,N_k\}.
+\end{gathered}
+\]
+Define positive null sequences \(\lambda,\mu\) by
+\begin{equation*}
+\lambda_{N_{k-1}+j}=a_k,\qquad
+\mu_{N_{k-1}+j}=\frac{j}{m_k}a_k
+\quad(1\le j\le m_k).
+\tag{7.1}
+\end{equation*}
+In particular \(0\le\mu\le\lambda\). The blocks have two properties:
+\begin{equation*}
+\frac{N_{k-1}}{m_k}\longrightarrow0,
+\qquad
+q_k:=\frac{a_{k+1}}{a_k}=\frac1{m_k}\longrightarrow0.
+\tag{7.2}
+\end{equation*}
+Indeed, \(m_k=m_{k-1}^2\) and
+\(N_{k-1}/m_k\le(k-1)/m_{k-1}\to0\).
+
+For an injection \(\sigma:D\to\mathbb N\), where \(D\subseteq\mathbb N\) is arbitrary, define
+\[
+(T_\sigma x)_n=
+\begin{cases}x_{\sigma(n)},&n\in D,\\0,&n\notin D.\end{cases}
+\]
+This maps \(c_0\) into \(c_0\): the inverse image under an injection of a finite set is finite. Let
+\begin{equation*}
+E=\left\{f+\sum_{i=1}^r b^{(i)}T_{\sigma_i}\lambda:
+f\in c_{00},\ b^{(i)}\in c,\ r<\infty\right\},
+\tag{7.3}
+\end{equation*}
+where an empty sum is permitted and multiplication is coordinatewise.
+
+\emph{Step 1: the stated ideal and invariance properties.} The set \(E\) is a linear subspace of \(c_0\), contains \(c_{00}\) and \(\lambda\), and is closed under complex conjugation. If \(d\in c_0\), then \(db^{(i)}\in c_0\subset c\), so \(dE\subseteq E\): it is an algebraic ideal of \(c_0\).
+
+It is stable under every \(T_\tau\). To see this for a summand \(bT_\sigma\lambda\), let \(z=\lim b_n\), and define \(b'_n=b_{\tau(n)}\) on the domain of \(\tau\) and \(b'_n=z\) elsewhere. Since \(\tau\) is injective, \(b'\to z\). On the domain
+\(D'=\{n\in\operatorname{dom}\tau:\tau(n)\in\operatorname{dom}\sigma\}\),
+the composition \(\sigma\circ\tau\) is injective, and
+\[
+T_\tau(bT_\sigma\lambda)=b'T_{\sigma\circ\tau}\lambda.
+\]
+Also \(T_\tau f\) has finite support. Permutations, subsequences and insertions of zeros are special cases of these partial injections. Adjoining a finite prefix is a right shift, realized by a partial injection, followed by addition of a member of \(c_{00}\).
+
+\emph{Step 2: the restriction on values within a long block.} Suppose \(\mu\in E\), and fix a representation (7.3) with coefficients \(b^{(i)}\to z_i\). For large \(k\), the block \(B_k\) misses the support of \(f\). Call a coordinate \(n\in B_k\) exceptional if some \(\sigma_i(n)\) belongs to an earlier block. Each \(\sigma_i\) is injective, so there are at most \(rN_{k-1}\) exceptional coordinates in \(B_k\).
+
+At every other coordinate, each \((T_{\sigma_i}\lambda)_n/a_k\) is either \(1\), or has absolute value at most \(q_k\). The latter case includes a missing coordinate of the partial injection. Put
+\[
+\begin{gathered}
+S=\left\{\sum_{i\in A}z_i:A\subseteq\{1,\ldots,r\}\right\},\\
+\delta_k=\max_{1\le i\le r}\ \sup_{n>N_{k-1}}|b^{(i)}_n-z_i|,\\
+\varepsilon_k=r\delta_k+q_k\sum_{i=1}^r|z_i|\longrightarrow0.
+\end{gathered}
+\]
+For \(r=0\), interpret \(S=\{0\}\), \(\delta_k=\varepsilon_k=0\). Replacing each coefficient by its limit costs at most \(r\delta_k\); omitting the terms from later blocks costs at most \(q_k\sum_i|z_i|\). Thus every nonexceptional coordinate satisfies
+\begin{equation*}
+\operatorname{dist}(\mu_n/a_k,S)\le\varepsilon_k.
+\tag{7.4}
+\end{equation*}
+
+\emph{Step 3: the ramp violates that restriction.} Choose a closed interval \(I=[u,v]\subset(0,1)\) of positive length with \(I\cap S=\varnothing\). Such an interval exists because \(S\) is finite. Its distance \(d\) from \(S\) is positive. Among the grid points \(j/m_k\), at least \((v-u)m_k-2\) lie in \(I\). By (7.2), for all sufficiently large \(k\) this number exceeds \(rN_{k-1}\), and also \(\varepsilon_k<d\). Hence some nonexceptional \(n=N_{k-1}+j\) has \(\mu_n/a_k=j/m_k\in I\), contradicting (7.4).
+
+Therefore \(\mu\notin E\), although \(\lambda\in E\) and \(0\le\mu\le\lambda\). This proves that \(E\) is not solid. The same ramp is a bounded multiplier: \(\mu=d\lambda\) with \(d_{N_{k-1}+j}=j/m_k\in[0,1]\). Thus \(E\) is not an ideal of \(\ell^\infty\). Finally, Step 2 of Theorem 7.7 proves that every \(E(J)\) is solid, so no operator ideal can have \(E(J)=E\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:806-808}
+\unituses{\ref{oa:calkin-algebraic-ideal-sequence-correspondence}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is separable and infinite-dimensional; the two chosen orthonormal sequences have mutually orthogonal closed spans.\end{standing}
+\begin{example}[A hereditary additive singular-value cone may fail to define an ideal]\label{oa:singular-value-cones-need-doubling}
+One may try to describe an ideal \(J\) by the set \(\Sigma(J)=\{s(x):x\in J\}\) of decreasing sequences alone. This set is hereditary (a decreasing sequence below a member is a member) and closed under addition. These two properties do not suffice. Let \(\Sigma\) be the set of decreasing nonnegative sequences \(\alpha\) with \(\alpha_n\le C2^{-n}\) for some \(C\). It is hereditary and closed under addition, but \(\{x\in K(H):s(x)\in\Sigma\}\) is not closed under addition. Indeed, let \(\xi\) and \(\eta\) be orthonormal sequences with \(\xi_n\perp\eta_m\) for all \(n,m\), and \(\lambda_n=2^{-n}\). Then \(s(d^\xi_\lambda)=s(d^\eta_\lambda)=\lambda\in\Sigma\), while \(d^\xi_\lambda+d^\eta_\lambda\) has each eigenvalue \(2^{-n}\) twice, so \(s_{2n}(d^\xi_\lambda+d^\eta_\lambda)=2^{-n}\), which is not \(O(2^{-2n})\). The missing condition is closure under \(D\), which Theorem 7.7 obtains from symmetry and solidity (Lemma 7.6).
+\end{example}
+\begin{proof}
+\textbf{Example 7.8} (why the doubling operation matters). One may try to describe an ideal \(J\) by the set \(\Sigma(J)=\{s(x):x\in J\}\) of decreasing sequences alone. This set is hereditary (a decreasing sequence below a member is a member) and closed under addition. These two properties do not suffice. Let \(\Sigma\) be the set of decreasing nonnegative sequences \(\alpha\) with \(\alpha_n\le C2^{-n}\) for some \(C\). It is hereditary and closed under addition, but \(\{x\in K(H):s(x)\in\Sigma\}\) is not closed under addition. Indeed, let \(\xi\) and \(\eta\) be orthonormal sequences with \(\xi_n\perp\eta_m\) for all \(n,m\), and \(\lambda_n=2^{-n}\). Then \(s(d^\xi_\lambda)=s(d^\eta_\lambda)=\lambda\in\Sigma\), while \(d^\xi_\lambda+d^\eta_\lambda\) has each eigenvalue \(2^{-n}\) twice, so \(s_{2n}(d^\xi_\lambda+d^\eta_\lambda)=2^{-n}\), which is not \(O(2^{-2n})\). The missing condition is closure under \(D\), which Theorem 7.7 obtains from symmetry and solidity (Lemma 7.6).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:884-884}
+\unituses{\ref{oa:diagonal-singular-values}, \ref{oa:solid-symmetric-sequence-rearrangements}, \ref{oa:calkin-algebraic-ideal-sequence-correspondence}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. 1≤p<q<infinity. For the displayed use of Calkin correspondence, H is separable and infinite-dimensional; the elementary singular-value inclusion itself holds for compact operators on arbitrary H.\end{standing}
+\begin{corollary}[Schatten ideals from symmetric solid ell-p spaces and their inclusions]\label{oa:schatten-ideal-inclusions}
+\begin{itemize}
+\tightlist
+\item
+  \emph{Schatten classes.} For \(1\leq p<\infty\), the symmetric solid subspace \(\ell^p\subset c_0\) corresponds under Theorem 7.7 to the ideal of compact operators with \(\sum_ns_n(x)^p<\infty\). These ideals increase with \(p\): an \(\ell^p\) sequence is bounded, and \(\sum|s_n|^q\leq\|s\|_\infty^{q-p}\sum|s_n|^p\) for \(q>p\). The cases \(p=1,2\) are the trace and Hilbert--Schmidt classes. Proposition 11.18 gives the full proof that Theorem 11.2 extends to every finite \(p>1\), while Remark 11.17 gives the obstruction at \(p=1\).
+\end{itemize}
+\end{corollary}
+\begin{proof}
+\begin{itemize}
+\tightlist
+\item
+  \emph{Schatten classes.} For \(1\leq p<\infty\), the symmetric solid subspace \(\ell^p\subset c_0\) corresponds under Theorem 7.7 to the ideal of compact operators with \(\sum_ns_n(x)^p<\infty\). These ideals increase with \(p\): an \(\ell^p\) sequence is bounded, and \(\sum|s_n|^q\leq\|s\|_\infty^{q-p}\sum|s_n|^p\) for \(q>p\). The cases \(p=1,2\) are the trace and Hilbert--Schmidt classes. Proposition 11.18 gives the full proof that Theorem 11.2 extends to every finite \(p>1\), while Remark 11.17 gives the obstruction at \(p=1\).
+\end{itemize}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1611-1611}
+\unituses{\ref{oa:calkin-algebraic-ideal-sequence-correspondence}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+
+\section{Order and projections}
+\begin{standing}B is a possibly nonunital C-star algebra. The positive contractions are ordered in its unitization; all polynomial witnesses remain in B.\end{standing}
+\begin{lemma}[The extreme positive contractions of a C-star algebra are its projections]\label{oa:extreme-positive-contractions-are-projections}
+In a C\(^*\)-algebra \(\mathcal B\) of operators, the extreme points of \(\{x\in\mathcal B:\ 0\leq x\leq1\}\) are exactly the projections in \(\mathcal B\).
+\end{lemma}
+\begin{proof}
+Let \(p\) be a projection and \(p=\frac12(x+y)\) with \(0\leq x,y\leq1\). Then \((1-p)x(1-p)\leq2(1-p)p(1-p)=0\), so \(x=pxp\leq p\), and likewise \(y\leq p\). From \(x+y=2p\) we get \(x=p\). If \(x\) is not a projection, then \(x-x^2\neq0\), and \(x=\frac12\bigl((2x-x^2)+x^2\bigr)\), where \(0\leq x^2\leq1\) and \(0\leq2x-x^2=1-(1-x)^2\leq1\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:816-816}
+\unituses{\ref{oa:positive-operators-below-complementary-projections}, \ref{oa:normal-continuous-functional-calculus}}\end{unitnotes}
+
+\section{Spectral permanence}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. Generated nonunital algebras use polynomials without a constant term; C*(1,E) requires an ambient unit.\end{standing}
+\begin{definition}[Generated C*-subalgebras and their unit conventions]\label{oa:generated-c-star-subalgebras}
+In a C*-algebra \(A\), a \emph{C*-subalgebra} is a norm-closed subalgebra \(B\) with \(B^*=B\); with the inherited structure, \(B\) is itself a C*-algebra. If \(A\) is unital, \(B\) is a \emph{unital C*-subalgebra} when \(1_A\in B\). Intersections of C*-subalgebras are C*-subalgebras. So every \(E\subseteq A\) lies in a smallest C*-subalgebra \(C^*(E)\), the C*-subalgebra \emph{generated} by \(E\); for unital \(A\), \(C^*(1,E)\) is the smallest unital one. \(C^*(E)\) is the closure of the set of noncommutative polynomials without constant term in the elements of \(E\cup E^*\). If \(x\) is normal, \(C^*(x)\) and \(C^*(1,x)\) are commutative, because \(x\), \(x^*\) and \(1\) commute and closures of commutative algebras are commutative.
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:137-137}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:140-140; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:137-137}\end{unitnotes}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. B is a norm-closed *-subalgebra; equality of intrinsic spectra assumes the same unit.\end{standing}
+\begin{theorem}[Spectral permanence for C*-subalgebras]\label{oa:c-star-spectral-permanence}
+Let \(A\) be a C*-algebra, \(B\subseteq A\) a C*-subalgebra, and \(x\in B\).
+1. If \(A\) is unital and \(1_A\in B\), then \(\sigma_B(x)=\sigma_A(x)\). Equivalently, an element of \(B\) that is invertible in \(A\) has its inverse in \(B\).
+2. \(\sigma'_B(x)=\sigma'_A(x)\).
+3. If \(A\) and \(B\) are both unital, possibly with different identities, then \(\sigma_B(x)\cup\{0\}=\sigma_A(x)\cup\{0\}\).
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Always \(\sigma_A(x)\subseteq\sigma_B(x)\), because an inverse in \(B\) is an inverse in \(A\). It is enough to show that \(y\in B\cap G(A)\) implies \(y^{-1}\in B\); apply this to \(y=\lambda-x\).
+  \emph{First, \(y\) self-adjoint.} Then \(0\notin\sigma_A(y)\), and \(\sigma_B(y)\subseteq\mathbb R\) by Proposition 1.5(3), applied in the C*-algebra \(B\). So \(y-i/n\) is invertible in \(B\) for every \(n\geq1\). In \(A\), \(y-i/n\to y\in G(A)\), and inversion is continuous on \(G(A)\) (invertible elements and the Neumann series). So \((y-i/n)^{-1}\to y^{-1}\), and \(y^{-1}\in B\) because \(B\) is closed.
+  \emph{General \(y\).} The elements \(y^*y\) and \(yy^*\) of \(B\) are self-adjoint and invertible in \(A\). By the first step their inverses lie in \(B\). Then \((y^*y)^{-1}y^*\) is a left inverse and \(y^*(yy^*)^{-1}\) a right inverse of \(y\) in \(B\), so \(y\) is invertible in \(B\).
+\item
+  Let \(B'=B+\mathbb C1\subseteq\widetilde A\). It is a unital C*-subalgebra of \(\widetilde A\): it is \(*\)-closed, and closed because \(B\) is closed and has codimension at most one in it. Since \(q(1)=1\) and \(q(B)=0\), \(B\cap\mathbb C1=\{0\}\). So \(b+\lambda1\mapsto(b,\lambda)\) is an algebra isomorphism of \(B'\) onto the unitization \(B_1\) of \(B\), and spectra agree under algebra isomorphisms. By (1) in \(\widetilde A\),
+  \[
+  \sigma'_B(x)=\sigma_{B_1}(x)=\sigma_{B'}(x)=\sigma_{\widetilde A}(x)=\sigma'_A(x).
+  \]
+\item
+  combines (2) with the relation \(\sigma'=\sigma\cup\{0\}\) for unital algebras (spectrum and quasi-spectrum). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:139-142}
+\unituses{\ref{oa:c-star-adjoint-unitary-self-adjoint-spectra}, \ref{oa:generated-c-star-subalgebras}, \ref{oa:neumann-series-with-unnormalized-unit}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:forced-algebraic-unitization}, \ref{oa:left-regular-c-star-unitization-norm}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:142-145; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:139-142}\end{unitnotes}
+
+\section{Star homomorphisms}
+\begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. The domain is a Banach algebra whose involution need not be continuous; the target is a C*-algebra. The estimate with C needs ||x*||<=C||x||.\end{standing}
+\begin{theorem}[Spectral bounds and automatic contractivity of *-homomorphisms]\label{oa:star-homomorphisms-spectral-contractivity}
+Let \(A\) be a Banach algebra with an involution that is not assumed to be continuous, \(B\) a C*-algebra, and \(\pi:A\to B\) a \(*\)-homomorphism. Then for every \(x\in A\)
+\begin{equation*}
+\begin{gathered}
+\sigma'_B(\pi(x))\\
+\subseteq\sigma'_A(x),\\
+\|\pi(x)\|^2\\
+\leq r_A(x^*x)\\
+\leq\|x^*x\|\\
+\leq\|x^*\|\,\|x\| .
+\end{gathered}
+\tag{4.1}
+\end{equation*}
+Consequently:
+1. if \(\|x^*\|\leq C\|x\|\) for all \(x\), then \(\|\pi(x)\|\leq C^{1/2}\|x\|\);
+2. if the involution is isometric, then \(\|\pi(x)\|\leq\|x\|\);
+3. in particular every \(*\)-homomorphism between C*-algebras is contractive, whatever is assumed about its continuity.
+\end{theorem}
+\begin{proof}
+The map \(\pi_1(a+\lambda)=\pi(a)+\lambda\) is a unital homomorphism from \(A_1\) to \(\widetilde B\), and unital homomorphisms map invertible elements to invertible elements. So \(\lambda\notin\sigma'_A(x)\) implies \(\lambda\notin\sigma'_B(\pi(x))\), and \(r_B(\pi(y))\leq r_A(y)\) for all \(y\). The element \(\pi(x)^*\pi(x)=\pi(x^*x)\) is self-adjoint, so by Theorem 1.3(1)
+\[
+\begin{gathered}
+\|\pi(x)\|^2\\
+=\|\pi(x^*x)\|\\
+=r_B(\pi(x^*x))\\
+\leq r_A(x^*x)\\
+\leq\|x^*x\| ,
+\end{gathered}
+\]
+where the last step uses \(r_A(y)\leq\|y\|\) (the spectrum is compact). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:163-178}
+\unituses{\ref{oa:normal-element-spectral-radius-and-unique-c-star-norm}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:forced-algebraic-unitization}}
+\unitalso{KT-CP/prerequisites/src/exact/foundations-of-von-neumann-algebras/50F1FFA37C83/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:166-181; NCG-FOLIATIONS/companions/src/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones.md:163-178}\end{unitnotes}
+
+\section{Unitary generators}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. The algebra is a unital norm-closed star-subalgebra of B(H).\end{standing}
+\begin{proposition}[Every element is a linear combination of four unitaries]\label{oa:four-unitaries-span-unital-operator-algebra}
+Every element of a unital norm-closed *-algebra is a complex linear combination of at most four unitaries. For a self-adjoint contraction \(b\), the calculus gives
+\end{proposition}
+\begin{proof}
+Every element of a unital norm-closed *-algebra is a complex linear combination of at most four unitaries. For a self-adjoint contraction \(b\), the calculus gives
+\(c=(I-b^2)^{1/2}\) commuting with \(b\). Thus
+
+\[
+v=b+ic,\qquad v^*v=vv^*=I,\qquad b=(v+v^*)/2.
+\]
+
+Scale any nonzero self-adjoint element to a contraction. Then decompose a general \(z\) as
+\((z+z^*)/2+i(z-z^*)/(2i)\), two self-adjoint parts, obtaining at most four unitaries. Zero parts can be omitted.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:268-268}
+\unituses{\ref{oa:rectangular-adjoints-and-cstar-norm}, \ref{oa:selfadjoint-isometric-continuous-calculus}, \ref{oa:positive-square-root-bk}}\end{unitnotes}

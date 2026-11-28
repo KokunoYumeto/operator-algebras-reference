@@ -1,0 +1,1914 @@
+% OA OA.1.02: Hilbert spaces, bounded operators, compact and trace-class operators. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Hilbert spaces, bounded operators, compact and trace-class operators}
+\chaptermark{Hilbert spaces}
+\label{oa:OA.1.02}
+\begin{chapterintro}
+The reviewed portion builds Hilbert-space geometry, representation of functionals and forms, adjoints and orthonormal expansions. It develops compact operators, singular values, Hilbert–Schmidt and trace-class operators, and the trace duality needed for operator topologies and preduals. Bounded factorization makes inequalities usable as actual range statements. Further source comparison and the chapter coverage census remain open.
+\end{chapterintro}
+
+\section{Inner products, positive forms and polarization}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars.\end{standing}
+\begin{lemma}[Inner-product inequalities and parallelogram identity]\label{oa:real-complex-inner-product-inequalities-rc}
+Positivity and definiteness are inner-product axioms. If \(y\ne0\), expansion using the linear-first convention gives
+\[
+0\leq\left\|x-\frac{\langle x,y\rangle}{\|y\|^2}y\right\|^2
+=\|x\|^2-\frac{|\langle x,y\rangle|^2}{\|y\|^2}.
+\]
+Hence \(|\langle x,y\rangle|\leq\|x\|\|y\|\); the case \(y=0\) is immediate. For a real inner product the same computation uses the real scalar \((x,y)_{\mathbb R}/\|y\|^2\). Expansion and this inequality give
+\[
+\|x+y\|^2
+=\|x\|^2+2\operatorname{Re}\langle x,y\rangle+\|y\|^2
+\leq(\|x\|+\|y\|)^2,
+\]
+so the induced norm satisfies the triangle inequality. Expanding both squares and cancelling the mixed terms also gives the parallelogram identity
+\[
+\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2.
+\]
+These computations apply in arbitrary dimension and to the underlying real Hilbert space.
+\end{lemma}
+\begin{proof}
+\textbf{The inner-product inequalities.} Positivity and definiteness are inner-product axioms. If \(y\ne0\), expansion using the linear-first convention gives
+\[
+0\leq\left\|x-\frac{\langle x,y\rangle}{\|y\|^2}y\right\|^2
+=\|x\|^2-\frac{|\langle x,y\rangle|^2}{\|y\|^2}.
+\]
+Hence \(|\langle x,y\rangle|\leq\|x\|\|y\|\); the case \(y=0\) is immediate. For a real inner product the same computation uses the real scalar \((x,y)_{\mathbb R}/\|y\|^2\). Expansion and this inequality give
+\[
+\|x+y\|^2
+=\|x\|^2+2\operatorname{Re}\langle x,y\rangle+\|y\|^2
+\leq(\|x\|+\|y\|)^2,
+\]
+so the induced norm satisfies the triangle inequality. Expanding both squares and cancelling the mixed terms also gives the parallelogram identity
+\[
+\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2.
+\]
+These computations apply in arbitrary dimension and to the underlying real Hilbert space.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/notes/real-coercivity/real-coercive-equations.md:17-32}
+\unitalso{OA-MOD/src/scalar-integrals-and-hilbert-representation.md:11-26}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{lemma}[Polarization and the real-diagonal criterion for Hermitian forms]\label{oa:polarization-hermitian-diagonal-test}
+For every sesquilinear form \(B\) on \(H\), or on any complex vector space, and all vectors \(\xi,\eta\),
+\begin{equation*}
+\begin{gathered}
+B(\xi,\eta)\\
+=\frac14\sum_{k=0}^{3}i^k\,B(\xi+i^k\eta,\ \xi+i^k\eta).
+\end{gathered}
+\tag{1.1}
+\end{equation*}
+So \(B\) is determined by its values \(B(\zeta,\zeta)\). The form \(B\) is hermitian exactly when every value \(B(\zeta,\zeta)\) is real; in particular every positive form is hermitian.
+\end{lemma}
+\begin{proof}
+Because \(B\) is conjugate linear in the second variable,
+\[
+\begin{gathered}
+B(\xi+i^k\eta,\xi+i^k\eta)\\
+=B(\xi,\xi)+\overline{i^k}\,B(\xi,\eta)+i^k B(\eta,\xi)+B(\eta,\eta).
+\end{gathered}
+\]
+Multiply by \(i^k\) and add over \(k=0,1,2,3\). The terms with \(B(\xi,\xi)\) and \(B(\eta,\eta)\) carry the factor \(\sum_ki^k=0\), and the terms with \(B(\eta,\xi)\) carry \(\sum_ki^{2k}=0\), while \(i^k\overline{i^k}=1\). What remains is \(4B(\xi,\eta)\), which is (1.1).
+
+If \(B\) is hermitian, then \(B(\zeta,\zeta)=\overline{B(\zeta,\zeta)}\) is real. Conversely, suppose every \(B(\zeta,\zeta)\) is real. Apply (1.1) to \(B(\eta,\xi)\). Since \(\eta+i^k\xi=i^k(\xi+i^{-k}\eta)\) and \(B(c\zeta,c\zeta)=|c|^2B(\zeta,\zeta)\), we get
+\[
+\begin{gathered}
+B(\eta,\xi)\\
+=\frac14\sum_k i^k\,B(\xi+i^{-k}\eta,\xi+i^{-k}\eta)\\
+=\frac14\sum_j i^{-j}\,B(\xi+i^{j}\eta,\xi+i^{j}\eta),
+\end{gathered}
+\]
+which is the complex conjugate of the right side of (1.1), because the values \(B(\xi+i^j\eta,\xi+i^j\eta)\) are real. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:179-187}\end{unitnotes}
+\begin{standing}V is a complex vector space; B is sesquilinear, linear in its first variable and conjugate-linear in its second variable.\end{standing}
+\begin{proposition}[Polarization, Hermitian symmetry and Cauchy–Schwarz]\label{oa:positive-semidefinite-form-identities}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (Polarization) \(4B(\xi,\eta)=\sum_{k=0}^3i^kB(\xi+i^k\eta,\xi+i^k\eta)\).
+\item
+  A form with \(B(\xi,\xi)\in\mathbb R\) for all \(\xi\) is Hermitian.
+\item
+  (Cauchy--Schwarz) If \(B\) is positive semidefinite, then \(|B(\xi,\eta)|^2\le B(\xi,\xi)B(\eta,\eta)\). Consequently \(\{\xi:B(\xi,\xi)=0\}\) is a subspace, and \(\xi\mapsto B(\xi,\xi)^{1/2}\) is a seminorm.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Expand each term by sesquilinearity: the terms \(B(\xi,\xi)\) and \(B(\eta,\eta)\) cancel, and the cross terms give \(4B(\xi,\eta)\).
+\item
+  Apply 1 to \(B(\eta,\xi)\) and to \(\overline{B(\xi,\eta)}\), and compare the expressions term by term, using that the diagonal values are real.
+\item
+  By 2, \(B\) is Hermitian. For \(t\in\mathbb R\) and \(\theta\) with \(e^{-i\theta}B(\xi,\eta)=|B(\xi,\eta)|\), the quantity
+  \[
+  \begin{gathered}
+  0\\
+  \le B(\xi+te^{i\theta}\eta,\ \xi+te^{i\theta}\eta)\\
+  =B(\xi,\xi)+2t|B(\xi,\eta)|+t^2B(\eta,\eta)
+  \end{gathered}
+  \]
+  is a nonnegative quadratic polynomial in \(t\). If \(B(\eta,\eta)>0\), its discriminant is \(\le0\). If \(B(\eta,\eta)=0\), the linear polynomial \(B(\xi,\xi)+2t|B(\xi,\eta)|\) is nonnegative for all \(t\), so \(|B(\xi,\eta)|=0\).
+\end{enumerate}
+
+For the consequence, Cauchy--Schwarz gives \(B(\xi+\eta,\xi+\eta)\le(B(\xi,\xi)^{1/2}+B(\eta,\eta)^{1/2})^2\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:26-29}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:26-29; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:26-29; OA-MOD/src/closed-positive-forms.md:25-35}\end{unitnotes}
+\begin{standing}D is a complex vector space; Q:D→[0,∞) is finite, homogeneous of degree two in scalar modulus, and satisfies the parallelogram identity.\end{standing}
+\begin{theorem}[Homogeneous parallelogram diagonals determine positive forms]\label{oa:parallelogram-diagonal-determines-sesquilinear-form}
+Conversely, the diagonal axioms already contain the whole sesquilinear form. Let
+\(D\) be a complex vector space and suppose that \(Q:D\to[0,\infty)\) satisfies
+
+\begin{equation*}
+Q(\lambda x)=|\lambda|^2Q(x),\qquad
+Q(x+y)+Q(x-y)=2Q(x)+2Q(y).
+\tag{QF.1}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Define first the real polarization
+
+\begin{equation*}
+B(x,y)=\frac14\bigl(Q(x+y)-Q(x-y)\bigr).
+\tag{QF.2}
+\end{equation*}
+
+This map is symmetric. Two uses of the parallelogram identity give
+
+\[
+B(x+z,y)+B(x-z,y)=2B(x,y),
+\qquad B(2x,y)=2B(x,y).
+\]
+
+Putting \(u=x+z\), \(v=x-z\) in the first identity and using the second shows
+\(B(u+v,y)=B(u,y)+B(v,y)\). Thus \(B\) is additive in each variable. For rational
+\(r\), it follows that \(B(rx,y)=rB(x,y)\). Positivity of
+
+\[
+Q(x+r y)=Q(x)+2rB(x,y)+r^2Q(y)
+\]
+
+for rational \(r\) yields
+
+\begin{equation*}
+|B(x,y)|^2\leq Q(x)Q(y).
+\tag{QF.3}
+\end{equation*}
+
+If \(r_n\in\mathbb Q\) tends to a real number \(t\), additivity, (QF.3), and the
+first identity in (QF.1) give
+
+\[
+|B(tx,y)-r_nB(x,y)|
+=|B((t-r_n)x,y)|
+\leq |t-r_n|Q(x)^{1/2}Q(y)^{1/2}.
+\]
+
+Hence \(B(tx,y)=tB(x,y)\), so \(B\) is real bilinear. The invariance
+\(Q(ix)=Q(x)\) implies
+
+\[
+B(ix,iy)=B(x,y),\qquad B(ix,y)=-B(x,iy).
+\]
+
+Therefore
+
+\begin{equation*}
+s(x,y)=B(x,y)-iB(ix,y)
+=\frac14\sum_{k=0}^3 i^kQ(x+i^ky)
+\tag{QF.4}
+\end{equation*}
+
+is complex linear in its first variable, conjugate linear in its second, and
+Hermitian. Moreover \(B(ix,x)=0\), so \(s(x,x)=Q(x)\). Thus \(s\) is the unique
+positive sesquilinear form with diagonal \(Q\). The argument is algebraic: no
+topology or density assumption on \(D\) is hidden in the polarization step.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/closed-positive-forms.md:37-44}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{lemma}[Finite-dimensional Hilbert subspaces are closed and have compact bounded closed subsets]\label{oa:finite-dimensional-hilbert-compactness}
+In a finite-dimensional Hilbert space, bounded sets are totally bounded: express them in an orthonormal basis, bound each coordinate by Cauchy--Schwarz, and use a finite grid in the resulting bounded coordinate box. A finite-dimensional subspace is closed, because the coordinates of a convergent sequence converge and its limit is their finite basis expansion. Its bounded closed subsets are therefore complete and compact by the lemma.
+\end{lemma}
+\begin{proof}
+In a finite-dimensional Hilbert space, bounded sets are totally bounded: express them in an orthonormal basis, bound each coordinate by Cauchy--Schwarz, and use a finite grid in the resulting bounded coordinate box. A finite-dimensional subspace is closed, because the coordinates of a convergent sequence converge and its limit is their finite basis expansion. Its bounded closed subsets are therefore complete and compact by the lemma.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:188-188}
+\unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:metric-compactness-completeness-total-boundedness}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:188-188; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:188-188}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{lemma}[The parallelogram identity in an inner-product space]\label{oa:inner-product-parallelogram-law}
+An inner product is a positive definite Hermitian form. A \emph{Hilbert space} is an inner product space that is complete for \(\|\xi\|=\langle\xi,\xi\rangle^{1/2}\). The \emph{parallelogram law} \(\|\xi+\eta\|^2+\|\xi-\eta\|^2=2\|\xi\|^2+2\|\eta\|^2\) follows by expanding.
+\end{lemma}
+\begin{proof}
+An inner product is a positive definite Hermitian form. A \emph{Hilbert space} is an inner product space that is complete for \(\|\xi\|=\langle\xi,\xi\rangle^{1/2}\). The \emph{parallelogram law} \(\|\xi+\eta\|^2+\|\xi-\eta\|^2=2\|\xi\|^2+2\|\eta\|^2\) follows by expanding.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:46-46}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:46-46; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:46-46}\end{unitnotes}
+\begin{standing}H is a complex inner-product space with inner product linear in its first variable. Completeness is unnecessary for this inequality.\end{standing}
+\begin{lemma}[Cauchy–Schwarz in an inner-product space]\label{oa:cauchy-schwarz-hilbert-cf}
+Let \(H\) be an arbitrary complex Hilbert space. The zero space gives all the statements immediately; otherwise \(B(H)\) is nonzero and unital. For \(\eta\ne0\), nonnegativity of \(\|\xi-t\eta\|^2\) at \(t=\langle\xi,\eta\rangle/\|\eta\|^2\) proves
+
+\[|\langle\xi,\eta\rangle|^2\le\|\xi\|^2\|\eta\|^2.\]
+\end{lemma}
+\begin{proof}
+Let \(H\) be an arbitrary complex Hilbert space. The zero space gives all the statements immediately; otherwise \(B(H)\) is nonzero and unital. For \(\eta\ne0\), nonnegativity of \(\|\xi-t\eta\|^2\) at \(t=\langle\xi,\eta\rangle/\|\eta\|^2\) proves
+
+\[|\langle\xi,\eta\rangle|^2\le\|\xi\|^2\|\eta\|^2.\]
+
+The case \(\eta=0\) is immediate. For a closed linear subspace \(V\) and \(\xi\in H\), choose \(v_n\in V\) whose squared distances to \(\xi\) tend to their infimum \(m\). The parallelogram identity gives
+\end{proof}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:156-158}\end{unitnotes}
+
+\section{Hilbert-space geometry and completion}
+\begin{standing}The inner product is linear in its first variable over C; the real case uses a real inner product. Completeness is assumed only for the projection and representation results.\end{standing}
+\begin{unit}[Projection and representation prerequisites]\label{oa:scalar-hilbert-prerequisite-container}
+A Hilbert space is complete for the norm supplied by its inner product. Complex inner products here are linear in the first variable. Its underlying real Hilbert space has pairing \((x,y)_{\mathbb R}=\operatorname{Re}\langle x,y\rangle\). The same arguments below apply directly to real Hilbert spaces.
+
+\textbf{The inner-product inequalities.} Positivity and definiteness are inner-product axioms. If \(y\ne0\), expansion using the linear-first convention gives
+\[
+0\leq\left\|x-\frac{\langle x,y\rangle}{\|y\|^2}y\right\|^2
+=\|x\|^2-\frac{|\langle x,y\rangle|^2}{\|y\|^2}.
+\]
+Hence \(|\langle x,y\rangle|\leq\|x\|\|y\|\); the case \(y=0\) is immediate. For a real inner product the same computation uses the real scalar \((x,y)_{\mathbb R}/\|y\|^2\). Expansion and this inequality give
+\[
+\|x+y\|^2
+=\|x\|^2+2\operatorname{Re}\langle x,y\rangle+\|y\|^2
+\leq(\|x\|+\|y\|)^2,
+\]
+so the induced norm satisfies the triangle inequality. Expanding both squares and cancelling the mixed terms also gives the parallelogram identity
+\[
+\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2.
+\]
+These computations apply in arbitrary dimension and to the underlying real Hilbert space.
+
+Let \(E\) be a closed real subspace of a Hilbert space regarded as real. Every \(x\) has a unique closest point \(P_E x\) in \(E\). Indeed, if \(d=\inf_{e\in E}\|x-e\|\) and \(e_n\) is a minimizing sequence, the parallelogram identity gives
+\[
+\|e_n-e_m\|^2
+\leq 2\|x-e_n\|^2+2\|x-e_m\|^2-4d^2\longrightarrow0.
+\]
+Completeness and closedness give a minimizing limit. Varying that limit by \(t e\), for real \(t\) and \(e\in E\), shows that the residual is real-orthogonal to \(E\). This orthogonality proves uniqueness, real-linearity of \(P_E\), and \(\|P_E x\|\leq\|x\|\).
+
+Every bounded real-linear functional \(\ell\) on a real Hilbert space has a unique vector \(v\) such that \(\ell(z)=(v,z)_{\mathbb R}\), with \(\|v\|=\|\ell\|\). To see this without an additional representation theorem, suppose \(\ell\ne0\), put \(N=\ker\ell\), and choose \(x_0\notin N\). The preceding projection construction gives \(u=x_0-P_Nx_0\ne0\), with \(u\perp_{\mathbb R}N\) and \(\ell(u)=\ell(x_0)\ne0\). Since
+\[
+z-\frac{\ell(z)}{\ell(u)}u\in N,
+\]
+one may take \(v=\ell(u)u/\|u\|^2\). The case \(\ell=0\) uses \(v=0\). The norm equality follows from Cauchy--Schwarz and testing at \(v/\|v\|\) when \(v\ne0\). Uniqueness follows by testing the difference of two representing vectors against itself.
+
+For a closed complex subspace \(E\), the residual of its real orthogonal projection pairs to zero with both \(e\) and \(ie\), for every \(e\in E\). Both real and imaginary parts of its complex pairing with \(e\) vanish. Thus it is the complex orthogonal projection; uniqueness of the orthogonal decomposition makes it complex-linear.
+
+Let \(L\) be a bounded complex-linear functional. Apply the real representation just proved to \(\ell(x)=\operatorname{Re}L(x)\), obtaining \(v\) with \(\operatorname{Re}L(x)=\operatorname{Re}\langle x,v\rangle\). Evaluation at \(ix\) identifies the imaginary parts too, and hence
+\begin{equation*}
+L(x)=\langle x,v\rangle\qquad(x\in H).
+\tag{LH.1}
+\end{equation*}
+The real norm of \(\ell\) equals the complex norm of \(L\): for each \(x\), multiply it by a complex scalar of modulus one so that the new value of \(L\) is nonnegative real. This proves \(\|L\|=\|v\|\). Testing the difference of two representing vectors against itself proves uniqueness. The zero functional and zero Hilbert space are included.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-MOD/src/scalar-integrals-and-hilbert-representation.md:9-48}\end{unitnotes}
+\begin{standing}The scalar field is R or C and all maps and duals are linear over that field unless explicitly stated otherwise. The usual set-theoretic foundations, including choice when used, are assumed.\end{standing}
+\begin{unit}[Hilbert tools and the concrete positivity criterion]\label{oa:hilbert-tools-and-concrete-positivity-section}
+Let \(H\) be an arbitrary complex Hilbert space. The zero space gives all the statements immediately; otherwise \(B(H)\) is nonzero and unital. For \(\eta\ne0\), nonnegativity of \(\|\xi-t\eta\|^2\) at \(t=\langle\xi,\eta\rangle/\|\eta\|^2\) proves
+
+\[|\langle\xi,\eta\rangle|^2\le\|\xi\|^2\|\eta\|^2.\]
+
+The case \(\eta=0\) is immediate. For a closed linear subspace \(V\) and \(\xi\in H\), choose \(v_n\in V\) whose squared distances to \(\xi\) tend to their infimum \(m\). The parallelogram identity gives
+
+\[\|v_n-v_k\|^2
+=2\|\xi-v_n\|^2+2\|\xi-v_k\|^2
+-4\left\|\xi-\frac{v_n+v_k}{2}\right\|^2\longrightarrow0.\]
+
+Completeness and closedness give a minimizer \(v\). Varying \(v\) by \(tw\), for real \(t\) and then purely imaginary \(t\), proves \(\xi-v\perp V\). The decomposition \(\xi=v+(\xi-v)\) is unique. It proves that the orthogonal projection \(P_V\) is linear, contractive, idempotent, and self-adjoint.
+
+Every bounded linear functional \(f\) has the form \(f(\xi)=\langle\xi,\eta\rangle\) for a unique \(\eta\). If \(f\ne0\), its closed kernel has orthogonal complement; project a vector outside that kernel to obtain a nonzero \(v\perp\ker f\). Every \(\xi-(f(\xi)/f(v))v\) lies in the kernel, so
+
+\[f(\xi)=\frac{f(v)}{\|v\|^2}\langle\xi,v\rangle
+=\left\langle\xi,\frac{\overline{f(v)}}{\|v\|^2}v\right\rangle.\]
+
+Uniqueness follows by taking the difference vector as a test vector, and Cauchy--Schwarz plus that test gives \(\|f\|=\|\eta\|\). For \(T\in B(H)\) apply this representation to \(\xi\mapsto\langle T\xi,\eta\rangle\). The representing vector is \(T^*\eta\); uniqueness proves linearity in \(\eta\), and its norm is at most \(\|T\|\|\eta\|\). This constructs the adjoint, proves \(T^{**}=T\) and \(\|T^*\|=\|T\|\), and verifies the product-adjoint rule by testing inner products. Moreover
+
+\[\|T\xi\|^2=\langle T^*T\xi,\xi\rangle
+\le\|T^*T\|\|\xi\|^2,\]
+
+which, together with submultiplicativity, proves \(\|T^*T\|=\|T\|^2\). A norm-Cauchy sequence of operators has pointwise limits, which define a bounded linear operator and are approached uniformly on the unit ball; this proves completeness of \(B(H)\). Thus it is a C*-algebra, and all preceding results apply. These arguments prove F3 without a dimensional or separability restriction.
+
+If \(T\in B(H)\) is abstractly positive, write \(T=S^*S\) by Section 7; then \(\langle T\xi,\xi\rangle=\|S\xi\|^2\ge0\). Conversely, suppose that all these quadratic values are real and nonnegative. Reality forces \(T=T^*\): apply the complex polarization identity to the sesquilinear form of \(T-T^*\), whose diagonal is zero. The identity itself follows by expanding the four diagonals at \(\xi\pm\eta\) and \(\xi\pm i\eta\). For a real \(\lambda<0\), Cauchy--Schwarz gives
+
+\[\|(T-\lambda1)\xi\|\|\xi\|
+\ge\langle(T-\lambda1)\xi,\xi\rangle
+\ge|\lambda|\|\xi\|^2.\]
+
+This lower bound makes the range closed: a Cauchy sequence of images has Cauchy preimages. The range is dense, since a vector perpendicular to it is annihilated by the self-adjoint \(T-\lambda1\) and the same lower bound forces that vector to vanish. Therefore \(T-\lambda1\) is bijective with bounded inverse. All negative real numbers are outside the spectrum; all nonreal numbers already are outside it by Section 3. Thus \(T\ge0\) in the abstract sense. This proves the concrete part of F2.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:156-186}\end{unitnotes}
+\begin{standing}E is a complex inner-product space with inner product linear in the first variable; the target X is Banach.\end{standing}
+\begin{theorem}[Hilbert completion and extension of bounded maps]\label{oa:inner-product-completion-cf}
+Every complex inner product space \(E\) has a dense linear isometric embedding into a Hilbert space \(\widehat E\). Each bounded linear map \(T:E\to X\), where \(X\) is a Banach space, extends uniquely to a bounded linear map on \(\widehat E\) with the same norm. No dimension or countability hypothesis is imposed.
+\end{theorem}
+\begin{proof}
+For \(y\neq0\), positivity of the squared norm at \(x-\lambda y\), with \(\lambda=\langle x,y\rangle/\|y\|^2\), gives
+\[
+0\leq\|x-\lambda y\|^2
+=\|x\|^2-\frac{|\langle x,y\rangle|^2}{\|y\|^2}.
+\]
+For \(y=0\), the cross term is zero. This proves scalar Cauchy--Schwarz. Expanding \(\|x+y\|^2\) and bounding its cross term gives \(\|x+y\|\leq\|x\|+\|y\|\), so the inner-product norm satisfies the triangle inequality. Let \(\mathscr C(E)\) be the vector space of norm-Cauchy sequences in \(E\). Its linearity follows from that inequality. Declare \(x=(x_n)\) equivalent to \(y=(y_n)\) when \(\|x_n-y_n\|\to0\). This is an equivalence relation compatible with addition and scalar multiplication, again by the triangle inequality.
+
+Cauchy sequences are bounded. The scalar Cauchy--Schwarz inequality just proved gives
+\begin{equation*}
+|\langle x_n,y_n\rangle-\langle x_m,y_m\rangle|
+\leq\|x_n-x_m\|\|y_n\|+\|x_m\|\|y_n-y_m\|.
+\tag{GNS-R3.1}
+\end{equation*}
+Thus the products have limits. If representatives are replaced by equivalent sequences, the same estimate with \(m,n\) replaced by the two representatives shows that the limit is unchanged. On the quotient \(\widehat E=\mathscr C(E)/{\sim}\), put
+\begin{equation*}
+\langle[x],[y]\rangle=\lim_n\langle x_n,y_n\rangle.
+\tag{GNS-R3.2}
+\end{equation*}
+Sesquilinearity and Hermitian symmetry pass to limits. The scalar norms \(\|x_n\|\) are Cauchy, because their differences are at most \(\|x_n-x_m\|\). The diagonal of (GNS-R3.2) is their squared limit. It vanishes exactly when \(x\) is equivalent to zero. Therefore this is a positive definite inner product, with \(\|[x]\|=\lim_n\|x_n\|\).
+
+Constant sequences embed \(E\) linearly and isometrically. They are dense: for a Cauchy sequence \(x\) and \(\varepsilon>0\), sufficiently large \(n\) satisfy \(\|x_n-x_m\|\leq\varepsilon\) for all sufficiently large \(m\). Taking \(m\to\infty\) gives distance at most \(\varepsilon\) from the constant \(x_n\) to \([x]\).
+
+To prove completeness, let \((z_k)\) be Cauchy in \(\widehat E\). Choose \(v_k\in E\) whose constant sequence is within \(1/k\) of \(z_k\), using density. The inequality
+\[
+\|v_k-v_l\|\leq1/k+\|z_k-z_l\|+1/l
+\]
+shows that \((v_k)\) is Cauchy in \(E\), so it defines \(z=[(v_k)]\). The density estimate already proved says that the constants \(v_k\) converge to this \(z\). Hence \(z_k\to z\) by the triangle inequality. This is completeness.
+
+For the extension define
+\begin{equation*}
+\widehat T([x])=\lim_n T(x_n).
+\tag{GNS-R3.3}
+\end{equation*}
+The bound \(\|T(x_n)-T(x_m)\|\leq\|T\|\|x_n-x_m\|\) gives existence of this limit in \(X\), and the same bound gives independence of representatives. Linearity passes through limits, and
+\(\|\widehat T([x])\|\leq\|T\|\|[x]\|\). The extension restricts to \(T\) on constants, so its norm is also at least \(\|T\|\). Density forces uniqueness. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:271-271}\end{unitnotes}
+\begin{standing}The Hilbert-vector list is finite. For the second assertion, W⊂Cⁿ is a linear subspace and v∉W.\end{standing}
+\begin{lemma}[Finite orthonormalization and algebraic annihilator tests]\label{oa:finite-gram-schmidt-and-annihilator-tests}
+Two elementary finite-dimensional steps in that construction can also be made explicit. Given a finite spanning list of Hilbert vectors, successively subtract its projections on the orthonormal vectors already chosen. Skip a zero remainder and normalize a nonzero remainder. Inner-product expansion proves orthogonality at each step, and each discarded or normalized vector remains in the span accumulated so far. After finitely many steps this gives an orthonormal basis of the original span. For a subspace \(W\subset\mathbb C^n\) and \(v\notin W\), successively adding vectors outside the current span constructs a basis of \(W\), then a basis of \(\mathbb C^n\) starting with that basis and \(v\). Assigning values zero on the former basis, one on \(v\), and zero on the remaining basis vectors gives a linear functional annihilating \(W\) but not \(v\). These are the finite coefficient and annihilator tests in CP02 and CP05.
+\end{lemma}
+\begin{proof}
+Two elementary finite-dimensional steps in that construction can also be made explicit. Given a finite spanning list of Hilbert vectors, successively subtract its projections on the orthonormal vectors already chosen. Skip a zero remainder and normalize a nonzero remainder. Inner-product expansion proves orthogonality at each step, and each discarded or normalized vector remains in the span accumulated so far. After finitely many steps this gives an orthonormal basis of the original span. For a subspace \(W\subset\mathbb C^n\) and \(v\notin W\), successively adding vectors outside the current span constructs a basis of \(W\), then a basis of \(\mathbb C^n\) starting with that basis and \(v\). Assigning values zero on the former basis, one on \(v\), and zero on the remaining basis vectors gives a linear functional annihilating \(W\) but not \(v\). These are the finite coefficient and annihilator tests in CP02 and CP05.
+\end{proof}
+\begin{unitnotes}\unitsource{outer-conjugacy-and-afd-classification/foundations/bounded-topology-foundations.md:100-100}\end{unitnotes}
+\begin{standing}The sum of nonnegative squared norms is the supremum over all finite subsums and is finite.\end{standing}
+\begin{lemma}[A square-summable family has countable support]\label{oa:square-summable-family-countable-support}
+For a finite measure \(\mu\), \(L^2(\mu)\) consists of complex measurable functions with finite squared integral, modulo equality almost everywhere, with inner product \(\langle f,g\rangle=\int f\bar g\,d\mu\). This is the linear-first version of the imported scalar Hilbert structure. For an arbitrary family \((H_j)_{j\in J}\), its Hilbert direct sum consists of families \((x_j)\) for which \(\sum_j\|x_j\|^2<\infty\), where a sum of nonnegative terms means the supremum of finite subsums. Every such family has countable support: for each positive integer \(n\), only finitely many squared norms can exceed \(1/n\). Consequently the scalar convergence arguments below always concern an ordinary finite measure for each fixed vector.
+\end{lemma}
+\begin{proof}
+For a finite measure \(\mu\), \(L^2(\mu)\) consists of complex measurable functions with finite squared integral, modulo equality almost everywhere, with inner product \(\langle f,g\rangle=\int f\bar g\,d\mu\). This is the linear-first version of the imported scalar Hilbert structure. For an arbitrary family \((H_j)_{j\in J}\), its Hilbert direct sum consists of families \((x_j)\) for which \(\sum_j\|x_j\|^2<\infty\), where a sum of nonnegative terms means the supremum of finite subsums. Every such family has countable support: for each positive integer \(n\), only finitely many squared norms can exceed \(1/n\). Consequently the scalar convergence arguments below always concern an ordinary finite measure for each fixed vector.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/spectral-calculus-kernel.md:15-15}\end{unitnotes}
+\begin{standing}(Hj) is any family of Hilbert spaces. The direct-sum square norm is the supremum of finite subsums.\end{standing}
+\begin{lemma}[An arbitrary Hilbert direct sum is complete]\label{oa:arbitrary-hilbert-direct-sum-complete}
+The maximal principle gives neither a countable index set nor a cyclic vector for all of \(H\). Completeness of the direct sum can also be checked without such a restriction. A Cauchy sequence has limits in every coordinate. Every finite sum of squared errors is bounded by the same Cauchy estimate; take the supremum over finite sets to obtain a vector in the direct sum and convergence to it.
+\end{lemma}
+\begin{proof}
+The maximal principle gives neither a countable index set nor a cyclic vector for all of \(H\). Completeness of the direct sum can also be checked without such a restriction. A Cauchy sequence has limits in every coordinate. Every finite sum of squared errors is bounded by the same Cauchy estimate; take the supremum over finite sets to obtain a vector in the direct sum and convergence to it.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/spectral-calculus-kernel.md:78-78}
+\unituses{\ref{oa:square-summable-family-countable-support}}\end{unitnotes}
+
+\section{Projection and representation of functionals}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. E is a closed real-linear subspace of the underlying real Hilbert space.\end{standing}
+\begin{theorem}[Projection onto a closed real subspace]\label{oa:real-closed-subspace-projection-rc}
+Let \(E\) be a closed real subspace of a Hilbert space regarded as real. Every \(x\) has a unique closest point \(P_E x\) in \(E\). Indeed, if \(d=\inf_{e\in E}\|x-e\|\) and \(e_n\) is a minimizing sequence, the parallelogram identity gives
+\end{theorem}
+\begin{proof}
+Let \(E\) be a closed real subspace of a Hilbert space regarded as real. Every \(x\) has a unique closest point \(P_E x\) in \(E\). Indeed, if \(d=\inf_{e\in E}\|x-e\|\) and \(e_n\) is a minimizing sequence, the parallelogram identity gives
+\[
+\|e_n-e_m\|^2
+\leq 2\|x-e_n\|^2+2\|x-e_m\|^2-4d^2\longrightarrow0.
+\]
+Completeness and closedness give a minimizing limit. Varying that limit by \(t e\), for real \(t\) and \(e\in E\), shows that the residual is real-orthogonal to \(E\). This orthogonality proves uniqueness, real-linearity of \(P_E\), and \(\|P_E x\|\leq\|x\|\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/notes/real-coercivity/real-coercive-equations.md:34-34}
+\unituses{\ref{oa:real-complex-inner-product-inequalities-rc}}
+\unitalso{OA-MOD/src/scalar-integrals-and-hilbert-representation.md:28-28}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{theorem}[Nearest point in a closed convex Hilbert-space subset]\label{oa:nearest-point-closed-convex-hilbert}
+Let \(C\) be a nonempty closed convex subset of a real or complex Hilbert space \(H\), and \(\xi\in H\). There is exactly one \(c_0\in C\) with \(\|\xi-c_0\|=\operatorname{dist}(\xi,C)\).
+\end{theorem}
+\begin{proof}
+Let \(d=\operatorname{dist}(\xi,C)\) and \(c_n\in C\) with \(\|\xi-c_n\|\to d\). The parallelogram law applied to \(\xi-c_n\) and \(\xi-c_m\), together with \(\frac{c_n+c_m}2\in C\), gives
+\[
+\begin{gathered}
+\|c_n-c_m\|^2\\
+=2\|\xi-c_n\|^2+2\|\xi-c_m\|^2\\
+-4\Big\|\xi-\frac{c_n+c_m}2\Big\|^2\\
+\le2\|\xi-c_n\|^2+2\|\xi-c_m\|^2-4d^2\to0.
+\end{gathered}
+\]
+So \((c_n)\) is Cauchy. Its limit \(c_0\in C\) attains the distance. Two minimizers form a minimizing sequence when alternated, so they are equal. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:86-86}
+\unituses{\ref{oa:inner-product-parallelogram-law}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:86-86; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:86-86}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. ell is a bounded real-linear functional on a real Hilbert space.\end{standing}
+\begin{theorem}[Riesz representation on a real Hilbert space]\label{oa:real-riesz-representation-rc}
+Every bounded real-linear functional \(\ell\) on a real Hilbert space has a unique vector \(v\) such that \(\ell(z)=(v,z)_{\mathbb R}\), with \(\|v\|=\|\ell\|\). To see this without an additional representation theorem, suppose \(\ell\ne0\), put \(N=\ker\ell\), and choose \(x_0\notin N\). The preceding projection construction gives \(u=x_0-P_Nx_0\ne0\), with \(u\perp_{\mathbb R}N\) and \(\ell(u)=\ell(x_0)\ne0\). Since
+\end{theorem}
+\begin{proof}
+Every bounded real-linear functional \(\ell\) on a real Hilbert space has a unique vector \(v\) such that \(\ell(z)=(v,z)_{\mathbb R}\), with \(\|v\|=\|\ell\|\). To see this without an additional representation theorem, suppose \(\ell\ne0\), put \(N=\ker\ell\), and choose \(x_0\notin N\). The preceding projection construction gives \(u=x_0-P_Nx_0\ne0\), with \(u\perp_{\mathbb R}N\) and \(\ell(u)=\ell(x_0)\ne0\). Since
+\[
+z-\frac{\ell(z)}{\ell(u)}u\in N,
+\]
+one may take \(v=\ell(u)u/\|u\|^2\). The case \(\ell=0\) uses \(v=0\). The norm equality follows from Cauchy--Schwarz and testing at \(v/\|v\|\) when \(v\ne0\). Uniqueness follows by testing the difference of two representing vectors against itself.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/notes/real-coercivity/real-coercive-equations.md:41-41}
+\unituses{\ref{oa:real-complex-inner-product-inequalities-rc}, \ref{oa:real-closed-subspace-projection-rc}}
+\unitalso{OA-MOD/src/scalar-integrals-and-hilbert-representation.md:35-35}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{theorem}[Orthogonal projection and double orthogonal complements]\label{oa:hilbert-orthogonal-projection}
+Let \(L\) be a closed subspace of a real or complex Hilbert space \(H\). Then:
+1. \(H=L\oplus L^\perp\);
+2. the map \(P:\xi\mapsto c_0\) of Theorem 2.1 is the orthogonal projection onto \(L\), a bounded self-adjoint idempotent with \(\|P\|\le1\);
+3. for every subspace \(Y\), \(\overline Y=(Y^\perp)^\perp\).
+\end{theorem}
+\begin{proof}
+Let \(c_0\) be the nearest point of \(L\) to \(\xi\). For \(\eta\in L\) and scalars \(t\), \(\|\xi-c_0-t\eta\|^2\ge\|\xi-c_0\|^2\). Expanding gives \(-2\operatorname{Re}(\bar t\langle\xi-c_0,\eta\rangle)+|t|^2\|\eta\|^2\ge0\). Small \(t\) of suitable phase force \(\langle\xi-c_0,\eta\rangle=0\). So \(\xi=c_0+(\xi-c_0)\) with \(\xi-c_0\in L^\perp\). The decomposition is unique because \(L\cap L^\perp=\{0\}\).
+
+The projection is linear and idempotent, with \(\|P\xi\|^2+\|(1-P)\xi\|^2=\|\xi\|^2\). It is self-adjoint because \(\langle P\xi,\eta\rangle=\langle P\xi,P\eta\rangle=\langle\xi,P\eta\rangle\).
+
+For 3: \((Y^\perp)^\perp\) is closed and contains \(Y\). By 1, applied to \(\overline Y\), we have \(H=\overline Y\oplus\overline Y^\perp\) and \(Y^\perp=\overline Y^\perp\). An element of \((Y^\perp)^\perp\) has zero component in \(\overline Y^\perp\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:99-102}
+\unituses{\ref{oa:nearest-point-closed-convex-hilbert}, \ref{oa:positive-semidefinite-form-identities}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:99-102; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:99-102}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. The subspace is complex linear and closed.\end{standing}
+\begin{theorem}[Complex orthogonal projection from real Hilbert projection]\label{oa:complex-projection-from-real-projection}
+The preceding real Hilbert proof constructs orthogonal projections by a minimizing sequence and the parallelogram identity, and proves the real Riesz representation theorem. Apply it to the real Hilbert space with inner product \(\operatorname{Re}\langle\cdot,\cdot\rangle\). For a complex closed subspace, testing orthogonality against \(\eta\) and \(i\eta\) makes its real projection the complex orthogonal projection. For a bounded complex-linear functional \(L\), represent \(\operatorname{Re}L(\xi)\) as \(\operatorname{Re}\langle\xi,v\rangle\). Evaluation at \(i\xi\) identifies the imaginary parts as well, so \(L(\xi)=\langle\xi,v\rangle\), with the same norm.
+\end{theorem}
+\begin{proof}
+\textbf{Hilbert representation and bounded operators.} The preceding real Hilbert proof constructs orthogonal projections by a minimizing sequence and the parallelogram identity, and proves the real Riesz representation theorem. Apply it to the real Hilbert space with inner product \(\operatorname{Re}\langle\cdot,\cdot\rangle\). For a complex closed subspace, testing orthogonality against \(\eta\) and \(i\eta\) makes its real projection the complex orthogonal projection. For a bounded complex-linear functional \(L\), represent \(\operatorname{Re}L(\xi)\) as \(\operatorname{Re}\langle\xi,v\rangle\). Evaluation at \(i\xi\) identifies the imaginary parts as well, so \(L(\xi)=\langle\xi,v\rangle\), with the same norm.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:13-13}
+\unituses{\ref{oa:real-closed-subspace-projection-rc}}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{theorem}[Riesz–Fréchet representation of Hilbert-space functionals]\label{oa:riesz-frechet-hilbert-dual}
+Every bounded linear functional \(f\) on \(H\) is \(f(\xi)=\langle\xi,\eta\rangle\) for exactly one \(\eta\in H\), and \(\|f\|=\|\eta\|\).
+\end{theorem}
+\begin{proof}
+If \(f=0\), take \(\eta=0\). Otherwise \(\ker f\) is a closed proper subspace. By Theorem 2.2 there is a unit vector \(u\perp\ker f\). For every \(\xi\), the vector \(f(\xi)u-f(u)\xi\) lies in \(\ker f\), so it is orthogonal to \(u\). This gives \(f(\xi)=f(u)\langle\xi,u\rangle=\langle\xi,\overline{f(u)}u\rangle\).
+
+Uniqueness: \(\langle\xi,\eta-\eta'\rangle=0\) for all \(\xi\) forces \(\eta=\eta'\). The norm equality is Cauchy--Schwarz together with \(\xi=\eta\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:110-110}
+\unitcredit{Frigyes Riesz, \emph{Sur une espèce de géométrie analytique des systèmes de fonctions sommables} (1907); Comptes rendus de l’Académie des sciences 144 (1907), 1409–1411.; Maurice Fréchet, \emph{Sur les ensembles de fonctions et les opérations linéaires} (1907); Comptes rendus de l’Académie des sciences 144 (1907), 1414–1416.}
+\unituses{\ref{oa:hilbert-orthogonal-projection}, \ref{oa:positive-semidefinite-form-identities}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:110-110; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:110-110; OA-FLOW/src/OA-FLOW-CF.md:168-168; OA-MOD/src/scalar-integrals-and-hilbert-representation.md:43-48}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. L is a bounded complex-linear functional on H.\end{standing}
+\begin{theorem}[Complex Riesz representation from the real theorem]\label{oa:complex-riesz-from-real-riesz}
+The preceding real Hilbert proof constructs orthogonal projections by a minimizing sequence and the parallelogram identity, and proves the real Riesz representation theorem. Apply it to the real Hilbert space with inner product \(\operatorname{Re}\langle\cdot,\cdot\rangle\). For a complex closed subspace, testing orthogonality against \(\eta\) and \(i\eta\) makes its real projection the complex orthogonal projection. For a bounded complex-linear functional \(L\), represent \(\operatorname{Re}L(\xi)\) as \(\operatorname{Re}\langle\xi,v\rangle\). Evaluation at \(i\xi\) identifies the imaginary parts as well, so \(L(\xi)=\langle\xi,v\rangle\), with the same norm.
+\end{theorem}
+\begin{proof}
+\textbf{Hilbert representation and bounded operators.} The preceding real Hilbert proof constructs orthogonal projections by a minimizing sequence and the parallelogram identity, and proves the real Riesz representation theorem. Apply it to the real Hilbert space with inner product \(\operatorname{Re}\langle\cdot,\cdot\rangle\). For a complex closed subspace, testing orthogonality against \(\eta\) and \(i\eta\) makes its real projection the complex orthogonal projection. For a bounded complex-linear functional \(L\), represent \(\operatorname{Re}L(\xi)\) as \(\operatorname{Re}\langle\xi,v\rangle\). Evaluation at \(i\xi\) identifies the imaginary parts as well, so \(L(\xi)=\langle\xi,v\rangle\), with the same norm.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:13-13}
+\unituses{\ref{oa:real-riesz-representation-rc}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space and V is a closed complex linear subspace.\end{standing}
+\begin{theorem}[Orthogonal projection onto a closed Hilbert subspace]\label{oa:orthogonal-projection-hilbert-cf}
+The case \(\eta=0\) is immediate. For a closed linear subspace \(V\) and \(\xi\in H\), choose \(v_n\in V\) whose squared distances to \(\xi\) tend to their infimum \(m\). The parallelogram identity gives
+
+\[\|v_n-v_k\|^2
+=2\|\xi-v_n\|^2+2\|\xi-v_k\|^2
+-4\left\|\xi-\frac{v_n+v_k}{2}\right\|^2\longrightarrow0.\]
+
+Completeness and closedness give a minimizer \(v\). Varying \(v\) by \(tw\), for real \(t\) and then purely imaginary \(t\), proves \(\xi-v\perp V\). The decomposition \(\xi=v+(\xi-v)\) is unique. It proves that the orthogonal projection \(P_V\) is linear, contractive, idempotent, and self-adjoint.
+\end{theorem}
+\begin{proof}
+The case \(\eta=0\) is immediate. For a closed linear subspace \(V\) and \(\xi\in H\), choose \(v_n\in V\) whose squared distances to \(\xi\) tend to their infimum \(m\). The parallelogram identity gives
+
+\[\|v_n-v_k\|^2
+=2\|\xi-v_n\|^2+2\|\xi-v_k\|^2
+-4\left\|\xi-\frac{v_n+v_k}{2}\right\|^2\longrightarrow0.\]
+
+Completeness and closedness give a minimizer \(v\). Varying \(v\) by \(tw\), for real \(t\) and then purely imaginary \(t\), proves \(\xi-v\perp V\). The decomposition \(\xi=v+(\xi-v)\) is unique. It proves that the orthogonal projection \(P_V\) is linear, contractive, idempotent, and self-adjoint.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:160-166}
+\unituses{\ref{oa:cauchy-schwarz-hilbert-cf}}
+\unitalso{OA-MOD/src/scalar-integrals-and-hilbert-representation.md:41-41}\end{unitnotes}
+
+\section{Bounded operators, adjoints and forms}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{definition}[Bounded, Hermitian and positive sesquilinear forms]\label{oa:sesquilinear-forms-on-hilbert-space}
+A \emph{sesquilinear form} on \(H\) is a map \(B:H\times H\to\mathbb C\) that is linear in the first variable and conjugate linear in the second. (The same words are used for forms on any complex vector space, and for maps with values in any complex vector space.) The form is \emph{hermitian} if \(B(\eta,\xi)=\overline{B(\xi,\eta)}\) for all \(\xi,\eta\), \emph{positive} if \(B(\xi,\xi)\ge0\) for all \(\xi\), and \emph{bounded} if
+\[
+\|B\|=\sup\{|B(\xi,\eta)|:\ \|\xi\|\le1,\ \|\eta\|\le1\}
+\]
+is finite. The bounded forms make up a normed space \(\operatorname{Sesq}(H)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:173-177}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{theorem}[Bounded forms and bounded operators are isometrically equivalent]\label{oa:bounded-form-operator-isometry}
+For every bounded sesquilinear form \(B\) on \(H\) there is a unique \(t\in B(H)\) with \(B(\xi,\eta)=\langle t\xi,\eta\rangle\) for all \(\xi,\eta\). The map \(t\mapsto B_t\), \(B_t(\xi,\eta)=\langle t\xi,\eta\rangle\), is a linear isometry of \(B(H)\) onto \(\operatorname{Sesq}(H)\); in particular \(\operatorname{Sesq}(H)\) is a Banach space. The operator \(t\) is self-adjoint if and only if \(B_t\) is hermitian, and positive if and only if \(B_t\) is positive.
+\end{theorem}
+\begin{proof}
+Fix \(\xi\). The map \(\eta\mapsto\overline{B(\xi,\eta)}\) is linear and bounded by \(\|B\|\,\|\xi\|\,\|\eta\|\). By the Riesz theorem there is a unique vector, which we call \(t\xi\), with \(\overline{B(\xi,\eta)}=\langle\eta,t\xi\rangle\), that is, \(B(\xi,\eta)=\langle t\xi,\eta\rangle\); and \(\|t\xi\|\le\|B\|\,\|\xi\|\). The uniqueness makes \(\xi\mapsto t\xi\) linear, so \(t\in B(H)\) and \(\|t\|\le\|B\|\).
+
+For every \(t\in B(H)\) we have \(\|B_t\|=\sup|\langle t\xi,\eta\rangle|=\|t\|\): take \(\eta=t\xi/\|t\xi\|\) when \(t\xi\ne0\). So \(t\mapsto B_t\) is a linear isometry, and the first paragraph shows that it is onto. A normed space isometric to a Banach space is complete. The form \(B_t\) is hermitian exactly when \(\langle t\xi,\eta\rangle=\overline{\langle t\eta,\xi\rangle}=\langle\xi,t\eta\rangle\) for all \(\xi,\eta\), that is, when \(t=t^*\). Positivity of \(B_t\) is positivity of \(t\), by the definitions. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:208-208}
+\unituses{\ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:bounded-operator-space-completeness}, \ref{oa:polarization-hermitian-diagonal-test}}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{theorem}[Bounded sesquilinear forms are represented by operators]\label{oa:bounded-sesquilinear-form-representation}
+Let \(B\) be a sesquilinear form on \(H\) with \(|B(\xi,\eta)|\le C\|\xi\|\|\eta\|\). There is exactly one \(t\in B(H)\) with \(B(\xi,\eta)=\langle t\xi,\eta\rangle\), and \(\|t\|=\sup\{|B(\xi,\eta)|:\|\xi\|,\|\eta\|\le1\}\le C\). If \(B(\xi,\xi)\ge0\) for all \(\xi\), then \(\langle t\xi,\xi\rangle\ge0\).
+\end{theorem}
+\begin{proof}
+For fixed \(\xi\), the map \(\eta\mapsto\overline{B(\xi,\eta)}\) is a bounded linear functional. By Theorem 2.3 it is \(\langle\eta,t\xi\rangle\) for a unique vector \(t\xi\). Uniqueness makes \(t\) linear. The norm formula follows from \(\|t\xi\|=\sup_{\|\eta\|\le1}|\langle t\xi,\eta\rangle|\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:118-118}
+\unituses{\ref{oa:riesz-frechet-hilbert-dual}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:118-118; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:118-118}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars.\end{standing}
+\begin{proposition}[Complex representation and adjoints in the GP0 proof]\label{oa:adjoint-construction-gp}
+Bounded adjoints require no extra representation theorem here. The real Riesz proof gives a vector representing the real part of a bounded complex-linear functional. Testing also at \(ix\) recovers its imaginary part, and hence its representation as \(x\mapsto\langle x,v\rangle\). Applying this to \(x\mapsto\langle Tx,y\rangle\) defines \(T^*y\); the defining equality proves linearity, the product rule, and \(\|T^*\|=\|T\|\). It also gives \(\|T^*T\|=\|T\|^2\): one inequality is the operator norm bound, and the other follows from \(\|Tx\|^2=\langle T^*Tx,x\rangle\).
+\end{proposition}
+\begin{proof}
+Bounded adjoints require no extra representation theorem here. The real Riesz proof gives a vector representing the real part of a bounded complex-linear functional. Testing also at \(ix\) recovers its imaginary part, and hence its representation as \(x\mapsto\langle x,v\rangle\). Applying this to \(x\mapsto\langle Tx,y\rangle\) defines \(T^*y\); the defining equality proves linearity, the product rule, and \(\|T^*\|=\|T\|\). It also gives \(\|T^*T\|=\|T\|^2\): one inequality is the operator norm bound, and the other follows from \(\|Tx\|^2=\langle T^*Tx,x\rangle\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/notes/real-coercivity/bounded-right-multiplier.md:24-24}
+\unituses{\ref{oa:real-riesz-representation-rc}}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{corollary}[Adjoints, the C*-identity and self-adjoint numerical radius]\label{oa:hilbert-adjoints-and-numerical-radius}
+Every \(T\in B(H)\) has a unique adjoint \(T^*\in B(H)\) with \(\langle T\xi,\eta\rangle=\langle\xi,T^*\eta\rangle\). Moreover:
+- \(T^{**}=T\), \(\|T^*\|=\|T\|\) and \(\|T^*T\|=\|T\|^2\);
+- \((ST)^*=T^*S^*\), and \(T\mapsto T^*\) is conjugate-linear;
+- (complex scalars) if \(\langle T\xi,\xi\rangle=0\) for all \(\xi\), then \(T=0\);
+- (complex scalars) if \(\langle T\xi,\xi\rangle\in\mathbb R\) for all \(\xi\), then \(T=T^*\);
+- for self-adjoint \(T\), \(\|T\|=\sup_{\|\xi\|=1}|\langle T\xi,\xi\rangle|\).
+\end{corollary}
+\begin{proof}
+Apply Theorem 3.1 to \(B(\xi,\eta)=\langle\xi,T\eta\rangle\) to obtain \(T^*\). The algebraic rules follow from uniqueness. \(\|T\xi\|^2=\langle T^*T\xi,\xi\rangle\le\|T^*T\|\|\xi\|^2\) gives \(\|T\|^2\le\|T^*T\|\le\|T^*\|\|T\|\). So \(\|T\|\le\|T^*\|\), and by symmetry the two norms are equal. The two complex-scalar statements follow from Proposition 1.1(1) and (2), applied to \(B(\xi,\eta)=\langle T\xi,\eta\rangle\).
+
+\emph{The last statement.} Let \(m=\sup_{\|\xi\|=1}|\langle T\xi,\xi\rangle|\), so \(|\langle T\xi,\xi\rangle|\le m\|\xi\|^2\). For unit \(\xi,\eta\), expanding and using self-adjointness gives
+\[
+\begin{gathered}
+4\operatorname{Re}\langle T\xi,\eta\rangle\\
+=\langle T(\xi+\eta),\xi+\eta\rangle\\
+-\langle T(\xi-\eta),\xi-\eta\rangle\\
+\le m(\|\xi+\eta\|^2+\|\xi-\eta\|^2)\\
+=4m.
+\end{gathered}
+\]
+Replacing \(\eta\) by \(e^{i\theta}\eta\) gives \(|\langle T\xi,\eta\rangle|\le m\), so \(\|T\|\le m\). The reverse inequality is Cauchy--Schwarz. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:122-127}
+\unituses{\ref{oa:bounded-sesquilinear-form-representation}, \ref{oa:positive-semidefinite-form-identities}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:122-127; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:122-127}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{lemma}[Rank-one operators, finite-rank spans and vector-functional norms]\label{oa:rank-one-operators-and-vector-functionals}
+Let \(\xi,\eta,\zeta,\upsilon\in H\) and \(a,b\in B(H)\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\|\theta_{\xi,\eta}\|=\|\xi\|\,\|\eta\|\) and \(\theta_{\xi,\eta}^*=\theta_{\eta,\xi}\).
+\item
+  \(a\,\theta_{\xi,\eta}\,b=\theta_{a\xi,\,b^*\eta}\) and \(\theta_{\xi,\eta}\theta_{\zeta,\upsilon}=\langle\zeta,\eta\rangle\,\theta_{\xi,\upsilon}\).
+\item
+  For a unit vector \(\xi\), \(\theta_{\xi,\xi}\) is the orthogonal projection onto \(\mathbb C\xi\).
+\item
+  Every operator of rank one equals \(\theta_{\xi,\eta}\) for some nonzero \(\xi,\eta\). If \(x\in F(H)\) and \(\varepsilon_1,\dots,\varepsilon_r\) is an orthonormal basis of \(xH\), then \(x=\sum_{j=1}^r\theta_{\varepsilon_j,\,x^*\varepsilon_j}\). So \(F(H)\) is the linear span of the rank-one operators, and it is a two-sided ideal of \(B(H)\) closed under adjoints.
+\item
+  \(\omega_{\xi,\eta}(\theta_{\zeta,\upsilon})=\langle\zeta,\eta\rangle\langle\xi,\upsilon\rangle\), and \(\|\omega_{\xi,\eta}\|=\|\xi\|\,\|\eta\|\), both as a functional on \(B(H)\) and on \(K(H)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\|\theta_{\xi,\eta}\zeta\|=|\langle\zeta,\eta\rangle|\,\|\xi\|\le\|\zeta\|\,\|\eta\|\,\|\xi\|\), with equality for \(\zeta=\eta\). Also \[
+  \begin{gathered}
+  \langle\theta_{\xi,\eta}\zeta,\upsilon\rangle\\
+  =\langle\zeta,\eta\rangle\langle\xi,\upsilon\rangle\\
+  =\langle\zeta,\langle\upsilon,\xi\rangle\eta\rangle\\
+  =\langle\zeta,\theta_{\eta,\xi}\upsilon\rangle.
+  \end{gathered}
+  \]
+\item
+  \(a\theta_{\xi,\eta}b\zeta=\langle b\zeta,\eta\rangle a\xi=\langle\zeta,b^*\eta\rangle a\xi\), and \(\theta_{\xi,\eta}\theta_{\zeta,\upsilon}\kappa=\langle\kappa,\upsilon\rangle\langle\zeta,\eta\rangle\xi\).
+\item
+  \(\theta_{\xi,\xi}\zeta=\langle\zeta,\xi\rangle\xi\).
+\item
+  The range \(xH\) is finite-dimensional. For every \(\zeta\), \(x\zeta=\sum_j\langle x\zeta,\varepsilon_j\rangle\varepsilon_j=\sum_j\langle\zeta,x^*\varepsilon_j\rangle\varepsilon_j\). For \(r=1\) this is \(\theta_{\varepsilon_1,x^*\varepsilon_1}\), and \(x^*\varepsilon_1\ne0\) because \(x\ne0\). By (a) and (b), adjoints of rank-one operators and products of them with bounded operators are again of rank at most one.
+\item
+  \(\omega_{\xi,\eta}(\theta_{\zeta,\upsilon})=\langle\theta_{\zeta,\upsilon}\xi,\eta\rangle=\langle\xi,\upsilon\rangle\langle\zeta,\eta\rangle\). Clearly \(|\omega_{\xi,\eta}(x)|\le\|x\|\,\|\xi\|\,\|\eta\|\). On the other hand \(\omega_{\xi,\eta}(\theta_{\eta,\xi})=\|\xi\|^2\|\eta\|^2\) and \(\|\theta_{\eta,\xi}\|=\|\xi\|\,\|\eta\|\). Since \(\theta_{\eta,\xi}\) is compact, the norm is attained on \(K(H)\) as well. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:216-226}
+\unituses{\ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:hilbert-adjoints-and-numerical-radius}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. b is complex linear in its first variable, conjugate linear in its second, and |b(xi,eta)|≤C||xi||||eta||.\end{standing}
+\begin{theorem}[Representing bounded sesquilinear forms by bounded operators]\label{oa:bounded-form-representation-bk}
+If a bounded form \(b(\xi,\eta)\) is linear in \(\xi\) and conjugate-linear in \(\eta\), apply this result to \(\eta\mapsto\overline{b(\xi,\eta)}\), at each fixed \(\xi\). Its representing vector \(T\xi\) satisfies
+\(b(\xi,\eta)=\langle T\xi,\eta\rangle\) and \(\|T\xi\|\leq C\|\xi\|\). Uniqueness proves linearity and uniqueness of \(T\). The same argument applied to \(\langle T\xi,\eta\rangle\), for \(T:H\to K\), constructs \(T^*:K\to H\). Testing pairings proves the adjoint sum and product rules and \(\|T^*\|=\|T\|\). Also
+\end{theorem}
+\begin{proof}
+If a bounded form \(b(\xi,\eta)\) is linear in \(\xi\) and conjugate-linear in \(\eta\), apply this result to \(\eta\mapsto\overline{b(\xi,\eta)}\), at each fixed \(\xi\). Its representing vector \(T\xi\) satisfies
+\(b(\xi,\eta)=\langle T\xi,\eta\rangle\) and \(\|T\xi\|\leq C\|\xi\|\). Uniqueness proves linearity and uniqueness of \(T\). The same argument applied to \(\langle T\xi,\eta\rangle\), for \(T:H\to K\), constructs \(T^*:K\to H\). Testing pairings proves the adjoint sum and product rules and \(\|T^*\|=\|T\|\). Also
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:15-16}
+\unituses{\ref{oa:complex-riesz-from-real-riesz}}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. T:H→K is a bounded complex-linear map between arbitrary Hilbert spaces.\end{standing}
+\begin{proposition}[Adjoints between Hilbert spaces and their norm identities]\label{oa:rectangular-adjoints-and-cstar-norm}
+\(b(\xi,\eta)=\langle T\xi,\eta\rangle\) and \(\|T\xi\|\leq C\|\xi\|\). Uniqueness proves linearity and uniqueness of \(T\). The same argument applied to \(\langle T\xi,\eta\rangle\), for \(T:H\to K\), constructs \(T^*:K\to H\). Testing pairings proves the adjoint sum and product rules and \(\|T^*\|=\|T\|\). Also
+\(\|T^*T\|=\|T\|^2\), by \(\|T\xi\|^2=\langle T^*T\xi,\xi\rangle\) and the reverse operator-norm inequality.
+\end{proposition}
+\begin{proof}
+\(b(\xi,\eta)=\langle T\xi,\eta\rangle\) and \(\|T\xi\|\leq C\|\xi\|\). Uniqueness proves linearity and uniqueness of \(T\). The same argument applied to \(\langle T\xi,\eta\rangle\), for \(T:H\to K\), constructs \(T^*:K\to H\). Testing pairings proves the adjoint sum and product rules and \(\|T^*\|=\|T\|\). Also
+\(\|T^*T\|=\|T\|^2\), by \(\|T\xi\|^2=\langle T^*T\xi,\xi\rangle\) and the reverse operator-norm inequality.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:16-17}
+\unituses{\ref{oa:complex-riesz-from-real-riesz}}\end{unitnotes}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. T:H→K is bounded between Hilbert spaces.\end{standing}
+\begin{lemma}[Range–kernel orthogonality for rectangular bounded maps]\label{oa:bounded-range-kernel-identity}
+\(\ker a=\ker a^{1/2}\). If \(a\geq mI\), \(m>0\), applying the negative-value argument to \(a-mI\) gives \(\sigma(a)\subset[m,\|a\|]\); its continuous inverse and inverse square root are consequently available in the algebra. Finally, for any bounded map \(T:H\to K\),
+\(\overline{\operatorname{ran}T}=(\ker T^*)^\perp\):
+orthogonality to every \(T\xi\) is equivalent to \(T^*\eta=0\). This is the range-kernel identity used above and below.
+\end{lemma}
+\begin{proof}
+orthogonality to every \(T\xi\) is equivalent to \(T^*\eta=0\). This is the range-kernel identity used above and below.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:83-85}
+\unituses{\ref{oa:complex-projection-from-real-projection}, \ref{oa:rectangular-adjoints-and-cstar-norm}}\end{unitnotes}
+\begin{standing}H is a nonzero complex Hilbert space, with inner product linear in the first variable. B(H) denotes its bounded operators. For self-adjoint h, S=sigma(h) is compact in the real norm interval; f(h) for continuous f is the unital isometric continuous functional calculus. Positive operator order agrees with nonnegative quadratic forms.\end{standing}
+\begin{proposition}[Polar decomposition of a bounded Hilbert-space operator]\label{oa:bounded-operator-polar-decomposition}
+Let \(x\in B(H)\) and \(|x|=(x^*x)^{1/2}\). There is exactly one operator \(u\) with \(x=u|x|\) and \(\ker u=\ker x\). It is a partial isometry with initial space \((\ker x)^\perp\), the closure of \(|x|H\), and final space the closure of \(xH\). Moreover \(u^*u\) and \(uu^*\) are the projections onto these two spaces, and \(u^*x=|x|\).
+\end{proposition}
+\begin{proof}
+\begin{itemize}
+\tightlist
+\item
+  \emph{An isometry.} \(\||x|\xi\|^2=\langle x^*x\xi,\xi\rangle=\|x\xi\|^2\). So \(|x|\xi\mapsto x\xi\) is a well-defined isometry from \(|x|H\) onto \(xH\). It extends to an isometry from the closure \(L\) of \(|x|H\) onto a closed subspace, which contains \(xH\) and lies in its closure, so it is the closure of \(xH\).
+\item
+  \emph{The kernel.} By the norm identity, \(\ker|x|=\ker x\). Since \(|x|\) is self-adjoint, \(L^\perp=\ker|x|\) (the Hilbert-space lesson, Theorem 2.2). So \(L=(\ker x)^\perp\).
+\item
+  \emph{The operator.} Let \(u\) be the isometry on \(L\) and \(0\) on \(L^\perp\). Then \(u|x|=x\) and \(\ker u=L^\perp=\ker x\).
+\item
+  \emph{Uniqueness.} If \(x=v|x|\) and \(\ker v=\ker x\), then \(v=u\) on \(|x|H\), hence on \(L\) by continuity, and \(v=0=u\) on \(L^\perp=\ker x\).
+\item
+  \emph{The projections.} \(\langle u^*u\xi,\xi\rangle=\|u\xi\|^2=\|P_L\xi\|^2=\langle P_L\xi,\xi\rangle\), where \(P_L\) is the projection onto \(L\). So \(u^*u=P_L\) (the Hilbert-space lesson, Corollary 3.2). Then \(uP_L=u\), so \(uu^*\) is a self-adjoint idempotent, and its range is \(uH\), the final space. Finally \(u^*x=u^*u|x|=P_L|x|=|x|\). \(\square\)
+\end{itemize}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:342-342}
+\unituses{\ref{oa:normed-space-completion-and-extension}, \ref{oa:hilbert-orthogonal-projection}, \ref{oa:hilbert-adjoints-and-numerical-radius}, \ref{oa:normal-continuous-functional-calculus}}
+\unitalso{representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/the-spectral-theorem-for-bounded-self-adjoint-operators.md:342-342}\end{unitnotes}
+\begin{standing}Hilbert spaces are complex, complete and of arbitrary dimension, with inner product linear first; the zero space is allowed. Operator equality includes equality of actual domains. K is compact metric and ρ:C(K)→B(H) is a unital *-representation. For ξ∈H, Hξ is the closed subspace generated by \{ρ(f)ξ:f∈C(K)\}.\end{standing}
+\begin{lemma}[A unital star representation of continuous functions is contractive]\label{oa:continuous-representation-contractive}
+Every continuous function on compact \(K\) has compact support, so \(C_c(K,\mathbb R)=C(K,\mathbb R)\). Apply SK-DEP-RMK to the displayed positive real functional. Real and imaginary parts give (SK.1) for complex \(f\). Substitution of the constant one gives the total mass. Also \(\rho\) is contractive: if \(C=\|f\|_\infty\), then \(C^2-|f|^2\) has a continuous nonnegative square root, so \(\rho(f)^*\rho(f)\leq C^2I\). Thus \(\|\rho(f)\|\leq C\), justifying each continuous extension used here.
+\end{lemma}
+\begin{proof}
+Every continuous function on compact \(K\) has compact support, so \(C_c(K,\mathbb R)=C(K,\mathbb R)\). Apply SK-DEP-RMK to the displayed positive real functional. Real and imaginary parts give (SK.1) for complex \(f\). Substitution of the constant one gives the total mass. Also \(\rho\) is contractive: if \(C=\|f\|_\infty\), then \(C^2-|f|^2\) has a continuous nonnegative square root, so \(\rho(f)^*\rho(f)\leq C^2I\). Thus \(\|\rho(f)\|\leq C\), justifying each continuous extension used here.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/spectral-calculus-kernel.md:47-47}
+\unituses{\ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space; T is bounded, and multiplication means composition.\end{standing}
+\begin{proposition}[Bounded adjoints and the C*-identity on B(H)]\label{oa:hilbert-adjoint-and-cstar-identity-cf}
+Uniqueness follows by taking the difference vector as a test vector, and Cauchy--Schwarz plus that test gives \(\|f\|=\|\eta\|\). For \(T\in B(H)\) apply this representation to \(\xi\mapsto\langle T\xi,\eta\rangle\). The representing vector is \(T^*\eta\); uniqueness proves linearity in \(\eta\), and its norm is at most \(\|T\|\|\eta\|\). This constructs the adjoint, proves \(T^{**}=T\) and \(\|T^*\|=\|T\|\), and verifies the product-adjoint rule by testing inner products. Moreover
+
+\[\|T\xi\|^2=\langle T^*T\xi,\xi\rangle
+\le\|T^*T\|\|\xi\|^2,\]
+
+which, together with submultiplicativity, proves \(\|T^*T\|=\|T\|^2\). A norm-Cauchy sequence of operators has pointwise limits, which define a bounded linear operator and are approached uniformly on the unit ball; this proves completeness of \(B(H)\). Thus it is a C*-algebra, and all preceding results apply. These arguments prove F3 without a dimensional or separability restriction.
+\end{proposition}
+\begin{proof}
+Uniqueness follows by taking the difference vector as a test vector, and Cauchy--Schwarz plus that test gives \(\|f\|=\|\eta\|\). For \(T\in B(H)\) apply this representation to \(\xi\mapsto\langle T\xi,\eta\rangle\). The representing vector is \(T^*\eta\); uniqueness proves linearity in \(\eta\), and its norm is at most \(\|T\|\|\eta\|\). This constructs the adjoint, proves \(T^{**}=T\) and \(\|T^*\|=\|T\|\), and verifies the product-adjoint rule by testing inner products. Moreover
+
+\[\|T\xi\|^2=\langle T^*T\xi,\xi\rangle
+\le\|T^*T\|\|\xi\|^2,\]
+
+which, together with submultiplicativity, proves \(\|T^*T\|=\|T\|^2\). A norm-Cauchy sequence of operators has pointwise limits, which define a bounded linear operator and are approached uniformly on the unit ball; this proves completeness of \(B(H)\). Thus it is a C*-algebra, and all preceding results apply. These arguments prove F3 without a dimensional or separability restriction.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:173-178}
+\unituses{\texttt{OA-FLOW/OA-FLOW-CF\#25}, \ref{oa:cauchy-schwarz-hilbert-cf}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space. The same proof works for maps from any normed domain into a Banach target.\end{standing}
+\begin{lemma}[B(H) is complete in operator norm]\label{oa:bounded-hilbert-operators-complete-cf}
+which, together with submultiplicativity, proves \(\|T^*T\|=\|T\|^2\). A norm-Cauchy sequence of operators has pointwise limits, which define a bounded linear operator and are approached uniformly on the unit ball; this proves completeness of \(B(H)\). Thus it is a C*-algebra, and all preceding results apply. These arguments prove F3 without a dimensional or separability restriction.
+\end{lemma}
+\begin{proof}
+which, together with submultiplicativity, proves \(\|T^*T\|=\|T\|^2\). A norm-Cauchy sequence of operators has pointwise limits, which define a bounded linear operator and are approached uniformly on the unit ball; this proves completeness of \(B(H)\). Thus it is a C*-algebra, and all preceding results apply. These arguments prove F3 without a dimensional or separability restriction.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-FLOW/src/OA-FLOW-CF.md:178-178}\end{unitnotes}
+\begin{standing}Hilbert spaces are complex, complete and of arbitrary dimension, with inner product linear first; the zero space is allowed. Operator equality includes equality of actual domains. K is compact metric and ρ:C(K)→B(H) is a unital *-representation. For ξ∈H, Hξ is the closed subspace generated by \{ρ(f)ξ:f∈C(K)\}.\end{standing}
+\begin{lemma}[A continuous cyclic subspace is reducing]\label{oa:cyclic-subspace-reduces-continuous-representation}
+This is reducing for every \(\rho(f)\), because multiplication by \(f\) and by \(\bar f\) preserves the displayed dense subspace.
+\end{lemma}
+\begin{proof}
+This is reducing for every \(\rho(f)\), because multiplication by \(f\) and by \(\bar f\) preserves the displayed dense subspace.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/spectral-calculus-kernel.md:25-25}
+\unituses{\ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+
+\section{Orthonormal bases and dimension}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{theorem}[Bessel, Parseval, orthonormal bases and Hilbert dimension]\label{oa:orthonormal-bases-and-hilbert-dimension}
+Let \((e_i)_{i\in I}\) be an orthonormal family in \(H\).
+1. (Bessel) \(\sum_i|\langle\xi,e_i\rangle|^2\le\|\xi\|^2\). In particular \(\langle\xi,e_i\rangle\ne0\) for at most countably many \(i\).
+2. For \((c_i)\in\ell^2(I)\), the sum \(\sum_ic_ie_i\) converges, as the net of finite partial sums, and \(\|\sum_ic_ie_i\|^2=\sum_i|c_i|^2\).
+3. The following are equivalent:
+- the family is a basis;
+- it is maximal among orthonormal families;
+- \(\xi=\sum_i\langle\xi,e_i\rangle e_i\) for every \(\xi\);
+- Parseval's identity \(\langle\xi,\eta\rangle=\sum_i\langle\xi,e_i\rangle\langle e_i,\eta\rangle\) holds for all \(\xi,\eta\).
+4. Every orthonormal family is contained in an orthonormal basis. A separable Hilbert space has a finite or countable orthonormal basis.
+5. Any two orthonormal bases of \(H\) have the same cardinality, the \emph{Hilbert dimension} of \(H\).
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  For finite \(F\subseteq I\), \(\xi-\sum_{i\in F}\langle\xi,e_i\rangle e_i\) is orthogonal to each \(e_i\) with \(i\in F\). So \(\|\xi\|^2\ge\sum_{i\in F}|\langle\xi,e_i\rangle|^2\). The set \(\{i:|\langle\xi,e_i\rangle|>1/n\}\) is finite for every \(n\).
+\item
+  Only countably many \(c_i\) are nonzero. The partial sums form a Cauchy net, because \(\|\sum_{i\in F\setminus G}c_ie_i\|^2=\sum_{F\setminus G}|c_i|^2\).
+\item
+  \emph{Basis implies expansion.} The vector \(\xi-\sum_i\langle\xi,e_i\rangle e_i\) is orthogonal to every \(e_j\), hence to their closed span \(H\), so it is zero.
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Expansion implies Parseval:} take inner products of the expansions.
+\item
+  \emph{Parseval implies maximality:} a unit vector \(e\) orthogonal to all \(e_i\) would have \(\|e\|^2=\sum|\langle e,e_i\rangle|^2=0\).
+\item
+  \emph{Maximality implies basis:} if the closed span \(L\) were not \(H\), Theorem 2.2 would give a unit vector in \(L^\perp\), which could be added to the family.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\item
+  Orthonormal families containing the given one, ordered by inclusion, have unions of chains as upper bounds. Zorn's lemma (first lesson, Theorem 1.1) gives a maximal one, a basis by 3. For separable \(H\), apply the Gram--Schmidt process to a dense sequence.
+\item
+  If one basis is finite, \(H\) is finite-dimensional, and both bases have \(\dim H\) elements. Suppose both are infinite, \((e_i)_{i\in I}\) and \((f_j)_{j\in J}\). Each \(e_i\) has at most countably many \(j\) with \(\langle e_i,f_j\rangle\ne0\), by 1. Every \(j\) occurs for some \(i\), since \(f_j\ne0\) is the sum of its expansion in the \(e_i\). So \(J\) is a union of countable sets indexed by \(I\), and \(|J|\le|I|\) (first lesson, Theorem 8.4(3)). Symmetrically \(|I|\le|J|\), and \(|I|=|J|\) by the Cantor--Schröder--Bernstein theorem (first lesson, Theorem 8.1). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:147-156}
+\unituses{\ref{oa:hilbert-orthogonal-projection}, \ref{oa:zorn-maximality-from-choice}, \ref{oa:infinite-cardinal-countable-absorption}, \ref{oa:cantor-schroeder-bernstein}, \ref{oa:positive-semidefinite-form-identities}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:147-156; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:147-156}\end{unitnotes}
+\begin{standing}S is any set. A sum of nonnegative terms over S is the supremum of its finite subsums. Inner products are linear in the first variable.\end{standing}
+\begin{lemma}[Square-summable families form a Hilbert space with coordinate basis]\label{oa:ell-two-arbitrary-index-completion}
+For a set \(S\), \(\ell^2(S)\) is the space of functions \(c:S\to\mathbb C\) with \(\sum_s|c_s|^2<\infty\), with \(\langle c,d\rangle=\sum_sc_s\bar d_s\). It is a Hilbert space. Completeness: a Cauchy sequence \((c^{(n)})\) converges at each \(s\) to some \(c_s\). For every finite \(F\subseteq S\), \[
+\begin{gathered}
+\sum_{s\in F}|c_s-c^{(n)}_s|^2\\
+=\lim_m\sum_{s\in F}|c^{(m)}_s-c^{(n)}_s|^2\\
+\le\sup_{m\ge n}\|c^{(m)}-c^{(n)}\|^2
+\end{gathered}
+\]. So \(c-c^{(n)}\in\ell^2(S)\) and \(\|c-c^{(n)}\|\to0\). The functions \(\delta_s\) form an orthonormal basis.
+\end{lemma}
+\begin{proof}
+For a set \(S\), \(\ell^2(S)\) is the space of functions \(c:S\to\mathbb C\) with \(\sum_s|c_s|^2<\infty\), with \(\langle c,d\rangle=\sum_sc_s\bar d_s\). It is a Hilbert space. Completeness: a Cauchy sequence \((c^{(n)})\) converges at each \(s\) to some \(c_s\). For every finite \(F\subseteq S\), \[
+\begin{gathered}
+\sum_{s\in F}|c_s-c^{(n)}_s|^2\\
+=\lim_m\sum_{s\in F}|c^{(m)}_s-c^{(n)}_s|^2\\
+\le\sup_{m\ge n}\|c^{(m)}-c^{(n)}\|^2
+\end{gathered}
+\]. So \(c-c^{(n)}\in\ell^2(S)\) and \(\|c-c^{(n)}\|\to0\). The functions \(\delta_s\) form an orthonormal basis.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:294-300}
+\unituses{\ref{oa:positive-semidefinite-form-identities}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:294-300; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:294-300}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. I is any set and H is a complete complex inner-product space; the sum of squared component norms is a supremum of finite subsums.\end{standing}
+\begin{construction}[Hilbert direct sums of arbitrarily indexed copies of a Hilbert space]\label{oa:hilbert-valued-square-summable-direct-sums}
+\begin{itemize}
+\tightlist
+\item
+  \(\ell^2(I;H)\) is the Hilbert space of families \((\xi_i)_{i\in I}\) in \(H\) with \(\sum_i\|\xi_i\|^2<\infty\), with inner product \(\sum_i\langle\xi_i,\eta_i\rangle\). A sequence \((\xi_n)\) with \(\sum_n\|\xi_n\|^2<\infty\) is called \emph{square summable}.
+\end{itemize}
+\end{construction}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:23-23}
+\unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:ell-two-arbitrary-index-completion}, \ref{oa:banach-absolutely-summable-arbitrary-families}, \ref{oa:arbitrary-hilbert-direct-sum-complete}}\end{unitnotes}
+\begin{standing}The interval [0,1] carries Borel Lebesgue measure or its completion. Functions are identified almost everywhere; scalars are complex.\end{standing}
+\begin{lemma}[L²[0,1] has a countably infinite orthonormal basis]\label{oa:interval-l2-countable-orthonormal-basis}
+The Lebesgue construction in the tools lesson, Section 1 and its simple-function density proof in Section 3 give a countable dense family in \(L^2[0,1]\), as follows. For a Borel \(E\subset[0,1]\) and \(\varepsilon>0\), outer regularity gives a relatively open \(O\supset E\) with \(m(O\setminus E)<\varepsilon\). Apply outer regularity to the complement within the finite-measure interval to get a relatively closed, hence compact, \(K\subset E\) with \(m(E\setminus K)<\varepsilon\). Each point of \(K\) has a relatively open interval with rational endpoints contained in \(O\); finitely many cover \(K\). Their union \(R\) satisfies \(m(E\mathbin\triangle R)<2\varepsilon\), and therefore \(\|1_E-1_R\|_2^2<2\varepsilon\). A completed measurable set has a Borel representative modulo a null set, by the definition of completion, so the same conclusion holds there. Finite linear combinations of indicators of these finite rational interval unions, with coefficients in \(\mathbb Q+i\mathbb Q\), are countable and dense: first approximate an \(L^2\) function by a simple function, then approximate its finitely many sets and coefficients, using the triangle inequality. Enumerate this dense family and perform Gram--Schmidt, discarding zero residuals. The resulting finite or countable orthonormal family has dense span, since every member of the enumerated dense family lies in that span at its finite stage. Thus it is an orthonormal basis. The space is infinite-dimensional because indicators of arbitrarily many disjoint positive-length intervals are linearly independent, so this basis is countably infinite. This construction uses only the tools lesson's measure construction, elementary integration and simple density; it precedes and does not use its Hilbert-space Radon--Nikodym theorem.
+\end{lemma}
+\begin{proof}
+\textbf{Countable basis for the interval space.} The Lebesgue construction in the tools lesson, Section 1 and its simple-function density proof in Section 3 give a countable dense family in \(L^2[0,1]\), as follows. For a Borel \(E\subset[0,1]\) and \(\varepsilon>0\), outer regularity gives a relatively open \(O\supset E\) with \(m(O\setminus E)<\varepsilon\). Apply outer regularity to the complement within the finite-measure interval to get a relatively closed, hence compact, \(K\subset E\) with \(m(E\setminus K)<\varepsilon\). Each point of \(K\) has a relatively open interval with rational endpoints contained in \(O\); finitely many cover \(K\). Their union \(R\) satisfies \(m(E\mathbin\triangle R)<2\varepsilon\), and therefore \(\|1_E-1_R\|_2^2<2\varepsilon\). A completed measurable set has a Borel representative modulo a null set, by the definition of completion, so the same conclusion holds there. Finite linear combinations of indicators of these finite rational interval unions, with coefficients in \(\mathbb Q+i\mathbb Q\), are countable and dense: first approximate an \(L^2\) function by a simple function, then approximate its finitely many sets and coefficients, using the triangle inequality. Enumerate this dense family and perform Gram--Schmidt, discarding zero residuals. The resulting finite or countable orthonormal family has dense span, since every member of the enumerated dense family lies in that span at its finite stage. Thus it is an orthonormal basis. The space is infinite-dimensional because indicators of arbitrarily many disjoint positive-length intervals are linearly independent, so this basis is countably infinite. This construction uses only the tools lesson's measure construction, elementary integration and simple density; it precedes and does not use its Hilbert-space Radon--Nikodym theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:375-375}
+\unituses{\ref{oa:lebesgue-interval-cover-construction-and-radon-regularity}, \ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+
+\section{Compact operators and finite-rank approximation}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{theorem}[Compact operators, adjoints and finite-rank approximation]\label{oa:compact-operators-and-finite-rank-approximation}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(K(H)\) is a norm-closed two-sided ideal of \(B(H)\) that contains \(F(H)\).
+\item
+  \(T\) is compact iff \(T^*\) is compact.
+\item
+  \(K(H)\) is the norm closure of \(F(H)\).
+\item
+  A compact operator maps weakly convergent sequences to norm convergent sequences.
+\item
+  Let \((P_i)\) be a net in \(B(H)\) with \(\|P_i\|\le1\) and \(P_i\xi\to\xi\) for every \(\xi\in H\). Then \(\|T-P_iT\|\to0\) for every compact \(T\). This applies to the projections \(P_n\) onto \(\operatorname{span}\{e_1,\dots,e_n\}\) for an orthonormal basis \((e_k)\) of a separable \(H\) (Theorem 4.1(3)).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\[
+\begin{gathered}
+\|(1-P_i)y\|\\
+\le\|(1-P_i)y_k\|+\|1-P_i\|\,\|y-y_k\|<3\varepsilon .
+\end{gathered}
+\]
+So \(\|T-P_iT\|=\sup_{y\in K}\|(1-P_i)y\|\le3\varepsilon\) for \(i\ge i_0\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A finite-rank bounded operator maps the ball into a bounded subset of a finite-dimensional space, which is relatively compact. Sums of compact operators are compact, since the image of the ball lies in the sum of two relatively compact sets. Products with bounded operators are compact, since bounded operators are continuous.
+\end{enumerate}
+
+\emph{Closedness.} Let \(T_n\to T\) in norm with \(T_n\) compact, and \(\varepsilon>0\). Choose \(n\) with \(\|T-T_n\|<\varepsilon/3\), and cover \(T_n(\text{ball})\) by finitely many \(\varepsilon/3\)-balls. The \(\varepsilon\)-balls with the same centres cover \(T(\text{ball})\). So \(T(\text{ball})\) is totally bounded, hence relatively compact, since \(H\) is complete.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\item
+  If \(T\) is compact, so is \(TT^*\). For \(\|\xi_n\|\le1\), choose a subsequence along which \(TT^*\xi_n\) converges. Then
+  \[
+  \begin{gathered}
+  \|T^*(\xi_n-\xi_m)\|^2\\
+  =\langle TT^*(\xi_n-\xi_m),\xi_n-\xi_m\rangle\\
+  \le2\|TT^*(\xi_n-\xi_m)\|\to0,
+  \end{gathered}
+  \]
+  so \(T^*\xi_n\) converges along the subsequence. Apply this to \(T^*\) for the converse.
+\item
+  Let \(T\) be compact. The closure \(K\) of \(T(\text{ball})\) is a compact metric space, so it has a countable dense subset. The range of \(T\) is the union of the sets \(nT(\text{ball})\), so its closure \(L\) is separable. Let \((e_k)\) be an orthonormal basis of \(L\), and \(P_n\) the projection onto \(\operatorname{span}\{e_1,\dots,e_n\}\). Then \(P_ny\to y\) for \(y\in L\) (Theorem 4.1(3)), and \(P_n=0\) on \(L^\perp\). The argument of 5, applied with \(K\subseteq L\), gives \(\|T-P_nT\|\to0\). Each \(P_nT\) has finite rank.
+\item
+  Let \(\xi_n\to\xi\) weakly. Then \((\xi_n)\) is bounded (first lesson, Corollary 4.3(2)), and \(T\xi_n\to T\xi\) weakly. If \(\|T\xi_n-T\xi\|\not\to0\), a subsequence stays at distance \(\ge\varepsilon\). A further subsequence converges in norm, by compactness, and its limit must be the weak limit \(T\xi\), a contradiction. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:193-198}
+\unituses{\ref{oa:metric-compactness-completeness-total-boundedness}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:hilbert-adjoints-and-numerical-radius}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:pointwise-limits-and-weak-boundedness}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:193-198; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:193-198}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{lemma}[Compact operators send orthonormal sequences to norm-zero sequences]\label{oa:compact-operators-vanish-on-orthonormal-sequences}
+Let \(x\in K(H)\) and let \((\xi_n)\) be an orthonormal sequence. Then \(\|x\xi_n\|\to0\).
+\end{lemma}
+\begin{proof}
+Let \(\varepsilon>0\), and choose \(f\in F(H)\) with \(\|x-f\|<\varepsilon\). By Lemma 1.4(d), \(f=\sum_{j\le r}\theta_{\varepsilon_j,f^*\varepsilon_j}\), so \(f\xi_n=\sum_{j\le r}\langle\xi_n,f^*\varepsilon_j\rangle\varepsilon_j\). By Bessel's inequality \(\langle\xi_n,f^*\varepsilon_j\rangle\to0\) for each \(j\), so \(f\xi_n\to0\). Hence \(\limsup_n\|x\xi_n\|\le\varepsilon\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:249-249}
+\unituses{\ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. An orthonormal basis is indexed by an arbitrary set I; lambda is in ell-infinity(I). The diagonal sum is interpreted strongly, and c0(I) means finitely many coordinates above every positive threshold.\end{standing}
+\begin{example}[Diagonal operators on arbitrary Hilbert bases and compactness]\label{oa:arbitrary-index-diagonal-operators}
+Let \((\varepsilon_i)_{i\in I}\) be an orthonormal basis of \(H\) and \(\lambda\in\ell^\infty(I)\). Put
+\[
+d_\lambda\zeta=\sum_i\lambda_i\langle\zeta,\varepsilon_i\rangle\varepsilon_i .
+\]
+The series converges because its coefficients are square summable, and \(\|d_\lambda\zeta\|^2=\sum_i|\lambda_i|^2|\langle\zeta,\varepsilon_i\rangle|^2\le\|\lambda\|_\infty^2\|\zeta\|^2\). Since \(d_\lambda\varepsilon_i=\lambda_i\varepsilon_i\), \(\|d_\lambda\|=\|\lambda\|_\infty\). One checks \(d_\lambda d_\mu=d_{\lambda\mu}\) and \(d_\lambda^*=d_{\bar\lambda}\). The operator \(d_\lambda\) is compact if and only if \(\lambda\in c_0(I)\). Indeed, if \(\lambda\in c_0(I)\) and \(F\subseteq I\) is a finite set outside of which \(|\lambda_i|<\varepsilon\), then \(d_{\lambda1_F}\) has finite rank and \(\|d_\lambda-d_{\lambda1_F}\|\le\varepsilon\). If \(\lambda\notin c_0(I)\), there are \(\varepsilon>0\) and distinct \(i_1,i_2,\dots\) with \(|\lambda_{i_n}|\ge\varepsilon\), so \(\|d_\lambda\varepsilon_{i_n}\|\ge\varepsilon\), and \(d_\lambda\) is not compact by Lemma 2.1. In this way \(\ell^\infty(I)\) and \(c_0(I)\) sit inside \(B(H)\) and \(K(H)\) as algebras of diagonal operators.
+\end{example}
+\begin{proof}
+The series converges because its coefficients are square summable, and \(\|d_\lambda\zeta\|^2=\sum_i|\lambda_i|^2|\langle\zeta,\varepsilon_i\rangle|^2\le\|\lambda\|_\infty^2\|\zeta\|^2\). Since \(d_\lambda\varepsilon_i=\lambda_i\varepsilon_i\), \(\|d_\lambda\|=\|\lambda\|_\infty\). One checks \(d_\lambda d_\mu=d_{\lambda\mu}\) and \(d_\lambda^*=d_{\bar\lambda}\). The operator \(d_\lambda\) is compact if and only if \(\lambda\in c_0(I)\). Indeed, if \(\lambda\in c_0(I)\) and \(F\subseteq I\) is a finite set outside of which \(|\lambda_i|<\varepsilon\), then \(d_{\lambda1_F}\) has finite rank and \(\|d_\lambda-d_{\lambda1_F}\|\le\varepsilon\). If \(\lambda\notin c_0(I)\), there are \(\varepsilon>0\) and distinct \(i_1,i_2,\dots\) with \(|\lambda_{i_n}|\ge\varepsilon\), so \(\|d_\lambda\varepsilon_{i_n}\|\ge\varepsilon\), and \(d_\lambda\) is not compact by Lemma 2.1. In this way \(\ell^\infty(I)\) and \(c_0(I)\) sit inside \(B(H)\) and \(K(H)\) as algebras of diagonal operators.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:253-257}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:compact-operators-vanish-on-orthonormal-sequences}}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated. T is a bounded linear operator on H. The displayed orthonormal basis is countably indexed. Infinite diagonal sums mean strong operator limits unless norm convergence is established.\end{standing}
+\begin{exercise}[A bounded diagonal operator is compact exactly when its diagonal tends to zero]\label{oa:compact-diagonal-operators}
+Let \((e_n)\) be an orthonormal basis of \(H\) and \(T=\sum_n\mu_n\theta_{e_n,e_n}\) for a bounded sequence \((\mu_n)\). Show that \(T\) is compact iff \(\mu_n\to0\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} If \(\mu_n\to0\), the finite-rank truncations converge to \(T\) in norm, so \(T\) is compact by Theorem 5.1(1). If \(|\mu_{n_k}|\ge\delta>0\) along a subsequence, then \(\|Te_{n_k}-Te_{n_l}\|^2\ge2\delta^2\), so \(T\) is not compact. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:361-361}
+\unituses{\ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:metric-compactness-completeness-total-boundedness}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:361-361; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:361-361}\end{unitnotes}
+
+\section{Hilbert-space tensor products}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{definition}[Conjugate Hilbert space and its scalar convention]\label{oa:conjugate-hilbert-space-convention}
+\begin{itemize}
+\tightlist
+\item
+  The \emph{conjugate space} \(\overline H\) consists of the symbols \(\bar\xi\), \(\xi\in H\), with \(\bar\xi+\bar\eta=\overline{\xi+\eta}\), \(c\,\bar\xi=\overline{\bar c\,\xi}\) and \(\langle\bar\xi,\bar\eta\rangle=\langle\eta,\xi\rangle\). It is a Hilbert space, and \(\xi\mapsto\bar\xi\) is conjugate linear and isometric.
+\end{itemize}
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:24-24}\end{unitnotes}
+\begin{standing}X,Y locally compact Hausdorff. Radon means compact-finite, outer regular on all Borel sets and inner regular on opens; not necessarily inner regular on arbitrary Borel sets. Functions use Borel representatives; a.e.-Borel means agreement with a Borel function outside a Borel null set. Nonzero-set sigma-finiteness is distinct from sigma-finiteness of closed topological support. Hilbert spaces complex with inner product linear in first variable.\end{standing}
+\begin{unit}[Radon L2 tensor products, sections and multipliers]\label{oa:haar-source-bundle-13}
+Let \(\mu,\nu\) be Radon measures on LCH spaces \(X,Y\), and \(\pi=\mu\hat\times\nu\). For functions \(\xi\) on \(X\) and \(\eta\) on \(Y\) write \((\xi\boxtimes\eta)(x,y)=\xi(x)\eta(y)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(\xi\in L^2(\mu)\) and \(\eta\in L^2(\nu)\), \(\xi\boxtimes\eta\in L^2(\pi)\); its class depends only on the classes of \(\xi\) and \(\eta\); and \(\langle\xi\boxtimes\eta,\xi'\boxtimes\eta'\rangle=\langle\xi,\xi'\rangle\langle\eta,\eta'\rangle\).
+\item
+  There is a unique unitary \(U\colon L^2(\mu)\otimes L^2(\nu)\to L^2(\pi)\) with \(U(\xi\otimes\eta)=\xi\boxtimes\eta\).
+\item
+  Every \(\zeta\in L^2(\pi)\) satisfies \(\zeta(x,\cdot)\in L^2(\nu)\) for \(\mu\)-almost every \(x\), and \(\|\zeta\|^2=\int\|\zeta(x,\cdot)\|_{L^2(\nu)}^2\,d\mu(x)\); likewise in the other variable.
+\item
+  For a bounded Borel function \(a\) on \(X\), the operator \(U^*M_{a\circ\mathrm{pr}_1}U\), where \(M\) denotes multiplication on \(L^2(\pi)\), is the unique bounded operator on \(L^2(\mu)\otimes L^2(\nu)\) that sends every \(\xi\otimes\eta\) to \((a\xi)\otimes\eta\). It is the operator \(m_a\otimes1\). The same holds for the second factor.
+\end{enumerate}
+\end{unit}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:259-264}
+\unitalso{NCG-FOLIATIONS/companions/src/haar-measure-on-locally-compact-groups.md:261-266; representations-of-compact-groups/reader/courses/harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:259-264}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
+\begin{theorem}[Hilbert tensor products and their isometric universal property]\label{oa:hilbert-tensor-product-construction}
+Let \(H\) and \(K\) be Hilbert spaces.
+1. There are a Hilbert space \(H\otimes K\) and a bilinear map \((\xi,\eta)\mapsto\xi\otimes\eta\) from \(H\times K\) to \(H\otimes K\) with
+\[
+\langle\xi\otimes\eta,\xi'\otimes\eta'\rangle=\langle\xi,\xi'\rangle\langle\eta,\eta'\rangle ,
+\]
+such that the elementary tensors \(\xi\otimes\eta\) span a dense subspace.
+2. If \((e_i)_{i\in I}\) and \((f_j)_{j\in J}\) are orthonormal bases of \(H\) and \(K\), then \((e_i\otimes f_j)\) is an orthonormal basis of \(H\otimes K\).
+3. (\emph{Universal property.}) Let \(B:H\times K\to\mathcal K\) be a bilinear map into a Hilbert space with \(\langle B(\xi,\eta),B(\xi',\eta')\rangle=\langle\xi,\xi'\rangle\langle\eta,\eta'\rangle\). There is exactly one isometry \(U:H\otimes K\to\mathcal K\) with \(U(\xi\otimes\eta)=B(\xi,\eta)\). It is unitary if the vectors \(B(\xi,\eta)\) span a dense subspace. So \(H\otimes K\) is unique up to a unitary that matches the elementary tensors.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  and (2). Fix orthonormal bases as in (2), and put \(H\otimes K=\ell^2(I\times J)\) and \((\xi\otimes\eta)(i,j)=\langle\xi,e_i\rangle\langle\eta,f_j\rangle\).
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  By Parseval's identity (Theorem 4.1(3)), \(\sum_{i,j}|\langle\xi,e_i\rangle|^2|\langle\eta,f_j\rangle|^2=\|\xi\|^2\|\eta\|^2\), so \(\xi\otimes\eta\in\ell^2(I\times J)\).
+\item
+  The map is bilinear, and by Parseval's identity
+  \[
+  \begin{gathered}
+  \langle\xi\otimes\eta,\xi'\otimes\eta'\rangle\\
+  =\sum_i\langle\xi,e_i\rangle\langle e_i,\xi'\rangle\sum_j\langle\eta,f_j\rangle\langle f_j,\eta'\rangle\\
+  =\langle\xi,\xi'\rangle\langle\eta,\eta'\rangle .
+  \end{gathered}
+  \]
+\item
+  \(e_i\otimes f_j=\delta_{(i,j)}\). These form an orthonormal basis, so the elementary tensors span a dense subspace.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  For finite sums,
+  \[
+  \begin{gathered}
+  \Big\|\sum_kc_kB(\xi_k,\eta_k)\Big\|^2\\
+  =\sum_{k,l}c_k\bar c_l\langle\xi_k,\xi_l\rangle\langle\eta_k,\eta_l\rangle\\
+  =\Big\|\sum_kc_k\,\xi_k\otimes\eta_k\Big\|^2 .
+  \end{gathered}
+  \]
+  So \(\sum_kc_k\,\xi_k\otimes\eta_k\mapsto\sum_kc_kB(\xi_k,\eta_k)\) is well defined, since a combination equal to \(0\) goes to a vector of norm \(0\), and it is isometric. It extends by continuity to \(H\otimes K\). Uniqueness holds because the elementary tensors are total. An isometry has closed range, so if its range is dense, it is onto. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:302-309}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:ell-two-arbitrary-index-completion}, \ref{oa:normed-space-completion-and-extension}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:302-309; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:302-309}\end{unitnotes}
+\begin{standing}X,Y locally compact Hausdorff. Radon means compact-finite, outer regular on all Borel sets and inner regular on opens; not necessarily inner regular on arbitrary Borel sets. Functions use Borel representatives; a.e.-Borel means agreement with a Borel function outside a Borel null set. Nonzero-set sigma-finiteness is distinct from sigma-finiteness of closed topological support. Hilbert spaces complex with inner product linear in first variable. The target Hilbert space is complete. The bilinear map preserves every pairwise elementary-tensor Gram inner product; mere bounded bilinearity is insufficient.\end{standing}
+\begin{proposition}[The isometric tensor extension from a Gram-preserving bilinear map]\label{oa:gram-preserving-bilinear-tensor-extension}
+Suppose \(B\colon H\times K\to\mathcal K\) is bilinear, where \(\mathcal K\) is a third Hilbert space, and \(\langle B(\xi,\eta),B(\xi',\eta')\rangle=\langle\xi,\xi'\rangle\langle\eta,\eta'\rangle\). There is a unique isometry \(U\colon H\otimes K\to\mathcal K\) with \(U(\xi\otimes\eta)=B(\xi,\eta)\).
+\end{proposition}
+\begin{proof}
+For finite sums, \(\|\sum_iB(\xi_i,\eta_i)\|^2=\sum_{i,j}\langle\xi_i,\xi_j\rangle\langle\eta_i,\eta_j\rangle=\|\sum_i\xi_i\otimes\eta_i\|^2\). So \(\sum_i\xi_i\otimes\eta_i\mapsto\sum_iB(\xi_i,\eta_i)\) is well defined (a sum of tensors that is \(0\) goes to a vector of norm \(0\)) and isometric on the span of the elementary tensors. It extends by continuity to the closure, which is \(H\otimes K\). Uniqueness holds because the elementary tensors are total. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:255-255}
+\unituses{\ref{oa:hilbert-tensor-product-construction}, \ref{oa:normed-space-completion-and-extension}}
+\unitalso{NCG-FOLIATIONS/companions/src/haar-measure-on-locally-compact-groups.md:257-257; representations-of-compact-groups/reader/courses/harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:255-255}\end{unitnotes}
+\begin{standing}X,Y locally compact Hausdorff. Radon means compact-finite, outer regular on all Borel sets and inner regular on opens; not necessarily inner regular on arbitrary Borel sets. Functions use Borel representatives; a.e.-Borel means agreement with a Borel function outside a Borel null set. Nonzero-set sigma-finiteness is distinct from sigma-finiteness of closed topological support. Hilbert spaces complex with inner product linear in first variable.\end{standing}
+\begin{proposition}[Elementary L2 products and their inner products]\label{oa:radon-l2-elementary-products}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(\xi\in L^2(\mu)\) and \(\eta\in L^2(\nu)\), \(\xi\boxtimes\eta\in L^2(\pi)\); its class depends only on the classes of \(\xi\) and \(\eta\); and \(\langle\xi\boxtimes\eta,\xi'\boxtimes\eta'\rangle=\langle\xi,\xi'\rangle\langle\eta,\eta'\rangle\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Take Borel representatives. The sets \(S_\xi=\{\xi\neq0\}\) and \(S_\eta=\{\eta\neq0\}\) are \(\sigma\)-finite by Proposition 3.1(4). The function \(\xi\boxtimes\eta\) is Borel on \(X\times Y\) and vanishes outside \(S_\xi\times S_\eta\), which is \(\sigma\)-finite by Theorem 5.1(6). Tonelli's theorem 5.1(4) gives \(\int|\xi\boxtimes\eta|^2\,d\pi=\|\xi\|^2\|\eta\|^2\). If \(\xi=\xi'\) outside a \(\mu\)-null Borel set \(N\), then \(\xi\boxtimes\eta=\xi'\boxtimes\eta\) outside \(N\times S_\eta\), which is \(\pi\)-null by Theorem 5.1(6); similarly in the second variable. The function \((\xi\bar\xi')\boxtimes(\eta\bar\eta')\) is in \(L^1(\pi)\) by the Cauchy--Schwarz inequality, and Fubini's theorem 5.1(5) gives the inner product formula.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:261-261}
+\unituses{\ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:radon-sigma-finite-rectangles}, \ref{oa:radon-tonelli-sigma-finite-nonzero-set}, \ref{oa:radon-integrable-fubini}, \ref{oa:scalar-l2-inner-product-norm}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+\begin{standing}X,Y locally compact Hausdorff. Radon means compact-finite, outer regular on all Borel sets and inner regular on opens; not necessarily inner regular on arbitrary Borel sets. Functions use Borel representatives; a.e.-Borel means agreement with a Borel function outside a Borel null set. Nonzero-set sigma-finiteness is distinct from sigma-finiteness of closed topological support. Hilbert spaces complex with inner product linear in first variable.\end{standing}
+\begin{proposition}[The unitary between the Hilbert tensor product and product L2]\label{oa:radon-l2-tensor-product-unitary}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  There is a unique unitary \(U\colon L^2(\mu)\otimes L^2(\nu)\to L^2(\pi)\) with \(U(\xi\otimes\eta)=\xi\boxtimes\eta\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Lemma 6.1, with \(B(\xi,\eta)=\xi\boxtimes\eta\), gives the isometry \(U\). Its range is closed, because \(U\) is an isometry on a complete space, and it contains \(\varphi\boxtimes g\) for \(\varphi\in C_c(X)\) and \(g\in C_c(Y)\). These span a dense subspace of \(L^2(\pi)\). Indeed, let \(\zeta\in L^2(\pi)\) and \(\varepsilon>0\). Since \(C_c\) is dense in \(L^2\) (Proposition 3.1(4)), there is \(F\in C_c(X\times Y)\) with \(\|\zeta-F\|_2<\varepsilon\). Choose an open \(O\supseteq K_F\) with compact closure (T1). The tensor approximation (Lemma 4.1(2)), applied with \(O\), gives \(F'=\sum_i\varphi_i\boxtimes g_i\) with \(|F-F'|\leq\delta\), where \(F\) and \(F'\) vanish outside the compact set \(\overline O\times L_F\). Then \(\|F-F'\|_2\leq\delta\,\pi(\overline O\times L_F)^{1/2}=\delta\,(\mu(\overline O)\nu(L_F))^{1/2}\) by (4.2), which is less than \(\varepsilon\) for small \(\delta\). So \(U\) is onto. Uniqueness holds because elementary tensors are total.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:262-262}
+\unituses{\ref{oa:gram-preserving-bilinear-tensor-extension}, \ref{oa:radon-l2-elementary-products}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:compact-product-tensor-approximation}, \ref{oa:radon-product-compact-rectangles}, \ref{oa:locally-compact-shrinking-exhaustion-and-countability}, \ref{oa:scalar-l2-hilbert-completeness}}\end{unitnotes}
+\begin{standing}X,Y locally compact Hausdorff. Radon means compact-finite, outer regular on all Borel sets and inner regular on opens; not necessarily inner regular on arbitrary Borel sets. Functions use Borel representatives; a.e.-Borel means agreement with a Borel function outside a Borel null set. Nonzero-set sigma-finiteness is distinct from sigma-finiteness of closed topological support. Hilbert spaces complex with inner product linear in first variable.\end{standing}
+\begin{proposition}[L2 sections and the squared-norm identity]\label{oa:radon-l2-section-norm-formula}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Every \(\zeta\in L^2(\pi)\) satisfies \(\zeta(x,\cdot)\in L^2(\nu)\) for \(\mu\)-almost every \(x\), and \(\|\zeta\|^2=\int\|\zeta(x,\cdot)\|_{L^2(\nu)}^2\,d\mu(x)\); likewise in the other variable.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Apply Tonelli's theorem 5.1(4) to \(|\zeta|^2\). It vanishes outside the set \(\{\zeta\neq0\}\), which is \(\sigma\)-finite by Proposition 3.1(4) applied to \(\pi\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:263-263}
+\unituses{\ref{oa:radon-tonelli-sigma-finite-nonzero-set}, \ref{oa:lp-complete-simple-finite-measure-support}}\end{unitnotes}
+\begin{standing}X,Y locally compact Hausdorff. Radon means compact-finite, outer regular on all Borel sets and inner regular on opens; not necessarily inner regular on arbitrary Borel sets. Functions use Borel representatives; a.e.-Borel means agreement with a Borel function outside a Borel null set. Nonzero-set sigma-finiteness is distinct from sigma-finiteness of closed topological support. Hilbert spaces complex with inner product linear in first variable.\end{standing}
+\begin{proposition}[Intertwining multiplication from one tensor factor]\label{oa:radon-tensor-factor-multipliers}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  For a bounded Borel function \(a\) on \(X\), the operator \(U^*M_{a\circ\mathrm{pr}_1}U\), where \(M\) denotes multiplication on \(L^2(\pi)\), is the unique bounded operator on \(L^2(\mu)\otimes L^2(\nu)\) that sends every \(\xi\otimes\eta\) to \((a\xi)\otimes\eta\). It is the operator \(m_a\otimes1\). The same holds for the second factor.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \(M_{a\circ\mathrm{pr}_1}(\xi\boxtimes\eta)=(a\xi)\boxtimes\eta\), so \(U^*M_{a\circ\mathrm{pr}_1}U(\xi\otimes\eta)=(a\xi)\otimes\eta\). Two bounded operators that agree on a total set are equal. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{harmonic-analysis-on-locally-compact-groups/src/haar-measure-on-locally-compact-groups.md:264-264}
+\unituses{\ref{oa:radon-l2-tensor-product-unitary}, \ref{oa:scalar-l2-inner-product-norm}, \ref{oa:simple-and-nonnegative-integral-construction}}\end{unitnotes}
+
+\section{Hilbert–Schmidt operators and kernels}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{lemma}[Basis independence of the Hilbert–Schmidt square sum]\label{oa:hilbert-schmidt-basis-independence}
+Let \(x\in B(H)\), and let \((\varepsilon_i)_{i\in I}\) and \((\varepsilon'_j)_{j\in J}\) be orthonormal bases. Then, in \([0,\infty]\),
+\begin{equation*}
+\begin{gathered}
+\sum_i\|x\varepsilon_i\|^2\\
+=\sum_{i,j}|\langle x\varepsilon_i,\varepsilon'_j\rangle|^2\\
+=\sum_j\|x^*\varepsilon'_j\|^2 .
+\end{gathered}
+\tag{3.1}
+\end{equation*}
+In particular \(\sum_i\|x\varepsilon_i\|^2\) does not depend on the basis, and it does not change when \(x\) is replaced by \(x^*\).
+\end{lemma}
+\begin{proof}
+By Parseval, \(\|x\varepsilon_i\|^2=\sum_j|\langle x\varepsilon_i,\varepsilon'_j\rangle|^2\), and since \(\langle x\varepsilon_i,\varepsilon'_j\rangle=\langle\varepsilon_i,x^*\varepsilon'_j\rangle\), also \(\sum_i|\langle x\varepsilon_i,\varepsilon'_j\rangle|^2=\|x^*\varepsilon'_j\|^2\). A double sum of nonnegative terms may be computed in either order. The right side of (3.1) involves only \((\varepsilon'_j)\); applying (3.1) with a third basis in place of \((\varepsilon_i)\) shows that the left side is the same for all bases. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:354-363}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:banach-absolutely-summable-arbitrary-families}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{definition}[The Hilbert–Schmidt class and norm]\label{oa:hilbert-schmidt-class-and-norm}
+The \emph{Hilbert--Schmidt norm} of \(x\in B(H)\) is \(\|x\|_2=(\sum_i\|x\varepsilon_i\|^2)^{1/2}\in[0,\infty]\) for any orthonormal basis \((\varepsilon_i)\). The operators with \(\|x\|_2<\infty\) are the \emph{Hilbert--Schmidt operators}; they form the set \(\mathcal L^2(H)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:367-367}
+\unituses{\ref{oa:hilbert-schmidt-basis-independence}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. All operators named x,y in the Hilbert-space conclusions have finite Hilbert–Schmidt norm; a,b are arbitrary bounded operators. No separability is assumed.\end{standing}
+\begin{theorem}[Hilbert–Schmidt operators form a Hilbert ideal]\label{oa:hilbert-schmidt-hilbert-ideal}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\|x\|\le\|x\|_2=\|x^*\|_2\) and \(\|axb\|_2\le\|a\|\,\|x\|_2\,\|b\|\) for \(a,b\in B(H)\). So \(\mathcal L^2(H)\) is a two-sided ideal of \(B(H)\), closed under adjoints.
+\item
+  \(\mathcal L^2(H)\subseteq K(H)\). A compact operator \(x\) is Hilbert--Schmidt if and only if \(\sum_ns_n(x)^2<\infty\), and then \(\|x\|_2^2=\sum_ns_n(x)^2\).
+\item
+  For \(x,y\in\mathcal L^2(H)\), the sum \(\langle x,y\rangle_2=\sum_i\langle x\varepsilon_i,y\varepsilon_i\rangle\) converges absolutely and does not depend on the basis. With this inner product \(\mathcal L^2(H)\) is a Hilbert space with norm \(\|\cdot\|_2\), and \(F(H)\) is dense in it.
+\item
+  \(\|\theta_{\xi,\eta}\|_2=\|\xi\|\,\|\eta\|\), and \(\langle\theta_{\xi,\eta},\theta_{\xi',\eta'}\rangle_2=\langle\xi,\xi'\rangle\langle\eta',\eta\rangle\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  For a unit vector \(\zeta\), choose an orthonormal basis containing \(\zeta\); then \(\|x\zeta\|^2\le\sum_i\|x\varepsilon_i\|^2\). The equality \(\|x^*\|_2=\|x\|_2\) is Lemma 3.1. Since \(\|ax\varepsilon_i\|\le\|a\|\,\|x\varepsilon_i\|\), \(\|ax\|_2\le\|a\|\,\|x\|_2\); then \(\|xb\|_2=\|b^*x^*\|_2\le\|b\|\,\|x\|_2\). Minkowski's inequality in \(\ell^2(I)\) gives \(\|x+y\|_2\le\|x\|_2+\|y\|_2\).
+\item
+  Let \(x\in\mathcal L^2(H)\) and \(\varepsilon>0\). Choose a finite \(F\subseteq I\) with \(\sum_{i\notin F}\|x\varepsilon_i\|^2<\varepsilon^2\), and let \(p_F\) be the projection onto the span of \(\{\varepsilon_i:i\in F\}\). Then \(xp_F\) has finite rank and, by (a) and the choice of the basis, \[
+  \begin{gathered}
+  \|x-xp_F\|\\
+  \le\|x-xp_F\|_2\\
+  =(\sum_{i\notin F}\|x\varepsilon_i\|^2)^{1/2}<\varepsilon.
+  \end{gathered}
+  \] So \(x\) is a norm limit of finite-rank operators, hence compact, and \(F(H)\) is dense in \(\mathcal L^2(H)\) for \(\|\cdot\|_2\). For a compact \(x\) with decomposition (2.1), choose an orthonormal basis consisting of the \(e_n\) and a basis of the kernel of \(x\). Then \(\|x\|_2^2=\sum_n\|xe_n\|^2=\sum_ns_n^2\).
+\item
+  \(|\langle x\varepsilon_i,y\varepsilon_i\rangle|\le\frac12(\|x\varepsilon_i\|^2+\|y\varepsilon_i\|^2)\) gives absolute convergence. The form \(\langle\cdot,\cdot\rangle_2\) is sesquilinear, and \(\langle x,x\rangle_2=\|x\|_2^2\). By the polarization identity (1.1) it is determined by \(\|\cdot\|_2\), which does not depend on the basis; and \(\|x\|_2=0\) forces \(x=0\) by (a). For completeness, let \((x_k)\) be Cauchy for \(\|\cdot\|_2\). By (a) it is Cauchy in norm, so \(x_k\to x\) in norm for some \(x\in B(H)\). For finite \(F\subseteq I\),
+  \[
+  \begin{gathered}
+  \sum_{i\in F}\|(x-x_k)\varepsilon_i\|^2\\
+  =\lim_m\sum_{i\in F}\|(x_m-x_k)\varepsilon_i\|^2\\
+  \le\sup_{m\ge k}\|x_m-x_k\|_2^2 .
+  \end{gathered}
+  \]
+  Taking the supremum over \(F\) gives \(\|x-x_k\|_2\le\sup_{m\ge k}\|x_m-x_k\|_2\to0\). So \(x\in\mathcal L^2(H)\) and \(x_k\to x\) in \(\|\cdot\|_2\). Density of \(F(H)\) was shown in (b).
+\item
+  \(\theta_{\xi,\eta}\varepsilon_i=\langle\varepsilon_i,\eta\rangle\xi\), so \(\|\theta_{\xi,\eta}\|_2^2=\sum_i|\langle\varepsilon_i,\eta\rangle|^2\|\xi\|^2=\|\eta\|^2\|\xi\|^2\), and \[
+  \begin{gathered}
+  \langle\theta_{\xi,\eta},\theta_{\xi',\eta'}\rangle_2\\
+  =\sum_i\langle\varepsilon_i,\eta\rangle\overline{\langle\varepsilon_i,\eta'\rangle}\langle\xi,\xi'\rangle\\
+  =\langle\xi,\xi'\rangle\langle\eta',\eta\rangle
+  \end{gathered}
+  \] by Parseval. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:371-377}
+\unituses{\ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:polarization-hermitian-diagonal-test}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:bounded-operator-space-completeness}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. (X,Sigma,mu) is sigma-finite. Kernels belong to L²(X×X,mu⊗mu), modulo almost-everywhere equality. Completed-product representatives follow Lemma 0.1(a).\end{standing}
+\begin{example}[Hilbert–Schmidt operators on L² are square-integrable kernels]\label{oa:hilbert-schmidt-integral-kernels}
+Let \((X,\mu)\) be a \(\sigma\)-finite measure space and \(H=L^2(X,\mu)\). For \(k\in L^2(X\times X,\mu\otimes\mu)\) define
+\[
+(x_kf)(s)=\int_Xk(s,t)f(t)\,d\mu(t).
+\]
+Then \(x_k\in\mathcal L^2(H)\), \(\|x_k\|_2=\|k\|_{L^2}\), and \(k\mapsto x_k\) is a unitary operator of \(L^2(X\times X,\mu\otimes\mu)\) onto \(\mathcal L^2(H)\). So the Hilbert--Schmidt operators on \(L^2(X,\mu)\) are exactly the integral operators with square-integrable kernels.
+\end{example}
+\begin{proof}
+By Tonelli's theorem \(\int\!\!\int|k(s,t)|^2d\mu(t)\,d\mu(s)=\|k\|^2<\infty\), so \(k(s,\cdot)\in L^2(X,\mu)\) for almost every \(s\). For such \(s\) the integral defining \((x_kf)(s)\) converges absolutely, and \(|(x_kf)(s)|\le\|k(s,\cdot)\|\,\|f\|\) by Cauchy--Schwarz. If \(A\subseteq X\) has finite measure, then \[
+\begin{gathered}
+\int_A\int|k(s,t)f(t)|\,d\mu(t)\,d\mu(s)\\
+\le\mu(A)^{1/2}\|k\|\,\|f\|<\infty,
+\end{gathered}
+\] so Fubini's theorem shows that \(x_kf\) is measurable on \(A\); as \(X\) is a countable union of such sets, \(x_kf\) is measurable. Then \(\|x_kf\|^2\le\|k\|^2\|f\|^2\). So \(x_k\in B(H)\), \(\|x_k\|\le\|k\|\), and \(k\mapsto x_k\) is linear.
+
+For a product kernel \(k(s,t)=\varphi(s)\overline{\psi(t)}\) with \(\varphi,\psi\in L^2(X,\mu)\) we get \(x_k=\theta_{\varphi,\psi}\). By Theorem 3.3(d),
+\[
+\begin{gathered}
+\langle\theta_{\varphi,\psi},\theta_{\varphi',\psi'}\rangle_2\\
+=\langle\varphi,\varphi'\rangle\langle\psi',\psi\rangle\\
+=\langle\varphi\otimes\bar\psi,\ \varphi'\otimes\bar\psi'\rangle_{L^2(X\times X)} .
+\end{gathered}
+\]
+So \(k\mapsto x_k\) is isometric from the span \(P\) of the product kernels into \(\mathcal L^2(H)\). The span \(P\) is dense in \(L^2(X\times X)\). Indeed, if \(g\in L^2(X\times X)\) is orthogonal to \(P\), let \(X=\bigcup_nA_n\) with \(A_n\) increasing of finite measure. The finite signed measures \(E\mapsto\int_E\operatorname{Re}g\) and \(E\mapsto\int_E\operatorname{Im}g\) on \(A_n\times A_n\) vanish on the rectangles \(A\times B\subseteq A_n\times A_n\), which form a family closed under intersections that generates the product \(\sigma\)-algebra; by Dynkin's lemma they vanish identically, so \(g=0\) almost everywhere on each \(A_n\times A_n\), and hence almost everywhere on \(X\times X\).
+
+Consequently \(k\mapsto x_k\) extends from \(P\) to an isometry \(U\) of \(L^2(X\times X)\) into \(\mathcal L^2(H)\). If \(k_n\in P\) and \(k_n\to k\) in \(L^2\), then \(x_{k_n}\to x_k\) in operator norm (since \(\|x_k-x_{k_n}\|\le\|k-k_n\|\)), and \(x_{k_n}\to Uk\) in \(\|\cdot\|_2\), hence in operator norm. So \(Uk=x_k\). The range of \(U\) is closed and contains every \(\theta_{\varphi,\psi}\), hence \(F(H)\), which is dense in \(\mathcal L^2(H)\) by Theorem 3.3(c). So \(U\) is onto. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:407-411}
+\unituses{\ref{oa:sigma-finite-products-and-real-line-measure}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:finite-measure-uniqueness-on-generating-pi-system}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+\begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated. T is a bounded linear operator on H. The displayed orthonormal basis is countably indexed. Infinite diagonal sums mean strong operator limits unless norm convergence is established.\end{standing}
+\begin{exercise}[Square-summable basis images of a bounded operator imply compactness]\label{oa:hilbert-schmidt-operators-are-compact}
+Show that an operator \(T\) with \(\sum_n\|Te_n\|^2<\infty\) for some orthonormal basis \((e_n)\) is compact.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Let \(P_k\) be the projection onto \(\operatorname{span}\{e_1,\dots,e_k\}\). Then \[
+\begin{gathered}
+\|T(1-P_k)\xi\|\\
+\le\sum_{n>k}|\langle\xi,e_n\rangle|\|Te_n\|\\
+\le\|\xi\|(\sum_{n>k}\|Te_n\|^2)^{1/2}
+\end{gathered}
+\] by Cauchy--Schwarz. So \(TP_k\to T\) in norm, and each \(TP_k\) has finite rank. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:365-365}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:positive-semidefinite-form-identities}, \ref{oa:compact-operators-and-finite-rank-approximation}}
+\unitalso{harmonic-analysis-on-locally-compact-groups/src/dependencies/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:365-365; representations-of-compact-groups/reader/courses/foundations-of-von-neumann-algebras/src/hilbert-spaces-and-compact-operators.md:365-365}\end{unitnotes}
+
+\section{Bounded factorization and range inequalities}
+\begin{standing}X:H→K and Y:H→L are bounded maps of arbitrary complex Hilbert spaces with Y*Y≤X*X.\end{standing}
+\begin{lemma}[Hilbert-space majorization gives a canonical contraction factor]\label{oa:douglas-contraction-factorization}
+Let \(X:H\to K\) and \(Y:H\to L\) be bounded maps of Hilbert spaces and assume \(Y^*Y\le X^*X\). On \(\operatorname{ran}X\), define \(V(X\xi)=Y\xi\). The inequality
+
+\begin{equation*}
+\|Y\xi\|^2\le\|X\xi\|^2
+\tag{FC.1}
+\end{equation*}
+
+makes the definition independent of the preimage and contractive. It extends uniquely to \(\overline{\operatorname{ran}X}\), and extension by zero on its orthogonal complement gives a contraction \(V:K\to L\) with \(Y=VX\). This is the unique such contraction required to vanish on that complement. The construction includes zero spaces and noninjective \(X\); no inverse of \(X\) was assumed.
+\end{lemma}
+\begin{proof}
+\textbf{Bounded factorization.} Let \(X:H\to K\) and \(Y:H\to L\) be bounded maps of Hilbert spaces and assume \(Y^*Y\le X^*X\). On \(\operatorname{ran}X\), define \(V(X\xi)=Y\xi\). The inequality
+
+\begin{equation*}
+\|Y\xi\|^2\le\|X\xi\|^2
+\tag{FC.1}
+\end{equation*}
+
+makes the definition independent of the preimage and contractive. It extends uniquely to \(\overline{\operatorname{ran}X}\), and extension by zero on its orthogonal complement gives a contraction \(V:K\to L\) with \(Y=VX\). This is the unique such contraction required to vanish on that complement. The construction includes zero spaces and noninjective \(X\); no inverse of \(X\) was assumed.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/form-domains-and-cores.md:190-197}
+\unitcredit{Ronald G. Douglas, \emph{On majorization, factorization, and range inclusion of operators on Hilbert space} (1966); Theorem 1, implication (2)⇒(3), pp. 413–414; rectangular extension in Added in proof, p. 415; Proceedings of the American Mathematical Society 17 (1966), 413–415; DOI 10.1090/S0002-9939-1966-0203464-1}
+\unituses{\ref{oa:hilbert-orthogonal-projection}, \ref{oa:bounded-hilbert-continuous-calculus-contract}}\end{unitnotes}
+
+\section{Compact-operator and trace-class duality}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{theorem}[The Banach dual of compact operators is trace class]\label{oa:compact-operator-dual-trace-class}
+(the dual of \(K(H)\)). For \(t\in\mathcal L^1(H)\) let \(\varphi_t(x)=\operatorname{Tr}(xt)\), \(x\in K(H)\). Then \(t\mapsto\varphi_t\) is an isometric linear isomorphism of \(\mathcal L^1(H)\) onto \(K(H)^*\). Its inverse sends \(\omega\in K(H)^*\) to the operator \(t(\omega)\) determined by
+\begin{equation*}
+\begin{gathered}
+\langle t(\omega)\xi,\eta\rangle\\
+=\omega(\theta_{\xi,\eta})\\
+(\xi,\eta\in H).
+\end{gathered}
+\tag{5.1}
+\end{equation*}
+Consequently every \(\omega\in K(H)^*\) can be written
+\begin{equation*}
+\begin{gathered}
+\omega\\
+=\sum_ns_n\,\omega_{f_n,e_n}\ \ \\
+(\text{norm convergent}),\\
+\|\omega\|\\
+=\sum_ns_n,
+\end{gathered}
+\tag{5.2}
+\end{equation*}
+with orthonormal families \((e_n)\), \((f_n)\) and numbers \(s_n>0\) with \(\sum s_n<\infty\); here \(t(\omega)=\sum_ns_n\theta_{f_n,e_n}\). Conversely, for orthonormal sequences \((\xi_n)\), \((\eta_n)\) and \(\alpha\in\ell^1\), the series \(\omega=\sum_n\alpha_n\omega_{\xi_n,\eta_n}\) converges in \(K(H)^*\), \(t(\omega)=\sum_n\alpha_n\theta_{\xi_n,\eta_n}\), and \(\|\omega\|=\|\alpha\|_1\).
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  By (4.3), \(|\varphi_t(x)|\le\|x\|\,\|t\|_1\), so \(\|\varphi_t\|\le\|t\|_1\).
+\item
+  Let \(\omega\in K(H)^*\). The map \((\xi,\eta)\mapsto\omega(\theta_{\xi,\eta})\) is sesquilinear and bounded by \(\|\omega\|\,\|\xi\|\,\|\eta\|\) (Lemma 1.4(a)). Theorem 1.3 gives a unique \(t(\omega)\in B(H)\) with (5.1).
+\item
+  \(\|t(\omega)\|_1\le\|\omega\|\). Let \((\xi_j)\), \((\eta_j)\) be finite orthonormal families, and choose \(c_j\) with \(|c_j|=1\) and \(c_j\langle t(\omega)\xi_j,\eta_j\rangle=|\langle t(\omega)\xi_j,\eta_j\rangle|\). With \(y=\sum_jc_j\theta_{\xi_j,\eta_j}\),
+  \[
+  \sum_j|\langle t(\omega)\xi_j,\eta_j\rangle|=\sum_jc_j\,\omega(\theta_{\xi_j,\eta_j})=\omega(y).
+  \]
+  Now \(y\) has finite rank and \[
+  \begin{gathered}
+  \|y\zeta\|^2\\
+  =\|\sum_jc_j\langle\zeta,\eta_j\rangle\xi_j\|^2\\
+  =\sum_j|\langle\zeta,\eta_j\rangle|^2\\
+  \le\|\zeta\|^2,
+  \end{gathered}
+  \] so \(\|y\|\le1\) and \(\omega(y)\le\|\omega\|\). Hence \(t(\omega)\in\mathcal L^1(H)\) and \(\|t(\omega)\|_1\le\|\omega\|\).
+\item
+  \(t(\varphi_t)=t\): by Lemma 1.4(b) and (4.2), \[
+  \begin{gathered}
+  \varphi_t(\theta_{\xi,\eta})\\
+  =\operatorname{Tr}(\theta_{\xi,\eta}t)\\
+  =\operatorname{Tr}(\theta_{\xi,t^*\eta})\\
+  =\langle\xi,t^*\eta\rangle\\
+  =\langle t\xi,\eta\rangle.
+  \end{gathered}
+  \]
+\item
+  \(\varphi_{t(\omega)}=\omega\): both are bounded functionals on \(K(H)\), and by (4.4) and (5.1) they agree on every \(\theta_{\xi,\eta}\), hence on \(F(H)\) (Lemma 1.4(d)), which is dense in \(K(H)\).
+\end{enumerate}
+
+By (iv) and (v), \(t\mapsto\varphi_t\) is bijective with inverse \(\omega\mapsto t(\omega)\), and (i) and (iii) give \(\|t\|_1\le\|\varphi_t\|\le\|t\|_1\). For (5.2), write \(t(\omega)\) as in (2.1); since \(xt(\omega)=\sum_ns_n\theta_{xf_n,e_n}\), formula (4.2) gives \(\omega(x)=\operatorname{Tr}(xt(\omega))=\sum_ns_n\langle xf_n,e_n\rangle\), and \(\|\omega\|=\|t(\omega)\|_1=\sum s_n\). The series converges in norm because \(\|\omega_{f_n,e_n}\|=1\). For the converse, \(t=\sum\alpha_n\theta_{\xi_n,\eta_n}\) is of trace class by Corollary 4.4(d) and \(\varphi_t=\sum\alpha_n\omega_{\xi_n,\eta_n}\) by (4.2). Writing \(\alpha_n=|\alpha_n|c_n\) with \(|c_n|=1\), we have \(t=\sum|\alpha_n|\theta_{c_n\xi_n,\eta_n}\), which after ordering the nonzero \(|\alpha_n|\) by size is a decomposition of the form (2.1). So \(\|\varphi_t\|=\|t\|_1=\|\alpha\|_1\) by Theorem 4.3(b). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:626-646}
+\unituses{\ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:bounded-form-operator-isometry}, \ref{oa:trace-norm-banach-and-lower-semicontinuity}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-class-ideal-and-nuclear-series}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{proposition}[Trace duality respects the B(H) bimodule structure]\label{oa:trace-dual-bimodule-structure}
+For \(a\in B(H)\) and \(\omega\in K(H)^*\) define \((a\omega)(x)=\omega(xa)\) and \((\omega a)(x)=\omega(ax)\), \(x\in K(H)\). Then \(t(a\omega)=a\,t(\omega)\) and \(t(\omega a)=t(\omega)\,a\).
+\end{proposition}
+\begin{proof}
+Let \(t=t(\omega)\), so \(\omega=\varphi_t\). By (4.3), \((a\omega)(x)=\operatorname{Tr}(xat)=\varphi_{at}(x)\) and \((\omega a)(x)=\operatorname{Tr}(axt)=\operatorname{Tr}(xta)=\varphi_{ta}(x)\). Apply Theorem 5.2. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:681-681}
+\unituses{\ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:compact-operator-dual-trace-class}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{theorem}[The dual of trace class is B(H), with K(H) bidual identification]\label{oa:trace-class-dual-bounded-operators}
+(the dual of \(\mathcal L^1(H)\)). For \(a\in B(H)\) let \(\psi_a(t)=\operatorname{Tr}(at)\), \(t\in\mathcal L^1(H)\). Then \(a\mapsto\psi_a\) is an isometric linear isomorphism of \(B(H)\) onto \(\mathcal L^1(H)^*\). Consequently \(B(H)\) is isometrically isomorphic to \(K(H)^{**}\): the operator \(a\) corresponds to the functional \(\omega\mapsto\operatorname{Tr}(a\,t(\omega))\) on \(K(H)^*\), whose value at \(\omega_{\xi,\eta}\) is \(\langle a\xi,\eta\rangle\). Under this identification the canonical embedding of \(K(H)\) into \(K(H)^{**}\) is the inclusion \(K(H)\subseteq B(H)\).
+\end{theorem}
+\begin{proof}
+By (4.3), \(\|\psi_a\|\le\|a\|\). By (4.4), \(\psi_a(\theta_{\xi,\eta})=\langle a\xi,\eta\rangle\), and \(\|\theta_{\xi,\eta}\|_1=\|\xi\|\,\|\eta\|\) by Lemma 4.2(b); so \(\|\psi_a\|\ge\sup\{|\langle a\xi,\eta\rangle|:\|\xi\|,\|\eta\|\le1\}=\|a\|\). To see that the map is onto, let \(\psi\in\mathcal L^1(H)^*\). The form \((\xi,\eta)\mapsto\psi(\theta_{\xi,\eta})\) is sesquilinear and bounded by \(\|\psi\|\,\|\xi\|\,\|\eta\|\), so Theorem 1.3 gives \(a\in B(H)\) with \(\langle a\xi,\eta\rangle=\psi(\theta_{\xi,\eta})=\psi_a(\theta_{\xi,\eta})\). Then \(\psi\) and \(\psi_a\) agree on \(F(H)\), which is dense in \(\mathcal L^1(H)\) (Corollary 4.4(c)), so \(\psi=\psi_a\).
+
+By Theorem 5.2, \(\omega\mapsto t(\omega)\) is an isometric isomorphism \(K(H)^*\to\mathcal L^1(H)\); composing its adjoint with \(a\mapsto\psi_a\) gives the isometric isomorphism \(B(H)\to K(H)^{**}\), \(a\mapsto(\omega\mapsto\psi_a(t(\omega)))\). Since \(t(\omega_{\xi,\eta})=\theta_{\xi,\eta}\) by (5.1) and Lemma 1.4(e), the value at \(\omega_{\xi,\eta}\) is \(\operatorname{Tr}(a\theta_{\xi,\eta})=\langle a\xi,\eta\rangle\). For \(x\in K(H)\), the canonical image of \(x\) is \(\omega\mapsto\omega(x)=\varphi_{t(\omega)}(x)=\operatorname{Tr}(x\,t(\omega))\), which is the functional attached to \(a=x\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:687-687}
+\unituses{\ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:trace-norm-banach-and-lower-semicontinuity}, \ref{oa:bounded-form-operator-isometry}, \ref{oa:trace-class-ideal-and-nuclear-series}, \ref{oa:compact-operator-dual-trace-class}, \ref{oa:rank-one-operators-and-vector-functionals}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H contains a countably infinite orthonormal sequence. The weak-star topology is sigma(L¹(H),K(H)), not sigma(B(H),L¹(H)).\end{standing}
+\begin{exercise}[The trace is not weak-star continuous on the trace-class unit ball]\label{oa:trace-not-compact-dual-weak-star-continuous}
+Let \((\xi_n)\) be an orthonormal sequence. Show that \(\theta_{\xi_n,\xi_n}\to0\) in the weak\(^*\) topology \(\sigma(\mathcal L^1(H),K(H))\) that comes from Theorem 5.2, while \(\operatorname{Tr}(\theta_{\xi_n,\xi_n})=1\). Conclude that the trace is not continuous for this topology on the unit ball of \(\mathcal L^1(H)\), although this ball is compact for it.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} For \(x\in K(H)\), \(\operatorname{Tr}(x\theta_{\xi_n,\xi_n})=\langle x\xi_n,\xi_n\rangle\to0\) by (4.4) and Lemma 2.1, while \(\operatorname{Tr}(\theta_{\xi_n,\xi_n})=\|\xi_n\|^2=1\) and \(\|\theta_{\xi_n,\xi_n}\|_1=1\). So the trace is not continuous on the unit ball, which is compact by the Banach--Alaoglu theorem and Theorem 5.2. The trace is the pairing with \(1\in B(H)\), and \(1\notin K(H)\) when \(H\) is infinite-dimensional.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1603-1603}
+\unituses{\ref{oa:compact-operator-dual-trace-class}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:compact-operators-vanish-on-orthonormal-sequences}, \ref{oa:trace-norm-banach-and-lower-semicontinuity}, \ref{oa:banach-alaoglu-dual-ball-compactness}}\end{unitnotes}
+
+\section{Singular values and Schatten estimates}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. x is a nonzero compact operator. Singular families may be finite or countably infinite; positive singular values are listed with multiplicity in decreasing order. The final spectrum assertion assumes self-adjoint x, and includes zero automatically only in infinite dimension.\end{standing}
+\begin{theorem}[Schmidt decomposition, singular values and compact polar decomposition]\label{oa:schmidt-decomposition-compact-operators}
+Let \(x\in K(H)\), \(x\ne0\). There are orthonormal families \((e_n)_{n\in N}\) and \((f_n)_{n\in N}\), where \(N=\{1,\dots,r\}\) or \(N=\mathbb N\), and numbers \(s_1\ge s_2\ge\cdots>0\), tending to \(0\) when \(N=\mathbb N\), such that
+\begin{equation*}
+\begin{gathered}
+x\\
+=\sum_{n\in N}s_n\,\theta_{f_n,e_n},\\
+\text{that is,}\\
+x\zeta\\
+=\sum_n s_n\langle\zeta,e_n\rangle f_n,
+\end{gathered}
+\tag{2.1}
+\end{equation*}
+with convergence in norm. For every decomposition of this form:
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\|x\|=s_1\), the kernel of \(x\) is \(\{e_n:n\in N\}^\perp\), and \(xe_n=s_nf_n\), \(x^*f_n=s_ne_n\);
+\item
+  \(x^*=\sum_ns_n\theta_{e_n,f_n}\), \(|x|=\sum_ns_n\theta_{e_n,e_n}\) and \(|x^*|=\sum_ns_n\theta_{f_n,f_n}\);
+\item
+  the numbers \(s_n\), listed with repetitions, are the nonzero eigenvalues of \(|x|\) counted with multiplicity; so they do not depend on the decomposition;
+\item
+  the operator \(v\zeta=\sum_n\langle\zeta,f_n\rangle e_n\) satisfies \(\|v\|\le1\), \(vx=|x|\) and \(v^*|x|=x\);
+\item
+  if \(x\) is self-adjoint, a decomposition exists with \(f_n=\pm e_n\) for every \(n\), and if \(x\ge0\), one with \(f_n=e_n\);
+\item
+  if \(x\) is self-adjoint and \(x=\sum_n\lambda_n\theta_{e_n,e_n}\) as in (e), then the spectrum of \(x\) contains every \(\lambda_n\), and \(\sigma(x)\setminus\{0\}=\{\lambda_n:n\in N\}\); if \(H\) is infinite-dimensional, then \(0\in\sigma(x)\), so \(\sigma(x)=\{\lambda_n:n\in N\}\cup\{0\}\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Existence.} The operator \(x^*x\) is compact and positive, since \(\langle x^*x\zeta,\zeta\rangle=\|x\zeta\|^2\). By Background 2(b), \(x^*x=\sum_n\mu_n\theta_{e_n,e_n}\) with an orthonormal family \((e_n)_{n\in N}\) and numbers \(\mu_1\ge\mu_2\ge\cdots>0\), tending to \(0\) if \(N=\mathbb N\). If \(x\zeta=0\), then \(\mu_n\langle\zeta,e_n\rangle=\langle\zeta,x^*xe_n\rangle=\langle x^*x\zeta,e_n\rangle=0\) for all \(n\). Conversely, if \(\zeta\perp e_n\) for all \(n\), then \(x^*x\zeta=0\) and \(\|x\zeta\|^2=\langle x^*x\zeta,\zeta\rangle=0\). So the kernel of \(x\) is \(\{e_n\}^\perp\).
+
+Put \(s_n=\mu_n^{1/2}\) and \(f_n=s_n^{-1}xe_n\). Then \(\langle f_n,f_m\rangle=(s_ns_m)^{-1}\langle x^*xe_n,e_m\rangle=\delta_{nm}\), so \((f_n)\) is orthonormal. Every \(\zeta\in H\) is \(\zeta=\sum_n\langle\zeta,e_n\rangle e_n+\zeta_0\) with \(\zeta_0\) in the kernel of \(x\), so \(x\zeta=\sum_n\langle\zeta,e_n\rangle xe_n=\sum_ns_n\langle\zeta,e_n\rangle f_n\). When \(N=\mathbb N\), the remainder \(\zeta\mapsto\sum_{n>M}s_n\langle\zeta,e_n\rangle f_n\) has norm at most \(s_{M+1}\), because \[
+\begin{gathered}
+\|\sum_{n>M}s_n\langle\zeta,e_n\rangle f_n\|^2\\
+=\sum_{n>M}s_n^2|\langle\zeta,e_n\rangle|^2\\
+\le s_{M+1}^2\|\zeta\|^2.
+\end{gathered}
+\] So (2.1) converges in norm.
+
+\emph{Properties.} Now let (2.1) be any decomposition of the stated form.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\|x\zeta\|^2=\sum_ns_n^2|\langle\zeta,e_n\rangle|^2\le s_1^2\|\zeta\|^2\), with equality for \(\zeta=e_1\). The same formula shows that \(x\zeta=0\) exactly when \(\zeta\perp e_n\) for all \(n\). Clearly \(xe_n=s_nf_n\), and \(x^*f_n=s_ne_n\) follows from (b).
+\item
+  Taking adjoints term by term, which is allowed since the series converges in norm, gives \(x^*=\sum s_n\theta_{e_n,f_n}\). By Lemma 1.4(b), \(\theta_{e_n,f_n}\theta_{f_m,e_m}=\delta_{nm}\theta_{e_n,e_m}\), so \(x^*x=\sum_ns_n^2\theta_{e_n,e_n}\). The operator \(\sum_ns_n\theta_{e_n,e_n}\) is positive and its square is \(x^*x\) by the same computation. By uniqueness of positive square roots it equals \(|x|\). In the same way \(xx^*=\sum s_n^2\theta_{f_n,f_n}\) and \(|x^*|=\sum s_n\theta_{f_n,f_n}\).
+\item
+  By (b), \(|x|\zeta=\sum_ns_n\langle\zeta,e_n\rangle e_n\), so \(|x|e_n=s_ne_n\). If \(|x|\zeta=\mu\zeta\) with \(\mu\ne0\), then \(\zeta=\mu^{-1}|x|\zeta\) lies in the closed span of the \(e_n\), and \((s_n-\mu)\langle\zeta,e_n\rangle=0\) for every \(n\). So the eigenspace of \(\mu\) is spanned by the \(e_n\) with \(s_n=\mu\), and the nonzero eigenvalues of \(|x|\), counted with multiplicity, are the \(s_n\) listed with repetitions.
+\item
+  \(\|v\zeta\|^2=\sum_n|\langle\zeta,f_n\rangle|^2\le\|\zeta\|^2\). For every \(\zeta\), \[
+  \begin{gathered}
+  vx\zeta\\
+  =\sum_ns_n\langle\zeta,e_n\rangle vf_n\\
+  =\sum_ns_n\langle\zeta,e_n\rangle e_n\\
+  =|x|\zeta.
+  \end{gathered}
+  \] The adjoint is \(v^*\zeta=\sum_n\langle\zeta,e_n\rangle f_n\), so \(v^*|x|\zeta=\sum_ns_n\langle\zeta,e_n\rangle f_n=x\zeta\).
+\item
+  If \(x\) is self-adjoint, Background 2(b) gives \(x=\sum\lambda_n\theta_{e_n,e_n}\) with \(|\lambda_n|\) decreasing; put \(s_n=|\lambda_n|\) and \(f_n=(\operatorname{sign}\lambda_n)\,e_n\). If \(x\ge0\), all \(\lambda_n>0\).
+\item
+  Each \(\lambda_n\) is an eigenvalue, since \(xe_n=\lambda_ne_n\). Let \(\mu\notin\{\lambda_n:n\in N\}\cup\{0\}\). This set is closed, because \(\lambda_n\to0\) when \(N=\mathbb N\), so \(d=\inf_n|\lambda_n-\mu|>0\). Let \(p\) be the projection onto the closed span of the \(e_n\); its complement \(1-p\) projects onto the kernel of \(x\). The operator \(r\zeta=\sum_n(\lambda_n-\mu)^{-1}\langle\zeta,e_n\rangle e_n-\mu^{-1}(1-p)\zeta\) is bounded, with \(\|r\|\le\max(d^{-1},|\mu|^{-1})\), and one checks on each \(e_n\) and on the kernel of \(x\) that \(r(x-\mu)=(x-\mu)r=1\). So \(\mu\notin\sigma(x)\). If \(H\) is infinite-dimensional and \(0\notin\sigma(x)\), then \(1=x^{-1}x\) would be compact, which contradicts Lemma 2.1 applied to any orthonormal sequence. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:259-282}
+\unituses{\ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#38}, \ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:compact-operators-vanish-on-orthonormal-sequences}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. Finite-rank sequences are padded with zeros; the zero operator has the identically zero singular-value sequence.\end{standing}
+\begin{definition}[The singular-value sequence of a compact operator]\label{oa:singular-values-of-compact-operators}
+The \emph{singular values} of \(x\in K(H)\) are the numbers \(s_n(x)=s_n\), \(n\in N\), of any decomposition (2.1), followed by \(s_n(x)=0\) for \(n>r\) when \(N=\{1,\dots,r\}\). For \(x=0\) all \(s_n(x)=0\). We write \(s(x)=(s_n(x))_{n\ge1}\); it is a decreasing sequence in \(c_0\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:317-317}
+\unituses{\ref{oa:schmidt-decomposition-compact-operators}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. x,y are compact; a,b are bounded; m,n are positive integers. The minimum runs over finite-rank maps of rank strictly less than n.\end{standing}
+\begin{proposition}[Approximation numbers and singular-value inequalities]\label{oa:singular-values-as-approximation-numbers}
+For \(x\in K(H)\) and \(n\ge1\),
+\begin{equation*}
+\begin{gathered}
+s_n(x)\\
+=\min\{\|x-f\|:\\
+\ f\in F(H),\ \operatorname{rank}f<n\}.
+\end{gathered}
+\tag{2.2}
+\end{equation*}
+Consequently, for \(x,y\in K(H)\), \(a,b\in B(H)\) and \(m,n\ge1\):
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(s_n(axb)\le\|a\|\,s_n(x)\,\|b\|\);
+\item
+  \(s_{m+n-1}(x+y)\le s_m(x)+s_n(y)\);
+\item
+  \(s_n(x^*)=s_n(|x|)=s_n(x)\);
+\item
+  \(|s_n(x)-s_n(y)|\le\|x-y\|\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We may assume \(x\ne0\) and use (2.1). The operator \(x_{n-1}=\sum_{k<n}s_k\theta_{f_k,e_k}\) has rank less than \(n\), and \(x-x_{n-1}=\sum_{k\ge n}s_k\theta_{f_k,e_k}\) has norm \(s_n(x)\) by Theorem 2.3(a) (or is \(0\) if \(n>r\)). Conversely, let \(f\in F(H)\) with \(\operatorname{rank}f<n\). If \(s_n(x)=0\) there is nothing to prove. Otherwise \(e_1,\dots,e_n\) exist, and \(f\) restricted to their \(n\)-dimensional span has a nonzero kernel, since its range has dimension less than \(n\). Take a unit vector \(\zeta=\sum_{k\le n}c_ke_k\) with \(f\zeta=0\). Then \(\|(x-f)\zeta\|^2=\|x\zeta\|^2=\sum_{k\le n}s_k^2|c_k|^2\ge s_n^2\). This proves (2.2).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(axb\) is compact; if \(\operatorname{rank}f<n\) then \(\operatorname{rank}(afb)<n\), and \(\|axb-afb\|\le\|a\|\,\|x-f\|\,\|b\|\). Take the minimum over \(f\).
+\item
+  If \(\operatorname{rank}f<m\) and \(\operatorname{rank}g<n\), then \(\operatorname{rank}(f+g)\le m+n-2<m+n-1\) and \(\|x+y-f-g\|\le\|x-f\|+\|y-g\|\).
+\item
+  By Theorem 2.3(b), \(x^*\) and \(|x|\) have decompositions (2.1) with the same numbers \(s_n\).
+\item
+  \(\|x-f\|\le\|x-y\|+\|y-f\|\) for every \(f\), and symmetrically. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:319-336}
+\unituses{\ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:compact-operators-and-finite-rank-approximation}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{example}[Singular values of a compact diagonal operator]\label{oa:diagonal-singular-values}
+For \(\lambda\in c_0(I)\), the diagonal operator \(d_\lambda\) of Example 2.2 satisfies \(|d_\lambda|=d_{|\lambda|}=\sum_i|\lambda_i|\theta_{\varepsilon_i,\varepsilon_i}\). By Theorem 2.3(c), \(s(d_\lambda)\) lists the nonzero numbers \(|\lambda_i|\) in decreasing order, with repetitions, followed by zeros. Only countably many \(\lambda_i\) are nonzero because \(\lambda\in c_0(I)\).
+\end{example}
+\begin{proof}
+\textbf{Example 2.6.} For \(\lambda\in c_0(I)\), the diagonal operator \(d_\lambda\) of Example 2.2 satisfies \(|d_\lambda|=d_{|\lambda|}=\sum_i|\lambda_i|\theta_{\varepsilon_i,\varepsilon_i}\). By Theorem 2.3(c), \(s(d_\lambda)\) lists the nonzero numbers \(|\lambda_i|\) in decreasing order, with repetitions, followed by zeros. Only countably many \(\lambda_i\) are nonzero because \(\lambda\in c_0(I)\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:348-348}
+\unituses{\ref{oa:arbitrary-index-diagonal-operators}, \ref{oa:schmidt-decomposition-compact-operators}}\end{unitnotes}
+
+\section{Examples and limits of trace-class operators}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H=L²(0,1) with Lebesgue measure; V uses its continuous indefinite-integral representative.\end{standing}
+\begin{example}[Volterra singular values: Hilbert–Schmidt but not trace class]\label{oa:volterra-singular-values-and-trace-obstruction}
+On \(H=L^2(0,1)\) let \((Vf)(s)=\int_0^sf(t)\,dt\), the integral operator with kernel \(k(s,t)=1\) for \(t<s\) and \(0\) otherwise. By Example 3.4, \(V\in\mathcal L^2(H)\) and \(\|V\|_2^2=\int_0^1\!\int_0^1k^2=\frac12\). We compute its singular values. The adjoint is \((V^*g)(t)=\int_t^1g(s)\,ds\). Let \(\mu>0\) and \(f\ne0\) with \(V^*Vf=\mu f\). The function \(u=Vf\) is continuous with \(u(0)=0\): Cauchy--Schwarz gives \(|u(t)-u(s)|\leq|t-s|^{1/2}\|f\|_2\). The continuous-integrand fundamental theorem in Lemma 0.1 of the Cauchy lesson justifies the derivatives below. Then \(\mu f=V^*u\) is continuous, so \(u\) is continuously differentiable with \(u'=f\). Next \(\mu f=V^*u\) is continuously differentiable with \((\mu f)'=-u\) and \(\mu f(1)=0\). Thus \(\mu u''=-u\), \(u(0)=0\) and \(u'(1)=0\). Put \(a=\mu^{-1/2}\). The general solution of \(u''+a^2u=0\) is \(A\cos(at)+B\sin(at)\). To verify completeness of this list, choose \(A=u(0)\), \(B=u'(0)/a\), and subtract that solution. The difference \(w\) has \(w(0)=w'(0)=0\); differentiating \(|w'|^2+a^2|w|^2\) gives zero, so \(w=0\). Thus the boundary conditions leave precisely the multiples of \(\sin(t/\sqrt\mu)\) with \(\cos(1/\sqrt\mu)=0\). So the nonzero eigenvalues of \(V^*V\) are \(\mu_n=((n-\frac12)\pi)^{-2}\), \(n\ge1\), each with a one-dimensional eigenspace spanned by \(\cos((n-\frac12)\pi t)\). One checks directly that these functions are eigenvectors. By Theorem 2.3(c),
+\[
+s_n(V)=\frac{1}{(n-\frac12)\pi},\qquad n\ge1 .
+\]
+Theorem 3.3(b) and the independently computed kernel norm now give \(\frac4{\pi^2}\sum_n(2n-1)^{-2}=\sum_ns_n(V)^2=\|V\|_2^2=\frac12\). In particular this calculation proves \(\sum_n(2n-1)^{-2}=\pi^2/8\), rather than assuming that sum. But \(\sum_ns_n(V)=\infty\), so \(V\) is not of trace class (Theorem 4.3 below).
+\end{example}
+\begin{proof}
+\textbf{Example 3.5} (an operator that is Hilbert--Schmidt but not of trace class). On \(H=L^2(0,1)\) let \((Vf)(s)=\int_0^sf(t)\,dt\), the integral operator with kernel \(k(s,t)=1\) for \(t<s\) and \(0\) otherwise. By Example 3.4, \(V\in\mathcal L^2(H)\) and \(\|V\|_2^2=\int_0^1\!\int_0^1k^2=\frac12\). We compute its singular values. The adjoint is \((V^*g)(t)=\int_t^1g(s)\,ds\). Let \(\mu>0\) and \(f\ne0\) with \(V^*Vf=\mu f\). The function \(u=Vf\) is continuous with \(u(0)=0\): Cauchy--Schwarz gives \(|u(t)-u(s)|\leq|t-s|^{1/2}\|f\|_2\). The continuous-integrand fundamental theorem in Lemma 0.1 of the Cauchy lesson justifies the derivatives below. Then \(\mu f=V^*u\) is continuous, so \(u\) is continuously differentiable with \(u'=f\). Next \(\mu f=V^*u\) is continuously differentiable with \((\mu f)'=-u\) and \(\mu f(1)=0\). Thus \(\mu u''=-u\), \(u(0)=0\) and \(u'(1)=0\). Put \(a=\mu^{-1/2}\). The general solution of \(u''+a^2u=0\) is \(A\cos(at)+B\sin(at)\). To verify completeness of this list, choose \(A=u(0)\), \(B=u'(0)/a\), and subtract that solution. The difference \(w\) has \(w(0)=w'(0)=0\); differentiating \(|w'|^2+a^2|w|^2\) gives zero, so \(w=0\). Thus the boundary conditions leave precisely the multiples of \(\sin(t/\sqrt\mu)\) with \(\cos(1/\sqrt\mu)=0\). So the nonzero eigenvalues of \(V^*V\) are \(\mu_n=((n-\frac12)\pi)^{-2}\), \(n\ge1\), each with a one-dimensional eigenspace spanned by \(\cos((n-\frac12)\pi t)\). One checks directly that these functions are eigenvectors. By Theorem 2.3(c),
+\[
+s_n(V)=\frac{1}{(n-\frac12)\pi},\qquad n\ge1 .
+\]
+Theorem 3.3(b) and the independently computed kernel norm now give \(\frac4{\pi^2}\sum_n(2n-1)^{-2}=\sum_ns_n(V)^2=\|V\|_2^2=\frac12\). In particular this calculation proves \(\sum_n(2n-1)^{-2}=\pi^2/8\), rather than assuming that sum. But \(\sum_ns_n(V)=\infty\), so \(V\) is not of trace class (Theorem 4.3 below).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:432-436}
+\unituses{\ref{oa:hilbert-schmidt-integral-kernels}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. The first example requires two orthogonal unit vectors; its hypothesis therefore includes dim H≥2.\end{standing}
+\begin{example}[Examples distinguishing operator, Hilbert–Schmidt and trace norms]\label{oa:operator-hilbert-schmidt-trace-norm-comparison}
+Let \(\xi\perp\eta\) be unit vectors and \(x=\theta_{\xi,\eta}+\theta_{\eta,\xi}\). Then \(x(\xi\pm\eta)=\pm(\xi\pm\eta)\) and \(x\) vanishes on \(\{\xi,\eta\}^\perp\). So \(x\) is self-adjoint with eigenvalues \(\pm1\), and \(s(x)=(1,1,0,0,\dots)\). Hence \(\|x\|=1\), \(\|x\|_2=\sqrt2\), \(\|x\|_1=2\), and \(\operatorname{Tr}(x)=0\) (Theorem 4.6). For the diagonal operators of Example 2.2, Example 2.6 shows that \(d_\lambda\in\mathcal L^2(H)\) exactly when \(\lambda\in\ell^2(I)\) and \(d_\lambda\in\mathcal L^1(H)\) exactly when \(\lambda\in\ell^1(I)\), with \(\|d_\lambda\|_2=\|\lambda\|_2\) and \(\|d_\lambda\|_1=\|\lambda\|_1\). The Volterra operator of Example 3.5 lies in \(\mathcal L^2(H)\) but not in \(\mathcal L^1(H)\).
+\end{example}
+\begin{proof}
+\textbf{Example 4.5} (three different norms). Let \(\xi\perp\eta\) be unit vectors and \(x=\theta_{\xi,\eta}+\theta_{\eta,\xi}\). Then \(x(\xi\pm\eta)=\pm(\xi\pm\eta)\) and \(x\) vanishes on \(\{\xi,\eta\}^\perp\). So \(x\) is self-adjoint with eigenvalues \(\pm1\), and \(s(x)=(1,1,0,0,\dots)\). Hence \(\|x\|=1\), \(\|x\|_2=\sqrt2\), \(\|x\|_1=2\), and \(\operatorname{Tr}(x)=0\) (Theorem 4.6). For the diagonal operators of Example 2.2, Example 2.6 shows that \(d_\lambda\in\mathcal L^2(H)\) exactly when \(\lambda\in\ell^2(I)\) and \(d_\lambda\in\mathcal L^1(H)\) exactly when \(\lambda\in\ell^1(I)\), with \(\|d_\lambda\|_2=\|\lambda\|_2\) and \(\|d_\lambda\|_1=\|\lambda\|_1\). The Volterra operator of Example 3.5 lies in \(\mathcal L^2(H)\) but not in \(\mathcal L^1(H)\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:529-529}
+\unituses{\ref{oa:diagonal-singular-values}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:volterra-singular-values-and-trace-obstruction}, \ref{oa:arbitrary-index-diagonal-operators}}\end{unitnotes}
+
+\section{Trace-class operators and the trace pairing}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{definition}[Trace class defined by orthonormal-family tests]\label{oa:trace-class-finite-family-definition}
+For \(x\in B(H)\) let
+\begin{equation*}
+\begin{gathered}
+\|x\|_1\\
+=\sup\Big\{\sum_{j\in J}|\langle x\xi_j,\eta_j\rangle|\Big\}\in[0,\infty],
+\end{gathered}
+\tag{4.1}
+\end{equation*}
+the supremum over all finite sets \(J\) and all orthonormal families \((\xi_j)_{j\in J}\) and \((\eta_j)_{j\in J}\) in \(H\). The operators with \(\|x\|_1<\infty\) are the \emph{trace-class} (or \emph{nuclear}) operators; they form the set \(\mathcal L^1(H)\). Since the terms are nonnegative, the supremum does not change if infinite index sets \(J\) are allowed.
+
+\textbf{Lemma 4.2.}
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:442-452}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{lemma}[The trace norm is complete and weak-operator lower semicontinuous]\label{oa:trace-norm-banach-and-lower-semicontinuity}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\mathcal L^1(H)\) is a linear subspace of \(B(H)\), \(\|\cdot\|_1\) is a norm on it, \(\|x\|\le\|x\|_1\), and \(\|x^*\|_1=\|x\|_1\).
+\item
+  \(\|\theta_{\xi,\eta}\|_1=\|\xi\|\,\|\eta\|\).
+\item
+  If \((x_\alpha)\) is a net with \(\langle x_\alpha\xi,\eta\rangle\to\langle x\xi,\eta\rangle\) for all \(\xi,\eta\), then \(\|x\|_1\le\liminf_\alpha\|x_\alpha\|_1\).
+\item
+  \((\mathcal L^1(H),\|\cdot\|_1)\) is a Banach space.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  The inequalities \(\|x+y\|_1\le\|x\|_1+\|y\|_1\) and \(\|cx\|_1=|c|\,\|x\|_1\) hold term by term. With one pair of unit vectors, \(|\langle x\xi,\eta\rangle|\le\|x\|_1\); the supremum over \(\xi,\eta\) is \(\|x\|\). Since \(|\langle x^*\xi_j,\eta_j\rangle|=|\langle x\eta_j,\xi_j\rangle|\), passing to \(x^*\) exchanges the two families.
+\item
+  By Cauchy--Schwarz and Bessel's inequality,
+  \[
+  \begin{gathered}
+  \sum_j|\langle\theta_{\xi,\eta}\xi_j,\eta_j\rangle|\\
+  =\sum_j|\langle\xi_j,\eta\rangle|\,|\langle\xi,\eta_j\rangle|\\
+  \le\Big(\sum_j|\langle\xi_j,\eta\rangle|^2\Big)^{1/2}\Big(\sum_j|\langle\eta_j,\xi\rangle|^2\Big)^{1/2}\\
+  \le\|\eta\|\,\|\xi\| .
+  \end{gathered}
+  \]
+  If \(\xi,\eta\ne0\), the single pair \(\xi_1=\eta/\|\eta\|\), \(\eta_1=\xi/\|\xi\|\) gives equality.
+\item
+  For fixed finite families, \[
+  \begin{gathered}
+  \sum_j|\langle x\xi_j,\eta_j\rangle|\\
+  =\lim_\alpha\sum_j|\langle x_\alpha\xi_j,\eta_j\rangle|\\
+  \le\liminf_\alpha\|x_\alpha\|_1.
+  \end{gathered}
+  \]
+\item
+  Let \((x_k)\) be Cauchy for \(\|\cdot\|_1\). By (a) it is Cauchy in norm, so \(x_k\to x\) in norm. For fixed \(k\), apply (c) to the sequence \((x_m-x_k)_m\), which converges in norm to \(x-x_k\): \(\|x-x_k\|_1\le\sup_{m\ge k}\|x_m-x_k\|_1\), which tends to \(0\). So \(x=(x-x_k)+x_k\in\mathcal L^1(H)\) and \(x_k\to x\) in \(\|\cdot\|_1\). \(\square\)
+\end{enumerate}
+
+\textbf{Theorem 4.3.}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:454-460}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:bounded-operator-space-completeness}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{theorem}[Trace class is exactly summable singular values]\label{oa:trace-class-singular-value-characterization}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  \(\|x\|_2^2\le\|x\|\,\|x\|_1\) for every \(x\in B(H)\). Hence \(\mathcal L^1(H)\subseteq\mathcal L^2(H)\subseteq K(H)\).
+\item
+  For \(x\in K(H)\), \(\|x\|_1=\sum_ns_n(x)\) in \([0,\infty]\). So \(x\in\mathcal L^1(H)\) if and only if \(x\) is compact and \(\sum_ns_n(x)<\infty\).
+\item
+  If \(x\in\mathcal L^1(H)\), every decomposition (2.1) of \(x\) converges in \(\|\cdot\|_1\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  We may assume \(\|x\|_1<\infty\). Let \(\xi_1,\dots,\xi_m\) be orthonormal, let \(L\) be their span and \(p\) the projection onto \(L\). The operator \(px^*xp\) is positive and maps \(L\) into \(L\), so \(L\) has an orthonormal basis \(\zeta_1,\dots,\zeta_m\) with \(px^*xp\,\zeta_k=\sigma_k^2\zeta_k\), \(\sigma_k\ge0\). Then \(\langle x\zeta_k,x\zeta_l\rangle=\langle px^*xp\,\zeta_k,\zeta_l\rangle=\sigma_k^2\delta_{kl}\): the vectors \(x\zeta_k\) are orthogonal, with norms \(\sigma_k\). Choose orthonormal \(\eta_1,\dots,\eta_m\) with \(x\zeta_k=\sigma_k\eta_k\): put \(\eta_k=\sigma_k^{-1}x\zeta_k\) when \(\sigma_k>0\), and complete by further orthonormal vectors, which is possible since \(\dim H\ge m\). Then
+  \[
+  \sum_k\sigma_k=\sum_k\langle x\zeta_k,\eta_k\rangle\le\|x\|_1 .
+  \]
+  Apply Lemma 3.1 to \(xp\) and to the two orthonormal bases of \(H\) obtained by completing \((\xi_i)\) and \((\zeta_k)\) with one and the same orthonormal basis of \(L^\perp\), on which \(xp\) vanishes. This gives \(\sum_i\|x\xi_i\|^2=\sum_k\|x\zeta_k\|^2=\sum_k\sigma_k^2\). Since \(\sigma_k\le\|x\|\),
+  \[
+  \sum_{i\le m}\|x\xi_i\|^2=\sum_k\sigma_k^2\le\|x\|\sum_k\sigma_k\le\|x\|\,\|x\|_1 .
+  \]
+  Every finite subfamily of an orthonormal basis is such a family, so \(\|x\|_2^2\le\|x\|\,\|x\|_1\). The inclusion \(\mathcal L^2(H)\subseteq K(H)\) is Theorem 3.3(b).
+\item
+  Let \(x\in K(H)\), \(x\ne0\), with decomposition (2.1), and let \((\xi_j)\), \((\eta_j)\) be finite orthonormal families. Since \(\langle x\xi_j,\eta_j\rangle=\sum_ns_n\langle\xi_j,e_n\rangle\langle f_n,\eta_j\rangle\),
+  \[
+  \begin{gathered}
+  \sum_j|\langle x\xi_j,\eta_j\rangle|\\
+  \le\sum_ns_n\sum_j|\langle\xi_j,e_n\rangle|\,|\langle f_n,\eta_j\rangle|\\
+  \le\sum_ns_n\Big(\sum_j|\langle e_n,\xi_j\rangle|^2\Big)^{1/2}\\
+  {}\cdot\Big(\sum_j|\langle f_n,\eta_j\rangle|^2\Big)^{1/2}\\
+  \le\sum_ns_n
+  \end{gathered}
+  \]
+  by Cauchy--Schwarz and Bessel's inequality. So \(\|x\|_1\le\sum_ns_n\). Conversely, the families \(\xi_j=e_j\), \(\eta_j=f_j\), \(j\le M\), give \(\sum_{j\le M}\langle xe_j,f_j\rangle=\sum_{j\le M}s_j\), so \(\|x\|_1\ge\sum_{j\le M}s_j\) for every \(M\). Together with (a), which shows that a trace-class operator is compact, this proves (b).
+\item
+  The remainder \(\sum_{n>M}s_n\theta_{f_n,e_n}\) is compact and has a decomposition of the form (2.1) with the numbers \(s_{M+1},s_{M+2},\dots\). By (b) its trace norm is \(\sum_{n>M}s_n\), which tends to \(0\). \(\square\)
+\end{enumerate}
+
+\textbf{Corollary 4.4.}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:487-491}
+\unituses{\ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{corollary}[Trace-class ideal bounds, finite-rank density and nuclear series]\label{oa:trace-class-ideal-and-nuclear-series}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  If \(x\in\mathcal L^1(H)\) and \(a,b\in B(H)\), then \(axb\in\mathcal L^1(H)\) and \(\|axb\|_1\le\|a\|\,\|x\|_1\,\|b\|\). So \(\mathcal L^1(H)\) is a two-sided ideal of \(B(H)\), closed under adjoints.
+\item
+  \(x\in\mathcal L^1(H)\) if and only if \(|x|\in\mathcal L^1(H)\), if and only if \(x^*\in\mathcal L^1(H)\), and \(\|x\|_1=\||x|\|_1=\|x^*\|_1\).
+\item
+  \(F(H)\subseteq\mathcal L^1(H)\), and \(F(H)\) is dense in \(\mathcal L^1(H)\) for \(\|\cdot\|_1\). For \(x\in\mathcal L^1(H)\), \(\|x\|\le\|x\|_2\le\|x\|_1\).
+\item
+  If \(\sum_n\|\xi_n\|\,\|\eta_n\|<\infty\), the series \(\sum_n\theta_{\xi_n,\eta_n}\) converges in \(\|\cdot\|_1\), and its sum \(t\) satisfies \(\|t\|_1\le\sum_n\|\xi_n\|\,\|\eta_n\|\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  follows from Proposition 2.5(a) and Theorem 4.3(b). (b) By Lemma 4.2(a), \(x^*\in\mathcal L^1(H)\) exactly when \(x\in\mathcal L^1(H)\), and \(\|x^*\|_1=\|x\|_1\). If \(x\in\mathcal L^1(H)\), then \(x\) is compact by Theorem 4.3(a). If \(|x|\in\mathcal L^1(H)\), then \(x\) is compact too: \(\|x\zeta\|^2=\langle x^*x\zeta,\zeta\rangle=\||x|\zeta\|^2\) for every \(\zeta\), so \(\|x\|_2=\||x|\|_2\), which is finite by Theorem 4.3(a), and \(\mathcal L^2(H)\subseteq K(H)\) by Theorem 3.3(b). For compact \(x\), Proposition 2.5(c) and Theorem 4.3(b) give \(\|x\|_1=\||x|\|_1\) in \([0,\infty]\). (c) A finite-rank operator has only finitely many nonzero singular values. Density follows from Theorem 4.3(c). For \(x\in\mathcal L^1(H)\), \(\|x\|_2^2=\sum s_n^2\le(\sum s_n)^2\). (d) By Lemma 4.2(b) the series converges absolutely in the Banach space \(\mathcal L^1(H)\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:519-525}
+\unituses{\ref{oa:singular-values-as-approximation-numbers}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-norm-banach-and-lower-semicontinuity}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:banach-absolutely-summable-arbitrary-families}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{theorem}[The trace, basis independence and cyclicity against bounded operators]\label{oa:trace-basis-independence-and-cyclicity}
+Let \(x\in\mathcal L^1(H)\) and let \((\varepsilon_i)_{i\in I}\) be an orthonormal basis. Then \(\sum_i\langle x\varepsilon_i,\varepsilon_i\rangle\) converges absolutely, \(\sum_i|\langle x\varepsilon_i,\varepsilon_i\rangle|\le\|x\|_1\), and the sum, denoted \(\operatorname{Tr}(x)\), does not depend on the basis. More precisely, if \(x=\sum_n\theta_{\xi_n,\eta_n}\) with \(\sum_n\|\xi_n\|\,\|\eta_n\|<\infty\), as in (2.1), then
+\begin{equation*}
+\operatorname{Tr}(x)=\sum_n\langle\xi_n,\eta_n\rangle .
+\tag{4.2}
+\end{equation*}
+The trace is a linear functional on \(\mathcal L^1(H)\) with \(|\operatorname{Tr}(x)|\le\|x\|_1\), \(\operatorname{Tr}(x^*)=\overline{\operatorname{Tr}(x)}\), \(\operatorname{Tr}(x)\ge0\) for \(x\ge0\), and \(\operatorname{Tr}(\theta_{\xi,\eta})=\langle\xi,\eta\rangle\). For \(a\in B(H)\),
+\begin{equation*}
+\begin{gathered}
+\operatorname{Tr}(ax)\\
+=\operatorname{Tr}(xa),\\
+|\operatorname{Tr}(ax)|\\
+\le\|a\|\,\|x\|_1,
+\end{gathered}
+\tag{4.3}
+\end{equation*}
+and in particular
+\begin{equation*}
+\operatorname{Tr}(a\,\theta_{\xi,\eta})=\langle a\xi,\eta\rangle=\omega_{\xi,\eta}(a).
+\tag{4.4}
+\end{equation*}
+Finally \(\|x\|_1=\operatorname{Tr}(|x|)\).
+\end{theorem}
+\begin{proof}
+Taking \(\xi_j=\eta_j=\varepsilon_j\) over finite subsets in (4.1) gives absolute convergence and the bound. Let \(x=\sum_n\theta_{\xi_n,\eta_n}\) with \(\sum\|\xi_n\|\,\|\eta_n\|<\infty\); the series converges in \(\|\cdot\|_1\) by Corollary 4.4(d), hence in norm. Then \(\langle x\varepsilon_i,\varepsilon_i\rangle=\sum_n\langle\varepsilon_i,\eta_n\rangle\langle\xi_n,\varepsilon_i\rangle\). The double family is absolutely summable:
+\[
+\begin{gathered}
+\sum_n\sum_i|\langle\varepsilon_i,\eta_n\rangle|\,|\langle\xi_n,\varepsilon_i\rangle|\\
+\le\sum_n\|\eta_n\|\,\|\xi_n\|<\infty,
+\end{gathered}
+\]
+by Cauchy--Schwarz and Parseval in \(i\). So we may sum over \(i\) first: \[
+\begin{gathered}
+\sum_i\langle x\varepsilon_i,\varepsilon_i\rangle\\
+=\sum_n\sum_i\langle\xi_n,\varepsilon_i\rangle\langle\varepsilon_i,\eta_n\rangle\\
+=\sum_n\langle\xi_n,\eta_n\rangle,
+\end{gathered}
+\] by Parseval. The right side does not involve the basis. Every trace-class operator has such a representation, namely (2.1) with \(\xi_n=s_nf_n\), \(\eta_n=e_n\).
+
+Linearity is clear for a fixed basis. \(\operatorname{Tr}(x^*)=\sum_i\langle x^*\varepsilon_i,\varepsilon_i\rangle=\sum_i\overline{\langle x\varepsilon_i,\varepsilon_i\rangle}\), positivity is termwise, and \(\operatorname{Tr}(\theta_{\xi,\eta})=\langle\xi,\eta\rangle\) is (4.2). For (4.3), write \(x=\sum_ns_n\theta_{f_n,e_n}\) as in (2.1). By Lemma 1.4(b), \(ax=\sum_ns_n\theta_{af_n,e_n}\) and \(xa=\sum_ns_n\theta_{f_n,a^*e_n}\), both with \(\sum_ns_n\|a\|<\infty\). By (4.2), \[
+\begin{gathered}
+\operatorname{Tr}(ax)\\
+=\sum_ns_n\langle af_n,e_n\rangle\\
+=\sum_ns_n\langle f_n,a^*e_n\rangle\\
+=\operatorname{Tr}(xa).
+\end{gathered}
+\] The bound follows from \(|\operatorname{Tr}(ax)|\le\|ax\|_1\) and Corollary 4.4(a). Formula (4.4) is (4.2) for \(a\theta_{\xi,\eta}=\theta_{a\xi,\eta}\). Finally \(|x|=\sum s_n\theta_{e_n,e_n}\) by Theorem 2.3(b), so \(\operatorname{Tr}(|x|)=\sum s_n=\|x\|_1\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:531-551}
+\unituses{\ref{oa:trace-class-ideal-and-nuclear-series}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:banach-absolutely-summable-arbitrary-families}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{proposition}[Positive trace-class testing on a single orthonormal basis]\label{oa:positive-trace-one-basis-test}
+Let \(h\in B(H)_+\). The sum \(\sum_i\langle h\varepsilon_i,\varepsilon_i\rangle\in[0,\infty]\) is the same for all orthonormal bases. It is finite if and only if \(h\in\mathcal L^1(H)\), and then it equals \(\operatorname{Tr}(h)=\|h\|_1\). Consequently, an operator \(x\) is of trace class if and only if \(\sum_i\langle|x|\varepsilon_i,\varepsilon_i\rangle<\infty\) for one orthonormal basis; and then \(\operatorname{Tr}(x)=\sum_i\langle x\varepsilon_i,\varepsilon_i\rangle\) for every orthonormal basis, with absolute convergence.
+\end{proposition}
+\begin{proof}
+\(\sum_i\langle h\varepsilon_i,\varepsilon_i\rangle=\sum_i\|h^{1/2}\varepsilon_i\|^2=\|h^{1/2}\|_2^2\), which does not depend on the basis (Lemma 3.1). If it is finite, then \(h^{1/2}\in\mathcal L^2(H)\subseteq K(H)\), so \(h=(h^{1/2})^2\) is compact. Write \(h=\sum_ns_n\theta_{e_n,e_n}\) as in Theorem 2.3(e) and complete \((e_n)\) to an orthonormal basis: \(\sum_ns_n=\sum_n\langle he_n,e_n\rangle\le\|h^{1/2}\|_2^2<\infty\). By Theorem 4.3(b), \(h\in\mathcal L^1(H)\), and by Theorem 4.6 the sum over any basis is \(\operatorname{Tr}(h)=\operatorname{Tr}(|h|)=\|h\|_1\). If \(h\in\mathcal L^1(H)\), the sum is \(\operatorname{Tr}(h)<\infty\). The last statement follows from Corollary 4.4(b) and Theorem 4.6. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:577-577}
+\unituses{\ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-class-ideal-and-nuclear-series}, \ref{oa:trace-basis-independence-and-cyclicity}, \texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#38}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{proposition}[Positive parts and norm-additive decomposition in trace class]\label{oa:trace-class-positive-parts}
+Every \(x\in\mathcal L^1(H)\) can be written \(x=h_1-h_2+i(h_3-h_4)\) with positive trace-class operators \(h_1,\dots,h_4\). A self-adjoint \(x\in\mathcal L^1(H)\) can be written \(x=h_1-h_2\) with \(h_1,h_2\ge0\) of trace class and \(\|x\|_1=\operatorname{Tr}(h_1)+\operatorname{Tr}(h_2)\).
+\end{proposition}
+\begin{proof}
+The operators \(\operatorname{Re}x=\frac12(x+x^*)\) and \(\operatorname{Im}x=\frac1{2i}(x-x^*)\) are self-adjoint, lie in \(\mathcal L^1(H)\) by Corollary 4.4(b), and \(x=\operatorname{Re}x+i\operatorname{Im}x\). For self-adjoint \(x\in\mathcal L^1(H)\), \(x\ne0\), Theorem 2.3(e) gives \(x=\sum_n\lambda_n\theta_{e_n,e_n}\) with real \(\lambda_n\) and \(\sum|\lambda_n|=\|x\|_1\). Put \(h_1=\sum_{\lambda_n>0}\lambda_n\theta_{e_n,e_n}\) and \(h_2=\sum_{\lambda_n<0}|\lambda_n|\theta_{e_n,e_n}\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:581-581}
+\unituses{\ref{oa:trace-class-ideal-and-nuclear-series}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-basis-independence-and-cyclicity}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{proposition}[Trace-class products and factorization through Hilbert–Schmidt operators]\label{oa:hilbert-schmidt-products-and-factorization}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  An operator \(x\) is Hilbert--Schmidt if and only if \(x^*x\) is of trace class, and then \(\operatorname{Tr}(x^*x)=\|x\|_2^2\).
+\item
+  If \(x,y\in\mathcal L^2(H)\), then \(xy\in\mathcal L^1(H)\), \(\|xy\|_1\le\|x\|_2\,\|y\|_2\), and \(\operatorname{Tr}(y^*x)=\langle x,y\rangle_2\).
+\item
+  Every \(t\in\mathcal L^1(H)\) is a product \(t=xy\) of two Hilbert--Schmidt operators, with \(\|x\|_2^2=\|y\|_2^2=\|t\|_1\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  \(\sum_i\langle x^*x\varepsilon_i,\varepsilon_i\rangle=\sum_i\|x\varepsilon_i\|^2\); apply Proposition 4.7 to \(h=x^*x\). (b) For finite orthonormal families, extend each to an orthonormal basis and use Cauchy--Schwarz:
+  \[
+  \begin{gathered}
+  \sum_j|\langle xy\xi_j,\eta_j\rangle|\\
+  =\sum_j|\langle y\xi_j,x^*\eta_j\rangle|\\
+  \le\Big(\sum_j\|y\xi_j\|^2\Big)^{1/2}\Big(\sum_j\|x^*\eta_j\|^2\Big)^{1/2}\\
+  \le\|y\|_2\,\|x^*\|_2\\
+  =\|x\|_2\,\|y\|_2 .
+  \end{gathered}
+  \]
+  Then \[
+  \begin{gathered}
+  \operatorname{Tr}(y^*x)\\
+  =\sum_i\langle y^*x\varepsilon_i,\varepsilon_i\rangle\\
+  =\sum_i\langle x\varepsilon_i,y\varepsilon_i\rangle\\
+  =\langle x,y\rangle_2.
+  \end{gathered}
+  \] (c) With (2.1) for \(t\ne0\), put \(x=\sum_ns_n^{1/2}\theta_{f_n,e_n}\) and \(y=\sum_ns_n^{1/2}\theta_{e_n,e_n}\). Both are Hilbert--Schmidt with \(\|x\|_2^2=\|y\|_2^2=\sum s_n\) (Theorem 3.3(b)), and \(xy=\sum_ns_n\theta_{f_n,e_n}=t\) because \(\theta_{f_n,e_n}\theta_{e_m,e_m}=\delta_{nm}\theta_{f_n,e_n}\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:587-591}
+\unituses{\ref{oa:positive-trace-one-basis-test}, \ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:rank-one-operators-and-vector-functionals}}\end{unitnotes}
+\begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
+\begin{exercise}[The trace is cyclic on products of two Hilbert–Schmidt operators]\label{oa:hilbert-schmidt-trace-cyclicity}
+Let \(x,y\in\mathcal L^2(H)\). Show that \(xy\) and \(yx\) are of trace class and that \(\operatorname{Tr}(xy)=\operatorname{Tr}(yx)\), although neither \(x\) nor \(y\) need be of trace class.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Both products are of trace class by Proposition 4.9(b). Fix an orthonormal basis \((\varepsilon_i)\). By Parseval,
+\[
+\begin{gathered}
+\operatorname{Tr}(xy)\\
+=\sum_i\langle y\varepsilon_i,x^*\varepsilon_i\rangle\\
+=\sum_i\sum_j\langle y\varepsilon_i,\varepsilon_j\rangle\langle x\varepsilon_j,\varepsilon_i\rangle ,
+\end{gathered}
+\]
+and in the same way \(\operatorname{Tr}(yx)=\sum_j\sum_i\langle x\varepsilon_j,\varepsilon_i\rangle\langle y\varepsilon_i,\varepsilon_j\rangle\). The double family is absolutely summable, since by Cauchy--Schwarz and (3.1) its absolute sum is at most \[
+\begin{gathered}
+(\sum_{i,j}|\langle y\varepsilon_i,\varepsilon_j\rangle|^2)^{1/2}(\sum_{i,j}|\langle x\varepsilon_j,\varepsilon_i\rangle|^2)^{1/2}\\
+=\|y\|_2\|x\|_2.
+\end{gathered}
+\] So the two iterated sums agree. The Volterra operator \(V\) of Example 3.5 is Hilbert--Schmidt but not of trace class, and \(V^*V\) is of trace class.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/compact-and-trace-class-operators-the-predual-of-b-h-and-the-operator-topologies.md:1578-1578}
+\unituses{\ref{oa:hilbert-schmidt-products-and-factorization}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:banach-absolutely-summable-arbitrary-families}, \ref{oa:volterra-singular-values-and-trace-obstruction}}\end{unitnotes}
+
+\section{Compact metric duals}
+\begin{standing}K is a compact metrizable group and μ is Haar probability measure with its ordinary completion.\end{standing}
+\begin{lemma}[L2 of normalized Haar measure on a compact metric group is separable]\label{oa:compact-metric-haar-l2-separable}
+Finite linear combinations and the proved triangle inequality approximate every simple function by continuous functions in \(L^2\). The preceding truncation and simple approximations therefore prove density. A countable uniformly dense subset of \(C(K)\) is also \(L^2\)-dense there, since \(\|h\|_2\le\|h\|_\infty\); it is consequently dense in \(L^2\). This proves the needed separability.
+\end{lemma}
+\begin{proof}
+We next prove that \(C(K)\) is dense in \(L^2(\mu)\), where functions agreeing almost everywhere are identified and
+\(\|f\|_2=(\int|f|^2\,d\mu)^{1/2}\).
+The inequalities used here require no completeness theorem for \(L^2\). For \(f,g\in L^2\), the product \(f\overline g\) is integrable because \(2|fg|\le |f|^2+|g|^2\). If \(\|g\|_2>0\), substituting
+\(a=(\int f\overline g\,d\mu)/\|g\|_2^2\)
+in \(0\le\int|f-ag|^2\,d\mu\) gives
+\[
+ \left|\int f\overline g\,d\mu\right|\le\|f\|_2\|g\|_2 .
+\]
+If \(\|g\|_2=0\), then \(g=0\) almost everywhere, and the same inequality follows. Expanding \(\|f+g\|_2^2\) and using this inequality proves
+\(\|f+g\|_2\le\|f\|_2+\|g\|_2\).
+The other norm properties follow from the integral; zero norm means equality almost everywhere by the earlier integration reading, Corollary 1.3.
+
+For \(f\in L^2\), the bounded truncations \(f\mathbf1_{\{|f|\le N\}}\) approach \(f\) in \(L^2\) by dominated convergence applied to the squared errors, dominated by \(|f|^2\). Each bounded measurable complex function can be uniformly approximated by finite measurable simple functions, by dividing its bounded real and imaginary ranges into intervals of small length. Because \(\mu(K)=1\), uniform error bounds also bound \(L^2\) error.
+
+For each completed measurable \(A\subseteq K\) and \(\varepsilon>0\), replace \(A\) by a Borel representative modulo a null set. Compact inner regularity and outer regularity supply a compact \(F\) and open \(U\) with
+\(F\subseteq A_{\mathrm B}\subseteq U\) and \(\mu(U\setminus F)<\varepsilon\).
+These regularity properties on compact \(K\) are proved in the earlier Haar reading, Theorem 4.1; the Borel representative is supplied by the integration reading, Lemma 1.1. The earlier Radon reading, Lemma 1.3, gives \(u\in C(K)\) with \(0\le u\le1\), \(u=1\) on \(F\) and \(u=0\) outside \(U\). Thus
+\[
+ \|\mathbf1_A-u\|_2^2\le \mu(U\setminus F)<\varepsilon .
+\]
+Finite linear combinations and the proved triangle inequality approximate every simple function by continuous functions in \(L^2\). The preceding truncation and simple approximations therefore prove density. A countable uniformly dense subset of \(C(K)\) is also \(L^2\)-dense there, since \(\|h\|_2\le\|h\|_\infty\); it is consequently dense in \(L^2\). This proves the needed separability.
+\end{proof}
+\begin{unitnotes}\unitsource{HA-LCA/src/characters-and-the-dual-group.md:449-449}
+\unituses{\ref{oa:compact-metric-continuous-functions-separable}, \ref{oa:compact-radon-continuous-l2-density}, \ref{oa:scalar-l2-inner-product-norm}}\end{unitnotes}
+
+\section{Hilbert bases}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. J is uncountable; finite subsets are directed by inclusion.\end{standing}
+\begin{exercise}[A nonseparable strong projection limit with no approximating sequence]\label{oa:nonseparable-finite-coordinate-projection-net}
+Let \(J\) be uncountable and \(P_F\) the coordinate projection for a finite \(F\subset J\) in \(\ell^2(J)\). Determine its increasing strong limit and its norm distance to that limit. Can a sequence of these projections have the same strong limit?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For a fixed vector, the squared norm is the supremum of its finite coordinate sums. Choosing a finite set which captures all but a prescribed error proves \(P_F\xi\to\xi\) as \(F\) increases. Thus \(P_F\uparrow I\). But \(\|I-P_F\|=1\): it is a contraction and fixes a unit coordinate outside \(F\). For any sequence \(F_n\), the union is countable; a coordinate outside that union is annihilated by every \(P_{F_n}\). Such a sequence cannot converge strongly to \(I\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:282-282}
+\unituses{\ref{oa:infinite-cardinal-countable-absorption}, \ref{oa:ell-two-arbitrary-index-completion}}\end{unitnotes}
+
+\section{Hilbert completion}
+\begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. The pre-Hilbert inner product is positive definite. A bounded linear map on a dense subspace extends into a complete normed target; all Hilbert targets here satisfy this.\end{standing}
+\begin{construction}[Pre-Hilbert completion and extension of bounded maps]\label{oa:prehilbert-completion-and-dense-extension}
+Bounded maps on a dense subspace extend uniquely by norm limits: the bound makes images of a Cauchy sequence Cauchy and makes the limit independent of the approximating sequence. If a pre-Hilbert space is initially given, its completion is constructed from Cauchy sequences modulo sequences tending to zero. Termwise addition and scalar multiplication descend; the inner product is the limit of the original pairings, which exists and is representative-independent by Cauchy--Schwarz. Constant sequences embed isometrically and densely. For a Cauchy sequence of classes, choose representatives within \(2^{-n}\) at the \(n\)-th step after taking a subsequence with successive class errors at most \(2^{-n}\); the chosen representative points are Cauchy and give its limit. The original Cauchy sequence converges to that limit as well. This proves completeness.
+\end{construction}
+\begin{proof}
+Bounded maps on a dense subspace extend uniquely by norm limits: the bound makes images of a Cauchy sequence Cauchy and makes the limit independent of the approximating sequence. If a pre-Hilbert space is initially given, its completion is constructed from Cauchy sequences modulo sequences tending to zero. Termwise addition and scalar multiplication descend; the inner product is the limit of the original pairings, which exists and is representative-independent by Cauchy--Schwarz. Constant sequences embed isometrically and densely. For a Cauchy sequence of classes, choose representatives within \(2^{-n}\) at the \(n\)-th step after taking a subsequence with successive class errors at most \(2^{-n}\); the chosen representative points are Cauchy and give its limit. The original Cauchy sequence converges to that limit as well. This proves completeness.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/bounded-operator-kernel.md:19-19}
+\unituses{\ref{oa:real-complex-inner-product-inequalities-rc}}\end{unitnotes}
+
+\section{Hilbert space models}
+\begin{standing}μ is finite, h is measurable, h>0 μ-almost everywhere and ∫h dμ<∞; take a nonnegative representative and put ν=hμ. The spaces use their given measurable representatives. Define h\textasciicircum{}(-1/2) to be zero on the measurable null exceptional set, preserving measurability without assuming completion.\end{standing}
+\begin{exercise}[The unitary induced by a strictly positive measurable density]\label{oa:equivalent-weighted-l2-representations}
+Let \(\mu\) be a finite measure and \(h>0\) almost everywhere with \(\int h\,d\mu<\infty\). Put \(\nu=h\mu\). Prove that \(V:L^2(\nu)\to L^2(\mu)\), \(Vf=h^{1/2}f\), is unitary and intertwines multiplication by every bounded measurable function.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} The identity \(\|Vf\|_{L^2(\mu)}^2=\int|f|^2h\,d\mu=\|f\|_{L^2(\nu)}^2\) gives isometry and well-definedness. The null sets of the two measures agree: if \(\int_Eh=0\), each \(E\cap\{h\geq1/n\}\) is \(\mu\)-null, and their union differs from \(E\) only by the null set where \(h=0\). The inverse is \(g\mapsto h^{-1/2}g\), with arbitrary value on that null set; its norm identity is the reverse one. Finally \(h^{1/2}(ag)=a(h^{1/2}g)\). This is the mechanism used in Corollary 3.4.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:110-110}
+\unituses{\ref{oa:density-measure-change-of-integral}, \ref{oa:nonnegative-zero-integral-criterion}, \ref{oa:scalar-l2-inner-product-norm}, \ref{oa:finite-tuple-measurability-continuous-composition}, \ref{oa:null-modifications-preserve-measurable-integrals}}\end{unitnotes}
+
+\section{Measure models and multiplication operators}
+\begin{standing}Same strict finite-piece partition hypotheses as220–224; no countability of the index set.\end{standing}
+\begin{lemma}[The L2 Hilbert sum of finite measurable pieces]\label{oa:strict-finite-piece-l2-hilbert-sum}
+\[
+\begin{gathered}
+L^2(X,\mu)=\bigoplus_{i\in I}L^2(E_i,\mu),\\
+\|\xi\|_2^2=\sum_i\|\xi|_{E_i}\|_2^2.
+\end{gathered}
+\]
+Each square-summable family has only countably many nonzero components: for every positive integer \(n\), only finitely many components have squared norm at least \(1/n\). Representatives on those components glue measurably by the partition hypothesis. Thus the displayed identification is onto, and the finite sums of \(P_i=M_{1_{E_i}}\) tend strongly to the identity.
+\end{lemma}
+\begin{proof}
+Integrals of nonnegative simple functions split over the pieces by the measure identity. Increasing simple approximations and monotone convergence give the same identity for every nonnegative measurable function. In particular,
+\[
+\begin{gathered}
+L^2(X,\mu)=\bigoplus_{i\in I}L^2(E_i,\mu),\\
+\|\xi\|_2^2=\sum_i\|\xi|_{E_i}\|_2^2.
+\end{gathered}
+\]
+Each square-summable family has only countably many nonzero components: for every positive integer \(n\), only finitely many components have squared norm at least \(1/n\). Representatives on those components glue measurably by the partition hypothesis. Thus the displayed identification is onto, and the finite sums of \(P_i=M_{1_{E_i}}\) tend strongly to the identity.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:229-233}
+\unituses{\ref{oa:strict-finite-piece-nonnegative-integral-splitting}, \ref{oa:arbitrary-hilbert-direct-sum-complete}, \ref{oa:scalar-l2-hilbert-completeness}, \ref{oa:finite-subsums-countable-positive-support}}\end{unitnotes}
+\begin{standing}Semifinite means every measurable set of positive measure contains a measurable subset with positive finite measure. This is the model-extracted general scope of the indicator test at237; ordinary Lp classes are meant, not the local Radon convention.\end{standing}
+\begin{lemma}[Semifiniteness and the norm of bounded multiplication]\label{oa:semifinite-measure-multiplication-norm-test}
+For \(0<c<\|g\|_\infty\), the measurable set \(S=\{|g|>c\}\) has positive measure. The measure identity gives an \(i\) with \(0<\mu(S\cap E_i)<\infty\). Testing \(M_g\) on \(1_{S\cap E_i}\) gives \(\|M_g\|\geq c\). The reverse inequality follows from \(\int|g\xi|^2\leq\|g\|_\infty^2\int|\xi|^2\), proving isometry. Algebra, adjoint and identity are preserved pointwise. \(\square\)
+\end{lemma}
+\begin{proof}
+For \(0<c<\|g\|_\infty\), the measurable set \(S=\{|g|>c\}\) has positive measure. The measure identity gives an \(i\) with \(0<\mu(S\cap E_i)<\infty\). Testing \(M_g\) on \(1_{S\cap E_i}\) gives \(\|M_g\|\geq c\). The reverse inequality follows from \(\int|g\xi|^2\leq\|g\|_\infty^2\int|\xi|^2\), proving isometry. Algebra, adjoint and identity are preserved pointwise. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/abelian-operator-algebras.md:237-237}
+\unituses{\ref{oa:sigma-algebras-measures-and-outer-measures}, \ref{oa:simple-and-nonnegative-integral-construction}, \ref{oa:scalar-l2-hilbert-completeness}}\end{unitnotes}
+
+\section{Operator topologies}
+\begin{standing}Xi→X and Yi→Y strongly along the same directed set, and sup\_i ||Xi||<∞. The maps have compatible Hilbert-space source and target spaces.\end{standing}
+\begin{lemma}[Strong products converge when the left factors are uniformly bounded]\label{oa:strong-product-left-uniform-bound}
+Write \(U_i=I-2iR_i\), \(U=I-2iR\). These are the unitary Cayley transforms. The two signs in (SK.27) give strong convergence of both \(U_i\) and \(U_i^*\) to \(U,U^*\). Products of uniformly bounded strongly convergent nets converge strongly, by
+
+\[
+\|(X_iY_i-XY)x\|
+\leq\|X_i\|\|(Y_i-Y)x\|+\|(X_i-X)Yx\|.
+\]
+\end{lemma}
+\begin{proof}
+Write \(U_i=I-2iR_i\), \(U=I-2iR\). These are the unitary Cayley transforms. The two signs in (SK.27) give strong convergence of both \(U_i\) and \(U_i^*\) to \(U,U^*\). Products of uniformly bounded strongly convergent nets converge strongly, by
+
+\[
+\|(X_iY_i-XY)x\|
+\leq\|X_i\|\|(Y_i-Y)x\|+\|(X_i-X)Yx\|.
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{OA-MOD/src/spectral-calculus-kernel.md:391-396}\end{unitnotes}
+
+\section{Positive operators and projections}
+\begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
+\begin{lemma}[Positive operators below projections and orthogonality]\label{oa:positive-operators-below-complementary-projections}
+Let \(p,q\in B(H)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(p\) is a projection and \(0\leq x\leq p\), \(0\leq x\leq1-p\), then \(x=0\).
+\item
+  If \(p,q\) are projections and \(p+q\) is a projection, then \(pq=0\).
+\item
+  If \(p,q\geq0\) and \(p+q=1\), then \(p\) and \(q\) commute and \(0\leq pq\leq p\), \(0\leq pq\leq q\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \((1-p)x(1-p)\leq(1-p)p(1-p)=0\), so \(x^{1/2}(1-p)=0\) and \(x=xp=px\). Likewise \(pxp\leq p(1-p)p=0\) gives \(xp=0\). So \(x=0\). (2) \((p+q)^2=p+q\) gives \(pq+qp=0\). Multiply by \(p\) on the left, and separately on the right: \(pq+pqp=0=pqp+qp\). So \(pq=qp\), and then \(2pq=0\). (3) \(q=1-p\) commutes with \(p\), and \(pq=p^{1/2}qp^{1/2}\geq0\). Also \(p-pq=p(1-q)=p^2\geq0\) and \(q-pq=q^2\geq0\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:576-580}
+\unituses{\texttt{foundations-of-von-neumann-algebras/c-star-algebras-continuous-functional-calculus-automatic-continuity-positive-cones\#41}}\end{unitnotes}
+
+\section{Rank one operators}
+\begin{standing}H is an arbitrary complex Hilbert space, inner product linear in the first variable; ||a||=||b||=1.\end{standing}
+\begin{lemma}[A norm estimate for rank-one projections]\label{oa:unit-rank-one-projection-lipschitz-bound}
+For \(a\in H\), write \(P_a v=\langle v,a\rangle a\). When \(\|a\|=1\), this is the orthogonal projection onto \(\mathbb Ca\). If \(a,b\) are unit vectors, then
+
+\begin{equation*}
+\|(P_a-P_b)v\|
+\le |\langle v,a-b\rangle|\|a\|
+   +|\langle v,b\rangle|\|a-b\|
+\le2\|v\|\|a-b\|.
+\tag{2.1}
+\end{equation*}
+
+Thus \(\|P_a-P_b\|\le2\|a-b\|\).
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+\|(P_a-P_b)v\|
+\le |\langle v,a-b\rangle|\|a\|
+   +|\langle v,b\rangle|\|a-b\|
+\le2\|v\|\|a-b\|.
+\tag{2.1}
+\end{equation*}
+
+Thus \(\|P_a-P_b\|\le2\|a-b\|\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-of-compact-groups/courses/representations-of-compact-groups/src/RT-CPT-01.md:126-136}
+\unituses{\ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
+\section{Unitary averages and fixed vectors}
+\begin{standing}U is a unitary representation of an arbitrary abstract group on a complex Hilbert space H. e0 is the orthogonal projection onto the common fixed-vector subspace. No separability, amenability or continuity assumption is required.\end{standing}
+\begin{lemma}[Mean ergodic lemma for convex averages of an arbitrary unitary group]\label{oa:convex-unitary-averages-and-fixed-vector-projection}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(\eta\in H\), \(e_0\eta\) is the element of minimal norm in the closed convex hull of \(\{U_s\eta\}\).
+\item
+  For \(\eta_1,\dots,\eta_n\in H\) and \(\varepsilon>0\) there is a self-adjoint \(S\in\operatorname{co}U(G)\) with \(\|S\eta_j-e_0\eta_j\|<\varepsilon\) for all \(j\).
+\item
+  \(Se_0=e_0S=e_0\) for \(S\in\operatorname{co}U(G)\), and \(e_0\) commutes with \(U(G)'\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \(U_s\) fixes \(H_0\) pointwise, so \(U_se_0=e_0\) and \(e_0U_s=(U_s^*e_0)^*=e_0\). An operator commuting with \(U(G)\) maps \(H_0\) into itself, and so does its adjoint. (1) Let \(C\) be the closed convex hull and \(c\) its element of minimal norm. \(U_tC=C\) and \(U_t\) is isometric, so \(U_tc=c\), and \(c\in H_0\). By (3), \(e_0\) is constant on \(C\), equal to \(e_0\eta\); so \(c=e_0c=e_0\eta\). (2) Apply (1) to \(U\oplus\dots\oplus U\) on \(H^n\), whose fixed vectors are \(H_0^n\): some \(T\in\operatorname{co}U(G)\) has \(\|T\eta_j-e_0\eta_j\|<\varepsilon\). Then \(S=T^*T\in\operatorname{co}U(G)\) is self-adjoint and \(\|S\eta_j-e_0\eta_j\|=\|T^*(T\eta_j-e_0\eta_j)\|<\varepsilon\), because \(T^*e_0=e_0\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-of-von-neumann-algebras/src/integral-representations-of-states.md:1209-1211}
+\unituses{\ref{oa:nearest-point-closed-convex-hilbert}, \ref{oa:hilbert-orthogonal-projection}}\end{unitnotes}
