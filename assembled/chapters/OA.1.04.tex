@@ -1612,6 +1612,16 @@ by the inverse difference-quotient argument above. Also \(A(0)=0\) and \(A(t)\to
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}real-\allowbreak{}variable-\allowbreak{}calculations.\allowbreak{}md:\allowbreak{}43-\allowbreak{}52}
 \unituses{\ref{oa:elementary-banach-riemann-calculus}, \ref{oa:exponential-quarter-period-and-orthogonality}, \ref{oa:intermediate-value-nested-intervals}, \ref{oa:circle-exponential-parametrization-kernel}, \ref{oa:riemann-lebesgue-continuous-monotone-agreement}, \ref{oa:inverse-derivative-monotone-interval-map}, \ref{oa:nonnegative-monotone-convergence-arbitrary-measure}}\end{unitnotes}
 
+\section{Elementary real limits}
+\begin{standing}C is a fixed positive real number, and n runs through the positive integers.\end{standing}
+\begin{lemma}[The nth root of a fixed positive real constant tends to one]\label{oa:ha-lca-positive-constant-nth-root-limit}
+Taking \(n\)-th roots gives \(\limsup_n\|a^n\|^{1/n}\le r\), and then at most \(r_A(a)\) by letting \(r\downarrow r_A(a)\). The elementary limit \(C^{1/n}\to1\) for \(C>0\) follows, for example, because \((1+\varepsilon)^n\ge1+n\varepsilon\to\infty\); apply this also to \(1/C\) when \(C<1\). Thus the argument includes \(r_A(a)=0\).
+\end{lemma}
+\begin{proof}
+Taking \(n\)-th roots gives \(\limsup_n\|a^n\|^{1/n}\le r\), and then at most \(r_A(a)\) by letting \(r\downarrow r_A(a)\). The elementary limit \(C^{1/n}\to1\) for \(C>0\) follows, for example, because \((1+\varepsilon)^n\ge1+n\varepsilon\to\infty\); apply this also to \(1/C\) when \(C<1\). Thus the argument includes \(r_A(a)=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}158-\allowbreak{}158}\end{unitnotes}
+
 \section{Limits of resolvents}
 \begin{standing}All spaces are complex. X is a Banach space and H is a Hilbert space of arbitrary dimension unless the assertion explicitly has weaker hypotheses. The inner product is linear in its first argument. Equality of unbounded operators includes equality of domains. Q(lambda) is bounded for every nonreal lambda. It satisfies the resolvent identity and Q(lambda)*=Q(conjugate lambda). One Q(lambda) is injective; no separate norm bound is assumed.\end{standing}
 \begin{lemma}[An injective adjoint-symmetric pseudo-resolvent determines a self-adjoint operator]\label{oa:injective-pseudoresolvent-selfadjoint-reconstruction}
@@ -1803,6 +1813,32 @@ Let \(H_n=1/n\) on \(\mathbb C\). Each \(H_n\) is positive with zero kernel, and
 \emph{Solution.} We first prove Dirichlet's approximation theorem in the form needed. Let \(\theta_1,\ldots,\theta_m\) be real and \(Q\ge1\) an integer. Consider the \(Q^m+1\) points \((\{l\theta_1\},\ldots,\{l\theta_m\})\), \(l=0,\ldots,Q^m\), of the cube \([0,1)^m\), where \(\{y\}\) is the fractional part of \(y\). Cut the cube into \(Q^m\) boxes of side \(1/Q\). Two of the points, for \(l<l'\), lie in the same box, so \(q=l'-l\) is an integer with \(1\le q\le Q^m\) such that every \(q\theta_k\) lies within \(1/Q\) of an integer.
 \end{proof}
 \begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}holomorphy-\allowbreak{}in-\allowbreak{}banach-\allowbreak{}spaces-\allowbreak{}stone-\allowbreak{}s-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}resolvent-\allowbreak{}convergence.\allowbreak{}md:\allowbreak{}719-\allowbreak{}719}\end{unitnotes}
+
+\section{Parameter integrals}
+\begin{standing}E is a complex Banach space. H is complex differentiable with continuous complex derivative on an annulus of positive radii. The integer n is nonnegative. The periodic function e and its period tau are those constructed in Lemma1.3.\end{standing}
+\begin{lemma}[Banach-valued radial coefficient identity]\label{oa:ha-lca-radial-coefficient-identity}
+Suppose \(H\) is a Banach-valued complex differentiable function with continuous complex derivative on the annulus \(r_0<|z|<r_1\). For each integer \(n\ge0\), set
+\[
+J_n(r)=\frac1\tau\int_0^\tau
+ r^{n+1}e(t)^{n+1}H(re(t))\,dt
+\quad(r_0<r<r_1).
+\]
+Then \(J_n(r)\) is independent of \(r\).
+\end{lemma}
+\begin{proof}
+On a compact subinterval of the permitted radii, the integrand \(Q(r,t)\) and both partial derivatives are continuous. The chain rule gives
+\[
+\partial_tQ=ir\,\partial_rQ.
+\]
+Consequently Lemma 1.2 yields
+\[
+J_n'(r)=\frac1{ir\tau}\int_0^\tau\partial_tQ(r,t)\,dt
+=\frac{Q(r,\tau)-Q(r,0)}{ir\tau}=0.
+\]
+The final equality is Lemma 1.3. The zero-derivative assertion in Lemma 1.2 proves constancy between any two permitted radii. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}83-\allowbreak{}89}
+\unituses{\ref{oa:elementary-banach-riemann-calculus}, \ref{oa:exponential-quarter-period-and-orthogonality}}\end{unitnotes}
 
 \section{Semigroups and generators}
 \begin{standing}All spaces are complex. X is a Banach space and H is a Hilbert space of arbitrary dimension unless the assertion explicitly has weaker hypotheses. The inner product is linear in its first argument. Equality of unbounded operators includes equality of domains. The interval maps satisfy the stated continuity or C1 conditions, with one-sided derivatives at endpoints. In the product rule B\_t is strongly continuous and uniformly bounded on the interval, u is differentiable at t0 and B\_tu(t0) has the stated derivative.\end{standing}

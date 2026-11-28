@@ -3701,6 +3701,72 @@ Positive operators of arbitrary finite norm are reduced to contractions by scali
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}right-\allowbreak{}multiplier.\allowbreak{}md:\allowbreak{}11-\allowbreak{}53}
 \unituses{\ref{oa:adjoint-construction-gp}, \ref{oa:bernstein-uniform-approximation-gp}, \ref{oa:bernstein-positive-contraction-calculus}, \ref{oa:bounded-operator-completeness-gp}, \ref{oa:positive-form-cauchy-schwarz-gp}}\end{unitnotes}
 
+\section{Bounded continuous calculus}
+\begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. For Section3, H is nonzero, exactly as stipulated at148; I therefore has operator norm1. Operators are bounded and the algebra norm is the operator norm.\end{standing}
+\begin{theorem}[Continuous calculus on the character-image set of a self-adjoint operator]\label{oa:ha-hilbert-character-image-continuous-calculus}
+Let \(S=S^*\), \(M=\|S\|\), and \(A=\overline{\{p(S):p\text{ is a complex polynomial}\}}\). There is a nonempty compact set
+\[
+ K=\{\chi(S):\chi\in\Delta(A)\}\subseteq[-M,M]
+\]
+such that, for every continuous complex function \(f\) on \([-M,M]\), a bounded operator \(f(S)\in A\) is defined, and
+\begin{equation*}
+\|f(S)\|=\max_{t\in K}|f(t)|.
+\tag{7}
+\end{equation*}
+The assignment preserves sums, products, constants and conjugation, sends \(t\mapsto t\) to \(S\), and sends nonnegative real functions to positive operators. Every bounded operator commuting with \(S\) commutes with every \(f(S)\).
+\end{theorem}
+\begin{proof}
+Products and adjoints of polynomials in \(S\) are again polynomials in \(S\). The continuity of multiplication and of adjoints shows that \(A\) is a commutative closed unital algebra invariant under adjoints. Its character space is nonempty compact Hausdorff by the earlier character-space theorem, and its characters are contractive by the earlier character and spectrum theorem.
+
+We first show \(\chi(S)\) is real. The series
+\[
+ E(t)=\sum_{n=0}^\infty (itS)^n/n!
+\]
+converges in operator norm. The scalar majorant \(\sum(|t|M)^n/n!\) converges, and absolute convergence permits the Cauchy product: its tails are bounded by the corresponding tails of the product of the two scalar majorants. Grouping by total degree and using the finite binomial formula gives \(E(t)E(u)=E(t+u)\). Termwise adjoints give \(E(t)^*=E(-t)\). Consequently \(E(t)^*E(t)=I\), and (6) gives \(\|E(t)\|=1\). A character therefore satisfies
+\[
+ |e^{it\chi(S)}|=|\chi(E(t))|\le1\qquad(t\in\mathbb R).
+\]
+The scalar exponential identities are proved in the earlier exponential-series lemma. Explicitly, writing \(\chi(S)=a+ib\) gives \(|e^{it(a+ib)}|=e^{-tb}\); for a positive real number \(r\), its series gives \(e^r>1\). If \(b\ne0\), choose \(t\) with \(-tb>0\), a contradiction. Thus \(\chi(S)\in\mathbb R\), and contractivity bounds it by \(M\). The coordinate map \(\chi\mapsto\chi(S)\) is continuous, so \(K\) is compact and nonempty.
+
+For \(b\in A\), approximating it by polynomials in \(S\) shows \(\chi(b^*)=\overline{\chi(b)}\): the identity holds for polynomials because \(\chi(S)\) is real, and contractivity passes it to limits. The element \(b^*b\) is self-adjoint. The spectrum theorem for commutative Banach algebras and Proposition 3.1 yield
+\begin{equation*}
+\sup_{\chi\in\Delta(A)}|\chi(b)|^2
+ =r_A(b^*b)=\|b^*b\|=\|b\|^2.
+\tag{8}
+\end{equation*}
+In particular, \(\|p(S)\|=\max_K|p|\).
+
+If \(M>0\), the earlier Bernstein approximation proof, after affine rescaling of the interval and separate approximation of real and imaginary parts, supplies polynomials \(p_n\) converging uniformly to \(f\) on \([-M,M]\). The last norm identity makes \(p_n(S)\) Cauchy. Define \(f(S)\) as its limit. The same identity proves independence of the polynomials and (7). Limits of sums, products and adjoints prove the asserted algebraic identities. If \(M=0\), then \(S=0\), \(K=\{0\}\), and define \(f(S)=f(0)I\), which gives the same conclusions.
+
+If \(f\ge0\), its continuous square root \(g=\sqrt f\) is real and \(f(S)=g(S)^*g(S)\), which is positive by (5). Continuity of the square root on \([0,\infty)\) follows, for example, from \(|\sqrt a-\sqrt b|\le\sqrt{|a-b|}\), obtained by squaring and ordering \(a,b\). Finally, an operator commuting with \(S\) commutes with each polynomial and hence with its operator-norm limit \(f(S)\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}representations.\allowbreak{}md:\allowbreak{}166-\allowbreak{}174}
+\unituses{\ref{oa:ha-hilbert-operator-banach-cstar-radius}, \ref{oa:ha-lca-character-topology-gelfand-radius-bundle}, \ref{oa:ha-lca-normalized-character-spectrum-bundle}, \ref{oa:exponential-quarter-period-and-orthogonality}, \texttt{HA-\allowbreak{}LCA/\allowbreak{}uniform-\allowbreak{}approximation\#\allowbreak{}1}}\end{unitnotes}
+\begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. For Section3, H is nonzero, exactly as stipulated at148; I therefore has operator norm1. Operators are bounded and the algebra norm is the operator norm.\end{standing}
+\begin{proposition}[Positive square roots and orthogonal ranges separating a nonscalar operator]\label{oa:ha-hilbert-positive-root-nonscalar-separation}
+Every bounded positive operator \(S\) has a unique bounded positive square root \(R\), with \(R^2=S\). This root commutes with every bounded operator commuting with \(S\).
+
+If a bounded self-adjoint \(S\) is not a scalar multiple of \(I\), there are nonzero positive operators \(F,G\), obtained by the calculus in Theorem 3.2, such that \(FG=0\). Their closed ranges are nonzero orthogonal proper closed subspaces, each preserved by every bounded operator commuting with \(S\).
+\end{proposition}
+\begin{proof}
+Positivity implies self-adjointness: apply Lemma 1.1 to \(B(x,y)=\langle Sx,y\rangle\), and then use (5). For this \(S\), the set \(K\) of Theorem 3.2 is contained in \([0,M]\). Indeed, suppose \(\lambda\in K\) and \(\lambda<0\). Put \(\varepsilon=-\lambda/2>0\), \(f(t)=\max(0,-\varepsilon-t)\), and \(A=f(S)\). Since \(f(\lambda)>0\), (7) gives \(A\ne0\). The function \(h(t)=(-\varepsilon-t)f(t)^2\) is nonnegative on the whole interval. The calculus gives
+\[
+ 0\le\langle h(S)x,x\rangle
+ =-\varepsilon\|Ax\|^2-\langle S Ax,Ax\rangle.
+\]
+Positivity of \(S\) forces \(Ax=0\) for every \(x\), a contradiction. Now apply the calculus to \(r(t)=\sqrt{\max(t,0)}\). The operator \(R=r(S)\) is positive, and \(r(t)^2=t\) on \(K\), so (7) gives \(R^2=S\). The commutation claim follows from Theorem 3.2.
+
+For uniqueness let \(Q\ge0\), \(Q^2=S\). Then \(Q\) commutes with \(S\), and hence with \(R\). Set \(C=Q-R\), \(D=Q+R\). These are self-adjoint, \(D\ge0\), and \(CD=0\). If \(Dx=0\), then \(0=\langle Qx,x\rangle+\langle Rx,x\rangle\), so both nonnegative terms vanish. Cauchy--Schwarz for each positive form, from Lemma 1.1, then gives \(Qx=Rx=0\), hence \(Cx=0\). Thus \(C\) vanishes both on \(\ker D\) and on \(\overline{\operatorname{ran}D}\). By (5), \((\operatorname{ran}D)^\perp=\ker D\); Corollary 2.2 therefore decomposes \(H\) as the orthogonal sum of these two spaces. Hence \(C=0\).
+
+For the second assertion, if \(K\) were the singleton \(\{c\}\), (7) applied to \(t-c\) would give \(S=cI\). Thus choose \(a<b\) in \(K\) and \(c\in(a,b)\). Set
+\[
+ F=(\max(c-t,0))(S),\qquad G=(\max(t-c,0))(S).
+\]
+They are positive and nonzero by (7), and their product is zero. For any \(x,y\), (5) gives \(\langle Fx,Gy\rangle=\langle GFx,y\rangle=0\); continuity extends this orthogonality to the two closed ranges. Neither range closure can be all of \(H\), since the other is nonzero. An operator commuting with \(S\) commutes with \(F,G\), so it maps each range into itself and, by continuity, preserves each closure. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}representations.\allowbreak{}md:\allowbreak{}203-\allowbreak{}205}
+\unituses{\ref{oa:ha-hilbert-character-image-continuous-calculus}, \ref{oa:positive-semidefinite-form-identities}, \ref{oa:hilbert-orthogonal-projection}, \ref{oa:ha-hilbert-bounded-positive-forms-rectangular-adjoints}}\end{unitnotes}
+
 \section{Bounded spectrum}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. H is nonzero and T is bounded self-adjoint. Spectrum means failure of bounded two-sided invertibility in B(H).\end{standing}
 \begin{theorem}[Real compact nonempty spectrum and approximate eigenvectors]\label{oa:selfadjoint-spectrum-approximate-eigenvectors}
@@ -4048,6 +4114,498 @@ Let \(A\) be a commutative Banach algebra.
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}771-\allowbreak{}773}
 \unituses{\ref{oa:gelfand-representation-commutative-banach-algebras}, \ref{oa:maximal-modular-ideal-character-bijection}}\end{unitnotes}
+
+\section{Closure and constructive approximation}
+\begin{standing}X is any topological space, with no Hausdorffness or local compactness assumption. A is a real subalgebra of C0(X,R), or a complex self-adjoint subalgebra of C0(X). The equivalence relation identifies points with identical values for every member of A; Z(A) is the common zero set.\end{standing}
+\begin{theorem}[Closure of an arbitrary real or self-adjoint C0 algebra]\label{oa:sw-closure-by-fibres-and-common-zeros}
+Let \(X\) be a topological space, and let \(A\) be a self-adjoint subalgebra of \(C_0(X)\) or a real subalgebra of \(C_0(X;\mathbb R)\). Write \(x\sim_Ay\) if \(f(x)=f(y)\) for all \(f\in A\). Then
+\begin{equation*}
+\bar A=\{f\in C_0(X):\ f(x)=f(y)\ \text{whenever }x\sim_Ay,\ \text{and }f=0\ \text{on }Z(A)\},
+\tag{13.1}
+\end{equation*}
+with \(C_0(X;\mathbb R)\) in place of \(C_0(X)\) in the real case. The same formula holds for a compact space \(K\), with \(C(K)\) or \(C(K;\mathbb R)\) in place of \(C_0(X)\).
+\end{theorem}
+\begin{proof}
+First the compact case. Let \(R\) be the right side. It contains \(A\), and it is closed, since each of its conditions involves the values at one or two points. So \(\bar A\subseteq R\). Let \(f\in R\). By Lemma 13.1 with \(S=A\), \(f=f'\circ q\). The map \(a\mapsto a'\) respects sums, scalars, products and conjugation, so \(A'=\{a':a\in A\}\) is an algebra of the same kind on \(K_A\). It separates points, and its common zero set is \(q(Z(A))\), where \(f'\) vanishes. By the compact form of Theorem 10.1, or by Theorem 9.1 in the real case, \(f'\) lies in the closure of \(A'\). Since \(\|f-a\|=\|f'-a'\|\) for \(a\in A\), \(f\in\bar A\).
+
+For \(C_0(X)\), apply the compact case to \(\tilde A\) on \(X_\infty\) (Proposition 3.4). On \(X\), the relation \(\sim_{\tilde A}\) is \(\sim_A\). A point \(x\in X\) is equivalent to \(\infty\) exactly when \(x\in Z(A)\), and \(Z(\tilde A)=Z(A)\cup\{\infty\}\). So \(\tilde f\) satisfies the conditions of (13.1) for \(\tilde A\) exactly when \(f\) satisfies them for \(A\). Since \(f\mapsto\tilde f\) preserves the norm (Proposition 3.4(2)), the closure transfers to \(X\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}435-\allowbreak{}440}
+\unituses{\ref{oa:sw-compact-separation-quotient}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:zero-extension-identifies-c0-with-compactified-ideal}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}435-\allowbreak{}440}\end{unitnotes}
+\begin{standing}The topological and scalar conventions of Theorem13.2 apply. The closed-\allowbreak{}self-\allowbreak{}adjoint description concerns complex C0 algebras; the compact separating dichotomy also includes closed real algebras.\end{standing}
+\begin{corollary}[Point-value descriptions and dichotomy for closed function algebras]\label{oa:sw-closed-function-algebra-classification}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Theorem 10.1 is the case in which \(\sim_A\) is equality and \(Z(A)=\varnothing\).
+\item
+  (\emph{One common zero.}) If \(A\) separates points and \(Z(A)=\{z\}\), then \(\bar A=\{f\in C_0(X):f(z)=0\}\).
+\item
+  (\emph{Closed subalgebras.}) For any equivalence relation \(\sim\) on \(X\) and any \(Z\subseteq X\), the functions in \(C_0(X)\) that are constant on classes and vanish on \(Z\) form a closed self-adjoint subalgebra. By (13.1) every closed self-adjoint subalgebra \(B\) has this form, with \(\sim_B\) and \(Z(B)\).
+\item
+  (\emph{Dichotomy.}) Let \(K\) be a compact space, and let \(B\) be a closed self-adjoint subalgebra of \(C(K)\), or a closed real subalgebra of \(C(K;\mathbb R)\), that separates points. Then \(B\) is either the whole space or the set of all its functions that vanish at one point \(z\). Indeed, \(Z(B)\) has at most one point (Lemma 7.1(1)). If it is empty, apply Theorem 9.1(a) or the compact form of Theorem 10.1; if \(Z(B)=\{z\}\), apply (2).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Theorem 10.1 is the case in which \(\sim_A\) is equality and \(Z(A)=\varnothing\).
+\item
+  (\emph{One common zero.}) If \(A\) separates points and \(Z(A)=\{z\}\), then \(\bar A=\{f\in C_0(X):f(z)=0\}\).
+\item
+  (\emph{Closed subalgebras.}) For any equivalence relation \(\sim\) on \(X\) and any \(Z\subseteq X\), the functions in \(C_0(X)\) that are constant on classes and vanish on \(Z\) form a closed self-adjoint subalgebra. By (13.1) every closed self-adjoint subalgebra \(B\) has this form, with \(\sim_B\) and \(Z(B)\).
+\item
+  (\emph{Dichotomy.}) Let \(K\) be a compact space, and let \(B\) be a closed self-adjoint subalgebra of \(C(K)\), or a closed real subalgebra of \(C(K;\mathbb R)\), that separates points. Then \(B\) is either the whole space or the set of all its functions that vanish at one point \(z\). Indeed, \(Z(B)\) has at most one point (Lemma 7.1(1)). If it is empty, apply Theorem 9.1(a) or the compact form of Theorem 10.1; if \(Z(B)=\{z\}\), apply (2).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}446-\allowbreak{}451}
+\unituses{\ref{oa:sw-closure-by-fibres-and-common-zeros}, \ref{oa:two-point-interpolation-with-one-common-zero}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:complex-c0-stone-weierstrass}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}446-\allowbreak{}451}\end{unitnotes}
+\begin{standing}I=[a,b] is a closed bounded interval with a≤b. Each L\_n:C(I,R)→C(I,R) is real-linear and positive; boundedness of the operators is not initially assumed. The images of 1,t,t² converge uniformly to those functions.\end{standing}
+\begin{theorem}[Korovkin approximation from three test functions]\label{oa:sw-korovkin-three-test-functions}
+Let \(I=[a,b]\), and let \(L_n:C(I;\mathbb R)\to C(I;\mathbb R)\) be linear maps that are positive: \(u\geq0\) implies \(L_nu\geq0\). Put \(e_k(t)=t^k\). If \(L_ne_k\to e_k\) uniformly for \(k=0,1,2\), then \(L_nf\to f\) uniformly for every \(f\in C(I;\mathbb R)\).
+
+\emph{Reference:} due to Korovkin; see {[}Altomare 2010, Theorem 3.1{]}.
+\end{theorem}
+\begin{proof}
+Positivity makes each \(L_n\) monotone: \(u\leq v\) implies \(L_nu\leq L_nv\). Fix \(f\) and \(\varepsilon>0\). By uniform continuity (Lemma 4.1(d)) there is \(\delta>0\) with \(|f(s)-f(t)|<\varepsilon\) when \(|s-t|<\delta\). If \(|s-t|\geq\delta\), then \(|f(s)-f(t)|\leq2\|f\|\leq2\|f\|(s-t)^2/\delta^2\). So for all \(s,t\in I\),
+\begin{equation*}
+|f(s)-f(t)|\leq\varepsilon+c\,(s-t)^2,\qquad c=2\|f\|/\delta^2 .
+\tag{14.1}
+\end{equation*}
+Fix \(t\) and read (14.1) as an inequality between functions of \(s\): with \(q_t=e_2-2te_1+t^2e_0\),
+\(-\varepsilon e_0-cq_t\leq f-f(t)e_0\leq\varepsilon e_0+cq_t\).
+Apply \(L_n\) and evaluate at \(t\):
+\[
+|(L_nf)(t)-f(t)(L_ne_0)(t)|\leq\varepsilon(L_ne_0)(t)+c\,(L_nq_t)(t).
+\]
+Here \((L_nq_t)(t)=(L_ne_2)(t)-2t(L_ne_1)(t)+t^2(L_ne_0)(t)\), which tends to \(t^2-2t^2+t^2=0\) uniformly in \(t\in I\), because \(|t|\) is bounded on \(I\). Hence
+\[
+\|L_nf-f\|\leq\|f\|\,\|L_ne_0-e_0\|+\varepsilon\|L_ne_0\|+c\sup_{t\in I}|(L_nq_t)(t)|,
+\]
+and the limit superior of the right side is at most \(\varepsilon\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}459-\allowbreak{}461}
+\unituses{\ref{oa:compactness-intervals-tubes-and-metric-spaces}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}459-\allowbreak{}461}\end{unitnotes}
+\begin{standing}For n≥1, the Bernstein polynomial is B\_n f(x)=sum from k=0 to n of f(k/n) binomial(n,k) x\textasciicircum{}k(1−x)\textasciicircum{}(n−k). Functions are real and bounded on [0,1], except for the explicitly designated unbounded counterexample. Uniform convergence requires continuity on the whole interval; pointwise convergence requires continuity only at the selected point and global boundedness.\end{standing}
+\begin{proposition}[Bernstein polynomials, quantitative approximation and the boundedness boundary]\label{oa:sw-bernstein-approximation-bundle}
+For a bounded \(f:[0,1]\to\mathbb R\) and \(n\geq1\) put
+\[
+b_{n,k}(x)=\binom nk x^k(1-x)^{n-k},\qquad(B_nf)(x)=\sum_{k=0}^nf(k/n)\,b_{n,k}(x).
+\]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(B_ne_0=e_0\), \(B_ne_1=e_1\) and \(B_ne_2=e_2+(e_1-e_2)/n\). Hence
+  \begin{equation*}
+\sum_{k=0}^n\Bigl(\frac kn-x\Bigr)^2b_{n,k}(x)=\frac{x(1-x)}n .
+\tag{14.2}
+\end{equation*}
+\item
+  \(B_nf\to f\) uniformly for every continuous \(f\).
+\item
+  For every bounded \(f\) and every \(x\in[0,1]\),
+  \(|f(x)-(B_nf)(x)|\leq\frac32\,\omega(f,n^{-1/2})\), where \(\omega(f,\delta)=\sup\{|f(s)-f(t)|:|s-t|\leq\delta\}\).
+\item
+  If \(f\) is bounded and continuous at \(x_0\), then \((B_nf)(x_0)\to f(x_0)\). Boundedness cannot be dropped.
+\item
+  (\emph{Bernoulli trials}) For \(x\in[0,1]\) and \(\delta>0\),
+  \(\sum_{k:\,|k/n-x|\geq\delta}b_{n,k}(x)\leq x(1-x)/(n\delta^2)\).
+\end{enumerate}
+
+\emph{Reference:} due to Bernstein; see {[}Altomare 2010, Theorem 3.6{]}. Version 4 of {[}van Neerven{]} (April 2022) states (4) in its Remark 2.4 for every function that is continuous at \(x_0\); the example in the proof of (4) shows that boundedness is needed, and version 7 (July 2025) adds it.
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  The binomial theorem gives \(\sum_kb_{n,k}(x)=(x+1-x)^n=1\). Since \(\frac kn\binom nk=\binom{n-1}{k-1}\) for \(k\geq1\), we get \(\sum_k\frac kn\,b_{n,k}(x)=x\sum_{j=0}^{n-1}\binom{n-1}jx^j(1-x)^{n-1-j}=x\). For \(n\geq2\) and \(k\geq1\), \(\bigl(\frac kn\bigr)^2\binom nk=\frac{n-1}n\binom{n-2}{k-2}+\frac1n\binom{n-1}{k-1}\) (with \(\binom{n-2}{-1}=0\)), which gives \(B_ne_2=\frac{n-1}nx^2+\frac xn\), as claimed; for \(n=1\), \(B_1e_2(x)=x=x^2+x(1-x)\) directly. Expanding \((k/n-x)^2\) and using the three identities gives (14.2).
+\item
+  \(B_n\) is linear and positive, and \(\|B_ne_2-e_2\|\leq\frac1{4n}\) by (1). Apply Korovkin's theorem, Theorem 14.1.
+\item
+  First, \(\omega(f,\lambda\delta)\leq(1+\lambda)\,\omega(f,\delta)\) for \(\lambda>0\): if \(|s-t|\leq\lambda\delta\), split the segment between \(s\) and \(t\) into \(m\) equal pieces, where \(m\) is the least integer \(\geq\lambda\); each piece has length at most \(\delta\), so \(|f(s)-f(t)|\leq m\,\omega(f,\delta)\leq(1+\lambda)\,\omega(f,\delta)\). With \(\lambda=|s-t|/\delta\) this gives \(|f(s)-f(t)|\leq(1+|s-t|/\delta)\,\omega(f,\delta)\) for all \(s,t\). Since the weights \(b_{n,k}(x)\) are nonnegative with sum \(1\),
+  \[
+  |f(x)-(B_nf)(x)|\leq\sum_kb_{n,k}(x)\,|f(x)-f(k/n)|\leq\omega(f,\delta)\Bigl(1+\frac1\delta\sum_kb_{n,k}(x)\Bigl|x-\frac kn\Bigr|\Bigr).
+  \]
+  By the Cauchy--Schwarz inequality for these weights and (14.2), the last sum is at most \((x(1-x)/n)^{1/2}\leq\frac1{2\sqrt n}\). Take \(\delta=n^{-1/2}\).
+\item
+  Given \(\varepsilon>0\), take \(\delta>0\) with \(|f(t)-f(x_0)|<\varepsilon\) for \(|t-x_0|<\delta\). Splitting the sum in (3) according to whether \(|k/n-x_0|<\delta\), and using (5),
+  \(|f(x_0)-(B_nf)(x_0)|\leq\varepsilon+2\|f\|\,x_0(1-x_0)/(n\delta^2)\).
+  For the second claim, let \(f(1/m)=2^{m^2}\) for \(m\geq3\), and \(f=0\) at all other points of \([0,1]\). Then \(f=0\) on \((\frac13,1]\), so \(f\) is continuous at \(\frac12\). All terms of \((B_nf)(\frac12)\) are nonnegative, and for \(n\geq3\) the term with \(k=1\) is \(n\,2^{-n}f(1/n)=n\,2^{n^2-n}\). So \((B_nf)(\frac12)\to\infty\), while \(f(\frac12)=0\).
+\item
+  Where \(|k/n-x|\geq\delta\), \((k/n-x)^2/\delta^2\geq1\). Sum against \(b_{n,k}(x)\) and use (14.2). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}480-\allowbreak{}497}
+\unituses{\ref{oa:sw-korovkin-three-test-functions}, \ref{oa:positive-semidefinite-form-identities}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}480-\allowbreak{}497}\end{unitnotes}
+\begin{standing}T is the unit circle and A is the complex polynomial algebra in its coordinate z. The finite root-of-unity test uses an integer N at least two larger than the chosen polynomial degree.\end{standing}
+\begin{example}[Circle polynomials cannot approximate the conjugate coordinate]\label{oa:sw-circle-polynomials-miss-conjugate-coordinate}
+Let \(\mathbb T=\{w\in\mathbb C:|w|=1\}\), a compact space (Lemma 4.1(b)), and let \(A\) be the complex polynomials in the coordinate \(w\), restricted to \(\mathbb T\). \(A\) is a subalgebra. It contains \(1\), so it vanishes nowhere, and \(w\) separates points. But \(\bar w\notin\bar A\). To see this, fix \(N\geq2\) and let \(\omega=E(2\pi i/N)\), where \(E\) is the complex exponential. By the addition formula \(E(z+w)=E(z)E(w)\), \(\omega^m=E(2\pi im/N)\). So \(|\omega|=1\), because \(|E(it)|=1\) for real \(t\); \(\omega^N=E(2\pi i)=1\); and \(\omega^m\neq1\) for \(0<m<N\), because \(E(it)\neq1\) for \(0<t<2\pi\). These properties of the exponential function are recalled in (B2) near the end of the lesson. For \(g\in C(\mathbb T)\) put
+\end{example}
+\begin{proof}
+\textbf{(a) Self-adjointness.} Let \(\mathbb T=\{w\in\mathbb C:|w|=1\}\), a compact space (Lemma 4.1(b)), and let \(A\) be the complex polynomials in the coordinate \(w\), restricted to \(\mathbb T\). \(A\) is a subalgebra. It contains \(1\), so it vanishes nowhere, and \(w\) separates points. But \(\bar w\notin\bar A\). To see this, fix \(N\geq2\) and let \(\omega=E(2\pi i/N)\), where \(E\) is the complex exponential. By the addition formula \(E(z+w)=E(z)E(w)\), \(\omega^m=E(2\pi im/N)\). So \(|\omega|=1\), because \(|E(it)|=1\) for real \(t\); \(\omega^N=E(2\pi i)=1\); and \(\omega^m\neq1\) for \(0<m<N\), because \(E(it)\neq1\) for \(0<t<2\pi\). These properties of the exponential function are recalled in (B2) near the end of the lesson. For \(g\in C(\mathbb T)\) put
+\[
+\Lambda_N(g)=\frac1N\sum_{k=0}^{N-1}g(\omega^k)\,\omega^k .
+\]
+Then \(|\Lambda_N(g)|\leq\|g\|\). For \(0\leq j\leq N-2\), the number \(\rho=\omega^{j+1}\) satisfies \(\rho\neq1\) and \(\rho^N=1\), so \(\Lambda_N(w^j)=\frac1N\sum_{k<N}\rho^k=\frac1N\,\frac{\rho^N-1}{\rho-1}=0\). On \(\mathbb T\), \(\bar w=w^{-1}\), so \(\Lambda_N(\bar w)=\frac1N\sum_k\omega^{-k}\omega^k=1\). Given \(p\in A\) of degree \(d\), take \(N\geq d+2\). Then \(\Lambda_N(\bar w-p)=1\), so \(\|\bar w-p\|\geq1\). In particular \(A\) is not self-adjoint. Exercise 1 transfers this example to \(\mathbb R\) with the Cayley map, so self-adjointness is needed for noncompact \(X\) as well.
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}396-\allowbreak{}396}
+\unituses{\ref{oa:compactness-intervals-tubes-and-metric-spaces}, \ref{oa:circle-exponential-parametrization-kernel}}\end{unitnotes}
+\begin{standing}n≥1 and x∈[0,1]. The weights are b\_\allowbreak{}nk(x)=binomial(n,k)x\textasciicircum{}k(1−x)\textasciicircum{}(n−k), interpreted as polynomials at the endpoints.\end{standing}
+\begin{lemma}[The first Bernstein moments and variance identity]\label{oa:sw-bernstein-moments-and-variance}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(B_ne_0=e_0\), \(B_ne_1=e_1\) and \(B_ne_2=e_2+(e_1-e_2)/n\). Hence
+  \begin{equation*}
+\sum_{k=0}^n\Bigl(\frac kn-x\Bigr)^2b_{n,k}(x)=\frac{x(1-x)}n .
+\tag{14.2}
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  The binomial theorem gives \(\sum_kb_{n,k}(x)=(x+1-x)^n=1\). Since \(\frac kn\binom nk=\binom{n-1}{k-1}\) for \(k\geq1\), we get \(\sum_k\frac kn\,b_{n,k}(x)=x\sum_{j=0}^{n-1}\binom{n-1}jx^j(1-x)^{n-1-j}=x\). For \(n\geq2\) and \(k\geq1\), \(\bigl(\frac kn\bigr)^2\binom nk=\frac{n-1}n\binom{n-2}{k-2}+\frac1n\binom{n-1}{k-1}\) (with \(\binom{n-2}{-1}=0\)), which gives \(B_ne_2=\frac{n-1}nx^2+\frac xn\), as claimed; for \(n=1\), \(B_1e_2(x)=x=x^2+x(1-x)\) directly. Expanding \((k/n-x)^2\) and using the three identities gives (14.2).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}485-\allowbreak{}488}\end{unitnotes}
+\begin{standing}f is real and bounded on [0,1], n≥1, and the modulus is the supremum of |f(s)−f(t)| over pairs with distance at most the given positive scale.\end{standing}
+\begin{proposition}[The three-halves modulus bound for Bernstein approximation]\label{oa:sw-bernstein-modulus-error-bound}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  For every bounded \(f\) and every \(x\in[0,1]\),
+  \(|f(x)-(B_nf)(x)|\leq\frac32\,\omega(f,n^{-1/2})\), where \(\omega(f,\delta)=\sup\{|f(s)-f(t)|:|s-t|\leq\delta\}\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  First, \(\omega(f,\lambda\delta)\leq(1+\lambda)\,\omega(f,\delta)\) for \(\lambda>0\): if \(|s-t|\leq\lambda\delta\), split the segment between \(s\) and \(t\) into \(m\) equal pieces, where \(m\) is the least integer \(\geq\lambda\); each piece has length at most \(\delta\), so \(|f(s)-f(t)|\leq m\,\omega(f,\delta)\leq(1+\lambda)\,\omega(f,\delta)\). With \(\lambda=|s-t|/\delta\) this gives \(|f(s)-f(t)|\leq(1+|s-t|/\delta)\,\omega(f,\delta)\) for all \(s,t\). Since the weights \(b_{n,k}(x)\) are nonnegative with sum \(1\),
+  \[
+  |f(x)-(B_nf)(x)|\leq\sum_kb_{n,k}(x)\,|f(x)-f(k/n)|\leq\omega(f,\delta)\Bigl(1+\frac1\delta\sum_kb_{n,k}(x)\Bigl|x-\frac kn\Bigr|\Bigr).
+  \]
+  By the Cauchy--Schwarz inequality for these weights and (14.2), the last sum is at most \((x(1-x)/n)^{1/2}\leq\frac1{2\sqrt n}\). Take \(\delta=n^{-1/2}\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}491-\allowbreak{}492}
+\unituses{\ref{oa:sw-bernstein-moments-and-variance}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}n≥1, x∈[0,1], and delta>0.\end{standing}
+\begin{lemma}[A finite Bernstein-weight tail estimate]\label{oa:sw-bernstein-variance-tail-bound}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  (\emph{Bernoulli trials}) For \(x\in[0,1]\) and \(\delta>0\),
+  \(\sum_{k:\,|k/n-x|\geq\delta}b_{n,k}(x)\leq x(1-x)/(n\delta^2)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Where \(|k/n-x|\geq\delta\), \((k/n-x)^2/\delta^2\geq1\). Sum against \(b_{n,k}(x)\) and use (14.2). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}494-\allowbreak{}495}
+\unituses{\ref{oa:sw-bernstein-moments-and-variance}}\end{unitnotes}
+\begin{standing}f is a bounded real function on [0,1] and is continuous at the chosen x0; no continuity elsewhere is required.\end{standing}
+\begin{proposition}[Bernstein convergence at a continuity point of a bounded function]\label{oa:sw-bernstein-pointwise-at-continuity-point}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  If \(f\) is bounded and continuous at \(x_0\), then \((B_nf)(x_0)\to f(x_0)\). Boundedness cannot be dropped.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Given \(\varepsilon>0\), take \(\delta>0\) with \(|f(t)-f(x_0)|<\varepsilon\) for \(|t-x_0|<\delta\). Splitting the sum in (3) according to whether \(|k/n-x_0|<\delta\), and using (5),
+  \(|f(x_0)-(B_nf)(x_0)|\leq\varepsilon+2\|f\|\,x_0(1-x_0)/(n\delta^2)\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}493-\allowbreak{}493}
+\unituses{\ref{oa:sw-bernstein-moments-and-variance}, \ref{oa:sw-bernstein-variance-tail-bound}}\end{unitnotes}
+\begin{standing}Define f(1/m)=2\textasciicircum{}(m²) for integers m≥3 and f=0 elsewhere on [0,1]. The test point is x0=1/2, where f is identically zero on a neighbourhood and is therefore continuous.\end{standing}
+\begin{example}[Unbounded inputs can destroy Bernstein convergence at a continuity point]\label{oa:sw-unbounded-bernstein-pointwise-counterexample}
+For the second claim, let \(f(1/m)=2^{m^2}\) for \(m\geq3\), and \(f=0\) at all other points of \([0,1]\). Then \(f=0\) on \((\frac13,1]\), so \(f\) is continuous at \(\frac12\). All terms of \((B_nf)(\frac12)\) are nonnegative, and for \(n\geq3\) the term with \(k=1\) is \(n\,2^{-n}f(1/n)=n\,2^{n^2-n}\). So \((B_nf)(\frac12)\to\infty\), while \(f(\frac12)=0\).
+\end{example}
+\begin{proof}
+For the second claim, let \(f(1/m)=2^{m^2}\) for \(m\geq3\), and \(f=0\) at all other points of \([0,1]\). Then \(f=0\) on \((\frac13,1]\), so \(f\) is continuous at \(\frac12\). All terms of \((B_nf)(\frac12)\) are nonnegative, and for \(n\geq3\) the term with \(k=1\) is \(n\,2^{-n}f(1/n)=n\,2^{n^2-n}\). So \((B_nf)(\frac12)\to\infty\), while \(f(\frac12)=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}511-\allowbreak{}511}\end{unitnotes}
+
+\section{Compact function approximation}
+\begin{standing}The interval [a,b] is closed and bounded, with a≤b. Functions and polynomials are complex, with a real-coefficient conclusion for real functions.\end{standing}
+\begin{corollary}[Polynomial approximation on a closed interval]\label{oa:sw-weierstrass-closed-interval}
+Every continuous complex function on \([a,b]\) is a uniform limit of polynomials, with real coefficients when the function is real.
+
+\emph{Reference:} {[}Weierstrass 1885{]}.
+\end{corollary}
+\begin{proof}
+The substitution \(t=a+(b-a)x\) carries polynomials to polynomials. Apply Proposition 14.2(2) to the real and imaginary parts. A second proof: on the compact space \([a,b]\), the polynomials with complex coefficients form a self-adjoint algebra (for real \(t\), the conjugate of \(\sum c_kt^k\) is \(\sum\bar c_kt^k\)) that contains \(1\) and separates points; apply the compact form of Theorem 10.1, or Theorem 9.1 for real functions. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}517-\allowbreak{}519}
+\unituses{\ref{oa:compactness-intervals-tubes-and-metric-spaces}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:complex-c0-stone-weierstrass}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}517-\allowbreak{}519}\end{unitnotes}
+\begin{standing}Parts (1)–(2) concern compact subsets of finite-dimensional real or complex coordinate spaces; part (3) assumes compact metrizability. Parts (5)–(6) concern arbitrary compact spaces, without Hausdorffness; the positive maps in part (6) are real-linear and are not initially assumed bounded. The moment-uniqueness clause requires a<b; the degenerate-\allowbreak{}interval failure is explicitly included.\end{standing}
+\begin{proposition}[Compact-space density, positive-functional interchange and moment uniqueness]\label{oa:sw-compact-density-and-positive-functional-bundle}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Polynomials in several variables.}) Let \(X\subseteq\mathbb R^n\) be compact. The real polynomials in \(x_1,\dots,x_n\) are dense in \(C(X;\mathbb R)\), and the complex ones in \(C(X)\). Every continuous \(F:X\to\mathbb R^m\) is a uniform limit of maps whose \(m\) coordinates are such polynomials.
+\item
+  (\emph{Polynomials in \(z\) and \(\bar z\).}) Let \(X\subseteq\mathbb C\) be compact. The functions \(z\mapsto p(z,\bar z)\), with \(p\) a complex polynomial in two variables, are dense in \(C(X)\).
+\item
+  (\emph{Separability.}) If \(K\) is a compact metric space, \(C(K)\) is separable.
+\item
+  (\emph{Trigonometric polynomials.}) The trigonometric polynomials \(\sum_{|k|\leq n}c_kw^k\) form a dense subspace of \(C(\mathbb T)\). Equivalently, the functions \(\theta\mapsto\sum_{|k|\leq n}c_ke^{ik\theta}\) are dense, uniformly on \(\mathbb R\), in the continuous \(2\pi\)-periodic functions.
+\item
+  (\emph{Products.}) Let \(X_1,\dots,X_k\) be compact spaces, not necessarily Hausdorff. The linear combinations of the functions \(f_1(x_1)\cdots f_k(x_k)\), with \(f_j\in C(X_j;\mathbb R)\), are dense in \(C(X_1\times\cdots\times X_k;\mathbb R)\). Every complex continuous function on the product is a uniform limit of finite sums of functions \(\lambda f_1(x_1)\cdots f_k(x_k)\) with \(\lambda\in\{1,i\}\) and real \(f_j\).
+\item
+  (\emph{Iterated integrals.}) Let \(X,Y\) be compact spaces, and \(\mu:C(X;\mathbb R)\to\mathbb R\), \(\nu:C(Y;\mathbb R)\to\mathbb R\) positive linear maps. For \(h\in C(X\times Y;\mathbb R)\), the functions \(x\mapsto\nu(h(x,\cdot))\) and \(y\mapsto\mu(h(\cdot,y))\) are continuous, and
+  \begin{equation*}
+\mu\bigl(x\mapsto\nu(h(x,\cdot))\bigr)=\nu\bigl(y\mapsto\mu(h(\cdot,y))\bigr).
+\tag{15.1}
+\end{equation*}
+  In particular, for continuous \(h\) on \([a,b]\times[c,d]\), the two iterated Riemann integrals of \(h\) agree, and the Riemann sums of \(h\) over grid partitions converge to their common value.
+\item
+  (\emph{Moments.}) Let \(a<b\). If \(f\in C([a,b])\) and \(\int_a^bf(x)x^n\,dx=0\) for all \(n\geq0\), then \(f=0\). The condition \(a<b\) is needed: on \([a,a]\) every integral is \(0\), so the constant function \(1\) has all its moments equal to \(0\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\item
+  The coordinate functions and \(1\) generate an algebra, which separates points because the coordinates do; apply Theorem 9.1. The complex polynomials form a self-adjoint algebra, since the coordinates are real; apply the compact form of Theorem 10.1. For \(F\), approximate each coordinate.
+\item
+  The algebra contains \(1\) and \(z\), which separates points. It is self-adjoint: the conjugate of \(p(z,\bar z)\) is \(\bar p(\bar z,z)\), where \(\bar p\) has the conjugate coefficients. Apply the compact form of Theorem 10.1.
+\item
+  Choose a countable dense set \(C\subseteq K\) (Lemma 4.1(d)), and put \(d_c(x)=d(x,c)\). The functions \(d_c\) and \(1\) generate a real algebra \(A_0\) that contains the constants. It separates points: if \(x\neq y\) and \(r=d(x,y)\), choose \(c\in C\) with \(d(x,c)<r/2\); then \(d_c(x)<r/2<d_c(y)\). By Theorem 9.1, \(A_0\) is dense in \(C(K;\mathbb R)\). The finite products of the functions \(d_c\) and \(1\) form a countable set, and its linear combinations with rational coefficients are dense in \(A_0\), hence in \(C(K;\mathbb R)\). Combinations with Gaussian rational coefficients give a countable set that is dense in \(C(K)\).
+\item
+  On \(\mathbb T\), \(\bar w=w^{-1}\), so the trigonometric polynomials form the algebra generated by \(w\) and \(\bar w\). It is self-adjoint, contains \(1\), and separates points through \(w\). Apply the compact form of Theorem 10.1 on the compact space \(\mathbb T\). For the periodic form: the map \(\theta\mapsto E(i\theta)\) from \([0,2\pi]\) onto \(\mathbb T\) (it is onto by (B2)) is continuous from a compact space onto a Hausdorff space, so it maps closed sets to closed sets. A continuous \(2\pi\)-periodic function takes equal values on each fibre, so it equals \(g(E(i\theta))\) for a function \(g\) on \(\mathbb T\), and \(g\) is continuous by the closed-map argument used in (5) below. Conversely each \(g\in C(\mathbb T)\) gives a continuous periodic function, and \(E(ik\theta)=E(i\theta)^k\).
+\item
+  Apply Lemma 13.1 with \(S=C(X_j;\mathbb R)\) to get compact Hausdorff quotients \(q_j:X_j\to X_j'\) on which continuous functions separate points. Put \(X=\prod X_j\), \(X'=\prod X_j'\) and \(q=q_1\times\cdots\times q_k\). Let \(h\in C(X;\mathbb R)\). If \(q(x)=q(y)\), then \(h(x)=h(y)\): change one coordinate at a time, and note that with the other coordinates fixed, \(h\) is a continuous function of the remaining one, so it takes equal values at equivalent points. The map \(q\) is continuous from the compact space \(X\) (Lemma 4.1(b)) onto the Hausdorff space \(X'\). So it maps closed sets to closed sets: a closed set is compact by (K1), its image is compact by (K2), and compact subsets of \(X'\) are closed by (K3). So \(h=h'\circ q\), and \(h'\) is continuous, because \(h'^{-1}(F)=q(h^{-1}(F))\) for closed \(F\subseteq\mathbb R\). On \(X'\), the linear combinations of products \(f_1'(x_1)\cdots f_k'(x_k)\) form an algebra with \(1\) in it, and it separates points, since points that differ in coordinate \(j\) are separated by a function of that coordinate. By Theorem 9.1 this algebra is dense in \(C(X';\mathbb R)\). Composing with \(q\) keeps norms and turns each \(f_j'\) into \(f_j'\circ q_j\in C(X_j;\mathbb R)\). The complex statement follows by approximating real and imaginary parts.
+\item
+  Since \(-\|u\|1\leq u\leq\|u\|1\), positivity gives \(|\mu(u)|\leq\mu(1)\|u\|\), and likewise for \(\nu\). Fix \(x_0\) and \(\varepsilon>0\). For each \(y\), continuity of \(h\) at \((x_0,y)\) gives open sets \(U_y\ni x_0\) and \(V_y\ni y\) with \(|h-h(x_0,y)|<\varepsilon/2\) on \(U_y\times V_y\). Finitely many \(V_{y_j}\) cover \(Y\). On \(U=\bigcap_jU_{y_j}\) we get \(\|h(x,\cdot)-h(x_0,\cdot)\|<\varepsilon\), since both \((x,y)\) and \((x_0,y)\) lie in some \(U_{y_j}\times V_{y_j}\). So \(x\mapsto\nu(h(x,\cdot))\) is continuous, and so is the other function. The two sides of (15.1) are linear in \(h\) and bounded by \(\mu(1)\nu(1)\|h\|\). For \(h(x,y)=f(x)g(y)\), both equal \(\mu(f)\nu(g)\). By (5) such functions span a dense subspace, so (15.1) holds for all \(h\).
+\end{enumerate}
+
+For the rectangle, \(\mu(u)=\int_a^bu\) and \(\nu(v)=\int_c^dv\) are positive linear maps, by (B1). Take a grid of cells \([x_{i-1},x_i]\times[y_{j-1},y_j]\) with points \((s_i,t_j)\) in the cells. Additivity over subintervals (B1) writes the iterated integral as the sum over cells of \(\int_{x_{i-1}}^{x_i}\int_{y_{j-1}}^{y_j}h\,dy\,dx\). By monotonicity of the integral, each term differs from \(h(s_i,t_j)(x_i-x_{i-1})(y_j-y_{j-1})\) by at most the area of the cell times the oscillation of \(h\) on it. \(h\) is uniformly continuous on the compact rectangle (Lemma 4.1(d)), so the oscillations tend to \(0\) with the mesh. So the grid Riemann sums converge to the iterated integral.
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  By the Weierstrass theorem (Corollary 14.3) choose polynomials \(p_k\) with \(p_k\to\bar f\) uniformly on \([a,b]\). By hypothesis and linearity \(\int_a^bfp_k=0\). Since \(|\int_a^bu|\leq(b-a)\sup|u|\) for continuous \(u\) (B1), \(\bigl|\int_a^b|f|^2-\int_a^bfp_k\bigr|\leq(b-a)\|f\|\,\|\bar f-p_k\|\to0\), so \(\int_a^b|f|^2=0\). If \(f(x_0)\neq0\), then by continuity \(|f|^2>|f(x_0)|^2/2\) on \([a,b]\cap(x_0-\delta,x_0+\delta)\) for some \(\delta>0\), a subinterval of positive length because \(a<b\), and the integral would be positive, by monotonicity and additivity of the integral (B1). So \(f=0\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}525-\allowbreak{}538}
+\unituses{\ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:compactness-intervals-tubes-and-metric-spaces}, \ref{oa:distance-to-nonempty-set-is-one-lipschitz}, \ref{oa:sw-compact-separation-quotient}, \ref{oa:compact-closed-in-hausdorff-space}, \ref{oa:compact-images-and-finite-compact-unions}, \ref{oa:circle-exponential-parametrization-kernel}, \ref{oa:sw-weierstrass-closed-interval}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}, \ref{oa:cardinal-exponential-law-and-countable-pairing}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}525-\allowbreak{}538}\end{unitnotes}
+\begin{standing}K is compact, without a Hausdorff assumption. P is a nonempty family of nonnegative continuous real functions, closed under addition, strictly positive scalar multiplication, and either minimum or maximum. Density additionally requires point separation and a nonzero constant in P.\end{standing}
+\begin{proposition}[Differences of a cone closed under one lattice operation]\label{oa:sw-differences-of-one-sided-lattice-cone}
+Let \(K\) be a compact space and \(P\) a nonempty set of nonnegative continuous real functions on \(K\), closed under sums, under multiplication by positive scalars, and under \(\wedge\) or under \(\vee\). Then \(L=P-P=\{f-g:f,g\in P\}\) is a linear subspace closed under \(\wedge\) and \(\vee\). If \(P\) separates points and some nonzero constant function lies in \(P\), then \(L\) is dense in \(C(K;\mathbb R)\). In particular, every continuous function on \([a,b]\) is a uniform limit of differences of continuous convex functions.
+\end{proposition}
+\begin{proof}
+\(L\) is closed under sums and positive multiples, \(L=-L\), and \(0=f-f\in L\); so \(L\) is a linear subspace. For \(f_1-g_1\) and \(f_2-g_2\) in \(L\),
+\[
+(f_1-g_1)\wedge(f_2-g_2)=\bigl((f_1+g_2)\wedge(f_2+g_1)\bigr)-(g_1+g_2),
+\]
+because subtracting the same function from two functions commutes with \(\wedge\). The same identity holds with \(\vee\). So if \(P\) is closed under \(\wedge\), so is \(L\), and then \(L\) is closed under \(\vee\) because \(f\vee g=-((-f)\wedge(-g))\) and \(L=-L\). The case of \(\vee\) is symmetric. If \(P\) contains a constant \(c>0\) and separates points, then \(L\) contains all constants and separates points, so it is dense by Theorem 8.2(2). On \([a,b]\), take for \(P\) the nonnegative continuous convex functions. Sums, positive multiples and maxima of convex functions are convex, \(1\in P\), and \(x\mapsto x-a+1\) lies in \(P\) and separates points. The nonnegative concave functions, with \(\wedge\), work in the same way. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}576-\allowbreak{}576}
+\unituses{\ref{oa:compact-and-nonunital-linear-lattice-density}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}576-\allowbreak{}576}\end{unitnotes}
+\begin{standing}The interval [a,b] is closed and bounded; endpoint exceptions may be included in the null set. Null means arbitrarily small countable interval covers in the precise source convention. Functions are real and continuous; no C1 assumption is made.\end{standing}
+\begin{proposition}[Continuous functions with almost-everywhere zero derivative form a dense algebra]\label{oa:sw-density-of-continuous-singular-functions}
+Let \(C_{\mathrm{sing}}([a,b])\) be the set of continuous \(f:[a,b]\to\mathbb R\) that are differentiable with derivative \(0\) outside a null set. Then \(C_{\mathrm{sing}}([a,b])\) is a subalgebra of \(C([a,b];\mathbb R)\); it contains the constants, and it separates points. So it is dense in \(C([a,b];\mathbb R)\).
+\end{proposition}
+\begin{proof}
+\emph{Subalgebra.} If \(f'=0\) off a null set \(N_f\) and \(g'=0\) off a null set \(N_g\), then off the null set \(N_f\cup N_g\) the functions \(f+g\), \(\lambda f\) and \(fg\) are differentiable with derivative \(0\). For \(fg\), write \(f(s)g(s)-f(t)g(t)=f(s)(g(s)-g(t))+g(t)(f(s)-f(t))\) and use continuity of \(f\).
+
+\emph{The Cantor function.} Let \(\Phi\) be the set of continuous nondecreasing \(\phi:[0,1]\to[0,1]\) with \(\phi(0)=0\) and \(\phi(1)=1\). For \(\phi\in\Phi\) define \(T\phi\) to be \(\phi(3x)/2\) on \([0,\frac13]\), \(\frac12\) on \([\frac13,\frac23]\), and \(\frac12+\phi(3x-2)/2\) on \([\frac23,1]\). Then \(T\phi\in\Phi\), and \(\|T\phi-T\chi\|\leq\frac12\|\phi-\chi\|\). Starting from \(c_0(x)=x\), the functions \(c_{n+1}=Tc_n\) satisfy \(\|c_{n+1}-c_n\|\leq2^{-n}\). So they converge uniformly to some \(c\in\Phi\) with \(Tc=c\). Let \(G_1=(\frac13,\frac23)\) and \(G_{n+1}=G_1\cup\frac13G_n\cup(\frac23+\frac13G_n)\). By induction on \(n\): \(G_n\subseteq G_{n+1}\); \([0,1]\setminus G_n\) is a union of \(2^n\) closed intervals of length \(3^{-n}\); and \(c=Tc\) is constant on each component interval of \(G_n\). So \(c\) is locally constant on the open set \(G=\bigcup_nG_n\), and \([0,1]\setminus G\) is null, since for each \(n\) it is covered by intervals of total length \((2/3)^n\).
+
+\emph{Separation.} Let \(a\leq x<y\leq b\). Put \(s(t)=0\) for \(t\leq x\), \(s(t)=c\bigl((t-x)/(y-x)\bigr)\) for \(x\leq t\leq y\), and \(s(t)=1\) for \(t\geq y\). Then \(s\) is continuous, \(s(x)=0\) and \(s(y)=1\). It is locally constant, so differentiable with derivative \(0\), off the null set \(\{x,y\}\cup\bigl(x+(y-x)([0,1]\setminus G)\bigr)\). So \(s\in C_{\mathrm{sing}}([a,b])\), and Theorem 9.1(a) gives density. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}586-\allowbreak{}586}
+\unituses{\ref{oa:sw-null-sets-finite-unions-and-affine-images}, \ref{oa:sw-cantor-function-construction}, \ref{oa:real-stone-weierstrass-with-common-zero}}
+\unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}586-\allowbreak{}586}\end{unitnotes}
+\begin{standing}X is compact in R\textasciicircum{}n, and the target R\textasciicircum{}m has finite dimension; empty compact sets are allowed.\end{standing}
+\begin{corollary}[Coordinate polynomial approximation on compact real sets]\label{oa:sw-coordinate-polynomial-density}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Polynomials in several variables.}) Let \(X\subseteq\mathbb R^n\) be compact. The real polynomials in \(x_1,\dots,x_n\) are dense in \(C(X;\mathbb R)\), and the complex ones in \(C(X)\). Every continuous \(F:X\to\mathbb R^m\) is a uniform limit of maps whose \(m\) coordinates are such polynomials.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  The coordinate functions and \(1\) generate an algebra, which separates points because the coordinates do; apply Theorem 9.1. The complex polynomials form a self-adjoint algebra, since the coordinates are real; apply the compact form of Theorem 10.1. For \(F\), approximate each coordinate.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}527-\allowbreak{}527}
+\unituses{\ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:complex-c0-stone-weierstrass}}\end{unitnotes}
+\begin{standing}X is a compact subset of C, including the empty set.\end{standing}
+\begin{corollary}[Polynomial approximation in z and its conjugate]\label{oa:sw-polynomials-in-z-and-conjugate}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (\emph{Polynomials in \(z\) and \(\bar z\).}) Let \(X\subseteq\mathbb C\) be compact. The functions \(z\mapsto p(z,\bar z)\), with \(p\) a complex polynomial in two variables, are dense in \(C(X)\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  The algebra contains \(1\) and \(z\), which separates points. It is self-adjoint: the conjugate of \(p(z,\bar z)\) is \(\bar p(\bar z,z)\), where \(\bar p\) has the conjugate coefficients. Apply the compact form of Theorem 10.1.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}528-\allowbreak{}528}
+\unituses{\ref{oa:complex-c0-stone-weierstrass}}\end{unitnotes}
+\begin{standing}K is compact and metrizable, with a chosen compatible metric; real and complex supremum-norm function spaces are included.\end{standing}
+\begin{corollary}[Separability of C(K) for a compact metric space]\label{oa:sw-separability-of-compact-metric-function-space}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  (\emph{Separability.}) If \(K\) is a compact metric space, \(C(K)\) is separable.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Choose a countable dense set \(C\subseteq K\) (Lemma 4.1(d)), and put \(d_c(x)=d(x,c)\). The functions \(d_c\) and \(1\) generate a real algebra \(A_0\) that contains the constants. It separates points: if \(x\neq y\) and \(r=d(x,y)\), choose \(c\in C\) with \(d(x,c)<r/2\); then \(d_c(x)<r/2<d_c(y)\). By Theorem 9.1, \(A_0\) is dense in \(C(K;\mathbb R)\). The finite products of the functions \(d_c\) and \(1\) form a countable set, and its linear combinations with rational coefficients are dense in \(A_0\), hence in \(C(K;\mathbb R)\). Combinations with Gaussian rational coefficients give a countable set that is dense in \(C(K)\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}529-\allowbreak{}529}
+\unituses{\ref{oa:compactness-intervals-tubes-and-metric-spaces}, \ref{oa:distance-to-nonempty-set-is-one-lipschitz}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:cardinal-exponential-law-and-countable-pairing}}\end{unitnotes}
+\begin{standing}T is the complex unit circle. Periodic functions are continuous and have period 2π; approximation is uniform on all of R.\end{standing}
+\begin{corollary}[Trigonometric approximation on the circle and periodic line]\label{oa:sw-trigonometric-and-periodic-density}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  (\emph{Trigonometric polynomials.}) The trigonometric polynomials \(\sum_{|k|\leq n}c_kw^k\) form a dense subspace of \(C(\mathbb T)\). Equivalently, the functions \(\theta\mapsto\sum_{|k|\leq n}c_ke^{ik\theta}\) are dense, uniformly on \(\mathbb R\), in the continuous \(2\pi\)-periodic functions.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  On \(\mathbb T\), \(\bar w=w^{-1}\), so the trigonometric polynomials form the algebra generated by \(w\) and \(\bar w\). It is self-adjoint, contains \(1\), and separates points through \(w\). Apply the compact form of Theorem 10.1 on the compact space \(\mathbb T\). For the periodic form: the map \(\theta\mapsto E(i\theta)\) from \([0,2\pi]\) onto \(\mathbb T\) (it is onto by (B2)) is continuous from a compact space onto a Hausdorff space, so it maps closed sets to closed sets. A continuous \(2\pi\)-periodic function takes equal values on each fibre, so it equals \(g(E(i\theta))\) for a function \(g\) on \(\mathbb T\), and \(g\) is continuous by the closed-map argument used in (5) below. Conversely each \(g\in C(\mathbb T)\) gives a continuous periodic function, and \(E(ik\theta)=E(i\theta)^k\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}530-\allowbreak{}530}
+\unituses{\ref{oa:complex-c0-stone-weierstrass}, \ref{oa:compactness-intervals-tubes-and-metric-spaces}, \ref{oa:circle-exponential-parametrization-kernel}, \ref{oa:compact-closed-in-hausdorff-space}, \ref{oa:compact-images-and-finite-compact-unions}}\end{unitnotes}
+\begin{standing}The finitely many factors X\_j are compact and need not be Hausdorff. The real tensor factors are continuous; complex approximation uses real and imaginary parts.\end{standing}
+\begin{proposition}[Tensor density for finite products of compact spaces]\label{oa:sw-finite-compact-tensor-density-without-hausdorffness}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  (\emph{Products.}) Let \(X_1,\dots,X_k\) be compact spaces, not necessarily Hausdorff. The linear combinations of the functions \(f_1(x_1)\cdots f_k(x_k)\), with \(f_j\in C(X_j;\mathbb R)\), are dense in \(C(X_1\times\cdots\times X_k;\mathbb R)\). Every complex continuous function on the product is a uniform limit of finite sums of functions \(\lambda f_1(x_1)\cdots f_k(x_k)\) with \(\lambda\in\{1,i\}\) and real \(f_j\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Apply Lemma 13.1 with \(S=C(X_j;\mathbb R)\) to get compact Hausdorff quotients \(q_j:X_j\to X_j'\) on which continuous functions separate points. Put \(X=\prod X_j\), \(X'=\prod X_j'\) and \(q=q_1\times\cdots\times q_k\). Let \(h\in C(X;\mathbb R)\). If \(q(x)=q(y)\), then \(h(x)=h(y)\): change one coordinate at a time, and note that with the other coordinates fixed, \(h\) is a continuous function of the remaining one, so it takes equal values at equivalent points. The map \(q\) is continuous from the compact space \(X\) (Lemma 4.1(b)) onto the Hausdorff space \(X'\). So it maps closed sets to closed sets: a closed set is compact by (K1), its image is compact by (K2), and compact subsets of \(X'\) are closed by (K3). So \(h=h'\circ q\), and \(h'\) is continuous, because \(h'^{-1}(F)=q(h^{-1}(F))\) for closed \(F\subseteq\mathbb R\). On \(X'\), the linear combinations of products \(f_1'(x_1)\cdots f_k'(x_k)\) form an algebra with \(1\) in it, and it separates points, since points that differ in coordinate \(j\) are separated by a function of that coordinate. By Theorem 9.1 this algebra is dense in \(C(X';\mathbb R)\). Composing with \(q\) keeps norms and turns each \(f_j'\) into \(f_j'\circ q_j\in C(X_j;\mathbb R)\). The complex statement follows by approximating real and imaginary parts.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}531-\allowbreak{}531}
+\unituses{\ref{oa:sw-compact-separation-quotient}, \ref{oa:compactness-intervals-tubes-and-metric-spaces}, \ref{oa:compact-closed-in-hausdorff-space}, \ref{oa:compact-images-and-finite-compact-unions}, \ref{oa:real-stone-weierstrass-with-common-zero}}\end{unitnotes}
+\begin{standing}a<b and f is complex continuous on [a,b]. Every moment integral against x\textasciicircum{}n, n≥0, vanishes.\end{standing}
+\begin{corollary}[Continuous functions are determined by all polynomial moments]\label{oa:sw-moment-uniqueness-on-nondegenerate-interval}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  (\emph{Moments.}) Let \(a<b\). If \(f\in C([a,b])\) and \(\int_a^bf(x)x^n\,dx=0\) for all \(n\geq0\), then \(f=0\). The condition \(a<b\) is needed: on \([a,a]\) every integral is \(0\), so the constant function \(1\) has all its moments equal to \(0\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  By the Weierstrass theorem (Corollary 14.3) choose polynomials \(p_k\) with \(p_k\to\bar f\) uniformly on \([a,b]\). By hypothesis and linearity \(\int_a^bfp_k=0\). Since \(|\int_a^bu|\leq(b-a)\sup|u|\) for continuous \(u\) (B1), \(\bigl|\int_a^b|f|^2-\int_a^bfp_k\bigr|\leq(b-a)\|f\|\,\|\bar f-p_k\|\to0\), so \(\int_a^b|f|^2=0\). If \(f(x_0)\neq0\), then by continuity \(|f|^2>|f(x_0)|^2/2\) on \([a,b]\cap(x_0-\delta,x_0+\delta)\) for some \(\delta>0\), a subinterval of positive length because \(a<b\), and the integral would be positive, by monotonicity and additivity of the integral (B1). So \(f=0\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}538-\allowbreak{}538}
+\unituses{\ref{oa:sw-weierstrass-closed-interval}, \ref{oa:banach-riemann-integration-intervals-rectangles-parameters}}\end{unitnotes}
 
 \section{Continuous functional calculus}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. A is a bounded positive contraction. The calculus is on C([0,1]); this section makes no Borel or unbounded-calculus assertion.\end{standing}
@@ -4742,6 +5300,196 @@ The second and third parts of this proof start only from (SK.27). Thus strong co
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}spectral-\allowbreak{}calculus-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}426-\allowbreak{}426}
 \unituses{\ref{oa:two-resolvents-czero-calculus-convergence}, \ref{oa:czero-to-bounded-continuous-spectral-convergence}}\end{unitnotes}
+
+\section{Spectral radius and character spaces}
+\begin{standing}Algebras are associative and complex, with complex bilinear multiplication. Banach-algebra norms are complete and submultiplicative. The normalized unital convention at source104 is retained wherever a norm-one or isometry assertion is used: the algebra is nonzero and its identity has norm one. A is a normalized nonzero unital Banach algebra. The Neumann assertion assumes ||b||<1; the resolvent bound assumes |z|>||a||.\end{standing}
+\begin{lemma}[Geometric inversion, inversion continuity and resolvent derivative]\label{oa:ha-lca-normalized-geometric-inversion-resolvent}
+If \(\|b\|<1\), then
+\[
+(1-b)^{-1}=\sum_{k=0}^\infty b^k.
+\]
+The invertible elements form an open set and inversion is continuous there. For fixed \(a\in A\), its resolvent \(R(z)=(z1-a)^{-1}\) has continuous complex derivative \(R'(z)=-R(z)^2\) wherever it is defined. Moreover,
+\[
+|z|>\|a\|\quad\Longrightarrow\quad
+R(z)=\sum_{k=0}^\infty a^k z^{-k-1},\qquad
+\|R(z)\|\le\frac1{|z|-\|a\|}.
+\]
+\end{lemma}
+\begin{proof}
+Every series with summable norms converges in a Banach space: the norm of a difference of partial sums is bounded by the corresponding scalar tail. Multiplication of the partial geometric sum by \(1-b\), on either side, gives \(1-b^{N+1}\to1\). This proves the first assertion.
+
+If \(u\) is invertible and \(\|u^{-1}v\|<1\), then
+\(u+v=u(1+u^{-1}v)\) is invertible, and its inverse converges to \(u^{-1}\) as \(v\to0\), by the geometric tail bound. This proves openness and continuity. Factoring \(z1-a=z(1-a/z)\) proves the last display. Near a resolvent point \(z\),
+\[
+R(z+h)=(1+hR(z))^{-1}R(z)
+=R(z)-hR(z)^2+O(|h|^2).
+\]
+The geometric tail bounds the remainder in norm; continuity of inversion gives continuity of the displayed derivative. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}110-\allowbreak{}119}
+\unituses{\ref{oa:absolute-series-completeness-criterion}}\end{unitnotes}
+\begin{standing}A is an associative unital algebra, and u and v belong to A with uv=vu. The source states the criterion inside a Banach-algebra proof. The displayed algebraic argument uses neither a norm nor completeness; this broader ambient scope is explicitly identified rather than silently assumed.\end{standing}
+\begin{lemma}[A commuting factor of an invertible product is invertible]\label{oa:ha-lca-commuting-factors-invertible-product}
+has commuting factors. If commuting elements \(u,v\) have invertible product \(uv\), then \(u\) is invertible: both \(u\) and \(v\) commute with \((uv)^{-1}\), and \(v(uv)^{-1}\) is a two-sided inverse for \(u\). The commutation with the inverse follows by multiplying \(u(uv)=(uv)u\) on both sides by that inverse. It follows that \(z^n\in\sigma_A(a^n)\). Lemma 2.1 applied to \(a^n\) now gives \(|z|^n\le\|a^n\|\). Maximize over \(z\). Every root in (1) is at least \(r_A(a)\), while their upper limit is at most that number. They therefore converge to it, and their infimum is also that number. \(\square\)
+\end{lemma}
+\begin{proof}
+has commuting factors. If commuting elements \(u,v\) have invertible product \(uv\), then \(u\) is invertible: both \(u\) and \(v\) commute with \((uv)^{-1}\), and \(v(uv)^{-1}\) is a two-sided inverse for \(u\). The commutation with the inverse follows by multiplying \(u(uv)=(uv)u\) on both sides by that inverse. It follows that \(z^n\in\sigma_A(a^n)\). Lemma 2.1 applied to \(a^n\) now gives \(|z|^n\le\|a^n\|\). Maximize over \(z\). Every root in (1) is at least \(r_A(a)\), while their upper limit is at most that number. They therefore converge to it, and their infimum is also that number. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}164-\allowbreak{}164}\end{unitnotes}
+\begin{standing}Algebras are associative and complex, with complex bilinear multiplication. Banach-algebra norms are complete and submultiplicative. The normalized unital convention at source104 is retained wherever a norm-one or isometry assertion is used: the algebra is nonzero and its identity has norm one. A is a normalized nonzero unital Banach algebra and a belongs to A. Commutativity of A is not assumed.\end{standing}
+\begin{theorem}[Nonempty compact spectrum and the full power-root radius formula]\label{oa:ha-lca-normalized-nonempty-spectrum-radius}
+The spectrum of \(a\) is nonempty and compact. Its radius satisfies the full limit formula
+\begin{equation*}
+r_A(a):=\max_{z\in\sigma_A(a)}|z|
+=\lim_{n\to\infty}\|a^n\|^{1/n}
+=\inf_{n\ge1}\|a^n\|^{1/n}.
+\tag{1}
+\end{equation*}
+The algebra need not be commutative.
+\end{theorem}
+\begin{proof}
+Lemma 2.1 says the complement of the spectrum is open and contains \(\{|z|>\|a\|\}\). Thus the spectrum is closed and bounded, and Lemma 1.1 makes it compact.
+
+For \(r>\|a\|\), insert the uniformly convergent geometric resolvent series into Lemma 1.4. Its \(k\)-th integrated term is
+\[
+a^k r^{n-k}\frac1\tau\int_0^\tau e(t)^{n-k}\,dt.
+\]
+Only \(k=n\) survives, by Lemma 1.3. Therefore
+\begin{equation*}
+J_n(r)=a^n.
+\tag{2}
+\end{equation*}
+If the spectrum were empty, \(R\) would be defined on all of \(\mathbb C\). Lemma 1.4 would make \(J_0(r)=1\) for every \(r>0\). But continuity of \(R\) near zero would give
+\(\|J_0(r)\|\le r\sup_{0\le t\le\tau}\|R(re(t))\|\to0\),
+a contradiction. This proves nonemptiness and justifies the maximum defining \(r_A(a)\).
+
+For any fixed \(r>r_A(a)\), the whole annulus \(r_A(a)<|z|<\infty\) lies in the resolvent set. Lemma 1.4 extends (2) to this \(r\). Hence, with finite \(M_r=\sup_t\|R(re(t))\|\),
+\[
+\|a^n\|\le r^{n+1}M_r.
+\]
+Taking \(n\)-th roots gives \(\limsup_n\|a^n\|^{1/n}\le r\), and then at most \(r_A(a)\) by letting \(r\downarrow r_A(a)\). The elementary limit \(C^{1/n}\to1\) for \(C>0\) follows, for example, because \((1+\varepsilon)^n\ge1+n\varepsilon\to\infty\); apply this also to \(1/C\) when \(C<1\). Thus the argument includes \(r_A(a)=0\).
+
+For the reverse bound, let \(z\in\sigma_A(a)\). The factorization
+\[
+z^n1-a^n=(z1-a)\sum_{j=0}^{n-1}z^{n-1-j}a^j
+\]
+has commuting factors. If commuting elements \(u,v\) have invertible product \(uv\), then \(u\) is invertible: both \(u\) and \(v\) commute with \((uv)^{-1}\), and \(v(uv)^{-1}\) is a two-sided inverse for \(u\). The commutation with the inverse follows by multiplying \(u(uv)=(uv)u\) on both sides by that inverse. It follows that \(z^n\in\sigma_A(a^n)\). Lemma 2.1 applied to \(a^n\) now gives \(|z|^n\le\|a^n\|\). Maximize over \(z\). Every root in (1) is at least \(r_A(a)\), while their upper limit is at most that number. They therefore converge to it, and their infimum is also that number. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}132-\allowbreak{}138}
+\unituses{\ref{oa:coordinate-compactness-and-elementary-continuity}, \ref{oa:elementary-banach-riemann-calculus}, \ref{oa:exponential-quarter-period-and-orthogonality}, \ref{oa:ha-lca-radial-coefficient-identity}, \ref{oa:ha-lca-normalized-geometric-inversion-resolvent}, \ref{oa:ha-lca-commuting-factors-invertible-product}, \ref{oa:ha-lca-positive-constant-nth-root-limit}}\end{unitnotes}
+\begin{standing}Algebras are associative and complex, with complex bilinear multiplication. Banach-algebra norms are complete and submultiplicative. The normalized unital convention at source104 is retained wherever a norm-one or isometry assertion is used: the algebra is nonzero and its identity has norm one. Every nonzero element of A is invertible. A is complex, complete, nonzero, unital and normalized; commutativity is a conclusion, not an assumption.\end{standing}
+\begin{corollary}[Normalized complex Banach division algebras are the scalars]\label{oa:ha-lca-normalized-banach-division-algebras}
+A nonzero unital complex Banach algebra in which every nonzero element is invertible consists exactly of scalar multiples of its identity.
+\end{corollary}
+\begin{proof}
+For \(a\), choose \(z\in\sigma_A(a)\) by Theorem 2.2. The noninvertible element \(z1-a\) must be zero. Thus every \(a\) is a scalar multiple of \(1\), uniquely since \(1\ne0\). The identification with \(\mathbb C\) preserves sums, products and norm. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}167-\allowbreak{}167}
+\unituses{\ref{oa:ha-lca-normalized-nonempty-spectrum-radius}}\end{unitnotes}
+\begin{standing}Algebras are associative and complex, with complex bilinear multiplication. Banach-algebra norms are complete and submultiplicative. The normalized unital convention at source104 is retained wherever a norm-one or isometry assertion is used: the algebra is nonzero and its identity has norm one. I is a closed two-sided ideal of A. The quotient Banach-algebra assertion allows I=A and allows A to be nonunital. The quotient-identity norm-one clause assumes A is normalized unital and I is proper.\end{standing}
+\begin{lemma}[Closed-ideal quotient Banach algebras with normalized identity]\label{oa:ha-lca-closed-ideal-quotient-algebras}
+If \(I\) is a closed two-sided ideal in a Banach algebra \(A\), then \(A/I\), with
+\[
+\|a+I\|=\inf_{y\in I}\|a+y\|,
+\]
+is a Banach algebra. If \(A\) is unital and \(I\) proper, the quotient identity has norm one.
+\end{lemma}
+\begin{proof}
+The infimum is independent of representative. Homogeneity and the triangle inequality follow by choosing representatives within an arbitrary positive error of their infima. Norm zero means the representative lies in the closure of \(I\), hence in \(I\). Multiplication is well-defined because \(I\) is two-sided. Choosing separate nearly minimal representatives for two cosets proves submultiplicativity, on letting their errors tend to zero.
+
+For completeness, take a Cauchy sequence of cosets and a subsequence \(q_j\) with \(\|q_{j+1}-q_j\|<2^{-j-1}\). Choose a representative \(b_j\) of \(q_{j+1}-q_j\) with \(\|b_j\|<2^{-j}\). For a representative \(b_0\) of \(q_1\), the convergent series \(b_0+\sum_{j\ge1}b_j\) represents the limit of the subsequence. The quotient norm is at most the norm of each representative, so the coset convergence follows from the series tail estimate. The original Cauchy sequence has the same limit by its Cauchy property.
+
+The quotient identity has norm at most one. If it had norm less than one, there would be \(y\in I\) with \(\|1-y\|<1\). Lemma 2.1 would make \(y\) invertible, forcing \(1\in I\), a contradiction. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}174-\allowbreak{}178}
+\unituses{\ref{oa:ha-lca-normalized-geometric-inversion-resolvent}, \ref{oa:absolute-series-completeness-criterion}}\end{unitnotes}
+\begin{standing}Algebras are associative and complex, with complex bilinear multiplication. Banach-algebra norms are complete and submultiplicative. The normalized unital convention at source104 is retained wherever a norm-one or isometry assertion is used: the algebra is nonzero and its identity has norm one. A is commutative, normalized unital and nonzero. The starting ideal is proper.\end{standing}
+\begin{lemma}[Maximal ideals and scalar quotients of normalized commutative unital Banach algebras]\label{oa:ha-lca-maximal-ideals-scalar-quotients}
+In a commutative unital Banach algebra, each proper ideal is contained in a maximal proper ideal. Every maximal proper ideal \(M\) is closed, and \(A/M\) is canonically \(\mathbb C\).
+\end{lemma}
+\begin{proof}
+Order the proper ideals containing a fixed proper ideal by inclusion. The union of a chain is an ideal: any finite list of its elements lies in one member of the chain. The union is proper because none of its members contains \(1\). The maximal principle therefore supplies a maximal proper ideal.
+
+The closure of an ideal is an ideal, by continuity of addition and multiplication. The closure of a proper ideal is proper: otherwise some element of the ideal would be at distance less than one from \(1\), contrary to Lemma 2.1. Maximality now makes \(M\) closed. For \(a\notin M\), the ideal \(M+Aa\) is all of \(A\), so \(1=m+ba\) for some \(m\in M,b\in A\). Thus the nonzero coset of \(a\) is invertible in \(A/M\). Lemma 3.1 and Corollary 2.3 identify this quotient with the scalars. The identification is canonical because it sends the quotient identity to \(1\in\mathbb C\). \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}187-\allowbreak{}187}
+\unituses{\ref{oa:zorn-maximality-from-choice}, \ref{oa:ha-lca-normalized-geometric-inversion-resolvent}, \ref{oa:ha-lca-closed-ideal-quotient-algebras}, \ref{oa:ha-lca-normalized-banach-division-algebras}}\end{unitnotes}
+\begin{standing}Algebras are associative and complex, with complex bilinear multiplication. Banach-algebra norms are complete and submultiplicative. The normalized unital convention at source104 is retained wherever a norm-one or isometry assertion is used: the algebra is nonzero and its identity has norm one. A is commutative, normalized unital and nonzero. A character is a nonzero complex-linear multiplicative map; continuity is not assumed.\end{standing}
+\begin{theorem}[Characters, maximal ideals and spectral values in the normalized unital case]\label{oa:ha-lca-normalized-character-spectrum-bundle}
+A character is a nonzero complex-linear multiplicative map \(\chi:A\to\mathbb C\). On a commutative unital Banach algebra every character is continuous, has norm one, and sends \(1\) to \(1\). Moreover,
+\begin{equation*}
+\sigma_A(a)=\{\chi(a):\chi\text{ a character}\},\qquad
+r_A(a)=\sup_\chi|\chi(a)|.
+\tag{3}
+\end{equation*}
+The kernels of characters are exactly the maximal proper ideals, and each such ideal is the kernel of exactly one character.
+\end{theorem}
+\begin{proof}
+Choose \(b\) with \(\chi(b)\ne0\). From \(\chi(b)=\chi(1)\chi(b)\) we get \(\chi(1)=1\). An invertible element has nonzero character value, by applying \(\chi\) to its inverse identity. Therefore \(\chi(a)1-a\) is noninvertible and \(\chi(a)\in\sigma_A(a)\). Lemma 2.1 gives \(|\chi(a)|\le\|a\|\), proving continuity and norm at most one; evaluation at \(1\) gives equality.
+
+The kernel is maximal: if an ideal \(J\) strictly contains it, choose \(b\in J\) with \(\chi(b)\ne0\). Then \(b-\chi(b)1\) lies in the kernel and hence in \(J\), so subtraction and division by \(\chi(b)\) put \(1\) in \(J\). Thus \(J=A\). Conversely Lemma 3.2 constructs a character with kernel any given maximal ideal. If a character has kernel \(M\), the equality \(a+M=z1+M\) forces \(\chi(a)=z\); hence it is unique.
+
+If \(z\in\sigma_A(a)\), the ideal \(A(z1-a)\) is proper: containing \(1\) would give an inverse, using commutativity. Put it inside a maximal ideal, and apply its character. This gives \(z=\chi(a)\), proving the reverse inclusion in (3). Taking absolute values proves the radius statement. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}194-\allowbreak{}199}
+\unituses{\ref{oa:ha-lca-normalized-geometric-inversion-resolvent}, \ref{oa:ha-lca-normalized-nonempty-spectrum-radius}, \ref{oa:ha-lca-maximal-ideals-scalar-quotients}}\end{unitnotes}
+\begin{standing}A is any complex Banach algebra, including the zero algebra; commutativity is needed only for the character description of the spectrum and the displayed radius formula. The forced unitization uses the sum norm and has normalized identity (1,0), even when A itself is already unital. Every character of A is contractive without commutativity. The added-zero formula for an already unital A is algebraic and requires neither commutativity nor normalization of A's own identity. The two unrestricted clauses require the explicitly marked proof-scope supplement; the source's bare invocation of the commutative HA10 theorem is not enough for them.\end{standing}
+\begin{theorem}[Forced unitization, characters and nonunital spectral radius]\label{oa:ha-lca-forced-unitization-character-radius-bundle}
+For any complex Banach algebra \(A\), including the zero algebra, its unitization is
+\[
+A^+=\mathbb C\oplus A,\qquad
+(\lambda,a)(\mu,b)=(\lambda\mu,\lambda b+\mu a+ab),
+\qquad \|(\lambda,a)\|=|\lambda|+\|a\|.
+\]
+It is a unital Banach algebra, and \(a\mapsto(0,a)\) is an isometric algebra embedding. If \(A\) is commutative and \(\Delta(A)\) is its set of characters, then
+\begin{equation*}
+\sigma_{A^+}((0,a))=\{0\}\cup\{\chi(a):\chi\in\Delta(A)\},
+\qquad
+\lim_{n\to\infty}\|a^n\|^{1/n}
+=\sup\bigl(\{0\}\cup\{|\chi(a)|:\chi\in\Delta(A)\}\bigr).
+\tag{4}
+\end{equation*}
+All characters of \(A\) are contractive. For a unital \(A\), using this unitization merely adds zero to its ordinary spectrum and leaves its radius unchanged.
+\end{theorem}
+\begin{proof}
+Bilinearity is immediate. Expanding a triple product on either association gives scalar part \(\lambda\mu\nu\) and vector part
+\[
+\lambda\mu c+\lambda\nu b+\mu\nu a+\lambda bc+\mu ac+\nu ab+(ab)c,
+\]
+with \((ab)c=a(bc)\). This proves associativity, even when \(A\) is noncommutative. The identity is \((1,0)\), of norm one. The triangle inequality and submultiplicativity in \(A\) bound the norm of a product by \((|\lambda|+\|a\|)(|\mu|+\|b\|)\). A Cauchy sequence has Cauchy scalar and vector coordinates, so the norm is complete. The embedding and its norm assertion follow directly from the definition.
+
+Every \(\chi\in\Delta(A)\) extends to a character
+\(\chi^+(\lambda,a)=\lambda+\chi(a)\); direct expansion verifies multiplication. By Theorem 3.3 it is contractive, so \(|\chi(a)|\le\|a\|\). Every character of \(A^+\) restricts either to a character of \(A\), in which case it is this extension, or to zero, in which case it is \(\epsilon(\lambda,a)=\lambda\). Apply Theorems 3.3 and 2.2 in \(A^+\), and note \((0,a)^n=(0,a^n)\), to obtain (4). If \(A\) already has an identity, Theorem 3.3 identifies the nonzero-character values with its ordinary spectrum, proving the last assertion. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}208-\allowbreak{}222}
+\unituses{\ref{oa:ha-lca-normalized-character-spectrum-bundle}, \ref{oa:ha-lca-normalized-nonempty-spectrum-radius}, \ref{oa:banach-algebra-characters-are-contractive}, \ref{oa:algebraic-spectrum-identities}}\end{unitnotes}
+\begin{standing}A is a commutative complex Banach algebra and its character space has the topology of pointwise convergence on A. For the unital nonempty compactness clause, the lesson's normalized nonzero unital convention is retained. The general clause includes nonunital and zero algebras; the forced unitization and its scalar character are used. The norm on C0 of an empty character space is zero. Neither injectivity nor density of the Gelfand transform is claimed.\end{standing}
+\begin{theorem}[Character-space topology and the norm/radius of the Gelfand transform]\label{oa:ha-lca-character-topology-gelfand-radius-bundle}
+Give \(\Delta(A)\) the topology of pointwise convergence on \(A\).
+
+For a commutative unital Banach algebra it is a nonempty compact Hausdorff space. For a general commutative Banach algebra it is locally compact Hausdorff, and each function
+\[
+\widehat a:\Delta(A)\to\mathbb C,\qquad \widehat a(\chi)=\chi(a),
+\]
+belongs to \(C_0(\Delta(A))\). The Gelfand transform \(a\mapsto\widehat a\) is a contractive algebra homomorphism and
+\begin{equation*}
+\|\widehat a\|_\infty=r_{A^+}((0,a))
+=\lim_n\|a^n\|^{1/n}.
+\tag{5}
+\end{equation*}
+For the empty character space its uniform norm is zero. Injectivity or density of its range is not asserted for an arbitrary Banach algebra.
+\end{theorem}
+\begin{proof}
+In the unital case place the character space inside
+\(\prod_{a\in A}\{z\in\mathbb C:|z|\le\|a\|\}\).
+Each factor is compact by Lemma 1.1, so the product is compact Hausdorff by Lemma 4.1. The equations expressing additivity, complex homogeneity, multiplication and value one at \(1\) are closed conditions on the coordinates; subtraction and multiplication of finitely many complex coordinates are continuous. They specify exactly the characters. A closed subset of a compact space is compact, as proved in Lemma 1.1, and a subspace of a Hausdorff space is Hausdorff. Existence follows from Lemma 3.2 and Theorem 3.3.
+
+For general \(A\), Theorem 3.4 identifies \(\Delta(A)\) with \(\Delta(A^+)\setminus\{\epsilon\}\), where \(\epsilon(\lambda,a)=\lambda\). This is a homeomorphism: restriction is continuous coordinate by coordinate, and the inverse extension has coordinate values \(\lambda+\chi(a)\), also continuous. The point \(\epsilon\) is closed in the compact Hausdorff space, so its complement is open. An open subspace of a compact Hausdorff space is locally compact: for a point in the open subspace, separate it from each point of the closed compact complement, take a finite subcover of that complement, and intersect the corresponding neighbourhoods of the first point. The closure of this intersection avoids the complement and is compact. If the complement is empty, the whole compact space itself is a compact neighbourhood. This supplies the required local compactness in every case.
+
+The continuous coordinate function \(\widehat{(0,a)}\) on \(\Delta(A^+)\) vanishes at \(\epsilon\). Therefore for every \(\delta>0\), its closed level set \(\{|\widehat{(0,a)}|\ge\delta\}\) is compact and avoids \(\epsilon\). Restricted to \(\Delta(A)\), this is exactly the assertion that \(\widehat a\) vanishes at infinity. Linearity and multiplication are coordinatewise identities. Contractivity and (5) are Theorem 3.4. In the already unital case the added zero leaves the radius unchanged. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}spectrum.\allowbreak{}md:\allowbreak{}245-\allowbreak{}256}
+\unituses{\ref{oa:coordinate-compactness-and-elementary-continuity}, \ref{oa:ha-lca-compact-hausdorff-product-variant}, \ref{oa:ha-lca-maximal-ideals-scalar-quotients}, \ref{oa:ha-lca-normalized-character-spectrum-bundle}, \ref{oa:ha-lca-forced-unitization-character-radius-bundle}}\end{unitnotes}
 
 \section{Spectral radius and division algebras}
 \begin{standing}Algebras are complex and associative; commutativity, an identity and completeness are imposed only where stated. The zero algebra is unital with identity0. A general unital Banach algebra is not assumed to satisfy ||1||=1. g is scalar holomorphic with a continuous derivative on r1<|lambda|<r2, with0≤r1<r2≤infinity.\allowbreak{} For the value at0, g and its continuous derivative are defined on the whole disc.\end{standing}

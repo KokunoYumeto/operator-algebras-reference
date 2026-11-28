@@ -1,6 +1,6 @@
 # Operator-algebra reference — IN PROGRESS
 
-**Run:** `20261127T221311Z`. **Report generated:** 2026-11-28T04:26:59.918843+01:00.
+**Run:** `20261127T221311Z`. **Report generated:** 2026-11-28T05:46:24.678935+01:00.
 
 This is a measured working state, not a finished reference. **No part and no chapter has completed the requested organization-and-gap census. No unit is certified to the complete dependency-inclusive checking standard.** The mathematical work below is real statement/proof reading, duplicate comparison, dependency correction and explicitly typed local checks. It must not be confused with completion of the much larger assignment.
 
@@ -9,16 +9,16 @@ This is a measured working state, not a finished reference. **No part and no cha
 | Measure | Count |
 |---|---:|
 | Original statement records accounted for | 20,494 / 20,494 |
-| Original records individually reviewed in serialized batches | 1,143 |
-| Original records still unread | 19,351 |
-| Results recovered by reading beyond the sweep | 461 |
-| Total proposed reviewed rows, including aliases | 1,604 |
-| Distinct reviewed homes | 1,204 |
-| Duplicate occurrence rows linked to a home | 400 |
-| Total accountable unit rows, including unread shells | 20,955 |
-| Read-derived dependency/relation rows | 4,395 |
-| Imported candidates still awaiting proof review | 49,213 |
-| Unresolved edge rows retained with reasons | 6,575 |
+| Original records individually reviewed in serialized batches | 1,329 |
+| Original records still unread | 19,165 |
+| Results recovered by reading beyond the sweep | 583 |
+| Total proposed reviewed rows, including aliases | 1,912 |
+| Distinct reviewed homes | 1,498 |
+| Duplicate occurrence rows linked to a home | 414 |
+| Total accountable unit rows, including unread shells | 21,077 |
+| Read-derived dependency/relation rows | 5,491 |
+| Imported candidates still awaiting proof review | 48,841 |
+| Unresolved edge rows retained with reasons | 6,571 |
 | Rows meeting the complete requested proof-check standard | 0 |
 | Completed parts / completed chapters | 0 / 0 |
 | Chapters awaiting a complete standard-material gap census | 84 |
@@ -31,7 +31,7 @@ The core Banach, weak-topology, Hilbert-space and compact-spectral lessons were 
 
 The OA-MOD second-adjoint development, provisionally placed in modular theory, is actually Banach-space groundwork. Its norming prerequisite `NP1` belongs to the outer-conjugacy bounded-topology companion. Prior-lesson references in the weak and Hilbert lessons had been bound to same-numbered local statements; their proof roles identify the correct earlier theorem. Forward-looking “Where this leads” references were removed from proof dependencies. The Cauchy-cycle batch distinguishes the original theorem lineage from Dixon's later proof.
 
-The form-domain batch separates closability, closedness, Hilbert density and form-core density. It cuts the energy-completion kernel criterion, actual inverse-range identities, bounded factorization, and elementary adjoint inclusions into addressable units. Seven independent local derivations were saved before the corresponding printed proofs were opened. One lower-semicontinuity argument used a different route from the printed proof; both routes and their different prerequisites are recorded. No recursive certification is claimed.
+The form-domain batch separates closability, closedness, Hilbert density and form-core density. It cuts the energy-completion kernel criterion, actual inverse-range identities, bounded factorization, and elementary adjoint inclusions into addressable units. Timestamped independent local derivations were saved before the corresponding printed proofs were opened. One lower-semicontinuity argument used a different route from the printed proof; both routes and their different prerequisites are recorded. No recursive certification is claimed.
 
 The closed-form batch checks exact square-root and operator domains, nondense form representation, directed form limits, generalized resolvents and locally uniform imaginary powers. A dense intersection of form domains is insufficient: the nI example has finite-energy domain 0. The proofs avoid a countable-cofinal-subset assumption for nets. Injectivity for imaginary powers is distinguished from a positive spectral lower bound.
 
@@ -53,7 +53,25 @@ The analytic/Stone lesson and its exact companion occurrences are source-bound, 
 
 Finite Fourier analysis is organized through actual algebraic prerequisites: integer-ring monic division is separate from field polynomial division, and the prime-minor proof has exact alternant, Vandermonde and cyclotomic components. The 1998 Schweitzer problem and the 2003/2004 Tao paper separate the prime support inequality from the exact-support converse; Davenport's original first-page statement was verified, while the earlier Cauchy and Chebotarev original-work gates remain open. A later proof source is not treated as exclusive original priority.
 
-The dual-group lesson proves local compactness directly through equicontinuity and compact products, including arbitrary nets. The L1 spectrum lesson uses finite simple vector-valued approximations and compact-orbit estimates rather than a hidden dual-space representation assumption. Finite complex Radon products, continuous pushforwards and the measure-algebra construction have source-bound providers. The Gaussian and Fejer examples do not assume Fourier inversion, and circle Fejer uniform convergence is asserted for continuous functions only. Every such batch still has an open full dependency-inclusive proof audit and original-credit gate.
+The dual-group lesson proves local compactness directly through equicontinuity and compact products, including arbitrary nets. The L1 spectrum lesson uses finite simple vector-valued approximations and compact-orbit estimates rather than a hidden dual-space representation assumption. Finite complex Radon products, continuous pushforwards and the measure-algebra construction have source-bound providers. The remaining finite Radon representation records now have exact component comparisons. A mistaken provider binding for dual completeness was corrected from the compact-sets-are-closed lemma to the actual bounded-operator completeness theorem; both affected measure-completeness units and the historical correction receipt identify the change. The Gaussian and Fejer examples do not assume Fourier inversion, and circle Fejer uniform convergence is asserted for continuous functions only.
+
+The Bochner batch keeps arbitrary-LCA hypotheses and distinguishes pointwise continuous functions from measurable classes. The normalized open-neighbourhood indicators have their own exact approximate-identity component because their closed supports may meet the neighbourhood boundary. Herglotz representation uses the direct positive-density construction as its principal proof; the shorter Bochner proof remains an alternative. Uniform convergence on polynomial tests plus a fixed mass bound gives convergence on every continuous test for the entire approximating sequence. The compactness/subnet route is retained separately. The Pólya proof allows an infinite slope at zero, and the stretched-exponential exercise does not silently decide its untreated interval. Exact rational arithmetic verifies the separate three-point counterexample.
+
+Original-source comparisons qualify these lineages: Fejér1900 supports the uniform Cesàro-approximation component, Bochner1933 Satz19 has finite-dimensional Euclidean scope, and Cartan–Godement1947 supplies an early arbitrary-LCA proof source without settling earliest extension priority. Pólya1949 Theorem1 explicitly states the convexity criterion, but its own footnote identifies earlier1918 and1923 arguments. Both earlier positivity passages were read directly and retain their narrower scopes. Fremlin445N was read as a modern proof comparison and is not an original-priority credit.
+
+The lifting batch distinguishes lower densities from Boolean liftings, including the completeness and nonzero-measure hypotheses. Novikoff1931 was checked at its original countable-section projection and single-selector statements; full countable graph-enumeration priority is not inferred. Stone–Weierstrass applications preserve compact non-Hausdorff tensor/positive-functional scope. Peter–Weyl organization separates L2 density, separation and uniform density, preserves the conjugate left-action convention, and records the compact Hilbert-orbit integral expansion as authored after exposure. Lie-theoretic provider gates remain separate from the density proof. All these batches retain open full dependency-inclusive checking and exact-credit gates.
+
+## Positive type, inversion and further Part I checks
+
+The general Haar prerequisite batch now supplies a complete locally determined coset domain, measurable representatives and the precise finite or sigma-finite Radon product statements. A finite-measure Borel set may meet uncountably many zero-mass cosets; the proof handles their union as a single Borel null remainder. Compact inner regularity on every measurable set is kept distinct from global Borel outer regularity. Nonnegative modular-self-adjoint approximate identities are distinguished from ordinary inversion-even bumps. The general Hilbert and unitary-representation providers retain arbitrary topological-group scope, with exact Schur, cyclic decomposition and tensor-product results.
+
+The positive-type batch includes continuous kernel GNS, bounded integral GNS, automatic contractivity of algebraic L1 star representations and the dominated positive form in the commutant. The integral theorem starts from an L-infinity class and constructs its continuous representative before evaluating at the identity. The exact unitization provider is the forced-unitization algebra theorem; a mistaken character-extension binding was corrected. The norm-one positive-type stratum is not generally weak-star compact. Compactness is established for the closed unit ball, then a separate norm/convex-coefficient argument recovers the normalized boundary. The abstract normalization lemma was strengthened to the weaker hypothesis actually used in the proof. Open-subgroup indicators require no normality assumption. An exact quadratic-field computation checks the three-point interval-indicator obstruction.
+
+The Fourier inversion batch constructs dual Haar measure and proves pointwise inversion for B(G) intersect L1(G). A separate phase-regularization argument proves integrability of the Fourier transform of an arbitrary complex B1 function; it is not replaced by a decomposition whose positive summands might fail to be integrable. Invariant compactly supported integrals are represented through an open sigma-compact subgroup, then compared with an already constructed full Haar measure. Full product Haar measure is defined by compactly supported iterated integrals rather than an unjustified global product-sigma-algebra identification. Euclidean, compact/discrete, product and multiplicative-real constants were read explicitly. The negative Fourier sign is consistent with the earlier lesson’s separate positive Gelfand coordinate. All114 imported candidate edges across the two root batches have recorded dispositions.
+
+The original Gelfand–Raikov1943 paper supplies verified early group-GNS, irreducibility and bounded-functional statements. The exact pages and qualifications are recorded. A high-resolution reread confirmed that its printed approximate-identity argument equates inversion symmetry with modular self-adjointness; an authored affine-group calculation refutes that equality in the nonunimodular case. This does not refute the lesson’s representation theorem, which uses the correct modular-self-adjoint construction. The original difference inequality is explicitly credited to Krein, whose1940 article remains a precise priority gate. The institutional Bekka–de la Harpe–Valette download was recovered after the Rennes route failed: its repository cover says2008, while its actual title page says April12,2007. The read sections, exact version and2015 erratum are retained separately. Its integral-positive lemma is a referenced statement and exercise, not a complete proof supplied by that passage.
+
+The constructive approximation batch separates the closure/quotient theorem, Korovkin test functions and Bernstein moment and tail estimates. Its unbounded-input counterexample does not weaken the bounded pointwise theorem. The Besicovitch batch found a false unrestricted auxiliary packing bound: an exact rational configuration gives26 qualifying balls against the claimed25. The corrected component adds the small-parameter condition needed by the printed proof. The main covering, differentiation and density theorems are not refuted by that auxiliary omission. Compact Fourier analysis now separates trace-block convergence, central characters and finite-dimensional reconstruction; its Lp convergence statement requires an Lp input. Four local derivations preceded their particular printed proofs, with prior exposure to their prerequisites disclosed and no recursive certificate asserted.
 
 ## Execution recovery and preservation
 
@@ -64,18 +82,20 @@ Checkpoint01 was restored after execution returned in an empty workspace. Three 
 
 | Actual event type | Events |
 |---|---:|
-| targeted proof check | 972 |
-| refuted | 2 |
-| carried as background without fault found | 80 |
+| targeted proof check | 1,128 |
+| refuted | 3 |
+| carried as background without fault found | 87 |
+| computation or formal certificate | 2 |
 | independent re-proof | 7 |
 
 
 | Actual event type | Distinct statement ids |
 |---|---:|
-| carried as background without fault found | 80 |
+| carried as background without fault found | 87 |
+| computation or formal certificate | 2 |
 | independent re-proof | 7 |
-| refuted | 2 |
-| targeted proof check | 967 |
+| refuted | 3 |
+| targeted proof check | 1,120 |
 
 
 These categories overlap: one statement can have more than one event. A targeted check or an independent local re-proof is not a certificate that every prerequisite has recursively been proved. Definition-only and organizational reviews are preserved separately in `READING_EVENTS.tsv`; they are not relabelled as proof checks.
@@ -84,11 +104,12 @@ These categories overlap: one statement can have more than one event. A targeted
 
 | State in reviewed source | Rows |
 |---|---:|
-| complete | 1,440 |
-| not-applicable | 120 |
-| later-in-text | 3 |
-| provider-elsewhere | 38 |
-| statement-only | 3 |
+| complete | 1,721 |
+| not-applicable | 136 |
+| conditional | 2 |
+| provider-elsewhere | 45 |
+| later-in-text | 4 |
+| statement-only | 4 |
 
 
 `complete` describes the supplied local argument after reading, subject to the recorded prerequisites. It does not turn the proof-audit flag true. Original unread records have a null proof field, not an inferred complete state.
@@ -97,57 +118,57 @@ These categories overlap: one statement can have more than one event. A targeted
 
 | Reviewed kind | Rows |
 |---|---:|
-| construction | 14 |
-| corollary | 101 |
-| definition | 72 |
-| example | 139 |
-| exercise | 130 |
-| lemma | 435 |
+| construction | 16 |
+| corollary | 130 |
+| definition | 77 |
+| example | 165 |
+| exercise | 155 |
+| lemma | 569 |
 | other | 61 |
-| proposition | 263 |
+| proposition | 295 |
 | remark | 43 |
-| theorem | 346 |
+| theorem | 401 |
 
 | Inventory kind, including unread source kinds | Rows |
 |---|---:|
-| construction | 46 |
-| corollary | 1,007 |
-| definition | 417 |
-| example | 1,188 |
-| exercise | 4,963 |
-| lemma | 3,600 |
+| construction | 48 |
+| corollary | 1,016 |
+| definition | 421 |
+| example | 1,203 |
+| exercise | 4,961 |
+| lemma | 3,686 |
 | other | 3,196 |
-| proposition | 2,056 |
+| proposition | 2,062 |
 | remark | 252 |
-| theorem | 4,230 |
+| theorem | 4,232 |
 
 
 ## All skeleton chapters
 
 | Chapter | Title | Reviewed occurrences | Original sweep candidates still unread | Gap census |
 |---|---|---:|---:|---|
-| OA.1.01 | Banach spaces, duality and weak topologies | 183 | 0 | Pending |
-| OA.1.02 | Hilbert spaces, bounded operators, compact and trace-class operators | 126 | 72 | Pending |
-| OA.1.03 | Spectral theory of bounded and unbounded operators; closed forms | 218 | 54 | Pending |
-| OA.1.04 | Holomorphy in Banach spaces, one-parameter groups, generators, analytic vectors | 168 | 176 | Pending |
-| OA.1.05 | Measure, Borel structures, standard Borel spaces, measurable selection, lifting | 457 | 60 | Pending |
-| OA.1.06 | Locally compact groups: Haar measure, quotient measures, unitary representations | 111 | 215 | Pending |
-| OA.1.07 | Abelian harmonic analysis: duality, Plancherel, Bochner, Wiener, spectral synthesis | 99 | 457 | Pending |
-| OA.1.08 | Compact groups: Peter-Weyl and its consequences | 23 | 322 | Pending |
-| OA.1.09 | Convexity and integral representations (Choquet, barycentres) | 52 | 19 | Pending |
-| OA.2.01 | Banach algebras, spectrum, Gelfand theory, functional calculus | 13 | 70 | Pending |
+| OA.1.01 | Banach spaces, duality and weak topologies | 189 | 0 | Pending |
+| OA.1.02 | Hilbert spaces, bounded operators, compact and trace-class operators | 137 | 54 | Pending |
+| OA.1.03 | Spectral theory of bounded and unbounded operators; closed forms | 257 | 54 | Pending |
+| OA.1.04 | Holomorphy in Banach spaces, one-parameter groups, generators, analytic vectors | 170 | 176 | Pending |
+| OA.1.05 | Measure, Borel structures, standard Borel spaces, measurable selection, lifting | 532 | 46 | Pending |
+| OA.1.06 | Locally compact groups: Haar measure, quotient measures, unitary representations | 176 | 185 | Pending |
+| OA.1.07 | Abelian harmonic analysis: duality, Plancherel, Bochner, Wiener, spectral synthesis | 148 | 386 | Pending |
+| OA.1.08 | Compact groups: Peter-Weyl and its consequences | 75 | 299 | Pending |
+| OA.1.09 | Convexity and integral representations (Choquet, barycentres) | 61 | 19 | Pending |
+| OA.2.01 | Banach algebras, spectrum, Gelfand theory, functional calculus | 13 | 60 | Pending |
 | OA.2.02 | C*-algebras: order, approximate units, ideals, quotients, unitization | 40 | 177 | Pending |
 | OA.2.03 | States, GNS, representations, pure states, irreducibility | 15 | 213 | Pending |
 | OA.2.04 | Completely positive maps, Stinespring, Arveson extension | 0 | 98 | Pending |
 | OA.2.05 | Tensor products of C*-algebras, nuclearity, exactness | 2 | 58 | Pending |
 | OA.2.06 | Enveloping von Neumann algebra, biduals, Jordan structure, isometries | 0 | 186 | Pending |
 | OA.2.07 | Inductive limits, AF algebras and their classification | 0 | 94 | Pending |
-| OA.2.08 | Function algebras and approximation (Stone-Weierstrass) | 0 | 74 | Pending |
+| OA.2.08 | Function algebras and approximation (Stone-Weierstrass) | 0 | 64 | Pending |
 | OA.3.01 | Topologies on B(H), bicommutant theorem, Kaplansky density | 27 | 563 | Pending |
 | OA.3.02 | Preduals, normal functionals and normal maps, polar decomposition of functionals | 8 | 278 | Pending |
 | OA.3.03 | Projections, comparison, types I, II, III | 2 | 244 | Pending |
 | OA.3.04 | Traces, centre-valued trace, dimension functions | 0 | 1441 | Pending |
-| OA.3.05 | Abelian von Neumann algebras, multiplicity, direct integrals, central decomposition | 41 | 409 | Pending |
+| OA.3.05 | Abelian von Neumann algebras, multiplicity, direct integrals, central decomposition | 41 | 399 | Pending |
 | OA.3.06 | Tensor products of von Neumann algebras, commutation theorem | 0 | 84 | Pending |
 | OA.3.07 | Ultraproducts, central sequences, property Gamma | 0 | 115 | Pending |
 | OA.3.08 | Automorphisms, derivations, inner and outer | 0 | 533 | Pending |
@@ -218,62 +239,79 @@ The unread count in this table follows each original sweep placement only for wo
 
 | Credit basis | Reviewed rows |
 |---|---:|
-| unresolved-or-not-applicable | 1,478 |
+| unresolved-or-not-applicable | 1,774 |
+| literature | 105 |
 | lesson | 33 |
-| literature | 93 |
 
 | Recorded attribution state | Rows |
 |---|---:|
-| original-priority-unresolved | 397 |
-| navigation-bundle; component credits remain open | 27 |
+| not-explicitly-classified | 409 |
+| original-priority-unresolved | 481 |
 | unresolved | 336 |
 | partial | 47 |
-| original-work-cited | 12 |
-| unresolved-original-priority | 19 |
-| not-explicitly-classified | 337 |
-| unresolved-original-attribution | 51 |
-| original-work-and-exact-scope-open | 282 |
-| partial: Davenport statement verified; earlier Cauchy source open | 1 |
-| original-priority-open; verified-exposition-not-substituted | 31 |
-| original-work-identified | 5 |
 | exact-original-priority-open | 14 |
-| inherited-scope-qualified-from-reviewed-home | 18 |
-| not-applicable-definition-or-navigation | 6 |
-| verified-work; exact-priority-scope-stated | 2 |
-| primary-component-scope-verified | 4 |
-| scope-qualified provenance; exact priority unresolved | 2 |
-| qualified-classical-originals | 2 |
+| unresolved-original-attribution | 51 |
+| original-work-and-exact-scope-open | 397 |
+| inherited-scope-qualified-from-reviewed-home | 19 |
 | named-attribution; original-scope-open | 1 |
+| original-work-cited | 12 |
+| original-priority-open; verified-exposition-not-substituted | 31 |
+| original-precursor-scopes-read; full-modern-scope-priority-not-asserted | 2 |
 | not-applicable-section-container | 3 |
-| verified-original-work-with-scope-note | 1 |
-| general-theorem-original-work-cited; separable-precursor-locator-open | 2 |
+| Name-only lesson attribution retained as a candidate; verified original work/year/scope remain open. | 4 |
+| early full-group statement verified; printed-proof caveat and precise priority retained | 1 |
+| primary-component-scope-verified | 4 |
+| not-applicable-definition-or-navigation | 6 |
+| unresolved-original-priority | 19 |
+| No new original-priority claim; canonical credit-home links and exact-scope gates retained. | 17 |
+| verified-work; exact-priority-scope-stated | 2 |
+| scope-qualified explicit original-author statement verified; earlier effective proofs retained as historical antecedents | 1 |
+| navigation-bundle; component credits remain open | 27 |
 | qualified-classical-precursor | 2 |
-| scope-qualified; original scope of additional independent discoveries open | 1 |
+| scope-qualified provenance; exact priority unresolved | 2 |
+| general-theorem-original-work-cited; separable-precursor-locator-open | 2 |
 | named-theorem-original-work-and-scope-open | 1 |
+| early construction located inside proof; standalone original priority remains open | 1 |
+| verified-original-work-with-scope-note | 1 |
+| historical components verified; whole-bundle original priority remains open | 1 |
+| original-work-identified | 5 |
+| named-formula-attribution-preserved; original-paper-scope-unverified | 1 |
+| early explicit proof source verified; original priority not assigned | 1 |
+| qualified-classical-originals | 2 |
+| projection-and-single-uniformization-original-source-verified; broader-priority-open | 1 |
+| scope-qualified inherited verified primary attribution: continuous uniform Fejér component only | 1 |
+| early group proof verified; exclusive original priority remains open | 1 |
+| early group theorem and extremality identification verified; priority comparison remains open | 1 |
+| scope-qualified: original Fejér approximation component verified; other components remain separately attributable | 1 |
+| early representative and norm statements verified; exact domain and priority qualified | 1 |
+| scope-qualified Euclidean original verified; arbitrary-LCA original extension priority remains open | 1 |
+| scope-qualified; original scope of additional independent discoveries open | 1 |
+| partial: Davenport statement verified; earlier Cauchy source open | 1 |
 
 
-126 reviewed rows carry author/work/year entries, sometimes inherited from the reviewed home. These are scope-qualified, and some remain partial. They are not a count of fully settled original priority. Contemporary exposition and proof sources are distinguished from original-result credit. For example, Douglas's bounded factorization theorem, Halmos's acknowledged role in one equivalence, the 1934/1935 Friedrichs publication/correction, and the 1956 lecture versus 1958 collected-volume date of Choquet require different kinds of evidence. Exact source records, source-byte hashes and pages used are retained where a download succeeded. A failed fetch or metadata-only page never masquerades as a read paper.
+138 reviewed rows carry author/work/year entries, sometimes inherited from the reviewed home. These are scope-qualified, and some remain partial. They are not a count of fully settled original priority. Contemporary exposition and proof sources are distinguished from original-result credit. For example, Douglas's bounded factorization theorem, Halmos's acknowledged role in one equivalence, the 1934/1935 Friedrichs publication/correction, and the 1956 lecture versus 1958 collected-volume date of Choquet require different kinds of evidence. Exact source records, source-byte hashes and pages used are retained where a download succeeded. A failed fetch or metadata-only page never masquerades as a read paper.
 
 ## Dependencies
 
 | Evidence for reviewed rows | Edges |
 |---|---:|
-| model | 3,173 |
-| same-file-label | 926 |
-| link-label | 33 |
-| relative-label | 16 |
-| display-tag | 10 |
+| model | 4,151 |
+| same-file-label | 964 |
+| link-label | 39 |
+| relative-label | 27 |
+| display-tag | 38 |
 | explicit-id | 39 |
-| link-anchor | 17 |
-| title-label | 181 |
+| title-label | 192 |
+| title-only | 10 |
+| link-anchor | 31 |
 
 | Evidence carried on unread candidates | Edges |
 |---|---:|
 | link-only | 2,611 |
-| same-file-label | 26,249 |
-| link-label | 3,904 |
-| link-anchor | 12,232 |
-| title-label | 448 |
+| same-file-label | 25,983 |
+| link-label | 3,883 |
+| link-anchor | 12,148 |
+| title-label | 447 |
 | relative-label | 183 |
 | explicit-id | 3,151 |
 | inferred-binding | 434 |
@@ -287,7 +325,7 @@ The unread count in this table follows each original sweep placement only for wo
 | link-target-missing-or-not-a-unit | 510 |
 | lesson-not-identified | 64 |
 | Original unresolved candidate absent from the supplied residual table; not adjudicated in this run. | 3,183 |
-| label-not-in-file | 1,266 |
+| label-not-in-file | 1,262 |
 | fragment-not-mapped | 229 |
 | label-not-in-file (likely an external citation) | 208 |
 | Target key is absent from the attached statement snapshot; source resolution remains open. | 258 |
@@ -317,7 +355,7 @@ No whole-reference absence claim has yet been established. `GAPS.tsv` contains i
 
 ## Immediate continuation
 
-Continue Part I, using `audit/READING_COVERAGE.tsv` and `audit/OPEN_ROWS.tsv` to select unread statements. Finish the exposed exact component comparisons, including the remaining finite Radon representation records, the countable-section descriptive-set development and compact-group matrix coefficients. Continue through abelian harmonic analysis toward Bochner, inversion and duality, binding every newly encountered premise to its actual source. Complete original credits and the chapter-by-chapter standard-material census. Only then enter the ordered full-proof-check phase, deriving each step before reading its printed version and carrying the dependency obligations explicitly.
+Continue Part I, using `audit/READING_COVERAGE.tsv` and `audit/OPEN_ROWS.tsv` to select unread statements. Proceed from B1 inversion toward the general L1, Plancherel and duality results, and from compact Fourier blocks toward their remaining compact-Lie applications. Finish the unreviewed Haar/quotient and measure/convexity lessons, exact companion comparisons and historical scope questions recorded in each batch. Complete the chapter-by-chapter standard-material census. Only then enter the ordered full-proof-check phase, deriving each step before consulting its printed version in that phase and carrying the dependency obligations explicitly; prior organization-stage exposure must remain disclosed.
 
 All 20,494 original keys remain accountable, so continuation need not rerun the sweep or discard undecided material. Preserve source keys and existing labels; new cuts use fresh ordinals beyond the source's swept maximum. No OA tags have been minted.
 
@@ -327,4 +365,4 @@ Top-level tables are the assembled working state. `agents/` holds source-specifi
 
 
 
-Latest structural validation: **PASS**, 3,055 source cuts; mathematical completion is explicitly outside that check.
+Latest structural validation: **PASS**, 3,654 source cuts; mathematical completion is explicitly outside that check.

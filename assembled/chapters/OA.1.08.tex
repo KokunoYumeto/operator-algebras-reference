@@ -3,8 +3,278 @@
 \chaptermark{Compact groups}
 \label{oa:OA.1.08}
 \begin{chapterintro}
-The reviewed compact-group portion averages Hermitian forms in finite dimension and rank-one projections in arbitrary Hilbert spaces. Compact positive operators then yield finite-dimensional invariant subspaces, and orthogonal complements assemble them into Hilbert direct sums. Intertwiners determine isotypic components and Hilbert multiplicity spaces, with an explicit tensor evaluation description. The circle calculation gives its L2 Fourier basis and multiplicity one. General matrix-coefficient orthogonality and Peter–Weyl developments are still being organized; attribution, occurrence comparison and the chapter coverage census remain open.
+The reviewed compact-group portion averages forms and projections, constructs finite-dimensional invariant subspaces, and assembles arbitrary Hilbert direct sums. Matrix-coefficient orthogonality and Peter–Weyl approximation distinguish the left and right representation conventions. Continuous smoothing justifies point evaluation before L2 density gives separation and uniform density. Compact Fourier blocks, characters, product representations and the finite-dimensional reconstruction argument retain their exact topology and tensor hypotheses. Lp convergence requires an Lp input. Finite groups, circle groups and profinite examples illustrate the matrix blocks and finite-quotient conditions. Lie-theoretic provider gates, full companion comparison, original priority and the coverage census remain open.
 \end{chapterintro}
+
+\section{Central approximation}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{}\end{standing}
+\begin{lemma}[Compact groups have invariant symmetric identity-neighbourhood bases]\label{oa:compact-invariant-symmetric-neighbourhood-basis}
+Compactness makes conjugation-invariant identity neighborhoods a neighborhood basis. Indeed, given \(U\), joint continuity of \((a,x)\mapsto axa^{-1}\) gives, for each \(a\), neighborhoods \(V_a\) of \(a\) and \(W_a\) of \(e\) with \(bW_ab^{-1}\subset U\) for \(b\in V_a\). A finite subcover of the \(V_a\) gives \(W=\bigcap W_a\), and
+
+\begin{equation*}
+V=\bigcup_{b\in G}bWb^{-1}\subset U
+\tag{3.1}
+\end{equation*}
+
+is an open invariant identity neighborhood. Shrinking \(W\) symmetrically also makes \(V\) symmetric.
+\end{lemma}
+\begin{proof}
+Compactness makes conjugation-invariant identity neighborhoods a neighborhood basis. Indeed, given \(U\), joint continuity of \((a,x)\mapsto axa^{-1}\) gives, for each \(a\), neighborhoods \(V_a\) of \(a\) and \(W_a\) of \(e\) with \(bW_ab^{-1}\subset U\) for \(b\in V_a\). A finite subcover of the \(V_a\) gives \(W=\bigcap W_a\), and
+
+\begin{equation*}
+V=\bigcup_{b\in G}bWb^{-1}\subset U
+\tag{3.1}
+\end{equation*}
+
+is an open invariant identity neighborhood. Shrinking \(W\) symmetrically also makes \(V\) symmetric.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}255-\allowbreak{}262}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed. 1≤p<∞ and f∈Lp for norm convergence; f∈C(G) for uniform convergence. The net is directed by shrinking identity neighbourhoods.\end{standing}
+\begin{lemma}[Localized central symmetric approximate identities and Fourier multipliers]\label{oa:compact-central-localized-approximate-identities}
+Take a continuous nonnegative symmetric function of integral one supported in such a \(V\), as in the preceding lesson, and average it by (2.5). The resulting \(\mu_V\) is central, nonnegative, symmetric, has integral one, and is still supported in \(V\). The conjugates of its compact support form a compact subset of \(V\), so there is no support problem in this averaging.
+
+As \(V\) shrinks, \(f*\mu_V\to f\) uniformly for \(f\in C(G)\) and in \(L^p\) for \(1\leq p<\infty\). For example,
+
+\begin{equation*}
+\|f*\mu_V-f\|_p
+\leq\sup_{y\in V}\|R_{y^{-1}}f-f\|_p.
+\tag{3.2}
+\end{equation*}
+
+Use the equivalent convolution formula \((f*\mu_V)(x)=\int\mu_V(y)f(xy^{-1})\,dy\). Strong \(L^p\) continuity follows from continuous-function density and isometry of translations, just as for \(p=2\) in the preceding lesson. The uniform case follows directly from uniform continuity.
+
+The scalar Fourier multiplier \(a_\pi(\mu_V)\) tends to one for each fixed \(\pi\), because \(\pi(y)^*\) tends uniformly to \(I\) on shrinking identity neighborhoods. It has absolute value at most one. Its exact Plancherel normalization is
+
+\begin{equation*}
+\|\mu_V\|_2^2
+=\sum_\pi d_\pi^2|a_\pi(\mu_V)|^2.
+\tag{3.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Take a continuous nonnegative symmetric function of integral one supported in such a \(V\), as in the preceding lesson, and average it by (2.5). The resulting \(\mu_V\) is central, nonnegative, symmetric, has integral one, and is still supported in \(V\). The conjugates of its compact support form a compact subset of \(V\), so there is no support problem in this averaging.
+
+As \(V\) shrinks, \(f*\mu_V\to f\) uniformly for \(f\in C(G)\) and in \(L^p\) for \(1\leq p<\infty\). For example,
+
+\begin{equation*}
+\|f*\mu_V-f\|_p
+\leq\sup_{y\in V}\|R_{y^{-1}}f-f\|_p.
+\tag{3.2}
+\end{equation*}
+
+Use the equivalent convolution formula \((f*\mu_V)(x)=\int\mu_V(y)f(xy^{-1})\,dy\). Strong \(L^p\) continuity follows from continuous-function density and isometry of translations, just as for \(p=2\) in the preceding lesson. The uniform case follows directly from uniform continuity.
+
+The scalar Fourier multiplier \(a_\pi(\mu_V)\) tends to one for each fixed \(\pi\), because \(\pi(y)^*\) tends uniformly to \(I\) on shrinking identity neighborhoods. It has absolute value at most one. Its exact Plancherel normalization is
+
+\begin{equation*}
+\|\mu_V\|_2^2
+=\sum_\pi d_\pi^2|a_\pi(\mu_V)|^2.
+\tag{3.3}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}264-\allowbreak{}281}
+\unituses{\ref{oa:compact-invariant-symmetric-neighbourhood-basis}, \ref{oa:compact-continuous-conjugation-average}, \ref{oa:inversion-symmetric-approximate-identities}, \ref{oa:fixed-point-convolution-substitutions}, \ref{oa:finite-p-translation-continuity}, \ref{oa:compact-product-slices-uniform-continuity}, \ref{oa:compact-central-functions-scalar-fourier-blocks}, \ref{oa:compact-fourier-plancherel-trace-block-inversion}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed. f∈L¹ for the smoothing conclusion. The stronger Lp convergence conclusion additionally assumes f∈Lp.\end{standing}
+\begin{lemma}[Central smoothing gives absolute uniform Fourier summation]\label{oa:compact-central-smoothing-uniform-fourier-summation}
+For \(f\in L^1\), set \(\zeta_V=\mu_V*\mu_V\). Then \(f*\mu_V\in L^2\) by Young, so Theorem 1.5 gives an absolutely uniformly convergent trace-block series for \((f*\mu_V)*\mu_V=f*\zeta_V\). These \(\zeta_V\) are also nonnegative central functions of mass one, supported in \(V^2\); their supports shrink to \(e\). Thus they give uniform Fourier summation after smoothing, even for \(L^1\) input, and \(f*\zeta_V\to f\) in \(L^p\), \(p<\infty\), or uniformly for continuous input. For central input all the trace blocks are scalar multiples of characters. This proves character-span density in \(ZL^p(G)\), \(p<\infty\), as well.
+\end{lemma}
+\begin{proof}
+For \(f\in L^1\), set \(\zeta_V=\mu_V*\mu_V\). Then \(f*\mu_V\in L^2\) by Young, so Theorem 1.5 gives an absolutely uniformly convergent trace-block series for \((f*\mu_V)*\mu_V=f*\zeta_V\). These \(\zeta_V\) are also nonnegative central functions of mass one, supported in \(V^2\); their supports shrink to \(e\). Thus they give uniform Fourier summation after smoothing, even for \(L^1\) input, and \(f*\zeta_V\to f\) in \(L^p\), \(p<\infty\), or uniformly for continuous input. For central input all the trace blocks are scalar multiples of characters. This proves character-span density in \(ZL^p(G)\), \(p<\infty\), as well.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}284-\allowbreak{}284}
+\unituses{\ref{oa:compact-central-localized-approximate-identities}, \ref{oa:compact-lp-convolution-banach-algebras}, \ref{oa:compact-fourier-plancherel-trace-block-inversion}, \ref{oa:compact-central-functions-scalar-fourier-blocks}}\end{unitnotes}
+
+\section{Central convolution spectrum}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used.\end{standing}
+\begin{exercise}[Character convolution and its normalized idempotents]\label{oa:compact-character-convolution-dimension-factor}
+Prove (4.2), including its dimension factor.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The \((i,j)\) entry of \(\widehat{\chi_\pi}(\sigma)\) is the sum over the diagonal entries of \(\pi\) of their inner products with \(\sigma_{ji}\). Schur orthogonality makes it zero for \(\sigma\not\simeq\pi\), and \(\delta_{ij}/d_\pi\) for \(\sigma=\pi\). Thus the Fourier transform of \(\chi_\pi*\chi_\tau\) is zero at every class unless \(\pi=\tau\); in that case its only nonzero matrix is \(I/d_\pi^2\) at \(\pi\). This is exactly the transform of \(\chi_\pi/d_\pi\). Injectivity proves the identity. The factor is also forced by idempotence of \(d_\pi\chi_\pi\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}364-\allowbreak{}364}
+\unituses{\ref{oa:compact-schur-matrix-coefficient-orthogonality}, \ref{oa:compact-matrix-fourier-transform-laws}, \ref{oa:compact-l1-fourier-injectivity}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed.\end{standing}
+\begin{lemma}[Convolution by a character selects one trace block]\label{oa:compact-character-convolution-selects-fourier-block}
+For arbitrary \(f\in L^1\), trace and (1.1) also give the block identity
+
+\begin{equation*}
+d_\pi(f*\chi_\pi)(x)
+=d_\pi\operatorname{tr}\bigl(\widehat f(\pi)\pi(x)\bigr).
+\tag{2.7}
+\end{equation*}
+
+For central \(f\), this becomes
+
+\begin{equation*}
+d_\pi f*\chi_\pi
+=\left(\int_Gf\,\overline{\chi_\pi}\right)\chi_\pi.
+\tag{2.8}
+\end{equation*}
+
+The conjugate in the integral and the dimension in the denominator of (2.2) are both required.
+\end{lemma}
+\begin{proof}
+For arbitrary \(f\in L^1\), trace and (1.1) also give the block identity
+
+\begin{equation*}
+d_\pi(f*\chi_\pi)(x)
+=d_\pi\operatorname{tr}\bigl(\widehat f(\pi)\pi(x)\bigr).
+\tag{2.7}
+\end{equation*}
+
+For central \(f\), this becomes
+
+\begin{equation*}
+d_\pi f*\chi_\pi
+=\left(\int_Gf\,\overline{\chi_\pi}\right)\chi_\pi.
+\tag{2.8}
+\end{equation*}
+
+The conjugate in the integral and the dimension in the denominator of (2.2) are both required.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}194-\allowbreak{}210}
+\unituses{\ref{oa:compact-matrix-fourier-transform-laws}, \ref{oa:compact-central-functions-scalar-fourier-blocks}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed.\end{standing}
+\begin{theorem}[The spectrum of central L¹ convolution is the discrete compact-group dual]\label{oa:compact-central-l1-discrete-gelfand-spectrum}
+The Gelfand spectrum of the commutative convolution algebra \(ZL^1(G)\) is the discrete set \(\widehat G\), through the functionals \(a_\pi\) in (2.2).
+\end{theorem}
+\begin{proof}
+Each \(a_\pi\) is bounded by the \(L^1\) norm and multiplicative by (1.3), since its Fourier block is scalar. Orthogonality and injectivity give
+
+\begin{equation*}
+\chi_\pi*\chi_\sigma
+=\delta_{\pi\sigma}\frac{\chi_\pi}{d_\pi}.
+\tag{4.2}
+\end{equation*}
+
+Hence \(e_\pi=d_\pi\chi_\pi\) are pairwise orthogonal convolution idempotents. If a nonzero continuous multiplicative functional \(b\) vanished on all of them, character-span density in \(ZL^1\) would force \(b=0\). Thus \(b(e_\pi)\ne0\) for some \(\pi\), and idempotence forces \(b(e_\pi)=1\). Equation (2.8) says \(f*e_\pi=a_\pi(f)e_\pi\). Applying \(b\) gives \(b(f)=a_\pi(f)\) for every central \(f\). Orthogonality of the idempotents makes the index unique. Finally evaluation at \(e_\pi\) is continuous on the spectrum in its weak topology, and the condition \(|b(e_\pi)-1|<1/2\) isolates \(a_\pi\). Every point is open. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}239-\allowbreak{}239}
+\unituses{\ref{oa:compact-convolution-centres-equal-central-functions}, \ref{oa:compact-matrix-fourier-transform-laws}, \ref{oa:compact-central-functions-scalar-fourier-blocks}, \ref{oa:compact-character-convolution-dimension-factor}, \ref{oa:compact-central-l1-character-density}, \ref{oa:compact-character-convolution-selects-fourier-block}}\end{unitnotes}
+
+\section{Central functions and characters}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed.\end{standing}
+\begin{lemma}[Central L¹ classes are exactly those with scalar Fourier blocks]\label{oa:compact-central-functions-scalar-fourier-blocks}
+Call \(f\in L^p(G)\) \textbf{central} if \(f(a^{-1}(\,\cdot\,)a)=f\) as an \(L^p\) equivalence class for every \(a\in G\). For continuous functions this is precisely constancy on conjugacy classes. This definition specifies a norm-class identity for each \(a\); it does not choose simultaneous pointwise representatives of all \(L^p\) functions.
+
+\textbf{Lemma 2.1.} A function \(f\in L^1(G)\) is central if and only if
+
+\begin{equation*}
+\widehat f(\pi)=a_\pi(f)I,\qquad
+a_\pi(f)=\frac1{d_\pi}\int_G f(g)\overline{\chi_\pi(g)}\,dg
+\tag{2.2}
+\end{equation*}
+
+for every irreducible \(\pi\).
+\end{lemma}
+\begin{proof}
+Conjugating the variable in (1.1) makes its Fourier matrix conjugate by \(\pi(a)\). Invariance of \(f\) thus makes \(\widehat f(\pi)\) commute with every \(\pi(a)\). Schur's lemma makes it scalar; its trace determines that scalar as (2.2). Conversely, scalar matrices do not change under this conjugation. The Fourier transforms of \(f(a^{-1}(\,\cdot\,)a)\) and \(f\) agree, so injectivity on \(L^1\) makes their classes equal. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}143-\allowbreak{}153}
+\unituses{\ref{oa:compact-matrix-fourier-transform-laws}, \ref{oa:compact-unitary-schur-lemma}, \ref{oa:compact-l1-fourier-injectivity}, \ref{oa:compact-abelian-discrete-unimodular}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} For the mixed estimate f∈L¹ and h∈Lp. For the Banach-algebra assertion both inputs lie in the same Lp, or in C(G).\end{standing}
+\begin{lemma}[Convolution Banach algebras on compact probability groups]\label{oa:compact-lp-convolution-banach-algebras}
+Convolution makes \(L^p(G)\), \(1\leq p\leq\infty\), a Banach algebra: Young's inequality gives \(\|f*h\|_p\leq\|f\|_1\|h\|_p\leq\|f\|_p\|h\|_p\). The same estimate with the supremum norm applies to \(C(G)\); convolution of continuous functions is continuous. Associativity follows by Fubini on the absolutely integrable triple product.
+\end{lemma}
+\begin{proof}
+Convolution makes \(L^p(G)\), \(1\leq p\leq\infty\), a Banach algebra: Young's inequality gives \(\|f*h\|_p\leq\|f\|_1\|h\|_p\leq\|f\|_p\|h\|_p\). The same estimate with the supremum norm applies to \(C(G)\); convolution of continuous functions is continuous. Associativity follows by Fubini on the absolutely integrable triple product.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}157-\allowbreak{}157}
+\unituses{\ref{oa:left-l1-lp-convolution-estimate}, \ref{oa:radon-integrable-fubini}, \ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:bounded-function-completeness-and-c0-uniform-closure}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed. 1≤p≤∞; for C(G), centrality is pointwise conjugacy invariance.\end{standing}
+\begin{lemma}[Convolution centres are the conjugation-invariant classes]\label{oa:compact-convolution-centres-equal-central-functions}
+Its centre is exactly the central functions. A central Fourier matrix commutes with every Fourier matrix, so (1.3) and injectivity prove that a central function commutes with every convolution factor. Conversely, if \(f\) commutes with every factor in the algebra, test it against the matrix coefficients. At \(\pi\), their Fourier matrices are all matrix units divided by \(d_\pi\), by Schur orthogonality. Thus \(\widehat f(\pi)\) commutes with every matrix, hence is scalar. Lemma 2.1 proves centrality. This also works for \(p=\infty\), since all functions involved lie in \(L^1\) on our probability space.
+\end{lemma}
+\begin{proof}
+Its centre is exactly the central functions. A central Fourier matrix commutes with every Fourier matrix, so (1.3) and injectivity prove that a central function commutes with every convolution factor. Conversely, if \(f\) commutes with every factor in the algebra, test it against the matrix coefficients. At \(\pi\), their Fourier matrices are all matrix units divided by \(d_\pi\), by Schur orthogonality. Thus \(\widehat f(\pi)\) commutes with every matrix, hence is scalar. Lemma 2.1 proves centrality. This also works for \(p=\infty\), since all functions involved lie in \(L^1\) on our probability space.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}159-\allowbreak{}159}
+\unituses{\ref{oa:compact-lp-convolution-banach-algebras}, \ref{oa:compact-central-functions-scalar-fourier-blocks}, \ref{oa:compact-matrix-fourier-transform-laws}, \ref{oa:compact-l1-fourier-injectivity}, \ref{oa:compact-schur-matrix-coefficient-orthogonality}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed. f is continuous.\end{standing}
+\begin{lemma}[Conjugation averaging on C(G) and its coefficient formula]\label{oa:compact-continuous-conjugation-average}
+For the uniform claim, average a continuous function over conjugation:
+
+\begin{equation*}
+(\mathcal Cf)(g)=\int_Gf(a^{-1}ga)\,da.
+\tag{2.5}
+\end{equation*}
+
+This continuous central function satisfies \(\|\mathcal Cf\|_\infty\leq\|f\|_\infty\), and \(\mathcal Cf=f\) when \(f\) is central. Averaging the matrices \(\pi(a)^{-1}\pi(g)\pi(a)\) and applying Schur and trace gives
+
+\begin{equation*}
+\mathcal C\pi_{ij}=\frac{\delta_{ij}}{d_\pi}\chi_\pi.
+\tag{2.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+This continuous central function satisfies \(\|\mathcal Cf\|_\infty\leq\|f\|_\infty\), and \(\mathcal Cf=f\) when \(f\) is central. Averaging the matrices \(\pi(a)^{-1}\pi(g)\pi(a)\) and applying Schur and trace gives
+
+\begin{equation*}
+\mathcal C\pi_{ij}=\frac{\delta_{ij}}{d_\pi}\chi_\pi.
+\tag{2.6}
+\end{equation*}
+
+Uniformly approximate a central continuous \(f\) by a finite coefficient sum, using Peter--Weyl, and apply the contraction \(\mathcal C\). Equation (2.6) converts it into a finite character sum without increasing the error. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}178-\allowbreak{}189}
+\unituses{\ref{oa:compact-unitary-schur-lemma}, \ref{oa:compact-abelian-discrete-unimodular}, \ref{oa:finite-compact-parameter-and-partition-estimates}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed.\end{standing}
+\begin{theorem}[Characters form the central L² basis and uniformly approximate central continuous functions]\label{oa:compact-character-completeness-and-uniform-density}
+The irreducible characters are an orthonormal Hilbert basis of \(ZL^2(G)\), and their span is uniformly dense in \(ZC(G)\). For central \(f\in L^2\),
+
+\begin{equation*}
+f=\sum_\pi\langle f,\chi_\pi\rangle\chi_\pi,\qquad
+\|f\|_2^2=\sum_\pi|\langle f,\chi_\pi\rangle|^2.
+\tag{2.4}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Schur orthogonality gives \(\langle\chi_\pi,\chi_\sigma\rangle=\delta_{\pi\sigma}\). By Lemma 2.1, the block of a central \(f\) in (1.6) is
+
+\[
+d_\pi\operatorname{tr}\bigl(a_\pi(f)I\pi(g)\bigr)
+=\langle f,\chi_\pi\rangle\chi_\pi(g).
+\]
+
+Plancherel proves both identities in (2.4), so no central orthogonal remainder exists.
+
+For the uniform claim, average a continuous function over conjugation:
+
+\begin{equation*}
+(\mathcal Cf)(g)=\int_Gf(a^{-1}ga)\,da.
+\tag{2.5}
+\end{equation*}
+
+This continuous central function satisfies \(\|\mathcal Cf\|_\infty\leq\|f\|_\infty\), and \(\mathcal Cf=f\) when \(f\) is central. Averaging the matrices \(\pi(a)^{-1}\pi(g)\pi(a)\) and applying Schur and trace gives
+
+\begin{equation*}
+\mathcal C\pi_{ij}=\frac{\delta_{ij}}{d_\pi}\chi_\pi.
+\tag{2.6}
+\end{equation*}
+
+Uniformly approximate a central continuous \(f\) by a finite coefficient sum, using Peter--Weyl, and apply the contraction \(\mathcal C\). Equation (2.6) converts it into a finite character sum without increasing the error. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}161-\allowbreak{}167}
+\unituses{\ref{oa:compact-central-functions-scalar-fourier-blocks}, \ref{oa:compact-fourier-plancherel-trace-block-inversion}, \ref{oa:compact-coefficient-block-dimension-and-character-orthogonality}, \ref{oa:compact-continuous-conjugation-average}, \ref{oa:compact-peter-weyl-basis-separation-and-density}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed.\end{standing}
+\begin{lemma}[Conjugation averaging in L¹ and density of character sums]\label{oa:compact-central-l1-character-density}
+Character sums are dense in \(ZL^1(G)\) as well. To see this without a convergence prescription, approximate a central \(f\) in \(L^1\) by continuous functions \(q\). Translation continuity in \(L^1\) follows from this density and the translation isometries, by the same approximation argument used for \(L^2\) in lesson 2. Conjugation averaging \(\mathcal C\) is an \(L^1\) contraction by the integral triangle inequality and invariance of Haar measure; on \(L^1\) it is the vector integral of the strongly continuous conjugation orbit. It fixes central classes. Thus \(\mathcal Cq\) are continuous central approximants to \(f\). The uniform character density just proved approximates each of them in \(L^1\), since the measure has mass one. This proves the density used in the next spectral theorem independently of the localized approximate identities below.
+\end{lemma}
+\begin{proof}
+Character sums are dense in \(ZL^1(G)\) as well. To see this without a convergence prescription, approximate a central \(f\) in \(L^1\) by continuous functions \(q\). Translation continuity in \(L^1\) follows from this density and the translation isometries, by the same approximation argument used for \(L^2\) in lesson 2. Conjugation averaging \(\mathcal C\) is an \(L^1\) contraction by the integral triangle inequality and invariance of Haar measure; on \(L^1\) it is the vector integral of the strongly continuous conjugation orbit. It fixes central classes. Thus \(\mathcal Cq\) are continuous central approximants to \(f\). The uniform character density just proved approximates each of them in \(L^1\), since the measure has mass one. This proves the density used in the next spectral theorem independently of the localized approximate identities below.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}212-\allowbreak{}212}
+\unituses{\ref{oa:compact-continuous-conjugation-average}, \ref{oa:compact-character-completeness-and-uniform-density}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:finite-p-translation-continuity}, \ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:radon-integrable-fubini}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. Centrality in Lp means equality f(a⁻¹(·)a)=f of equivalence classes for each a separately. No common pointwise invariant representative is assumed. f is continuous and central; the displayed weighted scalar sum is finite.\end{standing}
+\begin{exercise}[A sufficient weighted character bound for uniform convergence]\label{oa:compact-uniform-character-expansion-sufficient-bound}
+If \(f\in ZC(G)\) and \(\sum_\pi d_\pi|\langle f,\chi_\pi\rangle|<\infty\), prove that its character expansion converges uniformly to \(f\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Every eigenvalue of a unitary \(\pi(g)\) has modulus one, so \(|\chi_\pi(g)|\leq d_\pi\). The hypothesis therefore bounds the sum of the supremum norms of the character terms. Finite partial sums converge uniformly to a continuous function \(u\). By (2.4), the same sums converge in \(L^2\) to \(f\); uniform convergence also implies \(L^2\) convergence to \(u\). Thus \(u=f\) almost everywhere. The full support of Haar measure makes equal continuous representatives equal everywhere. This proves the claim for arbitrary compact \(G\), with finite-subset sums if its dual is uncountable.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}388-\allowbreak{}388}
+\unituses{\ref{oa:compact-character-completeness-and-uniform-density}, \ref{oa:haar-positive-open-sets}, \ref{oa:bounded-function-completeness-and-c0-uniform-closure}}\end{unitnotes}
 
 \section{Characters and regular representations}
 \begin{standing}G is a compact Hausdorff topological group. Its Haar measure μ is normalized by μ(G)=1, is left and right invariant, and is positive on every nonempty open set. Representation spaces are complex Hilbert spaces with inner products linear in the first variable. A unitary representation is a homomorphism G→U(H) with every vector orbit continuous. No metrizability of G or separability of H is assumed. H=\{0\} is permitted, but an irreducible representation is nonzero and has no proper nonzero closed invariant subspace. Every representation called irreducible is nonzero. Intertwiners are bounded complex-linear maps; equivalence means a unitary intertwiner. For the first assertion G is abelian; T=R/(2πZ) uses angle θ. SO(2) is identified with T by plane rotation.\end{standing}
@@ -209,6 +479,103 @@ The nonzero invariant finite-dimensional subspace provided by Proposition 2.5 is
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}01.\allowbreak{}md:\allowbreak{}195-\allowbreak{}195}
 \unituses{\ref{oa:compact-group-finite-dimensional-subrepresentation}, \ref{oa:finite-dimensional-hilbert-compactness}}\end{unitnotes}
 
+\section{Compact fourier examples}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. G is finite; Haar measure is normalized counting measure.\end{standing}
+\begin{corollary}[The number of irreducibles equals the number of conjugacy classes]\label{oa:finite-group-irrep-number-conjugacy-class-number}
+For a finite group, no convergence issue remains. Class indicators form a basis of central functions, while Theorem 2.3 gives a basis of irreducible characters. Hence the number of irreducible classes equals the number of conjugacy classes. The identity \(|G|=\sum d_\pi^2\) was proved in the preceding lesson.
+\end{corollary}
+\begin{proof}
+For a finite group, no convergence issue remains. Class indicators form a basis of central functions, while Theorem 2.3 gives a basis of irreducible characters. Hence the number of irreducible classes equals the number of conjugacy classes. The identity \(|G|=\sum d_\pi^2\) was proved in the preceding lesson.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}216-\allowbreak{}216}
+\unituses{\ref{oa:compact-character-completeness-and-uniform-density}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. G=S₃, with class sizes1,3,2 and normalized counting measure.\end{standing}
+\begin{example}[Central S₃ filters, character coefficients and scalar responses]\label{oa:s3-central-filter-scalar-responses}
+In \(S_3\), normalize counting measure to give each element mass \(1/6\). Let \(p\) be \(2\) on the three transpositions and zero elsewhere. Thus \(\int p=1\): the operation \((p*f)(x)=\frac13\sum_{s\text{ transposition}}f(s^{-1}x)\) averages over one transposition step. The trivial, sign and standard characters have class values \((1,1,1),(1,-1,1),(2,0,-1)\) on identity, transpositions and three-cycles, respectively, as constructed in the preceding lesson. Hence
+\[
+p=\chi_{\mathrm{triv}}-\chi_{\mathrm{sgn}}.
+\]
+The two scalar representations respond by \(1\) and \(-1\), whereas the two-dimensional standard representation responds by zero. To check the last assertion directly, \(\frac13\sum_{s\text{ transposition}}\pi(s)\) commutes with the standard representation because the set of transpositions is a conjugacy class. Schur makes it scalar; its trace is the class character value zero, so the scalar is zero. A single averaging step erases that entire type, not just one coordinate in it. Two steps have scalar responses \(1,1,0\). The sign change records alternation between even and odd permutations.
+\end{example}
+\begin{proof}
+In \(S_3\), normalize counting measure to give each element mass \(1/6\). Let \(p\) be \(2\) on the three transpositions and zero elsewhere. Thus \(\int p=1\): the operation \((p*f)(x)=\frac13\sum_{s\text{ transposition}}f(s^{-1}x)\) averages over one transposition step. The trivial, sign and standard characters have class values \((1,1,1),(1,-1,1),(2,0,-1)\) on identity, transpositions and three-cycles, respectively, as constructed in the preceding lesson. Hence
+\[
+p=\chi_{\mathrm{triv}}-\chi_{\mathrm{sgn}}.
+\]
+The two scalar representations respond by \(1\) and \(-1\), whereas the two-dimensional standard representation responds by zero. To check the last assertion directly, \(\frac13\sum_{s\text{ transposition}}\pi(s)\) commutes with the standard representation because the set of transpositions is a conjugacy class. Schur makes it scalar; its trace is the class character value zero, so the scalar is zero. A single averaging step erases that entire type, not just one coordinate in it. Two steps have scalar responses \(1,1,0\). The sign change records alternation between even and odd permutations.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}36-\allowbreak{}40}
+\unituses{\ref{oa:compact-so2-s3-direct-orthogonality}, \ref{oa:compact-unitary-schur-lemma}, \ref{oa:compact-central-functions-scalar-fourier-blocks}, \ref{oa:compact-matrix-fourier-transform-laws}}\end{unitnotes}
+
+\section{Compact group reconstruction}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose an actual set of finite-dimensional Hilbert spaces containing all C\textasciicircum{}n and closed under finite sums, tensor products and duals, and index all continuous unitary G representations on them. A=(Aπ) is a family of unitary operators compatible with unitary equivalences, direct sums, tensor products and duals; the dual operator is inverse transpose. Give the families the topology of all scalar matrix coefficients.\end{standing}
+\begin{lemma}[Unitary sum-compatible families respect every intertwiner]\label{oa:compact-tensor-family-intertwiner-naturality}
+First note two consequences of compatibility. On the one-dimensional trivial representation, tensor compatibility gives \(A_1=A_1^2\); unitarity forces \(A_1=1\). Direct sums then give the identity on every trivial representation. Moreover the family respects every intertwiner \(T:V_\pi\to V_\sigma\), not only unitary equivalences. The graph of \(T\) and its orthogonal complement are invariant subspaces of \(V_\pi\oplus V_\sigma\). Choose unitary coordinates on them. The representations in those coordinates are among the indexed representations, and sum compatibility plus unitary-equivalence compatibility makes \(A_\pi\oplus A_\sigma\) preserve the graph. Thus
+\[
+A_\sigma T=TA_\pi.
+\]
+In particular \(A_\tau\) fixes every \(G\)-fixed vector in any representation \(\tau\). On a conjugate unitary representation, dual compatibility gives \(\overline{A_\pi}\), since inverse transpose equals complex conjugation for a unitary matrix.
+\end{lemma}
+\begin{proof}
+First note two consequences of compatibility. On the one-dimensional trivial representation, tensor compatibility gives \(A_1=A_1^2\); unitarity forces \(A_1=1\). Direct sums then give the identity on every trivial representation. Moreover the family respects every intertwiner \(T:V_\pi\to V_\sigma\), not only unitary equivalences. The graph of \(T\) and its orthogonal complement are invariant subspaces of \(V_\pi\oplus V_\sigma\). Choose unitary coordinates on them. The representations in those coordinates are among the indexed representations, and sum compatibility plus unitary-equivalence compatibility makes \(A_\pi\oplus A_\sigma\) preserve the graph. Thus
+\[
+A_\sigma T=TA_\pi.
+\]
+In particular \(A_\tau\) fixes every \(G\)-fixed vector in any representation \(\tau\). On a conjugate unitary representation, dual compatibility gives \(\overline{A_\pi}\), since inverse transpose equals complex conjugation for a unitary matrix.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}327-\allowbreak{}331}
+\unituses{\ref{oa:compact-unitary-reducing-subspaces}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose an actual set of finite-dimensional Hilbert spaces containing all C\textasciicircum{}n and closed under finite sums, tensor products and duals, and index all continuous unitary G representations on them. A=(Aπ) is a family of unitary operators compatible with unitary equivalences, direct sums, tensor products and duals; the dual operator is inverse transpose. Give the families the topology of all scalar matrix coefficients.\end{standing}
+\begin{theorem}[Reconstructing a compact group from its unitary sum, tensor and dual data]\label{oa:compact-tannaka-unitary-family-reconstruction}
+Choose a set of finite-dimensional Hilbert spaces containing every \(\mathbb C^n\) and closed under finite direct sums, tensor products and duals. Include all continuous unitary representations of \(G\) on those spaces; this makes the indexing collection an actual set. Let \(\Gamma\) consist of unitary families \(A=(A_\pi)_\pi\) compatible with unitary equivalences, direct sums, tensor products and duals. On the dual space the operator is \(A_\pi^{-t}\), the inverse transpose. Use pointwise multiplication and the topology determined by all scalar coefficients of \(A_\pi\).
+
+\textbf{Theorem 7.1 (compact Tannaka duality).} The group \(\Gamma\) is compact, and
+
+\[
+G\longrightarrow\{A\},\qquad g\longmapsto(\pi(g))_\pi
+\]
+
+is an isomorphism of topological groups.
+\end{theorem}
+\begin{proof}
+The families form a closed subset of the compact product \(\prod_\pi U(V_\pi)\): each compatibility condition is a closed matrix equality, including the continuous inverse-transpose condition. Products and inverses preserve all conditions, so this is a compact Hausdorff topological group. Evaluation at \(g\in G\) gives a continuous homomorphism. Matrix coefficients separate points by lesson two, hence this homomorphism is injective.
+
+First note two consequences of compatibility. On the one-dimensional trivial representation, tensor compatibility gives \(A_1=A_1^2\); unitarity forces \(A_1=1\). Direct sums then give the identity on every trivial representation. Moreover the family respects every intertwiner \(T:V_\pi\to V_\sigma\), not only unitary equivalences. The graph of \(T\) and its orthogonal complement are invariant subspaces of \(V_\pi\oplus V_\sigma\). Choose unitary coordinates on them. The representations in those coordinates are among the indexed representations, and sum compatibility plus unitary-equivalence compatibility makes \(A_\pi\oplus A_\sigma\) preserve the graph. Thus
+\[
+A_\sigma T=TA_\pi.
+\]
+In particular \(A_\tau\) fixes every \(G\)-fixed vector in any representation \(\tau\). On a conjugate unitary representation, dual compatibility gives \(\overline{A_\pi}\), since inverse transpose equals complex conjugation for a unitary matrix.
+
+Fix one finite-dimensional representation \(\pi\), and put \(H=\pi(G)\), a closed subgroup of \(U(V_\pi)\). We show \(A_\pi\in H\). Suppose otherwise. The function
+\[
+f(u)=\operatorname{dist}(u,H)
+\]
+for the Hilbert--Schmidt matrix distance is continuous and right-\(H\)-invariant, with \(f(1)=0\) and \(f(A_\pi)=d>0\). Polynomials in the matrix entries of \(u\) and their conjugates are uniformly dense in \(C(U(V_\pi))\): they contain constants, are closed under conjugation and separate matrices, so the complex Stone--Weierstrass theorem applies. Choose such a polynomial \(p\) with \(\|p-f\|_\infty<d/3\), and average on the right:
+\[
+q(u)=\int_H p(uh)\,dh.
+\]
+Then \(\|q-f\|_\infty<d/3\).
+
+Each monomial of \(p\) is a matrix coefficient of a tensor representation
+\[
+r(u)=u^{\otimes a}\otimes\overline u^{\otimes b}.
+\]
+Averaging a coefficient \(\phi(r(u)v)\) replaces \(v\) by
+\(v_H=\int_H r(h)v\,dh\), an \(H\)-fixed vector. Pull \(r\) back through \(\pi\); it becomes a tensor-and-dual representation \(\tau\) of \(G\). Tensor compatibility gives \(A_\tau=r(A_\pi)\), and the preceding intertwiner argument gives \(r(A_\pi)v_H=v_H\). Consequently each averaged coefficient has the same value at \(A_\pi\) and at \(1\), so
+\[
+q(A_\pi)=q(1).
+\]
+This contradicts \(f(A_\pi)-f(1)=d\) and the approximation error smaller than \(2d/3\). Thus \(A_\pi\in\pi(G)\).
+
+Apply this argument to the direct sum of any finite collection of representations. It produces one \(g\in G\) with all their matrices equal to the prescribed \(A_\pi\)'s simultaneously. The closed sets
+\[
+\{g\in G:\pi(g)=A_\pi\}
+\]
+therefore have the finite intersection property. Compactness of \(G\) supplies a point in their intersection over all \(\pi\). This proves surjectivity without a countability assumption. A continuous bijection from compact \(G\) to Hausdorff \(\Gamma\) is a homeomorphism, proving the theorem. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}315-\allowbreak{}323}
+\unituses{\ref{oa:compact-tensor-family-intertwiner-naturality}, \ref{oa:tychonoff-product-compactness}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:compact-representative-functions-selfadjoint-algebra}, \ref{oa:compact-continuous-hilbert-orbit-norm-integral}, \ref{oa:haar-invariance-through-integration-and-inversion}, \ref{oa:polish-compact-hausdorff-injection-homeomorphism}}\end{unitnotes}
+
 \section{Compact representation exercises}
 \begin{standing}G is a compact Hausdorff topological group. Its Haar measure μ is normalized by μ(G)=1, is left and right invariant, and is positive on every nonempty open set. Representation spaces are complex Hilbert spaces with inner products linear in the first variable. A unitary representation is a homomorphism G→U(H) with every vector orbit continuous. No metrizability of G or separability of H is assumed. H=\{0\} is permitted, but an irreducible representation is nonzero and has no proper nonzero closed invariant subspace. V=C\textasciicircum{}n, n≥0; the representation is continuous but initially need not be unitary.\end{standing}
 \begin{exercise}[Circle diagonalization and the nonperiodic shear]\label{oa:compact-circle-simultaneous-diagonalization}
@@ -285,6 +652,196 @@ For an infinite-multiplicity example take \(H=\ell^2(\mathbb N)\) and \(\pi(e^{i
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}01.\allowbreak{}md:\allowbreak{}428-\allowbreak{}428}
 \unituses{\ref{oa:compact-canonical-isotypic-components}, \ref{oa:compact-hilbert-multiplicity-space}, \ref{oa:compact-irreducibles-are-finite-dimensional}, \ref{oa:compact-direct-sum-strong-continuity}}\end{unitnotes}
+
+\section{Compact vector integration}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. ψ is continuous, v is an arbitrary vector, and H may be nonseparable.\end{standing}
+\begin{lemma}[Norm integrals of continuous compact-group Hilbert orbits]\label{oa:compact-continuous-hilbert-orbit-norm-integral}
+The Hilbert-space integral exists: the continuous orbit map has compact image, whose closed linear span is separable. This does not assume that the entire Hilbert space is separable. The limit is a net limit.
+\end{lemma}
+\begin{proof}
+The Hilbert-space integral exists: the continuous orbit map has compact image, whose closed linear span is separable. This does not assume that the entire Hilbert space is separable. The limit is a net limit.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}113-\allowbreak{}113}
+\unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:metric-compactness-completeness-total-boundedness}}\end{unitnotes}
+
+\section{Convolution and compact operators}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. ψ is a complex continuous function on G.\end{standing}
+\begin{lemma}[Continuous convolution kernels give compact operators]\label{oa:compact-continuous-convolution-is-compact}
+\(K_\psi\) is compact. If \(\psi(g^{-1})=\overline{\psi(g)}\), it is self-adjoint.
+\end{lemma}
+\begin{proof}
+Finite sums \(\sum_\nu a_\nu(x)b_\nu(y)\) with continuous factors form a unital, conjugation-closed algebra separating points of \(G\times G\). Stone--Weierstrass therefore approximates \(\psi(xy^{-1})\) uniformly by these kernels. Their operators have range in the finite-dimensional span of their \(a_\nu\). A uniform kernel error \(\delta\) gives operator-norm error at most \(\delta\), because the measure has total mass one. Thus \(K_\psi\) is a norm limit of finite-rank operators. The identity \(\psi(xy^{-1})=\overline{\psi(yx^{-1})}\), together with Fubini's theorem, proves self-adjointness. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}205-\allowbreak{}205}
+\unituses{\ref{oa:complex-c0-stone-weierstrass}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:radon-finite-set-fubini}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. ψ∈C(G), ψ(g⁻¹)=overline(ψ(g)), and λ is a nonzero eigenvalue.\end{standing}
+\begin{lemma}[Nonzero eigenspaces of self-adjoint convolution consist of coefficients]\label{oa:compact-convolution-eigenspaces-are-coefficient-spaces}
+Every nonzero eigenspace of a self-adjoint \(K_\psi\) lies in \(E\).
+\end{lemma}
+\begin{proof}
+For \(\lambda\ne0\), let \(N=\ker(K_\psi-\lambda I)\). The compact spectral theorem makes \(N\) finite-dimensional; (3.2) makes it invariant under \(R\). The restriction \(\tau\) of \(R\) is a continuous unitary representation. Every element of \(N\) has a continuous representative since \(f=\lambda^{-1}K_\psi f\). Such a representative is unique: a nonempty open set has positive Haar measure, because its translates cover \(G\) and a finite subcover would otherwise force \(\mu(G)=0\). A continuous function zero almost everywhere is therefore zero everywhere.
+
+Evaluation at \(e\) consequently defines a linear functional \(\ell:N\to\mathbb C\), continuous by finite dimension. For every \(g\),
+
+\begin{equation*}
+f(g)=\ell(R_gf)=\ell(\tau(g)f).
+\tag{3.5}
+\end{equation*}
+
+Finite-dimensional Riesz representation makes this a matrix coefficient of \(\tau\). Its irreducible decomposition, proved in the preceding lesson, puts this coefficient in \(E\). ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}209-\allowbreak{}209}
+\unituses{\ref{oa:compact-continuous-convolution-is-compact}, \ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:compact-convolution-continuous-smoothing}, \ref{oa:compact-continuous-finite-orbit-evaluation}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. The product measure is the full Borel Radon product of the two Haar probabilities. The Hilbert–Schmidt norm is the supremum over finite orthonormal families.\end{standing}
+\begin{lemma}[Square-integrable kernels on a compact Haar space give Hilbert–Schmidt operators]\label{oa:compact-haar-l2-kernel-hilbert-schmidt-isometry}
+Define the squared Hilbert--Schmidt norm of \(A\) as the supremum of \(\sum_{j=1}^m\|Ae_j\|^2\) over finite orthonormal families. For a finite product kernel, orthonormalize the span of the conjugates of its input factors to write
+
+\[
+k(x,y)=\sum_{j=1}^m a_j(x)\overline{e_j(y)},\qquad
+A_kf=\sum_j\langle f,e_j\rangle a_j.
+\]
+
+Finite-dimensional Parseval and integration give
+
+\begin{equation*}
+\|A_k\|_{\mathrm{HS}}^2
+=\sum_j\|a_j\|_2^2
+=\int_{G\times G}|k(x,y)|^2\,dx\,dy.
+\tag{7.2}
+\end{equation*}
+
+For the first equality, \(A_k\) vanishes on the orthogonal complement of the input span. Any finite orthonormal family gives a sum bounded by the trace of the positive matrix \(A_k^*A_k\) on this span, while the displayed input basis attains it.
+
+Hilbert--Schmidt operators are complete in this norm. Indeed, \(\|A\|\leq\|A\|_{\mathrm{HS}}\) gives an operator-norm limit for a Cauchy sequence; passing to the limit on each finite orthonormal family retains its Cauchy bound in Hilbert--Schmidt norm. Finite product kernels are dense in \(L^2(G\times G)\), by Stone--Weierstrass on continuous functions and regularity of product Haar measure. Thus the isometry (7.2) extends to all square-integrable kernels. The extension is compact, being an operator-norm limit of finite-rank operators.
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} Define the squared Hilbert--Schmidt norm of \(A\) as the supremum of \(\sum_{j=1}^m\|Ae_j\|^2\) over finite orthonormal families. For a finite product kernel, orthonormalize the span of the conjugates of its input factors to write
+
+\[
+k(x,y)=\sum_{j=1}^m a_j(x)\overline{e_j(y)},\qquad
+A_kf=\sum_j\langle f,e_j\rangle a_j.
+\]
+
+Finite-dimensional Parseval and integration give
+
+\begin{equation*}
+\|A_k\|_{\mathrm{HS}}^2
+=\sum_j\|a_j\|_2^2
+=\int_{G\times G}|k(x,y)|^2\,dx\,dy.
+\tag{7.2}
+\end{equation*}
+
+For the first equality, \(A_k\) vanishes on the orthogonal complement of the input span. Any finite orthonormal family gives a sum bounded by the trace of the positive matrix \(A_k^*A_k\) on this span, while the displayed input basis attains it.
+
+Hilbert--Schmidt operators are complete in this norm. Indeed, \(\|A\|\leq\|A\|_{\mathrm{HS}}\) gives an operator-norm limit for a Cauchy sequence; passing to the limit on each finite orthonormal family retains its Cauchy bound in Hilbert--Schmidt norm. Finite product kernels are dense in \(L^2(G\times G)\), by Stone--Weierstrass on continuous functions and regularity of product Haar measure. Thus the isometry (7.2) extends to all square-integrable kernels. The extension is compact, being an operator-norm limit of finite-rank operators.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}321-\allowbreak{}339}
+\unituses{\ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:bounded-operator-space-completeness}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:radon-finite-set-fubini}, \ref{oa:compact-operators-and-finite-rank-approximation}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Hilbert–Schmidt norm is defined by the supremum over finite orthonormal families, so no countable basis is assumed. Product integration uses the Radon product on the full Borel product space.\end{standing}
+\begin{exercise}[L² convolution has Hilbert–Schmidt norm equal to its kernel function norm]\label{oa:compact-l2-convolution-hilbert-schmidt-norm}
+For \(\psi\in L^2(G)\), prove that convolution is Hilbert--Schmidt with
+
+\begin{equation*}
+\|K_\psi\|_{\mathrm{HS}}=\|\psi\|_2.
+\tag{7.1}
+\end{equation*}
+
+Do not assume separability.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Define the squared Hilbert--Schmidt norm of \(A\) as the supremum of \(\sum_{j=1}^m\|Ae_j\|^2\) over finite orthonormal families. For a finite product kernel, orthonormalize the span of the conjugates of its input factors to write
+
+\[
+k(x,y)=\sum_{j=1}^m a_j(x)\overline{e_j(y)},\qquad
+A_kf=\sum_j\langle f,e_j\rangle a_j.
+\]
+
+Finite-dimensional Parseval and integration give
+
+\begin{equation*}
+\|A_k\|_{\mathrm{HS}}^2
+=\sum_j\|a_j\|_2^2
+=\int_{G\times G}|k(x,y)|^2\,dx\,dy.
+\tag{7.2}
+\end{equation*}
+
+For the first equality, \(A_k\) vanishes on the orthogonal complement of the input span. Any finite orthonormal family gives a sum bounded by the trace of the positive matrix \(A_k^*A_k\) on this span, while the displayed input basis attains it.
+
+Hilbert--Schmidt operators are complete in this norm. Indeed, \(\|A\|\leq\|A\|_{\mathrm{HS}}\) gives an operator-norm limit for a Cauchy sequence; passing to the limit on each finite orthonormal family retains its Cauchy bound in Hilbert--Schmidt norm. Finite product kernels are dense in \(L^2(G\times G)\), by Stone--Weierstrass on continuous functions and regularity of product Haar measure. Thus the isometry (7.2) extends to all square-integrable kernels. The extension is compact, being an operator-norm limit of finite-rank operators.
+
+For continuous \(\psi\), invariance of Haar measure gives
+
+\[
+\int_{G\times G}|\psi(xy^{-1})|^2\,dx\,dy
+=\int_G|\psi(z)|^2\,dz.
+\]
+
+Approximate arbitrary \(\psi\in L^2(G)\) by continuous functions. Applying this identity to differences constructs \(\psi(xy^{-1})\) as an \(L^2\) kernel, independently of the approximation. Its integral operator is convolution by \(\psi\), interpreted almost everywhere. Equation (7.2) proves (7.1), without a sum over an uncountable basis.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}312-\allowbreak{}319}
+\unituses{\ref{oa:compact-haar-l2-kernel-hilbert-schmidt-isometry}, \ref{oa:haar-inversion-all-borel}, \ref{oa:compact-abelian-discrete-unimodular}, \ref{oa:radon-finite-set-fubini}, \ref{oa:radon-lp-compact-function-density}}\end{unitnotes}
+
+\section{Finite matrix models and profinite groups}
+\begin{standing}G is a finite-dimensional real Lie group, with its Hausdorff second-countable smooth-manifold convention. Zero dimension and disconnected groups are allowed.\end{standing}
+\begin{lemma}[Finite-dimensional real Lie groups have no small subgroups]\label{oa:lie-groups-have-no-small-subgroups}
+Every finite-dimensional real Lie group has no small subgroups.
+\end{lemma}
+\begin{proof}
+In positive dimension, choose a norm on its Lie algebra and \(r>0\) so that \(\exp\) is injective on \(B_r\) and is a homeomorphism there onto an identity neighborhood. Set \(U=\exp(B_{r/3})\). If a subgroup inside \(U\) contained \(h=\exp X\ne e\), choose the least positive \(n\) with \(n\|X\|\geq r/3\). Then
+
+\[
+r/3\leq n\|X\|<2r/3<r,\qquad h^n=\exp(nX).
+\]
+
+Because \(h^n\in U\), it also equals \(\exp Y\) for \(\|Y\|<r/3\), contradicting injectivity on \(B_r\). In dimension zero, \(\{e\}\) is itself open. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}228-\allowbreak{}228}
+\unituses{\texttt{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions\textasciitilde{}DG-\allowbreak{}FND\textasciitilde{}src\textasciitilde{}local-\allowbreak{}tools-\allowbreak{}for-\allowbreak{}bundles-\allowbreak{}and-\allowbreak{}transport\#\allowbreak{}14}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. For the more general implication there is an identity neighborhood containing no nontrivial subgroup. The Lie conclusion means a Lie-group structure compatible with the given topology.\end{standing}
+\begin{theorem}[Faithful finite-dimensional models of compact groups]\label{oa:compact-nss-faithful-finite-matrix-model}
+A compact Hausdorff group is a finite-dimensional real Lie group if and only if it admits a faithful continuous finite-dimensional representation. Every compact group with no small subgroups has such a representation, which can be chosen unitary.
+\end{theorem}
+\begin{proof}
+Choose \(U\) containing no nontrivial subgroup. For each \(x\notin U\), point separation gives an irreducible \(\pi_x\) with \(\pi_x(x)\ne I\). The open complements of these kernels cover the compact set \(G\setminus U\). A finite subcover gives \(\pi_1,\ldots,\pi_m\), and
+
+\begin{equation*}
+\rho=\pi_1\oplus\cdots\oplus\pi_m,\qquad
+\ker\rho=\bigcap_{\nu=1}^m\ker\pi_\nu\subset U.
+\tag{5.3}
+\end{equation*}
+
+That kernel is a subgroup and hence trivial. If \(G\setminus U\) is empty, \(G\) is trivial and its one-dimensional trivial representation is faithful.
+
+Lemma 5.1 proves that a compact Lie group meets this condition. Conversely, average an inner product on a faithful finite-dimensional representation, as in the preceding lesson. Its map into \(U(n)\) is a continuous injection from a compact space to a Hausdorff space, hence a homeomorphism onto its compact, closed image. The closed subgroup theorem gives a Lie subgroup, and therefore the required Lie structure on \(G\). ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}240-\allowbreak{}240}
+\unituses{\ref{oa:lie-groups-have-no-small-subgroups}, \ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:compact-finite-dimensional-unitarization}, \ref{oa:polish-compact-hausdorff-injection-homeomorphism}, \texttt{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}invariant-\allowbreak{}connections-\allowbreak{}on-\allowbreak{}homogeneous-\allowbreak{}bundles\#\allowbreak{}1}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Choose one unitary representative π on Vπ and one orthonormal basis for each irreducible equivalence class; dπ=dim Vπ is finite and positive.\end{standing}
+\begin{corollary}[Every compact group is an inverse limit of compact Lie images]\label{oa:compact-groups-inverse-limits-of-lie-images}
+Every compact Hausdorff group is an inverse limit of compact Lie groups.
+\end{corollary}
+\begin{proof}
+For each finite set \(F\) of irreducible classes, let \(G_F\) be the image in \(\prod_{\pi\in F}U(V_\pi)\). This image is compact and closed, hence a Lie subgroup. For \(F\subset F'\), coordinate projection maps \(G_{F'}\) onto \(G_F\). The natural map \(G\to\varprojlim_FG_F\) is injective by point separation. For a compatible family \((x_F)\), the closed fibers \(\{g:\pi_F(g)=x_F\}\) are nonempty. Any finite collection intersects, by using the fiber for the union of its index sets. Compactness makes their total intersection nonempty, proving surjectivity. The map is continuous and respects multiplication; compactness and the Hausdorff target make it a homeomorphism. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}256-\allowbreak{}256}
+\unituses{\ref{oa:compact-peter-weyl-basis-separation-and-density}, \texttt{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}invariant-\allowbreak{}connections-\allowbreak{}on-\allowbreak{}homogeneous-\allowbreak{}bundles\#\allowbreak{}1}, \ref{oa:polish-compact-hausdorff-injection-homeomorphism}}\end{unitnotes}
+\begin{standing}The group is an inverse limit of finite discrete groups with the subspace topology from their product.\end{standing}
+\begin{lemma}[Finite-coordinate kernels give a profinite neighborhood base]\label{oa:profinite-inverse-limit-open-normal-basis}
+An inverse limit need not eventually become one of its finite-dimensional models. A useful extreme case is a \textbf{profinite group}: here we use the concrete condition that the compact Hausdorff group has a basis at the identity consisting of open normal subgroups. An inverse limit of finite groups has this property, since the kernels of finite collections of coordinate projections form such a basis in its subspace topology. The argument below needs only the stated basis condition.
+\end{lemma}
+\begin{proof}
+An inverse limit need not eventually become one of its finite-dimensional models. A useful extreme case is a \textbf{profinite group}: here we use the concrete condition that the compact Hausdorff group has a basis at the identity consisting of open normal subgroups. An inverse limit of finite groups has this property, since the kernels of finite collections of coordinate projections form such a basis in its subspace topology. The argument below needs only the stated basis condition.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}262-\allowbreak{}262}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. G has a neighborhood base at the identity consisting of open normal subgroups. The representation is continuous and finite-\allowbreak{}dimensional, initially not necessarily unitary.\end{standing}
+\begin{proposition}[Finite-dimensional representations of profinite groups factor through a finite quotient]\label{oa:profinite-representations-factor-through-finite-quotients}
+Every continuous finite-dimensional complex representation of such a group factors through a finite quotient. In particular this holds for every continuous irreducible representation.
+\end{proposition}
+\begin{proof}
+Unitarize the representation by lesson one, so that it maps into \(U(d)\). By Lemma 5.1 there is an identity neighborhood \(V\subset U(d)\) containing no nontrivial subgroup. Continuity and the assumed basis give an open normal subgroup \(N\subset\pi^{-1}(V)\). The subgroup \(\pi(N)\) lies in \(V\), and hence is trivial. The representation therefore factors continuously through \(G/N\). This quotient is compact and discrete, so is finite: its singleton open cover has a finite subcover. Lesson one makes every irreducible finite dimensional. \(\square\)
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}264-\allowbreak{}264}
+\unituses{\ref{oa:compact-finite-dimensional-unitarization}, \ref{oa:lie-groups-have-no-small-subgroups}, \ref{oa:compact-irreducibles-are-finite-dimensional}}\end{unitnotes}
 
 \section{Intertwiners and irreducibility}
 \begin{standing}G is a compact Hausdorff topological group. Its Haar measure μ is normalized by μ(G)=1, is left and right invariant, and is positive on every nonempty open set. Representation spaces are complex Hilbert spaces with inner products linear in the first variable. A unitary representation is a homomorphism G→U(H) with every vector orbit continuous. No metrizability of G or separability of H is assumed. H=\{0\} is permitted, but an irreducible representation is nonzero and has no proper nonzero closed invariant subspace. Every representation called irreducible is nonzero. Intertwiners are bounded complex-linear maps; equivalence means a unitary intertwiner.\end{standing}
@@ -495,6 +1052,59 @@ A dense invariant algebraically semisimple subspace need not be unique. For exam
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}01.\allowbreak{}md:\allowbreak{}303-\allowbreak{}303}
 \unituses{\ref{oa:zorn-maximality-from-choice}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
 
+\section{Isotypic projections and character tests}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. ρ may have arbitrary Hilbert dimension and arbitrary irreducible multiplicities. Orthogonality uses its invariant Hilbert inner product.\end{standing}
+\begin{theorem}[Character integrals select isotypic components and detect multiplicities]\label{oa:compact-isotypic-character-projection-tests}
+For any continuous unitary representation \(\rho\) on a Hilbert space,
+
+\begin{equation*}
+P_\pi=d_\pi\int_G\overline{\chi_\pi(g)}\,\rho(g)\,dg
+\tag{4.4}
+\end{equation*}
+
+is the orthogonal projection onto its \(\pi\)-isotypic component. The integral is strong, applied to each vector; no operator-norm continuity is required. Finite-dimensional characters determine representations up to equivalence, and a nonzero finite-dimensional representation is irreducible if and only if \(\int_G|\chi_\rho|^2=1\).
+\end{theorem}
+\begin{proof}
+On an irreducible summand \(\sigma\), centrality of the integrand's scalar coefficient makes the integral commute with \(\sigma\), so Schur makes it \(cI\). Taking its trace gives
+
+\[
+c\,d_\sigma
+=d_\pi\int_G\overline{\chi_\pi(g)}\chi_\sigma(g)\,dg
+=d_\pi\delta_{\pi\sigma}.
+\]
+
+Thus it is identity on a \(\pi\) summand and zero on every other irreducible. The strong integral defines a bounded operator, of norm at most \(d_\pi\|\chi_\pi\|_1\). Agreement on finite sums in the full Hilbert decomposition extends by density to the isotypic orthogonal projection.
+
+In finite dimension, write \(\rho\simeq\bigoplus_\pi m_\pi\pi\). Then \(\chi_\rho=\sum m_\pi\chi_\pi\), and orthogonality recovers \(m_\pi=\langle\chi_\rho,\chi_\pi\rangle\). This determines the representation. Moreover, \(\|\chi_\rho\|_2^2=\sum m_\pi^2\), which equals one exactly when a single multiplicity is one and all others are zero. Finite-dimensional continuous representations can first be unitarized by the first lesson. Orthogonality of (4.4) refers to that invariant inner product. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}13-\allowbreak{}20}
+\unituses{\ref{oa:compact-unitary-schur-lemma}, \ref{oa:compact-unitary-complete-reducibility}, \ref{oa:compact-canonical-isotypic-components}, \ref{oa:compact-coefficient-block-dimension-and-character-orthogonality}, \ref{oa:compact-continuous-hilbert-orbit-norm-integral}, \ref{oa:compact-finite-dimensional-unitarization}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used.\end{standing}
+\begin{exercise}[Infinite-multiplicity isotypic projection and a nonorthogonal nonunitary example]\label{oa:compact-isotypic-nonorthogonal-nonunitary-example}
+Verify (4.4) for an arbitrary unitary Hilbert representation, including infinite multiplicities. Explain why it need not be an orthogonal projection for a nonunitary representation in its original inner product.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} On any irreducible summand \(\sigma\), conjugation invariance of \(\overline{\chi_\pi}\) makes the averaged operator scalar. Trace gives scalar \(d_\pi\delta_{\pi\sigma}/d_\sigma\), hence one for \(\sigma=\pi\) and zero otherwise. Finite sums of summand vectors are dense in the Hilbert direct sum. Since the integral has the bound \(d_\pi\|\chi_\pi\|_1\), its action extends from these sums to the whole space. It selects every copy of \(\pi\), irrespective of how many copies there are. Its range is therefore the canonical isotypic subspace, and its kernel is the orthogonal sum of the other types.
+
+For the second assertion, let \(z\in S^1\) and
+
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+\rho(z)=A\begin{pmatrix}z&0\\0&1\end{pmatrix}A^{-1}
+=\begin{pmatrix}z&1-z\\0&1\end{pmatrix}.
+\]
+
+Using the character \(\chi_1(z)=z\), the integral in (4.4) is
+
+\[
+P_{\chi_1}=\begin{pmatrix}1&-1\\0&0\end{pmatrix}.
+\]
+
+Its square is itself, but its adjoint is different. Thus it is an isotypic projection and is not orthogonal in the Euclidean inner product. The averaged invariant inner product makes the two invariant lines orthogonal and restores the orthogonal-projection statement.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}368-\allowbreak{}368}
+\unituses{\ref{oa:compact-isotypic-character-projection-tests}, \ref{oa:compact-finite-dimensional-unitarization}, \ref{oa:circle-character-integer-dual}}\end{unitnotes}
+
 \section{Locally convex representations}
 \begin{standing}G is compact Hausdorff with Haar probability positive on every nonempty open set. V is a Hausdorff locally convex complex topological vector space with a jointly continuous linear action; ℓ∈V* is continuous. No irreducibility of V is needed for this coefficient-map assertion.\end{standing}
 \begin{construction}[A continuous coefficient map into the right regular representation]\label{oa:compact-locally-convex-coefficient-map}
@@ -543,6 +1153,291 @@ Its topology is the usual finite-dimensional topology. Indeed, let \(A:\mathbb C
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}01.\allowbreak{}md:\allowbreak{}365-\allowbreak{}365}
 \unituses{\ref{oa:hahn-banach-seminorm-extension}, \ref{oa:compact-locally-convex-coefficient-map}, \ref{oa:compact-regular-representations-and-circle-fourier-basis}, \ref{oa:compact-unitary-complete-reducibility}, \ref{oa:compact-unitary-reducing-subspaces}, \ref{oa:finite-basis-exchange-and-dimension}, \ref{oa:finite-dimensional-hausdorff-vector-topology}, \ref{oa:compact-finite-dimensional-unitarization}}\end{unitnotes}
 
+\section{Matrix coefficients and orthogonality}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. π is a finite-dimensional continuous unitary representation; irreducibility is not needed.\end{standing}
+\begin{lemma}[Coefficient spaces depend only on the equivalence class]\label{oa:compact-coefficient-space-basis-independence}
+For a finite-dimensional unitary representation \(\pi\) on \(V_\pi\), a \textbf{matrix coefficient} is a function
+
+\[
+c_{v,w}(g)=\langle\pi(g)v,w\rangle.
+\]
+
+Its coefficient space \(E_\pi\) is the span of these functions. If \((e_1,\ldots,e_d)\) is an orthonormal basis, write
+
+\begin{equation*}
+\pi_{ij}(g)=\langle\pi(g)e_j,e_i\rangle,\qquad d=d_\pi.
+\tag{1.1}
+\end{equation*}
+
+Changing the basis only forms linear combinations of the same functions. A unitary intertwiner replaces \(v,w\) by their images and leaves the functions unchanged. Thus \(E_\pi\) depends only on the equivalence class of \(\pi\).
+\end{lemma}
+\begin{proof}
+Changing the basis only forms linear combinations of the same functions. A unitary intertwiner replaces \(v,w\) by their images and leaves the functions unchanged. Thus \(E_\pi\) depends only on the equivalence class of \(\pi\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}15-\allowbreak{}28}
+\unituses{\ref{oa:finite-basis-exchange-and-dimension}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums.\end{standing}
+\begin{lemma}[Representative functions form a unital self-adjoint algebra]\label{oa:compact-representative-functions-selfadjoint-algebra}
+Let \(E\) be the span of the coefficient spaces of all irreducibles. It contains coefficients of every finite-dimensional representation, since such a representation is a finite direct sum of irreducibles. Products belong to \(E\): the product \(c_{v,w}^\pi c_{x,y}^\sigma\) is the coefficient of \(v\otimes x,w\otimes y\) in \(\pi\otimes\sigma\), which is again a finite-dimensional unitary representation. Complex conjugation replaces \(\pi\) by its conjugate representation on \(\overline{V_\pi}\). The trivial representation supplies the constants. Consequently, \(E\) is a conjugation-closed algebra of continuous functions.
+\end{lemma}
+\begin{proof}
+Let \(E\) be the span of the coefficient spaces of all irreducibles. It contains coefficients of every finite-dimensional representation, since such a representation is a finite direct sum of irreducibles. Products belong to \(E\): the product \(c_{v,w}^\pi c_{x,y}^\sigma\) is the coefficient of \(v\otimes x,w\otimes y\) in \(\pi\otimes\sigma\), which is again a finite-dimensional unitary representation. Complex conjugation replaces \(\pi\) by its conjugate representation on \(\overline{V_\pi}\). The trivial representation supplies the constants. Consequently, \(E\) is a conjugation-closed algebra of continuous functions.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}30-\allowbreak{}30}
+\unituses{\ref{oa:compact-finite-dimensional-unitarization}, \ref{oa:hilbert-tensor-product-construction}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Choose one unitary representative π on Vπ and one orthonormal basis for each irreducible equivalence class; dπ=dim Vπ is finite and positive.\end{standing}
+\begin{theorem}[Schur orthogonality with normalized Haar measure]\label{oa:compact-schur-matrix-coefficient-orthogonality}
+Choose one representative and one orthonormal basis for each irreducible class. For coefficients of irreducibles \(\pi,\sigma\),
+
+\begin{equation*}
+\int_G\pi_{ij}(g)\overline{\sigma_{kl}(g)}\,dg
+=
+\begin{cases}
+d_\pi^{-1}\delta_{ik}\delta_{jl},&\pi=\sigma,\\
+0,&\pi\not\simeq\sigma.
+\end{cases}
+\tag{2.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+For a linear map \(A:V_\sigma\to V_\pi\), define
+
+\[
+\mathcal A(A)=\int_G\pi(g)A\sigma(g)^*\,dg.
+\]
+
+The integral is an ordinary finite-dimensional integral. Left invariance shows that \(\mathcal A(A)\) intertwines \(\sigma\) and \(\pi\). Schur's lemma makes it zero when the representations are inequivalent. When they are the same representative, it is scalar, and taking traces gives
+
+\[
+\mathcal A(A)=\frac{\operatorname{tr}A}{d_\pi}I.
+\]
+
+Take \(Ax=\langle x,e_l\rangle e_j\). The \((i,k)\) entry of the integrand is \(\pi_{ij}(g)\overline{\sigma_{kl}(g)}\). For equal representatives, \(\operatorname{tr}A=\delta_{jl}\), giving (2.2). ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}54-\allowbreak{}64}
+\unituses{\ref{oa:compact-unitary-schur-lemma}, \ref{oa:compact-irreducibles-are-finite-dimensional}, \ref{oa:haar-invariance-through-integration-and-inversion}, \ref{oa:hilbert-adjoints-and-numerical-radius}, \ref{oa:finite-dimensional-hausdorff-vector-topology}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Choose one unitary representative π on Vπ and one orthonormal basis for each irreducible equivalence class; dπ=dim Vπ is finite and positive.\end{standing}
+\begin{lemma}[Rows and columns under the left and right regular actions]\label{oa:compact-matrix-coefficient-left-right-actions}
+We use the commuting regular actions
+
+\begin{equation*}
+(L_hf)(g)=f(h^{-1}g),\qquad (R_kf)(g)=f(gk).
+\tag{1.2}
+\end{equation*}
+
+Matrix multiplication gives
+
+\begin{equation*}
+L_h\pi_{ij}=\sum_a\pi(h^{-1})_{ia}\pi_{aj},
+\qquad
+R_k\pi_{ij}=\sum_b\pi_{ib}\pi(k)_{bj}.
+\tag{1.3}
+\end{equation*}
+
+For fixed \(j\), the column space carries \(\bar\pi\) under \(L\), because its transformation matrix is \(\pi(h^{-1})^{\mathsf T}=\overline{\pi(h)}\). For fixed \(i\), the row space carries \(\pi\) under \(R\). On the circle, the coefficient \(g^n\) changes by \(h^{-n}\) on the left and \(k^n\) on the right. This small example fixes the convention throughout.
+\end{lemma}
+\begin{proof}
+Matrix multiplication gives
+
+\begin{equation*}
+L_h\pi_{ij}=\sum_a\pi(h^{-1})_{ia}\pi_{aj},
+\qquad
+R_k\pi_{ij}=\sum_b\pi_{ib}\pi(k)_{bj}.
+\tag{1.3}
+\end{equation*}
+
+For fixed \(j\), the column space carries \(\bar\pi\) under \(L\), because its transformation matrix is \(\pi(h^{-1})^{\mathsf T}=\overline{\pi(h)}\). For fixed \(i\), the row space carries \(\pi\) under \(R\). On the circle, the coefficient \(g^n\) changes by \(h^{-n}\) on the left and \(k^n\) on the right. This small example fixes the convention throughout.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}32-\allowbreak{}48}
+\unituses{\ref{oa:compact-schur-matrix-coefficient-orthogonality}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Choose one unitary representative π on Vπ and one orthonormal basis for each irreducible equivalence class; dπ=dim Vπ is finite and positive.\end{standing}
+\begin{corollary}[Coefficient block dimensions and orthonormal characters]\label{oa:compact-coefficient-block-dimension-and-character-orthogonality}
+In particular, \(\dim E_\pi=d_\pi^2\), and the functions \(\sqrt{d_\pi}\pi_{ij}\) are orthonormal. Distinct coefficient spaces are orthogonal in \(L^2(G)\). Also the characters \(\chi_\pi=\sum_i\pi_{ii}\) satisfy \(\langle\chi_\pi,\chi_\sigma\rangle=\delta_{\pi\sigma}\), by summing (2.2). Orthogonality does not yet prove completeness. For that, we must show that no nonzero \(L^2\) function is orthogonal to every coefficient.
+\end{corollary}
+\begin{proof}
+In particular, \(\dim E_\pi=d_\pi^2\), and the functions \(\sqrt{d_\pi}\pi_{ij}\) are orthonormal. Distinct coefficient spaces are orthogonal in \(L^2(G)\). Also the characters \(\chi_\pi=\sum_i\pi_{ii}\) satisfy \(\langle\chi_\pi,\chi_\sigma\rangle=\delta_{\pi\sigma}\), by summing (2.2). Orthogonality does not yet prove completeness. For that, we must show that no nonzero \(L^2\) function is orthogonal to every coefficient.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}80-\allowbreak{}80}
+\unituses{\ref{oa:compact-schur-matrix-coefficient-orthogonality}}\end{unitnotes}
+
+\section{Matrix fourier analysis}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. f,h∈L¹(G); L\_xf(g)=f(x⁻¹g), R\_xf(g)=f(gx).\end{standing}
+\begin{lemma}[Matrix Fourier bounds, covariance, convolution order and involution]\label{oa:compact-matrix-fourier-transform-laws}
+For \(f\in L^1(G)\) and an irreducible unitary \(\pi\) on \(V_\pi\), define
+
+\begin{equation*}
+\widehat f(\pi)=\int_G f(g)\pi(g)^*\,dg.
+\tag{1.1}
+\end{equation*}
+
+This finite-dimensional integral satisfies \(\|\widehat f(\pi)\|_{\mathrm{op}}\leq\|f\|_1\). Replacing \(\pi\) by \(U\pi U^{-1}\) replaces its Fourier matrix by \(U\widehat f(\pi)U^{-1}\). Thus the construction does not depend on a chosen basis. The convolution convention is
+
+\begin{equation*}
+(f*h)(x)=\int_G f(y)h(y^{-1}x)\,dy.
+\tag{1.2}
+\end{equation*}
+
+Fubini and the substitution \(x=yz\) give
+
+\begin{equation*}
+\begin{aligned}
+\widehat{f*h}(\pi)
+&=\int_{G\times G}f(y)h(z)\pi(yz)^*\,dy\,dz\\
+&=\widehat h(\pi)\widehat f(\pi).
+\end{aligned}
+\tag{1.3}
+\end{equation*}
+
+The reversed order follows from \(\pi(yz)^*=\pi(z)^*\pi(y)^*\). The same substitution gives
+
+\begin{equation*}
+\widehat{L_xf}(\pi)=\widehat f(\pi)\pi(x)^*,
+\qquad
+\widehat{R_xf}(\pi)=\pi(x)\widehat f(\pi).
+\tag{1.4}
+\end{equation*}
+
+For \(f^*(g)=\overline{f(g^{-1})}\), inversion invariance of compact Haar measure gives \(\widehat{f^*}(\pi)=\widehat f(\pi)^*\).
+\end{lemma}
+\begin{proof}
+This finite-dimensional integral satisfies \(\|\widehat f(\pi)\|_{\mathrm{op}}\leq\|f\|_1\). Replacing \(\pi\) by \(U\pi U^{-1}\) replaces its Fourier matrix by \(U\widehat f(\pi)U^{-1}\). Thus the construction does not depend on a chosen basis. The convolution convention is
+
+\begin{equation*}
+(f*h)(x)=\int_G f(y)h(y^{-1}x)\,dy.
+\tag{1.2}
+\end{equation*}
+
+Fubini and the substitution \(x=yz\) give
+
+\begin{equation*}
+\begin{aligned}
+\widehat{f*h}(\pi)
+&=\int_{G\times G}f(y)h(z)\pi(yz)^*\,dy\,dz\\
+&=\widehat h(\pi)\widehat f(\pi).
+\end{aligned}
+\tag{1.3}
+\end{equation*}
+
+The reversed order follows from \(\pi(yz)^*=\pi(z)^*\pi(y)^*\). The same substitution gives
+
+\begin{equation*}
+\widehat{L_xf}(\pi)=\widehat f(\pi)\pi(x)^*,
+\qquad
+\widehat{R_xf}(\pi)=\pi(x)\widehat f(\pi).
+\tag{1.4}
+\end{equation*}
+
+For \(f^*(g)=\overline{f(g^{-1})}\), inversion invariance of compact Haar measure gives \(\widehat{f^*}(\pi)=\widehat f(\pi)^*\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}46-\allowbreak{}80}
+\unituses{\ref{oa:radon-integrable-fubini}, \ref{oa:radon-sigma-finite-rectangles}, \ref{oa:haar-invariance-through-integration-and-inversion}, \ref{oa:compact-abelian-discrete-unimodular}, \ref{oa:haar-inversion-all-borel}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used.\end{standing}
+\begin{lemma}[L¹ matrix Fourier transforms determine the function]\label{oa:compact-l1-fourier-injectivity}
+The Fourier transform is injective on \(L^1(G)\). If all its matrices vanish, \(f\,dg\) integrates every conjugate matrix coefficient to zero. Their algebra is conjugation-closed and uniformly dense in \(C(G)\), so \(\int fq=0\) for every continuous \(q\). The finite measure \(|f|\,dg\) is regular: truncate \(|f|\) at a large constant \(M\), make the tail integral small, and use Haar regularity with set error smaller than \(\varepsilon/M\). The Urysohn and simple-function approximation argument of the preceding lesson therefore applies to this weighted measure. Approximate the bounded function \(s=\bar f/|f|\), set to zero where \(f=0\), by continuous \(q\) in \(L^1(|f|\,dg)\). Then \(\int fq\to\int fs=\int|f|\). The left side is always zero, proving \(f=0\) almost everywhere.
+\end{lemma}
+\begin{proof}
+The Fourier transform is injective on \(L^1(G)\). If all its matrices vanish, \(f\,dg\) integrates every conjugate matrix coefficient to zero. Their algebra is conjugation-closed and uniformly dense in \(C(G)\), so \(\int fq=0\) for every continuous \(q\). The finite measure \(|f|\,dg\) is regular: truncate \(|f|\) at a large constant \(M\), make the tail integral small, and use Haar regularity with set error smaller than \(\varepsilon/M\). The Urysohn and simple-function approximation argument of the preceding lesson therefore applies to this weighted measure. Approximate the bounded function \(s=\bar f/|f|\), set to zero where \(f=0\), by continuous \(q\) in \(L^1(|f|\,dg)\). Then \(\int fq\to\int fs=\int|f|\). The left side is always zero, proving \(f=0\) almost everywhere.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}82-\allowbreak{}82}
+\unituses{\ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:radon-lp-compact-function-density}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used.\end{standing}
+\begin{lemma}[Compact-group Riemann–Lebesgue vanishing of Fourier matrices]\label{oa:compact-matrix-riemann-lebesgue-finite-level-sets}
+There is also a compact-group Riemann--Lebesgue statement: \(\|\widehat f(\pi)\|_{\mathrm{op}}\) tends to zero outside finite sets of irreducible classes. Finite coefficient sums have finitely supported Fourier transforms by Schur orthogonality. They are dense in \(L^1\), since they uniformly approximate continuous functions and continuous functions are \(L^1\)-dense. If \(p\) is such a sum with \(\|f-p\|_1<\varepsilon\), (1.1) bounds every Fourier-matrix error by \(\varepsilon\); outside the finite support of \(\widehat p\), this bounds \(\widehat f\) itself. Thus only finitely many classes exceed any fixed positive norm threshold.
+\end{lemma}
+\begin{proof}
+There is also a compact-group Riemann--Lebesgue statement: \(\|\widehat f(\pi)\|_{\mathrm{op}}\) tends to zero outside finite sets of irreducible classes. Finite coefficient sums have finitely supported Fourier transforms by Schur orthogonality. They are dense in \(L^1\), since they uniformly approximate continuous functions and continuous functions are \(L^1\)-dense. If \(p\) is such a sum with \(\|f-p\|_1<\varepsilon\), (1.1) bounds every Fourier-matrix error by \(\varepsilon\); outside the finite support of \(\widehat p\), this bounds \(\widehat f\) itself. Thus only finitely many classes exceed any fixed positive norm threshold.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}84-\allowbreak{}84}
+\unituses{\ref{oa:compact-schur-matrix-coefficient-orthogonality}, \ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:compact-matrix-fourier-transform-laws}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. The uniform absolute estimate concerns one entire trace per irreducible class; it does not claim absolute summability after splitting every matrix entry.\end{standing}
+\begin{theorem}[Matrix Plancherel, L² inversion and absolute uniform trace-block convergence]\label{oa:compact-fourier-plancherel-trace-block-inversion}
+For \(f\in L^2(G)\),
+
+\begin{equation*}
+\|f\|_2^2=\sum_{[\pi]\in\widehat G}
+d_\pi\|\widehat f(\pi)\|_{\mathrm{HS}}^2,
+\qquad
+f=\sum_{[\pi]\in\widehat G}
+d_\pi\operatorname{tr}\bigl(\widehat f(\pi)\pi(\,\cdot\,)\bigr)
+\quad\text{in }L^2.
+\tag{1.6}
+\end{equation*}
+
+The map \(f\mapsto(\sqrt{d_\pi}\widehat f(\pi))_\pi\) is a unitary isomorphism onto the Hilbert direct sum of the finite matrix spaces with their Hilbert--Schmidt inner products.
+
+If \(f=h*k\), with \(h,k\in L^2(G)\), it has a continuous representative, and its \textbf{trace-block series} in (1.6) converges absolutely and uniformly:
+
+\begin{equation*}
+\sum_\pi
+\left\|d_\pi\operatorname{tr}
+  \bigl(\widehat f(\pi)\pi(\,\cdot\,)\bigr)\right\|_\infty
+\leq\|h\|_2\|k\|_2.
+\tag{1.7}
+\end{equation*}
+
+Here each summand is the complete trace for one irreducible class. We do not assert an absolute bound after splitting those traces into every individual matrix entry.
+\end{theorem}
+\begin{proof}
+With \(\pi_{ij}(g)=\langle\pi(g)e_j,e_i\rangle\),
+
+\[
+\widehat f(\pi)_{ji}
+=\int_G f(g)\overline{\pi_{ij}(g)}\,dg.
+\]
+
+The orthonormal basis \(\sqrt{d_\pi}\pi_{ij}\) gives Parseval with summands \(d_\pi|\widehat f(\pi)_{ji}|^2\). Summing the entries proves the norm formula. The coefficient expansion has terms \(d_\pi\widehat f(\pi)_{ji}\pi_{ij}\); collecting a finite block gives the trace in (1.6). Conversely, any square-summable family of these matrix entries defines a vector by that complete Hilbert basis, proving surjectivity and the unitary assertion.
+
+For \(h,k\in L^2\), Cauchy--Schwarz in (1.2) gives \(|h*k(x)|\leq\|h\|_2\|k\|_2\). If \(x'=xa\), the difference is bounded by \(\|h\|_2\|R_ak-k\|_2\), after the invariant change of variable \(z=y^{-1}x\). Strong translation continuity therefore makes this representative continuous.
+
+For finite matrices \(A,B\) and unitary \(U\), the Hilbert--Schmidt Cauchy--Schwarz inequality gives \(|\operatorname{tr}(BAU)|\leq\|B\|_{\mathrm{HS}}\|A\|_{\mathrm{HS}}\), since \(\|AU\|_{\mathrm{HS}}=\|A\|_{\mathrm{HS}}\). By (1.3),
+
+\begin{equation*}
+\begin{aligned}
+\sum_\pi d_\pi
+\left|\operatorname{tr}
+ \bigl(\widehat k(\pi)\widehat h(\pi)\pi(x)\bigr)\right|
+&\leq
+\sum_\pi
+ \bigl(\sqrt{d_\pi}\|\widehat k(\pi)\|_{\mathrm{HS}}\bigr)
+ \bigl(\sqrt{d_\pi}\|\widehat h(\pi)\|_{\mathrm{HS}}\bigr)\\
+&\leq\|k\|_2\|h\|_2.
+\end{aligned}
+\tag{1.8}
+\end{equation*}
+
+The estimate holds for the supremum norm of each block as well. The summable bound gives uniform convergence of finite partial sums. Its sum equals \(h*k\) in \(L^2\) by (1.6); both functions are continuous, so equality holds everywhere. All sums mean suprema over finite subsets; square-summability leaves only countably many nonzero blocks for any particular function. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}86-\allowbreak{}110}
+\unituses{\ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:compact-matrix-fourier-transform-laws}, \ref{oa:finite-p-translation-continuity}, \ref{oa:haar-inversion-all-borel}, \ref{oa:haar-positive-open-sets}, \ref{oa:arbitrary-hilbert-direct-sum-complete}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group with normalized regular Borel Haar probability. Completed classes are represented by Borel functions in displayed integrals. Compact Haar probability is left invariant, right invariant and inversion invariant, and every nonempty open set has positive measure. Scalars are complex and Hilbert inner products are linear in the first variable. Unitary representations are strongly continuous, and irreducible representations are nonzero. No metrizability, countable base or separability assumption is made. Sums over irreducible classes mean finite-subset nets; a particular square-summable family has countable nonzero support. The Fourier convention is fhat(π)=∫f(g)π(g)* dμ(g); convolution is (f*h)(x)=∫f(y)h(y⁻¹x)dμ(y).\allowbreak{} Choose one finite-dimensional unitary representative π of each irreducible class, with dπ>0 and an orthonormal basis where matrix entries are used. h,k∈L²(G). The same estimate holds for every finite partial tail before the infinite sum is defined.\end{standing}
+\begin{exercise}[A uniform tail estimate for convolution trace-block expansions]\label{oa:compact-fourier-trace-block-explicit-tail}
+Prove the absolute uniform convergence part of Theorem 1.5 and give an explicit tail bound.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Let \(B_\pi(x)=d_\pi\operatorname{tr}(\widehat k(\pi)\widehat h(\pi)\pi(x))\). Finite-dimensional Hilbert--Schmidt Cauchy--Schwarz gives
+
+\[
+\|B_\pi\|_\infty
+\leq d_\pi\|\widehat k(\pi)\|_{\mathrm{HS}}
+             \|\widehat h(\pi)\|_{\mathrm{HS}}.
+\]
+
+Weighted Cauchy--Schwarz and Plancherel bound its sum by \(\|k\|_2\|h\|_2\). For any finite set \(F\subset\widehat G\),
+
+\begin{equation*}
+\left\|\sum_{\pi\notin F}B_\pi\right\|_\infty
+\leq
+\left(\sum_{\pi\notin F}
+ d_\pi\|\widehat h(\pi)\|_{\mathrm{HS}}^2\right)^{1/2}
+\|k\|_2.
+\tag{6.1}
+\end{equation*}
+
+The right side tends to zero as \(F\) increases, by summability. Its bound also applies to every finite tail before the sum is defined, so it proves uniform Cauchy convergence without assuming a pre-existing enumeration. The limit agrees with the \(L^2\) expansion of \(h*k\); the convolution is continuous by the translation estimate in Theorem 1.5. Equal continuous functions with equal \(L^2\) classes agree everywhere. This establishes both the convergence and its identification with convolution, rather than just convergence to an unspecified function.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}03.\allowbreak{}md:\allowbreak{}392-\allowbreak{}392}
+\unituses{\ref{oa:compact-fourier-plancherel-trace-block-inversion}, \ref{oa:compact-matrix-fourier-transform-laws}}\end{unitnotes}
+
 \section{Orthogonal decomposition}
 \begin{standing}G is a compact Hausdorff topological group. Its Haar measure μ is normalized by μ(G)=1, is left and right invariant, and is positive on every nonempty open set. Representation spaces are complex Hilbert spaces with inner products linear in the first variable. A unitary representation is a homomorphism G→U(H) with every vector orbit continuous. No metrizability of G or separability of H is assumed. H=\{0\} is permitted, but an irreducible representation is nonzero and has no proper nonzero closed invariant subspace.\end{standing}
 \begin{theorem}[Complete orthogonal reducibility with arbitrary multiplicity]\label{oa:compact-unitary-complete-reducibility}
@@ -557,3 +1452,284 @@ Orthogonality identifies \(H\) isometrically with the Hilbert direct sum of the 
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}01.\allowbreak{}md:\allowbreak{}215-\allowbreak{}215}
 \unituses{\ref{oa:zorn-maximality-from-choice}, \ref{oa:compact-unitary-reducing-subspaces}, \ref{oa:compact-group-finite-dimensional-subrepresentation}, \ref{oa:compact-irreducibles-are-finite-dimensional}, \ref{oa:arbitrary-hilbert-direct-sum-complete}}\end{unitnotes}
+
+\section{Peter weyl completeness}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. ψ∈C(G); each output uses its unique continuous representative.\end{standing}
+\begin{lemma}[Continuous convolution smooths L² functions and commutes with right translations]\label{oa:compact-convolution-continuous-smoothing}
+For \(\psi\in C(G)\), define
+
+\begin{equation*}
+(K_\psi f)(x)=\int_G\psi(xy^{-1})f(y)\,dy.
+\tag{3.1}
+\end{equation*}
+
+Cauchy--Schwarz gives \(\|K_\psi f\|_\infty\leq\|\psi\|_2\|f\|_2\). The kernel depends continuously on \(x\), uniformly in \(y\), so its output is continuous. Changing variables \(z=yh\) shows that
+
+\begin{equation*}
+K_\psi R_h=R_hK_\psi.
+\tag{3.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz gives \(\|K_\psi f\|_\infty\leq\|\psi\|_2\|f\|_2\). The kernel depends continuously on \(x\), uniformly in \(y\), so its output is continuous. Changing variables \(z=yh\) shows that
+
+\begin{equation*}
+K_\psi R_h=R_hK_\psi.
+\tag{3.2}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}90-\allowbreak{}102}
+\unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:compact-product-slices-uniform-continuity}, \ref{oa:haar-inversion-all-borel}, \ref{oa:compact-abelian-discrete-unimodular}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. ψ∈C(G). Continuous functions are embedded into L²(G) using full support of Haar measure.\end{standing}
+\begin{lemma}[Finite continuous right-translation spaces consist of representative functions]\label{oa:compact-continuous-finite-orbit-evaluation}
+Let \(W\subset L^2(G)\) be a finite-dimensional right-translation-invariant subspace. For each \(U\), the image \(W_U=K_{\psi_U}W\) is finite dimensional, consists of continuous functions, and is right invariant by (3.2). Its right action is continuous in finite dimension. Continuous representatives are unique, since Haar measure has full support, so evaluation at the identity is a well-defined linear functional \(\ell_U\) on \(W_U\). For \(f\in W_U\),
+\[
+f(g)=\ell_U(R_gf).
+\]
+This is a coefficient of the representation on \(W_U\); its finite-dimensional irreducible decomposition puts it in \(E\). There is no need to evaluate the original elements of \(W\).
+\end{lemma}
+\begin{proof}
+\textbf{Continuous images of finite-dimensional orbits.} Let \(W\subset L^2(G)\) be a finite-dimensional right-translation-invariant subspace. For each \(U\), the image \(W_U=K_{\psi_U}W\) is finite dimensional, consists of continuous functions, and is right invariant by (3.2). Its right action is continuous in finite dimension. Continuous representatives are unique, since Haar measure has full support, so evaluation at the identity is a well-defined linear functional \(\ell_U\) on \(W_U\). For \(f\in W_U\),
+\[
+f(g)=\ell_U(R_gf).
+\]
+This is a coefficient of the representation on \(W_U\); its finite-dimensional irreducible decomposition puts it in \(E\). There is no need to evaluate the original elements of \(W\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}115-\allowbreak{}119}
+\unituses{\ref{oa:compact-convolution-continuous-smoothing}, \ref{oa:haar-positive-open-sets}, \ref{oa:finite-p-translation-continuity}, \ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:finite-dimensional-hausdorff-vector-topology}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:compact-finite-dimensional-unitarization}, \ref{oa:compact-representative-functions-selfadjoint-algebra}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Choose one unitary representative π on Vπ and one orthonormal basis for each irreducible equivalence class; dπ=dim Vπ is finite and positive.\end{standing}
+\begin{theorem}[Peter–Weyl basis, point separation, uniform density and regular multiplicity]\label{oa:compact-peter-weyl-basis-separation-and-density}
+For every compact Hausdorff group:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The functions \(\sqrt{d_\pi}\pi_{ij}\) form an orthonormal Hilbert basis of \(L^2(G)\).
+\item
+  Irreducible matrix coefficients, and finite-dimensional unitary representations, separate points.
+\item
+  Their algebra \(E\) is uniformly dense in \(C(G)\).
+\item
+  With the actions (1.2),
+  \begin{equation*}
+L^2(G)=\widehat{\bigoplus}_{[\pi]\in\widehat G}E_\pi,
+  \qquad E_\pi\simeq\bar V_\pi\otimes V_\pi,
+\tag{4.2}
+\end{equation*}
+  carrying \(\bar\pi\) on the left and \(\pi\) on the right. Either regular representation contains every irreducible with multiplicity equal to its dimension.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Apply the preceding lesson's complete reducibility theorem to the right regular representation. Finite sums of its finite-dimensional irreducible invariant spaces are dense in \(L^2(G)\). If \(f\) lies in one such finite sum \(W\), the continuous-image argument puts every \(K_{\psi_U}f\) in \(E\), and (3.6) makes those functions converge to \(f\) in \(L^2\). Thus every \(W\) lies in the closure of \(E\), and that closure is all \(L^2(G)\). Schur orthogonality gives the claimed Hilbert basis.
+
+If \(x\ne e\) but \(\pi(x)=I\) for every irreducible, (1.3) says that \(R_x\) fixes \(E\) pointwise. Density makes it fix all of \(L^2(G)\). Choose \(f\in C(G)\) with \(f(e)\ne f(x)\). The continuous function \(R_xf-f\), zero almost everywhere, would be zero everywhere, a contradiction at \(e\). Thus some \(\pi(x)\ne I\). Apply this to \(x=g^{-1}h\) to separate any distinct \(g,h\); some matrix entry then separates them.
+
+The algebra \(E\) is already unital and conjugation-closed. Point separation now permits Stone--Weierstrass and proves uniform density. Completeness was proved before point separation was used.
+
+The coefficient basis gives (4.2). Schur orthogonality makes
+
+\begin{equation*}
+\bar w\otimes v\longmapsto
+\sqrt{d_\pi}\,\langle\pi(\,\cdot\,)v,w\rangle
+\tag{4.3}
+\end{equation*}
+
+a unitary map onto \(E_\pi\). Formula (1.3) identifies the actions. Its \(d_\pi\) column spaces are orthogonal copies of \(\bar\pi\) under \(L\), and its \(d_\pi\) row spaces are orthogonal copies of \(\pi\) under \(R\). A given \(\sigma\) thus has left multiplicity \(d_{\bar\sigma}=d_\sigma\), in \(E_{\bar\sigma}\), and right multiplicity \(d_\sigma\), in \(E_\sigma\). ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}123-\allowbreak{}134}
+\unituses{\ref{oa:compact-schur-matrix-coefficient-orthogonality}, \ref{oa:compact-unitary-complete-reducibility}, \ref{oa:compact-continuous-finite-orbit-evaluation}, \ref{oa:left-approximate-identity-convergence}, \ref{oa:inversion-symmetric-approximate-identities}, \ref{oa:compact-continuous-hilbert-orbit-norm-integral}, \ref{oa:finite-p-translation-continuity}, \ref{oa:haar-positive-open-sets}, \ref{oa:locally-compact-urysohn-cutoff}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:compact-representative-functions-selfadjoint-algebra}, \ref{oa:compact-matrix-coefficient-left-right-actions}, \ref{oa:hilbert-tensor-product-construction}, \ref{oa:arbitrary-hilbert-direct-sum-complete}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Choose one unitary representative π on Vπ and one orthonormal basis for each irreducible equivalence class; dπ=dim Vπ is finite and positive.\end{standing}
+\begin{corollary}[Countability of the dual and separability of L²]\label{oa:compact-dual-countability-and-l2-separability}
+\(\widehat G\) is countable if and only if \(L^2(G)\) is separable.
+\end{corollary}
+\begin{proof}
+A countable union of finite coefficient bases gives a countable complete orthonormal set. Conversely, every orthonormal set in a separable Hilbert space is countable: disjoint balls of radius less than \(\sqrt2/2\) around its elements contain distinct points of a countable dense set. Choose one unit coefficient from each class. ∎
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}154-\allowbreak{}154}
+\unituses{\ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:orthonormal-bases-and-hilbert-dimension}}\end{unitnotes}
+
+\section{Peter weyl examples}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. For the counterexample G=T and Haar probability is normalized angle measure. For the finite-sum assertion G is any compact Hausdorff group.\end{standing}
+\begin{example}[A single irreducible coefficient does not give a dense family]\label{oa:compact-irreducible-coefficient-union-not-dense}
+The span in Peter--Weyl is essential. On the circle, every irreducible is one-dimensional, so a coefficient of a single irreducible has the form \(cz^k\), with \(k\in\mathbb Z\). The continuous function \(f(z)=1+z\) satisfies
+\[
+\|1+z-cz^k\|_\infty\geq\|1+z-cz^k\|_2\geq1.
+\]
+Indeed orthogonality of the circle characters gives squared \(L^2\) distance \(1+|1-c|^2\) when \(k=0\) or \(1\), and \(2+|c|^2\) otherwise. Thus coefficients of individual irreducibles, taken as a union, are not uniformly dense.
+
+The same function is exactly a coefficient of the reducible representation \(1\oplus\chi_1\): with \(v=(1,1)\) and \(\rho(z)=\operatorname{diag}(1,z)\), it is \(\langle\rho(z)v,v\rangle\). More generally, a finite sum \(\sum_j\ell_j(\pi_j(g)v_j)\) is one coefficient of the direct sum \(\bigoplus_j\pi_j\), using the vector \((v_j)_j\) and the functional \(\sum_j\ell_j\). Repeated copies are allowed. Uniform approximation therefore uses finite linear combinations of irreducible coefficients, equivalently coefficients of finite-dimensional representations that may be reducible. This also explains why a finite invariant subspace containing a chosen vector need not be irreducible.
+\end{example}
+\begin{proof}
+\[
+\|1+z-cz^k\|_\infty\geq\|1+z-cz^k\|_2\geq1.
+\]
+Indeed orthogonality of the circle characters gives squared \(L^2\) distance \(1+|1-c|^2\) when \(k=0\) or \(1\), and \(2+|c|^2\) otherwise. Thus coefficients of individual irreducibles, taken as a union, are not uniformly dense.
+
+The same function is exactly a coefficient of the reducible representation \(1\oplus\chi_1\): with \(v=(1,1)\) and \(\rho(z)=\operatorname{diag}(1,z)\), it is \(\langle\rho(z)v,v\rangle\). More generally, a finite sum \(\sum_j\ell_j(\pi_j(g)v_j)\) is one coefficient of the direct sum \(\bigoplus_j\pi_j\), using the vector \((v_j)_j\) and the functional \(\sum_j\ell_j\). Repeated copies are allowed. Uniform approximation therefore uses finite linear combinations of irreducible coefficients, equivalently coefficients of finite-dimensional representations that may be reducible. This also explains why a finite invariant subspace containing a chosen vector need not be irreducible.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}160-\allowbreak{}166}
+\unituses{\ref{oa:circle-character-integer-dual}, \ref{oa:compact-unitary-schur-lemma}, \ref{oa:compact-schur-matrix-coefficient-orthogonality}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. G=T and χ\_n(z)=z\textasciicircum{}n for n∈Z.\end{standing}
+\begin{example}[The circle: Laurent polynomials and the left sign convention]\label{oa:compact-circle-laurent-coefficient-algebra}
+For \(G=S^1\), the characters \(\chi_n(e^{it})=e^{int}\), \(n\in\mathbb Z\), give the usual orthonormal system. Their Laurent polynomials form a unital, conjugation-closed algebra separating points. Stone--Weierstrass and density of continuous functions therefore make these characters complete in \(L^2\). They are all irreducible classes: an additional class would have a nonzero coefficient orthogonal to a dense subspace. Under \(L_h\), \(\chi_n\) carries \(\chi_{-n}\).
+\end{example}
+\begin{proof}
+\textbf{The circle.} For \(G=S^1\), the characters \(\chi_n(e^{it})=e^{int}\), \(n\in\mathbb Z\), give the usual orthonormal system. Their Laurent polynomials form a unital, conjugation-closed algebra separating points. Stone--Weierstrass and density of continuous functions therefore make these characters complete in \(L^2\). They are all irreducible classes: an additional class would have a nonzero coefficient orthogonal to a dense subspace. Under \(L_h\), \(\chi_n\) carries \(\chi_{-n}\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}170-\allowbreak{}170}
+\unituses{\ref{oa:complex-c0-stone-weierstrass}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:compact-schur-matrix-coefficient-orthogonality}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. G is finite, possibly nonabelian, with Haar measure |G|⁻¹ times counting measure. C[G] is the algebra of finite formal complex linear combinations of group elements.\end{standing}
+\begin{example}[Dimension sum and the complex group algebra of a finite group]\label{oa:finite-group-matrix-block-decomposition}
+Haar integration is \(|G|^{-1}\sum_{g\in G}\). The complete orthogonal coefficient decomposition gives
+
+\begin{equation*}
+|G|=\sum_{[\pi]\in\widehat G}d_\pi^2.
+\tag{6.1}
+\end{equation*}
+
+There are finitely many classes because their nonzero coefficient spaces are mutually orthogonal in a finite-dimensional space. The map
+
+\begin{equation*}
+\mathbb C[G]\longrightarrow
+\bigoplus_{[\pi]\in\widehat G}\operatorname{End}(V_\pi),
+\qquad
+\sum_g a_g g\longmapsto\left(\sum_g a_g\pi(g)\right)_\pi
+\tag{6.2}
+\end{equation*}
+
+is an algebra homomorphism by \(\pi(gh)=\pi(g)\pi(h)\). If its image is zero, \(\sum_g a_gf(g)=0\) for every coefficient and hence every function on \(G\). Indicators of points force all \(a_g=0\). Equation (6.1) then gives equal dimensions, proving that (6.2) is an algebra isomorphism. For \(S_3\), the dimensions \(1,1,2\) account for six group elements.
+\end{example}
+\begin{proof}
+\begin{equation*}
+|G|=\sum_{[\pi]\in\widehat G}d_\pi^2.
+\tag{6.1}
+\end{equation*}
+
+There are finitely many classes because their nonzero coefficient spaces are mutually orthogonal in a finite-dimensional space. The map
+
+\begin{equation*}
+\mathbb C[G]\longrightarrow
+\bigoplus_{[\pi]\in\widehat G}\operatorname{End}(V_\pi),
+\qquad
+\sum_g a_g g\longmapsto\left(\sum_g a_g\pi(g)\right)_\pi
+\tag{6.2}
+\end{equation*}
+
+is an algebra homomorphism by \(\pi(gh)=\pi(g)\pi(h)\). If its image is zero, \(\sum_g a_gf(g)=0\) for every coefficient and hence every function on \(G\). Indicators of points force all \(a_g=0\). Equation (6.1) then gives equal dimensions, proving that (6.2) is an algebra isomorphism. For \(S_3\), the dimensions \(1,1,2\) account for six group elements.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}172-\allowbreak{}189}
+\unituses{\ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:compact-coefficient-block-dimension-and-character-orthogonality}, \ref{oa:finite-basis-exchange-and-dimension}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. G=SU(2) in the displayed a,b matrix coordinates, |a|²+|b|²=1.\end{standing}
+\begin{example}[The defining SU(2) representation and its four coefficients]\label{oa:su2-defining-representation-coefficient-example}
+Its matrices are
+
+\begin{equation*}
+g=\begin{pmatrix}a&b\\-\bar b&\bar a\end{pmatrix},
+\qquad |a|^2+|b|^2=1.
+\tag{6.3}
+\end{equation*}
+
+A line invariant under all \(\operatorname{diag}(e^{it},e^{-it})\) must be a coordinate line, since one such matrix has distinct eigenvalues. The element \(a=0,b=1\) interchanges these lines. Thus the defining representation is irreducible. Its four entries \(a,b,-\bar b,\bar a\) are orthogonal in \(L^2(SU(2))\), each with squared norm \(1/2\). Multiplication by \(\sqrt2\) normalizes them. A later lesson constructs all irreducibles.
+\end{example}
+\begin{proof}
+A line invariant under all \(\operatorname{diag}(e^{it},e^{-it})\) must be a coordinate line, since one such matrix has distinct eigenvalues. The element \(a=0,b=1\) interchanges these lines. Thus the defining representation is irreducible. Its four entries \(a,b,-\bar b,\bar a\) are orthogonal in \(L^2(SU(2))\), each with squared norm \(1/2\). Multiplication by \(\sqrt2\) normalizes them. A later lesson constructs all irreducibles.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}191-\allowbreak{}199}
+\unituses{\ref{oa:compact-schur-matrix-coefficient-orthogonality}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. I is any set; G has the product topology and coordinatewise multiplication. F ranges over finite subsets of I.\end{standing}
+\begin{example}[Walsh characters on arbitrary products of the two-point group]\label{oa:walsh-characters-on-arbitrary-sign-products}
+For an arbitrary index set \(I\), consider
+\[
+G=\{1,-1\}^{I},\qquad
+N_F=\{x:x_i=1\text{ for every }i\in F\},
+\]
+where \(F\) is finite. The \(N_F\)'s form the required basis. Every irreducible is a one-dimensional character, since the group is abelian and Schur's lemma makes its commuting operators scalar. Proposition 5.5 says that it depends on finitely many coordinates. On a finite product, a character sends each coordinate generator to \(1\) or \(-1\); therefore the complete list is
+\[
+\chi_F(x)=\prod_{i\in F}x_i,
+\qquad F\subset I\text{ finite}.
+\]
+Distinct finite subsets give distinct characters, as one sees by changing a single coordinate. These are the Walsh characters. Their span contains every function of finitely many coordinates, since the characters of the corresponding finite quotient form a basis. It is uniformly dense in \(C(G)\) by Stone--Weierstrass: it contains constants, is closed under products and conjugation, and separates points. Peter--Weyl makes them an orthonormal basis of \(L^2(G)\). If \(I\) is uncountable, this basis is uncountable; all expansions still use finite-subset sums and Hilbert summability.
+
+When \(I\) is infinite, no finite-dimensional continuous representation is faithful. Each of its finitely many irreducible summands depends on a finite set, so their union is finite and every other coordinate lies in its kernel. All the characters together nevertheless separate points. This shows precisely why the inverse-limit conclusion is stronger than asking for a single faithful matrix model.
+\end{example}
+\begin{proof}
+\[
+G=\{1,-1\}^{I},\qquad
+N_F=\{x:x_i=1\text{ for every }i\in F\},
+\]
+where \(F\) is finite. The \(N_F\)'s form the required basis. Every irreducible is a one-dimensional character, since the group is abelian and Schur's lemma makes its commuting operators scalar. Proposition 5.5 says that it depends on finitely many coordinates. On a finite product, a character sends each coordinate generator to \(1\) or \(-1\); therefore the complete list is
+\[
+\chi_F(x)=\prod_{i\in F}x_i,
+\qquad F\subset I\text{ finite}.
+\]
+Distinct finite subsets give distinct characters, as one sees by changing a single coordinate. These are the Walsh characters. Their span contains every function of finitely many coordinates, since the characters of the corresponding finite quotient form a basis. It is uniformly dense in \(C(G)\) by Stone--Weierstrass: it contains constants, is closed under products and conjugation, and separates points. Peter--Weyl makes them an orthonormal basis of \(L^2(G)\). If \(I\) is uncountable, this basis is uncountable; all expansions still use finite-subset sums and Hilbert summability.
+
+When \(I\) is infinite, no finite-dimensional continuous representation is faithful. Each of its finitely many irreducible summands depends on a finite set, so their union is finite and every other coordinate lies in its kernel. All the characters together nevertheless separate points. This shows precisely why the inverse-limit conclusion is stronger than asking for a single faithful matrix model.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}268-\allowbreak{}280}
+\unituses{\ref{oa:tychonoff-product-compactness}, \ref{oa:profinite-inverse-limit-open-normal-basis}, \ref{oa:profinite-representations-factor-through-finite-quotients}, \ref{oa:compact-unitary-schur-lemma}, \ref{oa:finite-character-orthogonality-basis}, \ref{oa:complex-c0-stone-weierstrass}, \ref{oa:compact-peter-weyl-basis-separation-and-density}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. p is a prime and Z\_p=lim← Z/p\textasciicircum{}kZ with the usual reduction maps and compact inverse-limit topology; x\_k is the kth residue coordinate.\end{standing}
+\begin{example}[Characters of the p-adic integers]\label{oa:p-adic-integer-characters-from-finite-quotients}
+The additive group \(\mathbb Z_p=\varprojlim_k\mathbb Z/p^k\mathbb Z\) gives a second example. Its characters are
+\[
+\chi_{r,k}(x)=\exp(2\pi i r x_k/p^k),
+\qquad r\in\mathbb Z/p^k\mathbb Z.
+\]
+Surjectivity of each coordinate map follows by taking the compatible residues of an integer representing \(x_k\). The finite cyclic character classification and Proposition 5.5 prove exhaustion. Two displayed characters agree exactly when their labels \(r/p^k\) agree in \(\mathbb Q/\mathbb Z\), as restriction to the compatible integer \(1\) shows. Thus its dual is the subgroup of rational classes with denominator a power of \(p\).
+\end{example}
+\begin{proof}
+\[
+\chi_{r,k}(x)=\exp(2\pi i r x_k/p^k),
+\qquad r\in\mathbb Z/p^k\mathbb Z.
+\]
+Surjectivity of each coordinate map follows by taking the compatible residues of an integer representing \(x_k\). The finite cyclic character classification and Proposition 5.5 prove exhaustion. Two displayed characters agree exactly when their labels \(r/p^k\) agree in \(\mathbb Q/\mathbb Z\), as restriction to the compatible integer \(1\) shows. Thus its dual is the subgroup of rational classes with denominator a power of \(p\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}282-\allowbreak{}287}
+\unituses{\ref{oa:profinite-representations-factor-through-finite-quotients}, \ref{oa:compact-unitary-schur-lemma}, \ref{oa:profinite-inverse-limit-open-normal-basis}, \ref{oa:finite-cyclic-topological-self-duality}, \ref{oa:tychonoff-product-compactness}}\end{unitnotes}
+
+\section{Peter weyl exercises}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. For SO(2), use normalized angle measure. For S₃, use normalized counting measure and ω=exp(2πi/3), r=diag(ω,ω⁻¹), s the coordinate swap.\end{standing}
+\begin{exercise}[Direct orthogonality calculations for SO(2) and S₃]\label{oa:compact-so2-s3-direct-orthogonality}
+Compute the coefficient inner products for the characters of \(SO(2)\), and for the trivial, sign and standard representations of \(S_3\). Verify completeness in both cases.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Parametrize \(SO(2)\) by \(0\leq t<2\pi\). Its characters \(e^{int}\) satisfy
+
+\[
+\frac1{2\pi}\int_0^{2\pi}e^{i(n-m)t}\,dt=\delta_{nm}.
+\]
+
+When \(n\ne m\), evaluation of \(e^{i(n-m)t}/(i(n-m))\) at the endpoints gives zero. Completeness follows from the Laurent-polynomial argument in the circle example.
+
+Write \(S_3=\langle r,s:r^3=s^2=e,\ srs=r^{-1}\rangle\), let \(\omega=e^{2\pi i/3}\), and take
+
+\[
+\rho(r)=\begin{pmatrix}\omega&0\\0&\omega^{-1}\end{pmatrix},
+\qquad \rho(s)=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+
+These satisfy the relations. The eigenlines of \(\rho(r)\) are swapped by \(\rho(s)\), proving irreducibility. On \(r^a\), the diagonal entries are \(\omega^a,\omega^{-a}\), and the off-diagonal entries vanish. On \(sr^a\), the diagonal entries vanish, and the off-diagonal entries are \(\omega^{-a},\omega^a\).
+
+Every entry has squared norm \(3/6=1/2\). Entries with disjoint parity supports are orthogonal. The two entries on either support are orthogonal because \(\sum_{a=0}^2\omega^{2a}=0\). Each entry has zero sum on its support, making it orthogonal to both the trivial and sign characters. Those characters have norm one and mutual inner product \((3-3)/6=0\). The two characters and four normalized entries form six orthonormal functions in a six-dimensional space, and hence a complete basis. Schur orthogonality excludes further irreducibles.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}291-\allowbreak{}291}
+\unituses{\ref{oa:compact-schur-matrix-coefficient-orthogonality}, \ref{oa:compact-circle-laurent-coefficient-algebra}, \ref{oa:finite-basis-exchange-and-dimension}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. Choose one unitary representative π on Vπ and one orthonormal basis for each irreducible equivalence class; dπ=dim Vπ is finite and positive.\end{standing}
+\begin{exercise}[The left σ-isotypic component is E of the conjugate representation]\label{oa:compact-left-isotypic-component-conjugate-index}
+Show that \(E_\pi\) is exactly the left \(\bar\pi\)-isotypic subspace, and identify the left \(\sigma\)-isotypic component for any \(\sigma\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The column decomposition and orthogonality give \(d_\pi\) copies of \(\bar\pi\) in \(E_\pi\). Each other \(E_\tau\) in the complete sum (4.2) contains only \(\bar\tau\). Distinct irreducibles have orthogonal isotypic spaces by the preceding lesson. Thus none with \(\tau\not\simeq\pi\) contributes to the left \(\bar\pi\)-isotypic space, which is exactly \(E_\pi\). Replacing \(\pi\) by \(\bar\sigma\) gives \(E_{\bar\sigma}\), with multiplicity \(d_\sigma\). The conjugate is forced by (1.2).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}350-\allowbreak{}350}
+\unituses{\ref{oa:compact-peter-weyl-basis-separation-and-density}, \ref{oa:compact-matrix-coefficient-left-right-actions}, \ref{oa:compact-canonical-isotypic-components}}\end{unitnotes}
+\begin{standing}G is a compact Hausdorff topological group, with normalized Haar probability μ(G)=1. The measure is the regular Borel Haar measure, or its completion with Borel representatives used in integrals. Haar probability is left invariant, right invariant and invariant under inversion, and every nonempty open set has positive measure. Hilbert spaces and representations are complex; inner products are linear in the first variable. A unitary representation is strongly continuous. Irreducible representations are nonzero. No countable base on G, metrizability of G, or separability of a representation space is assumed. L² convergence is convergence in norm, with arbitrary Hilbert sums interpreted through finite partial sums. G has an identity neighborhood containing no nontrivial subgroup.\end{standing}
+\begin{exercise}[Constructing a faithful matrix embedding from a no-small-subgroups neighborhood]\label{oa:compact-nss-finite-family-faithful-embedding}
+Derive a faithful finite-dimensional unitary representation from no small subgroups, without a countable neighborhood basis. Explain where compactness enters, and deduce a Lie structure.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Choose \(U\) containing no nontrivial subgroup. For each \(x\notin U\), point separation gives an irreducible whose kernel misses \(x\). The complements of these closed kernels cover \(G\setminus U\). A finite subcover makes the direct-sum representation's kernel a subgroup contained in \(U\), hence trivial. If the complement is empty, the group is trivial. Compactness also makes its injective unitary image closed and the map a homeomorphism onto that image. The closed subgroup theorem now gives a Lie subgroup. The two uses of compactness are the finite subcover and the closed embedded image; neither uses sequences.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}02.\allowbreak{}md:\allowbreak{}354-\allowbreak{}354}
+\unituses{\ref{oa:compact-nss-faithful-finite-matrix-model}}\end{unitnotes}

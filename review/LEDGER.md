@@ -142,3 +142,41 @@ This readiness entry was recorded at 2026-11-28T03:27:11.072649+00:00, before th
 Since checkpoint03, the saved work includes the Polish/Borel and countable-sections batches, finite Fourier and dual-group organization, the47-row L1-spectrum/finite-Radon/calculus batch, Stone–Weierstrass metrization, and scope repairs for several analytic and compact-group providers. The HA-LCA Banach lesson's ten further original decisions are saved as read decisions, but their unit/edge serialization remains pending and is not included in reviewed totals. Peter–Weyl continuation remains in progress. Historical scans are kept outside the work archive; original-theorem scope and priority are only promoted when checked. The hourly03:13 review recorded417 original rows changing from unread to read, so the no-movement counter remains zero.
 
 The next checkpoint and progress-review gate are both04:13:11UTC (05:13:11CET). No completion or session-end condition has occurred.
+
+
+### Checkpoint04 saved successfully
+
+Success receipt recorded at 2026-11-28T03:28:24.761355+00:00. The scheduled archive has 1,278 members and 7,079,349 bytes, SHA256 2ae2e922f50a3c17e2f54ad08a1264f225d764ce5dcd0a45c043145d0caf8aaf. Its native file identity is libfile_92abda0ded108191b32aabc8766168e6. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_04_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T04:13:11Z; next progress review: 2026-11-28T04:13:11Z.
+
+
+### 2026-11-28 05:13 Europe/Berlin — checkpoint05 ready
+
+Readiness recorded at 2026-11-28T04:10:50.251555+00:00, before the scheduled04:13:11UTC gate. All delegated canonical writers remain frozen. Structural validation passes with all20,494 original records accounted, 1,220 original records read, 509 recovered units, 1,729 reviewed rows, 1,323 homes, 406 aliases, 4,814 reviewed relations and 3,297 valid source cuts. The recorded selected-home graph has no cycles. There are no full proof certificates or completed chapters or parts.
+
+Newly serialized work includes the HA Banach prerequisites, Stone–Weierstrass applications, lifting, Peter–Weyl, the remaining finite-Radon representation records and the Bochner/Herglotz/Pólya batch. The mistaken dual-completeness provider was corrected to its actual source. One counterexample kind and41 edge evidence labels were repaired to the existing scheme values, with their original values and reasons retained. Source scope, alternate arguments, unresolved historical credits and dependency gates remain explicit. Primary-source copies and extracts stay outside the archive.
+
+The hourly04:13 review will run after its time gate and before archive creation. This entry is not a save receipt. The next checkpoint is04:58:11UTC and the next hourly review is05:13:11UTC. Prepared private continuation covers approximation quotients/Bernstein, Besicovitch covering, compact Fourier analysis, positive-type functions and Fourier inversion.
+
+### 2026-11-28 05:13 Europe/Berlin — hourly progress review
+
+Compared with the03:13 UTC dated inventory, 130 original records changed from unread to source-read and proposed. The baseline was 1090 reviewed original records; the current validated count is 1220. Recovered rows increased from 447 to 509. No original row regressed. Each changed key is retained in audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261128T041311Z.tsv.
+
+The aggregate contains 1729 reviewed rows, 1323 homes and 406 aliases. Every open part, chapter and unit is listed in audit/PROGRESS_OPEN_ROWS_20261128T041311Z.tsv with its status and strongest recorded gate. Structural validation passes for 21003 accountable rows and 3297 exact cuts; the selected proof graph has 0 cyclic components. These statements do not certify mathematical completion.
+
+Part I organization, whole-proof checking with dependencies, original credit and the full gap census remain open. Full certificates, completed parts and completed chapters remain zero. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is06:13:11 CET and the next checkpoint is05:58:11 CET.
+
+
+### Checkpoint05 saved successfully
+
+Success receipt recorded at 2026-11-28T04:13:31.542443+00:00. The scheduled archive has 1,665 members and 8,017,757 bytes, SHA256 1dfca6caa539cc5a1e919f60a1bbe1ab18056e158970fc31b3e15320e54dab83. Its native file identity is libfile_b5532c13939481919af8fc82fd3a2189. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_05_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T04:58:11Z; next progress review: 2026-11-28T05:13:11Z.
+
+
+### 2026-11-28 05:58 Europe/Berlin — checkpoint06 ready
+
+Readiness recorded at 2026-11-28T04:47:12.666305+00:00, before the scheduled04:58:11UTC gate. The canonical delegated writers are frozen; private next-lesson reading does not mutate the candidate. Structural validation passes with all20,494 original records accounted, 1,329 original records read, 583 recovered components, 1,912 reviewed rows, 1,498 rows without a duplicate alias, 414 aliases, 5,491 reviewed relations and 3,654 valid source cuts. The selected-home graph is recorded separately. No full proof certificate, completed chapter or completed part is asserted.
+
+New batches cover constructive Stone–Weierstrass/Bernstein approximation, Besicovitch covering and differentiation, compact Fourier analysis, general Haar integration, Hilbert/unitary providers, dual convexity, positive-type functions and B1 Fourier inversion. Exact original/selected proof routes and every imported candidate disposition are preserved. The Besicovitch auxiliary estimate has an exact counterexample and a source-derived repair; the main covering results are retained. The normalized-boundary lemma has the weaker proved hypothesis, while its original occurrence remains navigation.
+
+Historical review read the original Gelfand–Raikov group proofs on specified scans and recorded a modular error in its printed approximate-identity equality. The lesson uses a correct modular-self-adjoint construction, so the source theorem is not marked refuted. Bekka–de la Harpe–Valette was recovered through the University of Geneva repository, with actual April12,2007 title-page version distinguished from the2008 catalogue and the2015 erratum. Fremlin445P–Q was read as a modern positive-type inversion comparison; the lesson’s complex B1 extension has a separate integrability component. External papers, scans and extracts remain excluded.
+
+The previous hourly review at04:13:11UTC found130 original unread-to-read transitions and62 recovered components against03:13, with zero regressions; consecutive no-movement reviews remain zero. No hourly review is due at this checkpoint gate. The next checkpoint is05:43:11UTC and the next progress review is05:13:11UTC. This entry is a readiness record, not a save receipt.

@@ -7,11 +7,13 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (680 pages) is the reference as far as the review
-has reached: 19 chapters with 1204 units, 1095 of them with their proofs, and 400
-restatements listed under the unit that is their home. It is the review's checkpoint 04 (28 November 2026), and it
+[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (850 pages) is the reference as far as the review
+has reached: 19 chapters with 1498 units, 1368 of them with their proofs, and 414
+restatements listed under the unit that is their home. It is the review's checkpoint 06 (28 November 2026), and it
 grows as the review goes on.
 
 - **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
