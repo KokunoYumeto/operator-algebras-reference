@@ -1,0 +1,51 @@
+# GitHub Pages for a reference's web pages (W2d, 28 Nov 2026), published from its repository
+# (KokunoYumeto/operator-algebras-reference, KokunoYumeto/microlocal-analysis-reference); copied to
+# .github/workflows/pages.yml there by publish_site.py.
+#
+# The pages are built locally (build_site.py: pandoc, MathJax, Pagefind) and handed over as a release asset
+# site-*.tar.gz on a release whose tag starts with "site-"; the workflow is run on main with that tag
+# (gh workflow run pages.yml --ref main -f tag=TAG). It deploys that tarball as a Pages artifact and then deletes the
+# release and its tag, so no built site is kept in the repository or its releases: each deploy replaces the previous
+# one. Repository setting: Pages from GitHub Actions. Pages deploys each commit once: a new deployment needs a new
+# commit on main (publish_assembled.py makes one for each checkpoint).
+name: Publish the web pages
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag that holds site-*.tar.gz
+        required: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: startsWith(inputs.tag, 'site-')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Download the built pages
+        run: |
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'site-*.tar.gz' -D dl
+          mkdir site
+          tar -xzf dl/site-*.tar.gz -C site
+          test -f site/index.html && test -f site/404.html
+          echo "$(find site -type f | wc -l) files, $(du -sh site | cut -f1)"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 1
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Delete the release, so the built pages are not kept
+        if: success()
+        run: gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag
