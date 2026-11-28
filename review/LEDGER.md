@@ -318,3 +318,47 @@ Exact Cauchy prerequisites now select the attached exponential group/derivative/
 Eight Rieffel–Van Daele1977 credits distinguish the exact scalar strip lemma, the modular operator-method antecedents and the broader derived modern formulations. The relevant original printed pages were read and visually checked; no whole-paper read or unwarranted sole priority is claimed. Raw attached sources, original PDFs/scans and source text extractions are excluded from the archive. Authored proofs, exact commands/outputs, hashes, page receipts and citations are retained.
 
 The09:13:11UTC hourly review was recorded at09:13:20UTC. It compares the08:13 inventory and records104 original unread-to-source-read changes,150 recovered rows and no regressions, leaving the no-progress counter at0. Private work is not counted as canonical original-row movement. The next hourly review and checkpoint both fall at10:13:11UTC (11:13:11CET). The next review must compare against the09:13 dated open-row inventory. This entry records readiness only; actual archive creation and saving have separate receipts.
+
+
+### Checkpoint12 saved successfully
+
+Success receipt recorded at 2026-11-28T09:28:36.911202+00:00. The scheduled archive has 4,020 members and 14,412,970 bytes, SHA256 25e2537e50e23ca3b9c8c20253d6f067f74626ab3f8baf59c3259d9e3a95fb4c. Its native file identity is libfile_17f39660ade48191b056023bbf893c86. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_12_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T10:13:11Z; next progress review: 2026-11-28T10:13:11Z.
+
+
+### 2026-11-28 11:13 Europe/Berlin — checkpoint13 ready
+
+Readiness recorded at 2026-11-28T10:05:07.300398+00:00 for the scheduled10:13:11UTC gate. Canonical tables are frozen. The validated assembly has 1,881 source-read originals, 1,158 recovered rows, 3,039 reviewed rows, 2,554 rows without an alias, 485 aliases and 9,413 reviewed relations. All20,494 original keys remain accounted for. The validator checks 5,819 source cuts; the selected graph has 0 cyclic components. These are organization and structural counts. Full certificates, completed chapters and completed parts remain0.
+
+The interval organizes the complete scalar product-integration programme, exact real differential providers, the strip Fourier component, Banach spectral examples and group prerequisites, and compact Weyl characters. Stable Gaussian/integration-by-parts/transform homes now select precise component proofs while retaining native alternatives. The principal-logarithm and normal-calculus radius dependencies are explicitly repaired. The next compact Laplacian source is fully read and preserved as continuation, not counted as canonical work.
+
+Qualified original Fubini1907 and Tonelli1909 credits preserve their actual Euclidean finite-integrability statements and read-page boundaries. A literal Fubini610 set-identity defect is isolated with a one-point counterexample and an authored null-envelope repair; the main theorem is not refuted. Earlier B.Levi/Pringsheim priority remains open. Raw attached sources and fetched papers, scans and extracts are excluded from the archive.
+
+The10:13:11UTC hourly review must run at or after its gate and compare against the complete09:13 dated open-row inventory before this checkpoint is packaged. Private continuation, repeated metadata and packaging do not count as movement. This entry records readiness only. The next checkpoint is10:58:11UTC (11:58:11CET), and the next hourly review is11:13:11UTC (12:13:11CET). Actual archive creation, durable saving and file identity have separate receipts.
+
+### 2026-11-28 11:13 Europe/Berlin — hourly progress review
+
+Compared with the09:13 UTC dated inventory, 43 original records changed from unread to source-read and proposed. The baseline was 1838 reviewed original records; the current validated count is 1881. Recovered rows increased from 1077 to 1158. No original row regressed. Each changed key is retained in audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261128T101311Z.tsv.
+
+The aggregate contains 3039 reviewed rows, 2554 homes and 485 aliases. Every open part, chapter and unit is listed in audit/PROGRESS_OPEN_ROWS_20261128T101311Z.tsv with its status and strongest recorded gate. Structural validation passes for 21652 accountable rows and 5819 exact cuts; the selected proof graph has 0 cyclic components. These statements do not certify mathematical completion.
+
+Part I organization, whole-proof checking with dependencies, original credit and the full gap census remain open. Full certificates, completed parts and completed chapters remain zero. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is12:13:11 CET and the next checkpoint is11:58:11 CET.
+
+
+### Checkpoint13 saved successfully
+
+Success receipt recorded at 2026-11-28T10:13:42.932656+00:00. The scheduled archive has 4,349 members and 15,279,529 bytes, SHA256 67871357841894433e06af3ddfd5f5924404aa94475abb9c04d47d2dfc83d6bd. Its native file identity is libfile_6fbb5306ac6481919e929456a48931ad. No earlier archive was overwritten. The exact save and file-identity receipt is audit/CHECKPOINT_13_SAVE_RECEIPT.json. All writers have been released for the next Part I batches. Next checkpoint: 2026-11-28T10:58:11Z; next progress review: 2026-11-28T11:13:11Z.
+
+## 2026-11-28 source-output logging correction
+
+Recorded 2026-11-28T10:42:21.515913+00:00. Checkpoint13 included two raw numbered lesson-reading stdout logs,7581 bytes total, so its prior source-exclusion claim was incorrect. Current source-derived outputs have been replaced with honest omission receipts; commands and original output hashes are preserved. Earlier checkpoint ZIPs remain immutable. See audit/SOURCE_LOGGING_CORRECTION.md and audit/SOURCE_OUTPUT_OMISSIONS.jsonl; independent archive review is saved under continuation/weak. This packaging correction is not mathematical progress.
+
+
+### 2026-11-28 11:58 Europe/Berlin — checkpoint14 ready
+
+Readiness recorded at 2026-11-28T10:52:18.686124+00:00 for the scheduled10:58:11UTC gate. Canonical tables are frozen. The validated assembly has 1,974 source-read originals, 1,233 recovered rows, 3,207 reviewed rows, 2,668 rows without an alias, 539 aliases and 9,989 reviewed relations. All20,494 original keys remain accounted for. The validator checks 6,144 exact source cuts; the selected graph has 0 cyclic components. Full certificates, completed chapters and completed parts remain0.
+
+This interval organizes the complete general quotient-integration lesson, the compact dual companion, the Stone–Weierstrass remainder and the compact Casimir/Laplacian lesson. Bounded peer review closes the ordinary-completion L2 provider scope; source comparisons preserve the precise cutoff and modular conventions. The fully read later homogeneous-space/Gelfand-pair lesson remains typed continuation, not canonical count. The disk Taylor boundary assertion has a saved authored uniform-boundedness resolution with its exact provider integration recorded by the owning agent.
+
+The source-output logging defect is explicitly corrected in the current worktree. Checkpoint13 contains two raw source-read outputs totaling7581bytes and a separate9204-byte inventory projection; prior source-exclusion assertions were incorrect for that archive. Earlier ZIPs remain immutable. Thirty-two current source-derived logs now hold omission receipts preserving commands, original byte counts and hashes, while raw source output is outside the archive tree. The corrected logger, packaging guard, detailed correction and independent bounded archive audit are retained. This repair does not count as mathematical movement.
+
+The latest hourly review was10:13:11UTC, comparing09:13 and10:13 dated open-row inventories; its no-movement counter is0. No hourly review is due at this checkpoint. The next review is11:13:11UTC (12:13:11CET), compared against10:13. The next checkpoint is11:43:11UTC (12:43:11CET). This entry records readiness only; actual archive creation and successful durable saving have separate receipts.

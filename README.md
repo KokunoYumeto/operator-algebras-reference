@@ -15,19 +15,23 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (1361 pages) is the reference as far as the review
-has reached: 19 chapters with 2469 units, 2252 of them with their proofs, and 477
-restatements listed under the unit that is their home. It is the review's checkpoint 12 (28 November 2026), and it
+[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (1315 pages) is the reference as far as the review
+has reached: 19 chapters with 2668 units, 1783 of them with their proofs, and 539
+restatements listed under the unit that is their home. It is the review's checkpoint 14 (28 November 2026), and it
 grows as the review goes on.
 
 - **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
   Markdown to LaTeX by pandoc and not rewritten. Left out are only the lesson's own heading of a statement or proof
   (the environment prints one) and its links to other lesson files (a unit's references are its "Uses" line). Where a
   cut ended or began inside a displayed formula, it was carried to the line that closes or opens the display (the
-  list is in [`assembled/CUTS_EXTENDED.txt`](assembled/CUTS_EXTENDED.txt)). Where the review's statement and proof cuts
-  overlap, the overlapping lines appear in both.
+  list is in [`assembled/CUTS_EXTENDED.txt`](assembled/CUTS_EXTENDED.txt)). Each lesson line appears once in its unit:
+  where the review's statement and proof cuts overlap, the statement keeps its own lines and the proof the rest, and a
+  single passage that states and justifies together is printed once, split at the lesson's own proof head where it
+  has one (builds before 28 November 2026 printed the overlapping lines twice).
 - **Beside each unit:** its standing assumptions, the credit where the review gives one, its uses (as references to the
   units of this build), the lesson lines it comes from, and its restatements in other lessons.
 - **The review** is in [`review/`](review/): the units with their cuts, kinds, chapters, standing assumptions, proof
