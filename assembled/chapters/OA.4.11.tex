@@ -1,0 +1,197 @@
+% OA OA.4.11: KMS states in C*-dynamics and equilibrium. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{KMS states in C*-dynamics and equilibrium}
+\chaptermark{KMS states in C*-dynamics and equilibrium}
+\label{oa:OA.4.11}
+\begin{chapterintro}
+The reviewed portion develops finite dimensional kms examples; strip conditions and analytic tests. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Finite dimensional kms examples}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. A is a unital C-star algebra, sigma is a group of star automorphisms with norm-continuous real orbits, and A\_infinity is its algebra of norm-entire elements. The closed strip S(1) has imaginary part between 0 and 1. A=M2(C),rho=diag(p,1-\allowbreak{}p),0<p<1,omega=Tr(rho dot),and sigma\_t=Ad exp(itK) with K self-adjoint.\end{standing}
+\begin{exercise}[The two-dimensional faithful density determines the self-adjoint generator modulo scalars]\label{oa:two-by-two-modular-state-generators}
+Let \(\omega=\operatorname{Tr}(\rho\,\cdot)\) with \(\rho=\operatorname{diag}(p,1-p)\), \(0<p<1\). Using Section 10, find all groups \(\sigma_t=\operatorname{Ad}e^{itK}\), \(K\) self-adjoint, for which \(\omega\) satisfies the modular condition.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} By Theorem 10.3(1), \(\omega\) is \(\sigma\)-invariant, that is, \(e^{-itK}\rho e^{itK}=\rho\) for all \(t\), so \(K\) commutes with \(\rho\). If \(p\ne1/2\), then \(K=\operatorname{diag}(\kappa_1,\kappa_2)\) and \(\sigma_z(e_{12})=e^{iz(\kappa_1-\kappa_2)}e_{12}\). Condition (ii) of Theorem 10.3(2) with \(x=e_{12}\), \(y=e_{21}\) reads \(e^{-(\kappa_1-\kappa_2)}p=\omega(e_{22})=1-p\), so \(\kappa_1-\kappa_2=\log\frac p{1-p}\). The remaining matrix units give the same condition or trivial ones, so \(\sigma_t=\operatorname{Ad}\rho^{it}\), the modular group, in agreement with the KMS characterization of the modular group (Section 1). If \(p=1/2\), then \(\omega\) is a trace and (ii) says \(\omega((\sigma_i(x)-x)y)=0\) for all \(y\), so \(\sigma_i(x)=x\) for all \(x\); then \(e^{\kappa_1-\kappa_2}=1\) for the eigenvalues of \(K\), \(K\) is scalar, and \(\sigma\) is trivial.
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}685-\allowbreak{}685}
+\unituses{\ref{oa:strip-condition-implies-invariance}, \ref{oa:strong-cstar-kms-entire-core-test}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
+
+\section{Strip conditions and analytic tests}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. A is a C-star algebra, sigma is a group of star automorphisms, and omega is a bounded linear functional. The strip has height1.\end{standing}
+\begin{definition}[The closed-strip boundary condition and modular states]\label{oa:bounded-functional-strip-condition}
+Let \(A\) be a C*-algebra, \(\sigma\) a group of \(*\)-automorphisms of \(A\), and \(\omega\) a bounded linear functional on \(A\). The pair \((x,y)\in A\times A\) satisfies the \emph{strip condition} if some function \(F_{x,y}\), bounded and continuous on \(\mathbb S(1)\) and holomorphic inside, satisfies
+\begin{equation*}
+F_{x,y}(t)=\omega(\sigma_t(x)y),\qquad F_{x,y}(t+i)=\omega(y\sigma_t(x))\qquad(t\in\mathbb R).
+\tag{10.1}
+\end{equation*}
+By boundary uniqueness there is at most one such function. A state satisfies the \emph{modular condition} if it is \(\sigma\)-invariant and every pair satisfies the strip condition.
+\end{definition}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}460-\allowbreak{}465}
+\unitcredit{Rudolf Haag, Nicolaas M. Hugenholtz, Marinus Winnink, \emph{On the equilibrium states in quantum statistical mechanics} (1967)}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain.\end{standing}
+\begin{lemma}[A bounded-functional strip continuation has at most one value function]\label{oa:bounded-functional-strip-uniqueness}
+By boundary uniqueness there is at most one such function. A state satisfies the \emph{modular condition} if it is \(\sigma\)-invariant and every pair satisfies the strip condition.
+\end{lemma}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}465-\allowbreak{}465}
+\unituses{\ref{oa:banach-closed-strip-boundary-uniqueness}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. A is unital, sigma is any real group of star automorphisms, omega is bounded linear, and every pair(x,1) has the defined closed-strip function.\end{standing}
+\begin{theorem}[The strip condition against the unit makes a bounded functional invariant]\label{oa:strip-condition-implies-invariance}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Invariance is automatic.}) Let \(A\) be unital, \(\sigma\) any group of \(*\)-automorphisms, and \(\omega\) a bounded linear functional such that every pair \((x,1)\) satisfies the strip condition. Then \(\omega\circ\sigma_t=\omega\) for all \(t\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Fix \(x\) and let \(F=F_{x,1}\). Since \(\sigma_t(1)=1\), \(F(t)=\omega(\sigma_t(x))=F(t+i)\). Define \(G(z)=F(z-ni)\) for \(n\le\operatorname{Im}z\le n+1\), \(n\in\mathbb Z\). The definitions agree on the lines \(\operatorname{Im}z=n\), so \(G\) is continuous on \(\mathbb C\), holomorphic off those lines, and holomorphic everywhere by the Morera argument across a line (Section 1). It is bounded, since \(F\) is. By Liouville's theorem \(G\) is constant, so \(\omega(\sigma_t(x))=G(t)=G(0)=\omega(x)\). No continuity of \(\sigma\) and no positivity of \(\omega\) was used.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}479-\allowbreak{}479}
+\unituses{\ref{oa:bounded-periodic-strip-functions-constant}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. A is a unital C-star algebra, sigma is a group of star automorphisms with norm-continuous real orbits, and A\_infinity is its algebra of norm-entire elements. The closed strip S(1) has imaginary part between 0 and 1. omega is bounded linear; the analytic identity is omega(sigma\_\allowbreak{}i(x)y)=omega(yx) for all y in A. The tested core is a norm-dense real-\allowbreak{}time-\allowbreak{}invariant linear subspace of A\_infinity.\end{standing}
+\begin{theorem}[The bounded-functional strip condition is equivalent to its entire-element identity on a dense invariant core]\label{oa:strong-cstar-kms-entire-core-test}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (\emph{Analytic form.}) Let \(A\) be unital and \(\sigma\) strongly continuous. For a bounded linear functional \(\omega\) the following are equivalent:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \tightlist
+    \item
+      every pair satisfies the strip condition;
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{1}
+    \tightlist
+    \item
+      \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(x\in A_\infty\) and \(y\in A\);
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{2}
+    \tightlist
+    \item
+      \begin{enumerate}
+      \def\labelenumiii{(\roman{enumiii})}
+      \setcounter{enumiii}{1}
+      \tightlist
+      \item
+        holds for all \(x\) in a norm-dense subspace \(\mathcal D_1\subseteq A_\infty\) with \(\sigma_t(\mathcal D_1)\subseteq\mathcal D_1\) for real \(t\), and all \(y\in A\).
+      \end{enumerate}
+    \end{enumerate}
+  \end{itemize}
+
+  Then \(|F_{x,y}|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\), and \(\omega\) is \(\sigma\)-invariant.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (i)\(\Rightarrow\)(ii): for \(x\in A_\infty\), \(z\mapsto\omega(\sigma_z(x)y)\) is continuous on \(\mathbb S(1)\), holomorphic inside and equal to \(F_{x,y}\) on the real line. By boundary uniqueness it equals \(F_{x,y}\), and at \(z=i\) it gives \(\omega(\sigma_i(x)y)=F_{x,y}(i)=\omega(yx)\). (ii)\(\Rightarrow\)(iii) is trivial.
+\end{enumerate}
+
+(iii)\(\Rightarrow\)(i): for \(x\in\mathcal D_1\), put \(G_x(z)=\omega(\sigma_z(x)y)\). It is continuous and holomorphic, because \(z\mapsto\sigma_z(x)\) is norm-entire, and it is bounded on \(\mathbb S(1)\) because \(\|\sigma_{s+iu}(x)\|=\|\sigma_{iu}(x)\|\) is bounded for \(0\le u\le1\). Its boundary values are \(G_x(t)=\omega(\sigma_t(x)y)\) and, by (iii) applied to \(\sigma_t(x)\in\mathcal D_1\), \(G_x(t+i)=\omega(\sigma_i(\sigma_t(x))y)=\omega(y\sigma_t(x))\). For general \(x\), choose \(x_n\in\mathcal D_1\) with \(x_n\to x\). On both boundary lines \(|G_{x_n}-G_{x_m}|\le\|\omega\|\,\|x_n-x_m\|\,\|y\|\), because each \(\sigma_t\) is isometric. By the bounded-strip maximum principle, \(G_{x_n}\) converges uniformly on \(\mathbb S(1)\); the limit is bounded, continuous, holomorphic inside, and has the boundary values (10.1). The bound on \(F_{x,y}\) follows from the maximum principle, since both boundary values are at most \(\|\omega\|\|x\|\|y\|\) in modulus. Invariance follows from (1).
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}480-\allowbreak{}485}
+\unituses{\ref{oa:bounded-functional-strip-uniqueness}, \ref{oa:strong-cstar-dynamics-entire-algebra}, \ref{oa:strip-condition-implies-invariance}, \ref{oa:banach-bounded-strip-maximum}, \ref{oa:analytic-kernel-locally-uniform-holomorphy-occurrence}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. A is a unital C-star algebra, sigma is a group of star automorphisms with norm-continuous real orbits, and A\_infinity is its algebra of norm-entire elements. The closed strip S(1) has imaginary part between 0 and 1.\end{standing}
+\begin{theorem}[Modular states form a convex weak-star compact set]\label{oa:modular-states-convex-weak-star-compact}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  (\emph{The set of modular states.}) Let \(A\) be unital and \(\sigma\) strongly continuous. The set \(K\) of states that satisfy the modular condition is convex and weak*-compact. It may be empty.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  By (1) and (2), \(K\) is the set of states \(\omega\) with \(\omega(\sigma_i(x)y-yx)=0\) for all \(x\in A_\infty\) and \(y\in A\). Each of these conditions is linear and weak*-closed. The state space of a unital C*-algebra is convex and weak*-compact: since states have norm one, it is a weak*-closed subset of the unit ball of \(A^*\), which is weak*-compact by the Banach--Alaoglu theorem. Example 10.5 gives an empty \(K\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}486-\allowbreak{}486}
+\unituses{\ref{oa:strong-cstar-kms-entire-core-test}, \ref{oa:positive-functionals-on-unital-involutive-banach-algebras-have-exact-bounds}, \ref{oa:banach-alaoglu-dual-ball-compactness}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain.\end{standing}
+\begin{unit}[Bounded KMS functionals: invariance, analytic core tests and compactness]\label{oa:bounded-functional-kms-clauses-navigation}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Invariance is automatic.}) Let \(A\) be unital, \(\sigma\) any group of \(*\)-automorphisms, and \(\omega\) a bounded linear functional such that every pair \((x,1)\) satisfies the strip condition. Then \(\omega\circ\sigma_t=\omega\) for all \(t\).
+\item
+  (\emph{Analytic form.}) Let \(A\) be unital and \(\sigma\) strongly continuous. For a bounded linear functional \(\omega\) the following are equivalent:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \tightlist
+    \item
+      every pair satisfies the strip condition;
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{1}
+    \tightlist
+    \item
+      \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(x\in A_\infty\) and \(y\in A\);
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{2}
+    \tightlist
+    \item
+      \begin{enumerate}
+      \def\labelenumiii{(\roman{enumiii})}
+      \setcounter{enumiii}{1}
+      \tightlist
+      \item
+        holds for all \(x\) in a norm-dense subspace \(\mathcal D_1\subseteq A_\infty\) with \(\sigma_t(\mathcal D_1)\subseteq\mathcal D_1\) for real \(t\), and all \(y\in A\).
+      \end{enumerate}
+    \end{enumerate}
+  \end{itemize}
+
+  Then \(|F_{x,y}|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\), and \(\omega\) is \(\sigma\)-invariant.
+\item
+  (\emph{The set of modular states.}) Let \(A\) be unital and \(\sigma\) strongly continuous. The set \(K\) of states that satisfy the modular condition is convex and weak*-compact. It may be empty.
+\end{enumerate}
+\end{unit}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}479-\allowbreak{}486}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. A is a unital C-star algebra, sigma is a group of star automorphisms with norm-continuous real orbits, and A\_infinity is its algebra of norm-entire elements. The closed strip S(1) has imaginary part between 0 and 1. A=C(R/2pi Z) and sigma\_t f(theta)=f(theta-\allowbreak{}t).\allowbreak{}\end{standing}
+\begin{example}[The circle rotation system has no state satisfying the modular strip condition]\label{oa:circle-rotation-has-no-modular-state}
+Let \(A=C(\mathbb T)\), \(\mathbb T=\mathbb R/2\pi\mathbb Z\), with the norm-continuous rotations \(\sigma_t(f)(\theta)=f(\theta-t)\). For a state \(\omega\) with the modular condition, commutativity gives \(F_{x,y}(t+i)=\omega(y\sigma_t(x))=\omega(\sigma_t(x)y)=F_{x,y}(t)\), and the periodicity argument in the proof of Theorem 10.3(1) makes \(F_{x,y}\) constant. With \(x(\theta)=e^{i\theta}\) and \(y=\bar x\), \(\sigma_t(x)y\) is the constant \(e^{-it}\), so \(\omega(\sigma_t(x)y)=e^{-it}\) is not constant. So \(K=\emptyset\) in Theorem 10.3(3).
+\end{example}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}498-\allowbreak{}498}
+\unituses{\ref{oa:bounded-periodic-strip-functions-constant}}\end{unitnotes}

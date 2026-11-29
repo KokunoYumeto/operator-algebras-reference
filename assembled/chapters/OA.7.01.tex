@@ -1,0 +1,146 @@
+% OA OA.7.01: Measured equivalence relations and groupoids. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Measured equivalence relations and groupoids}
+\chaptermark{Measured equivalence relations and groupoids}
+\label{oa:OA.7.01}
+\begin{chapterintro}
+The reviewed portion develops finite borel relations; measured groupoid lifts; recovered components. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Finite borel relations}
+\begin{standing}A countable Borel relation with finite classes has a specified countable Borel action presentation. Class sizes may be unbounded.\end{standing}
+\begin{lemma}[Finite Borel classes have Borel least representatives and sorted sheets]\label{oa:finite-borel-class-sorting}
+Suppose all \(R\)-classes are finite, allowing their sizes to be unbounded. Finite orbit classes and matrix blocks, Lemma 1.1 and Corollary 1.2, abbreviated \textbf{FCB}, proves the following measurable sorting.
+\end{lemma}
+\begin{proof}
+Choose a Borel injection \(\beta:X\to[0,1]\). Enumerate the presenting group. The infimum of \(\beta(gx)\) is a Borel function and is attained on a finite class. Its first attaining index selects the least point \(b(x)\). Repeatedly select the next least distinct value. The resulting ordered points
+
+\begin{equation*}
+x_0(b),\ldots,x_{n-1}(b),\qquad b\in B_n,
+\tag{GMB.10}
+\end{equation*}
+
+are Borel on the Borel set \(B_n\) of representatives of \(n\)-point classes. Their images are Borel by the injective-image theorem. The class-size function is Borel: sum, over the group enumeration, the indicator that the current image differs from all preceding images.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}groupoid-\allowbreak{}reductions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}matrix-\allowbreak{}blocks.\allowbreak{}md:\allowbreak{}126-\allowbreak{}135}
+\unituses{\ref{oa:polish-standard-borel-cardinality-classification}, \ref{oa:polish-borel-analytic-images-and-injective-inversion}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}groupoid-\allowbreak{}reductions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}matrix-\allowbreak{}blocks\#\allowbreak{}2}}\end{unitnotes}
+
+\section{Measured groupoid lifts}
+\begin{standing}R is an increasing union of full-unit finite Borel relations; a is a Borel choice of target-groupoid arrows with the prescribed Borel endpoint map. The proof uses no measure or ergodicity.\end{standing}
+\begin{lemma}[Finite root transports extend a Borel arrow choice to a homomorphism]\label{oa:compatible-finite-arrow-lifts}
+Fix an injective Borel real code on the units. Let \(t_n(x)\) be the point of smallest code in the finite \(F_n\)-class and \(S_n=t_n(X)\). The finite selectors are Borel by 4. Finite sheets without a probability assumption, and \(S_{n+1}\subset S_n\). Start with
+
+\begin{equation*}
+b_1(y,x)=a(y,t_1x)a(x,t_1x)^{-1}.
+\tag{CLR.2}
+\end{equation*}
+
+This is a homomorphism on \(F_1\): at a composable pair the middle factors cancel. Suppose \(b_n\) has been constructed. On \(F_{n+1}|_{S_n}\), put
+
+\[
+ v_n(u,v)=a(u,t_{n+1}v)a(v,t_{n+1}v)^{-1},
+\]
+
+and extend by
+
+\begin{equation*}
+b_{n+1}(y,x)=b_n(y,t_ny)\,
+ v_n(t_ny,t_nx)\,b_n(t_nx,x).
+\tag{CLR.3}
+\end{equation*}
+
+Every composition is defined: the selected arrows have precisely the units prescribed by \(p\). The quotient map \(v_n\) is a homomorphism by the same cancellation as (CLR.2). In a product of two expressions (CLR.3), the two old transports at the intermediate unit cancel and the two quotient arrows compose. Thus \(b_{n+1}\) is a homomorphism. On an old arrow \(t_ny=t_nx\), the quotient arrow is a unit, so \(b_{n+1}=b_n\). Taking the value at the first stage containing an arrow gives a Borel homomorphism on \(R\), and every stage has endpoints \(p\). This proves the theorem, equivalently the finite construction in LIFT Theorem 1.1.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}26-\allowbreak{}47}
+\unituses{\ref{oa:finite-borel-class-sorting}}\end{unitnotes}
+\begin{standing}A countable Borel relation has its countable Borel partial-bijection presentation and a sigma-finite unit measure. Source and range counting are defined by their displayed sums.\end{standing}
+\begin{lemma}[Counting null arrows and quasi-invariant null saturation]\label{oa:counting-null-arrows-and-invariant-null-saturation}
+For a sigma-finite unit measure \(\mu\), write
+
+\begin{equation*}
+\begin{split}
+ \nu_s(C)&=\int_X\#\{y:(y,x)\in C\}\,d\mu(x),\\
+ \nu_r(C)&=\int_X\#\{x:(y,x)\in C\}\,d\mu(y).
+ \end{split}
+\tag{GMB.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+These are the source and range counting measures; in the source text they are respectively \(\mu_r\) and \(\mu_\ell\). The disjoint partial-bijection graphs make their counts measurable. Intersecting each graph with a finite-\(\mu\) source or range cover proves sigma-finiteness.
+
+For a Borel arrow set \(C\), either count vanishes in integral exactly when its endpoint image is null. Consequently
+
+\begin{equation*}
+\nu_s\sim\nu_r
+ \quad\Longleftrightarrow\quad
+ \mu(N)=0\ \Longrightarrow\ \mu([N]_R)=0.
+\tag{GMB.4}
+\end{equation*}
+
+For the forward implication apply equivalence to \(s^{-1}(N)\); for the reverse use
+\(r(C)\subset[s(C)]_R\) and the reversed inclusion. All images are Borel by the countable-section theorem. This also proves that the presenting automorphisms are nonsingular. The full counting and null-saturation proofs appear in Groupoids and measured orbit relations, Proposition 6.1.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}groupoid-\allowbreak{}reductions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}matrix-\allowbreak{}blocks.\allowbreak{}md:\allowbreak{}50-\allowbreak{}71}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}groupoid-\allowbreak{}reductions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}matrix-\allowbreak{}blocks\#\allowbreak{}2}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. The target is a standard Borel groupoid. Its endpoint image is analytic; p is a Borel endpoint-pair homomorphism.\end{standing}
+\begin{lemma}[A measurable endpoint section becomes a Borel arrow choice on an invariant conull reduction]\label{oa:measured-endpoint-arrow-choice}
+Let \(\mathcal H\) be a standard Borel groupoid and let \(Q(a)=(r(a),s(a))\) be its endpoint map. Its image \(\mathcal H'\) is the derived principal groupoid; that image need only be analytic. A Borel homomorphism \(p:R\to\mathcal H'\) means that its endpoint-pair map into the product of the unit space is Borel and preserves composition. We seek a measurable homomorphism \(b:R\to\mathcal H\) with \(Qb=p\).
+
+\textbf{Measured lifting theorem.} Such a lift exists on an invariant conull Borel reduction of \(R\). Arbitrary standard Borel target fibres, finite orbits and infinite orbits are allowed.
+\end{lemma}
+\begin{proof}
+First obtain a measurable arrow choice. Source counting on \(R\) is sigma finite: a countable disjoint graph presentation and an equivalent probability on the units give a countable cover of finite measure. Weight that cover positively to get a probability \(\alpha\) equivalent to source counting. Push it forward through \(p\). The measurable-section theorem, Theorem 7.7 and Theorem 6.2 in Polish spaces and standard Borel spaces, supplies a universally measurable section of \(Q\) on its analytic image. Consequently its composition with \(p\) is measurable for the completion of \(\alpha\).
+
+The Borel-version argument of LIFT Lemma 1.2 replaces this arrow choice by a Borel map: embed the standard Borel target in \([0,1]\), take Borel versions of simple approximants, take their pointwise limit where it lies in the target image, and use a fixed target value elsewhere. The endpoint failure set is now Borel and source-counting null. Its source projection is null, by the countable graph presentation; the saturation of that projection is still null by quasi-invariance. Remove it. We have a Borel arrow choice \(a(y,x)\) with the correct endpoints for every remaining arrow. Set its diagonal values to the appropriate units. This is the general measured selection argument of LIFT Theorem 1.3; it makes no countable-fibre assumption on \(Q\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}18-\allowbreak{}24}
+\unituses{\ref{oa:polish-analytic-measurable-section}, \ref{oa:polish-analytic-universal-measurability}, \ref{oa:polish-borel-envelope-outer-measure}, \ref{oa:completed-measurable-map-borel-version}, \ref{oa:counting-null-arrows-and-invariant-null-saturation}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. The target groupoid and endpoint homomorphism are as in component8.\end{standing}
+\begin{theorem}[A hyperfinite measured relation admits compatible lifts to a standard Borel groupoid]\label{oa:measured-hyperfinite-groupoid-lifting}
+Let \(\mathcal H\) be a standard Borel groupoid and let \(Q(a)=(r(a),s(a))\) be its endpoint map. Its image \(\mathcal H'\) is the derived principal groupoid; that image need only be analytic. A Borel homomorphism \(p:R\to\mathcal H'\) means that its endpoint-pair map into the product of the unit space is Borel and preserves composition. We seek a measurable homomorphism \(b:R\to\mathcal H\) with \(Qb=p\).
+
+\textbf{Measured lifting theorem.} Such a lift exists on an invariant conull Borel reduction of \(R\). Arbitrary standard Borel target fibres, finite orbits and infinite orbits are allowed.
+\end{theorem}
+\begin{proof}
+First obtain a measurable arrow choice. Source counting on \(R\) is sigma finite: a countable disjoint graph presentation and an equivalent probability on the units give a countable cover of finite measure. Weight that cover positively to get a probability \(\alpha\) equivalent to source counting. Push it forward through \(p\). The measurable-section theorem, Theorem 7.7 and Theorem 6.2 in Polish spaces and standard Borel spaces, supplies a universally measurable section of \(Q\) on its analytic image. Consequently its composition with \(p\) is measurable for the completion of \(\alpha\).
+
+The Borel-version argument of LIFT Lemma 1.2 replaces this arrow choice by a Borel map: embed the standard Borel target in \([0,1]\), take Borel versions of simple approximants, take their pointwise limit where it lies in the target image, and use a fixed target value elsewhere. The endpoint failure set is now Borel and source-counting null. Its source projection is null, by the countable graph presentation; the saturation of that projection is still null by quasi-invariance. Remove it. We have a Borel arrow choice \(a(y,x)\) with the correct endpoints for every remaining arrow. Set its diagonal values to the appropriate units. This is the general measured selection argument of LIFT Theorem 1.3; it makes no countable-fibre assumption on \(Q\).
+
+Fix an injective Borel real code on the units. Let \(t_n(x)\) be the point of smallest code in the finite \(F_n\)-class and \(S_n=t_n(X)\). The finite selectors are Borel by 4. Finite sheets without a probability assumption, and \(S_{n+1}\subset S_n\). Start with
+
+\begin{equation*}
+b_1(y,x)=a(y,t_1x)a(x,t_1x)^{-1}.
+\tag{CLR.2}
+\end{equation*}
+
+This is a homomorphism on \(F_1\): at a composable pair the middle factors cancel. Suppose \(b_n\) has been constructed. On \(F_{n+1}|_{S_n}\), put
+
+\[
+ v_n(u,v)=a(u,t_{n+1}v)a(v,t_{n+1}v)^{-1},
+\]
+
+and extend by
+
+\begin{equation*}
+b_{n+1}(y,x)=b_n(y,t_ny)\,
+ v_n(t_ny,t_nx)\,b_n(t_nx,x).
+\tag{CLR.3}
+\end{equation*}
+
+Every composition is defined: the selected arrows have precisely the units prescribed by \(p\). The quotient map \(v_n\) is a homomorphism by the same cancellation as (CLR.2). In a product of two expressions (CLR.3), the two old transports at the intermediate unit cancel and the two quotient arrows compose. Thus \(b_{n+1}\) is a homomorphism. On an old arrow \(t_ny=t_nx\), the quotient arrow is a unit, so \(b_{n+1}=b_n\). Taking the value at the first stage containing an arrow gives a Borel homomorphism on \(R\), and every stage has endpoints \(p\). This proves the theorem, equivalently the finite construction in LIFT Theorem 1.1.
+
+This construction also handles periodic classes. Assigning an arbitrary lift to each step of a finite cycle would require a separate check that the cycle product is the unit. Formula (CLR.3) builds that identity into the lift.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}18-\allowbreak{}20}
+\unituses{\ref{oa:measured-endpoint-arrow-choice}, \ref{oa:compatible-finite-arrow-lifts}}\end{unitnotes}
+
+\section{Recovered components}
+\begin{standing}0<lambda<1; discrete affine group and Lebesgue measure on R.\end{standing}
+\begin{example}[The one-scale affine group and its invariant free conull subset]\label{oa:the-one-scale-affine-group-and-its-invariant-free-conull-subset}
+\emph{Solution.} Put \(D_\lambda=\sum_{n\in\mathbb Z}\mathbb Q\lambda^n\), using finite sums, and \(\Gamma_\lambda=\{(n,b):n\in\mathbb Z,b\in D_\lambda\}\) with \((n,b)(m,c)=(n+m,b+\lambda^n c)\). The additive group \(D_\lambda\) is countable, contains \(\mathbb Q\), and is invariant under multiplication by each \(\lambda^n\). These facts prove that the displayed affine maps form a countable group, with inverse \((-n,-\lambda^{-n}b)\). Give it the discrete topology. On the Lebesgue line it acts nonsingularly; a nonidentity translation fixes no point and any element of nonunit slope fixes just one. Removing all these fixed points and their countable translates gives an invariant conull free standard Borel set.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}255-\allowbreak{}255}\end{unitnotes}
+\begin{standing}a,c in Q positive and b,d in Q; Lebesgue measure on R.\end{standing}
+\begin{example}[The rational affine group acts freely on the irrationals]\label{oa:the-rational-affine-group-acts-freely-on-the-irrationals}
+\emph{Solution.} The group consists of \(x\mapsto ax+b\), \(a\in\mathbb Q_{>0}\), \(b\in\mathbb Q\), with product \((a,b)(c,d)=(ac,b+ad)\) and inverse \((a^{-1},-a^{-1}b)\). It is countable discrete. Nonidentity translations fix no points; a nonunit slope fixes the rational point \(b/(1-a)\). Thus the invariant conull set \(\mathbb R\setminus\mathbb Q\) is free. Lebesgue measure is nonsingular, and rational translations are ergodic by the full convolution argument of Solution 5.7. Proposition 4.1 excludes an equivalent sigma-finite invariant measure, since dilation by two changes the measure. The crossed product is a type III factor by the free-action criteria.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}269-\allowbreak{}269}\end{unitnotes}

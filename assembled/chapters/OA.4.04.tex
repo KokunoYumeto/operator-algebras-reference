@@ -1,0 +1,692 @@
+% OA OA.4.04: The KMS condition, centralizers, invariant weights. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{The KMS condition, centralizers, invariant weights}
+\chaptermark{The KMS condition}
+\label{oa:OA.4.04}
+\begin{chapterintro}
+The reviewed portion develops centralizer criteria; closed halfstrip and full finite domain; finite weight analytic generator tests; half strip finite domain multipliers; normal kms strip tests. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Centralizer criteria}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{theorem}[Fixed modular elements are exactly the finite-domain multipliers commuting with the weight pairing]\label{oa:finite-weight-centralizer-multiplier-criterion}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  (\emph{Centralizer.}) An element \(a\in M\) satisfies \(\sigma_t(a)=a\) for all \(t\) if and only if \(a\) is a multiplier of \(\mathfrak m\) and \(\varphi(az)=\varphi(za)\) for all \(z\in\mathfrak m\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  If \(a\) is a multiplier of \(\mathfrak m\) with \(\varphi(az)=\varphi(za)\), then by the last statement of (4) and by (5) with \(b=a\), \(a\in D(\sigma_i)\) and \(\sigma_i(a)=a\). Its strip function \(\Phi\) on \(\mathbb S(1)\) satisfies \(\Phi(t+i)=\sigma_t(\sigma_i(a))=\Phi(t)\). For \(\omega\in M_*\), the periodic extension of \(\omega\circ\Phi\) is entire and bounded, as in the proof of Theorem 10.3(1), hence constant; so \(\omega(\sigma_t(a))=\omega(a)\) for all \(\omega\), and \(\sigma_t(a)=a\). Conversely, if \(\sigma_t(a)=a\) for all \(t\), the constant function is a strip function, so \(a\) is entire with \(\sigma_i(a)=a\), and (5) with \(b=a\), together with (4), gives the multiplier property and \(\varphi(xa)=\varphi(ax)\) on \(\mathfrak m\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}584-\allowbreak{}584}
+\unituses{\ref{oa:finite-weight-multiplier-domain-equivalence}, \ref{oa:upper-strip-finite-weight-pairing-criterion}, \ref{oa:bounded-periodic-strip-functions-constant}}\end{unitnotes}
+
+\section{Closed halfstrip and full finite domain}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
+\begin{unit}[Reflection and the finite centralizer identity]\label{oa:halfstrip-section-4}
+\par\noindent\textbf{Reflecting the strip proves the centralizer endpoint identity}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}200-\allowbreak{}200}\end{unitnotes}
+
+\section{Finite weight analytic generator tests}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{lemma}[The two endpoint inclusions justify every finite weight product in the pairing]\label{oa:upper-strip-finite-product-domains}
+The products in (SM.3) have the required domains before their weights are compared. Indeed, for \(z=y^*x\), with \(x,y\in\mathfrak n\), (SM.2) gives
+
+\begin{equation*}
+\begin{aligned}
+ za&=y^*(xa),\\
+ bz&=(yb^*)^*x.
+ \end{aligned}
+\tag{SM.4}
+\end{equation*}
+
+Both products belong to \(\mathfrak m\); finite sums give this conclusion for every \(z\in\mathfrak m\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}47-\allowbreak{}57}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{lemma}[Adjoint reflection is an involutive correspondence between upper and lower operator strips]\label{oa:upper-lower-strip-adjoint-reflection}
+Let \(S_-=\{z:-1\leq\operatorname{Im}z\leq0\}\). If \(F\) is a bounded continuous upper-strip function as above, define
+
+\begin{equation*}
+G(z)=F(\overline z)^*.
+\tag{SM.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The involution preserves norms and is sigma-weakly continuous. For the latter assertion, every normal functional \(\omega\) gives another normal functional
+\(\omega^\sharp(x)=\overline{\omega(x^*)}\), as follows directly from the vector-coefficient description of the predual in Its dual is exactly B(H) and The concrete predual and its intrinsic norm. Thus each scalar test of \(G\) is continuous.
+
+Reflection together with the conjugate-linear involution preserves holomorphy. To check this in norm, expand \(F\) near an interior point \(w\) as
+\(F(w+\zeta)=\sum_{k\geq0}C_k\zeta^k\), with a norm-convergent power series. Near \(\overline w\) the function \(G\) has the norm-convergent series
+\(\sum_{k\geq0}C_k^*(z-\overline w)^k\). The required local series theorem is supplied in the scalar complex-analysis programme, followed by the predual Cauchy argument in HS-01.
+
+Since each \(\sigma_t\) preserves adjoints, the boundary and endpoint of \(G\) are
+
+\begin{equation*}
+\begin{aligned}
+ G(t)&=\sigma_t(a^*),\\
+ G(-i)&=b^*.
+ \end{aligned}
+\tag{SM.6}
+\end{equation*}
+
+Applying the same construction to \(G\) recovers \(F\). We have therefore established a bijection of the two strip problems, including the complete closed-strip topology and their endpoint values.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}61-\allowbreak{}85}
+\unituses{\ref{oa:automorphism-strip-adjoint-reflection}, \ref{oa:norming-subspace-banach-holomorphy}, \ref{oa:holomorphy-taylor-expansion-cauchy-estimates}, \ref{oa:bounded-operators-are-exactly-the-dual-of-the-hilbert-projective-completion}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{lemma}[An upper operator strip is unique and its upper edge is the real orbit of its endpoint]\label{oa:upper-strip-endpoint-uniqueness-and-covariance}
+For completeness, an upper-strip extension is unique: apply every element of \(M_*\) to the difference of two extensions and use MA-08's boundary uniqueness. These scalar differences vanish on the real edge, so vanish on the strip; the predual separates the points of \(M\). Moreover, normality of \(\sigma_s\), supplied by MF-06, permits applying it to \(F\). Comparing the two extensions with real edge \(\sigma_{t+s}(a)\) gives \(F(z+s)=\sigma_s(F(z))\). On the upper edge this reads
+
+\begin{equation*}
+F(t+i)=\sigma_t(b).
+\tag{SM.7}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}87-\allowbreak{}91}
+\unituses{\ref{oa:banach-closed-strip-boundary-uniqueness}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{lemma}[The two finite-pair criteria correspond exactly by taking adjoints]\label{oa:finite-pairing-upper-lower-reflection}
+We use AG-06 with the pair \(A=a^*\), \(B=b^*\). That theorem, with its proof on the full closed modular domain, says that the lower strip with endpoint \(B\) exists exactly when
+
+\begin{equation*}
+\begin{aligned}
+ A\mathfrak n^*&\subseteq\mathfrak n^*,\\
+ \mathfrak n B&\subseteq\mathfrak n,\\
+ \varphi(Ax)&=\varphi(xB).
+ \end{aligned}
+\tag{SM.8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The last equality is required for every \(x\in\mathfrak m\). Taking adjoints in the first inclusion converts it exactly to
+\(\mathfrak n a\subseteq\mathfrak n\). The second one is exactly
+\(\mathfrak n b^*\subseteq\mathfrak n\).
+
+To compare the last identity with (SM.3), let \(z\in\mathfrak m\) and set \(x=z^*\). Its two products are in \(\mathfrak m\), by (SM.4) and closure under adjoints. Conjugating the equality
+\(\varphi(a^*z^*)=\varphi(z^*b^*)\) gives precisely
+\(\varphi(za)=\varphi(bz)\). Conversely, conjugating (SM.3) and making the same substitution gives the last equality in (SM.8), for every \(x\in\mathfrak m\).
+
+Thus (SM.2)--(SM.3) are equivalent to the complete lower-strip criterion for \((a^*,b^*)\). SM-02 converts that criterion to the upper-strip extension of \(a\) with endpoint \(b\). It also proves uniqueness of \(b\). This establishes both directions of SM-01.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}98-\allowbreak{}117}
+\unituses{\ref{oa:upper-lower-strip-adjoint-reflection}, \ref{oa:upper-strip-finite-product-domains}, \ref{oa:single-weight-imaginary-generator-is-the-exact-finite-pair-test}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{lemma}[The finite-domain pairing determines the upper endpoint by a direct positivity test]\label{oa:finite-weight-pairing-endpoint-uniqueness}
+There is also a useful uniqueness test entirely inside the finite domains. If \(b_1,b_2\) both satisfy (SM.2)--(SM.3), put \(d=b_1-b_2\). Then
+\(\mathfrak n d^*\subseteq\mathfrak n\) and \(\varphi(dz)=0\) on \(\mathfrak m\). For \(y\in\mathfrak n\), choose \(x=yd^*\in\mathfrak n\) and \(z=y^*x\). It follows that
+
+\begin{equation*}
+\begin{aligned}
+ 0&=\varphi(dy^*yd^*)\\
+  &=\varphi((yd^*)^*(yd^*)).
+ \end{aligned}
+\tag{SM.9}
+\end{equation*}
+
+Faithfulness gives \(yd^*=0\) for every \(y\in\mathfrak n\). Semifiniteness means that \(\mathfrak m\) is sigma-weakly dense in \(M\), by The finite part of an extended-valued weight. Since \(\mathfrak n\) is a linear left ideal, it contains \(\mathfrak m=\operatorname{span}(\mathfrak n^*\mathfrak n)\), so it too is dense. Separate sigma-weak continuity of multiplication, proved in The ultraweak convergence needed by finite cutoffs, extends \(yd^*=0\) to all \(y\in M\). Taking \(y=1\) gives \(d=0\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}121-\allowbreak{}132}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}1}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \ref{oa:bounded-weak-ultraweak-coefficient-tests}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{unit}[Upper-strip criterion: exact adjoint transport and finite-domain uniqueness]\label{oa:upper-strip-finite-pair-proof-navigation}
+We use AG-06 with the pair \(A=a^*\), \(B=b^*\). That theorem, with its proof on the full closed modular domain, says that the lower strip with endpoint \(B\) exists exactly when
+
+\begin{equation*}
+\begin{aligned}
+ A\mathfrak n^*&\subseteq\mathfrak n^*,\\
+ \mathfrak n B&\subseteq\mathfrak n,\\
+ \varphi(Ax)&=\varphi(xB).
+ \end{aligned}
+\tag{SM.8}
+\end{equation*}
+
+The last equality is required for every \(x\in\mathfrak m\). Taking adjoints in the first inclusion converts it exactly to
+\(\mathfrak n a\subseteq\mathfrak n\). The second one is exactly
+\(\mathfrak n b^*\subseteq\mathfrak n\).
+
+To compare the last identity with (SM.3), let \(z\in\mathfrak m\) and set \(x=z^*\). Its two products are in \(\mathfrak m\), by (SM.4) and closure under adjoints. Conjugating the equality
+\(\varphi(a^*z^*)=\varphi(z^*b^*)\) gives precisely
+\(\varphi(za)=\varphi(bz)\). Conversely, conjugating (SM.3) and making the same substitution gives the last equality in (SM.8), for every \(x\in\mathfrak m\).
+
+Thus (SM.2)--(SM.3) are equivalent to the complete lower-strip criterion for \((a^*,b^*)\). SM-02 converts that criterion to the upper-strip extension of \(a\) with endpoint \(b\). It also proves uniqueness of \(b\). This establishes both directions of SM-01.
+
+The earlier full-domain argument matters here. In the reverse implication, AG-06 first obtains a modular-operator identity on the Tomita algebra. AG-05 proves that algebra is a graph core for the required powers. Closedness then gives the identity on the entire domain of \(\Delta\), and HS-01 constructs the bounded strip. Hence using AG-06 in this proof does not promote an equality on merely dense test vectors to an unproved domain identity.
+
+There is also a useful uniqueness test entirely inside the finite domains. If \(b_1,b_2\) both satisfy (SM.2)--(SM.3), put \(d=b_1-b_2\). Then
+\(\mathfrak n d^*\subseteq\mathfrak n\) and \(\varphi(dz)=0\) on \(\mathfrak m\). For \(y\in\mathfrak n\), choose \(x=yd^*\in\mathfrak n\) and \(z=y^*x\). It follows that
+
+\begin{equation*}
+\begin{aligned}
+ 0&=\varphi(dy^*yd^*)\\
+  &=\varphi((yd^*)^*(yd^*)).
+ \end{aligned}
+\tag{SM.9}
+\end{equation*}
+
+Faithfulness gives \(yd^*=0\) for every \(y\in\mathfrak n\). Semifiniteness means that \(\mathfrak m\) is sigma-weakly dense in \(M\), by The finite part of an extended-valued weight. Since \(\mathfrak n\) is a linear left ideal, it contains \(\mathfrak m=\operatorname{span}(\mathfrak n^*\mathfrak n)\), so it too is dense. Separate sigma-weak continuity of multiplication, proved in The ultraweak convergence needed by finite cutoffs, extends \(yd^*=0\) to all \(y\in M\). Taking \(y=1\) gives \(d=0\).
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}98-\allowbreak{}132}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M=M2(C), h is positive invertible and phi=Tr(h dot).\end{standing}
+\begin{example}[Finite matrix trace pairings give the upper endpoint h-inverse a h]\label{oa:upper-strip-matrix-weight-endpoint}
+\par\noindent\textbf{A matrix calculation fixes the sign}\par 
+
+Let \(M=M_2(\mathbb C)\) and
+\(\varphi(x)=\operatorname{Tr}(hx)\), where \(h\) is positive and invertible. The finite-dimensional modular calculation in A block model with infinite mass and arbitrarily fast modular motion gives \(\sigma_z(a)=h^{iz}ah^{-iz}\). In particular,
+
+\begin{equation*}
+\sigma_i(a)=h^{-1}ah.
+\tag{SM.10}
+\end{equation*}
+\end{example}
+\begin{proof}
+Every matrix belongs to both finite domains. Directly, cyclicity of the finite matrix trace gives
+
+\begin{equation*}
+\begin{aligned}
+ \varphi(za)&=\operatorname{Tr}(ahz),\\
+ \varphi(bz)&=\operatorname{Tr}(hbz).
+ \end{aligned}
+\tag{SM.11}
+\end{equation*}
+
+Cyclicity follows by writing the trace of a product as
+\(\sum_{j,k}X_{jk}Y_{kj}\) and interchanging the two finite indices. The equality of the two expressions in (SM.11) for every matrix \(z\) forces \(ah=hb\): testing \(z=E_{jk}\) reads each entry of their difference. Thus \(b=h^{-1}ah\), confirming the upper, rather than lower, imaginary-time sign.
+
+If \(h\) is diagonal with entries \(r_j>0\), the endpoint of \(E_{jk}\) is \((r_k/r_j)E_{jk}\). This elementary check is useful because the real modular group has the factor \((r_j/r_k)^{it}\); substituting \(t=i\) reverses that ratio.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}134-\allowbreak{}157}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}kms-\allowbreak{}characterization\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is the bounded product of M2 over n>=1, h\_\allowbreak{}n=diag(1,exp(n)), phi on positive elements is sum Tr(h\_n x\_n), a\_n=E21, and b\_n=exp(-n)E21.\end{standing}
+\begin{lemma}[The infinite-block upper-strip example satisfies both complete finite-domain inclusions and pairing]\label{oa:infinite-block-weight-strip-domain-calculation}
+The finite-domain conditions can also be checked without the theorem. Write \(c_{1,n},c_{2,n}\) for the columns of \(x_n\), and put \(Q(x)=\varphi(x^*x)\). Then
+
+\begin{equation*}
+\begin{gathered}
+ Q(x)\\
+ =\sum_n\|c_{1,n}\|^2\\
+ +\sum_n e^n\|c_{2,n}\|^2.
+ \end{gathered}
+\tag{SM.15}
+\end{equation*}
+
+The only nonzero column of \(x_na_n\) is its first, equal to \(c_{2,n}\). The only nonzero column of \(x_nb_n^*\) is its second, equal to \(e^{-n}c_{1,n}\). Consequently,
+
+\begin{equation*}
+\begin{gathered}
+ Q(xa)\\
+ =\sum_n\|c_{2,n}\|^2,\\
+ Q(xb^*)\\
+ =\sum_n e^{-n}\|c_{1,n}\|^2.
+ \end{gathered}
+\tag{SM.16}
+\end{equation*}
+
+Each is bounded above by (SM.15). Thus both inclusions in (SM.2) hold on the whole finite left ideal.
+
+In each block the two finite traces
+\(\operatorname{Tr}(h_nz_na_n)\) and
+\(\operatorname{Tr}(h_nb_nz_n)\) both equal \((z_n)_{12}\).
+For \(z=y^*x\) with \(x,y\in\mathfrak n\), put \(u_n=c_{1,n}(y)\) and \(v_n=c_{2,n}(x)\). Formula (SM.15) makes both sequences square summable. Their Hilbert norms give the bound
+
+\begin{equation*}
+\begin{gathered}
+ \sum_n |(z_n)_{12}|\\
+ \leq \|u\|_2\|v\|_2<\infty.
+ \end{gathered}
+\tag{SM.17}
+\end{equation*}
+
+The GNS polarization formula in WG-005 identifies the finite extension of \(\varphi\) with these absolutely convergent block sums. Summing the block identity, then taking finite linear combinations, proves (SM.3) for every \(z\in\mathfrak m\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}197-\allowbreak{}235}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}5}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is the bounded product of M2 over n>=1; h\_\allowbreak{}n=diag(1,exp(n)),phi=sum Tr(h\_n dot) on positive elements, a\_n=E21 and b\_n=exp(-n)E21.\end{standing}
+\begin{example}[An infinite-weight block system has a bounded upper strip whose real-edge norm jumps by two]\label{oa:infinite-weight-bounded-strip-with-norm-jumps}
+Here is an infinite-weight example that satisfies every condition of SM-01. Take \(M=\prod_{n\geq1}M_2(\mathbb C)\), put \(h_n=\operatorname{diag}(1,e^n)\), and define
+
+\begin{equation*}
+\begin{gathered}
+ \varphi(x)\\
+ =\sum_{n\geq1}\operatorname{Tr}(h_nx_n).
+ \end{gathered}
+\tag{SM.12}
+\end{equation*}
+
+This defines the weight for \(x\geq0\). KM-08 proves faithfulness, normality for arbitrary increasing nets, semifiniteness, and its modular action by identifying the full closed Tomita operator. In particular, \(\varphi(1)=\infty\).
+
+Set \(a_n=E_{21}\) and \(b_n=e^{-n}E_{21}\). They define bounded elements of \(M\), and the strip is
+
+\begin{equation*}
+F(z)_n=e^{inz}E_{21}.
+\tag{SM.13}
+\end{equation*}
+
+Its norm is at most one for \(0\leq\operatorname{Im}z\leq1\), its real edge is \(\sigma_t(a)\), and its upper endpoint is \(b\).
+\end{example}
+\begin{proof}
+We check all the analytic assertions. In the faithful block representation on
+\(\bigoplus_{n\geq1}\mathbb C^2\), a vector coefficient is a sum of continuous scalar functions dominated by
+\(\sum_n\|\xi_n\|\|\eta_n\|<\infty\), by Hilbert-space Cauchy--Schwarz. Finite partial sums therefore converge uniformly on the whole strip. CP-03 represents every normal functional as an absolutely convergent sum of such coefficients; the uniform operator bound gives the same uniform approximation for that sum. This proves sigma-weak continuity, including at both boundaries. Around an interior point \(z_0\) with \(\operatorname{Im}z_0=\delta>0\), choose \(0<r<\delta\). The \(k\)-th exponential coefficient has norm \(A_k\), the supremum over \(n\geq1\) of \(e^{-n\delta}n^k/k!\). Bounding this supremum by the nonnegative sum and then summing the exponential series gives
+
+\begin{equation*}
+\begin{gathered}
+ \sum_{k\geq0}A_kr^k\\
+ \leq\sum_{n\geq1}e^{-n(\delta-r)}\\
+ <\infty .
+ \end{gathered}
+\tag{SM.14}
+\end{equation*}
+
+Hence the coordinate power series converges in the product norm for \(|z-z_0|\leq r\) and equals \(F\). This proves norm holomorphy in the interior.
+
+The finite-domain conditions can also be checked without the theorem. Write \(c_{1,n},c_{2,n}\) for the columns of \(x_n\), and put \(Q(x)=\varphi(x^*x)\). Then
+
+\begin{equation*}
+\begin{gathered}
+ Q(x)\\
+ =\sum_n\|c_{1,n}\|^2\\
+ +\sum_n e^n\|c_{2,n}\|^2.
+ \end{gathered}
+\tag{SM.15}
+\end{equation*}
+
+The only nonzero column of \(x_na_n\) is its first, equal to \(c_{2,n}\). The only nonzero column of \(x_nb_n^*\) is its second, equal to \(e^{-n}c_{1,n}\). Consequently,
+
+\begin{equation*}
+\begin{gathered}
+ Q(xa)\\
+ =\sum_n\|c_{2,n}\|^2,\\
+ Q(xb^*)\\
+ =\sum_n e^{-n}\|c_{1,n}\|^2.
+ \end{gathered}
+\tag{SM.16}
+\end{equation*}
+
+Each is bounded above by (SM.15). Thus both inclusions in (SM.2) hold on the whole finite left ideal.
+
+In each block the two finite traces
+\(\operatorname{Tr}(h_nz_na_n)\) and
+\(\operatorname{Tr}(h_nb_nz_n)\) both equal \((z_n)_{12}\).
+For \(z=y^*x\) with \(x,y\in\mathfrak n\), put \(u_n=c_{1,n}(y)\) and \(v_n=c_{2,n}(x)\). Formula (SM.15) makes both sequences square summable. Their Hilbert norms give the bound
+
+\begin{equation*}
+\begin{gathered}
+ \sum_n |(z_n)_{12}|\\
+ \leq \|u\|_2\|v\|_2<\infty.
+ \end{gathered}
+\tag{SM.17}
+\end{equation*}
+
+The GNS polarization formula in WG-005 identifies the finite extension of \(\varphi\) with these absolutely convergent block sums. Summing the block identity, then taking finite linear combinations, proves (SM.3) for every \(z\in\mathfrak m\).
+
+Finally let \(t_n=\pi/n\), so \(t_n\to0\). The \(n\)-th block of \(F(t_n)-F(0)\) is \(-2E_{21}\). Since \(F(0)=a\), we obtain
+
+\begin{equation*}
+\|F(t_n)-a\|=2.
+\tag{SM.18}
+\end{equation*}
+
+Thus the real edge is not norm continuous, although the bounded upper-strip extension and all finite-domain identities exist. The topology specified in SM-01 retains this legitimate example and the arbitrary-von-Neumann-algebra scope of the theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}161-\allowbreak{}180}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}kms-\allowbreak{}characterization\#\allowbreak{}6}, \ref{oa:bounded-operators-are-exactly-the-dual-of-the-hilbert-projective-completion}, \ref{oa:infinite-block-weight-strip-domain-calculation}, \ref{oa:positive-semidefinite-form-identities}, \ref{oa:exponential-series-group-conjugation}, \ref{oa:exponential-direct-difference-quotient}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). y and yc belong to a; c belongs to M.\end{standing}
+\begin{lemma}[A finite involutive product transports through the modular square root by Jc*J]\label{oa:gns-product-square-root-transport}
+(ii)\(\Rightarrow\)(i). Let \(b\) be as in (ii). \emph{Step 1.} If \(y\in\mathfrak a\) and \(c\in M\) with \(yc\in\mathfrak a\), then
+\begin{equation*}
+\Delta^{1/2}\Lambda(yc)=JS\Lambda(yc)=J\Lambda(c^*y^*)=Jc^*S\Lambda(y)=(Jc^*J)\,\Delta^{1/2}\Lambda(y).
+\tag{11.2}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}634-\allowbreak{}638}
+\unituses{\ref{oa:closed-conjugate-involution-modular-polar-data}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). n a is contained in n, n b* is contained in n, and phi(za)=phi(bz) on m. The vectors x,y are in a0.\end{standing}
+\begin{lemma}[A finite pairing identity gives an exact unit-height relation between two entire GNS forms]\label{oa:finite-pair-identity-shifted-entire-forms}
+\emph{Step 2.} Let \(x,y\in\mathfrak a_0\) and define the entire functions
+\[
+h(w)=\langle a'\Delta^{-iw}\Lambda(x),\Delta^{-i\bar w}\Lambda(y)\rangle,\qquad k(w)=\langle b''^*\Delta^{-iw}\Lambda(x),\Delta^{-i\bar w}\Lambda(y)\rangle .
+\]
+\end{lemma}
+\begin{proof}
+For real \(t\) let \(x_t=\sigma_{-t}(x)\) and \(y_t=\sigma_{-t}(y)\); they lie in \(\mathfrak a\), and \(\Lambda(x_t)=\Delta^{-it}\Lambda(x)\), \(\Lambda(y_t)=\Delta^{-it}\Lambda(y)\) are entire vectors. Compute \(c(t)=\varphi(y_t^*x_ta)=\langle\Lambda(x_ta),\Lambda(y_t)\rangle\) in two ways. By (11.2) with \(c=a\),
+\[
+c(t)=\langle\Delta^{1/2}\Lambda(x_ta),\Delta^{-1/2}\Lambda(y_t)\rangle=\langle a'\Delta^{1/2}\Delta^{-it}\Lambda(x),\Delta^{-1/2}\Delta^{-it}\Lambda(y)\rangle=h(t+i/2).
+\]
+By (ii) with \(y_t^*x_t\in\mathfrak m\), and (11.2) with \(c=b^*\),
+\[
+c(t)=\varphi(by_t^*x_t)=\langle\Lambda(x_t),\Lambda(y_tb^*)\rangle=\langle\Delta^{-1/2}\Lambda(x_t),b''\Delta^{1/2}\Lambda(y_t)\rangle=k(t-i/2).
+\]
+So the entire functions \(w\mapsto h(w+i/2)\) and \(w\mapsto k(w-i/2)\) agree on the real line, hence everywhere: \(h(w+i)=k(w)\). In particular \(|h(t+i)|=|k(t)|\le\|b\|\,\|\Lambda(x)\|\,\|\Lambda(y)\|\).
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}641-\allowbreak{}653}
+\unituses{\ref{oa:gns-product-square-root-transport}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}7}, \ref{oa:identity-theorem-accumulating-zeros}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). a,b belong to M. The finite products in the pairing are justified by n a subset n and n b* subset n: (y*x)a=y*(xa) and b(y*x)=(yb*)*x.\end{standing}
+\begin{theorem}[An upper imaginary-time endpoint is exactly determined by the two finite-domain inclusions and weight pairing]\label{oa:upper-strip-finite-weight-pairing-criterion}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  (\emph{Analytic form of the modular condition.}) For \(a\in M\) the following are equivalent: (i) \(a\in D(\sigma_i)\); (ii) \(\mathfrak na\subseteq\mathfrak n\), and there is \(b\in M\) with \(\mathfrak nb^*\subseteq\mathfrak n\) and \(\varphi(xa)=\varphi(bx)\) for all \(x\in\mathfrak m\). If they hold, every \(b\) as in (ii) equals \(\sigma_i(a)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  (i)\(\Rightarrow\)(ii). Let \(a\in D(\sigma_i)\) and \(b=\sigma_i(a)\). By the nesting in Theorem 5.2(4), \(a\in D(\sigma_{i/2})\), so \(\mathfrak na\subseteq\mathfrak n\) by (2). By Theorem 9.1(1), \(a^*\in D(\sigma_{-i})\) with \(\sigma_{-i}(a^*)=b^*\), and by Theorem 5.2(3), \(b^*\in D(\sigma_i)\subseteq D(\sigma_{i/2})\); so \(\mathfrak nb^*\subseteq\mathfrak n\). By Theorem 5.2(4), \(\sigma_{i/2}(b^*)=\sigma_{i/2}\sigma_{-i}(a^*)=\sigma_{-i/2}(a^*)=\sigma_{i/2}(a)^*\). For \(x=w^*v\) with \(v,w\in\mathfrak n\), (11.1) gives
+  \[
+  \varphi(xa)=\langle\Lambda(va),\Lambda(w)\rangle=\langle J\sigma_{i/2}(a)^*J\Lambda(v),\Lambda(w)\rangle,
+  \]
+  \[
+  \varphi(bx)=\langle\Lambda(v),\Lambda(wb^*)\rangle=\langle\Lambda(v),J\sigma_{i/2}(a)J\Lambda(w)\rangle=\langle J\sigma_{i/2}(a)^*J\Lambda(v),\Lambda(w)\rangle .
+  \]
+  By linearity \(\varphi(xa)=\varphi(bx)\) on \(\mathfrak m\).
+\end{enumerate}
+
+(ii)\(\Rightarrow\)(i). Let \(b\) be as in (ii). \emph{Step 1.} If \(y\in\mathfrak a\) and \(c\in M\) with \(yc\in\mathfrak a\), then
+\begin{equation*}
+\Delta^{1/2}\Lambda(yc)=JS\Lambda(yc)=J\Lambda(c^*y^*)=Jc^*S\Lambda(y)=(Jc^*J)\,\Delta^{1/2}\Lambda(y).
+\tag{11.2}
+\end{equation*}
+Under (ii), \(ya\) and \(yb^*\) lie in \(\mathfrak a\) for every \(y\in\mathfrak a\): they lie in \(\mathfrak n\), and their adjoints \(a^*y^*\), \(by^*\) lie in the left ideal \(\mathfrak n\). Put \(a'=Ja^*J\) and \(b''=JbJ\).
+
+\emph{Step 2.} Let \(x,y\in\mathfrak a_0\) and define the entire functions
+\[
+h(w)=\langle a'\Delta^{-iw}\Lambda(x),\Delta^{-i\bar w}\Lambda(y)\rangle,\qquad k(w)=\langle b''^*\Delta^{-iw}\Lambda(x),\Delta^{-i\bar w}\Lambda(y)\rangle .
+\]
+For real \(t\) let \(x_t=\sigma_{-t}(x)\) and \(y_t=\sigma_{-t}(y)\); they lie in \(\mathfrak a\), and \(\Lambda(x_t)=\Delta^{-it}\Lambda(x)\), \(\Lambda(y_t)=\Delta^{-it}\Lambda(y)\) are entire vectors. Compute \(c(t)=\varphi(y_t^*x_ta)=\langle\Lambda(x_ta),\Lambda(y_t)\rangle\) in two ways. By (11.2) with \(c=a\),
+\[
+c(t)=\langle\Delta^{1/2}\Lambda(x_ta),\Delta^{-1/2}\Lambda(y_t)\rangle=\langle a'\Delta^{1/2}\Delta^{-it}\Lambda(x),\Delta^{-1/2}\Delta^{-it}\Lambda(y)\rangle=h(t+i/2).
+\]
+By (ii) with \(y_t^*x_t\in\mathfrak m\), and (11.2) with \(c=b^*\),
+\[
+c(t)=\varphi(by_t^*x_t)=\langle\Lambda(x_t),\Lambda(y_tb^*)\rangle=\langle\Delta^{-1/2}\Lambda(x_t),b''\Delta^{1/2}\Lambda(y_t)\rangle=k(t-i/2).
+\]
+So the entire functions \(w\mapsto h(w+i/2)\) and \(w\mapsto k(w-i/2)\) agree on the real line, hence everywhere: \(h(w+i)=k(w)\). In particular \(|h(t+i)|=|k(t)|\le\|b\|\,\|\Lambda(x)\|\,\|\Lambda(y)\|\).
+
+\emph{Step 3.} Apply Theorem 9.1(5) to the von Neumann algebra \(B(H)\), the unitary group \(\Delta^{it}\), the group \(\sigma'_t=\operatorname{Ad}\Delta^{it}\) on \(B(H)\), the dense subspace \(\mathcal D_0=\Lambda(\mathfrak a_0)\) of entire vectors (dense by (W6)), the operator \(a'\), strip height \(1\) in (9.1), and \(C=\|b\|\). Its function \(h_{\xi,\eta}\) is \(h\). So \(a'\) has a strip function \(c'\) on \(\mathbb S(1)\) for \(\sigma'\), with \(\langle c'(w)\xi,\eta\rangle=h(w)\) on \(\mathcal D_0\); in particular \(c'(i)=b''^*\), since \(h(i)=k(0)\).
+
+\emph{Step 4.} Put \(\Theta(c)=Jc^*J\) on \(B(H)\). By Theorem 7.6(5), \(J\Delta^{it}=\Delta^{it}J\), so \(\Theta\sigma'_t=\sigma'_t\Theta\), and \(\Theta(a')=a\), \(\Theta(b''^*)=b\). The function \(w\mapsto\Theta(c'(w))\) is bounded, weakly continuous (as in (4a)), holomorphic inside by Lemma 2.1(2), and equals \(\sigma'_t(a)=\sigma_t(a)\in M\) at real \(t\). By Proposition 6.1(5) its values lie in \(M\), so it is the strip function of \(a\) for \(\sigma\) on \(\mathbb S(1)\). Hence \(a\in D(\sigma_i)\) and \(\sigma_i(a)=\Theta(c'(i))=b\).
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}583-\allowbreak{}583}
+\unituses{\ref{oa:half-strip-right-action-on-whole-finite-left-ideal}, \ref{oa:automorphism-strip-adjoint-reflection}, \ref{oa:analytic-generators-inverse-domains}, \ref{oa:analytic-generators-signed-composition}, \ref{oa:finite-pair-identity-shifted-entire-forms}, \ref{oa:implemented-automorphism-analytic-form-criterion}, \ref{oa:antiunitary-adjoint-linear-transform}, \ref{oa:closed-conjugate-involution-modular-polar-data}, \ref{oa:weak-operator-strip-stays-in-von-neumann-algebra}, \ref{oa:norming-subspace-banach-holomorphy}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}8}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}upper-\allowbreak{}strip-\allowbreak{}weight-\allowbreak{}multipliers.\allowbreak{}md:\allowbreak{}25-\allowbreak{}45}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{unit}[Weight strip tools: closability, finite-domain actions, two-point functions and centralizers]\label{oa:weight-strip-clauses-navigation}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Closability from the strip condition.}) Let \(A\) be a C*-algebra, \(\sigma\) a group of \(*\)-automorphisms, and \(\omega\) a weight on \(A\) that is \(\sigma\)-invariant and satisfies the strip condition (10.1) for all \(x,y\in\mathfrak a_\omega\), with \(\omega\) extended linearly to \(\mathfrak m_\omega\). Let \(\Lambda_\omega\) be its GNS map. If \(x_n\in\mathfrak a_\omega\), \(\Lambda_\omega(x_n)\to0\) and \(\Lambda_\omega(x_n^*)\to\eta\), then \(\eta=0\). Hence \(\Lambda_\omega(x)\mapsto\Lambda_\omega(x^*)\) is a well-defined, closable, conjugate-linear map on \(\Lambda_\omega(\mathfrak a_\omega)\).
+\item
+  (\emph{Right multiplication.}) If \(a\in D(\sigma_{-i/2})\) and \(x\in\mathfrak a\), then \(ax\in\mathfrak a\) and \(\Delta^{1/2}\Lambda(ax)=\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)\). Equivalently, if \(b\in D(\sigma_{i/2})\) and \(y\in\mathfrak a\), then \(yb\in\mathfrak a\) and
+  \begin{equation*}
+\Lambda(yb)=J\sigma_{i/2}(b)^*J\,\Lambda(y).
+\tag{11.1}
+\end{equation*}
+  Moreover \(yb\in\mathfrak n\) and (11.1) hold for every \(y\in\mathfrak n\).
+\item
+  (\emph{Modules.}) \(D(\sigma_{-i/2})\mathfrak a\subseteq\mathfrak a\), \(\mathfrak aD(\sigma_{i/2})\subseteq\mathfrak a\), \(D(\sigma_{-i/2})\mathfrak m\subseteq\mathfrak m\) and \(\mathfrak mD(\sigma_{i/2})\subseteq\mathfrak m\). So \(\mathfrak a\) and \(\mathfrak m\) are closed under left and right multiplication by elements of \(D(\sigma_{-i/2})\cap D(\sigma_{i/2})\). This set contains \(M_\infty\), so \(\mathfrak a\) and \(\mathfrak m\) are \(M_\infty\)-bimodules; whether the set itself is closed under products is not decided in this lesson.
+\item
+  (\emph{Two-point functions.})
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\alph{enumii})}
+    \tightlist
+    \item
+      Let \(a\in D(\sigma_{-i/2})\cap D(\sigma_{i/2})\) and \(z=w^*v\) with \(v,w\in\mathfrak n\). Let \(\Psi\) be the strip function of \(a\) on the symmetric strip \(|\operatorname{Im}\zeta|\le1/2\) (glued along the real line as in the proof of Theorem 5.2(5)). Then \(F_z(\alpha)=\langle J\Psi(\alpha-i/2)^*J\Lambda(v),\Lambda(w)\rangle\) is bounded and continuous on \(\mathbb S(1)\), holomorphic inside, and \(F_z(t)=\varphi(\sigma_t(a)z)\), \(F_z(t+i)=\varphi(z\sigma_t(a))\). If \(a\) is entire, \(F_z(\alpha)=\varphi(\sigma_\alpha(a)z)\) for all \(\alpha\).
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\alph{enumii})}
+    \setcounter{enumii}{1}
+    \tightlist
+    \item
+      Let \(a\in M\) with \(\mathfrak na\subseteq\mathfrak n\) and \(\mathfrak na^*\subseteq\mathfrak n\), and let \(x,y\in\mathfrak a_0\). Then \(F(\alpha)=\langle a\Delta^{-i\alpha}\Lambda(x),\Delta^{-i\bar\alpha+1}\Lambda(y)\rangle\) is entire, bounded on \(\mathbb S(1)\), and \(F(t)=\varphi(\sigma_t(a)xy^*)\), \(F(t+i)=\varphi(xy^*\sigma_t(a))\).
+    \end{enumerate}
+  \item
+    The conditions \(\mathfrak na\subseteq\mathfrak n\), \(\mathfrak na^*\subseteq\mathfrak n\) are equivalent to \(a\mathfrak m\subseteq\mathfrak m\), \(\mathfrak ma\subseteq\mathfrak m\) (\(a\) is a \emph{multiplier} of \(\mathfrak m\)).
+  \end{itemize}
+\item
+  (\emph{Analytic form of the modular condition.}) For \(a\in M\) the following are equivalent: (i) \(a\in D(\sigma_i)\); (ii) \(\mathfrak na\subseteq\mathfrak n\), and there is \(b\in M\) with \(\mathfrak nb^*\subseteq\mathfrak n\) and \(\varphi(xa)=\varphi(bx)\) for all \(x\in\mathfrak m\). If they hold, every \(b\) as in (ii) equals \(\sigma_i(a)\).
+\item
+  (\emph{Centralizer.}) An element \(a\in M\) satisfies \(\sigma_t(a)=a\) for all \(t\) if and only if \(a\) is a multiplier of \(\mathfrak m\) and \(\varphi(az)=\varphi(za)\) for all \(z\in\mathfrak m\).
+\item
+  (\emph{Tomita ideal.}) \(\mathfrak a_0^*=\mathfrak a_0\), \(M_\infty\mathfrak a_0\subseteq\mathfrak a_0\) and \(\mathfrak a_0M_\infty\subseteq\mathfrak a_0\).
+\end{enumerate}
+\end{unit}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}571-\allowbreak{}585}\end{unitnotes}
+
+\section{Half strip finite domain multipliers}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). a belongs to D(sigma\_-i/2) and x belongs to the finite involutive algebra.\end{standing}
+\begin{theorem}[A lower half-strip element preserves the finite involutive domain with its square-root covariance]\label{oa:half-strip-left-action-on-weight-involution-domain}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (\emph{Right multiplication.}) If \(a\in D(\sigma_{-i/2})\) and \(x\in\mathfrak a\), then \(ax\in\mathfrak a\) and \(\Delta^{1/2}\Lambda(ax)=\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)\). Equivalently, if \(b\in D(\sigma_{i/2})\) and \(y\in\mathfrak a\), then \(yb\in\mathfrak a\) and
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Let \(a\in D(\sigma_{-i/2})\) and \(x\in\mathfrak a\). By (W3), \(\Lambda(x)\in D(S)=D(\Delta^{1/2})=D(U_{-i/2})\). By Theorem 9.1(4), with \(N=M\), \(K=H\) and \(W=U\), which implements \(\sigma\) by (W4), the vector \(a\Lambda(x)=\Lambda(ax)\) lies in \(D(\Delta^{1/2})\) and \(\Delta^{1/2}\Lambda(ax)=\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)\). Since \(ax\in\mathfrak n\) and \(\Lambda(ax)\in D(S)\), (W3) gives \(ax\in\mathfrak a\) and
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}572-\allowbreak{}572}
+\unituses{\ref{oa:implemented-automorphism-strip-domain-covariance}, \ref{oa:spectral-groups-weak-strip-analytic-domains}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}12}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion\#\allowbreak{}4}, \ref{oa:closed-conjugate-involution-modular-polar-data}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). b belongs to D(sigma\_i/2), y belongs to the finite involutive algebra.\end{standing}
+\begin{theorem}[An upper half-strip element acts on the finite involutive GNS domain by J sigma\_i/2(b)* J]\label{oa:half-strip-bounded-right-action-on-finite-involution-domain}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (\emph{Right multiplication.}) If \(a\in D(\sigma_{-i/2})\) and \(x\in\mathfrak a\), then \(ax\in\mathfrak a\) and \(\Delta^{1/2}\Lambda(ax)=\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)\). Equivalently, if \(b\in D(\sigma_{i/2})\) and \(y\in\mathfrak a\), then \(yb\in\mathfrak a\) and
+  \begin{equation*}
+\Lambda(yb)=J\sigma_{i/2}(b)^*J\,\Lambda(y).
+\tag{11.1}
+\end{equation*}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Let \(a\in D(\sigma_{-i/2})\) and \(x\in\mathfrak a\). By (W3), \(\Lambda(x)\in D(S)=D(\Delta^{1/2})=D(U_{-i/2})\). By Theorem 9.1(4), with \(N=M\), \(K=H\) and \(W=U\), which implements \(\sigma\) by (W4), the vector \(a\Lambda(x)=\Lambda(ax)\) lies in \(D(\Delta^{1/2})\) and \(\Delta^{1/2}\Lambda(ax)=\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)\). Since \(ax\in\mathfrak n\) and \(\Lambda(ax)\in D(S)\), (W3) gives \(ax\in\mathfrak a\) and
+  \[
+  \Lambda(x^*a^*)=S\Lambda(ax)=J\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)=J\sigma_{-i/2}(a)J\,\Lambda(x^*),
+  \]
+  using \(J^2=1\) and \(J\Delta^{1/2}\Lambda(x)=S\Lambda(x)=\Lambda(x^*)\). Put \(b=a^*\) and \(y=x^*\). By Theorem 9.1(1), \(b\in D(\sigma_{i/2})\) exactly when \(a\in D(\sigma_{-i/2})\), with \(\sigma_{-i/2}(a)=\sigma_{i/2}(b)^*\). This is (11.1) for \(y\in\mathfrak a\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}572-\allowbreak{}575}
+\unituses{\ref{oa:half-strip-left-action-on-weight-involution-domain}, \ref{oa:automorphism-strip-adjoint-reflection}, \ref{oa:closed-conjugate-involution-modular-polar-data}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). b belongs to D(sigma\_i/2) and y is any element of n.\end{standing}
+\begin{theorem}[The same bounded right action extends to every element of the finite left ideal]\label{oa:half-strip-right-action-on-whole-finite-left-ideal}
+Moreover \(yb\in\mathfrak n\) and (11.1) hold for every \(y\in\mathfrak n\).
+\end{theorem}
+\begin{proof}
+Now let \(y\in\mathfrak n\), \(b\in D(\sigma_{i/2})\), \(R=J\sigma_{i/2}(b)^*J\), and \((e_\lambda)\) as in (W5). By (W1), \(e_\lambda^{1/2}\in\mathfrak a\). So \(e_\lambda^{1/2}y\in\mathfrak n\) (left ideal) and \((e_\lambda^{1/2}y)^*=y^*e_\lambda^{1/2}\in\mathfrak n\); that is, \(e_\lambda^{1/2}y\in\mathfrak a\). By the first part and (W2),
+\[
+\varphi(b^*y^*e_\lambda yb)=\|\Lambda(e_\lambda^{1/2}yb)\|^2=\|Re_\lambda^{1/2}\Lambda(y)\|^2\le\|R\|^2\|\Lambda(y)\|^2 .
+\]
+The net \(b^*y^*e_\lambda yb\) increases to \(b^*y^*yb\), so (W5) gives \(\varphi(b^*y^*yb)\le\|R\|^2\|\Lambda(y)\|^2\), that is, \(yb\in\mathfrak n\). Finally \(e_\lambda^{1/2}\to1\) strongly: for \(0\le e\le1\), \(\|(1-e^{1/2})\zeta\|^2\le\langle(1-e^{1/2})\zeta,\zeta\rangle\le\langle(1-e)\zeta,\zeta\rangle\). So \(\Lambda(e_\lambda^{1/2}yb)=e_\lambda^{1/2}\Lambda(yb)\to\Lambda(yb)\), while \(Re_\lambda^{1/2}\Lambda(y)\to R\Lambda(y)\). This is (11.1).
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}577-\allowbreak{}577}
+\unituses{\ref{oa:half-strip-bounded-right-action-on-finite-involution-domain}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}8}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{theorem}[The finite involutive and linear weight domains have the stated half-strip module actions]\label{oa:half-strip-modules-of-finite-weight-domains}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  (\emph{Modules.}) \(D(\sigma_{-i/2})\mathfrak a\subseteq\mathfrak a\), \(\mathfrak aD(\sigma_{i/2})\subseteq\mathfrak a\), \(D(\sigma_{-i/2})\mathfrak m\subseteq\mathfrak m\) and \(\mathfrak mD(\sigma_{i/2})\subseteq\mathfrak m\). So \(\mathfrak a\) and \(\mathfrak m\) are closed under left and right multiplication by elements of \(D(\sigma_{-i/2})\cap D(\sigma_{i/2})\). This set contains \(M_\infty\), so \(\mathfrak a\) and \(\mathfrak m\) are \(M_\infty\)-bimodules; whether the set itself is closed under products is not decided in this lesson.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  The statements about \(\mathfrak a\) are (2). For \(\mathfrak m\), let \(z=w^*v\) with \(v,w\in\mathfrak n\); such products span \(\mathfrak m\). If \(a\in D(\sigma_{-i/2})\), then \(a^*\in D(\sigma_{i/2})\) by Theorem 9.1(1), so \(wa^*\in\mathfrak n\) by (2) and \(az=(wa^*)^*v\in\mathfrak n^*\mathfrak n\). If \(b\in D(\sigma_{i/2})\), then \(zb=w^*(vb)\) with \(vb\in\mathfrak n\). Entire elements lie in both domains.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}578-\allowbreak{}578}
+\unituses{\ref{oa:half-strip-left-action-on-weight-involution-domain}, \ref{oa:half-strip-bounded-right-action-on-finite-involution-domain}, \ref{oa:half-strip-right-action-on-whole-finite-left-ideal}, \ref{oa:automorphism-strip-adjoint-reflection}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). a belongs to both D(sigma\_-i/2) and D(sigma\_i/2), z=w*v with v,w in n, and Psi is its glued symmetric operator strip.\end{standing}
+\begin{theorem}[A symmetric half-strip multiplier gives the finite-weight two-point strip function]\label{oa:finite-weight-two-point-strip-from-symmetric-half-strip}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \tightlist
+  \item
+    Let \(a\in D(\sigma_{-i/2})\cap D(\sigma_{i/2})\) and \(z=w^*v\) with \(v,w\in\mathfrak n\). Let \(\Psi\) be the strip function of \(a\) on the symmetric strip \(|\operatorname{Im}\zeta|\le1/2\) (glued along the real line as in the proof of Theorem 5.2(5)). Then \(F_z(\alpha)=\langle J\Psi(\alpha-i/2)^*J\Lambda(v),\Lambda(w)\rangle\) is bounded and continuous on \(\mathbb S(1)\), holomorphic inside, and \(F_z(t)=\varphi(\sigma_t(a)z)\), \(F_z(t+i)=\varphi(z\sigma_t(a))\). If \(a\) is entire, \(F_z(\alpha)=\varphi(\sigma_\alpha(a)z)\) for all \(\alpha\).
+  \end{enumerate}
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(4a) Let \(t\) be real. The element \(b_t=\sigma_t(a^*)\) lies in \(D(\sigma_{i/2})\), and by Theorem 9.1(1) and Theorem 5.2(1), \(\sigma_{i/2}(b_t)^*=\sigma_t(\sigma_{-i/2}(a))=\Psi(t-i/2)\). By (2), \(\Lambda(wb_t)=J\Psi(t-i/2)J\Lambda(w)\). Hence
+\[
+\varphi(\sigma_t(a)z)=\varphi\bigl((wb_t)^*v\bigr)=\langle\Lambda(v),J\Psi(t-i/2)J\Lambda(w)\rangle=\langle J\Psi(t-i/2)^*J\Lambda(v),\Lambda(w)\rangle=F_z(t),
+\]
+using \((JcJ)^*=Jc^*J\). Also \(\sigma_t(a)\in D(\sigma_{i/2})\) with \(\sigma_{i/2}(\sigma_t(a))=\Psi(t+i/2)\), so (2) gives \(\Lambda(v\sigma_t(a))=J\Psi(t+i/2)^*J\Lambda(v)\), and \(\varphi(z\sigma_t(a))=\langle\Lambda(v\sigma_t(a)),\Lambda(w)\rangle=F_z(t+i)\). The map \(c\mapsto Jc^*J\) is linear and isometric, and it is weakly continuous, since \(\langle Jc^*J\xi,\eta\rangle=\langle cJ\eta,J\xi\rangle\). As \(\Psi\) is bounded, weakly continuous and holomorphic inside its strip, \(F_z\) is bounded, continuous on \(\mathbb S(1)\) and holomorphic inside. If \(a\) is entire, the same computation with complex \(\alpha\) in place of \(t\) (using \(\sigma_\alpha(a)^*=\sigma_{\bar\alpha}(a^*)\) and \(\sigma_{i/2}(\sigma_{\bar\alpha}(a^*))^*=\sigma_{\alpha-i/2}(a)\)) gives \(F_z(\alpha)=\varphi(\sigma_\alpha(a)z)\).
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}580-\allowbreak{}580}
+\unituses{\ref{oa:half-strip-right-action-on-whole-finite-left-ideal}, \ref{oa:automorphism-strip-adjoint-reflection}, \ref{oa:analytic-generators-inverse-domains}, \ref{oa:antiunitary-adjoint-linear-transform}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). n a is contained in n, n a* is contained in n, and x,y belong to a0.\end{standing}
+\begin{theorem}[A two-sided finite-ideal multiplier gives an entire two-point function on Tomita test vectors]\label{oa:finite-weight-two-point-entire-function-on-tomita-tests}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    Let \(a\in M\) with \(\mathfrak na\subseteq\mathfrak n\) and \(\mathfrak na^*\subseteq\mathfrak n\), and let \(x,y\in\mathfrak a_0\). Then \(F(\alpha)=\langle a\Delta^{-i\alpha}\Lambda(x),\Delta^{-i\bar\alpha+1}\Lambda(y)\rangle\) is entire, bounded on \(\mathbb S(1)\), and \(F(t)=\varphi(\sigma_t(a)xy^*)\), \(F(t+i)=\varphi(xy^*\sigma_t(a))\).
+  \end{enumerate}
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(4b) By (W4), \(\mathfrak n\sigma_t(a)=\sigma_t(\mathfrak na)\subseteq\mathfrak n\), and likewise for \(a^*\). So \(u=\sigma_t(a)x\) lies in \(\mathfrak a\): it is in \(\mathfrak n\), and \(u^*=x^*\sigma_t(a^*)\in\mathfrak n\). Similarly \(u'=\sigma_t(a^*)y\in\mathfrak a\). The vectors \(\Lambda(x),\Lambda(y)\) are entire, so \(F\) is entire; for \(\alpha=s+iv\) with \(0\le v\le1\), \(|F(\alpha)|\le\|a\|\,\|\Delta^v\Lambda(x)\|\,\|\Delta^{1-v}\Lambda(y)\|\), which is bounded. Since \(\Delta^{1/2}=JS\) and \(J\) is antiunitary,
+\[
+\adjustbox{max width=\displaywidth}{$\displaystyle F(t)=\langle\sigma_t(a)\Lambda(x),\Delta\Lambda(y)\rangle=\langle\Delta^{1/2}\Lambda(u),\Delta^{1/2}\Lambda(y)\rangle=\langle S\Lambda(y),S\Lambda(u)\rangle=\langle\Lambda(y^*),\Lambda(u^*)\rangle=\varphi(uy^*),$}
+\]
+and
+\[
+\adjustbox{max width=\displaywidth}{$\displaystyle F(t+i)=\langle\sigma_t(a)\Delta\Lambda(x),\Lambda(y)\rangle=\langle\Delta^{1/2}\Lambda(x),\Delta^{1/2}\Lambda(u')\rangle=\langle S\Lambda(u'),S\Lambda(x)\rangle=\varphi(xu'^*)=\varphi(xy^*\sigma_t(a)).$}
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}581-\allowbreak{}581}
+\unituses{\ref{oa:closed-conjugate-involution-modular-polar-data}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}7}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}8}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{lemma}[Preserving the finite left ideal with both adjoints is equivalent to two-sided finite-linear-domain multiplication]\label{oa:finite-weight-multiplier-domain-equivalence}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  The conditions \(\mathfrak na\subseteq\mathfrak n\), \(\mathfrak na^*\subseteq\mathfrak n\) are equivalent to \(a\mathfrak m\subseteq\mathfrak m\), \(\mathfrak ma\subseteq\mathfrak m\) (\(a\) is a \emph{multiplier} of \(\mathfrak m\)).
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For the equivalence: if \(\mathfrak na\subseteq\mathfrak n\) and \(\mathfrak na^*\subseteq\mathfrak n\), then \(w^*va=w^*(va)\) and \(aw^*v=(wa^*)^*v\) lie in \(\mathfrak n^*\mathfrak n\). Conversely, if \(a\mathfrak m\subseteq\mathfrak m\) and \(\mathfrak ma\subseteq\mathfrak m\), then \(a^*\mathfrak m=(\mathfrak ma)^*\subseteq\mathfrak m\). For \(y\in\mathfrak n\), \(a^*y^*ya\in\mathfrak m\cap M_+=\mathfrak m^+\) by (W1), so \(\varphi((ya)^*ya)<\infty\) and \(ya\in\mathfrak n\). The same argument applies to \(a^*\).
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}582-\allowbreak{}582}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
+\begin{remark}[Exact half-strip and full finite-ideal scopes of the multiplication formulas]\label{oa:half-strip-weight-action-scope-note}
+In (2) and (3) the multiplying elements need only be analytic on a half strip, and in (4a) on the symmetric strip \(|\operatorname{Im}\zeta|\le1/2\); none of them needs to be entire, and (2) holds for all \(y\in\mathfrak n\). Example 11.3 shows that the half strip in (2) cannot be shortened.
+\end{remark}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}663-\allowbreak{}663}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. phi is the finite trace-density weight with lambda\_\allowbreak{}k=exp(-\allowbreak{}k\textasciicircum{}2),0<s0<1/\allowbreak{}2, and b e\_\allowbreak{}k=exp(-\allowbreak{}s0(2k+1))e\_\allowbreak{}(k+1).\allowbreak{}\end{standing}
+\begin{example}[Every strictly shorter positive strip admits a bounded multiplier with unbounded GNS right action]\label{oa:shorter-strip-unbounded-weight-right-action}
+Take Example 10.2 with \(\lambda_k=e^{-k^2}\), fix \(0<s_0<1/2\), and let \(b\) be the weighted shift \(be_k=\beta_ke_{k+1}\) with \(\beta_k=e^{-s_0(2k+1)}\). By Example 10.2, \(\sigma_z(b)\) should act by \(e_k\mapsto\beta_k(\lambda_{k+1}/\lambda_k)^{iz}e_{k+1}\), and for \(z=s+iu\) the weights have modulus \(e^{(u-s_0)(2k+1)}\le1\) when \(0\le u\le s_0\). As in Example 9.3, these operators form a strip function, so \(b\in D(\sigma_{is_0})\). Now test (11.1) on \(y=e_{0m}\) (\(m\ge1\)): \(\|\Lambda(y)\|^2=\varphi(e_{mm})=\lambda_m\), and \(yb=\beta_{m-1}e_{0,m-1}\), so
+\[
+\frac{\|\Lambda(yb)\|^2}{\|\Lambda(y)\|^2}=\frac{\beta_{m-1}^2\lambda_{m-1}}{\lambda_m}=e^{(1-2s_0)(2m-1)}\longrightarrow\infty .
+\]
+So \(\Lambda(y)\mapsto\Lambda(yb)\) is unbounded: no bounded operator satisfies (11.1), and \(b\notin D(\sigma_{i/2})\). Here \(\varphi\) is finite, so \(yb\in\mathfrak n\) holds trivially; what fails is the bounded formula.
+\end{example}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}665-\allowbreak{}669}
+\unituses{\ref{oa:trace-density-modular-group-strip-proof}, \ref{oa:weak-star-analytic-shift-with-discontinuous-real-orbit}, \ref{oa:half-strip-right-action-on-whole-finite-left-ideal}}\end{unitnotes}
+
+\section{Normal kms strip tests}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain.\end{standing}
+\begin{remark}[The normal-functional analytic test and its Gaussian-Poisson continuation]\label{oa:normal-kms-core-comparison-note}
+For a normal functional on a von Neumann algebra with a \(\sigma\)-weakly continuous group, the implication (i)\(\Rightarrow\)(ii) holds with the same proof. The converse argument uses norm approximation by entire elements, which in case (W*) is available only for elements whose orbits are norm continuous (Remark 5.3). Theorem 10.9 below proves the converse in general, with the Poisson representation of bounded holomorphic functions on a strip in place of norm approximation.
+\end{remark}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}496-\allowbreak{}496}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain. omega is a normal bounded linear functional on N; positivity is not assumed.\end{standing}
+\begin{theorem}[For a normal functional, the entire-element identity determines the complete KMS strip condition]\label{oa:normal-kms-entire-element-test}
+Let \(N\), \(N_*\) and \(\sigma\) be as in Section 9, and let \(\omega\in N_*\). The following are equivalent:
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \tightlist
+  \item
+    every pair \((x,y)\in N\times N\) satisfies the strip condition (10.1);
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(x\in N_\infty\) and \(y\in N\).
+  \end{enumerate}
+\end{itemize}
+
+Then \(|F_{x,y}|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\), and \(\omega\circ\sigma_t=\omega\) for all \(t\).
+\end{theorem}
+\begin{proof}
+(i)\(\Rightarrow\)(ii) is Remark 10.4. Assume (ii), and let \(x,y\in N\). For \(r>0\), Theorem 9.1(3) gives \(x_r\in N_\infty\) with \(\|x_r\|\le\|x\|\), \(\|\sigma_z(x_r)\|\le e^{r(\operatorname{Im}z)^2}\|x\|\), and \(x_r\to x\) \(\sigma\)-weakly as \(r\to\infty\). The function \(G_r(z)=\omega(\sigma_z(x_r)y)\) is entire, because \(z\mapsto\sigma_z(x_r)\) is norm-entire (Proposition 3.1(3)), and it is bounded on \(\mathbb S(1)\). Its boundary values are \(g_{0,r}(t)=\omega(\sigma_t(x_r)y)\) and, by (ii) applied to \(\sigma_t(x_r)\in N_\infty\) and by \(\sigma_{t+i}=\sigma_i\sigma_t\) on \(N_\infty\) (Theorem 9.1(2)), \(g_{1,r}(t)=G_r(t+i)=\omega(y\sigma_t(x_r))\). Both are at most \(\|\omega\|\,\|x\|\,\|y\|\) in modulus. By Corollary 10.8, \(G_r=P[g_{0,r},g_{1,r}]\), so \(|G_r|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\).
+
+Put \(g_0(t)=\omega(\sigma_t(x)y)\) and \(g_1(t)=\omega(y\sigma_t(x))\). They are bounded and continuous, because \(t\mapsto\sigma_t(x)\) is \(\sigma\)-weakly continuous, multiplication is separately \(\sigma\)-weakly continuous and \(\omega\) is normal. For the same reasons, and because each \(\sigma_t\) is \(\sigma\)-weakly continuous, \(g_{j,r}(t)\to g_j(t)\) for every \(t\) as \(r\to\infty\). Let \(F=P[g_0,g_1]\). By Lemma 10.6(3), \(F\) is continuous on \(\mathbb S(1)\) with \(F(t)=\omega(\sigma_t(x)y)\) and \(F(t+i)=\omega(y\sigma_t(x))\), and \(|F|\le\|\omega\|\,\|x\|\,\|y\|\). For \(z\in\mathbb S^\circ(1)\), dominated convergence in the Poisson integrals gives \(G_r(z)\to F(z)\). Take a sequence \(r_n\to\infty\). The functions \(G_{r_n}\) are holomorphic and uniformly bounded on \(\mathbb S^\circ(1)\), so by Montel's theorem (background) every subsequence has a further subsequence that converges uniformly on compact subsets. Its limit is \(F\), and a uniform limit of holomorphic functions on compact sets is holomorphic, since the integrals over triangles pass to the limit and Morera's theorem applies (background). So \(F\) is holomorphic on \(\mathbb S^\circ(1)\), and the pair \((x,y)\) satisfies (10.1) with \(F_{x,y}=F\). Invariance follows from Theorem 10.3(1). \(\square\)
+
+For a state, Theorem 10.9 says that the modular condition can be tested on the \(\sigma\)-weakly dense algebra \(N_\infty\), with no norm continuity of the orbits.
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}543-\allowbreak{}548}
+\unituses{\ref{oa:automorphism-gaussian-entire-density}, \ref{oa:automorphism-strip-products-with-entire-elements}, \ref{oa:bounded-functional-strip-uniqueness}, \ref{oa:strip-condition-implies-invariance}, \ref{oa:bounded-continuous-strip-poisson-extension}, \ref{oa:bounded-holomorphic-strip-poisson-representation}, \ref{oa:operator-topology-continuity-of-operations}, \texttt{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}measure-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}space-\allowbreak{}tools\#\allowbreak{}4}, \ref{oa:continuous-bounded-pointwise-holomorphic-limit}}\end{unitnotes}

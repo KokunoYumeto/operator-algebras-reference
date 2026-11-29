@@ -461,6 +461,11 @@ which, with the preceding bound, proves equality of the norms. Applying (5) twic
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}spaces-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}representations.\allowbreak{}md:\allowbreak{}128-\allowbreak{}135}
 \unituses{\ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. T is bounded self-adjoint with dense range; Y and Z are bounded.\end{standing}
+\begin{lemma}[A bounded operator is determined by its sandwich with a positive dense-range operator]\label{oa:dense-positive-sandwich-cancellation}
+Also \(f(0)=\langle TYTu,v\rangle\). Apply (IK1.3) and commute the bounded \(T\) through the vector integrals. If \(Z\) denotes the right side of (IK3.2), this yields \(TYT=TZT\). Since \(\operatorname{ran}T\) is dense, the bounded sesquilinear forms of \(Y\) and \(Z\) agree everywhere. This proves equality without using an unbounded inverse of \(T\). The norm estimate follows from unitarity and (IK1.4). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}integral.\allowbreak{}md:\allowbreak{}123-\allowbreak{}123}\end{unitnotes}
 \begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. For Section3, H is nonzero, exactly as stipulated at148; I therefore has operator norm1. Operators are bounded and the algebra norm is the operator norm.\end{standing}
 \begin{proposition}[The operator Banach algebra, C*-identity and self-adjoint radius]\label{oa:ha-hilbert-operator-banach-cstar-radius}
 The space \(\mathcal B(H)\) is a unital Banach algebra with the adjoint operation of Proposition 2.4. It satisfies
@@ -664,6 +669,13 @@ This is reducing for every \(\rho(f)\), because multiplication by \(f\) and by \
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}spectral-\allowbreak{}calculus-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}25-\allowbreak{}25}
 \unituses{\ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. J is an antiunitary involution.\end{standing}
+\begin{lemma}[The map c to Jc-star-J is a complex-linear isometric weak-coefficient-continuous involution]\label{oa:antiunitary-adjoint-linear-transform}
+using \((JcJ)^*=Jc^*J\). Also \(\sigma_t(a)\in D(\sigma_{i/2})\) with \(\sigma_{i/2}(\sigma_t(a))=\Psi(t+i/2)\), so (2) gives \(\Lambda(v\sigma_t(a))=J\Psi(t+i/2)^*J\Lambda(v)\), and \(\varphi(z\sigma_t(a))=\langle\Lambda(v\sigma_t(a)),\Lambda(w)\rangle=F_z(t+i)\). The map \(c\mapsto Jc^*J\) is linear and isometric, and it is weakly continuous, since \(\langle Jc^*J\xi,\eta\rangle=\langle cJ\eta,J\xi\rangle\). As \(\Psi\) is bounded, weakly continuous and holomorphic inside its strip, \(F_z\) is bounded, continuous on \(\mathbb S(1)\) and holomorphic inside. If \(a\) is entire, the same computation with complex \(\alpha\) in place of \(t\) (using \(\sigma_\alpha(a)^*=\sigma_{\bar\alpha}(a^*)\) and \(\sigma_{i/2}(\sigma_{\bar\alpha}(a^*))^*=\sigma_{\alpha-i/2}(a)\)) gives \(F_z(\alpha)=\varphi(\sigma_\alpha(a)z)\).
+
+\emph{Step 4.} Put \(\Theta(c)=Jc^*J\) on \(B(H)\). By Theorem 7.6(5), \(J\Delta^{it}=\Delta^{it}J\), so \(\Theta\sigma'_t=\sigma'_t\Theta\), and \(\Theta(a')=a\), \(\Theta(b''^*)=b\). The function \(w\mapsto\Theta(c'(w))\) is bounded, weakly continuous (as in (4a)), holomorphic inside by Lemma 2.1(2), and equals \(\sigma'_t(a)=\sigma_t(a)\in M\) at real \(t\). By Proposition 6.1(5) its values lie in \(M\), so it is the strip function of \(a\) for \(\sigma\) on \(\mathbb S(1)\). Hence \(a\in D(\sigma_i)\) and \(\sigma_i(a)=\Theta(c'(i))=b\).
+\end{lemma}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}613-\allowbreak{}613; analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}657-\allowbreak{}657}\end{unitnotes}
 
 \section{Orthonormal bases and dimension}
 \begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
@@ -1324,7 +1336,7 @@ Put \(s_n=\mu_n^{1/2}\) and \(f_n=s_n^{-1}xe_n\). Then \(\langle f_n,f_m\rangle=
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}259-\allowbreak{}282}
-\unituses{\ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones\#\allowbreak{}38}, \ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:compact-operators-vanish-on-orthonormal-sequences}}\end{unitnotes}
+\unituses{\ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:the-positive-cone-as-spectra-and-squares}, \ref{oa:rank-one-operators-and-vector-functionals}, \ref{oa:compact-operators-vanish-on-orthonormal-sequences}}\end{unitnotes}
 \begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. Finite-rank sequences are padded with zeros; the zero operator has the identically zero singular-value sequence.\end{standing}
 \begin{definition}[The singular-value sequence of a compact operator]\label{oa:singular-values-of-compact-operators}
 The \emph{singular values} of \(x\in K(H)\) are the numbers \(s_n(x)=s_n\), \(n\in N\), of any decomposition (2.1), followed by \(s_n(x)=0\) for \(n>r\) when \(N=\{1,\dots,r\}\). For \(x=0\) all \(s_n(x)=0\). We write \(s(x)=(s_n(x))_{n\ge1}\); it is a decreasing sequence in \(c_0\).
@@ -1594,7 +1606,7 @@ Let \(h\in B(H)_+\). The sum \(\sum_i\langle h\varepsilon_i,\varepsilon_i\rangle
 \(\sum_i\langle h\varepsilon_i,\varepsilon_i\rangle=\sum_i\|h^{1/2}\varepsilon_i\|^2=\|h^{1/2}\|_2^2\), which does not depend on the basis (Lemma 3.1). If it is finite, then \(h^{1/2}\in\mathcal L^2(H)\subseteq K(H)\), so \(h=(h^{1/2})^2\) is compact. Write \(h=\sum_ns_n\theta_{e_n,e_n}\) as in Theorem 2.3(e) and complete \((e_n)\) to an orthonormal basis: \(\sum_ns_n=\sum_n\langle he_n,e_n\rangle\le\|h^{1/2}\|_2^2<\infty\). By Theorem 4.3(b), \(h\in\mathcal L^1(H)\), and by Theorem 4.6 the sum over any basis is \(\operatorname{Tr}(h)=\operatorname{Tr}(|h|)=\|h\|_1\). If \(h\in\mathcal L^1(H)\), the sum is \(\operatorname{Tr}(h)<\infty\). The last statement follows from Corollary 4.4(b) and Theorem 4.6.
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}577-\allowbreak{}577}
-\unituses{\ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-class-ideal-and-nuclear-series}, \ref{oa:trace-basis-independence-and-cyclicity}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones\#\allowbreak{}38}}\end{unitnotes}
+\unituses{\ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:hilbert-schmidt-hilbert-ideal}, \ref{oa:schmidt-decomposition-compact-operators}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-class-ideal-and-nuclear-series}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:the-positive-cone-as-spectra-and-squares}}\end{unitnotes}
 \begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used.\end{standing}
 \begin{proposition}[Positive parts and norm-additive decomposition in trace class]\label{oa:trace-class-positive-parts}
 Every \(x\in\mathcal L^1(H)\) can be written \(x=h_1-h_2+i(h_3-h_4)\) with positive trace-class operators \(h_1,\dots,h_4\). A self-adjoint \(x\in\mathcal L^1(H)\) can be written \(x=h_1-h_2\) with \(h_1,h_2\ge0\) of trace class and \(\|x\|_1=\operatorname{Tr}(h_1)+\operatorname{Tr}(h_2)\).
@@ -1668,6 +1680,19 @@ and in the same way \(\operatorname{Tr}(yx)=\sum_j\sum_i\langle x\varepsilon_j,\
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}1578-\allowbreak{}1578}
 \unituses{\ref{oa:hilbert-schmidt-products-and-factorization}, \ref{oa:trace-basis-independence-and-cyclicity}, \ref{oa:hilbert-schmidt-basis-independence}, \ref{oa:banach-absolutely-summable-arbitrary-families}, \ref{oa:volterra-singular-values-and-trace-obstruction}}\end{unitnotes}
 
+\section{Bounded hilbert forms}
+\begin{standing}D is dense in a Hilbert space K and beta:D times D->C is sesquilinear with bound C.\end{standing}
+\begin{lemma}[A bounded sesquilinear form on a dense Hilbert subspace has a unique bounded operator extension]\label{oa:bounded-sesquilinear-form-extension-from-dense-domain}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Bounded sesquilinear forms.} Let \(K\) be a Hilbert space and \(D\subseteq K\) a dense subspace. Let \(\beta:D\times D\to\mathbb C\) be linear in the first variable, conjugate-linear in the second, and bounded: \(|\beta(v,v')|\leq C\|v\|\,\|v'\|\). Then \(\beta\) extends uniquely to a sesquilinear form on \(K\times K\) with the same bound. Every sesquilinear form \(\beta\) on \(K\times K\) with bound \(C\) has the form \(\beta(v,v')=\langle xv,v'\rangle\) for a unique \(x\in B(K)\), and \(\|x\|\leq C\). Used in Theorem 5.1. Extend \(\beta\) by continuity to \(K\times K\) and apply Theorem 3.1 of \emph{Hilbert spaces and compact operators}.
+\end{itemize}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}supplements/\allowbreak{}decomposable-\allowbreak{}operators-\allowbreak{}diagonal-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}285-\allowbreak{}285}
+\unituses{\ref{oa:normed-space-completion-and-extension}, \ref{oa:bounded-sesquilinear-form-representation}}\end{unitnotes}
+
 \section{Bounded operator identities}
 \begin{standing}A is bounded and λ is a positive real number; no finite-\allowbreak{}dimensional, compactness or separability hypothesis is needed for this norm calculation.\end{standing}
 \begin{lemma}[A positive commutator weight cannot be killed by the adjoint]\label{oa:rt7-positive-commutator-weight-obstruction}
@@ -1716,6 +1741,572 @@ These regularity properties on compact \(K\) are proved in the earlier Haar read
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}characters-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dual-\allowbreak{}group.\allowbreak{}md:\allowbreak{}449-\allowbreak{}449}
 \unituses{\ref{oa:compact-metric-continuous-functions-separable}, \ref{oa:compact-radon-continuous-l2-density}, \ref{oa:scalar-l2-inner-product-norm}}\end{unitnotes}
+
+\section{Compression and commuting operators}
+\begin{standing}A is a von Neumann algebra on L, p is a projection in A, and T on pL commutes with pAp.\end{standing}
+\begin{lemma}[The row-operator bound extends a corner commutant operator]\label{oa:commutant-corner-extension-row-operator-estimate}
+Let \(T\in B(pL)\) commute with \(pAp\). On finite sums prescribe
+
+\begin{equation*}
+\widetilde T\left(\sum_{i=1}^n a_i v_i\right)
+       =\sum_{i=1}^n a_iTv_i,
+ \qquad a_i\in A,\quad v_i\in pL.
+\tag{SE.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let \(X:(pL)^n\to L\) be the row operator with entries \(a_i|_{pL}\). The entries of \(B=X^*X\) are \(pa_i^*a_jp\). The diagonal operator \(D_T\) commutes with this positive matrix and its square root. Bounded continuous functional calculus therefore gives
+
+\begin{equation*}
+\|XD_Tv\|=\|B^{1/2}D_Tv\|
+   =\|D_TB^{1/2}v\|\le\|T\|\,\|Xv\|.
+\tag{SE.6}
+\end{equation*}
+
+Thus (SE.5) is well-defined and bounded. Extend it to \(L_0=\overline{A(pL)}\), then by zero on \(L_0^\perp\). The space \(L_0\) reduces \(A\), and the defining formula commutes with each element of \(A\) on its dense finite-sum domain. The extension lies in \(A'\) and restricts to \(T\). The other inclusion in (SE.4) follows by multiplication.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}55-\allowbreak{}69}
+\unituses{\ref{oa:rectangular-adjoints-and-cstar-norm}, \ref{oa:prehilbert-completion-and-dense-extension}, \ref{oa:positive-square-root-bk}}\end{unitnotes}
+\begin{standing}A is a von Neumann algebra on L and p belongs to A as a projection.\end{standing}
+\begin{theorem}[The commutant of pAp on pL consists of restricted global commutant operators]\label{oa:corner-commutant-is-restricted-global-commutant}
+We first prove a bounded-operator fact independently of cone geometry. If \(A\) is a von Neumann algebra on \(L\) and \(p\in A\) is a projection, then
+
+\begin{equation*}
+(pAp\text{ on }pL)'=A'|_{pL}.
+\tag{SE.4}
+\end{equation*}
+
+Here the right side is the set of restrictions; elements of \(A'\) commute with \(p\), so these restrictions make sense.
+\end{theorem}
+\begin{proof}
+Let \(T\in B(pL)\) commute with \(pAp\). On finite sums prescribe
+
+\begin{equation*}
+\widetilde T\left(\sum_{i=1}^n a_i v_i\right)
+       =\sum_{i=1}^n a_iTv_i,
+ \qquad a_i\in A,\quad v_i\in pL.
+\tag{SE.5}
+\end{equation*}
+
+Let \(X:(pL)^n\to L\) be the row operator with entries \(a_i|_{pL}\). The entries of \(B=X^*X\) are \(pa_i^*a_jp\). The diagonal operator \(D_T\) commutes with this positive matrix and its square root. Bounded continuous functional calculus therefore gives
+
+\begin{equation*}
+\|XD_Tv\|=\|B^{1/2}D_Tv\|
+   =\|D_TB^{1/2}v\|\le\|T\|\,\|Xv\|.
+\tag{SE.6}
+\end{equation*}
+
+Thus (SE.5) is well-defined and bounded. Extend it to \(L_0=\overline{A(pL)}\), then by zero on \(L_0^\perp\). The space \(L_0\) reduces \(A\), and the defining formula commutes with each element of \(A\) on its dense finite-sum domain. The extension lies in \(A'\) and restricts to \(T\). The other inclusion in (SE.4) follows by multiplication.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}46-\allowbreak{}53}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003)}
+\unituses{\ref{oa:commutant-corner-extension-row-operator-estimate}}\end{unitnotes}
+\begin{standing}B is a unital star algebra of bounded operators on L and q is a projection in B-prime.\end{standing}
+\begin{lemma}[A reducing restriction has the compressed commutant]\label{oa:commutant-of-a-reducing-restriction}
+If \(B\) is a unital *-algebra on \(L\) and \(q\in B'\) is a projection, one also has
+
+\begin{equation*}
+(B|_{qL})'=(qB'q)|_{qL}.
+\tag{SE.7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To see the nontrivial inclusion, extend a commuting operator on \(qL\) by zero on \((1-q)L\); the reducing decomposition shows that it commutes with \(B\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}74-\allowbreak{}79}\end{unitnotes}
+\begin{standing}e\_A is an increasing net of projections in a concrete von Neumann algebra and J exchanges that algebra with its commutant.\end{standing}
+\begin{lemma}[Increasing corner projections have the claimed strong product limit]\label{oa:bounded-strong-products-of-increasing-corner-projections}
+Let \(F\) be a closed cone face and \(e=\bigvee_{\xi\in F}s_\xi\). It is contained in \(P_e\). For each finite subset \(A\subset F\), let \(\xi_A=\sum_{\xi\in A}\xi\) and \(e_A=s_{\xi_A}\), allowing the empty sum. SE-07 shows \(P_{e_A}\subset F\). The projections \(e_A\) increase strongly to \(e\). Their conjugates do also, and the products \(Q_{e_A}\) increase strongly to \(Q_e\). To verify the product convergence, subtract the two products and use that all factors are contractions and each factor converges strongly. For \(\eta\in P_e\), the vectors \(Q_{e_A}\eta\in P_{e_A}\subset F\) converge to \(\eta\). Closedness gives \(P_e\subset F\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}306-\allowbreak{}306}
+\unituses{\ref{oa:bounded-monotone-net-strong-supremum}}\end{unitnotes}
+
+\section{Concrete predual providers}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{unit}[The Hilbert projective norm construction]\label{oa:the-hilbert-projective-norm-construction}
+Let \(V=H\otimes_{\mathbb C}\overline H\) be the algebraic tensor product: the free complex vector space on pairs \((\xi,\overline\eta)\), divided by the bilinearity relations. A bilinear function of those two variables therefore defines a unique linear function on \(V\).
+
+Define
+
+\begin{equation*}
+\pi(u)=\inf\left\{
+ \sum_{j=1}^m\|\xi_j\|\|\eta_j\|:
+ u=\sum_{j=1}^m\xi_j\otimes\overline{\eta_j}
+\right\}.
+\tag{CP.2}
+\end{equation*}
+\end{unit}
+\begin{proof}
+The zero sum is allowed. Every tensor has a finite representation, so this is finite. Rescaling representations proves absolute homogeneity; concatenating representations within any prescribed error of the two infima proves the triangle inequality.
+
+For nondegeneracy, write a given tensor using finite-dimensional spans of its first and second vectors, and choose orthonormal bases \(e_1,\ldots,e_r\) and \(f_1,\ldots,f_s\) for those spans. Expansion gives
+
+\[
+u=\sum_{i,j}c_{ij}\,e_i\otimes\overline{f_j}.
+\]
+
+The bilinear coefficient test
+
+\[
+L_{ij}(\xi\otimes\overline\eta)
+  =\langle\xi,e_i\rangle\langle f_j,\eta\rangle
+\]
+
+has \(|L_{ij}(u)|\le\pi(u)\), since its value on a pure tensor is at most \(\|\xi\|\|\eta\|\). It reads off \(c_{ij}\). If \(u\ne0\), some coefficient is nonzero: an expansion with all coefficients zero is the zero tensor. Thus \(\pi(u)>0\).
+
+The same test with \(e=\xi/\|\xi\|\) and \(f=\eta/\|\eta\|\), when neither vector is zero, proves
+
+\begin{equation*}
+\pi(\xi\otimes\overline\eta)=\|\xi\|\|\eta\|.
+\tag{CP.3}
+\end{equation*}
+
+If a factor is zero, both sides vanish. Only finite-dimensional orthonormal bases were used.
+
+Let \(E_H\) be the Banach completion of \((V,\pi)\) constructed in CP-01. We do not identify this completion with a space of trace-class operators.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}30-\allowbreak{}68}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{lemma}[Square summable Hilbert vector sequences form a Hilbert space]\label{oa:square-summable-hilbert-vector-sequences-form-a-hilbert-space}
+For reference, \(\ell^2(H)\) consists of sequences \(\xi=(\xi_n)\) with \(\sum_n\|\xi_n\|^2<\infty\), with the sum inner product. Cauchy--Schwarz for finite sums, followed by limits, proves convergence of the inner product and its usual identities. This is a Hilbert space. For a Cauchy sequence in it, take the coordinatewise limits in \(H\). The Cauchy estimates on every finite partial sum pass to those limits and then to their supremum, proving that the limit sequence is square summable and that convergence holds in the sum norm. No basis of \(H\) is used.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}24-\allowbreak{}24}
+\unituses{\ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{lemma}[Coefficient tests prove positivity of the projective tensor norm]\label{oa:coefficient-tests-prove-positivity-of-the-projective-tensor-norm}
+Let \(V=H\otimes_{\mathbb C}\overline H\) be the algebraic tensor product: the free complex vector space on pairs \((\xi,\overline\eta)\), divided by the bilinearity relations. A bilinear function of those two variables therefore defines a unique linear function on \(V\).
+
+Define
+
+\begin{equation*}
+\pi(u)=\inf\left\{
+ \sum_{j=1}^m\|\xi_j\|\|\eta_j\|:
+ u=\sum_{j=1}^m\xi_j\otimes\overline{\eta_j}
+\right\}.
+\tag{CP.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The zero sum is allowed. Every tensor has a finite representation, so this is finite. Rescaling representations proves absolute homogeneity; concatenating representations within any prescribed error of the two infima proves the triangle inequality.
+
+For nondegeneracy, write a given tensor using finite-dimensional spans of its first and second vectors, and choose orthonormal bases \(e_1,\ldots,e_r\) and \(f_1,\ldots,f_s\) for those spans. Expansion gives
+
+\[
+u=\sum_{i,j}c_{ij}\,e_i\otimes\overline{f_j}.
+\]
+
+The bilinear coefficient test
+
+\[
+L_{ij}(\xi\otimes\overline\eta)
+  =\langle\xi,e_i\rangle\langle f_j,\eta\rangle
+\]
+
+has \(|L_{ij}(u)|\le\pi(u)\), since its value on a pure tensor is at most \(\|\xi\|\|\eta\|\). It reads off \(c_{ij}\). If \(u\ne0\), some coefficient is nonzero: an expansion with all coefficients zero is the zero tensor. Thus \(\pi(u)>0\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}30-\allowbreak{}57}
+\unituses{\ref{oa:positive-semidefinite-form-identities}, \ref{oa:finite-gram-schmidt-and-annihilator-tests}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{lemma}[The projective norm of a pure Hilbert tensor is exact]\label{oa:the-projective-norm-of-a-pure-hilbert-tensor-is-exact}
+The same test with \(e=\xi/\|\xi\|\) and \(f=\eta/\|\eta\|\), when neither vector is zero, proves
+
+\begin{equation*}
+\pi(\xi\otimes\overline\eta)=\|\xi\|\|\eta\|.
+\tag{CP.3}
+\end{equation*}
+
+If a factor is zero, both sides vanish. Only finite-dimensional orthonormal bases were used.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}59-\allowbreak{}66}
+\unituses{\ref{oa:coefficient-tests-prove-positivity-of-the-projective-tensor-norm}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{theorem}[Bounded operators are exactly the dual of the Hilbert projective completion]\label{oa:bounded-operators-are-exactly-the-dual-of-the-hilbert-projective-completion}
+For \(T\in B(H)\), define on algebraic tensors
+
+\[
+\Phi_T\left(\sum_j\xi_j\otimes\overline{\eta_j}\right)
+ =\sum_j\langle T\xi_j,\eta_j\rangle.
+\]
+\end{theorem}
+\begin{proof}
+Bilinearity makes this independent of the representation. Taking the infimum of the bound over all representations gives
+\(|\Phi_T(u)|\le\|T\|\pi(u)\), so \(\Phi_T\) extends to \(E_H\).
+
+Conversely, \(F\in E_H^*\) defines
+\(b(\xi,\eta)=F(\xi\otimes\overline\eta)\).
+This is sesquilinear with
+\(|b(\xi,\eta)|\le\|F\|\|\xi\|\|\eta\|\).
+The bounded-form proof in BK-01 supplies a unique \(T\in B(H)\) representing \(b\). Equality on algebraic tensors and density give \(F=\Phi_T\). Finally,
+
+\[
+\|\Phi_T\|
+\ge\sup_{\|\xi\|\le1,\ \|\eta\|\le1}
+ |\langle T\xi,\eta\rangle|
+=\|T\|.
+\]
+
+Here (CP.3) justifies the test tensors; no norm-attaining vector for \(T\) is presumed. Together with the upper bound this proves a complex-linear onto isometry
+
+\begin{equation*}
+B(H)\cong E_H^*,\qquad T\longmapsto\Phi_T.
+\tag{CP.4}
+\end{equation*}
+
+All assertions include \(H=\{0\}\). Injectivity of a completed map from \(E_H\) into an operator space is neither assumed nor needed.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}72-\allowbreak{}102}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}concrete-\allowbreak{}preduals\#\allowbreak{}18}, \ref{oa:coefficient-tests-prove-positivity-of-the-projective-tensor-norm}, \ref{oa:the-projective-norm-of-a-pure-hilbert-tensor-is-exact}, \ref{oa:bounded-form-representation-bk}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{lemma}[Telescoping approximants give absolutely summable tensor expansions]\label{oa:telescoping-approximants-give-absolutely-summable-tensor-expansions}
+Every \(u\in E_H\) has a norm-convergent representation
+
+\begin{equation*}
+u=\sum_{n=1}^\infty\xi_n\otimes\overline{\eta_n},
+\qquad
+\sum_n\|\xi_n\|\|\eta_n\|<\infty.
+\tag{CP.5}
+\end{equation*}
+
+The factors can be chosen so that both sequences lie in \(\ell^2(H)\).
+\end{lemma}
+\begin{proof}
+Choose algebraic \(v_k\) with \(\|u-v_k\|\le2^{-k}\). Put \(d_1=v_1\) and \(d_k=v_k-v_{k-1}\) for \(k\ge2\). Then \(\sum_k\pi(d_k)<\infty\), since
+\(\pi(d_k)\le2^{-k}+2^{-(k-1)}\) for \(k\ge2\).
+Represent each \(d_k\) as a finite sum with total cost at most \(\pi(d_k)+2^{-k}\). List those finite sums consecutively. Their total cost is finite; (CP.3) and completeness imply absolute convergence. The partial sums at the block ends are \(v_k\), so the sum is \(u\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}106-\allowbreak{}119}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}concrete-\allowbreak{}preduals\#\allowbreak{}18}, \ref{oa:coefficient-tests-prove-positivity-of-the-projective-tensor-norm}, \ref{oa:the-projective-norm-of-a-pure-hilbert-tensor-is-exact}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{lemma}[Reciprocal rescaling balances the two Hilbert tensor factors]\label{oa:reciprocal-rescaling-balances-the-two-hilbert-tensor-factors}
+Discard zero terms and replace each remaining pair by
+
+\[
+\xi'_n=\left(\frac{\|\eta_n\|}{\|\xi_n\|}\right)^{1/2}\xi_n,
+\qquad
+\eta'_n=\left(\frac{\|\xi_n\|}{\|\eta_n\|}\right)^{1/2}\eta_n.
+\]
+
+The positive real multipliers are reciprocal, so the tensor is unchanged. Both new squared norms equal the original product \(\|\xi_n\|\|\eta_n\|\). The two new sequences are square summable. ∎
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}121-\allowbreak{}129}
+\unituses{\ref{oa:telescoping-approximants-give-absolutely-summable-tensor-expansions}, \ref{oa:square-summable-hilbert-vector-sequences-form-a-hilbert-space}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{lemma}[Every projective Hilbert tensor has a balanced summable series]\label{oa:every-projective-hilbert-tensor-has-a-balanced-summable-series}
+Every \(u\in E_H\) has a norm-convergent representation
+
+\begin{equation*}
+u=\sum_{n=1}^\infty\xi_n\otimes\overline{\eta_n},
+\qquad
+\sum_n\|\xi_n\|\|\eta_n\|<\infty.
+\tag{CP.5}
+\end{equation*}
+
+The factors can be chosen so that both sequences lie in \(\ell^2(H)\).
+\end{lemma}
+\begin{proof}
+Choose algebraic \(v_k\) with \(\|u-v_k\|\le2^{-k}\). Put \(d_1=v_1\) and \(d_k=v_k-v_{k-1}\) for \(k\ge2\). Then \(\sum_k\pi(d_k)<\infty\), since
+\(\pi(d_k)\le2^{-k}+2^{-(k-1)}\) for \(k\ge2\).
+Represent each \(d_k\) as a finite sum with total cost at most \(\pi(d_k)+2^{-k}\). List those finite sums consecutively. Their total cost is finite; (CP.3) and completeness imply absolute convergence. The partial sums at the block ends are \(v_k\), so the sum is \(u\).
+
+Discard zero terms and replace each remaining pair by
+
+\[
+\xi'_n=\left(\frac{\|\eta_n\|}{\|\xi_n\|}\right)^{1/2}\xi_n,
+\qquad
+\eta'_n=\left(\frac{\|\xi_n\|}{\|\eta_n\|}\right)^{1/2}\eta_n.
+\]
+
+The positive real multipliers are reciprocal, so the tensor is unchanged. Both new squared norms equal the original product \(\|\xi_n\|\|\eta_n\|\). The two new sequences are square summable.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}106-\allowbreak{}115}
+\unituses{\ref{oa:telescoping-approximants-give-absolutely-summable-tensor-expansions}, \ref{oa:reciprocal-rescaling-balances-the-two-hilbert-tensor-factors}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
+\begin{lemma}[Square summable vector tests evaluate projective tensor vectors]\label{oa:square-summable-vector-tests-evaluate-projective-tensor-vectors}
+Conversely, \(\xi,\eta\in\ell^2(H)\) define a vector of \(E_H\) by (CP.5), since scalar Cauchy--Schwarz bounds the sum of the products. Evaluation gives
+
+\begin{equation*}
+\Phi_T(u)=\sum_n\langle T\xi_n,\eta_n\rangle.
+\tag{CP.6}
+\end{equation*}
+
+Thus \(\sigma(B(H),E_H)\) is exactly the ultraweak topology defined by the vector-series tests in OA-MOD-BK-03. This equality holds on all of \(B(H)\), without a norm-bound restriction.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}131-\allowbreak{}138}
+\unituses{\ref{oa:square-summable-hilbert-vector-sequences-form-a-hilbert-space}, \ref{oa:the-projective-norm-of-a-pure-hilbert-tensor-is-exact}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}concrete-\allowbreak{}preduals\#\allowbreak{}18}, \ref{oa:bounded-operators-are-exactly-the-dual-of-the-hilbert-projective-completion}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
+\section{Cstar order providers}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, inner product linear in its first variable, and a belongs to B(H).\end{standing}
+\begin{lemma}[Positivity of a bounded operator through its quadratic form]\label{oa:positivity-of-a-bounded-operator-through-its-quadratic-form}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\tightlist
+\item
+  (\emph{Positivity in \(B(H)\).}) For \(a\in B(H)\), \(a\geq0\) if and only if \(\langle a\xi,\xi\rangle\geq0\) for every \(\xi\in H\); in that case \(a=a^*\) automatically. The same holds in every C*-subalgebra of \(B(H)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{10}
+\tightlist
+\item
+  If \(a=y^*y\), then \(\langle a\xi,\xi\rangle=\|y\xi\|^2\geq0\). Conversely, suppose \(\langle a\xi,\xi\rangle\geq0\) for all \(\xi\). For an inner product linear in the first variable, polarization reads \(4\langle T\xi,\eta\rangle=\sum_{k=0}^3i^k\langle T(\xi+i^k\eta),\xi+i^k\eta\rangle\). Since \(\langle a\zeta,\zeta\rangle=\langle\zeta,a\zeta\rangle=\langle a^*\zeta,\zeta\rangle\) for every \(\zeta\), polarization gives \(a=a^*\). Let \(\lambda<0\). Then \(\|(a-\lambda)\xi\|\|\xi\|\geq\langle(a-\lambda)\xi,\xi\rangle\geq|\lambda|\|\xi\|^2\). So \(a-\lambda\) is bounded below; it is injective with closed range, and the orthogonal complement of its range is the kernel of \((a-\lambda)^*=a-\lambda\), which is \(\{0\}\). So \(a-\lambda\) is invertible. Hence \(\sigma(a)\subseteq[0,\infty)\), since it is real (Proposition 1.5). For a C*-subalgebra, use Remark 8.4.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}468-\allowbreak{}468}
+\unituses{\ref{oa:c-star-adjoint-unitary-self-adjoint-spectra}, \ref{oa:the-positive-cone-as-spectra-and-squares}, \ref{oa:positive-semidefinite-form-identities}, \ref{oa:algebraic-spectrum-identities}}\end{unitnotes}
+
+\section{Cyclic gns providers}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero cases, with the specified isometric forced unitization and inherited cone. For the cyclic-vector theorem omega is a bounded positive complex-linear functional, and the GNS quotient is the finite-domain construction specialized to n=A. Inner products are first-variable linear. The finite-set index consists of finite F contained in A and epsilon>0, ordered by F increasing and epsilon decreasing.\end{standing}
+\begin{lemma}[Arbitrary index square summable families form their Hilbert completion]\label{oa:arbitrary-index-square-summable-families-form-their-hilbert-completion}
+Define \(\ell^2(I)\) by finiteness of \(\sup_{F\subset I,\ F\text{ finite}}\sum_{i\in F}|x_i|^2\), and let its square root be \(\|x\|_2\). Finite-sum Cauchy--Schwarz gives the triangle inequality and the pairing \(\langle x,y\rangle=\sum_i x_i\overline{y_i}\). These sums converge as nets over finite subsets: choose a finite subset capturing all but an arbitrarily small part of each square sum, then apply Cauchy--Schwarz to the remaining finite sums. If \((x^{(n)})\) is Cauchy in this norm, every coordinate converges to some \(x_i\). For a fixed late \(n\), pass to the limit in each finite sum of \(|x_i^{(n)}-x_i^{(m)}|^2\). The Cauchy bound survives uniformly over finite subsets, so \(x^{(n)}-x\) has arbitrarily small square norm. In particular \(x\in\ell^2(I)\), proving completeness. Finite-support truncations are dense by the definition of the supremum. This proves the Hilbert-space realization used below for arbitrary \(I\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}171-\allowbreak{}171}
+\unituses{\ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero cases, with the specified isometric forced unitization and inherited cone. For the cyclic-vector theorem omega is a bounded positive complex-linear functional, and the GNS quotient is the finite-domain construction specialized to n=A. Inner products are first-variable linear. The finite-set index consists of finite F contained in A and epsilon>0, ordered by F increasing and epsilon decreasing.\end{standing}
+\begin{lemma}[A square summable arbitrary index family has countable support]\label{oa:a-square-summable-arbitrary-index-family-has-countable-support}
+For every \(\xi\in\ell^2(I)\), its support is countable. Indeed, for each positive integer \(n\), only finitely many coordinates can have modulus at least \(1/n\); their union contains every nonzero coordinate. Diagonal multiplication cannot enlarge that support. Hence
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}175-\allowbreak{}175}
+\unituses{\ref{oa:arbitrary-index-square-summable-families-form-their-hilbert-completion}}\end{unitnotes}
+
+\section{Finite dimensional linear algebra}
+\begin{standing}Gamma is a subgroup of a finite-dimensional real Euclidean space and each bounded set meets Gamma in finitely many points. The chosen line meets Gamma nontrivially.\end{standing}
+\begin{lemma}[The intersection of a boundedly finite Euclidean subgroup with a nonzero line is cyclic]\label{oa:discrete-euclidean-line-cyclic}
+If a subgroup \(\Gamma\subset\mathbb R^d\) meets bounded sets in finitely many points, then it has a basis of at most \(d\) linearly independent vectors over \(\mathbb Z\). For a nonzero group, choose \(e\ne0\) generating its intersection with the line \(\mathbb Re\); one can choose a shortest nonzero vector on any line meeting the group, and subtract integer multiples to prove the cyclic assertion. Orthogonally project onto \(e^\perp\). The projected group still meets bounded sets in finitely many points: lift points in a bounded set and subtract integer multiples of \(e\) so their \(e\)-coordinate lies in one fixed interval of length \(\|e\|\). All resulting lifts lie in a bounded set, so there are finitely many. Induction on dimension gives a basis of the projected group; lifting that basis and adjoining \(e\) gives a basis of \(\Gamma\). Independence follows by projecting a linear relation and then using the nonzero vector \(e\).
+\end{lemma}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}251-\allowbreak{}251}\end{unitnotes}
+\begin{standing}Gamma has finite intersections with bounded sets in R\textasciicircum{}d; e generates Gamma intersect R e.\end{standing}
+\begin{lemma}[Reducing the coordinate along a primitive line preserves bounded finiteness under orthogonal projection]\label{oa:discrete-euclidean-projection-finite}
+If a subgroup \(\Gamma\subset\mathbb R^d\) meets bounded sets in finitely many points, then it has a basis of at most \(d\) linearly independent vectors over \(\mathbb Z\). For a nonzero group, choose \(e\ne0\) generating its intersection with the line \(\mathbb Re\); one can choose a shortest nonzero vector on any line meeting the group, and subtract integer multiples to prove the cyclic assertion. Orthogonally project onto \(e^\perp\). The projected group still meets bounded sets in finitely many points: lift points in a bounded set and subtract integer multiples of \(e\) so their \(e\)-coordinate lies in one fixed interval of length \(\|e\|\). All resulting lifts lie in a bounded set, so there are finitely many. Induction on dimension gives a basis of the projected group; lifting that basis and adjoining \(e\) gives a basis of \(\Gamma\). Independence follows by projecting a linear relation and then using the nonzero vector \(e\).
+\end{lemma}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}251-\allowbreak{}251}
+\unituses{\ref{oa:discrete-euclidean-line-cyclic}}\end{unitnotes}
+\begin{standing}Gamma is a subgroup of R\textasciicircum{}d and each bounded set meets it in finitely many points.\end{standing}
+\begin{lemma}[Induction gives a real-linearly-independent integer basis for every boundedly finite Euclidean subgroup]\label{oa:discrete-euclidean-subgroup-basis}
+If a subgroup \(\Gamma\subset\mathbb R^d\) meets bounded sets in finitely many points, then it has a basis of at most \(d\) linearly independent vectors over \(\mathbb Z\). For a nonzero group, choose \(e\ne0\) generating its intersection with the line \(\mathbb Re\); one can choose a shortest nonzero vector on any line meeting the group, and subtract integer multiples to prove the cyclic assertion. Orthogonally project onto \(e^\perp\). The projected group still meets bounded sets in finitely many points: lift points in a bounded set and subtract integer multiples of \(e\) so their \(e\)-coordinate lies in one fixed interval of length \(\|e\|\). All resulting lifts lie in a bounded set, so there are finitely many. Induction on dimension gives a basis of the projected group; lifting that basis and adjoining \(e\) gives a basis of \(\Gamma\). Independence follows by projecting a linear relation and then using the nonzero vector \(e\).
+\end{lemma}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}251-\allowbreak{}251}
+\unituses{\ref{oa:discrete-euclidean-line-cyclic}, \ref{oa:discrete-euclidean-projection-finite}}\end{unitnotes}
+\begin{standing}Gamma has finite intersections with bounded sets in R\textasciicircum{}d and the topological quotient R\textasciicircum{}d/Gamma is compact.\end{standing}
+\begin{lemma}[Compact Euclidean quotient forces the independent subgroup basis to have full rank]\label{oa:cocompact-discrete-euclidean-full-rank}
+If \(\mathbb R^d/\Gamma\) is compact, these basis vectors must span \(\mathbb R^d\). Otherwise a nonzero linear functional annihilating their span would descend to a continuous surjection \(\mathbb R^d/\Gamma\to\mathbb R\), impossible for a compact source. Thus \(\Gamma\) has rank \(d\). Applied to (16), this gives rank \(r_1+r_2-1\). Choose lifts \(\varepsilon_1,\ldots,\varepsilon_d\) of a lattice basis in the unit group. Every unit is uniquely a root of unity times \(\varepsilon_1^{n_1}\cdots\varepsilon_d^{n_d}\), proving (15). When \(d=0\), the lattice is zero and all units are roots of unity. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}253-\allowbreak{}253}
+\unituses{\ref{oa:discrete-euclidean-subgroup-basis}}\end{unitnotes}
+
+\section{Finite matrix trace duality}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
+\begin{lemma}[Finite matrix trace duality follows from the singular values]\label{oa:finite-trace-dual-norm-is-the-sum-of-singular-values}
+For the last equality, cyclicity of the trace writes the functional as \(y\mapsto\operatorname{Tr}((x d-d x)y)\). Its density has both singular values \(|a^2-b^2|\), so its dual norm is their sum. In finite dimensions this duality follows directly: a singular-value decomposition bounds the trace pairing by that sum for \(\|y\|\le1\), and the adjoint polar partial isometry attains the sum. For \(a\ne b\), the ratio of the left side of (NC.4) to \(\phi(1)^{1/2}\|[x,\xi]\|\) is
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}264-\allowbreak{}264}
+\unituses{\ref{oa:bounded-polar-strong-star-regularization}, \ref{oa:bounded-borel-functional-calculus}}\end{unitnotes}
+
+\section{Finite vector bicommutant approximation}
+\begin{standing}C is a nondegenerate star subalgebra of B(H); H is an arbitrary complex Hilbert space. A finite tuple of Hilbert vectors is fixed.\end{standing}
+\begin{lemma}[Nondegeneracy replaces the unit in finite-vector approximation]\label{oa:nonunital-finite-vector-projection-contains-the-test-vector}
+Fix \(T\in\mathcal C''\) and finitely many vectors \(\xi_1,\ldots,\xi_n\). On \(H^n\), write \(D(c)=\operatorname{diag}(c,\ldots,c)\), \(\Xi=(\xi_1,\ldots,\xi_n)\), and let \(P\) project onto
+
+\[
+K=\overline{\{D(c)\Xi:c\in\mathcal C\}}.
+\]
+\end{lemma}
+\begin{proof}
+The set inside closure is linear. Since \(\mathcal C\) is an algebra closed under adjoints, \(K\) is invariant under \(D(c)\) and \(D(c)^*\). Thus \(P\) commutes with every \(D(c)\). For all \(c\in\mathcal C\),
+
+\[
+D(c)(I-P)\Xi=(I-P)D(c)\Xi=0.
+\]
+
+Nondegeneracy of \(\mathcal C\), applied to each coordinate, gives \((I-P)\Xi=0\). This is the step that replaces a unit.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}133-\allowbreak{}145}
+\unituses{\ref{oa:complex-projection-from-real-projection}, \ref{oa:rectangular-adjoints-and-cstar-norm}}
+\unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}15-\allowbreak{}18}\end{unitnotes}
+\begin{standing}C is a nondegenerate star subalgebra of B(H), and T lies in C double-prime.\end{standing}
+\begin{lemma}[Projection blocks give simultaneous strong approximation without a unit]\label{oa:nonunital-bicommutant-finite-vector-approximation}
+Every matrix entry \(P_{jk}\) commutes with \(\mathcal C\), so it commutes with \(T\). Consequently \(D(T)P=PD(T)\), and \(D(T)\Xi\in K\). Given \(\varepsilon>0\), the definition of \(K\) therefore supplies \(c\in\mathcal C\) with
+
+\[
+\sum_{j=1}^n\|(c-T)\xi_j\|^2<\varepsilon^2.
+\]
+
+These conditions characterize membership of \(T\) in the strong closure. The reverse inclusions follow because strong convergence implies weak operator convergence, and \(\mathcal C''\) is weak operator closed by OA-MOD-BK-02. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}147-\allowbreak{}153}
+\unituses{\ref{oa:nonunital-finite-vector-projection-contains-the-test-vector}, \ref{oa:commutant-basic-operator-topologies}}\end{unitnotes}
+\begin{standing}C is a nondegenerate star subalgebra of B(H), with H an arbitrary complex Hilbert space. Nondegeneracy means closure of span(C H)=H; no unit or norm closedness is required.\end{standing}
+\begin{lemma}[The strong and weak closures of a nondegenerate star algebra equal its bicommutant]\label{oa:nonunital-nondegenerate-bicommutant-density}
+If a *-subalgebra \(\mathcal C\subseteq B(H)\) is nondegenerate, then
+
+\begin{equation*}
+\overline{\mathcal C}^{\mathrm{SOT}}
+=\overline{\mathcal C}^{\mathrm{WOT}}
+=\mathcal C''.
+\tag{HA.9}
+\end{equation*}
+
+No norm bound is asserted for the approximating nets.
+\end{lemma}
+\begin{proof}
+Fix \(T\in\mathcal C''\) and finitely many vectors \(\xi_1,\ldots,\xi_n\). On \(H^n\), write \(D(c)=\operatorname{diag}(c,\ldots,c)\), \(\Xi=(\xi_1,\ldots,\xi_n)\), and let \(P\) project onto
+
+\[
+K=\overline{\{D(c)\Xi:c\in\mathcal C\}}.
+\]
+
+The set inside closure is linear. Since \(\mathcal C\) is an algebra closed under adjoints, \(K\) is invariant under \(D(c)\) and \(D(c)^*\). Thus \(P\) commutes with every \(D(c)\). For all \(c\in\mathcal C\),
+
+\[
+D(c)(I-P)\Xi=(I-P)D(c)\Xi=0.
+\]
+
+Nondegeneracy of \(\mathcal C\), applied to each coordinate, gives \((I-P)\Xi=0\). This is the step that replaces a unit.
+
+Every matrix entry \(P_{jk}\) commutes with \(\mathcal C\), so it commutes with \(T\). Consequently \(D(T)P=PD(T)\), and \(D(T)\Xi\in K\). Given \(\varepsilon>0\), the definition of \(K\) therefore supplies \(c\in\mathcal C\) with
+
+\[
+\sum_{j=1}^n\|(c-T)\xi_j\|^2<\varepsilon^2.
+\]
+
+These conditions characterize membership of \(T\) in the strong closure. The reverse inclusions follow because strong convergence implies weak operator convergence, and \(\mathcal C''\) is weak operator closed by OA-MOD-BK-02.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}122-\allowbreak{}131}
+\unituses{\ref{oa:nonunital-finite-vector-projection-contains-the-test-vector}, \ref{oa:nonunital-bicommutant-finite-vector-approximation}}
+\unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}18-\allowbreak{}18}\end{unitnotes}
+
+\section{Fourier stieltjes coefficients}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure and modular convention integral f(tg)dt=Delta(g)\textasciicircum{}-\allowbreak{}1 integral f(t)dt. A is the completed Haar L1 Banach star algebra: (f*a)(t)=integral f(s)a(s\textasciicircum{}-1 t)ds and f-\allowbreak{}star(t)=Delta(t)\textasciicircum{}-\allowbreak{}1 conjugate(f(t\textasciicircum{}-\allowbreak{}1)).\allowbreak{} Hilbert spaces may be nonseparable. Group representations are strongly continuous and unitary; full group functionals use the fixed completion norm and its exact dual.\end{standing}
+\begin{lemma}[Balanced vector series become one amplified coefficient]\label{oa:balanced-vector-series-become-one-amplified-coefficient}
+Indeed choose a quotient representative within \(\varepsilon/2\) of its infimum and then a series representation within \(\varepsilon/2\) of that representative's projective norm. The series is absolutely and uniformly convergent on the operator unit ball. Zero pairs can be omitted. For each remaining pair multiply \(x_n\) by \(\sqrt{\|y_n\|/\|x_n\|}\) and \(y_n\) by the reciprocal positive scalar. This leaves its coefficient unchanged and makes both squared norms \(\|x_n\|\|y_n\|\). Collect the balanced vectors as \(X=(x_n)\), \(Y=(y_n)\) in \(H_u\otimes\ell^2\). Then
+
+\begin{equation*}
+\widetilde\Lambda(T)=\langle(T\otimes1)X,Y\rangle,\qquad
+ \|X\|\|Y\|=\sum_n\|x_n\|\|y_n\|<\|\Lambda\|+\varepsilon .
+\tag{PF.96}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1166-\allowbreak{}1170}
+\unituses{\ref{oa:normal-functionals-have-arbitrarily-close-vector-series-costs}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:normed-space-completion-and-extension}}\end{unitnotes}
+
+\section{Gns algebraic foundations}
+\begin{standing}All algebras are complex and associative. The representation, invariant-subspace and positive-form assertions apply to algebraic star algebras. Hilbert inner products are linear in their first variable. The norm estimates, series and GNS multiplication construction explicitly assume an involutive Banach algebra whose involution is isometric. An identity is not assumed to have norm one unless this is stated. Positive means omega(x-star x)>=0 for every x. The selected construction does not assume continuity of omega. Zero spaces and zero functionals are included.\end{standing}
+\begin{lemma}[Invariant orthogonal complements are equivalent to commuting projections]\label{oa:invariant-orthogonal-complements-are-equivalent-to-commuting-projections}
+Let \(\mathcal S\subseteq B(H)\) be a self-adjoint set of operators, that is, \(T^*\in\mathcal S\) whenever \(T\in\mathcal S\). Let \(M\) be a closed subspace with projection \(p\). The following are equivalent:
+- (a) \(TM\subseteq M\) for every \(T\in\mathcal S\);
+- (b) \(TM^\perp\subseteq M^\perp\) for every \(T\in\mathcal S\);
+- (c) \(p\in\mathcal S'\).
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  ⇒ (b). Let \(\eta\in M^\perp\), \(\xi\in M\) and \(T\in\mathcal S\). Since \(T^*\in\mathcal S\), we get \(\langle T\eta,\xi\rangle=\langle\eta,T^*\xi\rangle=0\). So \(T\eta\in M^\perp\).
+\item
+  ⇒ (a). Apply the same argument to \(M^\perp\) and use \(M^{\perp\perp}=M\).
+\item
+  and (b) ⇒ (c). Condition (a) says \(pTp=Tp\), and (b) says \((1-p)T(1-p)=T(1-p)\), which simplifies to \(pTp=pT\). Hence \(Tp=pT\).
+\item
+  ⇒ (a). If \(\xi\in M\), then \(T\xi=Tp\xi=pT\xi\in M\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}44-\allowbreak{}47}
+\unituses{\ref{oa:hilbert-orthogonal-projection}, \ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}All algebras are complex and associative. The representation, invariant-subspace and positive-form assertions apply to algebraic star algebras. Hilbert inner products are linear in their first variable. The norm estimates, series and GNS multiplication construction explicitly assume an involutive Banach algebra whose involution is isometric. An identity is not assumed to have norm one unless this is stated. Positive means omega(x-star x)>=0 for every x. The selected construction does not assume continuity of omega. Zero spaces and zero functionals are included.\end{standing}
+\begin{lemma}[Invariant subspaces projections and the exact orthogonal sum unitary]\label{oa:invariant-subspaces-projections-and-the-exact-orthogonal-sum-unitary}
+Let \(\mathcal S\subseteq B(H)\) be a self-adjoint set of operators, that is, \(T^*\in\mathcal S\) whenever \(T\in\mathcal S\). Let \(M\) be a closed subspace with projection \(p\). The following are equivalent:
+- (a) \(TM\subseteq M\) for every \(T\in\mathcal S\);
+- (b) \(TM^\perp\subseteq M^\perp\) for every \(T\in\mathcal S\);
+- (c) \(p\in\mathcal S'\).
+
+In particular, if \(M\) is invariant for a representation \(\pi\), so is \(M^\perp\), and the unitary \(M\oplus M^\perp\to H\), \((\xi,\eta)\mapsto\xi+\eta\), intertwines \(\pi_M\oplus\pi_{M^\perp}\) with \(\pi\).
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  ⇒ (b). Let \(\eta\in M^\perp\), \(\xi\in M\) and \(T\in\mathcal S\). Since \(T^*\in\mathcal S\), we get \(\langle T\eta,\xi\rangle=\langle\eta,T^*\xi\rangle=0\). So \(T\eta\in M^\perp\).
+\item
+  ⇒ (a). Apply the same argument to \(M^\perp\) and use \(M^{\perp\perp}=M\).
+\item
+  and (b) ⇒ (c). Condition (a) says \(pTp=Tp\), and (b) says \((1-p)T(1-p)=T(1-p)\), which simplifies to \(pTp=pT\). Hence \(Tp=pT\).
+\item
+  ⇒ (a). If \(\xi\in M\), then \(T\xi=Tp\xi=pT\xi\in M\).
+  The last statement applies this to \(\mathcal S=\pi(A)\), which is self-adjoint because \(\pi(x)^*=\pi(x^*)\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}44-\allowbreak{}49}
+\unituses{\ref{oa:invariant-orthogonal-complements-are-equivalent-to-commuting-projections}, \ref{oa:the-sum-map-is-the-explicit-unitary-for-an-invariant-decomposition}}\end{unitnotes}
+
+\section{Gns cyclic enveloping}
+\begin{standing}Algebras are complex. Involutive Banach algebra means complete submultiplicative norm and isometric involution; the general GNS assertions retain that hypothesis. Hilbert inner products are linear in the first variable. C-star-specific automatic boundedness, norming-state, faithful-\allowbreak{}representation and unitization assertions use a C-star algebra. The Schur assertion assumes a nonzero Hilbert space and a self-adjoint set of bounded operators. The forced C-star unitization adjoins a new identity even to a unital algebra. Its exact embedding and direct-sum map are the reviewed UZ providers. No global countability or separability is assumed.\end{standing}
+\begin{lemma}[A self-adjoint operator set has a unital C-star commutant]\label{oa:a-self-adjoint-operator-set-has-a-unital-c-star-commutant}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  ⇒ (ii). The commutant \(\mathcal S'\) is a norm-closed subalgebra of \(B(H)\) containing \(1\). It is closed under adjoints: if \(T\in\mathcal S'\) and \(S\in\mathcal S\), then \(S^*\in\mathcal S\), so \(TS^*=S^*T\), and taking adjoints gives \(ST^*=T^*S\). So \(\mathcal S'\) is a unital C*-subalgebra of \(B(H)\). Every \(T\in\mathcal S'\) is \(h+ik\) with \(h=\frac12(T+T^*)\) and \(k=\frac1{2i}(T-T^*)\) self-adjoint elements of \(\mathcal S'\). So it suffices to show that each self-adjoint \(h\in\mathcal S'\) is a scalar multiple of \(1\).
+\end{enumerate}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}501-\allowbreak{}501}
+\unituses{\ref{oa:hilbert-adjoints-and-numerical-radius}, \ref{oa:cartesian-decomposition-and-c-star-unit-norms}}\end{unitnotes}
+\begin{standing}Algebras are complex. Involutive Banach algebra means complete submultiplicative norm and isometric involution; the general GNS assertions retain that hypothesis. Hilbert inner products are linear in the first variable. C-star-specific automatic boundedness, norming-state, faithful-\allowbreak{}representation and unitization assertions use a C-star algebra. The Schur assertion assumes a nonzero Hilbert space and a self-adjoint set of bounded operators. The forced C-star unitization adjoins a new identity even to a unital algebra. Its exact embedding and direct-sum map are the reviewed UZ providers. No global countability or separability is assumed.\end{standing}
+\begin{lemma}[Disjoint spectral functions construct a proper invariant subspace]\label{oa:disjoint-spectral-functions-construct-a-proper-invariant-subspace}
+The spectrum \(\sigma(h)\) is a nonempty compact subset of \(\mathbb R\) (the spectrum is not empty; spectra of self-adjoint elements). Suppose it contains two points \(\lambda<\mu\). Put \(\delta=\frac12(\mu-\lambda)\), \(f(t)=\max(0,1-|t-\lambda|/\delta)\) and \(g(t)=\max(0,1-|t-\mu|/\delta)\). These are continuous, \(f(\lambda)=g(\mu)=1\), and \(fg=0\), since \(f(t)>0\) forces \(|t-\lambda|<\delta\) and \(g(t)>0\) forces \(|t-\mu|<\delta\). The continuous functional calculus in the C*-algebra \(\mathcal S'\) gives \(f(h),g(h)\in\mathcal S'\) with \(f(h)g(h)=(fg)(h)=0\), \(\|f(h)\|=\max_{\sigma(h)}|f|\ge1\) and \(\|g(h)\|\ge1\). Let \(M\) be the closure of the range of \(g(h)\). For \(T\in\mathcal S\) we have \(Tg(h)\xi=g(h)T\xi\), so \(M\) is invariant under \(\mathcal S\). It is not \(\{0\}\), since \(g(h)\ne0\). It is not \(H\): the operator \(f(h)\) vanishes on the range of \(g(h)\), hence on \(M\), but \(f(h)\ne0\). This contradicts (i). Therefore \(\sigma(h)=\{\lambda\}\) for a single \(\lambda\). Then \(h-\lambda1\) is self-adjoint with spectrum \(\{0\}\), and since the norm of a self-adjoint element equals its spectral radius (the norm of a normal element), \(h=\lambda1\). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}503-\allowbreak{}503}
+\unituses{\ref{oa:a-self-adjoint-operator-set-has-a-unital-c-star-commutant}, \ref{oa:c-star-adjoint-unitary-self-adjoint-spectra}, \ref{oa:normal-continuous-functional-calculus}, \ref{oa:agreement-with-the-original-unital-calculus-by-both-coordinate-maps}}\end{unitnotes}
+\begin{standing}Algebras are complex. Involutive Banach algebra means complete submultiplicative norm and isometric involution; the general GNS assertions retain that hypothesis. Hilbert inner products are linear in the first variable. C-star-specific automatic boundedness, norming-state, faithful-\allowbreak{}representation and unitization assertions use a C-star algebra. The Schur assertion assumes a nonzero Hilbert space and a self-adjoint set of bounded operators. The forced C-star unitization adjoins a new identity even to a unital algebra. Its exact embedding and direct-sum map are the reviewed UZ providers. No global countability or separability is assumed.\end{standing}
+\begin{lemma}[The singleton spectrum and projection test complete the Schur equivalence]\label{oa:the-singleton-spectrum-and-projection-test-complete-the-schur-equivalence}
+Let \(H\ne\{0\}\) and let \(\mathcal S\subseteq B(H)\) be a self-adjoint set of operators. The following are equivalent:
+- (i) the only closed subspaces \(M\) with \(TM\subseteq M\) for all \(T\in\mathcal S\) are \(\{0\}\) and \(H\);
+- (ii) \(\mathcal S'=\mathbb C1\).
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\item
+  ⇒ (i). By Lemma 1.3, the projection of an invariant subspace lies in \(\mathcal S'\), so it is \(0\) or \(1\).
+\item
+  ⇒ (ii). The commutant \(\mathcal S'\) is a norm-closed subalgebra of \(B(H)\) containing \(1\). It is closed under adjoints: if \(T\in\mathcal S'\) and \(S\in\mathcal S\), then \(S^*\in\mathcal S\), so \(TS^*=S^*T\), and taking adjoints gives \(ST^*=T^*S\). So \(\mathcal S'\) is a unital C*-subalgebra of \(B(H)\). Every \(T\in\mathcal S'\) is \(h+ik\) with \(h=\frac12(T+T^*)\) and \(k=\frac1{2i}(T-T^*)\) self-adjoint elements of \(\mathcal S'\). So it suffices to show that each self-adjoint \(h\in\mathcal S'\) is a scalar multiple of \(1\).
+\end{enumerate}
+
+The spectrum \(\sigma(h)\) is a nonempty compact subset of \(\mathbb R\) (the spectrum is not empty; spectra of self-adjoint elements). Suppose it contains two points \(\lambda<\mu\). Put \(\delta=\frac12(\mu-\lambda)\), \(f(t)=\max(0,1-|t-\lambda|/\delta)\) and \(g(t)=\max(0,1-|t-\mu|/\delta)\). These are continuous, \(f(\lambda)=g(\mu)=1\), and \(fg=0\), since \(f(t)>0\) forces \(|t-\lambda|<\delta\) and \(g(t)>0\) forces \(|t-\mu|<\delta\). The continuous functional calculus in the C*-algebra \(\mathcal S'\) gives \(f(h),g(h)\in\mathcal S'\) with \(f(h)g(h)=(fg)(h)=0\), \(\|f(h)\|=\max_{\sigma(h)}|f|\ge1\) and \(\|g(h)\|\ge1\). Let \(M\) be the closure of the range of \(g(h)\). For \(T\in\mathcal S\) we have \(Tg(h)\xi=g(h)T\xi\), so \(M\) is invariant under \(\mathcal S\). It is not \(\{0\}\), since \(g(h)\ne0\). It is not \(H\): the operator \(f(h)\) vanishes on the range of \(g(h)\), hence on \(M\), but \(f(h)\ne0\). This contradicts (i). Therefore \(\sigma(h)=\{\lambda\}\) for a single \(\lambda\). Then \(h-\lambda1\) is self-adjoint with spectrum \(\{0\}\), and since the norm of a self-adjoint element equals its spectral radius (the norm of a normal element), \(h=\lambda1\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}495-\allowbreak{}497}
+\unituses{\ref{oa:a-self-adjoint-operator-set-has-a-unital-c-star-commutant}, \ref{oa:disjoint-spectral-functions-construct-a-proper-invariant-subspace}, \ref{oa:invariant-orthogonal-complements-are-equivalent-to-commuting-projections}, \ref{oa:nonempty-spectrum-nontrivial-banach-algebra}, \ref{oa:c-star-adjoint-unitary-self-adjoint-spectra}, \ref{oa:normal-element-spectral-radius-and-unique-c-star-norm}, \ref{oa:normal-continuous-functional-calculus}, \ref{oa:algebraic-spectrum-identities}}\end{unitnotes}
+\begin{standing}Algebras are complex. Involutive Banach algebra means complete submultiplicative norm and isometric involution; the general GNS assertions retain that hypothesis. Hilbert inner products are linear in the first variable. C-star-specific automatic boundedness, norming-state, faithful-\allowbreak{}representation and unitization assertions use a C-star algebra. The Schur assertion assumes a nonzero Hilbert space and a self-adjoint set of bounded operators. The forced C-star unitization adjoins a new identity even to a unital algebra. Its exact embedding and direct-sum map are the reviewed UZ providers. No global countability or separability is assumed.\end{standing}
+\begin{theorem}[Schur equivalence for a self-adjoint operator set]\label{oa:schur-equivalence-for-a-self-adjoint-operator-set}
+Let \(H\ne\{0\}\) and let \(\mathcal S\subseteq B(H)\) be a self-adjoint set of operators. The following are equivalent:
+- (i) the only closed subspaces \(M\) with \(TM\subseteq M\) for all \(T\in\mathcal S\) are \(\{0\}\) and \(H\);
+- (ii) \(\mathcal S'=\mathbb C1\).
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\item
+  ⇒ (i). By Lemma 1.3, the projection of an invariant subspace lies in \(\mathcal S'\), so it is \(0\) or \(1\).
+\item
+  ⇒ (ii). The commutant \(\mathcal S'\) is a norm-closed subalgebra of \(B(H)\) containing \(1\). It is closed under adjoints: if \(T\in\mathcal S'\) and \(S\in\mathcal S\), then \(S^*\in\mathcal S\), so \(TS^*=S^*T\), and taking adjoints gives \(ST^*=T^*S\). So \(\mathcal S'\) is a unital C*-subalgebra of \(B(H)\). Every \(T\in\mathcal S'\) is \(h+ik\) with \(h=\frac12(T+T^*)\) and \(k=\frac1{2i}(T-T^*)\) self-adjoint elements of \(\mathcal S'\). So it suffices to show that each self-adjoint \(h\in\mathcal S'\) is a scalar multiple of \(1\).
+\end{enumerate}
+
+The spectrum \(\sigma(h)\) is a nonempty compact subset of \(\mathbb R\) (the spectrum is not empty; spectra of self-adjoint elements). Suppose it contains two points \(\lambda<\mu\). Put \(\delta=\frac12(\mu-\lambda)\), \(f(t)=\max(0,1-|t-\lambda|/\delta)\) and \(g(t)=\max(0,1-|t-\mu|/\delta)\). These are continuous, \(f(\lambda)=g(\mu)=1\), and \(fg=0\), since \(f(t)>0\) forces \(|t-\lambda|<\delta\) and \(g(t)>0\) forces \(|t-\mu|<\delta\). The continuous functional calculus in the C*-algebra \(\mathcal S'\) gives \(f(h),g(h)\in\mathcal S'\) with \(f(h)g(h)=(fg)(h)=0\), \(\|f(h)\|=\max_{\sigma(h)}|f|\ge1\) and \(\|g(h)\|\ge1\). Let \(M\) be the closure of the range of \(g(h)\). For \(T\in\mathcal S\) we have \(Tg(h)\xi=g(h)T\xi\), so \(M\) is invariant under \(\mathcal S\). It is not \(\{0\}\), since \(g(h)\ne0\). It is not \(H\): the operator \(f(h)\) vanishes on the range of \(g(h)\), hence on \(M\), but \(f(h)\ne0\). This contradicts (i). Therefore \(\sigma(h)=\{\lambda\}\) for a single \(\lambda\). Then \(h-\lambda1\) is self-adjoint with spectrum \(\{0\}\), and since the norm of a self-adjoint element equals its spectral radius (the norm of a normal element), \(h=\lambda1\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}495-\allowbreak{}497}
+\unituses{\ref{oa:a-self-adjoint-operator-set-has-a-unital-c-star-commutant}, \ref{oa:disjoint-spectral-functions-construct-a-proper-invariant-subspace}, \ref{oa:the-singleton-spectrum-and-projection-test-complete-the-schur-equivalence}}\end{unitnotes}
 
 \section{Hilbert bases}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. J is uncountable; finite subsets are directed by inclusion.\end{standing}
@@ -1795,6 +2386,52 @@ Let \(\mu\) be a finite measure and \(h>0\) almost everywhere with \(\int h\,d\m
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}110-\allowbreak{}110}
 \unituses{\ref{oa:density-measure-change-of-integral}, \ref{oa:nonnegative-zero-integral-criterion}, \ref{oa:scalar-l2-inner-product-norm}, \ref{oa:finite-tuple-measurability-continuous-composition}, \ref{oa:null-modifications-preserve-measurable-integrals}}\end{unitnotes}
+
+\section{Hilbert tensors and vector l2}
+\begin{standing}Gamma is locally compact Hausdorff and mu is a positive Radon measure, with no sigma-finiteness assumption. Nullity means null on every compact subset. A map is mu-measurable when its restriction to each compact is continuous on compact subsets with arbitrarily small measure complement. Integrals are the supremum of compact-\allowbreak{}restriction integrals for nonnegative functions and the associated local integral for integrable functions. Lp classes are modulo local almost-everywhere equality. Inner products are linear in the first variable. The constant fibre h is an arbitrary complex Hilbert space unless a separability hypothesis is explicitly added.\end{standing}
+\begin{lemma}[The elementary-function map extends to the local Hilbert L2 tensor unitary]\label{oa:local-hilbert-l2-tensor-unitary}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The map \(f\otimes\xi\mapsto f(\cdot)\xi\), for \(f\in L^2(\Gamma,\mu)\) and \(\xi\in\mathfrak h\), extends to a unitary from the Hilbert tensor product \(L^2(\Gamma,\mu)\otimes\mathfrak h\) onto \(L^2_{\mathfrak h}(\Gamma,\mu)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  For \(f,g\in K(\Gamma)\) and \(\xi,\eta\in\mathfrak h\), \(\langle f(\cdot)\xi,g(\cdot)\eta\rangle=\int f\bar g\,d\mu\,\langle\xi,\eta\rangle=\langle f,g\rangle\langle\xi,\eta\rangle\). So the map is isometric on the algebraic tensor product \(K(\Gamma)\odot\mathfrak h\). This space is dense in \(L^2\otimes\mathfrak h\), because \(K(\Gamma)\) is dense in \(L^2\) (Corollary 5.4(1)), and its image \(K(\Gamma)\otimes\mathfrak h\) is dense in \(L^2_{\mathfrak h}\) (Theorem 5.3). So the map extends to a unitary. By continuity, the extension sends \(f\otimes\xi\) to \(f(\cdot)\xi\) for every \(f\in L^2\). (2) The operator identity is checked on elementary tensors. The norm is computed as in Proposition 2.5(3), with vectors \(1_{A\cap K}\xi_0\) for a unit vector \(\xi_0\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}317-\allowbreak{}317}
+\unituses{\ref{oa:vv-local-vector-lp-function-model}, \ref{oa:vv-local-scalar-and-hilbert-lp}, \ref{oa:vv-local-hilbert-valued-l2}, \ref{oa:normed-space-completion-and-extension}}\end{unitnotes}
+\begin{standing}Gamma is locally compact Hausdorff and mu is a positive Radon measure, with no sigma-finiteness assumption. Nullity means null on every compact subset. A map is mu-measurable when its restriction to each compact is continuous on compact subsets with arbitrarily small measure complement. Integrals are the supremum of compact-\allowbreak{}restriction integrals for nonnegative functions and the associated local integral for integrable functions. Lp classes are modulo local almost-everywhere equality. Inner products are linear in the first variable. The constant fibre h is an arbitrary complex Hilbert space unless a separability hypothesis is explicitly added.\end{standing}
+\begin{proposition}[The local Hilbert tensor unitary and its diagonal representation]\label{oa:local-hilbert-tensor-and-diagonal-identification}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The map \(f\otimes\xi\mapsto f(\cdot)\xi\), for \(f\in L^2(\Gamma,\mu)\) and \(\xi\in\mathfrak h\), extends to a unitary from the Hilbert tensor product \(L^2(\Gamma,\mu)\otimes\mathfrak h\) onto \(L^2_{\mathfrak h}(\Gamma,\mu)\).
+\item
+  For \(F\in L^\infty(\Gamma,\mu)\), \((\pi(F)\zeta)(\gamma)=F(\gamma)\zeta(\gamma)\) defines \(\pi(F)\in B(L^2_{\mathfrak h})\). Under the unitary of part 1, \(\pi(F)=\pi_0(F)\otimes1\). If \(\mathfrak h\neq0\), \(\pi\) is an isometric unital \(*\)-isomorphism of \(L^\infty\) onto its image \(\mathcal A\), the \emph{diagonal algebra}.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  For \(f,g\in K(\Gamma)\) and \(\xi,\eta\in\mathfrak h\), \(\langle f(\cdot)\xi,g(\cdot)\eta\rangle=\int f\bar g\,d\mu\,\langle\xi,\eta\rangle=\langle f,g\rangle\langle\xi,\eta\rangle\). So the map is isometric on the algebraic tensor product \(K(\Gamma)\odot\mathfrak h\). This space is dense in \(L^2\otimes\mathfrak h\), because \(K(\Gamma)\) is dense in \(L^2\) (Corollary 5.4(1)), and its image \(K(\Gamma)\otimes\mathfrak h\) is dense in \(L^2_{\mathfrak h}\) (Theorem 5.3). So the map extends to a unitary. By continuity, the extension sends \(f\otimes\xi\) to \(f(\cdot)\xi\) for every \(f\in L^2\). (2) The operator identity is checked on elementary tensors. The norm is computed as in Proposition 2.5(3), with vectors \(1_{A\cap K}\xi_0\) for a unit vector \(\xi_0\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}315-\allowbreak{}318}
+\unituses{\ref{oa:local-hilbert-l2-tensor-unitary}, \ref{oa:local-radon-diagonal-representation}}\end{unitnotes}
 
 \section{Hilbert valued integration}
 \begin{standing}Gamma is locally compact Hausdorff; mu is compact-finite outer-regular Borel Radon with compact inner approximation on finite Borel sets. Measurability means compact Lusin measurability, equality is locally almost everywhere, and the integral is the supremum of compact-restricted integrals. It need not equal the original Borel integral on every Borel set. E is complex Banach and h is complex Hilbert. No global sigma-finiteness or separability unless stated.\end{standing}
@@ -1921,7 +2558,8 @@ Write \(U_i=I-2iR_i\), \(U=I-2iR\). These are the unitary Cayley transforms. The
 \leq\|X_i\|\|(Y_i-Y)x\|+\|(X_i-X)Yx\|.
 \]
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}spectral-\allowbreak{}calculus-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}391-\allowbreak{}396}\end{unitnotes}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}spectral-\allowbreak{}calculus-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}391-\allowbreak{}396}
+\unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}69-\allowbreak{}69; foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}39-\allowbreak{}41}\end{unitnotes}
 
 \section{Orthogonal reflections}
 \begin{standing}E is a real inner-product space and α is nonzero. The displayed decomposition proves the formula in arbitrary dimension; no completeness, finite dimension, or root system is required.\end{standing}
@@ -2107,7 +2745,7 @@ Let \(p,q\in B(H)\).
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}576-\allowbreak{}580}
-\unituses{\texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones\#\allowbreak{}41}}\end{unitnotes}
+\unituses{\ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
 
 \section{Projection and duality}
 \begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. C is nonempty, closed and convex.\end{standing}
@@ -2170,6 +2808,24 @@ Thus \(\|P_a-P_b\|\le2\|a-b\|\).
 To prove independence, separate a linear relation into two positive combinations with disjoint supports, \(v=u\). Pairwise nonpositive inner products give \((v,u)\le0\), hence \(v=u=0\). A nonempty positive combination cannot be zero because its pairing with \(\gamma\) is positive. This is precisely the positive-halfspace hypothesis; pairwise nonpositive inner products alone would not suffice, as \(a,-a\) demonstrate. The indecomposables span because all roots are sums of them or negatives of such sums. They therefore form a basis; the previously obtained integral expansions and their negatives have the required signs.
 \end{lemma}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}08.\allowbreak{}md:\allowbreak{}374-\allowbreak{}374}\end{unitnotes}
+
+\section{Recovered components}
+\begin{standing}Euclidean R\textasciicircum{}2 with its standard inner product.\end{standing}
+\begin{example}[An exact rational reflection fixing a prescribed vector]\label{oa:an-exact-rational-reflection-fixing-a-prescribed-vector}
+For \(n=2\), \(x=(2,1)^{\mathsf T}\) and \(u=(-1,2)^{\mathsf T}/\sqrt5\) give
+\begin{equation*}
+R_u=\begin{pmatrix}3/5&4/5\\4/5&-3/5\end{pmatrix},
+\qquad R_ux=x,\qquad \det R_u=-1.
+\tag{1.4}
+\end{equation*}
+Each individual reflection fixes a line of area zero. The collection of all these lines covers the plane. A countable union argument is therefore unavailable.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}40-\allowbreak{}46}\end{unitnotes}
+\begin{standing}Real dimension1.\end{standing}
+\begin{example}[The one-dimensional reflection family fixes only zero]\label{oa:the-one-dimensional-reflection-family-fixes-only-zero}
+\emph{Solution.} For \(g\ne I\), \(\operatorname{Fix}(g)=\ker(g-I)\) is a proper linear subspace and has Lebesgue measure zero by Fubini after an orthogonal coordinate change. The compact family is \(K=O(n)\cap\det^{-1}(\{-1\})\); it excludes \(I\). Given \(x\), choose a unit \(u\perp x\) and take \(I-2uu^{\mathsf T}\). It has determinant \(-1\) and fixes \(x\), so the fixed sets cover all of \(\mathbb R^n\). A set containing \(x\) meets its own translate by that reflection. Thus no nonempty \(K\)-wandering set exists, and Theorem 4.6 of the free-action lesson excludes algebraic freeness. In dimension one the only determinant-negative orthogonal matrix is \(-1\), whose fixed set is \(\{0\}\); a nonzero \(x\) has no nonzero perpendicular vector. The covering argument fails exactly there. The source writes \(U(n,\mathbb R)\); this is the real orthogonal group used above.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}227-\allowbreak{}227}\end{unitnotes}
 
 \section{Unitary averages and fixed vectors}
 \begin{standing}U is a unitary representation of an arbitrary abstract group on a complex Hilbert space H. e0 is the orthogonal projection onto the common fixed-vector subspace. No separability, amenability or continuity assumption is required.\end{standing}

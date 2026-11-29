@@ -1,0 +1,44 @@
+% OA OA.2.08: Function algebras and approximation (Stone-Weierstrass). Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Function algebras and approximation (Stone-Weierstrass)}
+\chaptermark{Function algebras and approximation}
+\label{oa:OA.2.08}
+\begin{chapterintro}
+The reviewed portion develops bernstein polynomial approximation; forced unitization providers. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Bernstein polynomial approximation}
+\begin{standing}[a,b] is a compact real interval and f is continuous complex-valued on it; the real-valued case is retained.\end{standing}
+\begin{lemma}[Affine composition and real-imaginary splitting give interval polynomial approximation]\label{oa:bd-affine-complex-polynomial-approximation}
+This follows by bounding the mass of \(|k/n-t|>\delta\) by the second moment divided by \(\delta^2\). First use uniform continuity to choose \(\delta\), then let \(n\) grow. Affine rescaling proves the result on any compact interval.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}41-\allowbreak{}41}
+\unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD\#\allowbreak{}15}}\end{unitnotes}
+\begin{standing}J is a compact real interval containing0, and f belongs to C(J) with f(0)=0.\end{standing}
+\begin{lemma}[Subtracting the value at zero preserves convergence with an explicit error bound]\label{oa:bd-zero-constant-polynomial-correction}
+If that interval contains zero and \(f(0)=0\), subtract each approximating polynomial's value at zero to obtain polynomials with zero constant term, still converging uniformly. Hence for \(b=b^*\in B\) and continuous \(f\) on a real interval containing its spectrum and zero, with \(f(0)=0\), spectral norm estimates give \(f(b)\in B\). This includes the nonunital case. Real \(f\) can be approximated by real polynomials.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}43-\allowbreak{}43}
+\unituses{\ref{oa:bd-affine-complex-polynomial-approximation}}\end{unitnotes}
+
+\section{Forced unitization providers}
+\begin{standing}g is continuous on [0,1], n>=1, eta,delta>0 satisfy the stated uniform-continuity bound, and the interval J=[a,b] has a<=b.\end{standing}
+\begin{lemma}[The direct Bernstein error estimate and interval approximation]\label{oa:the-direct-bernstein-error-estimate-and-interval-approximation}
+Take a compact real interval \(J\) containing the spectrum and a continuous \(f:J\to\mathbb C\). Polynomial approximation on \(J\) can be seen directly from Bernstein polynomials. After rescaling to \([0,1]\), for real continuous \(g\) put
+
+\[
+B_ng(t)=\sum_{k=0}^n g(k/n){n\choose k}t^k(1-t)^{n-k}.
+\]
+\end{lemma}
+\begin{proof}
+The binomial weights sum to one, have weighted mean \(k/n=t\), and variance \(t(1-t)/n\). Their mass outside \(|k/n-t|<\delta\) is at most \(1/(4n\delta^2)\). Uniform continuity then gives, whenever \(|g(s)-g(t)|<\eta\) for \(|s-t|<\delta\),
+
+\begin{equation*}
+\sup_t|B_ng(t)-g(t)|
+\leq\eta+\frac{\|g\|_\infty}{2n\delta^2}.
+\tag{UZ.13}
+\end{equation*}
+
+Send \(n\) to infinity and then \(\eta\) to zero; approximate the real and imaginary parts separately. A singleton interval uses only a constant polynomial.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}forced-\allowbreak{}unitization.\allowbreak{}md:\allowbreak{}155-\allowbreak{}169}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}cstar-\allowbreak{}forced-\allowbreak{}unitization\#\allowbreak{}23}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}cstar-\allowbreak{}forced-\allowbreak{}unitization\#\allowbreak{}24}}\end{unitnotes}

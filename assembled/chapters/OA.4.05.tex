@@ -1,0 +1,1570 @@
+% OA OA.4.05: Standard forms, natural cones, implementation of automorphisms. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Standard forms, natural cones, implementation of automorphisms}
+\chaptermark{Standard forms}
+\label{oa:OA.4.05}
+\begin{chapterintro}
+The reviewed portion develops bounded natural cone generators; finite standard form computations; standard form commutator estimates; standard form corners and equivalence. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Bounded natural cone generators}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. A is bounded invertible and AP=P.\end{standing}
+\begin{lemma}[The adjoint of an invertible cone automorphism is a cone automorphism]\label{oa:adjoints-preserve-the-cone-automorphism-group}
+Write \(G(P)\) for the group of invertible operators \(A\in B(H)\) with \(AP=P\). If \(A\in G(P)\), then \(A^*\in G(P)\). Indeed, for \(\xi,\eta\in P\),
+\end{lemma}
+\begin{proof}
+\[
+ \langle A^*\xi,\eta\rangle=\langle\xi,A\eta\rangle\ge0.
+\]
+
+Self-duality gives \(A^*P\subset P\). Apply the same argument to \(A^{-1}\) to obtain the reverse inclusion. Each \(A\in G(P)\) commutes with \(J\): the two maps \(AJ\) and \(JA\) agree on the cone and consequently on its complex span, with their antilinearity taken into account. Thus a generator of such a real-parameter group satisfies \(JDJ=D\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}22-\allowbreak{}28}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}3}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. AP=P, or e\textasciicircum{}(tD)P=P for every real t, as applicable.\end{standing}
+\begin{lemma}[Cone automorphisms and their bounded real-time generators commute with the conjugation]\label{oa:cone-automorphisms-and-their-generators-are-j-real}
+Self-duality gives \(A^*P\subset P\). Apply the same argument to \(A^{-1}\) to obtain the reverse inclusion. Each \(A\in G(P)\) commutes with \(J\): the two maps \(AJ\) and \(JA\) agree on the cone and consequently on its complex span, with their antilinearity taken into account. Thus a generator of such a real-parameter group satisfies \(JDJ=D\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}28-\allowbreak{}28}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. M is sigma-finite. D is a bounded complex-linear operator on H and e\textasciicircum{}(tD)P=P for every real t.\end{standing}
+\begin{lemma}[The self-adjoint and skew-adjoint parts of a bounded cone generator separately generate cone automorphisms]\label{oa:self-adjoint-and-skew-parts-preserve-the-cone}
+If \(e^{tD}\in G(P)\) for every real \(t\), the adjoint result gives \(e^{tD^*}\in G(P)\). Apply (GN.1) to the appropriate halves of \(D,D^*\) and \(D,-D^*\). Closedness of \(P\) shows that both
+
+\[
+\begin{gathered}
+S=(D+D^*)/2, \\
+K=(D-D^*)/2
+\end{gathered}
+\]
+
+generate groups mapping \(P\) into itself. The same limits at negative time give the inverse inclusions. Thus \(e^{tS},e^{tK}\in G(P)\) for every real \(t\). We have reduced the problem to a self-adjoint generator and a skew-adjoint generator, without assuming \(S\) and \(K\) commute.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}54-\allowbreak{}63}
+\unituses{\ref{oa:adjoints-preserve-the-cone-automorphism-group}, \ref{oa:bounded-operator-norm-lie-trotter-formula}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. M is sigma-finite, S=S* is bounded, and e\textasciicircum{}(tS)P=P for every real t.\end{standing}
+\begin{theorem}[A self-adjoint bounded cone generator is a+JaJ for a self-adjoint algebra element]\label{oa:positive-cone-generator-from-one-positive-implementer}
+\begin{equation*}
+S=a+JaJ.
+\tag{GN.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Let \(S=S^*\) and \(e^{tS}P=P\). The operator \(e^S\) is positive and invertible, so PA-06 gives a unique positive invertible \(h\in M\) with
+
+\[
+ e^S=hJhJ.
+\]
+
+Put \(a=\log h\in M_{\mathrm{sa}}\), using bounded continuous functional calculus on the compact positive spectrum bounded away from zero. Real functional calculus and conjugation give \(J e^aJ=e^{JaJ}\). The two self-adjoint operators \(a,JaJ\) commute, so multiplication of their absolutely convergent exponential series gives
+
+\[
+ hJhJ=e^a e^{JaJ}=e^{a+JaJ}.
+\]
+
+The exponential is injective on bounded self-adjoint operators: applying continuous \(\log\) on the positive spectrum recovers its self-adjoint exponent. Therefore
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}67-\allowbreak{}84}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}positive-\allowbreak{}cone-\allowbreak{}automorphisms\#\allowbreak{}5}, \ref{oa:bounded-hilbert-continuous-calculus-contract}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. The sigma-finite positive-generator setting of12 is used.\end{standing}
+\begin{corollary}[The unique positive algebra implementers form the explicit norm-differentiable exponential group]\label{oa:positive-cone-implementers-form-a-differentiable-group}
+This argument never assumes continuity of an as-yet-unidentified family of algebra implementers. It supplies that property afterwards: the unique positive element implementing \(e^{tS}\) is \(h_t=e^{ta}\), because the same commuting exponential identity proves
+
+\[
+ e^{tS}=e^{ta}Je^{ta}J.
+\]
+
+It follows that \(h_{s+t}=h_sh_t\), that \(t\mapsto h_t\) is norm differentiable, and that \(h'_0=a\). This justifies all of the positive-lift conclusions used in the source's part (b).
+\end{corollary}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}86-\allowbreak{}92}
+\unituses{\ref{oa:positive-cone-generator-from-one-positive-implementer}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}positive-\allowbreak{}cone-\allowbreak{}automorphisms\#\allowbreak{}5}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. K*=-K is bounded and U\_t=e\textasciicircum{}(tK) preserves P for every real t.\end{standing}
+\begin{lemma}[A cone-preserving unitary group reconstructs an exact normal Jordan automorphism group]\label{oa:cone-unitary-group-reconstructs-a-jordan-flow}
+Now suppose \(K^*=-K\), and put \(U_t=e^{tK}\). This is a norm-continuous unitary group preserving \(P\). JR reconstruction gives a unique normal Jordan star automorphism \(\theta_t\) of \(M\), and its uniqueness gives
+
+\[
+ \theta_{s+t}=\theta_s\theta_t,
+ \qquad U_t=U_{\theta_t}.
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}96-\allowbreak{}101}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}cone-\allowbreak{}isometries-\allowbreak{}and-\allowbreak{}jordan-\allowbreak{}reconstruction\#\allowbreak{}1}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}cone-\allowbreak{}isometries-\allowbreak{}and-\allowbreak{}jordan-\allowbreak{}reconstruction\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. K*=-K is bounded and U\_t=e\textasciicircum{}(tK) maps P onto itself for every real t.\end{standing}
+\begin{theorem}[The Jordan flow reconstructed from norm-continuous cone unitaries fixes the center pointwise]\label{oa:norm-continuous-cone-unitaries-fix-the-jordan-center}
+For any \(x\in M\), let \(j(x)=(x+Jx^*J)/2\). JR-03 proves \(U_tj(x)U_t^*=j(\theta_t(x))\). If \(z\in Z(M)\), the central standard-form identity gives \(j(z)=z\); since \(\theta_t(z)\) is central too,
+\begin{equation*}
+\theta_t(z)=U_tzU_t^*.
+\tag{GN.3}
+\end{equation*}
+
+Choose \(\varepsilon>0\) such that \(2\|U_t-I\|<1\) whenever \(|t|<\varepsilon\). For every central projection \(p\), (GN.3) gives
+
+\[
+ \|\theta_t(p)-p\|\le2\|U_t-I\|<1.
+\]
+
+Two distinct commuting projections have difference of norm one: one of their two orthogonal difference corners is nonzero, and a unit vector there attains norm one. Thus \(\theta_t(p)=p\) for every central projection and every such \(t\). For arbitrary real \(s\), write \(\theta_s=(\theta_{s/n})^n\) with \(|s/n|<\varepsilon\). It follows that every \(\theta_s\) fixes every central projection. Norm spectral approximation and complex linearity then show that it fixes \(Z(M)\) pointwise.
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}105-\allowbreak{}117}
+\unituses{\ref{oa:cone-unitary-group-reconstructs-a-jordan-flow}, \ref{oa:jordan-star-isomorphisms-carry-the-center-onto-the-center}, \ref{oa:commuting-projections-have-unit-distance-when-distinct}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}cone-\allowbreak{}isometries-\allowbreak{}and-\allowbreak{}jordan-\allowbreak{}reconstruction\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}, \ref{oa:bounded-borel-functional-calculus}, \ref{oa:spectral-transport-and-algebra-container}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. The bounded skew generator and reconstructed flow of14–18 are used.\end{standing}
+\begin{lemma}[The reconstructed unitary is the canonical standard implementation after multiplicativity is proved]\label{oa:the-reconstructed-flow-unitary-implements-the-left-algebra}
+For a normal star automorphism, SE-10 gives its canonical standard-form unitary implementing the left algebra. Its cone-vector functional identity agrees with the defining identity of \(U_{\theta_t}\). Uniqueness in SE-11/JI-06 therefore identifies these unitaries. Consequently
+
+\[
+ \theta_t(x)=U_txU_t^*\qquad(x\in M).
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}125-\allowbreak{}129}
+\unituses{\ref{oa:center-fixing-jordan-half-time-squares-are-multiplicative}, \ref{oa:sigma-finite-corner-has-a-full-support-cone-vector}, \ref{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. K*=-K is a bounded cone generator, and b is the self-adjoint implementer supplied by21.\end{standing}
+\begin{theorem}[J-reality forces the skew generator to equal ib+J(ib)J]\label{oa:j-reality-eliminates-the-commutant-remainder}
+This uses exactly one \(ib\) term in the conjugated expression for \(K\); any duplicated term in the printed intermediate line is unnecessary and inconsistent with that expression.
+\end{theorem}
+\begin{proof}
+Equation (GN.5) implies \(K-ib\in M'\). This difference is skew-adjoint, so write \(K=ib+ic\) with \(c=c^*\in M'\). By GN-01, \(JKJ=K\). The antilinearity of \(J\) gives
+
+\[
+ b+c=-(JbJ+JcJ).
+\]
+
+Set \(z=b+JcJ\). This belongs to \(M\); the same displayed equality writes it as \(-(JbJ+c)\), which belongs to \(M'\). Thus \(z\in Z(M)_{\mathrm{sa}}\). Conjugating its first expression gives
+
+\[
+ JzJ=JbJ+c=-z.
+\]
+
+But the central standard-form identity also gives \(JzJ=z\). Hence \(z=0\), so \(c=-JbJ\). We have proved
+
+\begin{equation*}
+\begin{gathered}
+K=ib-iJbJ \\
+=ib+J(ib)J.
+\end{gathered}
+\tag{GN.6}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}155-\allowbreak{}177}
+\unituses{\ref{oa:cone-automorphisms-and-their-generators-are-j-real}, \ref{oa:inner-implementer-for-the-skew-cone-derivation}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. The skew generator and b of21 are fixed.\end{standing}
+\begin{lemma}[Uniqueness of standard implementation gives the same skew-generator formula]\label{oa:standard-implementation-alternative-for-the-skew-generator}
+An equivalent check uses uniqueness of standard implementation: the group \(e^{itb}Je^{itb}J\) implements the same automorphisms as \(U_t\), and preserves the cone. The two groups therefore agree, and their norm derivatives give (GN.6).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}179-\allowbreak{}179}
+\unituses{\ref{oa:the-reconstructed-flow-unitary-implements-the-left-algebra}, \ref{oa:inner-implementer-for-the-skew-cone-derivation}, \ref{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. x is an arbitrary element of M; D=x+JxJ.\end{standing}
+\begin{lemma}[Every x+JxJ generates a two-sided cone automorphism group]\label{oa:algebra-elements-give-two-sided-cone-generator-actions}
+This proves the forward assertion with \(x=a+ib\). Conversely, if \(D=x+JxJ\), the two summands commute. For real \(t\), absolute convergence and conjugate-linearity give
+
+\begin{equation*}
+e^{tD}=e^{tx}J e^{tx}J.
+\tag{GN.7}
+\end{equation*}
+
+SF-05 puts the image of \(P\) inside \(P\); applying the same identity to \(-t\) proves equality. No self-adjointness or normality of \(x\) is needed for this converse.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}189-\allowbreak{}196}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}, \ref{oa:bounded-hilbert-continuous-calculus-contract}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. M is sigma-finite and D is a bounded complex-linear operator on H.\end{standing}
+\begin{theorem}[A bounded operator generates cone automorphisms exactly when it is x+JxJ]\label{oa:bounded-natural-cone-generator-characterization}
+Fix a sigma-finite von Neumann algebra in standard form \((M,H,J,P)\). We prove that a bounded complex-linear operator \(D\) on \(H\) satisfies
+
+\[
+\begin{gathered}
+e^{tD}P=P\quad(t\in\mathbb R) \\
+\Longleftrightarrow \\
+D=x+JxJ \\
+\text{for some }x\in M.
+\end{gathered}
+\]
+\end{theorem}
+\begin{proof}
+Apply GN-02 to \(S\), and GN-03--05 to \(K\), from GN-01. There are \(a,b\in M_{\mathrm{sa}}\) with
+
+\[
+ D=S+K=(a+ib)+J(a+ib)J.
+\]
+
+This proves the forward assertion with \(x=a+ib\). Conversely, if \(D=x+JxJ\), the two summands commute. For real \(t\), absolute convergence and conjugate-linearity give
+
+\begin{equation*}
+e^{tD}=e^{tx}J e^{tx}J.
+\tag{GN.7}
+\end{equation*}
+
+SF-05 puts the image of \(P\) inside \(P\); applying the same identity to \(-t\) proves equality. No self-adjointness or normality of \(x\) is needed for this converse.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}5-\allowbreak{}14; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}183-\allowbreak{}196}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); Exercise IX.1(9)}
+\unituses{\ref{oa:self-adjoint-and-skew-parts-preserve-the-cone}, \ref{oa:positive-cone-generator-from-one-positive-implementer}, \ref{oa:j-reality-eliminates-the-commutant-remainder}, \ref{oa:algebra-elements-give-two-sided-cone-generator-actions}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{lemma}[The algebra representatives of one generator form a real coset of the central skew-adjoint elements]\label{oa:bounded-cone-generator-representatives-modulo-central-skew-elements}
+There is a precise uniqueness statement for the algebra representative. If \(x+JxJ=0\), then \(x=-JxJ\in M\cap M'\), and the central standard-form identity yields \(x=-x^*\). Conversely every central skew-adjoint element satisfies this identity. Therefore the representatives of a fixed generator form one coset of \(iZ(M)_{\mathrm{sa}}\), as a real vector space. This does not assert complex linearity of the map \(x\mapsto x+JxJ\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}198-\allowbreak{}198}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}A finite matrix algebra acts by left multiplication on its Hilbert–Schmidt standard form.\end{standing}
+\begin{example}[The Hilbert–Schmidt positive generator recovers its implementer by logarithm]\label{oa:hilbert-schmidt-positive-generator-log-check}
+For a positive-generator check, in the Hilbert--Schmidt standard form and for \(a=a^*\), the operator \(S(X)=aX+Xa\) satisfies \(e^S(X)=e^aXe^a\). The unique positive multiplier is \(h=e^a\), whose logarithm recovers \(a\). For the skew case \(K(X)=i[b,X]\), one has \(K=ib+J(ib)J\), because \(JX=X^*\) changes \(ib\) to the right multiplication operator by \(-ib\). These calculations check the signs in both parts of the general theorem.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}216-\allowbreak{}216}
+\unituses{\ref{oa:positive-cone-generator-from-one-positive-implementer}, \ref{oa:positive-cone-implementers-form-a-differentiable-group}}\end{unitnotes}
+\begin{standing}A finite matrix algebra acts by left multiplication on its Hilbert–Schmidt standard form.\end{standing}
+\begin{example}[The Hilbert–Schmidt commutator has the skew standard-form generator sign]\label{oa:hilbert-schmidt-skew-generator-sign-check}
+For a positive-generator check, in the Hilbert--Schmidt standard form and for \(a=a^*\), the operator \(S(X)=aX+Xa\) satisfies \(e^S(X)=e^aXe^a\). The unique positive multiplier is \(h=e^a\), whose logarithm recovers \(a\). For the skew case \(K(X)=i[b,X]\), one has \(K=ib+J(ib)J\), because \(JX=X^*\) changes \(ib\) to the right multiplication operator by \(-ib\). These calculations check the signs in both parts of the general theorem.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}216-\allowbreak{}216}
+\unituses{\ref{oa:j-reality-eliminates-the-commutant-remainder}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{unit}[Cone action under adjoints and norm product limits]\label{oa:bounded-cone-section-1}
+\par\noindent\textbf{Norm limits keep both directions of the cone action}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}20-\allowbreak{}20}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{unit}[Positive-generator implementation and its recovered continuous lift]\label{oa:bounded-cone-section-2}
+\par\noindent\textbf{A single positive implementation determines its generator}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}65-\allowbreak{}65}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{unit}[The center-fixed reconstructed Jordan flow]\label{oa:bounded-cone-section-3}
+\par\noindent\textbf{A continuous Jordan flow fixes the center first}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}94-\allowbreak{}94}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{unit}[The bounded skew derivation and its inner implementer]\label{oa:bounded-cone-section-4}
+\par\noindent\textbf{The skew generator is a bounded star derivation}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}123-\allowbreak{}123}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{unit}[The central-remainder proof and its standard-implementation alternative]\label{oa:bounded-cone-section-5}
+\par\noindent\textbf{J-reality removes the commutant remainder}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}153-\allowbreak{}153}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{unit}[Full bounded-generator characterization and exact representative kernel]\label{oa:bounded-cone-section-6}
+\par\noindent\textbf{Assemble the general generator and prove the converse}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}181-\allowbreak{}181}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary.\end{standing}
+\begin{unit}[Jordan-square and Hilbert–Schmidt sign examples]\label{oa:bounded-cone-section-7}
+\par\noindent\textbf{A Jordan square can reverse multiplication}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}200-\allowbreak{}200}\end{unitnotes}
+
+\section{Finite standard form computations}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
+\begin{lemma}[The finite Hilbert-Schmidt model has the stated standard form]\label{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}
+\par\noindent\textbf{Four matrix problems with complete solutions}\par 
+\end{lemma}
+\begin{proof}
+For Problems 1--3, use \(M=M_2(\mathbb C)\) in its Hilbert--Schmidt standard form: \(H=M_2(\mathbb C)\), \(\langle A,B\rangle=\operatorname{Tr}(AB^*)\), \(JA=A^*\), and \(P\) is the positive matrices. The right action is ordinary right multiplication. The vector \(\xi=d^{1/2}\) represents \(\phi(x)=\operatorname{Tr}(dx)\). Positivity and self-duality follow by diagonalizing a self-adjoint matrix and testing rank-one projections; left and right matrix units give each other's commutants. Thus this model satisfies the standard-form axioms directly.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}208-\allowbreak{}210}
+\unituses{\ref{oa:bounded-borel-functional-calculus}, \ref{oa:scalar-hilbert-prerequisite-container}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. n=2, xi=diag(2,1), h=diag(-1,2), u=[[sqrt(3)/\allowbreak{}2,-\allowbreak{}1/\allowbreak{}2],[1/\allowbreak{}2,sqrt(3)/\allowbreak{}2]], and k=u diag(-2,3)u*.\end{standing}
+\begin{lemma}[The four joint atom masses are explicit Hilbert-Schmidt squares]\label{oa:joint-atoms-in-the-rotated-two-by-two-example}
+Let \(p_i\) be the two spectral projections of \(h\), and \(q_j\) those of \(k\), in the displayed eigenvalue order. The joint projection at \((s_i,t_j)\) sends \(A\) to \(p_iAq_j\). If \(e_i\) and \(f_j=ue_j\) are the corresponding unit eigenvectors, its mass is \(\|p_i\xi q_j\|_{\rm HS}^2=|e_i^*\xi f_j|^2\). Therefore
+
+\begin{equation*}
+\begin{array}{c|cc}
+ &t=-2&t=3\\\hline
+ s=-1&3&1\\
+ s=2&1/4&3/4
+\end{array}
+\tag{NC.19}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}226-\allowbreak{}236}
+\unituses{\ref{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}, \ref{oa:joint-left-right-radon-measure-in-standard-form}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. The2-by-2 data of37 are fixed.\end{standing}
+\begin{lemma}[The marginals and one atom rule out their normalized product]\label{oa:joint-marginals-and-normalized-product-fail-by-an-exact-atom}
+The row sums \((4,1)\) and column sums \((13/4,7/4)\) give the two marginals, of total mass \(\phi(1)=5\). A product of these marginals normalized to mass five would assign \(13/5\) to \((-1,-2)\), whereas the actual mass is \(3\). Thus independence is absent. Although \(h\) and \(k\) do not commute as matrices, left \(h\) always commutes with right \(k\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}237-\allowbreak{}237}
+\unituses{\ref{oa:joint-atoms-in-the-rotated-two-by-two-example}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. The2-by-2 data of37 are fixed.\end{standing}
+\begin{lemma}[The two squared Hilbert-Schmidt norms are95/4 and5/4]\label{oa:weighted-joint-atom-sums-give-both-exact-squared-norms}
+Put \(p_+=1_{[0,\infty)}(h)\) and \(q_+=1_{[0,\infty)}(k)\). The weighted squared coordinate differences give
+
+\begin{equation*}
+\begin{aligned}
+ \|h\xi-\xi k\|_{\rm HS}^2&=95/4,\\
+ \|p_+\xi-\xi q_+\|_{\rm HS}^2&=5/4.
+\end{aligned}
+\tag{NC.20}
+\end{equation*}
+
+The first sum is \(3+16+4+3/4\). For the second identity only points where the two coordinates have different signs contribute. Every value in the figure is the exact finite sum in this solution.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}239-\allowbreak{}249}
+\unituses{\ref{oa:joint-atoms-in-the-rotated-two-by-two-example}, \ref{oa:joint-borel-norm-identity-with-complex-right-functions}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
+\begin{exercise}[The rotated two-by-two joint-measure problem]\label{oa:two-by-two-joint-spectral-calculation-exercise}
+Set
+
+\begin{equation*}
+\begin{gathered}
+ \xi=\begin{pmatrix}2&0\\0&1\end{pmatrix},\\
+ h=\begin{pmatrix}-1&0\\0&2\end{pmatrix},\\
+ u=\begin{pmatrix}\sqrt3/2&-1/2\\1/2&\sqrt3/2\end{pmatrix},\\
+ k=u\begin{pmatrix}-2&0\\0&3\end{pmatrix}u^*.
+\end{gathered}
+\tag{NC.18}
+\end{equation*}
+
+Compute the joint measure, both marginals, \(\|h\xi-\xi k\|^2\), and the same norm with both operators replaced by their positive spectral projections. Explain why the measure need not be a product.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Let \(p_i\) be the two spectral projections of \(h\), and \(q_j\) those of \(k\), in the displayed eigenvalue order. The joint projection at \((s_i,t_j)\) sends \(A\) to \(p_iAq_j\). If \(e_i\) and \(f_j=ue_j\) are the corresponding unit eigenvectors, its mass is \(\|p_i\xi q_j\|_{\rm HS}^2=|e_i^*\xi f_j|^2\). Therefore
+
+\begin{equation*}
+\begin{array}{c|cc}
+ &t=-2&t=3\\\hline
+ s=-1&3&1\\
+ s=2&1/4&3/4
+\end{array}
+\tag{NC.19}
+\end{equation*}
+
+The row sums \((4,1)\) and column sums \((13/4,7/4)\) give the two marginals, of total mass \(\phi(1)=5\). A product of these marginals normalized to mass five would assign \(13/5\) to \((-1,-2)\), whereas the actual mass is \(3\). Thus independence is absent. Although \(h\) and \(k\) do not commute as matrices, left \(h\) always commutes with right \(k\).
+
+Put \(p_+=1_{[0,\infty)}(h)\) and \(q_+=1_{[0,\infty)}(k)\). The weighted squared coordinate differences give
+
+\begin{equation*}
+\begin{aligned}
+ \|h\xi-\xi k\|_{\rm HS}^2&=95/4,\\
+ \|p_+\xi-\xi q_+\|_{\rm HS}^2&=5/4.
+\end{aligned}
+\tag{NC.20}
+\end{equation*}
+
+The first sum is \(3+16+4+3/4\). For the second identity only points where the two coordinates have different signs contribute. Every value in the figure is the exact finite sum in this solution.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}212-\allowbreak{}224}
+\unituses{\ref{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}, \ref{oa:joint-atoms-in-the-rotated-two-by-two-example}, \ref{oa:joint-marginals-and-normalized-product-fail-by-an-exact-atom}, \ref{oa:weighted-joint-atom-sums-give-both-exact-squared-norms}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. n=2, a,b>0, xi=diag(a,b), and x exchanges the two basis vectors.\end{standing}
+\begin{lemma}[The flip example gives a ratio tending to two]\label{oa:flip-commutators-give-the-exact-sharpness-ratio}
+Direct multiplication gives
+
+\begin{equation*}
+\begin{gathered}
+ \|[x,\xi]\|_{\rm HS}=\sqrt2\,|a-b|,\\
+ \phi(1)=a^2+b^2,\\
+ \|[x,\phi]\|=2|a^2-b^2|.
+\end{gathered}
+\tag{NC.21}
+\end{equation*}
+
+For the last equality, cyclicity of the trace writes the functional as \(y\mapsto\operatorname{Tr}((x d-d x)y)\). Its density has both singular values \(|a^2-b^2|\), so its dual norm is their sum. In finite dimensions this duality follows directly: a singular-value decomposition bounds the trace pairing by that sum for \(\|y\|\le1\), and the adjoint polar partial isometry attains the sum. For \(a\ne b\), the ratio of the left side of (NC.4) to \(\phi(1)^{1/2}\|[x,\xi]\|\) is
+
+\begin{equation*}
+\frac{\sqrt2(a+b)}{\sqrt{a^2+b^2}}
+ \longrightarrow 2.
+\tag{NC.22}
+\end{equation*}
+
+The limit is taken as \(a/b\to1\). Keep \(a\ne b\) along the limit; at equality both commutators vanish. This proves optimality of the uniform factor two in (NC.4), without asserting optimality for (NC.8) or (NC.14).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}253-\allowbreak{}272}
+\unituses{\ref{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}, \ref{oa:finite-trace-dual-norm-is-the-sum-of-singular-values}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
+\begin{exercise}[The factor-two sharpness problem]\label{oa:factor-two-in-the-predual-estimate-is-uniformly-sharp}
+Let \(\xi=\operatorname{diag}(a,b)\), with \(a,b>0\), and let \(x\) exchange the two basis vectors. Show that no constant smaller than two works in (NC.4) uniformly over positive normal functionals.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Direct multiplication gives
+
+\begin{equation*}
+\begin{gathered}
+ \|[x,\xi]\|_{\rm HS}=\sqrt2\,|a-b|,\\
+ \phi(1)=a^2+b^2,\\
+ \|[x,\phi]\|=2|a^2-b^2|.
+\end{gathered}
+\tag{NC.21}
+\end{equation*}
+
+For the last equality, cyclicity of the trace writes the functional as \(y\mapsto\operatorname{Tr}((x d-d x)y)\). Its density has both singular values \(|a^2-b^2|\), so its dual norm is their sum. In finite dimensions this duality follows directly: a singular-value decomposition bounds the trace pairing by that sum for \(\|y\|\le1\), and the adjoint polar partial isometry attains the sum. For \(a\ne b\), the ratio of the left side of (NC.4) to \(\phi(1)^{1/2}\|[x,\xi]\|\) is
+
+\begin{equation*}
+\frac{\sqrt2(a+b)}{\sqrt{a^2+b^2}}
+ \longrightarrow 2.
+\tag{NC.22}
+\end{equation*}
+
+The limit is taken as \(a/b\to1\). Keep \(a\ne b\) along the limit; at equality both commutators vanish. This proves optimality of the uniform factor two in (NC.4), without asserting optimality for (NC.8) or (NC.14).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}251-\allowbreak{}251}
+\unituses{\ref{oa:flip-commutators-give-the-exact-sharpness-ratio}, \ref{oa:predual-commutator-bounded-by-the-cone-vector-commutator}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
+\begin{exercise}[A nonzero cutoff can have zero functional mass]\label{oa:nonzero-polar-truncation-with-zero-functional-mass-example}
+Take \(\xi=d=\operatorname{diag}(1,0)\) and \(x=\operatorname{diag}(0,1)\). Check NC-23 when \(S=\phi(x^*x+xx^*)=0\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The operator \(x\) is nonzero, but \(x\xi=\xi x=0\). For every \(0<a\le1\), its truncation \(v_{\sqrt a}(x)=x\) is still nonzero and both \(A(a)\) and \(B(a)\) vanish. The hypothesis and conclusion of NC-23 hold with either side zero for every \(\varepsilon>0\). Dividing by \(S\) or by \(B(a)\) would destroy this valid case; the integral selection proof does neither.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}274-\allowbreak{}274}
+\unituses{\ref{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}, \ref{oa:polar-spectral-cutoffs-are-partial-isometries-with-exact-supports}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. n=17 with coordinates0,.\allowbreak{}.\allowbreak{}.\allowbreak{},16, T has1 on adjacent off-diagonals and0 elsewhere, xi=I+T/4, d=xi squared, x=diag(j/16).\end{standing}
+\begin{lemma}[The path vector is at least one half of the identity]\label{oa:seventeen-coordinate-path-vector-is-strictly-positive}
+Disprove the literal \(2\varepsilon\) selection bound in Takesaki's Corollary IX.1.23, even with a faithful functional. Use the same Hilbert--Schmidt model on \(M_{17}(\mathbb C)\), indexed by \(j=0,\ldots,16\). Let \(T\) be the real symmetric matrix with ones just above and below the diagonal and zero elsewhere. Set
+
+\[
+\begin{gathered}
+ \xi=I+\tfrac14 T,\\
+ x=\operatorname{diag}(0,1/16,\ldots,1),\\
+ d=\xi^2,\qquad\phi(y)=\operatorname{Tr}(dy).
+\end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} For a vector \(z\), the sum of \(|z_jz_{j+1}|\) is at most \(\|z\|^2\), by \(2|uv|\le|u|^2+|v|^2\) and counting each interior coordinate twice. Thus \(|\langle Tz,z\rangle|\le2\|z\|^2\), and \(\xi\ge\tfrac12I\). In particular \(d\) defines a faithful positive normal functional, and \(\xi=d^{1/2}\) is its cone representative.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}278-\allowbreak{}286}
+\unituses{\ref{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. The17-coordinate data of42 are fixed.\end{standing}
+\begin{lemma}[The original path estimate is an equality with epsilon squared1/1667]\label{oa:path-matrix-original-mass-and-commutator-are-exact}
+The diagonal entries of \(d\) are \(17/16\) at the two endpoints and \(9/8\) elsewhere. The commutator \([x,\xi]\) has exactly 32 nonzero entries, each of modulus \(1/64\). Since \(\sum_{j=0}^{16}j^2=1496\), direct summation gives
+
+\[
+\begin{gathered}
+ \|[x,\xi]\|_{\rm HS}^2=1/128,\\
+ S=2\operatorname{Tr}(dx^2)=1667/128,\\
+ \varepsilon^2=1/1667.
+\end{gathered}
+\]
+
+Choosing the positive \(\varepsilon=1/\sqrt{1667}\) makes the hypothesis of NC-23 an equality.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}290-\allowbreak{}300}
+\unituses{\ref{oa:seventeen-coordinate-path-vector-is-strictly-positive}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. The17-coordinate data of42 are fixed.\end{standing}
+\begin{lemma}[All sixteen nonzero path cutoffs have the exact two masses]\label{oa:all-nonzero-positive-path-cutoffs-have-the-listed-masses}
+For every \(a>0\) yielding a nonzero cutoff, \(v_{\sqrt a}(x)=p_k\) for some \(1\le k\le16\), where \(p_k\) projects onto the coordinates \(j\ge k\). Every such \(k\) occurs. The zero eigenvalue is excluded for every positive threshold, so the identity is never an available cutoff. Only the edge between \(k-1\) and \(k\) crosses this projection; the commutator has exactly two entries of modulus \(1/4\). Therefore
+
+\[
+\begin{gathered}
+ A_k=\|[p_k,\xi]\|_{\rm HS}^2=1/8,\\
+ B_k=2\phi(p_k)=\tfrac94(17-k)-\tfrac18,\\
+ B_k\le B_1=287/8.
+\end{gathered}
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}302-\allowbreak{}310}
+\unituses{\ref{oa:seventeen-coordinate-path-vector-is-strictly-positive}, \ref{oa:polar-spectral-cutoffs-are-partial-isometries-with-exact-supports}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry. The17-coordinate data of42 are fixed.\end{standing}
+\begin{lemma}[Every nonzero path cutoff violates the linear-epsilon conclusion]\label{oa:every-path-cutoff-fails-the-linear-epsilon-bound}
+The literal source conclusion would require \(A_k/B_k\le4\varepsilon^2\). But every nonzero cutoff satisfies
+
+\[
+ \frac{A_k}{B_k}\ge\frac1{287}
+ >\frac4{1667}=4\varepsilon^2,
+\]
+
+because \(1667>4\cdot287=1148\). All possible nonzero cutoffs fail that printed conclusion. The square-root-epsilon conclusion in the source proof, and the sharper bound actually proved in NC-23, remain valid.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}312-\allowbreak{}319}
+\unituses{\ref{oa:path-matrix-original-mass-and-commutator-are-exact}, \ref{oa:all-nonzero-positive-path-cutoffs-have-the-listed-masses}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
+\begin{exercise}[The faithful path-matrix exponent problem]\label{oa:faithful-path-counterexample-to-the-linear-epsilon-selection-bound}
+Disprove the literal \(2\varepsilon\) selection bound in Takesaki's Corollary IX.1.23, even with a faithful functional. Use the same Hilbert--Schmidt model on \(M_{17}(\mathbb C)\), indexed by \(j=0,\ldots,16\). Let \(T\) be the real symmetric matrix with ones just above and below the diagonal and zero elsewhere. Set
+
+\[
+\begin{gathered}
+ \xi=I+\tfrac14 T,\\
+ x=\operatorname{diag}(0,1/16,\ldots,1),\\
+ d=\xi^2,\qquad\phi(y)=\operatorname{Tr}(dy).
+\end{gathered}
+\]
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} For a vector \(z\), the sum of \(|z_jz_{j+1}|\) is at most \(\|z\|^2\), by \(2|uv|\le|u|^2+|v|^2\) and counting each interior coordinate twice. Thus \(|\langle Tz,z\rangle|\le2\|z\|^2\), and \(\xi\ge\tfrac12I\). In particular \(d\) defines a faithful positive normal functional, and \(\xi=d^{1/2}\) is its cone representative.
+
+The diagonal entries of \(d\) are \(17/16\) at the two endpoints and \(9/8\) elsewhere. The commutator \([x,\xi]\) has exactly 32 nonzero entries, each of modulus \(1/64\). Since \(\sum_{j=0}^{16}j^2=1496\), direct summation gives
+
+\[
+\begin{gathered}
+ \|[x,\xi]\|_{\rm HS}^2=1/128,\\
+ S=2\operatorname{Tr}(dx^2)=1667/128,\\
+ \varepsilon^2=1/1667.
+\end{gathered}
+\]
+
+Choosing the positive \(\varepsilon=1/\sqrt{1667}\) makes the hypothesis of NC-23 an equality.
+
+For every \(a>0\) yielding a nonzero cutoff, \(v_{\sqrt a}(x)=p_k\) for some \(1\le k\le16\), where \(p_k\) projects onto the coordinates \(j\ge k\). Every such \(k\) occurs. The zero eigenvalue is excluded for every positive threshold, so the identity is never an available cutoff. Only the edge between \(k-1\) and \(k\) crosses this projection; the commutator has exactly two entries of modulus \(1/4\). Therefore
+
+\[
+\begin{gathered}
+ A_k=\|[p_k,\xi]\|_{\rm HS}^2=1/8,\\
+ B_k=2\phi(p_k)=\tfrac94(17-k)-\tfrac18,\\
+ B_k\le B_1=287/8.
+\end{gathered}
+\]
+
+The literal source conclusion would require \(A_k/B_k\le4\varepsilon^2\). But every nonzero cutoff satisfies
+
+\[
+ \frac{A_k}{B_k}\ge\frac1{287}
+ >\frac4{1667}=4\varepsilon^2,
+\]
+
+because \(1667>4\cdot287=1148\). All possible nonzero cutoffs fail that printed conclusion. The square-root-epsilon conclusion in the source proof, and the sharper bound actually proved in NC-23, remain valid.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}278-\allowbreak{}286}
+\unituses{\ref{oa:seventeen-coordinate-path-vector-is-strictly-positive}, \ref{oa:path-matrix-original-mass-and-commutator-are-exact}, \ref{oa:all-nonzero-positive-path-cutoffs-have-the-listed-masses}, \ref{oa:every-path-cutoff-fails-the-linear-epsilon-bound}}\end{unitnotes}
+\begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
+\begin{remark}[The joint spectral and path-cutoff figure]\label{oa:joint-spectral-and-path-cutoff-figure-occurrence}
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: joint-spectral-matrix.png)}}
+\caption{Joint spectral masses, exact norm contributions and the path-matrix exponent counterexample}
+\end{figure}
+
+The upper left panel shows the four atoms of (NC.19); disk areas are proportional to their masses, and labels give the exact fractions. The upper right panel separates their contributions to (NC.20). The totals are \(95/4\) and \(5/4\); these are squared Hilbert--Schmidt norms, not operator norms. Original illustration and reproducible plotting source: GPT-6.1 Sol (OpenAI), Ultra effort, October 2026, CC0. The bottom panel shows the 17-coordinate path in Problem 4. Its red edge crosses the best cutoff, which excludes only coordinate zero; every higher cutoff keeps the same commutator mass and decreases the functional mass. The exact fraction comparison disproves the printed linear-epsilon estimate. Complete computations and standard-form conventions are above.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}321-\allowbreak{}323}
+\unituses{\ref{oa:joint-atoms-in-the-rotated-two-by-two-example}, \ref{oa:weighted-joint-atom-sums-give-both-exact-squared-norms}, \ref{oa:all-nonzero-positive-path-cutoffs-have-the-listed-masses}, \ref{oa:every-path-cutoff-fails-the-linear-epsilon-bound}}\end{unitnotes}
+
+\section{Standard form commutator estimates}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[The opposite right action commutes with the left action]\label{oa:standard-form-right-action-and-cone-vector-contract}
+We use the standard-form contract established by OA-MOD-SF-05--11 and OA-MOD-SE-10--11: \(J M J=M'\), \(J\xi=\xi\) for \(\xi\in P\), and every \(\phi\in M_*^+\) has its unique \(\xi_\phi\in P\) satisfying \(\phi(a)=\langle a\xi_\phi,\xi_\phi\rangle\). The inner product is linear in the first entry. For \(a\in M\), the right action is
+
+\begin{equation*}
+\eta a=J a^*J\eta,
+  \qquad [a,\eta]=a\eta-\eta a.
+\tag{NC.1}
+\end{equation*}
+
+It is an action by the opposite algebra and commutes with the left action. All operators in the next three sections are bounded; all integrals of nonnegative functions are ordinary Lebesgue integrals and permit Tonelli without a countability assumption on \(H\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}5-\allowbreak{}13}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}, \ref{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[Conjugation preserves the adjoint commutator norm]\label{oa:conjugation-identifies-the-two-adjoint-vector-commutators}
+\begin{equation*}
+\begin{aligned}
+ {}[x,\phi](y)
+ &=\langle y(x\xi-\xi x),\xi\rangle
+   +\langle y(\xi x)-xy\xi,\xi\rangle\\
+ &=\langle y[x,\xi],\xi\rangle
+   -\langle y\xi,[x^*,\xi]\rangle .
+\end{aligned}
+\tag{NC.5}
+\end{equation*}
+
+In the second line, \(y(\xi x)=(y\xi)x\) and the adjoint of right multiplication by \(x\) is right multiplication by \(x^*\). Antiunitarity and \(J\xi=\xi\) give \(J[x^*,\xi]=-[x,\xi]\). Thus the two terms in (NC.5) have absolute value at most \(\|y\|\|\xi\|\|[x,\xi]\|\) each. Supremizing over \(\|y\|\le1\) proves (NC.4), including \(\phi=0\). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}69-\allowbreak{}72}
+\unituses{\ref{oa:standard-form-right-action-and-cone-vector-contract}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[The predual commutator has two explicit vector pairings]\label{oa:predual-commutator-pairing-is-a-difference-of-vector-pairings}
+Define \([x,\phi]\in M_*\) by \([x,\phi](y)=\phi(yx-xy)\). Then for every \(x\in M\) and \(\phi\in M_*^+\),
+
+\begin{equation*}
+\|[x,\phi]\|\le 2\phi(1)^{1/2}\|[x,\xi_\phi]\|.
+\tag{NC.4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Write \(\xi=\xi_\phi\). For \(y\in M\), insert the commuting right action:
+
+\begin{equation*}
+\begin{aligned}
+ {}[x,\phi](y)
+ &=\langle y(x\xi-\xi x),\xi\rangle
+   +\langle y(\xi x)-xy\xi,\xi\rangle\\
+ &=\langle y[x,\xi],\xi\rangle
+   -\langle y\xi,[x^*,\xi]\rangle .
+\end{aligned}
+\tag{NC.5}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}52-\allowbreak{}56}
+\unituses{\ref{oa:standard-form-right-action-and-cone-vector-contract}, \ref{oa:the-concrete-predual-has-its-exact-quotient-and-functional-norms}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{theorem}[The predual commutator estimate with factor two]\label{oa:predual-commutator-bounded-by-the-cone-vector-commutator}
+Define \([x,\phi]\in M_*\) by \([x,\phi](y)=\phi(yx-xy)\). Then for every \(x\in M\) and \(\phi\in M_*^+\),
+
+\begin{equation*}
+\|[x,\phi]\|\le 2\phi(1)^{1/2}\|[x,\xi_\phi]\|.
+\tag{NC.4}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Write \(\xi=\xi_\phi\). For \(y\in M\), insert the commuting right action:
+
+\begin{equation*}
+\begin{aligned}
+ {}[x,\phi](y)
+ &=\langle y(x\xi-\xi x),\xi\rangle
+   +\langle y(\xi x)-xy\xi,\xi\rangle\\
+ &=\langle y[x,\xi],\xi\rangle
+   -\langle y\xi,[x^*,\xi]\rangle .
+\end{aligned}
+\tag{NC.5}
+\end{equation*}
+
+In the second line, \(y(\xi x)=(y\xi)x\) and the adjoint of right multiplication by \(x\) is right multiplication by \(x^*\). Antiunitarity and \(J\xi=\xi\) give \(J[x^*,\xi]=-[x,\xi]\). Thus the two terms in (NC.5) have absolute value at most \(\|y\|\|\xi\|\|[x,\xi]\|\) each. Supremizing over \(\|y\|\le1\) proves (NC.4), including \(\phi=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}52-\allowbreak{}57}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); IX.1.21}
+\unituses{\ref{oa:conjugation-identifies-the-two-adjoint-vector-commutators}, \ref{oa:predual-commutator-pairing-is-a-difference-of-vector-pairings}, \ref{oa:scalar-hilbert-prerequisite-container}}\end{unitnotes}
+\begin{standing}A von Neumann algebra N acts on H with a commuting right action eta a=C a* C eta, where C is an antiunitary involution. The vector xi is C-fixed and phi(a)=<a xi,xi> is bounded positive. The self-adjoint argument uses precisely these facts, as the matrix application at148 explicitly verifies. h is a bounded self-adjoint element of N.\end{standing}
+\begin{lemma}[The self-adjoint polar integral is bounded with constant two]\label{oa:self-adjoint-polar-layer-cake-estimate-for-commuting-actions}
+Let \(h=h^*\), \(\xi=\xi_\phi\), and use \(\mu_{h,h,\phi}\) from NC-20. Its polar truncation is \(F_a(h)\), with
+
+\(\widetilde\phi(\widetilde x^2)=\phi(x^*x+xx^*)\). Repeat the \textbf{proof} of (NC.10) for \((\widetilde x,\widetilde\xi)\): the joint measure comes from SK-04 applied to the two commuting matrix actions, \(\widetilde J\widetilde\xi=\widetilde\xi\) gives equality of the left and right second moments, and the scalar bound (NC.9) is unchanged. Thus its conclusion holds in this verified matrix representation without invoking a matrix natural-cone theorem. Divide that conclusion by \(2\) to obtain (NC.8). \(\square\)
+\end{lemma}
+\begin{proof}
+\(F_a(s)=\operatorname{sgn}(s)1_{\{|s|^2\ge a\}}\). For real \(s,t\), put
+\(I(s,t)=\int_0^\infty|F_a(s)-F_a(t)|^2da\).
+If \(st\ge0\), including a zero endpoint, \(I(s,t)=|s^2-t^2|=|s-t|(|s|+|t|)\). If \(st<0\), set \(m=\max(|s|,|t|)\), \(n=\min(|s|,|t|)\). The integrand is \(4\) on \((0,n^2)\), \(1\) on \((n^2,m^2)\), and zero above \(m^2\); hence
+
+\begin{equation*}
+I(s,t)=m^2+3n^2\le(m+n)^2=|s-t|(|s|+|t|),
+\tag{NC.9}
+\end{equation*}
+
+since \(n\le m\). Joint spectral calculus, Tonelli, Cauchy--Schwarz, and (NC.3) now give
+
+\begin{equation*}
+\begin{aligned}
+ \int_0^\infty\|[v_{\sqrt a}(h),\xi]\|^2da
+ &=\int I(s,t)d\mu(s,t)\\
+ &\le\left(\int|s-t|^2d\mu\right)^{1/2}
+       \left(\int(|s|+|t|)^2d\mu\right)^{1/2}\\
+ &\le 2\|[h,\xi]\|\phi(h^2)^{1/2}.
+\end{aligned}
+\tag{NC.10}
+\end{equation*}
+
+This requires neither a faithful \(\phi\) nor a trace.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}103-\allowbreak{}105; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}115-\allowbreak{}126; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}148-\allowbreak{}148}
+\unituses{\ref{oa:commuting-left-right-self-adjoints-form-a-normal-operator}, \ref{oa:joint-vector-spectral-measure-is-finite-radon}, \ref{oa:joint-self-adjoint-moments-equal-the-positive-functional-moment}, \ref{oa:exact-signed-threshold-integral-controls-the-polar-difference}, \ref{oa:joint-threshold-integral-uses-a-finite-scalar-product}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[The matrix left and right actions satisfy the conjugation formula]\label{oa:matrix-amplified-right-action-and-conjugation-are-explicit}
+On \(\widetilde H=M_2(H)\), with sum-of-entries Hilbert norm, let \(M_2(M)\) act by left matrix multiplication and by the commuting right matrix action. Define \(\widetilde J([\eta_{ij}])=[J\eta_{ji}]\). Direct multiplication verifies \(\widetilde J^2=1\) and that the right action is \(A\mapsto\widetilde J A^*\widetilde J\). Put
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}128-\allowbreak{}128}
+\unituses{\ref{oa:standard-form-right-action-and-cone-vector-contract}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[The diagonal matrix vector is conjugation-fixed and represents Tr2 tensor phi]\label{oa:diagonal-cone-vector-represents-the-matrix-trace-functional}
+\begin{equation*}
+\widetilde x=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},
+ \qquad \widetilde\xi=\begin{pmatrix}\xi&0\\0&\xi\end{pmatrix}.
+\tag{NC.11}
+\end{equation*}
+
+The vector \(\widetilde\xi\) is \(\widetilde J\)-fixed and represents the bounded positive functional \(\widetilde\phi=\operatorname{Tr}_2\otimes\phi\). These facts are enough for the self-adjoint proof; no claim about the full natural cone of \(M_2(M)\) is used. Direct polar and commutator calculations yield
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+v_{\sqrt a}(\widetilde x)
+ =\begin{pmatrix}0&v_{\sqrt a}(x)^*\\v_{\sqrt a}(x)&0\end{pmatrix},
+ \quad
+ \|[v_{\sqrt a}(\widetilde x),\widetilde\xi]\|^2
+ =2\|[v_{\sqrt a}(x),\xi]\|^2,
+\tag{NC.12}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}130-\allowbreak{}138}
+\unituses{\ref{oa:matrix-amplified-right-action-and-conjugation-are-explicit}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[Self-adjoint block cutoffs give exact factors two and square-root two]\label{oa:self-adjoint-block-polar-cutoffs-preserve-the-two-norm-identities}
+\begin{equation*}
+\widetilde x=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},
+ \qquad \widetilde\xi=\begin{pmatrix}\xi&0\\0&\xi\end{pmatrix}.
+\tag{NC.11}
+\end{equation*}
+
+The vector \(\widetilde\xi\) is \(\widetilde J\)-fixed and represents the bounded positive functional \(\widetilde\phi=\operatorname{Tr}_2\otimes\phi\). These facts are enough for the self-adjoint proof; no claim about the full natural cone of \(M_2(M)\) is used. Direct polar and commutator calculations yield
+
+\begin{equation*}
+v_{\sqrt a}(\widetilde x)
+ =\begin{pmatrix}0&v_{\sqrt a}(x)^*\\v_{\sqrt a}(x)&0\end{pmatrix},
+ \quad
+ \|[v_{\sqrt a}(\widetilde x),\widetilde\xi]\|^2
+ =2\|[v_{\sqrt a}(x),\xi]\|^2,
+\tag{NC.12}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}130-\allowbreak{}146}
+\unituses{\ref{oa:conjugation-identifies-the-two-adjoint-vector-commutators}, \ref{oa:polar-spectral-cutoffs-are-partial-isometries-with-exact-supports}, \ref{oa:matrix-amplified-right-action-and-conjugation-are-explicit}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[The matrix representation carries the self-adjoint calculation exactly]\label{oa:matrix-representation-verifies-every-self-adjoint-proof-input}
+\(\widetilde\phi(\widetilde x^2)=\phi(x^*x+xx^*)\). Repeat the \textbf{proof} of (NC.10) for \((\widetilde x,\widetilde\xi)\): the joint measure comes from SK-04 applied to the two commuting matrix actions, \(\widetilde J\widetilde\xi=\widetilde\xi\) gives equality of the left and right second moments, and the scalar bound (NC.9) is unchanged. Thus its conclusion holds in this verified matrix representation without invoking a matrix natural-cone theorem. Divide that conclusion by \(2\) to obtain (NC.8). \(\square\)
+\end{lemma}
+\begin{proof}
+\textbf{Reduction of a general \(x\) without a matrix-cone theorem.} On \(\widetilde H=M_2(H)\), with sum-of-entries Hilbert norm, let \(M_2(M)\) act by left matrix multiplication and by the commuting right matrix action. Define \(\widetilde J([\eta_{ij}])=[J\eta_{ji}]\). Direct multiplication verifies \(\widetilde J^2=1\) and that the right action is \(A\mapsto\widetilde J A^*\widetilde J\). Put
+
+\begin{equation*}
+\widetilde x=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},
+ \qquad \widetilde\xi=\begin{pmatrix}\xi&0\\0&\xi\end{pmatrix}.
+\tag{NC.11}
+\end{equation*}
+
+The vector \(\widetilde\xi\) is \(\widetilde J\)-fixed and represents the bounded positive functional \(\widetilde\phi=\operatorname{Tr}_2\otimes\phi\). These facts are enough for the self-adjoint proof; no claim about the full natural cone of \(M_2(M)\) is used. Direct polar and commutator calculations yield
+
+\begin{equation*}
+v_{\sqrt a}(\widetilde x)
+ =\begin{pmatrix}0&v_{\sqrt a}(x)^*\\v_{\sqrt a}(x)&0\end{pmatrix},
+ \quad
+ \|[v_{\sqrt a}(\widetilde x),\widetilde\xi]\|^2
+ =2\|[v_{\sqrt a}(x),\xi]\|^2,
+\tag{NC.12}
+\end{equation*}
+
+and \(\|[\widetilde x,\widetilde\xi]\|=\sqrt2\|[x,\xi]\|\),
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}148-\allowbreak{}148}
+\unituses{\ref{oa:commuting-left-right-self-adjoints-form-a-normal-operator}, \ref{oa:joint-vector-spectral-measure-is-finite-radon}, \ref{oa:matrix-amplified-right-action-and-conjugation-are-explicit}, \ref{oa:diagonal-cone-vector-represents-the-matrix-trace-functional}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[The general polar integral has the displayed square-root-two constant]\label{oa:general-polar-layer-cake-commutator-bound-with-square-root-two}
+\begin{equation*}
+\int_0^\infty\|[v_{\sqrt a}(x),\xi_\phi]\|^2da
+ \le \sqrt2\,\|[x,\xi_\phi]\|\,\phi(x^*x+xx^*)^{1/2}.
+\tag{NC.8}
+\end{equation*}
+
+In particular (NC.8) implies the constant-\(4\) estimate stated in Takesaki II, IX.1.22(ii). The improvement is a scalar calculation below, not a claim about an optimal constant.
+\end{lemma}
+\begin{proof}
+Let \(h=h^*\), \(\xi=\xi_\phi\), and use \(\mu_{h,h,\phi}\) from NC-20. Its polar truncation is \(F_a(h)\), with
+\(F_a(s)=\operatorname{sgn}(s)1_{\{|s|^2\ge a\}}\). For real \(s,t\), put
+\(I(s,t)=\int_0^\infty|F_a(s)-F_a(t)|^2da\).
+If \(st\ge0\), including a zero endpoint, \(I(s,t)=|s^2-t^2|=|s-t|(|s|+|t|)\). If \(st<0\), set \(m=\max(|s|,|t|)\), \(n=\min(|s|,|t|)\). The integrand is \(4\) on \((0,n^2)\), \(1\) on \((n^2,m^2)\), and zero above \(m^2\); hence
+
+\begin{equation*}
+I(s,t)=m^2+3n^2\le(m+n)^2=|s-t|(|s|+|t|),
+\tag{NC.9}
+\end{equation*}
+
+since \(n\le m\). Joint spectral calculus, Tonelli, Cauchy--Schwarz, and (NC.3) now give
+
+\begin{equation*}
+\begin{aligned}
+ \int_0^\infty\|[v_{\sqrt a}(h),\xi]\|^2da
+ &=\int I(s,t)d\mu(s,t)\\
+ &\le\left(\int|s-t|^2d\mu\right)^{1/2}
+       \left(\int(|s|+|t|)^2d\mu\right)^{1/2}\\
+ &\le 2\|[h,\xi]\|\phi(h^2)^{1/2}.
+\end{aligned}
+\tag{NC.10}
+\end{equation*}
+
+This requires neither a faithful \(\phi\) nor a trace. \(\square\)
+
+\textbf{Reduction of a general \(x\) without a matrix-cone theorem.} On \(\widetilde H=M_2(H)\), with sum-of-entries Hilbert norm, let \(M_2(M)\) act by left matrix multiplication and by the commuting right matrix action. Define \(\widetilde J([\eta_{ij}])=[J\eta_{ji}]\). Direct multiplication verifies \(\widetilde J^2=1\) and that the right action is \(A\mapsto\widetilde J A^*\widetilde J\). Put
+
+\begin{equation*}
+\widetilde x=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},
+ \qquad \widetilde\xi=\begin{pmatrix}\xi&0\\0&\xi\end{pmatrix}.
+\tag{NC.11}
+\end{equation*}
+
+The vector \(\widetilde\xi\) is \(\widetilde J\)-fixed and represents the bounded positive functional \(\widetilde\phi=\operatorname{Tr}_2\otimes\phi\). These facts are enough for the self-adjoint proof; no claim about the full natural cone of \(M_2(M)\) is used. Direct polar and commutator calculations yield
+
+\begin{equation*}
+v_{\sqrt a}(\widetilde x)
+ =\begin{pmatrix}0&v_{\sqrt a}(x)^*\\v_{\sqrt a}(x)&0\end{pmatrix},
+ \quad
+ \|[v_{\sqrt a}(\widetilde x),\widetilde\xi]\|^2
+ =2\|[v_{\sqrt a}(x),\xi]\|^2,
+\tag{NC.12}
+\end{equation*}
+
+and \(\|[\widetilde x,\widetilde\xi]\|=\sqrt2\|[x,\xi]\|\),
+\(\widetilde\phi(\widetilde x^2)=\phi(x^*x+xx^*)\). Repeat the \textbf{proof} of (NC.10) for \((\widetilde x,\widetilde\xi)\): the joint measure comes from SK-04 applied to the two commuting matrix actions, \(\widetilde J\widetilde\xi=\widetilde\xi\) gives equality of the left and right second moments, and the scalar bound (NC.9) is unchanged. Thus its conclusion holds in this verified matrix representation without invoking a matrix natural-cone theorem. Divide that conclusion by \(2\) to obtain (NC.8).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}92-\allowbreak{}98}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); IX.1.22}
+\unituses{\ref{oa:self-adjoint-polar-layer-cake-estimate-for-commuting-actions}, \ref{oa:self-adjoint-block-polar-cutoffs-preserve-the-two-norm-identities}, \ref{oa:matrix-representation-verifies-every-self-adjoint-proof-input}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{unit}[The matrix-reduction proof block and its separated components]\label{oa:matrix-reduction-navigation-for-polar-truncation}
+On \(\widetilde H=M_2(H)\), with sum-of-entries Hilbert norm, let \(M_2(M)\) act by left matrix multiplication and by the commuting right matrix action. Define \(\widetilde J([\eta_{ij}])=[J\eta_{ji}]\). Direct multiplication verifies \(\widetilde J^2=1\) and that the right action is \(A\mapsto\widetilde J A^*\widetilde J\). Put
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}128-\allowbreak{}128}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded.\end{standing}
+\begin{lemma}[The total cutoff mass integrates exactly to S]\label{oa:two-sided-cutoff-mass-integrates-to-the-original-positive-mass}
+
+\end{lemma}
+\begin{proof}
+Let \(A(a)=\|[w_a,\xi_\phi]\|^2\) and \(B(a)=m_a\). Polar calculus and (NC.7), applied to both \(x\) and \(x^*\), give \(\int_0^\infty B(a)da=S<\infty\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}170-\allowbreak{}170}
+\unituses{\ref{oa:polar-spectral-cutoffs-are-partial-isometries-with-exact-supports}, \ref{oa:positive-operator-layer-cake-converges-through-spectral-step-sums}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded. x is nonzero, epsilon>0, S=phi(x*x+xx*), and||[x,xi]||<=epsilon sqrt(S).\end{standing}
+\begin{theorem}[A nonzero polar truncation with controlled commutator]\label{oa:nonzero-polar-truncation-with-square-root-epsilon-control}
+Suppose \(x\ne0\), \(\phi\in M_*^+\), and \(\varepsilon>0\) satisfy
+
+\begin{equation*}
+\begin{gathered}
+ S=\phi(x^*x+xx^*),\\
+ \|[x,\xi_\phi]\|\le\varepsilon S^{1/2}.
+\end{gathered}
+\tag{NC.13}
+\end{equation*}
+
+Write \(w_a=v_{\sqrt a}(x)\) and \(m_a=\phi(w_a^*w_a+w_aw_a^*)\). Then some \(a>0\) satisfies \(w_a\ne0\) and
+
+\begin{equation*}
+\|[w_a,\xi_\phi]\|
+ \le \sqrt[4]{2}\sqrt\varepsilon\,m_a^{1/2}.
+\tag{NC.14}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Let \(A(a)=\|[w_a,\xi_\phi]\|^2\) and \(B(a)=m_a\). Polar calculus and (NC.7), applied to both \(x\) and \(x^*\), give \(\int_0^\infty B(a)da=S<\infty\).
+Retaining the sharper constant in (NC.8) and using (NC.13) gives
+\(\int_0^\infty A(a)da\le\sqrt2\,\varepsilon S=\sqrt2\,\varepsilon\int_0^\infty B(a)da\).
+Both functions vanish for \(a>\|x\|^2\), whereas \(v_{\sqrt a}(x)\ne0\) for every \(0<a<\|x\|^2\). If \(A(a)>\sqrt2\,\varepsilon B(a)\) at every such \(a\), the nonnegative measurable difference would have strictly positive integral on an interval of positive length, a contradiction. Select an \(a\) with \(A(a)\le\sqrt2\,\varepsilon B(a)\) and take square roots. This also covers \(S=0\) and \(\phi=0\): then \(A=0\) almost everywhere on the interval, so the selection still yields a nonzero truncation.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}152-\allowbreak{}168}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); IX.1.23}
+\unituses{\ref{oa:general-polar-layer-cake-commutator-bound-with-square-root-two}, \ref{oa:two-sided-cutoff-mass-integrates-to-the-original-positive-mass}, \ref{oa:every-strictly-interior-positive-polar-threshold-is-nonzero}, \ref{oa:finite-integral-selection-includes-zero-total-mass}}\end{unitnotes}
+
+\section{Standard form corners and equivalence}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{definition}[The axiomatic standard form and its dual-cone convention]\label{oa:axiomatic-standard-form-contract-se}
+Let \(M\subset B(H)\) be a von Neumann algebra. A standard form is a quadruple \((M,H,J,P)\), where \(J\) is an antiunitary involution, \(P\) is a self-dual cone, and
+
+\begin{equation*}
+JMJ=M',\qquad JzJ=z^*\quad(z\in Z(M)),\qquad
+ J\xi=\xi\quad(\xi\in P),\qquad xJxJ P\subset P\quad(x\in M).
+\tag{SE.1}
+\end{equation*}
+
+Inner products are linear in the first variable. Self-duality means that \(\eta\in P\) exactly when every \(\langle\xi,\eta\rangle\), \(\xi\in P\), is real and nonnegative. Thus \(P\) is norm closed, convex and pointed. This is the complex Hilbert-space dual cone convention of SF-01.
+\end{definition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}11-\allowbreak{}19}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Cone spanning, support projections, orthogonality and norm estimates]\label{oa:axiomatic-cone-geometry-precedes-functional-existence}
+We use the proofs of SF-06--07 at their axiomatic level. They require self-duality, pointwise \(J\)-fixedness, the commutant identity and \(xJxJ\)-invariance, but not the central identity or the existence of representatives for every normal functional. Consequently, in every form under discussion, the following statements hold before any equivalence theorem:
+
+\begin{equation*}
+H=\operatorname{span}_{\mathbb C}P,\qquad
+ \overline{M'\xi}=s_\xi H,\qquad
+ \overline{M\xi}=Js_\xi JH\quad(\xi\in P),
+\tag{SE.2}
+\end{equation*}
+
+where \(s_\xi=s_M(\omega_\xi)\) and \(\omega_\xi(x)=\langle x\xi,\xi\rangle\). Moreover,
+
+\begin{equation*}
+\langle\xi,\eta\rangle=0\iff s_\xi s_\eta=0,
+ \qquad
+ \|\xi-\eta\|^2\le\|\omega_\xi-\omega_\eta\|
+       \le\|\xi-\eta\|\,\|\xi+\eta\| .
+\tag{SE.3}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}21-\allowbreak{}38}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}5}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[A cone-preserving algebra intertwiner is unique]\label{oa:cone-preserving-intertwining-unitary-uniqueness-se}
+In particular a unitary intertwining the algebra and mapping one cone onto another is unique if it exists. Indeed the ratio of two such unitaries commutes with the algebra and preserves every cone-vector functional; the first inequality makes it fix every cone vector, and (SE.2) makes it the identity.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}40-\allowbreak{}40}
+\unituses{\ref{oa:axiomatic-cone-geometry-precedes-functional-existence}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Two exact compressions identify the corner commutant]\label{oa:two-compressions-identify-the-standard-corner-commutant}
+For a standard form and a projection \(e\in M\), put
+
+\begin{equation*}
+f=JeJ,\qquad Q_e=ef,
+ \qquad K_e=Q_eH,
+ \qquad N_e=(eMe)|_{K_e}.
+\tag{SE.8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The two factors of \(Q_e\) commute. Apply (SE.4) on \(eH\), then (SE.7) with \(f|_{eH}\), to obtain
+
+\begin{equation*}
+N_e'=(fM'f)|_{K_e}.
+\tag{SE.9}
+\end{equation*}
+
+The same two arguments with \(M,M'\) exchanged give the reverse commutant identity. Thus \(N_e=N_e''\) on \(K_e\), in particular it is a von Neumann algebra. Since \(JQ_eJ=Q_e\), the restricted conjugation \(J_e\) satisfies \(J_eN_eJ_e=N_e'\). No assertion about the image of a general normal representation is needed for this argument.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}83-\allowbreak{}97}
+\unituses{\ref{oa:corner-commutant-is-restricted-global-commutant}, \ref{oa:commutant-of-a-reducing-restriction}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The cone quadratic detects e eta from Q\_e eta]\label{oa:cone-quadratic-detects-a-compressed-support}
+Cone invariance gives \(Q_eP\subset P\). For \(\eta\in P\) and real \(t\), expand the nonnegative cone pairing
+
+\begin{equation*}
+0\le\langle(1+te)J(1+te)J\eta,\eta\rangle
+   =\|\eta\|^2+2t\|e\eta\|^2+t^2\|Q_e\eta\|^2.
+\tag{SE.11}
+\end{equation*}
+
+The equality of the two linear coefficients follows from \(J\eta=\eta\); the quadratic coefficient is that of the orthogonal projection \(Q_e\). If \(Q_e\eta=0\), positivity for every real \(t\) forces \(e\eta=0\). In particular
+
+\begin{equation*}
+Q_e=0\quad\Longrightarrow\quad e=0,
+\tag{SE.12}
+\end{equation*}
+
+because cone vectors span \(H\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}112-\allowbreak{}127}
+\unituses{\ref{oa:axiomatic-cone-geometry-precedes-functional-existence}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The corner cone equals Q\_eP and is self-dual on Q\_eH]\label{oa:corner-cone-is-projection-image-and-self-dual}
+For a projection \(e\in M\), define
+
+\begin{equation*}
+P_e=P\cap K_e.
+\tag{SE.10}
+\end{equation*}
+
+Then \(P_e=Q_eP\), this cone is self-dual in \(K_e\), and the restriction of \(eMe\) to \(K_e\) is faithful. Together with \(J_e\), these objects form a standard form of \(eMe\), even when this corner has no faithful normal state.
+\end{lemma}
+\begin{proof}
+Every vector in \(P\cap K_e\) is fixed by \(Q_e\), proving \(P_e=Q_eP\). For \(v\in K_e\), its pairings against \(Q_eP\) are its pairings against \(P\). Hence if they are all real nonnegative, \(v\in P\cap K_e\). This proves self-duality in the smaller Hilbert space and thus spanning of \(K_e\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}103-\allowbreak{}110}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Compression to eJeJH is faithful on eMe]\label{oa:support-detection-proves-faithful-corner-representation}
+Then \(P_e=Q_eP\), this cone is self-dual in \(K_e\), and the restriction of \(eMe\) to \(K_e\) is faithful. Together with \(J_e\), these objects form a standard form of \(eMe\), even when this corner has no faithful normal state.
+\end{lemma}
+\begin{proof}
+Suppose \(x\in eMe\) acts by zero on \(K_e\). Then \(xQ_e=0\). Its right support \(r=s(x^*x)\le e\) has \(rQ_e=0\); this follows either from the kernel of \(x\) or its spectral projections. Thus \(rJeJ=0\), and \(JrJ\le JeJ\) gives \(Q_r=0\). Equation (SE.12) makes \(r=0\), hence \(x=0\). This proves faithfulness.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}110-\allowbreak{}110}
+\unituses{\ref{oa:cone-quadratic-detects-a-compressed-support}, \ref{oa:support-from-continuous-resolvents}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Geometric uniqueness forces the central conjugation identity]\label{oa:central-conjugation-axiom-from-geometric-uniqueness}
+Pointwise \(J_e\)-fixedness follows by restriction. If \(x\in eMe\), then \(xJxJ\) preserves both \(P\) and \(K_e\), giving the cone-invariance axiom. The commutant identity was proved in SE-02. To verify the central axiom without assuming a description of \(Z(eMe)\), we record why it follows from the other axioms. For a central unitary \(u\) in a represented algebra with those axioms, \(uJuJ\) is a unitary commuting with that algebra and mapping its cone onto itself; its inverse is \(u^*Ju^*J\). The geometric uniqueness in SE-01 makes \(uJuJ=I\), so \(JuJ=u^*\). A central self-adjoint contraction \(a\) is the real part of the central unitary \(a+i(1-a^2)^{1/2}\). Real linearity therefore gives \(JaJ=a\), and decomposition into real and imaginary self-adjoint parts gives \(JzJ=z^*\) for every central \(z\). Apply this to \(N_e\), using its identity on \(K_e\), to complete all the corner axioms. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}133-\allowbreak{}133}
+\unituses{\ref{oa:cone-preserving-intertwining-unitary-uniqueness-se}, \ref{oa:positive-square-root-bk}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The restricted conjugation fixes the cone and preserves corner products]\label{oa:restricted-conjugation-and-invariance-on-a-corner}
+Pointwise \(J_e\)-fixedness follows by restriction. If \(x\in eMe\), then \(xJxJ\) preserves both \(P\) and \(K_e\), giving the cone-invariance axiom. The commutant identity was proved in SE-02. To verify the central axiom without assuming a description of \(Z(eMe)\), we record why it follows from the other axioms. For a central unitary \(u\) in a represented algebra with those axioms, \(uJuJ\) is a unitary commuting with that algebra and mapping its cone onto itself; its inverse is \(u^*Ju^*J\). The geometric uniqueness in SE-01 makes \(uJuJ=I\), so \(JuJ=u^*\). A central self-adjoint contraction \(a\) is the real part of the central unitary \(a+i(1-a^2)^{1/2}\). Real linearity therefore gives \(JaJ=a\), and decomposition into real and imaginary self-adjoint parts gives \(JzJ=z^*\) for every central \(z\). Apply this to \(N_e\), using its identity on \(K_e\), to complete all the corner axioms. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}133-\allowbreak{}133}
+\unituses{\ref{oa:two-compressions-identify-the-standard-corner-commutant}, \ref{oa:corner-cone-is-projection-image-and-self-dual}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{theorem}[Every projection gives a faithful standard-form corner]\label{oa:every-projection-has-a-faithful-standard-cone-corner}
+For a projection \(e\in M\), define
+
+\begin{equation*}
+P_e=P\cap K_e.
+\tag{SE.10}
+\end{equation*}
+
+Then \(P_e=Q_eP\), this cone is self-dual in \(K_e\), and the restriction of \(eMe\) to \(K_e\) is faithful. Together with \(J_e\), these objects form a standard form of \(eMe\), even when this corner has no faithful normal state.
+\end{theorem}
+\begin{proof}
+\textbf{Detection of a support.} Cone invariance gives \(Q_eP\subset P\). For \(\eta\in P\) and real \(t\), expand the nonnegative cone pairing
+
+\begin{equation*}
+0\le\langle(1+te)J(1+te)J\eta,\eta\rangle
+   =\|\eta\|^2+2t\|e\eta\|^2+t^2\|Q_e\eta\|^2.
+\tag{SE.11}
+\end{equation*}
+
+The equality of the two linear coefficients follows from \(J\eta=\eta\); the quadratic coefficient is that of the orthogonal projection \(Q_e\). If \(Q_e\eta=0\), positivity for every real \(t\) forces \(e\eta=0\). In particular
+
+\begin{equation*}
+Q_e=0\quad\Longrightarrow\quad e=0,
+\tag{SE.12}
+\end{equation*}
+
+because cone vectors span \(H\).
+
+Every vector in \(P\cap K_e\) is fixed by \(Q_e\), proving \(P_e=Q_eP\). For \(v\in K_e\), its pairings against \(Q_eP\) are its pairings against \(P\). Hence if they are all real nonnegative, \(v\in P\cap K_e\). This proves self-duality in the smaller Hilbert space and thus spanning of \(K_e\).
+
+Suppose \(x\in eMe\) acts by zero on \(K_e\). Then \(xQ_e=0\). Its right support \(r=s(x^*x)\le e\) has \(rQ_e=0\); this follows either from the kernel of \(x\) or its spectral projections. Thus \(rJeJ=0\), and \(JrJ\le JeJ\) gives \(Q_r=0\). Equation (SE.12) makes \(r=0\), hence \(x=0\). This proves faithfulness.
+
+Pointwise \(J_e\)-fixedness follows by restriction. If \(x\in eMe\), then \(xJxJ\) preserves both \(P\) and \(K_e\), giving the cone-invariance axiom. The commutant identity was proved in SE-02. To verify the central axiom without assuming a description of \(Z(eMe)\), we record why it follows from the other axioms. For a central unitary \(u\) in a represented algebra with those axioms, \(uJuJ\) is a unitary commuting with that algebra and mapping its cone onto itself; its inverse is \(u^*Ju^*J\). The geometric uniqueness in SE-01 makes \(uJuJ=I\), so \(JuJ=u^*\). A central self-adjoint contraction \(a\) is the real part of the central unitary \(a+i(1-a^2)^{1/2}\). Real linearity therefore gives \(JaJ=a\), and decomposition into real and imaginary self-adjoint parts gives \(JzJ=z^*\) for every central \(z\). Apply this to \(N_e\), using its identity on \(K_e\), to complete all the corner axioms.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}103-\allowbreak{}110}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003)}
+\unituses{\ref{oa:two-compressions-identify-the-standard-corner-commutant}, \ref{oa:cone-quadratic-detects-a-compressed-support}, \ref{oa:corner-cone-is-projection-image-and-self-dual}, \ref{oa:support-detection-proves-faithful-corner-representation}, \ref{oa:central-conjugation-axiom-from-geometric-uniqueness}, \ref{oa:restricted-conjugation-and-invariance-on-a-corner}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The supported cone vector gives the exact onto GNS isometry]\label{oa:supported-cone-vector-gns-unitary-is-onto}
+Fix \(\xi\in P\), put \(e=s_\xi\), and let \(\omega_e\) be \(\omega_\xi\) restricted to \(eMe\). It is faithful, normal and finite. The GNS map defines a unique unitary
+
+\begin{equation*}
+U_\xi:H_{\omega_e}\longrightarrow K_e,
+ \qquad U_\xi\Lambda_{\omega_e}(a)=a\xi\quad(a\in eMe),
+\tag{SE.19}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+If \(e=0\), the spaces and map are zero. Otherwise (SE.2) gives
+
+\begin{equation*}
+\overline{eMe\xi}=e\overline{M\xi}=eJeJH=K_e.
+\tag{SE.21}
+\end{equation*}
+
+The equality uses \(e\xi=\xi\). The norm identity \(\omega_e(a^*a)=\|a\xi\|^2\) and polarization give the isometry and its onto extension. Multiplication proves intertwining. If \(a\in eMe\) kills \(\xi\), it kills \(M'\xi\) and hence \(eH\), so \(a=0\). Thus \(\xi\) is separating for the represented corner; it is cyclic by (SE.21). Faithfulness of \(\omega_e\) follows by applying this argument to positive square roots.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}204-\allowbreak{}209}
+\unituses{\ref{oa:axiomatic-cone-geometry-precedes-functional-existence}, \ref{oa:every-projection-has-a-faithful-standard-cone-corner}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}4}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}5}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The supported GNS unitary transports modular conjugation]\label{oa:supported-gns-map-transports-the-closed-modular-conjugation}
+\begin{equation*}
+U_\xi\pi_{\omega_e}(a)=aU_\xi,
+ \quad U_\xi J_{\omega_e}=J_eU_\xi,
+ \quad U_\xi P_{\omega_e}=P_e.
+\tag{SE.20}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The restriction \(J_e\) fixes \(\xi\) and exchanges the corner and its commutant by SE-02. The last condition in (SE.15) holds because \(aJaJ\xi\in P\), \(\xi\in P\), and the bounded left and right factors commute. SE-05 now identifies \(J_e\) with the transported modular conjugation, with all closed domains accounted for.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}215-\allowbreak{}217}
+\unituses{\ref{oa:supported-cone-vector-gns-unitary-is-onto}, \ref{oa:two-compressions-identify-the-standard-corner-commutant}, \ref{oa:exact-graph-recognition-of-modular-conjugation}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The GNS unitary maps the entire natural cone onto the corner cone]\label{oa:supported-gns-natural-cone-is-onto-by-self-duality}
+\begin{equation*}
+U_\xi\pi_{\omega_e}(a)=aU_\xi,
+ \quad U_\xi J_{\omega_e}=J_eU_\xi,
+ \quad U_\xi P_{\omega_e}=P_e.
+\tag{SE.20}
+\end{equation*}
+
+Among unitaries to \(K_e\), the algebra-intertwining and cone-mapping properties alone characterize \(U_\xi\).
+\end{lemma}
+\begin{proof}
+Because \(\omega_e\) is finite, its finite-star algebra is all of \(eMe\). SF-04 describes its cone as the closure of \(\pi_{\omega_e}(a)J_{\omega_e}\Lambda_{\omega_e}(a)\), \(a\in eMe\). Their images are \(aJaJ\xi\in P_e\). The cone \(U_\xi P_{\omega_e}\) is self-dual in \(K_e\). Every vector of \(P_e\) pairs nonnegatively with it and therefore belongs to it, proving the reverse inclusion. This cone equality follows from the graph identification; it was not a premise of that identification. Uniqueness follows from SE-01.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}215-\allowbreak{}221}
+\unituses{\ref{oa:supported-gns-map-transports-the-closed-modular-conjugation}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}3}, \ref{oa:corner-cone-is-projection-image-and-self-dual}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{theorem}[The corner seen by one positive vector]\label{oa:positive-vector-supported-gns-standard-form-identification}
+Fix \(\xi\in P\), put \(e=s_\xi\), and let \(\omega_e\) be \(\omega_\xi\) restricted to \(eMe\). It is faithful, normal and finite. The GNS map defines a unique unitary
+
+\begin{equation*}
+U_\xi:H_{\omega_e}\longrightarrow K_e,
+ \qquad U_\xi\Lambda_{\omega_e}(a)=a\xi\quad(a\in eMe),
+\tag{SE.19}
+\end{equation*}
+
+and it satisfies
+
+\begin{equation*}
+U_\xi\pi_{\omega_e}(a)=aU_\xi,
+ \quad U_\xi J_{\omega_e}=J_eU_\xi,
+ \quad U_\xi P_{\omega_e}=P_e.
+\tag{SE.20}
+\end{equation*}
+
+Among unitaries to \(K_e\), the algebra-intertwining and cone-mapping properties alone characterize \(U_\xi\).
+\end{theorem}
+\begin{proof}
+If \(e=0\), the spaces and map are zero. Otherwise (SE.2) gives
+
+\begin{equation*}
+\overline{eMe\xi}=e\overline{M\xi}=eJeJH=K_e.
+\tag{SE.21}
+\end{equation*}
+
+The equality uses \(e\xi=\xi\). The norm identity \(\omega_e(a^*a)=\|a\xi\|^2\) and polarization give the isometry and its onto extension. Multiplication proves intertwining. If \(a\in eMe\) kills \(\xi\), it kills \(M'\xi\) and hence \(eH\), so \(a=0\). Thus \(\xi\) is separating for the represented corner; it is cyclic by (SE.21). Faithfulness of \(\omega_e\) follows by applying this argument to positive square roots.
+
+The restriction \(J_e\) fixes \(\xi\) and exchanges the corner and its commutant by SE-02. The last condition in (SE.15) holds because \(aJaJ\xi\in P\), \(\xi\in P\), and the bounded left and right factors commute. SE-05 now identifies \(J_e\) with the transported modular conjugation, with all closed domains accounted for.
+
+Because \(\omega_e\) is finite, its finite-star algebra is all of \(eMe\). SF-04 describes its cone as the closure of \(\pi_{\omega_e}(a)J_{\omega_e}\Lambda_{\omega_e}(a)\), \(a\in eMe\). Their images are \(aJaJ\xi\in P_e\). The cone \(U_\xi P_{\omega_e}\) is self-dual in \(K_e\). Every vector of \(P_e\) pairs nonnegatively with it and therefore belongs to it, proving the reverse inclusion. This cone equality follows from the graph identification; it was not a premise of that identification. Uniqueness follows from SE-01.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}204-\allowbreak{}221}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003)}
+\unituses{\ref{oa:supported-cone-vector-gns-unitary-is-onto}, \ref{oa:supported-gns-map-transports-the-closed-modular-conjugation}, \ref{oa:supported-gns-natural-cone-is-onto-by-self-duality}, \ref{oa:cone-preserving-intertwining-unitary-uniqueness-se}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The principal cone ideal lies in its support corner]\label{oa:principal-cone-ideal-lies-in-its-supported-corner}
+For \(\xi\in P\), define its principal cone ideal by
+
+\begin{equation*}
+I_\xi=\bigcup_{c\ge0}[0,c\xi]_P,
+ \qquad [0,c\xi]_P=\{\eta\in P\mid c\xi-\eta\in P\}.
+\tag{SE.22}
+\end{equation*}
+
+Then
+
+\begin{equation*}
+\overline{I_\xi}=P_{s_\xi}.
+\tag{SE.23}
+\end{equation*}
+
+The closure is in the Hilbert norm. The right side is the smallest closed cone face containing \(\xi\). Here a cone face is a subcone \(F\subset P\) such that \(\eta+\zeta\in F\), \(\eta,\zeta\in P\), implies \(\eta,\zeta\in F\).
+\end{lemma}
+\begin{proof}
+Let \(e=s_\xi\), \(q=1-e\). If \(\eta\in[0,c\xi]_P\), the two cone vectors \(Q_q\eta\) and \(Q_q(c\xi-\eta)\) sum to zero. Pointedness makes \(Q_q\eta=0\), and (SE.11) gives \(q\eta=0\). Since \(J\eta=\eta\), both \(e\) and \(JeJ\) fix it; hence \(\eta\in P_e\). This proves one inclusion after closure.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}238-\allowbreak{}253}
+\unituses{\ref{oa:cone-quadratic-detects-a-compressed-support}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Positive quarter-power generators are dense in the finite corner cone]\label{oa:finite-corner-quarter-power-positive-generators}
+For the other inclusion use SE-06 to work in the finite faithful GNS corner, with \(\xi\) as its GNS identity vector. Its norm need not be one. The proof in SE-05 gives \(\Delta\xi=\xi\). SF-03 identifies the left square cone here with \(\overline{(eMe)_+\xi}\): every positive bounded \(a\) is a square of its positive square root, and every algebra square is of this kind. SF-04 and its graph-continuity proof consequently give
+
+\begin{equation*}
+P_e=\overline{\{\Delta^{1/4}a\xi\mid a\in(eMe)_+\}}.
+\tag{SE.24}
+\end{equation*}
+
+The vectors \(a\xi\) lie in \(D(\Delta^{1/2})\), because they lie in the initial involution domain; thus the quarter powers are defined. Each generator satisfies
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}257-\allowbreak{}264}
+\unituses{\ref{oa:positive-vector-supported-gns-standard-form-identification}, \ref{oa:modular-conjugation-satisfies-the-recognition-conditions}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}3}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Each quarter-power generator belongs to the principal cone ideal]\label{oa:quarter-power-generator-has-an-exact-cone-order-bound}
+The vectors \(a\xi\) lie in \(D(\Delta^{1/2})\), because they lie in the initial involution domain; thus the quarter powers are defined. Each generator satisfies
+
+\begin{equation*}
+\|a\|\xi-\Delta^{1/4}a\xi
+    =\Delta^{1/4}(\|a\|e-a)\xi\in P_e.
+\tag{SE.25}
+\end{equation*}
+
+It therefore belongs to \(I_\xi\). This proves density.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}264-\allowbreak{}272}
+\unituses{\ref{oa:finite-corner-quarter-power-positive-generators}, \ref{oa:selfadjoint-isometric-continuous-calculus}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Every supported cone is a closed face]\label{oa:supported-cone-is-a-closed-face-and-principal-face}
+For any projection \(e\), if \(\eta+\zeta\in P_e\) with \(\eta,\zeta\in P\), apply \(Q_{1-e}\), pointedness and (SE.11) to conclude that both summands belong to \(P_e\). Thus \(P_e\) is a closed face. Every cone face containing \(\xi\) contains every \([0,c\xi]_P\), and every closed such face contains their closure. This proves minimality. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}274-\allowbreak{}274}
+\unituses{\ref{oa:cone-quadratic-detects-a-compressed-support}, \ref{oa:corner-cone-is-projection-image-and-self-dual}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{theorem}[The principal cone ideal closes to the full supported face]\label{oa:principal-order-ideal-closure-equals-supported-cone-face}
+For \(\xi\in P\), define its principal cone ideal by
+
+\begin{equation*}
+I_\xi=\bigcup_{c\ge0}[0,c\xi]_P,
+ \qquad [0,c\xi]_P=\{\eta\in P\mid c\xi-\eta\in P\}.
+\tag{SE.22}
+\end{equation*}
+
+Then
+
+\begin{equation*}
+\overline{I_\xi}=P_{s_\xi}.
+\tag{SE.23}
+\end{equation*}
+
+The closure is in the Hilbert norm. The right side is the smallest closed cone face containing \(\xi\). Here a cone face is a subcone \(F\subset P\) such that \(\eta+\zeta\in F\), \(\eta,\zeta\in P\), implies \(\eta,\zeta\in F\).
+\end{theorem}
+\begin{proof}
+Let \(e=s_\xi\), \(q=1-e\). If \(\eta\in[0,c\xi]_P\), the two cone vectors \(Q_q\eta\) and \(Q_q(c\xi-\eta)\) sum to zero. Pointedness makes \(Q_q\eta=0\), and (SE.11) gives \(q\eta=0\). Since \(J\eta=\eta\), both \(e\) and \(JeJ\) fix it; hence \(\eta\in P_e\). This proves one inclusion after closure.
+
+For the other inclusion use SE-06 to work in the finite faithful GNS corner, with \(\xi\) as its GNS identity vector. Its norm need not be one. The proof in SE-05 gives \(\Delta\xi=\xi\). SF-03 identifies the left square cone here with \(\overline{(eMe)_+\xi}\): every positive bounded \(a\) is a square of its positive square root, and every algebra square is of this kind. SF-04 and its graph-continuity proof consequently give
+
+\begin{equation*}
+P_e=\overline{\{\Delta^{1/4}a\xi\mid a\in(eMe)_+\}}.
+\tag{SE.24}
+\end{equation*}
+
+The vectors \(a\xi\) lie in \(D(\Delta^{1/2})\), because they lie in the initial involution domain; thus the quarter powers are defined. Each generator satisfies
+
+\begin{equation*}
+\|a\|\xi-\Delta^{1/4}a\xi
+    =\Delta^{1/4}(\|a\|e-a)\xi\in P_e.
+\tag{SE.25}
+\end{equation*}
+
+It therefore belongs to \(I_\xi\). This proves density.
+
+For any projection \(e\), if \(\eta+\zeta\in P_e\) with \(\eta,\zeta\in P\), apply \(Q_{1-e}\), pointedness and (SE.11) to conclude that both summands belong to \(P_e\). Thus \(P_e\) is a closed face. Every cone face containing \(\xi\) contains every \([0,c\xi]_P\), and every closed such face contains their closure. This proves minimality.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}238-\allowbreak{}253}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003)}
+\unituses{\ref{oa:principal-cone-ideal-lies-in-its-supported-corner}, \ref{oa:finite-corner-quarter-power-positive-generators}, \ref{oa:quarter-power-generator-has-an-exact-cone-order-bound}, \ref{oa:supported-cone-is-a-closed-face-and-principal-face}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Supports of cone vectors in P\_e have supremum e]\label{oa:supports-of-a-corner-cone-exhaust-the-corner}
+
+\end{lemma}
+\begin{proof}
+Supports of vectors in \(P_e\) have supremum \(e\). They are at most \(e\). If their supremum \(r\) were smaller than \(e\), put \(q=e-r\). By (SE.12), \(K_q\ne0\); self-duality and spanning of \(P_q\) give a nonzero vector in \(P_q\subset P_e\). Its nonzero support would be both below \(q\) and below \(r\), a contradiction.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}295-\allowbreak{}295}
+\unituses{\ref{oa:cone-quadratic-detects-a-compressed-support}, \ref{oa:corner-cone-is-projection-image-and-self-dual}, \ref{oa:axiomatic-cone-geometry-precedes-functional-existence}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The support of a finite cone sum is the join of its supports]\label{oa:finite-positive-cone-sums-have-joined-supports}
+For a finite family \(\xi_1,\ldots,\xi_n\in P\),
+
+\begin{equation*}
+s_{\xi_1+\cdots+\xi_n}=s_{\xi_1}\vee\cdots\vee s_{\xi_n}.
+\tag{SE.28}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The right side fixes the sum, giving one inequality. If \(s\) is the support of the sum, apply \(Q_{1-s}\) to the summands. They are cone vectors with sum zero, so each is zero. Detection (SE.11) says that \(1-s\) kills every \(\xi_j\), giving the other inequality.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}297-\allowbreak{}304}
+\unituses{\ref{oa:cone-quadratic-detects-a-compressed-support}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Finite support joins recover any closed cone face]\label{oa:closed-cone-face-recovered-by-finite-support-joins}
+Let \(F\) be a closed cone face and \(e=\bigvee_{\xi\in F}s_\xi\). It is contained in \(P_e\). For each finite subset \(A\subset F\), let \(\xi_A=\sum_{\xi\in A}\xi\) and \(e_A=s_{\xi_A}\), allowing the empty sum. SE-07 shows \(P_{e_A}\subset F\). The projections \(e_A\) increase strongly to \(e\). Their conjugates do also, and the products \(Q_{e_A}\) increase strongly to \(Q_e\). To verify the product convergence, subtract the two products and use that all factors are contractions and each factor converges strongly. For \(\eta\in P_e\), the vectors \(Q_{e_A}\eta\in P_{e_A}\subset F\) converge to \(\eta\). Closedness gives \(P_e\subset F\).
+
+If \(e\le f\), then \(Q_e\le Q_f\), giving \(P_e\subset P_f\). Conversely the support-supremum characterization just proved implies \(e\le f\) from that inclusion. This establishes the order bijection.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}306-\allowbreak{}308}
+\unituses{\ref{oa:principal-order-ideal-closure-equals-supported-cone-face}, \ref{oa:finite-positive-cone-sums-have-joined-supports}, \ref{oa:bounded-strong-products-of-increasing-corner-projections}, \ref{oa:supports-of-a-corner-cone-exhaust-the-corner}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Cone orthogonality corresponds to orthogonal support projections]\label{oa:projection-orthogonality-is-exactly-cone-orthogonality}
+For projections \(e,f\),
+
+\begin{equation*}
+P_e\perp P_f\iff ef=0,
+ \qquad P\cap P_e^\perp=P_{1-e}.
+\tag{SE.27}
+\end{equation*}
+
+In particular, for positive vectors \(\xi,\eta\), all three conditions are equivalent: \(\xi\perp\eta\), \(s_\xi s_\eta=0\), and \(P_{s_\xi}\perp P_{s_\eta}\).
+\end{lemma}
+\begin{proof}
+If \(ef=0\), vectors in the two cones have orthogonal left supports, proving orthogonality. Conversely, if the two cones are orthogonal, (SE.3) makes every support from the first orthogonal to every support from the second. Their suprema are \(e,f\), so \(ef=0\). The same argument with the support of one arbitrary vector gives the second formula in (SE.27). Apply these facts to \(e=s_\xi,f=s_\eta\) and use (SE.3) for the last assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}285-\allowbreak{}293}
+\unituses{\ref{oa:axiomatic-cone-geometry-precedes-functional-existence}, \ref{oa:supports-of-a-corner-cone-exhaust-the-corner}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{theorem}[Projections and norm-closed cone faces correspond in order]\label{oa:projections-biject-with-closed-standard-cone-faces}
+The map \(e\mapsto P_e\) is an order-preserving bijection between projections of \(M\) and norm-closed cone faces of \(P\), and its inverse is
+
+\begin{equation*}
+F\longmapsto\bigvee_{\xi\in F}s_\xi.
+\tag{SE.26}
+\end{equation*}
+
+For projections \(e,f\),
+
+\begin{equation*}
+P_e\perp P_f\iff ef=0,
+ \qquad P\cap P_e^\perp=P_{1-e}.
+\tag{SE.27}
+\end{equation*}
+
+In particular, for positive vectors \(\xi,\eta\), all three conditions are equivalent: \(\xi\perp\eta\), \(s_\xi s_\eta=0\), and \(P_{s_\xi}\perp P_{s_\eta}\).
+\end{theorem}
+\begin{proof}
+Supports of vectors in \(P_e\) have supremum \(e\). They are at most \(e\). If their supremum \(r\) were smaller than \(e\), put \(q=e-r\). By (SE.12), \(K_q\ne0\); self-duality and spanning of \(P_q\) give a nonzero vector in \(P_q\subset P_e\). Its nonzero support would be both below \(q\) and below \(r\), a contradiction.
+
+For a finite family \(\xi_1,\ldots,\xi_n\in P\),
+
+\begin{equation*}
+s_{\xi_1+\cdots+\xi_n}=s_{\xi_1}\vee\cdots\vee s_{\xi_n}.
+\tag{SE.28}
+\end{equation*}
+
+The right side fixes the sum, giving one inequality. If \(s\) is the support of the sum, apply \(Q_{1-s}\) to the summands. They are cone vectors with sum zero, so each is zero. Detection (SE.11) says that \(1-s\) kills every \(\xi_j\), giving the other inequality.
+
+Let \(F\) be a closed cone face and \(e=\bigvee_{\xi\in F}s_\xi\). It is contained in \(P_e\). For each finite subset \(A\subset F\), let \(\xi_A=\sum_{\xi\in A}\xi\) and \(e_A=s_{\xi_A}\), allowing the empty sum. SE-07 shows \(P_{e_A}\subset F\). The projections \(e_A\) increase strongly to \(e\). Their conjugates do also, and the products \(Q_{e_A}\) increase strongly to \(Q_e\). To verify the product convergence, subtract the two products and use that all factors are contractions and each factor converges strongly. For \(\eta\in P_e\), the vectors \(Q_{e_A}\eta\in P_{e_A}\subset F\) converge to \(\eta\). Closedness gives \(P_e\subset F\).
+
+If \(e\le f\), then \(Q_e\le Q_f\), giving \(P_e\subset P_f\). Conversely the support-supremum characterization just proved implies \(e\le f\) from that inclusion. This establishes the order bijection.
+
+If \(ef=0\), vectors in the two cones have orthogonal left supports, proving orthogonality. Conversely, if the two cones are orthogonal, (SE.3) makes every support from the first orthogonal to every support from the second. Their suprema are \(e,f\), so \(ef=0\). The same argument with the support of one arbitrary vector gives the second formula in (SE.27). Apply these facts to \(e=s_\xi,f=s_\eta\) and use (SE.3) for the last assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}278-\allowbreak{}293}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003)}
+\unituses{\ref{oa:supports-of-a-corner-cone-exhaust-the-corner}, \ref{oa:finite-positive-cone-sums-have-joined-supports}, \ref{oa:closed-cone-face-recovered-by-finite-support-joins}, \ref{oa:projection-orthogonality-is-exactly-cone-orthogonality}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed. e is nonzero and rho is a faithful normal state on eMe.\end{standing}
+\begin{lemma}[A faithful corner state selects countably many supports with full join]\label{oa:faithful-corner-state-selects-countably-many-cone-supports}
+
+\end{lemma}
+\begin{proof}
+For \(e\ne0\), choose a faithful normal state \(\rho\) on \(eMe\). Supports of vectors in \(P_e\) have join \(e\), by SE-08. For finite subsets \(A\subset P_e\), the projections \(r_A=\bigvee_{\eta\in A}s_\eta\) increase to \(e\); normality gives \(\rho(r_A)\uparrow1\). Choose finite \(A_n\) with \(\rho(r_{A_n})>1-2^{-n}\). Their countable join is \(e\): its complement has \(\rho\)-value at most \(2^{-n}\) for every \(n\), and faithfulness removes that complement.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}316-\allowbreak{}316}
+\unituses{\ref{oa:supports-of-a-corner-cone-exhaust-the-corner}, \ref{oa:bounded-monotone-net-strong-supremum}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[A convergent positive series has full selected support]\label{oa:summable-cone-series-has-the-selected-support-join}
+Enumerate the union of these finite sets as a sequence \((\eta_n)\), with repetitions or zeros if it is finite. The norm-convergent positive series
+
+\begin{equation*}
+\xi=\sum_{n\ge1}\frac{2^{-n}}{1+\|\eta_n\|}\eta_n
+\tag{SE.29}
+\end{equation*}
+
+belongs to \(P_e\). Let \(s=s_\xi\). For each \(n\), separate the corresponding positive multiple of \(\eta_n\) from the series; the remainder lies in \(P\) by closedness. Applying \(Q_{1-s}\) makes two cone vectors sum to zero. Pointedness and (SE.11) imply \((1-s)\eta_n=0\). Thus every selected support lies below \(s\), so \(s=e\). This also proves that \(\xi\) is cyclic and separating for \(eMe\) on \(K_e\), by SE-06. The zero corner is immediate. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}318-\allowbreak{}325}
+\unituses{\ref{oa:cone-quadratic-detects-a-compressed-support}, \ref{oa:faithful-corner-state-selects-countably-many-cone-supports}, \ref{oa:supported-cone-vector-gns-unitary-is-onto}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{theorem}[Every sigma-finite corner has a full-support cone vector]\label{oa:sigma-finite-corner-has-a-full-support-cone-vector}
+A projection \(e\) is called sigma-finite when \(eMe\) has a faithful normal state; include \(0\). Every such \(e\) is the support of a vector in \(P\). This conclusion concerns an arbitrary axiomatic form, so a normal-functional cone representation theorem cannot be assumed in its proof.
+\end{theorem}
+\begin{proof}
+For \(e\ne0\), choose a faithful normal state \(\rho\) on \(eMe\). Supports of vectors in \(P_e\) have join \(e\), by SE-08. For finite subsets \(A\subset P_e\), the projections \(r_A=\bigvee_{\eta\in A}s_\eta\) increase to \(e\); normality gives \(\rho(r_A)\uparrow1\). Choose finite \(A_n\) with \(\rho(r_{A_n})>1-2^{-n}\). Their countable join is \(e\): its complement has \(\rho\)-value at most \(2^{-n}\) for every \(n\), and faithfulness removes that complement.
+
+Enumerate the union of these finite sets as a sequence \((\eta_n)\), with repetitions or zeros if it is finite. The norm-convergent positive series
+
+\begin{equation*}
+\xi=\sum_{n\ge1}\frac{2^{-n}}{1+\|\eta_n\|}\eta_n
+\tag{SE.29}
+\end{equation*}
+
+belongs to \(P_e\). Let \(s=s_\xi\). For each \(n\), separate the corresponding positive multiple of \(\eta_n\) from the series; the remainder lies in \(P\) by closedness. Applying \(Q_{1-s}\) makes two cone vectors sum to zero. Pointedness and (SE.11) imply \((1-s)\eta_n=0\). Thus every selected support lies below \(s\), so \(s=e\). This also proves that \(\xi\) is cyclic and separating for \(eMe\) on \(K_e\), by SE-06. The zero corner is immediate.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}314-\allowbreak{}314}
+\unituses{\ref{oa:faithful-corner-state-selects-countably-many-cone-supports}, \ref{oa:summable-cone-series-has-the-selected-support-join}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Sigma-finite corners exhaust the Hilbert space and cone]\label{oa:sigma-finite-corners-form-an-exhausting-directed-system}
+NW-03 proves that the sigma-finite projections form an upward-directed set \(\mathcal E\) with supremum \(1\). Finite joins need not commute: the support of a positive linear combination of their faithful corner states is their join. Every nonzero projection contains the nonzero support of an ordinary normal positive functional, which proves exhaustion. Consequently
+
+\begin{equation*}
+Q_e\uparrow I\text{ strongly as }e\in\mathcal E,
+ \qquad \overline{\bigcup_{e\in\mathcal E}K_e}=H.
+\tag{SE.30}
+\end{equation*}
+
+There is also an exact cone union \(P=\bigcup_{e\in\mathcal E}P_e\), since a positive vector's finite normal functional is faithful on its support corner. By four-vector spanning and finite directed joins, the union of the \(K_e\) is in fact all of \(H\). The density statement alone will suffice below. The index set \(\mathcal E\) need not have a countable cofinal subset.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}327-\allowbreak{}335}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations\#\allowbreak{}3}, \ref{oa:bounded-strong-products-of-increasing-corner-projections}, \ref{oa:axiomatic-cone-geometry-precedes-functional-existence}, \ref{oa:supported-cone-vector-gns-unitary-is-onto}}\end{unitnotes}
+\begin{standing}theta is a unital star-isomorphism between von Neumann algebras.\end{standing}
+\begin{lemma}[A star-isomorphism is normal through its order inverse]\label{oa:star-isomorphism-preserves-bounded-positive-suprema}
+
+\end{lemma}
+\begin{proof}
+A *-isomorphism preserves the positive order in both directions. It therefore preserves bounded increasing positive suprema and is normal. Identify the two algebras abstractly through \(\theta\), writing them as representations \(\pi_i\) of one \(M\). In each representation form the corner spaces \(K_{i,e}\), conjugations and cones, for \(e\in\mathcal E\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}349-\allowbreak{}349}
+\unituses{\ref{oa:positive-square-root-bk}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed. Two standard forms represent the same abstract algebra after the order-preserving identification; e is sigma-finite.\end{standing}
+\begin{lemma}[The local comparison is a unique composition of actual unitaries]\label{oa:sigma-finite-local-comparison-composes-three-unitaries}
+SE-09 gives \(\xi_i\in P_{i,e}\) with support exactly \(e\). SE-06 identifies this corner with the natural-cone GNS form of a faithful finite functional on \(eMe\). SF-09 compares these two weight forms. Composing the three actual unitaries gives a unitary
+
+\begin{equation*}
+V_e:K_{1,e}\longrightarrow K_{2,e}
+\tag{SE.32}
+\end{equation*}
+
+intertwining \(eMe\) and mapping \(P_{1,e}\) onto \(P_{2,e}\). It is unique by SE-01 and therefore independent of the chosen vectors. Since the cones span their Hilbert spaces and their conjugations fix them pointwise, \(V_eJ_{1,e}=J_{2,e}V_e\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}351-\allowbreak{}358}
+\unituses{\ref{oa:sigma-finite-corner-has-a-full-support-cone-vector}, \ref{oa:positive-vector-supported-gns-standard-form-identification}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}7}, \ref{oa:cone-preserving-intertwining-unitary-uniqueness-se}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Local comparisons restrict onto the unique smaller-corner comparison]\label{oa:local-standard-form-comparisons-agree-on-smaller-corners}
+If \(f\le e\) are in \(\mathcal E\), intertwining of \(\pi_i(f)\) and of the conjugations gives
+
+\begin{equation*}
+V_e Q_{1,f}=Q_{2,f}V_e\quad\text{on }K_{1,e}.
+\tag{SE.33}
+\end{equation*}
+
+Thus \(V_e\) maps \(K_{1,f}\) onto \(K_{2,f}\). Its restriction maps the intersection cones onto one another and intertwines \(fMf\). Uniqueness identifies this restriction with \(V_f\). These statements check both range and cone equality, not merely inclusion of the corner spaces.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}360-\allowbreak{}367}
+\unituses{\ref{oa:sigma-finite-local-comparison-composes-three-unitaries}, \ref{oa:cone-preserving-intertwining-unitary-uniqueness-se}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Compatible local comparisons glue to an onto unitary]\label{oa:compatible-local-unitaries-glue-to-an-onto-global-unitary}
+Directedness and (SE.33) define a single linear isometry on \(\bigcup_eK_{1,e}\). Its range contains \(\bigcup_eK_{2,e}\), so completeness and (SE.30) extend it to a surjective unitary \(V\). It intertwines the conjugations there by continuity. If \(\xi\in P_1\), the vectors \(Q_{1,e}\xi\) are in the local cones and converge to \(\xi\); their images are in \(P_2\). Closedness gives \(VP_1\subset P_2\), and the same argument for the inverse proves equality.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}369-\allowbreak{}369}
+\unituses{\ref{oa:sigma-finite-corners-form-an-exhausting-directed-system}, \ref{oa:local-standard-form-comparisons-agree-on-smaller-corners}, \ref{oa:prehilbert-completion-and-dense-extension}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Strong corner limits extend the intertwining to all algebra elements]\label{oa:corner-intertwining-limits-give-the-global-algebra-identity}
+To prove the identity for the whole algebra, fix \(\eta\in K_{1,e}\) and \(x\in M\). For \(f\in\mathcal E\) above \(e\), the local intertwining gives
+
+\begin{equation*}
+V\pi_1(fxf)\eta=\pi_2(fxf)V\eta.
+\tag{SE.34}
+\end{equation*}
+
+Both normal representations send \(f\uparrow1\) to strongly increasing projections with supremum \(I\). Hence \(\pi_i(fxf)\to\pi_i(x)\) strongly, with norms bounded by \(\|x\|\). Pass to the limit in (SE.34), then use density of the union of the corners. This proves the algebra identity in (SE.31). Uniqueness is SE-01, completing the proof. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}371-\allowbreak{}378}
+\unituses{\ref{oa:compatible-local-unitaries-glue-to-an-onto-global-unitary}, \ref{oa:star-isomorphism-preserves-bounded-positive-suprema}, \ref{oa:bounded-monotone-net-strong-supremum}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{theorem}[Every star-isomorphism has its unique standard-form implementing unitary]\label{oa:arbitrary-standard-forms-have-a-unique-canonical-equivalence}
+Let \((M_1,H_1,J_1,P_1)\) and \((M_2,H_2,J_2,P_2)\) be arbitrary standard forms, and let \(\theta:M_1\to M_2\) be a unital *-isomorphism. There is exactly one unitary \(V:H_1\to H_2\) such that
+
+\begin{equation*}
+VxV^*=\theta(x)\quad(x\in M_1),\qquad
+ VJ_1=J_2V,\qquad VP_1=P_2.
+\tag{SE.31}
+\end{equation*}
+
+It is enough for uniqueness to require the first and third properties.
+\end{theorem}
+\begin{proof}
+A *-isomorphism preserves the positive order in both directions. It therefore preserves bounded increasing positive suprema and is normal. Identify the two algebras abstractly through \(\theta\), writing them as representations \(\pi_i\) of one \(M\). In each representation form the corner spaces \(K_{i,e}\), conjugations and cones, for \(e\in\mathcal E\).
+
+SE-09 gives \(\xi_i\in P_{i,e}\) with support exactly \(e\). SE-06 identifies this corner with the natural-cone GNS form of a faithful finite functional on \(eMe\). SF-09 compares these two weight forms. Composing the three actual unitaries gives a unitary
+
+\begin{equation*}
+V_e:K_{1,e}\longrightarrow K_{2,e}
+\tag{SE.32}
+\end{equation*}
+
+intertwining \(eMe\) and mapping \(P_{1,e}\) onto \(P_{2,e}\). It is unique by SE-01 and therefore independent of the chosen vectors. Since the cones span their Hilbert spaces and their conjugations fix them pointwise, \(V_eJ_{1,e}=J_{2,e}V_e\).
+
+If \(f\le e\) are in \(\mathcal E\), intertwining of \(\pi_i(f)\) and of the conjugations gives
+
+\begin{equation*}
+V_e Q_{1,f}=Q_{2,f}V_e\quad\text{on }K_{1,e}.
+\tag{SE.33}
+\end{equation*}
+
+Thus \(V_e\) maps \(K_{1,f}\) onto \(K_{2,f}\). Its restriction maps the intersection cones onto one another and intertwines \(fMf\). Uniqueness identifies this restriction with \(V_f\). These statements check both range and cone equality, not merely inclusion of the corner spaces.
+
+Directedness and (SE.33) define a single linear isometry on \(\bigcup_eK_{1,e}\). Its range contains \(\bigcup_eK_{2,e}\), so completeness and (SE.30) extend it to a surjective unitary \(V\). It intertwines the conjugations there by continuity. If \(\xi\in P_1\), the vectors \(Q_{1,e}\xi\) are in the local cones and converge to \(\xi\); their images are in \(P_2\). Closedness gives \(VP_1\subset P_2\), and the same argument for the inverse proves equality.
+
+To prove the identity for the whole algebra, fix \(\eta\in K_{1,e}\) and \(x\in M\). For \(f\in\mathcal E\) above \(e\), the local intertwining gives
+
+\begin{equation*}
+V\pi_1(fxf)\eta=\pi_2(fxf)V\eta.
+\tag{SE.34}
+\end{equation*}
+
+Both normal representations send \(f\uparrow1\) to strongly increasing projections with supremum \(I\). Hence \(\pi_i(fxf)\to\pi_i(x)\) strongly, with norms bounded by \(\|x\|\). Pass to the limit in (SE.34), then use density of the union of the corners. This proves the algebra identity in (SE.31). Uniqueness is SE-01, completing the proof.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}339-\allowbreak{}347}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003)}
+\unituses{\ref{oa:star-isomorphism-preserves-bounded-positive-suprema}, \ref{oa:sigma-finite-local-comparison-composes-three-unitaries}, \ref{oa:local-standard-form-comparisons-agree-on-smaller-corners}, \ref{oa:compatible-local-unitaries-glue-to-an-onto-global-unitary}, \ref{oa:corner-intertwining-limits-give-the-global-algebra-identity}, \ref{oa:cone-preserving-intertwining-unitary-uniqueness-se}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Canonical comparison respects compositions, identities and inverses]\label{oa:canonical-standard-form-comparisons-respect-composition}
+Compositions of these unitaries implement compositions of isomorphisms and map the cones onto each other, so uniqueness makes the construction compatible with composition and inverses. It also proves that every arbitrary axiomatic standard form is equivalent to the form produced by any n.s.f. weight: WH-13 supplies such a weight, and SF-05 supplies its standard form. This conclusion is obtained after the local patching argument, not used to justify it.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}380-\allowbreak{}380}
+\unituses{\ref{oa:arbitrary-standard-forms-have-a-unique-canonical-equivalence}, \ref{oa:cone-preserving-intertwining-unitary-uniqueness-se}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Every axiomatic form is equivalent to a constructed weight form]\label{oa:axiomatic-form-is-equivalent-to-an-available-weight-form}
+Compositions of these unitaries implement compositions of isomorphisms and map the cones onto each other, so uniqueness makes the construction compatible with composition and inverses. It also proves that every arbitrary axiomatic standard form is equivalent to the form produced by any n.s.f. weight: WH-13 supplies such a weight, and SF-05 supplies its standard form. This conclusion is obtained after the local patching argument, not used to justify it.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}380-\allowbreak{}380}
+\unituses{\ref{oa:arbitrary-standard-forms-have-a-unique-canonical-equivalence}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}14}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{theorem}[Every normal positive functional has its unique cone representative]\label{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}
+In every axiomatic standard form, each \(\omega\in M_*^+\) has a unique representative \(\xi_\omega\in P\) with
+
+\begin{equation*}
+\omega(x)=\langle x\xi_\omega,\xi_\omega\rangle,
+ \qquad \|\xi_\omega\|^2=\omega(1).
+\tag{SE.35}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Existence follows by SE-10 from SF-10's weight-constructed form; uniqueness is already (SE.3). In this transport, the equality for all \(x\) follows from the algebra intertwining, and cone membership follows from the onto cone identity. Thus no functional changes when the representation is changed. The inequalities (SE.3), positive homogeneity \(\xi_{c\omega}=\sqrt c\,\xi_\omega\) for \(c\ge0\), and the norm-continuous and bounded monotone-net conclusions of SF-11 hold unchanged.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}384-\allowbreak{}390}
+\unituses{\ref{oa:axiomatic-form-is-equivalent-to-an-available-weight-form}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}8}, \ref{oa:axiomatic-cone-geometry-precedes-functional-existence}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The cone parametrization preserves the stated norm and scaling laws]\label{oa:axiomatic-cone-parametrization-has-exact-norm-and-scaling}
+Existence follows by SE-10 from SF-10's weight-constructed form; uniqueness is already (SE.3). In this transport, the equality for all \(x\) follows from the algebra intertwining, and cone membership follows from the onto cone identity. Thus no functional changes when the representation is changed. The inequalities (SE.3), positive homogeneity \(\xi_{c\omega}=\sqrt c\,\xi_\omega\) for \(c\ge0\), and the norm-continuous and bounded monotone-net conclusions of SF-11 hold unchanged.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}392-\allowbreak{}392}
+\unituses{\ref{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}, \ref{oa:axiomatic-cone-geometry-precedes-functional-existence}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Support and bounded monotone-net conclusions transport exactly]\label{oa:axiomatic-cone-support-and-monotone-net-transport}
+Existence follows by SE-10 from SF-10's weight-constructed form; uniqueness is already (SE.3). In this transport, the equality for all \(x\) follows from the algebra intertwining, and cone membership follows from the onto cone identity. Thus no functional changes when the representation is changed. The inequalities (SE.3), positive homogeneity \(\xi_{c\omega}=\sqrt c\,\xi_\omega\) for \(c\ge0\), and the norm-continuous and bounded monotone-net conclusions of SF-11 hold unchanged.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}392-\allowbreak{}392}
+\unituses{\ref{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}, \ref{oa:axiomatic-cone-geometry-precedes-functional-existence}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}9}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[Canonical automorphism unitaries transport cone vectors and compose]\label{oa:canonical-automorphism-unitary-transports-functionals-and-products}
+For a normal automorphism \(\alpha\), let \(u_\alpha\) be SE-10's unique unitary in the given form. Then
+
+\begin{equation*}
+u_\alpha x u_\alpha^*=\alpha(x),\qquad
+ u_\alpha J=Ju_\alpha,\qquad
+ u_\alpha\xi_\omega=\xi_{\omega\circ\alpha^{-1}},\qquad
+ u_{\alpha\beta}=u_\alpha u_\beta.
+\tag{SE.36}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The functional formula follows by evaluating the vector functional of \(u_\alpha\xi_\omega\), and the product formula follows from uniqueness. SF-12's topology proof now applies to every form: convergence of \(\alpha_i\) and \(\alpha_i^{-1}\) pointwise in the predual norm is equivalent to strong convergence of \(u_{\alpha_i}\) to \(u_\alpha\). Indeed (SE.3) applied to (SE.36) proves convergence on cone vectors, hence on \(H\). Conversely, strong convergence of unitaries to a unitary gives strong convergence of their adjoints, and the upper bound in (SE.3) gives predual norm convergence on positive normal functionals in both directions. Decompose a general normal functional into a linear combination of positive ones to finish. This is a specified topology assertion; no completeness assertion for an unspecified uniformity is implicit in it.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}394-\allowbreak{}404}
+\unituses{\ref{oa:arbitrary-standard-forms-have-a-unique-canonical-equivalence}, \ref{oa:canonical-standard-form-comparisons-respect-composition}, \ref{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{lemma}[The specified two-sided predual topology equals strong unitary convergence]\label{oa:predual-automorphism-topology-equals-strong-canonical-topology}
+The functional formula follows by evaluating the vector functional of \(u_\alpha\xi_\omega\), and the product formula follows from uniqueness. SF-12's topology proof now applies to every form: convergence of \(\alpha_i\) and \(\alpha_i^{-1}\) pointwise in the predual norm is equivalent to strong convergence of \(u_{\alpha_i}\) to \(u_\alpha\). Indeed (SE.3) applied to (SE.36) proves convergence on cone vectors, hence on \(H\). Conversely, strong convergence of unitaries to a unitary gives strong convergence of their adjoints, and the upper bound in (SE.3) gives predual norm convergence on positive normal functionals in both directions. Decompose a general normal functional into a linear combination of positive ones to finish. This is a specified topology assertion; no completeness assertion for an unspecified uniformity is implicit in it.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}404-\allowbreak{}404}
+\unituses{\ref{oa:canonical-automorphism-unitary-transports-functionals-and-products}, \ref{oa:axiomatic-cone-geometry-precedes-functional-existence}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}concrete-\allowbreak{}preduals\#\allowbreak{}6}, \ref{oa:rectangular-adjoints-and-cstar-norm}}\end{unitnotes}
+\begin{standing}The algebra ell-infinity(I) acts diagonally on ell2(I), J is coordinatewise conjugation and P is the nonnegative real cone.\end{standing}
+\begin{lemma}[The diagonal representation is an explicit standard form]\label{oa:diagonal-standard-form-conventions-are-checked}
+Consider the diagonal algebra \(M=\ell^\infty(\mathbb N)\) on \(H=\ell^2(\mathbb N)\), with coordinatewise conjugation and the cone of nonnegative real sequences. The standard axioms hold directly: the diagonal algebra is its commutant, and \(xJxJ\) multiplies each coordinate by \(|x_n|^2\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}410-\allowbreak{}410}\end{unitnotes}
+\begin{standing}The countable diagonal form of60 is fixed.\end{standing}
+\begin{lemma}[A supported cone vector can require principal-ideal closure]\label{oa:diagonal-principal-ideal-is-proper-before-closure}
+Take
+
+\begin{equation*}
+\xi_n=2^{-n},\qquad \eta_n=n2^{-n}\quad(n\ge1).
+\tag{SE.37}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Both belong to \(P\), and \(s_\xi=1\), so \(P_{s_\xi}=P\). Yet \(\eta\notin I_\xi\), since a bound \(\eta\le c\xi\) would require \(n\le c\) for every \(n\). For \(\eta^{(k)}\), the truncation to the first \(k\) coordinates, one has \(0\le\eta^{(k)}\le k\xi\) and \(\eta^{(k)}\to\eta\) in \(\ell^2\). This verifies explicitly why the closure in (SE.23) cannot be omitted.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}412-\allowbreak{}419}
+\unituses{\ref{oa:diagonal-standard-form-conventions-are-checked}}\end{unitnotes}
+\begin{standing}The arbitrary-index diagonal form of60 is fixed.\end{standing}
+\begin{lemma}[Sigma-finite diagonal corners are exactly countably supported ones]\label{oa:diagonal-sigma-finite-corners-are-exactly-countable-supports}
+For any index set \(I\), the same standard form on \(\ell^2(I)\) has \(K_e=\ell^2(E)\) and \(P_e=\ell^2(E)_+\) for the projection \(e=1_E\). A vector has at most countably many nonzero coordinates: for each integer \(k\), only finitely many coordinates can have squared magnitude at least \(1/k\), and the union of those finite sets contains its support. SE-09 therefore makes every sigma-finite projection have countable support. Conversely, on any nonempty countable \(E\), choose strictly positive coordinate masses summing to one; summation against these masses is a faithful normal state on \(\ell^\infty(E)\), with normality following by monotone convergence of nonnegative series. Include the empty corner by convention. Thus the sigma-finite projections are precisely the projections with countable support. Their directed set exhausts the representation for uncountable \(I\), although no single positive vector has support \(1\). This is an example of the patching mechanism, not an assumption in its proof.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}421-\allowbreak{}421}
+\unituses{\ref{oa:diagonal-standard-form-conventions-are-checked}, \ref{oa:sigma-finite-corner-has-a-full-support-cone-vector}}\end{unitnotes}
+\begin{standing}The diagonal standard forms on ell2(N) and on arbitrary ell2(I) are as specified in60.\end{standing}
+\begin{example}[Diagonal models test principal-face closure and arbitrary-cardinality patching]\label{oa:diagonal-closure-and-uncountable-corner-model}
+Consider the diagonal algebra \(M=\ell^\infty(\mathbb N)\) on \(H=\ell^2(\mathbb N)\), with coordinatewise conjugation and the cone of nonnegative real sequences. The standard axioms hold directly: the diagonal algebra is its commutant, and \(xJxJ\) multiplies each coordinate by \(|x_n|^2\).
+
+Take
+
+\begin{equation*}
+\xi_n=2^{-n},\qquad \eta_n=n2^{-n}\quad(n\ge1).
+\tag{SE.37}
+\end{equation*}
+
+Both belong to \(P\), and \(s_\xi=1\), so \(P_{s_\xi}=P\). Yet \(\eta\notin I_\xi\), since a bound \(\eta\le c\xi\) would require \(n\le c\) for every \(n\). For \(\eta^{(k)}\), the truncation to the first \(k\) coordinates, one has \(0\le\eta^{(k)}\le k\xi\) and \(\eta^{(k)}\to\eta\) in \(\ell^2\). This verifies explicitly why the closure in (SE.23) cannot be omitted.
+
+For any index set \(I\), the same standard form on \(\ell^2(I)\) has \(K_e=\ell^2(E)\) and \(P_e=\ell^2(E)_+\) for the projection \(e=1_E\). A vector has at most countably many nonzero coordinates: for each integer \(k\), only finitely many coordinates can have squared magnitude at least \(1/k\), and the union of those finite sets contains its support. SE-09 therefore makes every sigma-finite projection have countable support. Conversely, on any nonempty countable \(E\), choose strictly positive coordinate masses summing to one; summation against these masses is a faithful normal state on \(\ell^\infty(E)\), with normality following by monotone convergence of nonnegative series. Include the empty corner by convention. Thus the sigma-finite projections are precisely the projections with countable support. Their directed set exhausts the representation for uncountable \(I\), although no single positive vector has support \(1\). This is an example of the patching mechanism, not an assumption in its proof.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}410-\allowbreak{}421}
+\unituses{\ref{oa:diagonal-standard-form-conventions-are-checked}, \ref{oa:diagonal-principal-ideal-is-proper-before-closure}, \ref{oa:diagonal-sigma-finite-corners-are-exactly-countable-supports}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{exercise}[Two local choices give the same compatible comparison]\label{oa:local-standard-form-choice-independence-exercise}
+In SE-10, choose different full-support cone vectors on one sigma-finite corner. Prove that the resulting local unitary does not change, and identify the same unitary after restricting to a smaller sigma-finite corner.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Each construction is an onto unitary intertwining the same represented corner algebra and mapping its cone onto the same target cone. Their ratio commutes with the algebra and preserves the cone. Its action preserves every cone-vector functional, so (SE.3) makes it fix the cone pointwise; spanning makes the ratio the identity. For a smaller corner, (SE.33) proves onto restriction of the Hilbert spaces and of their cones. Its restriction is therefore the unique local comparison there. No compatibility assumption about the chosen vectors is necessary.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}425-\allowbreak{}425}
+\unituses{\ref{oa:cone-preserving-intertwining-unitary-uniqueness-se}, \ref{oa:sigma-finite-local-comparison-composes-three-unitaries}, \ref{oa:local-standard-form-comparisons-agree-on-smaller-corners}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{exercise}[Projection complement corresponds to the orthogonal cone]\label{oa:projection-complement-and-cone-orthogonality-exercise}
+Show that \(P_{1-e}\) is the set of cone vectors orthogonal to all of \(P_e\). Explain why it is generally not the set difference \(P\setminus P_e\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Equation (SE.27) proves the orthogonal-complement assertion. In the diagonal two-coordinate form, let \(e\) project onto the first coordinate. The vector \((1,1)\) lies in \(P\setminus P_e\) but is not orthogonal to \((1,0)\in P_e\). The vector \((0,1)\) does belong to the orthogonal cone. Complement in the projection lattice corresponds to cone orthogonality, not ordinary removal of a subset.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}429-\allowbreak{}429}
+\unituses{\ref{oa:projection-orthogonality-is-exactly-cone-orthogonality}, \ref{oa:diagonal-standard-form-conventions-are-checked}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{exercise}[Cone detection proves corner faithfulness under the four stated inputs]\label{oa:faithful-corner-without-assumed-central-axiom-exercise}
+Suppose only the self-dual cone, its pointwise fixed conjugation, the commutant identity and cone invariance are given. Prove that a nonzero projection cannot satisfy \(eJeJ=0\), and deduce that compression to \(eJeJH\) does not kill a nonzero element of \(eMe\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} With \(Q_e=0\), (SE.11) is a nonnegative affine function of every real \(t\). Its coefficient forces \(e\eta=0\) for every \(\eta\in P\), so spanning gives \(e=0\), a contradiction. If \(x\) were killed by compression, its right support \(r\le e\) would satisfy \(rJeJ=0\), hence \(rJrJ=0\). The result just proved gives \(r=0\) and \(x=0\). This proof also explains why it is safe to infer the central conjugation axiom on the corner after the other axioms have been established.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}433-\allowbreak{}433}
+\unituses{\ref{oa:cone-quadratic-detects-a-compressed-support}, \ref{oa:support-detection-proves-faithful-corner-representation}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{exercise}[The closed adjoint-core equality fixes the self-adjoint domain]\label{oa:adjoint-core-equality-is-needed-for-self-adjoint-domain-exercise}
+For the operator \(L=CS\) in SE-05, isolate the equality that proves self-adjointness and explain what would remain unproved if one only knew \(F_0\subset S^*\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Self-adjointness uses \(D(S^*)=CD(S)\) and \(S^*C=CS\), both coming from the closed equality \(CSC=S^*\). If only \(F_0\subset S^*\) were known, closing that inclusion would give \(CSC\subset S^*\); the domain in (SE.17) could then be larger than \(D(S)\). Positivity on the initial core would give a positive symmetric operator but would not exclude different self-adjoint extensions. SE-04's right-algebra graph-core theorem is the input that replaces the inclusion by equality.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}437-\allowbreak{}437}
+\unituses{\ref{oa:cyclic-left-and-right-domains-are-actual-graph-cores}, \ref{oa:antiunitary-core-transport-gives-closed-graph-equality}, \ref{oa:linear-adjoint-domain-of-an-antiunitary-times-involution}}\end{unitnotes}
+\begin{standing}M is a concrete von Neumann algebra on an arbitrary Hilbert space H. Inner products are linear in the first variable. P is self-dual for real nonnegative complex-Hilbert pairings; J is an antiunitary involution fixing P pointwise; JMJ=M-prime; and xJxJ preserves P for every x in M. The standard-form central identity JzJ=z* is part of the definition but is not used in the preliminary geometry or faithfulness arguments. No countability or globally faithful normal state is assumed.\end{standing}
+\begin{remark}[Scope of the proved comparisons and remaining operator-domain questions]\label{oa:standard-corners-scope-and-remaining-operator-domains}
+The corner theorem, principal-face closure and abstract equivalence are now proved for arbitrary standard forms. Their explicit dependency order is: bounded commutant compression; cone detection; the cyclic adjoint graph core; modular conjugation recognition; supported GNS identification; faces and small-support vectors; compatible local comparisons; global transport. The new steps do not use spatial derivatives or Connes cocycles.
+
+The remaining standard-form topics include the intrinsic realization of general nonfaithful semifinite GNS maps, polar decompositions and order/concavity properties of cone vectors, cone isometries and Jordan structures, continuity of relative operators under varying functionals, and the spectral commutator estimates and modular orbit bounds. These require their own exact proofs; the present equivalence theorem is a prerequisite for some of them. In particular a proof of equivalence does not itself prove the full exercise program or every later callback in IX.1.
+
+A useful research route starts with SE-08's recovery of projections from closed cone faces. It asks which additional structure on the cone recovers multiplication rather than only the projection order. Another starts with SE-10's compatible corner maps and asks how unbounded weight domains can be transported through them. In that question, the corner \(eJeJH\), the one-sided spaces \(eH\) and \(JeJH\), and the graph domain of an unbounded map must be kept distinct.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}443-\allowbreak{}447}\end{unitnotes}

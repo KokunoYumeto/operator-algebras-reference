@@ -1,0 +1,865 @@
+% OA OA.4.03: The Tomita-Takesaki theorem: modular operator, conjugation, modular group. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{The Tomita-Takesaki theorem: modular operator, conjugation, modular group}
+\chaptermark{The Tomita-Takesaki theorem}
+\label{oa:OA.4.03}
+\begin{chapterintro}
+The reviewed portion develops analytic generator graphs; bounded modular commutant construction; closed halfstrip and full finite domain; explicit modular groups; modular displacement from commutators; modular fixed subspaces; modular generator finite pairings; modular matrix examples; recognizing modular conjugation; relation modular spectra. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Analytic generator graphs}
+\begin{standing}M is an arbitrary von Neumann algebra; alpha is a real one-parameter group of complex-linear isometries, with each real orbit pointwise sigma-weakly continuous. Every alpha\_t is onto with inverse alpha\_-t. No multiplicativity is assumed. Analytic values are endpoints of bounded sigma-weakly continuous maps on the entire closed strip, holomorphic inside.\end{standing}
+\begin{unit}[The full Tomita algebra and exact real-power graph cores]\label{oa:analytic-generator-section-5}
+\par\noindent\textbf{The Tomita test algebra is a power core}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}175-\allowbreak{}175}\end{unitnotes}
+
+\section{Bounded modular commutant construction}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. R is bounded self-adjoint on H,0<=R<=2I, and both R and2I-R are injective. T=(R(2I-R))\textasciicircum{}(1/2) is positive with dense range. U\_\allowbreak{}t=((2I-\allowbreak{}R)/\allowbreak{}R)\textasciicircum{}(it) is the unitary spectral multiplier. For-pi<phi<pi put lambda=exp(i phi/2) and k\_phi(t)=exp(-phi t)/(2cosh(pi t)). A is a dense involutive algebra in H, its left multipliers extend boundedly with L\_x*=L\_(x-sharp), its product span A\textasciicircum{}2 is dense, and its involution is closable. K is the closed real span of the squares x-sharp x. The projection-sum construction supplies R,T and the antiunitary involution J, with B=TJ=JT. A-prime is the right algebra defined by bounded R\_w x=L\_x w and R\_w* x=L\_x(w-flat) on A. M is the double commutant of \{L\_x:x in A\}.\end{standing}
+\begin{theorem}[The transported left von Neumann algebra lies in the right commutant]\label{oa:first-generated-modular-commutant-inclusion}
+Set \(M=\{L_x:x\in\mathcal A\}''\). We prove
+\begin{equation*}
+U_tJMJU_{-t}\subseteq M'\quad(t\in\mathbb R).
+\tag{IK7.1}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+There is a small norm-density point to justify before taking generated algebras.
+
+For \(x\in\mathcal A\), put \(H_x=L_x^*L_x=L_{x^\sharp x}\). GP0, after scaling the positive operator to a contraction, gives \(f_\varepsilon(H_x)\) for \(f_\varepsilon(s)=s/(s+\varepsilon)\). Since \(f_\varepsilon(0)=0\), it is uniformly approximable on \([0,\|H_x\|]\) by polynomials with zero constant term: subtract the value at zero from any uniformly approximating polynomial. Every \(L_xp(H_x)\) is then left multiplication by an element of \(\mathcal A^2\). Moreover
+\begin{equation*}
+\begin{aligned}
+\|L_x-L_xf_\varepsilon(H_x)\|^2
+&=\|\varepsilon^2 H_x(H_x+\varepsilon I)^{-2}\|\\
+&\leq\sup_{s\geq0}\frac{\varepsilon^2s}{(s+\varepsilon)^2}
+=\varepsilon/4.
+\end{aligned}
+\tag{IK7.2}
+\end{equation*}
+The equality of the norm square uses the bounded adjoint identity from GP0; the scalar maximum follows from \((s-\varepsilon)^2\geq0\). If \(H_x=0\), then \(L_x=0\) and there is nothing to approximate. Thus \(L(\mathcal A^2)\) is norm-dense in \(L(\mathcal A)\) in the precise sense needed here.
+
+By GP1, every right multiplier commutes with every \(L_x\). Equation (IK6.4), the approximation just proved, and norm-closedness of a commutant imply
+\[
+U_tJ L(\mathcal A)J U_{-t}\subseteq M'.
+\]
+Conjugation by the antiunitary \(U_tJ\) carries commutants to commutants: test each commutation equation after conjugating by its inverse. Taking double commutants therefore gives (IK7.1). We used only the elementary identity \(S'''=S'\) for any set of operators: \(S\subseteq S''\) gives one inclusion, and the definition of \(S''\) gives the other. No separate closure theorem is hidden at this step.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}integral.\allowbreak{}md:\allowbreak{}256-\allowbreak{}259}
+\unituses{\ref{oa:product-core-modular-right-covariance}, \ref{oa:left-product-multipliers-norm-density}, \ref{oa:antiunitary-conjugation-commutant-transport}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}bounded-\allowbreak{}right-\allowbreak{}multiplier\#\allowbreak{}2}}\end{unitnotes}
+
+\section{Closed halfstrip and full finite domain}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. a belongs to M and phi(a y a*)<=phi(y) for every positive y.\end{standing}
+\begin{lemma}[Conjugation domination defines a contractive right GNS operator in the commutant]\label{oa:conjugation-domination-defines-the-full-right-gns-contraction}
+Suppose \(a\in M\) satisfies
+
+\begin{equation*}
+\varphi(axa^*)\leq\varphi(x)\qquad(x\in M_+).
+\tag{HS.10}
+\end{equation*}
+
+Then \(xa^*\in\mathfrak n_\varphi\) for every \(x\in\mathfrak n_\varphi\), and
+
+\begin{equation*}
+R\Lambda_\varphi(x)=\Lambda_\varphi(xa^*),\qquad
+ \|R\|\leq1,\qquad R\in M'.
+\tag{HS.11}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Indeed apply (HS.10) to \(x^*x\). The resulting estimate makes this rule well defined and contractive on the dense GNS range. Left multiplication commutes with it on that range, hence \(R\) belongs to the represented commutant.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}103-\allowbreak{}118}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. The algebra element a and contraction R of18 are fixed.\end{standing}
+\begin{lemma}[The finite-star intertwining identity extends to the whole Tomita domain]\label{oa:finite-star-tomita-identity-extends-in-graph-norm}
+For \(x\in\mathfrak a_\varphi\), the element \(ax\) is in \(\mathfrak n_\varphi\) by the left ideal property; its adjoint \(x^*a^*\) is there by (HS.11). Thus \(ax\in\mathfrak a_\varphi\), and
+
+\begin{equation*}
+S a\Lambda_\varphi(x)
+ =\Lambda_\varphi(x^*a^*)=R S\Lambda_\varphi(x).
+\tag{HS.12}
+\end{equation*}
+
+WH-10 makes \(\Lambda_\varphi(\mathfrak a_\varphi)\) a graph core for \(S\). Boundedness of \(a,R\) and closedness of \(S\) extend this identity to all \(D(S)=D(\Delta^{1/2})\). Multiply by \(J\) to get
+
+\begin{equation*}
+\Delta^{1/2}a\xi=b\Delta^{1/2}\xi,\qquad
+ b=JRJ\in M,\quad \|b\|\leq1.
+\tag{HS.13}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}120-\allowbreak{}133}
+\unituses{\ref{oa:conjugation-domination-defines-the-full-right-gns-contraction}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}11}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}5}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. phi(a y a*)<=phi(y) for every positive y.\end{standing}
+\begin{lemma}[A conjugation contraction has a unique modular half-strip with a contractive endpoint]\label{oa:dominated-conjugation-has-a-contractive-lower-endpoint}
+WH-10 makes \(\Lambda_\varphi(\mathfrak a_\varphi)\) a graph core for \(S\). Boundedness of \(a,R\) and closedness of \(S\) extend this identity to all \(D(S)=D(\Delta^{1/2})\). Multiply by \(J\) to get
+
+\begin{equation*}
+\Delta^{1/2}a\xi=b\Delta^{1/2}\xi,\qquad
+ b=JRJ\in M,\quad \|b\|\leq1.
+\tag{HS.13}
+\end{equation*}
+
+Here \(b\in M\) uses the modular commutant theorem. HS-01 gives a bounded \(M\)-valued strip extension of \(\sigma_t(a)\), with
+
+\begin{equation*}
+\sigma_{-i/2}(a)=b,\qquad
+ \sigma_{t-i/2}(a)=\sigma_t(b).
+\tag{HS.14}
+\end{equation*}
+
+The notation denotes the unique closed-strip extension. It does not assert that \(a\) is entire.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}128-\allowbreak{}144}
+\unituses{\ref{oa:finite-star-tomita-identity-extends-in-graph-norm}, \ref{oa:closed-power-intertwining-and-bounded-strip-are-equivalent}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. F is a bounded M-valued closed lower half-strip extension of sigma\_t(a), and b=F(-i/2).\end{standing}
+\begin{lemma}[Translation and modular action identify the lower boundary of any given half-strip]\label{oa:modular-strip-translates-have-exact-endpoint-covariance}
+CZ-02/CX-03 show that \(a_r\) is entire and that \(a_r\to a\), \(b_r\to b\) sigma-strongly*, with uniform norm bounds. The given strip necessarily satisfies
+\(F(t-i/2)=\sigma_t(b)\): translate the strip and compare its real boundary by uniqueness.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}174-\allowbreak{}175}
+\unituses{\ref{oa:closed-strip-uniqueness-and-maximum-navigation}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. The closed lower half-strip F,a,b of21 is given.\end{standing}
+\begin{lemma}[Gaussian smoothing preserves the endpoint and approximates both boundary operators]\label{oa:gaussian-smoothing-preserves-the-prescribed-halfstrip-endpoint}
+Let
+
+\begin{equation*}
+a_r=\sqrt{r/\pi}\int_{\mathbb R}e^{-rt^2}\sigma_t(a)\,dt,\qquad
+ b_r=\sqrt{r/\pi}\int_{\mathbb R}e^{-rt^2}\sigma_t(b)\,dt.
+\tag{HS.17}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+CZ-02/CX-03 show that \(a_r\) is entire and that \(a_r\to a\), \(b_r\to b\) sigma-strongly*, with uniform norm bounds. The given strip necessarily satisfies
+\(F(t-i/2)=\sigma_t(b)\): translate the strip and compare its real boundary by uniqueness.
+
+The convolution \(\int g_r(t)F(t+z)\,dt\) is bounded and sigma-weakly continuous on the strip and holomorphic inside, by scalar integration and Cauchy bounds. On its real edge it is \(\sigma_z(a_r)\). Boundary uniqueness therefore identifies it with the entire continuation of \(a_r\) on that strip. Its endpoint is \(b_r\), so
+
+\begin{equation*}
+\sigma_{-i/2}(a_r)=b_r,\qquad
+ \Lambda_\varphi(xa_r^*)=Jb_rJ\Lambda_\varphi(x).
+\tag{HS.18}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}166-\allowbreak{}183}
+\unituses{\ref{oa:modular-strip-translates-have-exact-endpoint-covariance}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}centralizers-\allowbreak{}and-\allowbreak{}perturbations\#\allowbreak{}3}, \ref{oa:analytic-kernel-integral-entry-navigation}, \ref{oa:closed-strip-uniqueness-and-maximum-navigation}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. F is the given bounded lower half-strip extension of sigma\_t(a), with endpoint b.\end{standing}
+\begin{lemma}[The endpoint gives right multiplication on the entire finite left ideal]\label{oa:halfstrip-endpoint-acts-on-every-finite-gns-vector}
+Conversely, suppose \(\sigma_t(a)\) has a bounded \(M\)-valued extension \(F\) to the closed lower half-strip, with \(b=F(-i/2)\). Then
+
+\begin{equation*}
+xa^*\in\mathfrak n_\varphi,\qquad
+ \Lambda_\varphi(xa^*)=JbJ\Lambda_\varphi(x)
+ \quad(x\in\mathfrak n_\varphi).
+\tag{HS.15}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Let
+
+\begin{equation*}
+a_r=\sqrt{r/\pi}\int_{\mathbb R}e^{-rt^2}\sigma_t(a)\,dt,\qquad
+ b_r=\sqrt{r/\pi}\int_{\mathbb R}e^{-rt^2}\sigma_t(b)\,dt.
+\tag{HS.17}
+\end{equation*}
+
+CZ-02/CX-03 show that \(a_r\) is entire and that \(a_r\to a\), \(b_r\to b\) sigma-strongly*, with uniform norm bounds. The given strip necessarily satisfies
+\(F(t-i/2)=\sigma_t(b)\): translate the strip and compare its real boundary by uniqueness.
+
+The convolution \(\int g_r(t)F(t+z)\,dt\) is bounded and sigma-weakly continuous on the strip and holomorphic inside, by scalar integration and Cauchy bounds. On its real edge it is \(\sigma_z(a_r)\). Boundary uniqueness therefore identifies it with the entire continuation of \(a_r\) on that strip. Its endpoint is \(b_r\), so
+
+\begin{equation*}
+\sigma_{-i/2}(a_r)=b_r,\qquad
+ \Lambda_\varphi(xa_r^*)=Jb_rJ\Lambda_\varphi(x).
+\tag{HS.18}
+\end{equation*}
+
+The second equality is CX-03's full entire right multiplier formula. For fixed \(x\in\mathfrak n_\varphi\), its left algebra entries converge sigma-strongly to \(xa^*\), and its right vectors converge in Hilbert norm to \(JbJ\Lambda_\varphi(x)\). NW-12's closed GNS graph proves both membership and (HS.15). This avoids identifying a dense GNS subspace with the full finite ideal.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}148-\allowbreak{}154}
+\unituses{\ref{oa:gaussian-smoothing-preserves-the-prescribed-halfstrip-endpoint}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}cocycle-\allowbreak{}reconstruction\#\allowbreak{}4}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations\#\allowbreak{}14}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. F and its endpoint b are as in23.\end{standing}
+\begin{lemma}[The endpoint norm gives domination on all positives including zero and infinite values]\label{oa:endpoint-norm-controls-conjugation-on-all-positive-elements}
+In particular
+
+\begin{equation*}
+\varphi(aya^*)\leq\|b\|^2\varphi(y),\qquad y\in M_+.
+\tag{HS.16}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+At scalar zero the right side is interpreted as the zero weight; the zero endpoint forces \(a=0\) by (HS.2) and injectivity of \(\Delta^{1/2}\).
+
+\textbf{Proof of the full domain, without assuming an entire \(a\).} Let
+
+\begin{equation*}
+a_r=\sqrt{r/\pi}\int_{\mathbb R}e^{-rt^2}\sigma_t(a)\,dt,\qquad
+ b_r=\sqrt{r/\pi}\int_{\mathbb R}e^{-rt^2}\sigma_t(b)\,dt.
+\tag{HS.17}
+\end{equation*}
+
+CZ-02/CX-03 show that \(a_r\) is entire and that \(a_r\to a\), \(b_r\to b\) sigma-strongly*, with uniform norm bounds. The given strip necessarily satisfies
+\(F(t-i/2)=\sigma_t(b)\): translate the strip and compare its real boundary by uniqueness.
+
+The convolution \(\int g_r(t)F(t+z)\,dt\) is bounded and sigma-weakly continuous on the strip and holomorphic inside, by scalar integration and Cauchy bounds. On its real edge it is \(\sigma_z(a_r)\). Boundary uniqueness therefore identifies it with the entire continuation of \(a_r\) on that strip. Its endpoint is \(b_r\), so
+
+\begin{equation*}
+\sigma_{-i/2}(a_r)=b_r,\qquad
+ \Lambda_\varphi(xa_r^*)=Jb_rJ\Lambda_\varphi(x).
+\tag{HS.18}
+\end{equation*}
+
+The second equality is CX-03's full entire right multiplier formula. For fixed \(x\in\mathfrak n_\varphi\), its left algebra entries converge sigma-strongly to \(xa^*\), and its right vectors converge in Hilbert norm to \(JbJ\Lambda_\varphi(x)\). NW-12's closed GNS graph proves both membership and (HS.15). This avoids identifying a dense GNS subspace with the full finite ideal.
+
+If \(\varphi(y)<\infty\), apply (HS.15) to \(y^{1/2}\) and take squared norms. This proves (HS.16). If \(\varphi(y)=\infty\) and \(\|b\|>0\), the inequality is automatic; the zero case was already settled.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}157-\allowbreak{}164}
+\unituses{\ref{oa:halfstrip-endpoint-acts-on-every-finite-gns-vector}, \ref{oa:closed-strip-values-force-the-full-power-domain-relation}, \ref{oa:spectral-powers-and-ranges-container}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. a belongs to M and C>0.\end{standing}
+\begin{lemma}[Positive scalar conjugation bounds are exactly the endpoint norm bounds]\label{oa:positive-scalar-halfstrip-contraction-criterion}
+HS-02 and HS-03 prove precisely the equivalence in VIII.3.18(i), together with the full domain and identity in part (ii). More generally, for any \(C>0\),
+
+\begin{equation*}
+\varphi(aya^*)\leq C\varphi(y)\ (y\geq0)
+ \quad\Longleftrightarrow\quad
+ F\text{ exists and }\|F(-i/2)\|\leq\sqrt C.
+\tag{HS.19}
+\end{equation*}
+
+Apply the contraction result to \(a/\sqrt C\); no scaling of the reference weight or cocycle normalization is needed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}189-\allowbreak{}198}
+\unituses{\ref{oa:dominated-conjugation-has-a-contractive-lower-endpoint}, \ref{oa:endpoint-norm-controls-conjugation-on-all-positive-elements}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. F,a,b are as in23.\end{standing}
+\begin{lemma}[Reflection and adjoint exchange the two lower-strip endpoints]\label{oa:reflected-adjoint-halfstrip-exchanges-its-two-endpoints}
+Let \(F,a,b\) be as in HS-03. Reflect and take the adjoint:
+
+\begin{equation*}
+G(z)=F(\bar z-i/2)^*,\qquad -1/2\leq\operatorname{Im}z\leq0.
+\tag{HS.20}
+\end{equation*}
+
+This is again bounded, sigma-weakly continuous and interior holomorphic. It has real edge \(\sigma_t(b^*)\) and lower edge \(\sigma_t(a^*)\). Applying HS-03 to \(b^*\) gives
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}202-\allowbreak{}209}
+\unituses{\ref{oa:modular-strip-translates-have-exact-endpoint-covariance}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. F,a,b are as in23.\end{standing}
+\begin{lemma}[The reflected strip gives right multiplication by the original endpoint]\label{oa:reflected-endpoint-gives-full-right-multiplication-by-b}
+This is again bounded, sigma-weakly continuous and interior holomorphic. It has real edge \(\sigma_t(b^*)\) and lower edge \(\sigma_t(a^*)\). Applying HS-03 to \(b^*\) gives
+
+\begin{equation*}
+xb\in\mathfrak n_\varphi,\qquad
+ \Lambda_\varphi(xb)=Ja^*J\Lambda_\varphi(x)
+ \quad(x\in\mathfrak n_\varphi).
+\tag{HS.21}
+\end{equation*}
+
+No contractive bound on this reflected endpoint is required.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}209-\allowbreak{}218}
+\unituses{\ref{oa:reflected-adjoint-halfstrip-exchanges-its-two-endpoints}, \ref{oa:halfstrip-endpoint-acts-on-every-finite-gns-vector}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. F,a,b are as in23 and c=aa* is fixed by the modular group.\end{standing}
+\begin{lemma}[A centralizer square gives the endpoint identity on finite positive elements]\label{oa:centralizer-endpoint-identity-on-finite-positive-elements}
+Suppose in addition \(c=aa^*\in M_\varphi\). Then \(c\) is a two-sided multiplier of \(\mathfrak m_\varphi\) and is cyclic there, by CZ-05. For \(x\in\mathfrak n_\varphi\), (HS.21) and the fixed-element right multiplier formula yield
+
+\begin{equation*}
+\begin{aligned}
+ \varphi(b^*x^*xb)
+ &=\|Ja^*J\Lambda_\varphi(x)\|^2\\
+ &=\langle Jaa^*J\Lambda_\varphi(x),\Lambda_\varphi(x)\rangle\\
+ &=\langle\Lambda_\varphi(xc),\Lambda_\varphi(x)\rangle
+ =\varphi(x^*xc)=\varphi(cx^*x).
+ \end{aligned}
+\tag{HS.22}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Every value is on a finite linear domain. In particular \(xc\in\mathfrak n_\varphi\), and \(b^*x^*xb\) has finite weight by (HS.21). Polarization, or the finite positive spanning property of WG, proves
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}220-\allowbreak{}231}
+\unituses{\ref{oa:reflected-endpoint-gives-full-right-multiplication-by-b}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}centralizers-\allowbreak{}and-\allowbreak{}perturbations\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}cocycle-\allowbreak{}reconstruction\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. F,a,b are as in23 and c=aa* is in the phi-centralizer.\end{standing}
+\begin{lemma}[Polarization extends the centralizer endpoint identity to the finite linear ideal]\label{oa:centralizer-endpoint-identity-on-the-exact-finite-linear-domain}
+This is the exact finite-domain statement of VIII.3.18(iii). We have not assigned a complex weight value to an arbitrary element of \(M\), nor silently replaced \(\mathfrak m_\varphi\) by another weight's finite algebra.
+\end{lemma}
+\begin{proof}
+Every value is on a finite linear domain. In particular \(xc\in\mathfrak n_\varphi\), and \(b^*x^*xb\) has finite weight by (HS.21). Polarization, or the finite positive spanning property of WG, proves
+
+\begin{equation*}
+b^*yb\in\mathfrak m_\varphi,\qquad
+ \varphi(cy)=\varphi(b^*yb)\quad(y\in\mathfrak m_\varphi).
+\tag{HS.23}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}233-\allowbreak{}241}
+\unituses{\ref{oa:centralizer-endpoint-identity-on-finite-positive-elements}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed. A bounded half-strip extension exists, with endpoint b, and R is right multiplication by a* on the GNS range.\end{standing}
+\begin{corollary}[The endpoint norm equals the exact norm of right GNS multiplication]\label{oa:halfstrip-endpoint-norm-equals-the-right-gns-operator-norm}
+\begin{equation*}
+R\Lambda_\varphi(x)=\Lambda_\varphi(xa^*),\qquad
+ \|R\|\leq1,\qquad R\in M'.
+\tag{HS.11}
+\end{equation*}
+
+Indeed apply (HS.10) to \(x^*x\). The resulting estimate makes this rule well defined and contractive on the dense GNS range. Left multiplication commutes with it on that range, hence \(R\) belongs to the represented commutant.
+
+Conversely, suppose \(\sigma_t(a)\) has a bounded \(M\)-valued extension \(F\) to the closed lower half-strip, with \(b=F(-i/2)\). Then
+
+\begin{equation*}
+xa^*\in\mathfrak n_\varphi,\qquad
+ \Lambda_\varphi(xa^*)=JbJ\Lambda_\varphi(x)
+ \quad(x\in\mathfrak n_\varphi).
+\tag{HS.15}
+\end{equation*}
+
+\textbf{Problem 3. Reconstruct the endpoint norm from the closed GNS map.} Under (HS.10), why is the endpoint in HS-02 fixed uniquely, and why does a proof on the finite-star space need a graph-core argument?
+\end{corollary}
+\begin{proof}
+\textbf{Solution.} The dense GNS rule (HS.11) has exactly one bounded extension \(R\). Therefore \(b=JRJ\) is fixed. HS-01 then gives a unique strip, and its endpoint is this \(b\). In (HS.12) the vector \(\Lambda(x)\) is initially in the finite-star core. Passing to arbitrary \(\xi\in D(S)\) requires simultaneous convergence of \(\Lambda(x_j)\) and \(S\Lambda(x_j)\); Hilbert-norm density alone does not supply the latter. WH-10's graph core and closedness of \(S\) do supply it. HS-03 independently passes from entire Gaussian factors to every \(x\in\mathfrak n_\varphi\) by the closed GNS graph, so no finite-star restriction survives in the final formula.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}113-\allowbreak{}118; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}148-\allowbreak{}154; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}399-\allowbreak{}401}
+\unituses{\ref{oa:conjugation-domination-defines-the-full-right-gns-contraction}, \ref{oa:dominated-conjugation-has-a-contractive-lower-endpoint}, \ref{oa:halfstrip-endpoint-acts-on-every-finite-gns-vector}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
+\begin{unit}[Conjugation domination and the whole Tomita graph]\label{oa:halfstrip-section-2}
+\par\noindent\textbf{A conjugation inequality produces the endpoint}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}93-\allowbreak{}93}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
+\begin{unit}[The whole finite-left-ideal endpoint formula]\label{oa:halfstrip-section-3}
+\par\noindent\textbf{A strip endpoint acts on the whole finite left ideal}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146}\end{unitnotes}
+\begin{standing}The finite matrix algebra M2(C) carries phi(x)=Tr(diag(1,4)x), with a=2E12.\end{standing}
+\begin{exercise}[A contractive right GNS multiplier can have algebra norm two]\label{oa:right-gns-contraction-with-larger-algebra-norm}
+\textbf{Problem 1. A right multiplier can be contractive without the algebra element being a contraction.} For the weight with density \(h=\operatorname{diag}(1,4)\), choose \(a=2E_{12}\). Verify (HS.10), and compute its endpoint and right GNS operator.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The orbit is \(4^{-it}a\), and
+\(\sigma_{-i/2}(a)=4^{-1/2}a=E_{12}\). Its norm is one, although \(\|a\|=2\). Directly \(a^*ha=4E_{22}\leq h\), so
+\(\varphi(axa^*)=\operatorname{Tr}(a^*ha\,x)\leq\varphi(x)\).
+On Hilbert--Schmidt matrices the GNS map is \(\Lambda(x)=xh^{1/2}\), \(J\xi=\xi^*\), and \(J E_{12}J\) is right multiplication by \(E_{21}\). Accordingly
+
+\begin{equation*}
+\Lambda(xa^*)=xh^{1/2}E_{21}
+ =J E_{12}J\Lambda(x),
+\tag{HS.36}
+\end{equation*}
+
+as (HS.15) requires. The endpoint, not the real-time operator norm of \(a\), controls right multiplication.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}371-\allowbreak{}371}
+\unituses{\ref{oa:spectral-powers-and-ranges-container}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}6}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
+\begin{exercise}[The GNS endpoint is unique and the Tomita extension uses graph convergence]\label{oa:closed-gns-graph-and-tomita-graph-core-have-exact-roles}
+Under (HS.10), why is the endpoint in HS-02 fixed uniquely, and why does a proof on the finite-star space need a graph-core argument?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The dense GNS rule (HS.11) has exactly one bounded extension \(R\). Therefore \(b=JRJ\) is fixed. HS-01 then gives a unique strip, and its endpoint is this \(b\). In (HS.12) the vector \(\Lambda(x)\) is initially in the finite-star core. Passing to arbitrary \(\xi\in D(S)\) requires simultaneous convergence of \(\Lambda(x_j)\) and \(S\Lambda(x_j)\); Hilbert-norm density alone does not supply the latter. WH-10's graph core and closedness of \(S\) do supply it. HS-03 independently passes from entire Gaussian factors to every \(x\in\mathfrak n_\varphi\) by the closed GNS graph, so no finite-star restriction survives in the final formula.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}399-\allowbreak{}399}
+\unituses{\ref{oa:halfstrip-endpoint-norm-equals-the-right-gns-operator-norm}, \ref{oa:finite-star-tomita-identity-extends-in-graph-norm}, \ref{oa:closed-power-intertwining-and-bounded-strip-are-equivalent}, \ref{oa:halfstrip-endpoint-acts-on-every-finite-gns-vector}}\end{unitnotes}
+
+\section{Explicit modular groups}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. h is positive injective trace class, phi(x)=Tr(hx), and sigma\_t(x)=h\textasciicircum{}(it)x h\textasciicircum{}(-it). Its spectral diagonalization is the one specified at469.\end{standing}
+\begin{theorem}[The modular group of a trace-class density is conjugation by its imaginary powers]\label{oa:trace-density-modular-group-strip-proof}
+(A trace-class density on \(B(H)\)). Let \((e_k)_{k\ge0}\) be an orthonormal basis of \(H\), \(\lambda_k>0\) with \(\sum_k\lambda_k<\infty\), and \(h=\sum_k\lambda_ke_{kk}\), where \(e_{jk}\xi=\langle\xi,e_k\rangle e_j\). Every positive injective trace-class operator has this form (spectral theorem for compact self-adjoint operators). Put \(\varphi(x)=\sum_k\lambda_k\langle xe_k,e_k\rangle=\operatorname{Tr}(hx)\). It is a faithful normal positive functional: \(\varphi(x^*x)=\sum_k\lambda_k\|xe_k\|^2\), and monotone convergence gives normality. We show \(\sigma^\varphi_t(x)=h^{it}xh^{-it}\).
+\end{theorem}
+\begin{proof}
+Write \(x_{kj}=\langle xe_j,e_k\rangle\), and let \(\sigma_t(x)=h^{it}xh^{-it}\); then \(\varphi\circ\sigma_t=\varphi\). Expanding in the basis,
+\[
+\varphi(\sigma_t(x)y)=\sum_{j,k}\lambda_k\Bigl(\frac{\lambda_k}{\lambda_j}\Bigr)^{it}x_{kj}y_{jk},\qquad
+\varphi(y\sigma_t(x))=\sum_{j,k}\lambda_j\Bigl(\frac{\lambda_k}{\lambda_j}\Bigr)^{it}x_{kj}y_{jk}.
+\]
+Define \(F(z)=\sum_{j,k}\lambda_k(\lambda_k/\lambda_j)^{iz}x_{kj}y_{jk}\). For \(z=s+iu\) with \(0\le u\le1\), each term has modulus \(\lambda_k^{1-u}\lambda_j^u|x_{kj}||y_{jk}|\le(\lambda_k+\lambda_j)(|x_{kj}|^2+|y_{jk}|^2)/2\). Since \(\sum_j|x_{kj}|^2=\|x^*e_k\|^2\) and \(\sum_k|x_{kj}|^2=\|xe_j\|^2\), and similarly for \(y\), the sum of these bounds is at most \((\|x\|^2+\|y\|^2)\operatorname{Tr}h\). So the series converges uniformly on \(\mathbb S(1)\), and \(F\) is bounded, continuous, and holomorphic inside. At \(z=t\) it gives \(\varphi(\sigma_t(x)y)\); at \(z=t+i\) the factor \((\lambda_k/\lambda_j)^{-1}\) turns \(\lambda_k\) into \(\lambda_j\), giving \(\varphi(y\sigma_t(x))\). So \(\sigma\) satisfies the modular condition, and the KMS characterization of the modular group (Section 1) gives \(\sigma^\varphi=\sigma\). No normalization of \(\operatorname{Tr}h\) is needed, since that characterization holds for every faithful normal semifinite weight. If the ratios \(\lambda_k/\lambda_{k+1}\) are unbounded, choose a sparse set \(Q\) of indices along which \(r_k=\lambda_k/\lambda_{k+1}\to\infty\) and put \(x=\sum_{k\in Q}e_{k,k+1}\). Then \(\sigma_t(x)=\sum_{k\in Q}r_k^{it}e_{k,k+1}\), and at \(t=\pi/\log r_k\) the norm \(\|\sigma_t(x)-x\|\) is \(2\). So this modular orbit is not norm continuous.
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}469-\allowbreak{}476}
+\unituses{\ref{oa:faithful-normal-trace-density-functional}, \ref{oa:bounded-functional-strip-uniqueness}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}kms-\allowbreak{}characterization\#\allowbreak{}4}, \ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. The trace-density setting of95 holds and a subsequence of neighboring eigenvalue ratios tends to infinity.\end{standing}
+\begin{example}[Unbounded neighboring density ratios give a modular orbit with a norm jump of two]\label{oa:trace-density-modular-orbit-norm-obstruction}
+Define \(F(z)=\sum_{j,k}\lambda_k(\lambda_k/\lambda_j)^{iz}x_{kj}y_{jk}\). For \(z=s+iu\) with \(0\le u\le1\), each term has modulus \(\lambda_k^{1-u}\lambda_j^u|x_{kj}||y_{jk}|\le(\lambda_k+\lambda_j)(|x_{kj}|^2+|y_{jk}|^2)/2\). Since \(\sum_j|x_{kj}|^2=\|x^*e_k\|^2\) and \(\sum_k|x_{kj}|^2=\|xe_j\|^2\), and similarly for \(y\), the sum of these bounds is at most \((\|x\|^2+\|y\|^2)\operatorname{Tr}h\). So the series converges uniformly on \(\mathbb S(1)\), and \(F\) is bounded, continuous, and holomorphic inside. At \(z=t\) it gives \(\varphi(\sigma_t(x)y)\); at \(z=t+i\) the factor \((\lambda_k/\lambda_j)^{-1}\) turns \(\lambda_k\) into \(\lambda_j\), giving \(\varphi(y\sigma_t(x))\). So \(\sigma\) satisfies the modular condition, and the KMS characterization of the modular group (Section 1) gives \(\sigma^\varphi=\sigma\). No normalization of \(\operatorname{Tr}h\) is needed, since that characterization holds for every faithful normal semifinite weight. If the ratios \(\lambda_k/\lambda_{k+1}\) are unbounded, choose a sparse set \(Q\) of indices along which \(r_k=\lambda_k/\lambda_{k+1}\to\infty\) and put \(x=\sum_{k\in Q}e_{k,k+1}\). Then \(\sigma_t(x)=\sum_{k\in Q}r_k^{it}e_{k,k+1}\), and at \(t=\pi/\log r_k\) the norm \(\|\sigma_t(x)-x\|\) is \(2\). So this modular orbit is not norm continuous.
+\end{example}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}476-\allowbreak{}476}
+\unituses{\ref{oa:trace-density-modular-group-strip-proof}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain.\end{standing}
+\begin{unit}[Trace-class density: faithfulness, modular action and norm-discontinuous orbits]\label{oa:trace-density-modular-example-navigation}
+(A trace-class density on \(B(H)\)). Let \((e_k)_{k\ge0}\) be an orthonormal basis of \(H\), \(\lambda_k>0\) with \(\sum_k\lambda_k<\infty\), and \(h=\sum_k\lambda_ke_{kk}\), where \(e_{jk}\xi=\langle\xi,e_k\rangle e_j\). Every positive injective trace-class operator has this form (spectral theorem for compact self-adjoint operators). Put \(\varphi(x)=\sum_k\lambda_k\langle xe_k,e_k\rangle=\operatorname{Tr}(hx)\). It is a faithful normal positive functional: \(\varphi(x^*x)=\sum_k\lambda_k\|xe_k\|^2\), and monotone convergence gives normality. We show \(\sigma^\varphi_t(x)=h^{it}xh^{-it}\).
+
+Write \(x_{kj}=\langle xe_j,e_k\rangle\), and let \(\sigma_t(x)=h^{it}xh^{-it}\); then \(\varphi\circ\sigma_t=\varphi\). Expanding in the basis,
+\[
+\varphi(\sigma_t(x)y)=\sum_{j,k}\lambda_k\Bigl(\frac{\lambda_k}{\lambda_j}\Bigr)^{it}x_{kj}y_{jk},\qquad
+\varphi(y\sigma_t(x))=\sum_{j,k}\lambda_j\Bigl(\frac{\lambda_k}{\lambda_j}\Bigr)^{it}x_{kj}y_{jk}.
+\]
+Define \(F(z)=\sum_{j,k}\lambda_k(\lambda_k/\lambda_j)^{iz}x_{kj}y_{jk}\). For \(z=s+iu\) with \(0\le u\le1\), each term has modulus \(\lambda_k^{1-u}\lambda_j^u|x_{kj}||y_{jk}|\le(\lambda_k+\lambda_j)(|x_{kj}|^2+|y_{jk}|^2)/2\). Since \(\sum_j|x_{kj}|^2=\|x^*e_k\|^2\) and \(\sum_k|x_{kj}|^2=\|xe_j\|^2\), and similarly for \(y\), the sum of these bounds is at most \((\|x\|^2+\|y\|^2)\operatorname{Tr}h\). So the series converges uniformly on \(\mathbb S(1)\), and \(F\) is bounded, continuous, and holomorphic inside. At \(z=t\) it gives \(\varphi(\sigma_t(x)y)\); at \(z=t+i\) the factor \((\lambda_k/\lambda_j)^{-1}\) turns \(\lambda_k\) into \(\lambda_j\), giving \(\varphi(y\sigma_t(x))\). So \(\sigma\) satisfies the modular condition, and the KMS characterization of the modular group (Section 1) gives \(\sigma^\varphi=\sigma\). No normalization of \(\operatorname{Tr}h\) is needed, since that characterization holds for every faithful normal semifinite weight. If the ratios \(\lambda_k/\lambda_{k+1}\) are unbounded, choose a sparse set \(Q\) of indices along which \(r_k=\lambda_k/\lambda_{k+1}\to\infty\) and put \(x=\sum_{k\in Q}e_{k,k+1}\). Then \(\sigma_t(x)=\sum_{k\in Q}r_k^{it}e_{k,k+1}\), and at \(t=\pi/\log r_k\) the norm \(\|\sigma_t(x)-x\|\) is \(2\). So this modular orbit is not norm continuous.
+\end{unit}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}469-\allowbreak{}476}\end{unitnotes}
+
+\section{Modular displacement from commutators}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded. phi is faithful. Component33 proves the full-support GNS/Tomita transport used in the later modular statements.\end{standing}
+\begin{lemma}[Faithfulness identifies the full-support GNS and Tomita graph]\label{oa:faithful-cone-vector-transports-the-exact-gns-tomita-graph}
+Let \(\phi\in M_*^+\) be faithful and \(\xi=\xi_\phi\). SE-11's support formula makes \(\xi\) cyclic and separating; SE-06 identifies its full-support corner with the faithful finite GNS form, and SE-05 identifies the given \(J\) with this vector's modular conjugation, including the closed Tomita graph. Hence the Tomita operator from \(M\xi\) has modular operator \(\Delta_\phi\), with \(\Delta_\phi\xi=\xi\). For all \(x\in M\), \(t\in\mathbb R\),
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}179-\allowbreak{}179}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone\#\allowbreak{}4}, \ref{oa:exact-graph-recognition-of-modular-conjugation}, \ref{oa:positive-vector-supported-gns-standard-form-identification}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded. phi is faithful. Component33 proves the full-support GNS/Tomita transport used in the later modular statements.\end{standing}
+\begin{lemma}[The modular square-root difference equals the vector commutator]\label{oa:tomita-square-root-domain-realizes-the-vector-commutator}
+
+\end{lemma}
+\begin{proof}
+On the exact Tomita domain \(M\xi\),
+\(S_\phi x\xi=x^*\xi=J\Delta_\phi^{1/2}x\xi\).
+Because \(J\xi=\xi\), this implies
+
+\begin{equation*}
+\Delta_\phi^{1/2}x\xi=Jx^*\xi=\xi x,
+ \qquad (1-\Delta_\phi^{1/2})x\xi=[x,\xi].
+\tag{NC.16}
+\end{equation*}
+
+The vector \(x\xi\) therefore lies in the required square-root domain; no formal manipulation of unbounded powers is needed. For \(s\in\mathbb R\),
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}189-\allowbreak{}199}
+\unituses{\ref{oa:faithful-cone-vector-transports-the-exact-gns-tomita-graph}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded. phi is faithful. Component33 proves the full-support GNS/Tomita transport used in the later modular statements. x belongs to M and t is real.\end{standing}
+\begin{theorem}[Modular-time displacement from one vector commutator]\label{oa:modular-time-displacement-controlled-by-one-vector-commutator}
+Let \(\phi\in M_*^+\) be faithful and \(\xi=\xi_\phi\). SE-11's support formula makes \(\xi\) cyclic and separating; SE-06 identifies its full-support corner with the faithful finite GNS form, and SE-05 identifies the given \(J\) with this vector's modular conjugation, including the closed Tomita graph. Hence the Tomita operator from \(M\xi\) has modular operator \(\Delta_\phi\), with \(\Delta_\phi\xi=\xi\). For all \(x\in M\), \(t\in\mathbb R\),
+
+\begin{equation*}
+\|(\Delta_\phi^{it}-1)x\xi\|
+ \le 4(1+|t|)\|[x,\xi]\|.
+\tag{NC.15}
+\end{equation*}
+
+Thus the source's unspecified universal constant can be taken as \(4\).
+\end{theorem}
+\begin{proof}
+On the exact Tomita domain \(M\xi\),
+\(S_\phi x\xi=x^*\xi=J\Delta_\phi^{1/2}x\xi\).
+Because \(J\xi=\xi\), this implies
+
+\begin{equation*}
+\Delta_\phi^{1/2}x\xi=Jx^*\xi=\xi x,
+ \qquad (1-\Delta_\phi^{1/2})x\xi=[x,\xi].
+\tag{NC.16}
+\end{equation*}
+
+The vector \(x\xi\) therefore lies in the required square-root domain; no formal manipulation of unbounded powers is needed. For \(s\in\mathbb R\),
+
+\begin{equation*}
+|e^{its}-1|\le4(1+|t|)|e^{s/2}-1|.
+\tag{NC.17}
+\end{equation*}
+
+Indeed, if \(|s|\le2\), the denominator is at least \(|s|/4\), while the numerator is at most \(|t||s|\). If \(|s|>2\), the denominator is at least \(1-e^{-1}>1/2\), while the numerator is at most \(2\). The case \(s=0\) is immediate. The spectrum of \(\Delta_\phi\) is contained in \([0,\infty)\) and has no kernel. Apply (NC.17) with \(s=\log\lambda\) under its spectral measure at \(x\xi\), use (NC.16), and take square roots to obtain (NC.15).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}179-\allowbreak{}187}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); IX.1.24}
+\unituses{\ref{oa:tomita-square-root-domain-realizes-the-vector-commutator}, \ref{oa:scalar-phase-displacement-is-controlled-by-the-half-exponential}, \ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:positive-operator-complex-powers}}\end{unitnotes}
+
+\section{Modular fixed subspaces}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[Invariant automorphisms commute with the closed modular objects]\label{oa:invariant-automorphisms-commute-with-the-closed-modular-objects}
+There is also exact modular compatibility, beyond this \(L^2\) limit. The initial Tomita map sends \(x\Omega\) to \(x^*\Omega\). Each \(U_g\) preserves that core and commutes with its involution. Graph closure, adjoints and uniqueness of polar decomposition give
+
+\[
+ U_gS_\varphi=S_\varphi U_g,\qquad
+ U_gJ_\varphi=J_\varphi U_g,\qquad
+ U_g\Delta_\varphi=\Delta_\varphi U_g
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}389-\allowbreak{}395}
+\unituses{\ref{oa:the-invariant-state-gives-a-strongly-continuous-gns-unitary-action}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}ancillary-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}transport\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[The invariant vector projection reduces modular spectral data]\label{oa:the-invariant-vector-projection-reduces-modular-spectral-data}
+with equality of domains, as in ANC-06. Every spectral projection of \(\Delta_\varphi\) commutes with every \(U_g\); it and its complement therefore preserve the fixed-vector space. Consequently \(e_N\) commutes with that spectral measure and with \(J_\varphi\), and
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}397-\allowbreak{}397}
+\unituses{\ref{oa:invariant-gns-vectors-are-exactly-the-fixed-algebra-gns-subspace}, \ref{oa:invariant-automorphisms-commute-with-the-closed-modular-objects}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[The fixed projection preserves every maximal complex modular power domain]\label{oa:the-fixed-projection-preserves-every-maximal-complex-modular-power-domain}
+\begin{equation*}
+e_ND(\Delta_\varphi^z)\subset D(\Delta_\varphi^z),\qquad
+ \Delta_\varphi^z e_N\xi=e_N\Delta_\varphi^z\xi
+ \quad(\xi\in D(\Delta_\varphi^z),\ z\in\mathbb C).
+\tag{AMH.21}
+\end{equation*}
+
+For clarity, this is spectral reduction: the domain is the set of vectors with finite integral of \(\lambda^{2\operatorname{Re}z}\) against their spectral measure. Orthogonal projection to a reducing subspace decreases that integral. No boundedness of \(\Delta_\varphi\) or of its powers is assumed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}399-\allowbreak{}405}
+\unituses{\ref{oa:the-invariant-vector-projection-reduces-modular-spectral-data}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}ancillary-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}transport\#\allowbreak{}6}}\end{unitnotes}
+
+\section{Modular generator finite pairings}
+\begin{standing}phi is a faithful normal semifinite weight on an arbitrary M, acting in its faithful normal GNS representation. S=J Delta\textasciicircum{}(1/2), F=S*=J Delta\textasciicircum{}(-1/2), and inner products are linear in the first variable. Every finite-ideal product denotes its complex linear product span.\end{standing}
+\begin{lemma}[The maximal Tomita algebra has the exact signed power and involution identities]\label{oa:maximal-tomita-algebra-has-the-exact-signed-involution-products}
+\par\noindent\textbf{The Tomita test algebra is a power core}\par 
+
+For a faithful normal semifinite weight \(\varphi\), work on its faithful normal GNS space, suppress the representation, and put
+
+\begin{equation*}
+S=J\Delta^{1/2},\quad F=S^*=J\Delta^{-1/2},\quad
+ \mathcal A=\Lambda_\varphi(\mathfrak n_\varphi\cap\mathfrak n_\varphi^*).
+\tag{AG.16}
+\end{equation*}
+
+WH-09--11 identify this with the \textbf{full} weight Hilbert algebra. Let \(\mathcal A_0\) be MF-07's maximal Tomita algebra. Those results give
+
+\begin{equation*}
+S\mathcal A_0=F\mathcal A_0=\Delta^s\mathcal A_0=\mathcal A_0
+ \quad(s\in\mathbb R),\qquad
+ S^2=F^2=I,\quad SF=\Delta^{-1},\quad FS=\Delta
+ \text{ on }\mathcal A_0.
+\tag{AG.17}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For example \(F=S\Delta^{-1}\) on this common power domain, so its invariance follows from MF-07. The products and signs follow directly from \(J\Delta^sJ=\Delta^{-s}\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}175-\allowbreak{}195}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}11}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}12}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}7}, \ref{oa:spectral-powers-and-ranges-container}}\end{unitnotes}
+\begin{standing}phi is a faithful normal semifinite weight on an arbitrary M, acting in its faithful normal GNS representation. S=J Delta\textasciicircum{}(1/2), F=S*=J Delta\textasciicircum{}(-1/2), and inner products are linear in the first variable. Every finite-ideal product denotes its complex linear product span.\end{standing}
+\begin{lemma}[Gaussian spectral cutoffs make the Tomita algebra a graph core for every real power]\label{oa:gaussian-spectral-cutoffs-make-the-tomita-algebra-a-power-core}
+We recall the precise graph-core fact needed below. For \(r>0\) set \(G_r=\exp[-(\log\Delta)^2/(4r)]\). For every real \(s\), both \(G_r\) and \(\Delta^sG_r\) are bounded; scalar spectral dominated convergence gives
+
+\begin{equation*}
+G_r\xi\to\xi,\qquad \Delta^sG_r\xi\to\Delta^s\xi
+ \quad(\xi\in D(\Delta^s)).
+\tag{AG.18}
+\end{equation*}
+
+MF-08 places \(G_r\eta\) in \(\mathcal A_0\) for \(\eta\in\mathcal A\). For fixed \(r\), approximate \(\xi\) in Hilbert norm by such \(\eta\)'s. The two bounded operators then approximate \(G_r\xi\) and \(\Delta^sG_r\xi\) simultaneously. Choosing these approximations after (AG.18) proves that \(\mathcal A_0\) is a graph core for \(\Delta^s\), in particular for \(\Delta\). This is MF-09's actual power-core statement; ordinary Hilbert-space density would not suffice.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}197-\allowbreak{}205}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}8}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}9}, \ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:spectral-powers-and-ranges-container}}\end{unitnotes}
+\begin{standing}phi is a faithful normal semifinite weight on an arbitrary M, acting in its faithful normal GNS representation. S=J Delta\textasciicircum{}(1/2), F=S*=J Delta\textasciicircum{}(-1/2), and inner products are linear in the first variable. Every finite-ideal product denotes its complex linear product span. F\_a is the bounded lower unit strip with real edge sigma\_t(a) and endpointb.\end{standing}
+\begin{lemma}[The two half-strips give both finite-ideal inclusions of the single-weight criterion]\label{oa:single-weight-unit-strip-gives-both-finite-ideal-inclusions}
+Let \(F_a\) be the lower strip of height one, with endpoint \(b\), and let \(c=F_a(-i/2)\). HS-03 applied to its first half gives
+
+\begin{equation*}
+ya^*\in\mathfrak n_\varphi,\qquad
+ \Lambda(ya^*)=JcJ\Lambda(y)\quad(y\in\mathfrak n_\varphi).
+\tag{AG.20}
+\end{equation*}
+
+The reflected strip \(z\mapsto F_a(\bar z-i)^*\) has real edge \(\sigma_t(b^*)\) and midpoint \(c^*\). HS-03 applied to its first half gives
+
+\begin{equation*}
+xb\in\mathfrak n_\varphi,\qquad
+ \Lambda(xb)=Jc^*J\Lambda(x)=(JcJ)^*\Lambda(x).
+\tag{AG.21}
+\end{equation*}
+
+These prove both domain inclusions in (AG.19). For \(x,y\in\mathfrak n_\varphi\), both products in the following expression belong to \(\mathfrak m_\varphi\), and
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}220-\allowbreak{}236}
+\unituses{\ref{oa:halfstrip-endpoint-acts-on-every-finite-gns-vector}, \ref{oa:reflected-adjoint-halfstrip-exchanges-its-two-endpoints}}\end{unitnotes}
+\begin{standing}phi is a faithful normal semifinite weight on an arbitrary M, acting in its faithful normal GNS representation. S=J Delta\textasciicircum{}(1/2), F=S*=J Delta\textasciicircum{}(-1/2), and inner products are linear in the first variable. Every finite-ideal product denotes its complex linear product span. The strip data of28 are fixed.\end{standing}
+\begin{lemma}[The endpoint right actions give the finite pairing identity]\label{oa:single-weight-strip-endpoint-has-the-finite-pairing-identity}
+These prove both domain inclusions in (AG.19). For \(x,y\in\mathfrak n_\varphi\), both products in the following expression belong to \(\mathfrak m_\varphi\), and
+
+\begin{equation*}
+\varphi(ay^*x)
+ =\langle\Lambda(x),\Lambda(ya^*)\rangle
+ =\langle\Lambda(xb),\Lambda(y)\rangle
+ =\varphi(y^*xb).
+\tag{AG.22}
+\end{equation*}
+
+Linearity gives the asserted equality on all of \(\mathfrak m_\varphi\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}236-\allowbreak{}246}
+\unituses{\ref{oa:single-weight-unit-strip-gives-both-finite-ideal-inclusions}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}phi is a faithful normal semifinite weight on an arbitrary M, acting in its faithful normal GNS representation. S=J Delta\textasciicircum{}(1/2), F=S*=J Delta\textasciicircum{}(-1/2), and inner products are linear in the first variable. Every finite-ideal product denotes its complex linear product span. a n\_phi* subset n\_phi*, n\_phi b subset n\_phi, and phi(a x)=phi(x b) for everyx in m\_phi.\end{standing}
+\begin{lemma}[Finite pair tests force the full closed Delta intertwining relation]\label{oa:finite-pair-tests-force-the-full-delta-intertwining-domain}
+Assume (AG.19). For \(\xi=\Lambda(x)\), \(\eta=\Lambda(y)\) in \(\mathcal A_0\), one has
+\(\Lambda(ya^*)=SaS\eta\) and \(\Lambda(xb)=Sb^*S\xi\).
+Every occurrence of \(S\) has its domain: \(ay^*\) lies in \(\mathfrak n_\varphi\) by the left ideal property, and its adjoint \(ya^*\) is there by the assumed first inclusion; the same argument applies to \(b^*x^*\) using the second inclusion. Thus the finite-pair equality reads
+
+\begin{equation*}
+\langle\xi,SaS\eta\rangle
+ =\langle Sb^*S\xi,\eta\rangle,
+ \quad\text{equivalently}\quad
+ \langle aS\eta,F\xi\rangle=\langle bF\eta,S\xi\rangle.
+\tag{AG.23}
+\end{equation*}
+
+The equivalence uses the adjoint identity for the conjugate-linear operator \(S\). Set \(\zeta_1=F\eta\), \(\zeta_2=S\xi\). By (AG.17) these range independently over \(\mathcal A_0\), and (AG.23) becomes
+
+\begin{equation*}
+\langle a\Delta^{-1}\zeta_1,\Delta\zeta_2\rangle
+ =\langle b\zeta_1,\zeta_2\rangle
+ \quad(\zeta_1,\zeta_2\in\mathcal A_0).
+\tag{AG.24}
+\end{equation*}
+
+Since \(\mathcal A_0\) is a core for the self-adjoint \(\Delta\), the adjoint-domain criterion proves
+\(a\Delta^{-1}\zeta_1\in D(\Delta)\) and \(\Delta a\Delta^{-1}\zeta_1=b\zeta_1\).
+Invariance under \(\Delta^{-1}\) gives \(\Delta a\zeta=b\Delta\zeta\) on \(\mathcal A_0\). Graph-core approximation and closedness of \(\Delta\) extend this to
+
+\begin{equation*}
+aD(\Delta)\subseteq D(\Delta),\qquad
+ \Delta a\xi=b\Delta\xi\quad(\xi\in D(\Delta)).
+\tag{AG.25}
+\end{equation*}
+
+HS-01 with \(D=\Delta\), \(s=1\) now supplies the unique bounded \(M\)-valued lower strip with endpoint \(b\). MF-06 identifies its real edge with \(\sigma_t^\varphi(a)\). This proves the converse. We have not assumed that right multiplication is initially a bounded GNS operator, that \(a\) is entire, or that tests on a merely dense vector space establish (AG.25). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}248-\allowbreak{}279}
+\unituses{\ref{oa:maximal-tomita-algebra-has-the-exact-signed-involution-products}, \ref{oa:gaussian-spectral-cutoffs-make-the-tomita-algebra-a-power-core}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:closed-power-intertwining-and-bounded-strip-are-equivalent}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}phi is a faithful normal semifinite weight on an arbitrary M, acting in its faithful normal GNS representation. S=J Delta\textasciicircum{}(1/2), F=S*=J Delta\textasciicircum{}(-1/2), and inner products are linear in the first variable. Every finite-ideal product denotes its complex linear product span.\end{standing}
+\begin{theorem}[The lower unit modular generator is characterized by exact finite-ideal pairings]\label{oa:single-weight-imaginary-generator-is-the-exact-finite-pair-test}
+For \(a,b\in M\), the pair \((a,b)\) belongs to \(\mathcal G(\sigma_{-i}^\varphi)\) if and only if
+
+\begin{equation*}
+a\mathfrak n_\varphi^*\subseteq\mathfrak n_\varphi^*,\qquad
+ \mathfrak n_\varphi b\subseteq\mathfrak n_\varphi,\qquad
+ \varphi(ax)=\varphi(xb)\quad(x\in\mathfrak m_\varphi).
+\tag{AG.19}
+\end{equation*}
+
+Here \(\mathfrak m_\varphi=\operatorname{span}\mathfrak n_\varphi^*\mathfrak n_\varphi\), and the last assertion uses its finite complex-linear extension, not extended positive values on arbitrary elements.
+\end{theorem}
+\begin{proof}
+\textbf{From the strip to the pairings.} Let \(F_a\) be the lower strip of height one, with endpoint \(b\), and let \(c=F_a(-i/2)\). HS-03 applied to its first half gives
+
+\begin{equation*}
+ya^*\in\mathfrak n_\varphi,\qquad
+ \Lambda(ya^*)=JcJ\Lambda(y)\quad(y\in\mathfrak n_\varphi).
+\tag{AG.20}
+\end{equation*}
+
+The reflected strip \(z\mapsto F_a(\bar z-i)^*\) has real edge \(\sigma_t(b^*)\) and midpoint \(c^*\). HS-03 applied to its first half gives
+
+\begin{equation*}
+xb\in\mathfrak n_\varphi,\qquad
+ \Lambda(xb)=Jc^*J\Lambda(x)=(JcJ)^*\Lambda(x).
+\tag{AG.21}
+\end{equation*}
+
+These prove both domain inclusions in (AG.19). For \(x,y\in\mathfrak n_\varphi\), both products in the following expression belong to \(\mathfrak m_\varphi\), and
+
+\begin{equation*}
+\varphi(ay^*x)
+ =\langle\Lambda(x),\Lambda(ya^*)\rangle
+ =\langle\Lambda(xb),\Lambda(y)\rangle
+ =\varphi(y^*xb).
+\tag{AG.22}
+\end{equation*}
+
+Linearity gives the asserted equality on all of \(\mathfrak m_\varphi\).
+
+\textbf{From the pairings to the full closed domain.} Assume (AG.19). For \(\xi=\Lambda(x)\), \(\eta=\Lambda(y)\) in \(\mathcal A_0\), one has
+\(\Lambda(ya^*)=SaS\eta\) and \(\Lambda(xb)=Sb^*S\xi\).
+Every occurrence of \(S\) has its domain: \(ay^*\) lies in \(\mathfrak n_\varphi\) by the left ideal property, and its adjoint \(ya^*\) is there by the assumed first inclusion; the same argument applies to \(b^*x^*\) using the second inclusion. Thus the finite-pair equality reads
+
+\begin{equation*}
+\langle\xi,SaS\eta\rangle
+ =\langle Sb^*S\xi,\eta\rangle,
+ \quad\text{equivalently}\quad
+ \langle aS\eta,F\xi\rangle=\langle bF\eta,S\xi\rangle.
+\tag{AG.23}
+\end{equation*}
+
+The equivalence uses the adjoint identity for the conjugate-linear operator \(S\). Set \(\zeta_1=F\eta\), \(\zeta_2=S\xi\). By (AG.17) these range independently over \(\mathcal A_0\), and (AG.23) becomes
+
+\begin{equation*}
+\langle a\Delta^{-1}\zeta_1,\Delta\zeta_2\rangle
+ =\langle b\zeta_1,\zeta_2\rangle
+ \quad(\zeta_1,\zeta_2\in\mathcal A_0).
+\tag{AG.24}
+\end{equation*}
+
+Since \(\mathcal A_0\) is a core for the self-adjoint \(\Delta\), the adjoint-domain criterion proves
+\(a\Delta^{-1}\zeta_1\in D(\Delta)\) and \(\Delta a\Delta^{-1}\zeta_1=b\zeta_1\).
+Invariance under \(\Delta^{-1}\) gives \(\Delta a\zeta=b\Delta\zeta\) on \(\mathcal A_0\). Graph-core approximation and closedness of \(\Delta\) extend this to
+
+\begin{equation*}
+aD(\Delta)\subseteq D(\Delta),\qquad
+ \Delta a\xi=b\Delta\xi\quad(\xi\in D(\Delta)).
+\tag{AG.25}
+\end{equation*}
+
+HS-01 with \(D=\Delta\), \(s=1\) now supplies the unique bounded \(M\)-valued lower strip with endpoint \(b\). MF-06 identifies its real edge with \(\sigma_t^\varphi(a)\). This proves the converse. We have not assumed that right multiplication is initially a bounded GNS operator, that \(a\) is entire, or that tests on a merely dense vector space establish (AG.25).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}209-\allowbreak{}218}
+\unituses{\ref{oa:single-weight-unit-strip-gives-both-finite-ideal-inclusions}, \ref{oa:single-weight-strip-endpoint-has-the-finite-pairing-identity}, \ref{oa:finite-pair-tests-force-the-full-delta-intertwining-domain}}\end{unitnotes}
+
+\section{Modular matrix examples}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{example}[The matrix modular operator and its fixed algebra restriction]\label{oa:the-matrix-modular-operator-and-its-fixed-algebra-restriction}
+Identify GNS vectors with \(xD^{1/2}\) in Hilbert--Schmidt space. The involution is
+\(S\xi=D^{-1/2}\xi^*D^{1/2}\); its polar factors are
+
+\[
+ J\xi=\xi^*,\qquad \Delta\xi=D\xi D^{-1}.
+\]
+
+Hence the eigenvalues on \(E_{12},E_{21}\) are \(1/2,2\); both diagonal matrix units have eigenvalue one. The Hilbert projection \(e_N\) deletes the off-diagonal coordinates, commutes with \(\Delta\), and leaves the restricted modular operator equal to one. All domains here are the whole finite-dimensional spaces, in agreement with (AMH.22), while the modular operator on \(M\) is nontrivial.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}456-\allowbreak{}463}
+\unituses{\ref{oa:a-nontracial-invariant-matrix-state-has-diagonal-expectation}, \ref{oa:restriction-to-the-fixed-algebra-identifies-the-full-tomita-operators}}\end{unitnotes}
+
+\section{Recognizing modular conjugation}
+\begin{standing}N is a von Neumann algebra on K and Omega is cyclic and separating. S0(a Omega)=a* Omega and F0(b Omega)=b* Omega are conjugate-linear on N Omega and N-prime Omega. S is the graph closure of S0 and F=S*. Inner products are linear in the first variable.\end{standing}
+\begin{lemma}[The modular conjugation satisfies all recognition conditions]\label{oa:modular-conjugation-satisfies-the-recognition-conditions}
+Then \(C\) is the modular conjugation \(J_\Omega\). Conversely \(J_\Omega\) has these properties.
+\end{lemma}
+\begin{proof}
+Conversely \(S\Omega=F\Omega=\Omega\) implies \(\Omega\in D(S^*S)\) and \(\Delta_\Omega\Omega=\Omega\), hence \(J_\Omega\Omega=\Omega\). The commutant identity is MF-05, applied to the cyclic GNS Hilbert algebra. Positivity of \(\Delta_\Omega^{1/2}\) in (SE.18), with \(a^*\) in place of \(a\), gives the final condition in (SE.15).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}169-\allowbreak{}169}
+\unituses{\ref{oa:closed-antilinear-involution-polar-theorem-with-inverse-domains}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}5}}\end{unitnotes}
+\begin{standing}N is a von Neumann algebra on K and Omega is cyclic and separating. S0(a Omega)=a* Omega and F0(b Omega)=b* Omega are conjugate-linear on N Omega and N-prime Omega. S is the graph closure of S0 and F=S*. Inner products are linear in the first variable. C is an antiunitary involution satisfying C Omega=Omega, C N C=N-prime and the stated nonnegative pairing.\end{standing}
+\begin{theorem}[Recognizing modular conjugation by its exact graph]\label{oa:exact-graph-recognition-of-modular-conjugation}
+For \(N,\Omega\) as in SE-04, let \(C\) be an antiunitary involution such that
+
+\begin{equation*}
+C\Omega=\Omega,\qquad CNC=N',\qquad
+ \langle C a C a\Omega,\Omega\rangle\ge0\quad(a\in N).
+\tag{SE.15}
+\end{equation*}
+
+Then \(C\) is the modular conjugation \(J_\Omega\). Conversely \(J_\Omega\) has these properties.
+\end{theorem}
+\begin{proof}
+The first two hypotheses send \(N\Omega\) onto \(N'\Omega\), and direct calculation on the latter gives \(CS_0C=F_0\). Antiunitary transport preserves graph closure. Equation (SE.14) therefore gives the equality of closed antilinear operators
+
+\begin{equation*}
+CSC=F=S^*,\qquad D(F)=CD(S).
+\tag{SE.16}
+\end{equation*}
+
+The operator \(L=CS\) is closed, densely defined and complex-linear. The antilinear adjoint convention is \(\langle Su,v\rangle=\langle Fv,u\rangle\). For its ordinary linear adjoint one consequently has
+
+\begin{equation*}
+D(L^*)=\{v\in K\mid Cv\in D(F)\},\qquad L^*v=FCv.
+\tag{SE.17}
+\end{equation*}
+
+Indeed \(\langle CSu,v\rangle=\langle Cv,Su\rangle\); conjugate the antilinear adjoint test to obtain exactly (SE.17), including its necessity. Equation (SE.16) makes this domain \(D(S)\) and its action \(CS\). Hence \(L=L^*\).
+
+For \(a\in N\), its quadratic form on the graph core is
+
+\begin{equation*}
+\langle L(a\Omega),a\Omega\rangle
+  =\langle Ca^*\Omega,a\Omega\rangle
+  =\langle a^*Ca^*C\Omega,\Omega\rangle\ge0.
+\tag{SE.18}
+\end{equation*}
+
+The two bounded factors \(a^*\) and \(Ca^*C\) commute, so the last inequality is (SE.15) with \(a^*\). The graph norms of \(L\) and \(S\) agree; graph approximation makes this inequality hold throughout \(D(L)\). Thus \(L\) is positive self-adjoint, not just positive symmetric. The factorization \(S=CL\) has a positive self-adjoint second factor. Both \(S\) and its range are dense with zero kernel, by TC-05, so polar uniqueness TC-08 gives \(C=J_\Omega\), \(L=\Delta_\Omega^{1/2}\).
+
+Conversely \(S\Omega=F\Omega=\Omega\) implies \(\Omega\in D(S^*S)\) and \(\Delta_\Omega\Omega=\Omega\), hence \(J_\Omega\Omega=\Omega\). The commutant identity is MF-05, applied to the cyclic GNS Hilbert algebra. Positivity of \(\Delta_\Omega^{1/2}\) in (SE.18), with \(a^*\) in place of \(a\), gives the final condition in (SE.15).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}corners-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}161-\allowbreak{}169}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003)}
+\unituses{\ref{oa:antiunitary-core-transport-gives-closed-graph-equality}, \ref{oa:linear-adjoint-domain-of-an-antiunitary-times-involution}, \ref{oa:core-positivity-identifies-the-positive-polar-factor}, \ref{oa:modular-conjugation-satisfies-the-recognition-conditions}}\end{unitnotes}
+
+\section{Relation modular spectra}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[Equivalent probability transport gives the modular multiplier and its cyclic separating vector]\label{oa:relation-modular-operator-probability-transport}
+Let \(M=L(R)\) in the standard relation model and \(E\) its faithful normal diagonal expectation. The probability \(\lambda\) gives the faithful normal state \(\varphi_\lambda=\lambda\circ E\), by 2. The weight model at infinite mass. Work in the common space \(\mathcal H_\rho=L^2(R,\nu_s^\rho)\). The canonical unitary from the \(\lambda\)-space is multiplication by \(\sqrt{q(x)}\), where \(x\) is the source. By 3. Unitary transport between equivalent measures and 5. Canonical standard forms and relative operators, the transported individual modular operator is multiplication by \(r=\delta_\lambda\), and its cyclic separating vector is
+
+\begin{equation*}
+\Omega_\lambda(y,x)=1_{\{y=x\}}\sqrt{q(x)},\qquad
+ \|\Omega_\lambda\|^2=1.
+\tag{CLR.26}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}262-\allowbreak{}267}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}relation-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}measure-\allowbreak{}change\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}relation-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}measure-\allowbreak{}change\#\allowbreak{}3}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}relation-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}measure-\allowbreak{}change\#\allowbreak{}5}, \ref{oa:probability-reweighting-preserves-countable-modulus-range}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[A countable-valued modular multiplier has an orthogonal eigenspace decomposition]\label{oa:countable-modular-level-eigenspaces}
+For \(d\in D\), let \(P_d\) multiply by \(1_{\{r=d\}}\) and put \(\mathcal H_d=P_d\mathcal H_\rho\). These projections are mutually orthogonal and sum strongly to one: for each vector, the squared norms are its integrals over a countable partition. Hence
+
+\begin{equation*}
+\mathcal H_\rho=\bigoplus_{d\in D}\mathcal H_d,\qquad
+ \Delta_\lambda|_{\mathcal H_d}=d\,1.
+\tag{CLR.27}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+This proves pure point spectral decomposition. A value \(d\) is an eigenvalue precisely when \(\{r=d\}\) has positive source-counting measure; sigma finiteness then gives a nonzero square-integrable indicator on a subset. If the level set is null, its eigenspace is zero. The spectrum is the closure in \([0,\infty)\) of the actual eigenvalues. Indeed, away from that closure \((r-z)^{-1}\) is bounded and maps into the multiplication domain, giving a resolvent. A sequence of eigenvalues approaching a finite point supplies unit approximate eigenvectors there. In particular zero can be in the spectrum without being an eigenvalue.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}270-\allowbreak{}275}
+\unituses{\ref{oa:relation-modular-operator-probability-transport}, \ref{oa:bounded-borel-functional-calculus}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[The spectrum is the closure of the nonzero modular level eigenspaces]\label{oa:actual-eigenvalues-and-modular-spectrum}
+This proves pure point spectral decomposition. A value \(d\) is an eigenvalue precisely when \(\{r=d\}\) has positive source-counting measure; sigma finiteness then gives a nonzero square-integrable indicator on a subset. If the level set is null, its eigenspace is zero. The spectrum is the closure in \([0,\infty)\) of the actual eigenvalues. Indeed, away from that closure \((r-z)^{-1}\) is bounded and maps into the multiplication domain, giving a resolvent. A sequence of eigenvalues approaching a finite point supplies unit approximate eigenvectors there. In particular zero can be in the spectrum without being an eigenvalue.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}278-\allowbreak{}278}
+\unituses{\ref{oa:countable-modular-level-eigenspaces}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[Complex modular powers have their exact weighted eigenspace domains]\label{oa:countable-modular-complex-power-domains}
+Every complex power has its full domain
+
+\begin{equation*}
+\begin{aligned}
+ \operatorname{Dom}\Delta_\lambda^z
+ &=\left\{\xi:\sum_{d\in D}d^{2\operatorname{Re}z}
+                    \|P_d\xi\|^2<\infty\right\},\\
+ \Delta_\lambda^z\xi&=\sum_{d\in D}d^zP_d\xi.
+ \end{aligned}
+\tag{CLR.28}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Here \(d^z=\exp(z\log d)\). Both statements follow by splitting the maximal weighted-square-integrability domain of the positive multiplication operator over its level sets. Finite sums of these eigenspace components converge in the graph norm whenever (CLR.28) holds, because the corresponding positive series tail tends to zero.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}280-\allowbreak{}292}
+\unituses{\ref{oa:countable-modular-level-eigenspaces}, \ref{oa:positive-operator-complex-powers}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{unit}[Modular eigenspaces and domains]\label{oa:cohomology-source-section-6}
+Let \(M=L(R)\) in the standard relation model and \(E\) its faithful normal diagonal expectation. The probability \(\lambda\) gives the faithful normal state \(\varphi_\lambda=\lambda\circ E\), by 2. The weight model at infinite mass. Work in the common space \(\mathcal H_\rho=L^2(R,\nu_s^\rho)\). The canonical unitary from the \(\lambda\)-space is multiplication by \(\sqrt{q(x)}\), where \(x\) is the source. By 3. Unitary transport between equivalent measures and 5. Canonical standard forms and relative operators, the transported individual modular operator is multiplication by \(r=\delta_\lambda\), and its cyclic separating vector is
+
+\begin{equation*}
+\Omega_\lambda(y,x)=1_{\{y=x\}}\sqrt{q(x)},\qquad
+ \|\Omega_\lambda\|^2=1.
+\tag{CLR.26}
+\end{equation*}
+
+For \(d\in D\), let \(P_d\) multiply by \(1_{\{r=d\}}\) and put \(\mathcal H_d=P_d\mathcal H_\rho\). These projections are mutually orthogonal and sum strongly to one: for each vector, the squared norms are its integrals over a countable partition. Hence
+
+\begin{equation*}
+\mathcal H_\rho=\bigoplus_{d\in D}\mathcal H_d,\qquad
+ \Delta_\lambda|_{\mathcal H_d}=d\,1.
+\tag{CLR.27}
+\end{equation*}
+
+This proves pure point spectral decomposition. A value \(d\) is an eigenvalue precisely when \(\{r=d\}\) has positive source-counting measure; sigma finiteness then gives a nonzero square-integrable indicator on a subset. If the level set is null, its eigenspace is zero. The spectrum is the closure in \([0,\infty)\) of the actual eigenvalues. Indeed, away from that closure \((r-z)^{-1}\) is bounded and maps into the multiplication domain, giving a resolvent. A sequence of eigenvalues approaching a finite point supplies unit approximate eigenvectors there. In particular zero can be in the spectrum without being an eigenvalue.
+
+Every complex power has its full domain
+
+\begin{equation*}
+\begin{aligned}
+ \operatorname{Dom}\Delta_\lambda^z
+ &=\left\{\xi:\sum_{d\in D}d^{2\operatorname{Re}z}
+                    \|P_d\xi\|^2<\infty\right\},\\
+ \Delta_\lambda^z\xi&=\sum_{d\in D}d^zP_d\xi.
+ \end{aligned}
+\tag{CLR.28}
+\end{equation*}
+
+Here \(d^z=\exp(z\log d)\). Both statements follow by splitting the maximal weighted-square-integrability domain of the positive multiplication operator over its level sets. Finite sums of these eigenspace components converge in the graph norm whenever (CLR.28) holds, because the corresponding positive series tail tends to zero.
+
+For each \(\xi\), the orbit \(\{\Delta_\lambda^{it}\xi:t\in\mathbb R\}\) is relatively compact. Given \(\varepsilon>0\), choose finitely many components whose remaining squared norms sum to less than \(\varepsilon^2\). The retained orbit is contained in the compact image of a finite product of circles acting on the fixed vectors \(P_d\xi\); the remaining orbit has norm less than \(\varepsilon\). A finite net for the compact part gives total boundedness of the full orbit. Completeness of Hilbert space makes its closure compact. Thus the state is almost periodic in this precise modular sense. This describes one constructed state; no equality with a factor invariant formed from all weights is asserted.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}262-\allowbreak{}294}\end{unitnotes}
+\begin{standing}The full pair relation on N\_0 carries probabilitylambda\_\allowbreak{}n=2\textasciicircum{}(-\allowbreak{}n-\allowbreak{}1).\allowbreak{}\end{standing}
+\begin{example}[A pure-point modular operator has a proper square-root domain and spectral limit zero]\label{oa:pure-point-modular-unbounded-domain-example}
+Take the full pair relation on \(X=\{0,1,2,\ldots\}\), with probability \(\lambda_n=2^{-n-1}\). Directly from source and range counting,
+
+\begin{equation*}
+\delta_\lambda(m,n)=2^{n-m}\in2^{\mathbb Z}\subset2^{\mathbb Q}.
+\tag{CLR.33}
+\end{equation*}
+
+Let \(e_n\), for \(n\geq1\), be the normalized indicator of the arrow \((0,n)\) in \(L^2(R,\nu_s^\lambda)\). These form an orthonormal sequence, with modular eigenvalues \(2^n\). The vector \(\xi=\sum_{n\geq1}2^{-n/2}e_n\) belongs to the Hilbert space, since \(\sum2^{-n}<\infty\), but
+
+\begin{equation*}
+\sum_{n\geq1}2^n|2^{-n/2}|^2=\sum_{n\geq1}1=\infty.
+\tag{CLR.34}
+\end{equation*}
+
+It is outside \(\operatorname{Dom}\Delta_\lambda^{1/2}\). Pure point spectrum therefore does not eliminate the maximal-domain requirement. Reverse arrows supply eigenvalues \(2^{-n}\) tending to zero; zero is spectral but has no eigenvector, since the multiplier is strictly positive.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}352-\allowbreak{}366}
+\unituses{\ref{oa:actual-eigenvalues-and-modular-spectrum}, \ref{oa:countable-modular-complex-power-domains}}\end{unitnotes}

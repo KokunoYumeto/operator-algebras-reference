@@ -1,0 +1,247 @@
+% OA OA.3.08: Automorphisms, derivations, inner and outer. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Automorphisms, derivations, inner and outer}
+\chaptermark{Automorphisms}
+\label{oa:OA.3.08}
+\begin{chapterintro}
+The reviewed portion develops analytic automorphism elements; bounded derivations from cone flows; jordan flow algebraic structure. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Analytic automorphism elements}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain.\end{standing}
+\begin{lemma}[Normal automorphism groups satisfy the represented predual kernel setting]\label{oa:normal-automorphism-groups-in-the-predual-strip-setting}
+Let \(N\subseteq B(K)\) be a von Neumann algebra with predual \(N_*\), the \(\sigma\)-weakly continuous linear functionals on \(N\). Let \(\sigma=(\sigma_t)_{t\in\mathbb R}\) be a group of \(*\)-automorphisms of \(N\) such that \(t\mapsto\omega(\sigma_t(x))\) is continuous for \(x\in N\), \(\omega\in N_*\). Each \(\sigma_t\) is normal, hence \(\sigma\)-weakly continuous, and isometric. Since \(N\) is the dual of \(N_*\), the triple \((N,N_*,\sigma)\) is in case (W*) of Section 3 with \(M=1\), and its topology \(\tau\) is the \(\sigma\)-weak topology. We write \(\sigma_{ia}\), \(D(\sigma_{ia})\), \(\sigma_z\) and \(N_\infty\) for \(U_{ia}\), \(D(U_{ia})\), \(U_z\) and \(D_\infty\). For \(x\in D(\sigma_{ia})\) and \(w\in\mathbb S(a)\) we also write \(\sigma_w(x)\) for \(\Phi_x(w)\); by covariance and Theorem 5.2(4), \(\sigma_{s+iu}(x)=\sigma_s(\sigma_{iu}(x))\), and for entire \(x\) this agrees with Theorem 5.2(5).
+\end{lemma}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}420-\allowbreak{}420}
+\unituses{\ref{oa:dual-groups-weak-star-kernel-integrability}, \ref{oa:preduals-of-ultraweakly-closed-subspaces}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}the-\allowbreak{}universal-\allowbreak{}enveloping-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebra-\allowbreak{}of-\allowbreak{}a-\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebra-\allowbreak{}and-\allowbreak{}w-\allowbreak{}star-\allowbreak{}algebras\#\allowbreak{}52}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain.\end{standing}
+\begin{lemma}[Entire automorphism elements are exactly the elements with a predual-holomorphic entire orbit]\label{oa:entire-automorphism-elements-and-predual-holomorphy}
+An equivalent definition takes the \(x\) for which \(t\mapsto\sigma_t(x)\) extends to an \(N\)-valued entire function. This agrees with \(N_\infty\). An element of \(N_\infty\) has a norm-entire extension by Theorem 5.2(5). Conversely, if every \(\omega\in N_*\) composes holomorphically with an extension, Lemma 2.1, applied to the norm-closed norming subspace \(N_*\) of \(N^*\), makes the extension norm-entire, so its restrictions to strips are strip functions.
+\end{lemma}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}422-\allowbreak{}422}
+\unituses{\ref{oa:entire-elements-complex-group-law}, \ref{oa:norming-subspace-banach-holomorphy}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain.\end{standing}
+\begin{lemma}[Taking adjoints reflects the full analytic automorphism domain]\label{oa:automorphism-strip-adjoint-reflection}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Adjoints.}) \(x\in D(\sigma_{ia})\) if and only if \(x^*\in D(\sigma_{-ia})\), and then \(\sigma_{-ia}(x^*)=\sigma_{ia}(x)^*\). For entire \(x\), \(\sigma_{\bar z}(x^*)=\sigma_z(x)^*\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  The map \(x\mapsto x^*\) is conjugate-linear, isometric and commutes with every \(\sigma_t\). For \(\omega\in N_*\), the functional \(x\mapsto\overline{\omega(x^*)}\) is again in \(N_*\). Apply Proposition 6.1(2), conjugate-linear case, in both directions. For entire \(x\) and \(z=s+ib\), \(\sigma_z(x)^*=\sigma_s(\sigma_{ib}(x))^*=\sigma_s(\sigma_{-ib}(x^*))=\sigma_{\bar z}(x^*)\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}425-\allowbreak{}425}
+\unituses{\ref{oa:strip-continuation-bounded-antilinear-intertwiners}, \ref{oa:entire-elements-complex-group-law}, \ref{oa:preduals-of-ultraweakly-closed-subspaces}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain.\end{standing}
+\begin{theorem}[A strip-analytic element can be multiplied on either side by an entire element]\label{oa:automorphism-strip-products-with-entire-elements}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (\emph{Products.}) If \(x\in D(\sigma_{ia})\) and \(y\in N_\infty\), then \(xy,yx\in D(\sigma_{ia})\), with \(\sigma_{ia}(xy)=\sigma_{ia}(x)\sigma_{ia}(y)\) and \(\sigma_{ia}(yx)=\sigma_{ia}(y)\sigma_{ia}(x)\). Consequently \(N_\infty\) is a unital \(*\)-subalgebra, \(\sigma_z(N_\infty)=N_\infty\), each \(\sigma_z\) is multiplicative on \(N_\infty\), and \(\sigma_{z+w}=\sigma_z\sigma_w\) there.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Put \(\Psi(z)=\Phi_x(z)\sigma_z(y)\) on \(\mathbb S(a)\). For \(\omega\in N_*\),
+  \[
+  \omega(\Psi(z))-\omega(\Psi(z_0))=\omega\bigl(\Phi_x(z)(\sigma_z(y)-\sigma_{z_0}(y))\bigr)+\omega\bigl((\Phi_x(z)-\Phi_x(z_0))\sigma_{z_0}(y)\bigr).
+  \]
+  The first term is at most \(\|\omega\|\sup\|\Phi_x\|\,\|\sigma_z(y)-\sigma_{z_0}(y)\|\), which tends to \(0\) because \(z\mapsto\sigma_z(y)\) is norm continuous (Theorem 5.2(5)) and \(\Phi_x\) is bounded (Theorem 4.2(3)). The second tends to \(0\) because \(m\mapsto\omega(m\sigma_{z_0}(y))\) is \(\sigma\)-weakly continuous (multiplication is separately \(\sigma\)-weakly continuous) and \(\Phi_x\) satisfies (S2). Inside the strip \(\Psi\) is a product of norm-holomorphic functions. At real \(t\), \(\Psi(t)=\sigma_t(x)\sigma_t(y)=\sigma_t(xy)\). So \(\Psi\) is the strip function of \(xy\). The case \(yx\) is the same. If \(x,y\) are entire, this holds for every \(a\); with (1) and Theorem 5.2(5) it gives the algebraic statements, since \(\sigma_z(xy)=\sigma_s(\sigma_{ib}(x)\sigma_{ib}(y))=\sigma_z(x)\sigma_z(y)\) for \(z=s+ib\), and \(1\in N_\infty\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}426-\allowbreak{}426}
+\unituses{\ref{oa:weak-orbit-strip-automatic-boundedness}, \ref{oa:entire-elements-complex-group-law}, \ref{oa:automorphism-strip-adjoint-reflection}, \ref{oa:operator-topology-continuity-of-operations}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain.\end{standing}
+\begin{theorem}[Gaussian analytic automorphism elements are sigma-weakly dense with the exact entire norm bound]\label{oa:automorphism-gaussian-entire-density}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  (\emph{Density.}) \(N_\infty\) is \(\sigma\)-weakly dense in \(N\). For \(x\in N\) and \(r>0\), \(x_r\in N_\infty\), \(\|\sigma_z(x_r)\|\le e^{r(\operatorname{Im}z)^2}\|x\|\), and \(x_r\to x\) \(\sigma\)-weakly.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  This is Proposition 3.1(3)--(4) and Theorem 5.2(6) with \(M=1\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}427-\allowbreak{}427}
+\unituses{\ref{oa:normal-automorphism-groups-in-the-predual-strip-setting}, \ref{oa:weak-gaussian-orbits-norm-entire}, \ref{oa:weak-gaussian-orbit-approximation}, \ref{oa:gaussian-entire-density-and-analytic-cores}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain. W\_t is a strongly continuous unitary group implementing sigma\_t on the concrete Hilbert space, and xi belongs to D(W\_ia).\end{standing}
+\begin{theorem}[An implemented analytic automorphism preserves the corresponding vector strip domain]\label{oa:implemented-automorphism-strip-domain-covariance}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  (\emph{Implemented groups.}) Suppose \(W\) is a strongly continuous unitary group on \(K\) with \(\sigma_t(x)=W_txW_t^*\) for \(x\in N\). If \(x\in D(\sigma_{ia})\) and \(\xi\in D(W_{ia})\), then \(x\xi\in D(W_{ia})\) and \(W_{ia}x\xi=\sigma_{ia}(x)W_{ia}\xi\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Let \(\Psi(z)=\Phi_x(z)\Phi_\xi(z)\), where \(\Phi_\xi\) is the strip function of \(\xi\) for \(W\), which is norm continuous by Theorem 4.2(6). As in (2), \(\Psi\) is weakly continuous on \(\mathbb S(a)\): \(\Phi_x\) is bounded and \(\sigma\)-weakly, hence weakly, continuous. It is holomorphic inside, and \(\Psi(t)=W_txW_t^*W_t\xi=W_tx\xi\). So \(\Psi\) is the strip function of \(x\xi\) for \(W\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}428-\allowbreak{}428}
+\unituses{\ref{oa:weak-orbit-strip-automatic-boundedness}, \ref{oa:strong-orbit-strip-norm-boundary-continuity}, \ref{oa:weak-orbit-strip-uniqueness}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain. W\_t is a strongly continuous unitary implementation. D0 is an arbitrary dense linear space of W-entire vectors. The form h\_xi,eta(w)=<x W\_-w xi,W\_-conjugate(w) eta> obeys the uniform top-edge bound stated in the source for every real t and every xi,eta in D0.\end{standing}
+\begin{theorem}[Uniform upper-edge form bounds on a dense entire-vector space characterize an analytic operator endpoint]\label{oa:implemented-automorphism-analytic-form-criterion}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  (\emph{Form criterion.}) In the situation of (4), let \(\mathcal D_0\subseteq K\) be a dense subspace of \(W\)-entire vectors, \(x\in N\) and \(a\in\mathbb R\). For \(\xi,\eta\in\mathcal D_0\) the function \(h_{\xi,\eta}(w)=\langle xW_{-w}\xi,W_{-\bar w}\eta\rangle\) is entire. Then \(x\in D(\sigma_{ia})\) if and only if there is \(C\) with
+  \begin{equation*}
+|h_{\xi,\eta}(t+ia)|\le C\,\|\xi\|\,\|\eta\|\qquad(t\in\mathbb R,\ \xi,\eta\in\mathcal D_0).
+\tag{9.1}
+\end{equation*}
+  In that case \(\langle\sigma_w(x)\xi,\eta\rangle=h_{\xi,\eta}(w)\) for \(w\in\mathbb S(a)\) and \(\xi,\eta\in\mathcal D_0\), and \(\|\sigma_{ia}(x)\|\le C\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Suppose \(x\in D(\sigma_{ia})\). For \(\xi,\eta\in\mathcal D_0\), the function \(k(w)=\langle\sigma_w(x)\xi,\eta\rangle\) is continuous on \(\mathbb S(a)\), holomorphic inside, and \(k(t)=\langle W_txW_{-t}\xi,\eta\rangle=\langle xW_{-t}\xi,W_{-t}\eta\rangle=h_{\xi,\eta}(t)\). By boundary uniqueness, \(k=h_{\xi,\eta}\) on \(\mathbb S(a)\), and (9.1) holds with \(C=\|\sigma_{ia}(x)\|\), since \(\sigma_{t+ia}(x)=\sigma_t(\sigma_{ia}(x))\).
+\end{enumerate}
+
+Conversely assume (9.1). For \(w=s+iu\in\mathbb S(a)\), \(W_{-w}\xi=W_{-s}W_{-iu}\xi\) and \(W_{-\bar w}\eta=W_{-s}W_{iu}\eta\), so \(|h_{\xi,\eta}(w)|\le\|x\|\,\|W_{-iu}\xi\|\,\|W_{iu}\eta\|\). This is bounded on \(\mathbb S(a)\) for fixed \(\xi,\eta\). On the real line \(|h_{\xi,\eta}|\le\|x\|\|\xi\|\|\eta\|\). The bounded-strip maximum principle gives \(|h_{\xi,\eta}(w)|\le\max(\|x\|,C)\|\xi\|\|\eta\|\) on \(\mathbb S(a)\). For fixed \(w\), \(h_{\xi,\eta}(w)\) is linear in \(\xi\) and conjugate-linear in \(\eta\) on the subspace \(\mathcal D_0\), so there is a unique \(c(w)\in B(K)\) with \(\langle c(w)\xi,\eta\rangle=h_{\xi,\eta}(w)\) and \(\|c(w)\|\le\max(\|x\|,C)\). At real \(t\), \(c(t)=\sigma_t(x)\). For \(\xi,\eta\in\mathcal D_0\), \(w\mapsto\langle c(w)\xi,\eta\rangle\) is continuous on \(\mathbb S(a)\) and holomorphic inside; by the uniform bound and density this holds for all \(\xi,\eta\in K\). By Proposition 6.1(5), \(c(w)\in N\). The function \(c\) is bounded and weakly continuous, hence \(\sigma\)-weakly continuous, since the two topologies agree on bounded sets. It is norm-holomorphic inside by Lemma 2.1(2), with the vector functionals as norming set. So \(c\) is the strip function of \(x\), and \(x\in D(\sigma_{ia})\). On the line \(\operatorname{Im}w=a\) the form is bounded by \(C\), so \(\|\sigma_{ia}(x)\|=\|c(ia)\|\le C\).
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}429-\allowbreak{}434}
+\unituses{\ref{oa:entire-elements-complex-group-law}, \ref{oa:weak-operator-strip-stays-in-von-neumann-algebra}, \ref{oa:norming-subspace-banach-holomorphy}, \ref{oa:banach-closed-strip-boundary-uniqueness}, \ref{oa:banach-bounded-strip-maximum}, \ref{oa:bounded-sesquilinear-form-representation}, \ref{oa:bounded-set-operator-topology-identifications}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain.\end{standing}
+\begin{unit}[Analytic automorphisms: adjoints, products, density, implementation and the form criterion]\label{oa:analytic-automorphism-clauses-navigation}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Adjoints.}) \(x\in D(\sigma_{ia})\) if and only if \(x^*\in D(\sigma_{-ia})\), and then \(\sigma_{-ia}(x^*)=\sigma_{ia}(x)^*\). For entire \(x\), \(\sigma_{\bar z}(x^*)=\sigma_z(x)^*\).
+\item
+  (\emph{Products.}) If \(x\in D(\sigma_{ia})\) and \(y\in N_\infty\), then \(xy,yx\in D(\sigma_{ia})\), with \(\sigma_{ia}(xy)=\sigma_{ia}(x)\sigma_{ia}(y)\) and \(\sigma_{ia}(yx)=\sigma_{ia}(y)\sigma_{ia}(x)\). Consequently \(N_\infty\) is a unital \(*\)-subalgebra, \(\sigma_z(N_\infty)=N_\infty\), each \(\sigma_z\) is multiplicative on \(N_\infty\), and \(\sigma_{z+w}=\sigma_z\sigma_w\) there.
+\item
+  (\emph{Density.}) \(N_\infty\) is \(\sigma\)-weakly dense in \(N\). For \(x\in N\) and \(r>0\), \(x_r\in N_\infty\), \(\|\sigma_z(x_r)\|\le e^{r(\operatorname{Im}z)^2}\|x\|\), and \(x_r\to x\) \(\sigma\)-weakly.
+\item
+  (\emph{Implemented groups.}) Suppose \(W\) is a strongly continuous unitary group on \(K\) with \(\sigma_t(x)=W_txW_t^*\) for \(x\in N\). If \(x\in D(\sigma_{ia})\) and \(\xi\in D(W_{ia})\), then \(x\xi\in D(W_{ia})\) and \(W_{ia}x\xi=\sigma_{ia}(x)W_{ia}\xi\).
+\item
+  (\emph{Form criterion.}) In the situation of (4), let \(\mathcal D_0\subseteq K\) be a dense subspace of \(W\)-entire vectors, \(x\in N\) and \(a\in\mathbb R\). For \(\xi,\eta\in\mathcal D_0\) the function \(h_{\xi,\eta}(w)=\langle xW_{-w}\xi,W_{-\bar w}\eta\rangle\) is entire. Then \(x\in D(\sigma_{ia})\) if and only if there is \(C\) with
+  \begin{equation*}
+|h_{\xi,\eta}(t+ia)|\le C\,\|\xi\|\,\|\eta\|\qquad(t\in\mathbb R,\ \xi,\eta\in\mathcal D_0).
+\tag{9.1}
+\end{equation*}
+  In that case \(\langle\sigma_w(x)\xi,\eta\rangle=h_{\xi,\eta}(w)\) for \(w\in\mathbb S(a)\) and \(\xi,\eta\in\mathcal D_0\), and \(\|\sigma_{ia}(x)\|\le C\).
+\end{enumerate}
+\end{unit}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}425-\allowbreak{}434}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. N is a concrete von Neumann algebra with its normal-functional predual N*. The maps sigma\_t form a real one-parameter group of star automorphisms; every normal-functional scalar orbit is continuous. Each sigma\_t is normal and isometric. S(a) is the closed horizontal strip between imaginary heights 0 and a. D(sigma\_ia) consists of elements whose real orbit has a sigma-weakly continuous closed-strip continuation with scalar holomorphy inside. Boundedness and interior norm holomorphy follow from the previously proved norming-predual argument. N\_infinity consists of the elements in every imaginary-\allowbreak{}generator domain.\end{standing}
+\begin{remark}[Scope of the proved product clause and its form-criterion application]\label{oa:analytic-automorphism-product-scope-note}
+Part (2) is stated for one strip-analytic and one entire factor. For two factors that are only strip-analytic, the product of two merely \(\sigma\)-weakly continuous functions need not be \(\sigma\)-weakly continuous, and this lesson does not treat that case. Part (5) turns bounds on two boundary lines into analyticity of an operator; Theorem 11.1(5) uses it.
+\end{remark}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}452-\allowbreak{}452}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. K=l2(N0), W\_t e\_\allowbreak{}(2k)=exp(ikt)e\_\allowbreak{}(2k), W\_t e\_(2k+1)=e\_(2k+1), N=B(K), sigma\_t=Ad W\_t, and x maps e\_(2k+1) to e\_(2k) and annihilates the even basis vectors.\end{standing}
+\begin{example}[A partial-isometry orbit has bounded upper-strip continuations and an explicitly discontinuous real edge]\label{oa:weak-star-analytic-shift-with-discontinuous-real-orbit}
+On \(K=\ell^2(\mathbb N_0)\) let \(W_te_n=e^{i\mu_nt}e_n\) with \(\mu_{2k}=k\) and \(\mu_{2k+1}=0\), and \(\sigma_t=\operatorname{Ad}W_t\) on \(N=B(K)\). Write \(e_{jk}\) for the matrix unit \(e_{jk}\xi=\langle\xi,e_k\rangle e_j\). Let \(x=\sum_ke_{2k,2k+1}\), a partial isometry. Then \(\sigma_t(x)=\sum_ke^{ikt}e_{2k,2k+1}\). For \(\operatorname{Im}z\ge0\), let \(\Phi(z)\) be the operator with \(\Phi(z)e_{2k+1}=e^{ikz}e_{2k}\) and \(\Phi(z)e_{2k}=0\). Then \(\|\Phi(z)\|\le1\), and \(\langle\Phi(z)\xi,\eta\rangle=\sum_ke^{ikz}\langle\xi,e_{2k+1}\rangle\langle e_{2k},\eta\rangle\) converges uniformly, so \(\Phi\) is bounded, weakly (hence \(\sigma\)-weakly) continuous and holomorphic. Thus \(x\in D(\sigma_{ia})\) for every \(a>0\), and \(\Phi\) is norm-holomorphic where \(\operatorname{Im}z>0\). But \(\|\sigma_t(x)-x\|=\sup_k|e^{ikt}-1|\ge\sqrt3\) for \(0<|t|<2\pi/3\), since the angles \(kt\) meet every arc of length \(|t|\). So the strip function is not norm continuous on the real line, and \(x\) is not a norm limit of entire elements. Also \(x\notin D(\sigma_{-ia})\) for \(a>0\): the scalar continuation of \(\langle\sigma_t(x)e_{2k+1},e_{2k}\rangle=e^{ikt}\) would be \(e^{ikz}\) by boundary uniqueness, and its value \(e^{ka}\) at \(z=-ia\) is unbounded in \(k\), against Theorem 4.2(3).
+\end{example}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}454-\allowbreak{}454}
+\unituses{\ref{oa:weak-orbit-strip-uniqueness}, \ref{oa:weak-orbit-strip-automatic-boundedness}, \ref{oa:norm-continuous-orbit-subspace-closed}, \ref{oa:norming-subspace-banach-holomorphy}, \ref{oa:positive-semidefinite-form-identities}, \ref{oa:bounded-set-operator-topology-identifications}}\end{unitnotes}
+
+\section{Bounded derivations from cone flows}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. K is the bounded skew cone generator above.\end{standing}
+\begin{lemma}[The skew cone generator induces the bounded star derivation x mapped to [K,x]]\label{oa:bounded-skew-cone-generator-defines-a-star-derivation}
+The exponential series can be differentiated in operator norm, giving
+
+\begin{equation*}
+\begin{gathered}
+d(x)=\left.\frac{d}{dt}\theta_t(x)\right|_{t=0} \\
+=[K,x]\in M, \\
+\|d\|\le2\|K\|.
+\end{gathered}
+\tag{GN.4}
+\end{equation*}
+
+Membership follows because the difference quotients belong to the norm-closed algebra \(M\). Direct multiplication proves \(d(xy)=d(x)y+xd(y)\), and \(K^*=-K\) gives \(d(x^*)=d(x)^*\). Thus this is a bounded complex-linear star derivation on the arbitrary von Neumann algebra \(M\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}131-\allowbreak{}142}
+\unituses{\ref{oa:the-reconstructed-flow-unitary-implements-the-left-algebra}, \ref{oa:bounded-hilbert-continuous-calculus-contract}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. d is the bounded star derivation of20.\end{standing}
+\begin{lemma}[The bounded innerness provider supplies a self-adjoint implementer of the skew cone derivation]\label{oa:inner-implementer-for-the-skew-cone-derivation}
+Apply the bounded innerness theorem, with the preceding input proofs. It supplies \(b=b^*\in M\) with
+
+\begin{equation*}
+d(x)=i[b,x].
+\tag{GN.5}
+\end{equation*}
+
+The implementation does not require a factor, trace, semifiniteness or a separable representation. The linked reading includes the supporting Fourier, filter and tail arguments and binds their exact integration, projection and calculus inputs.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}144-\allowbreak{}151}
+\unituses{\ref{oa:bounded-skew-cone-generator-defines-a-star-derivation}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}bounded-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}tails\#\allowbreak{}11}}\end{unitnotes}
+
+\section{Jordan flow algebraic structure}
+\begin{standing}A Jordan star isomorphism between von Neumann algebras is given. Its central multiplicative and antimultiplicative splitting is JI4.\end{standing}
+\begin{lemma}[Central homomorphism and antihomomorphism splitting transports the center]\label{oa:jordan-star-isomorphisms-carry-the-center-onto-the-center}
+JI's central splitting implies that every Jordan star automorphism sends the center onto itself: in each of its multiplicative and antimultiplicative central pieces, an element commuting with the whole algebra has an image commuting with that whole image piece; the two pieces sum to the target algebra.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}103-\allowbreak{}103}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}(M,H,J,P) is a standard form: P is a closed self-dual cone, J fixes it pointwise, JMJ=M prime, JzJ=z* for central z, and xJxJ maps P into P for x in M. Hilbert dimension is arbitrary. The reconstructed Jordan flow of14 is used.\end{standing}
+\begin{lemma}[The half-time square of this Jordan flow is a normal star automorphism]\label{oa:center-fixing-jordan-half-time-squares-are-multiplicative}
+The center-fixing step is essential to this reasoning. A square of an arbitrary Jordan automorphism need not be an automorphism; GN-07 gives an explicit example. The one-parameter group and norm continuity provide precisely the additional fact required here.
+\end{lemma}
+\begin{proof}
+For fixed \(s\), apply JI-04 to \(\gamma=\theta_{s/2}\). Because \(\gamma\) fixes the center, its multiplicative central piece and its antimultiplicative central piece are invariant under \(\gamma\); the source and target central projections coincide. On the first piece \(\gamma^2\) is multiplicative. On the second piece the two product reversals cancel, so \(\gamma^2\) is also multiplicative. Hence \(\theta_s=\gamma^2\) is a normal star automorphism on all of \(M\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}119-\allowbreak{}121}
+\unituses{\ref{oa:cone-unitary-group-reconstructs-a-jordan-flow}, \ref{oa:norm-continuous-cone-unitaries-fix-the-jordan-center}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}The algebra is M2(C) direct sum M2(C), with ordinary transpose.\end{standing}
+\begin{example}[A Jordan automorphism exchanging central summands can have a nonmultiplicative square]\label{oa:a-jordan-square-can-reverse-both-product-orders}
+On \(M=M_2(\mathbb C)\oplus M_2(\mathbb C)\), put
+
+\[
+ \gamma(x,y)=(y^{\mathsf T},x).
+\]
+\end{example}
+\begin{proof}
+Transpose is complex linear, star preserving and square preserving, so \(\gamma\) is a Jordan star automorphism. But
+
+\[
+ \gamma^2(x,y)=(x^{\mathsf T},y^{\mathsf T})
+\]
+
+is not multiplicative. With \(x=(E_{12},0)\), \(y=(E_{21},0)\), one has \(\gamma^2(xy)=(E_{11},0)\) whereas \(\gamma^2(x)\gamma^2(y)=(E_{22},0)\). This map exchanges the two central summands, precisely the behavior ruled out by GN-03 for the small elements of the continuous flow.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}cone-\allowbreak{}generators.\allowbreak{}md:\allowbreak{}202-\allowbreak{}214}\end{unitnotes}

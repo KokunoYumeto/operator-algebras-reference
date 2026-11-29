@@ -1,0 +1,1479 @@
+% OA OA.7.03: Ratio sets, cocycles, the associated flow. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Ratio sets, cocycles, the associated flow}
+\chaptermark{Ratio sets}
+\label{oa:OA.7.03}
+\begin{chapterintro}
+The reviewed portion develops affine ratio examples; finite class cocycle corrections; flow cocycle examples; flow cocycle strictification; hyperfinite cocycle reduction; recovered components; return cocycles and transport. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Affine ratio examples}
+\begin{standing}0<lambda<1; Lebesgue measure on R; Gamma\_lambda carries the discrete topology; ratio-set and modular-spectrum providers have the stated sigma-finite ergodic scope.\end{standing}
+\begin{example}[A countable affine action with prescribed type III\_lambda ratio set]\label{oa:a-countable-affine-action-with-prescribed-type-iii-lambda-ratio-set}
+\emph{Level 3.} Solve source Exercise 3 for every \(0<\lambda<1\), interpreting the translation sum algebraically. Determine the exact modular subtype.
+\end{example}
+\begin{proof}
+\emph{Solution.} Put \(D_\lambda=\sum_{n\in\mathbb Z}\mathbb Q\lambda^n\), using finite sums, and \(\Gamma_\lambda=\{(n,b):n\in\mathbb Z,b\in D_\lambda\}\) with \((n,b)(m,c)=(n+m,b+\lambda^n c)\). The additive group \(D_\lambda\) is countable, contains \(\mathbb Q\), and is invariant under multiplication by each \(\lambda^n\). These facts prove that the displayed affine maps form a countable group, with inverse \((-n,-\lambda^{-n}b)\). Give it the discrete topology. On the Lebesgue line it acts nonsingularly; a nonidentity translation fixes no point and any element of nonunit slope fixes just one. Removing all these fixed points and their countable translates gives an invariant conull free standard Borel set.
+
+For completeness, rational translations are ergodic. If a bounded measurable \(f\) is fixed by them as a class, convolution with a continuous compactly supported kernel is continuous and rational-translation invariant, hence constant by density. A positive approximate identity converges to \(f\) in local \(L^1\). Its constant convolutions form a Cauchy sequence on an interval of positive finite length, so their constants converge; the same limit on every bounded interval makes \(f\) constant almost everywhere. This applies to indicators. The rational subgroup preserves Lebesgue measure. Proposition 4.1 and the nontrivial dilation exclude an equivalent sigma-finite invariant measure, so the free relation factor is type III.
+
+An arrow \(x\mapsto ax+b\) has source-counting derivative \(a\). For every prescribed \(a=\lambda^n\) and every positive Borel \(E\), choose a bounded subset \(E_0\subset E\) of finite positive measure. The function
+\[
+F_a(b)=\int_{E_0}\mathbf1_{E_0}(ax+b)\,dx
+\]
+is continuous: after the substitution \(z=ax\), it is the pairing of two \(L^2\) indicators under translation, divided by \(a\). Tonelli gives \(\int_\mathbb R F_a(b)\,db=\mu(E_0)^2>0\). Hence some open interval of \(b\)'s has positive \(F_a\), and some rational \(b\) in it belongs to \(D_\lambda\). Thus an arrow graph with exact derivative \(\lambda^n\) meets every \(E\times E\) in positive source-counting measure. Every reduced essential range contains all these powers, while every derivative is one of the powers. Closure in \([0,\infty)\) gives precisely \(\{0\}\cup\lambda^{\mathbb Z}\). The invariant conull free restriction does not change any of these ranges.
+
+Ratio sets and intrinsic modular spectra, Theorem 3.1 and Corollary 4.1, gives \(S(M)=\{0\}\cup\lambda^{\mathbb Z}\) and type \(III_\lambda\). The free discrete crossed-product identification in the free-action lesson, Proposition 5.2, transfers this exact subtype to the source's crossed product. The modular identification, including zero and the general subtype criterion, is the explicit previously proved/imported prerequisite; it is not inferred from type III alone.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}253-\allowbreak{}253}
+\unituses{\ref{oa:the-one-scale-affine-group-and-its-invariant-free-conull-subset}, \ref{oa:rational-translations-have-only-constant-bounded-invariant-classes}, \ref{oa:an-ergodic-invariant-subgroup-forces-equivalent-invariant-densities-to-be-constant}, \ref{oa:every-prescribed-positive-affine-slope-returns-a-positive-measure-piece}, \texttt{OA-\allowbreak{}ERGODIC/\allowbreak{}ratio-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}intrinsic-\allowbreak{}modular-\allowbreak{}spectra\#\allowbreak{}3}, \texttt{OA-\allowbreak{}ERGODIC/\allowbreak{}ratio-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}intrinsic-\allowbreak{}modular-\allowbreak{}spectra\#\allowbreak{}4}, \texttt{OA-\allowbreak{}ERGODIC/\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}crossed-\allowbreak{}product-\allowbreak{}diagonal\#\allowbreak{}14}}\end{unitnotes}
+\begin{standing}Positive rational affine group with the discrete topology, Lebesgue measure class on R; sigma-finite relation/\allowbreak{}crossed-\allowbreak{}product providers.\end{standing}
+\begin{example}[The rational affine action has type III\_1 ratio set]\label{oa:the-rational-affine-action-has-type-iii-1-ratio-set}
+\emph{Level 3.} Solve source Exercise 2, using the positive rational affine group of Example XIII.1(iv).
+\end{example}
+\begin{proof}
+\emph{Solution.} The group consists of \(x\mapsto ax+b\), \(a\in\mathbb Q_{>0}\), \(b\in\mathbb Q\), with product \((a,b)(c,d)=(ac,b+ad)\) and inverse \((a^{-1},-a^{-1}b)\). It is countable discrete. Nonidentity translations fix no points; a nonunit slope fixes the rational point \(b/(1-a)\). Thus the invariant conull set \(\mathbb R\setminus\mathbb Q\) is free. Lebesgue measure is nonsingular, and rational translations are ergodic by the full convolution argument of Solution 5.7. Proposition 4.1 excludes an equivalent sigma-finite invariant measure, since dilation by two changes the measure. The crossed product is a type III factor by the free-action criteria.
+
+For each positive rational \(a\) and each positive Borel \(E\), use a bounded finite positive \(E_0\subset E\). The continuous overlap function \(F_a\) in Solution 5.7 has strictly positive integral, so a rational translation gives positive overlap and hence positive source-counting measure of arrows inside \(E\times E\) with derivative exactly \(a\). Every reduced essential range therefore contains all positive rationals and their closure \([0,\infty)\). Its values cannot leave this nonnegative set, so the reduced ranges, and their intersection, are all \([0,\infty)\). The ratio-spectrum theorem gives \(S(M)=[0,\infty)\), hence type \(III_1\). The free discrete crossed-product unitary identifies \(M\) with the source factor. Countable deletion of rational points has no effect on the measure class, essential ranges, or normal algebra.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}267-\allowbreak{}267}
+\unituses{\ref{oa:the-rational-affine-group-acts-freely-on-the-irrationals}, \ref{oa:rational-translations-have-only-constant-bounded-invariant-classes}, \ref{oa:an-ergodic-invariant-subgroup-forces-equivalent-invariant-densities-to-be-constant}, \ref{oa:every-prescribed-positive-affine-slope-returns-a-positive-measure-piece}, \texttt{OA-\allowbreak{}ERGODIC/\allowbreak{}ratio-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}intrinsic-\allowbreak{}modular-\allowbreak{}spectra\#\allowbreak{}3}, \texttt{OA-\allowbreak{}ERGODIC/\allowbreak{}ratio-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}intrinsic-\allowbreak{}modular-\allowbreak{}spectra\#\allowbreak{}4}, \texttt{OA-\allowbreak{}ERGODIC/\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}crossed-\allowbreak{}product-\allowbreak{}diagonal\#\allowbreak{}14}}\end{unitnotes}
+
+\section{Finite class cocycle corrections}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. R is a countable Borel principal relation on a standard Borel Z, and R\_n are increasing full-unit finite Borel equivalence relations whose union is R, with R\_0 diagonal. c\_1,c\_2:R->P are Borel homomorphisms, arrows (y,x) run from x to y, and c\_2 c\_1\textasciicircum{}(-1) belongs to K on every arrow. No measure or uniform finite-class-size bound enters the displayed construction.\end{standing}
+\begin{lemma}[Finite equivalence classes have Borel least-code roots with nested root sets along an increasing exhaustion]\label{oa:nested-finite-class-least-code-selectors}
+Here are the finite-stage maps behind
+(F14). This also specifies where membership in \(H\), rather than merely in
+\(K=\overline H\), enters the argument. Write the marker exhaustion as
+\(R_0\subseteq R_1\subseteq\cdots\), with \(R_0\) the diagonal and union \(R_S\).
+\end{lemma}
+\begin{proof}
+Choose an injective Borel code \(\beta:Z\to[0,1]\). In each finite
+\(R_n\)-class let \(t_n(x)\) be the point with least code, and put
+\(S_n=\{x:t_n(x)=x\}\). These maps are Borel: the countable-section theorem
+enumerates the class by Borel partial maps, and being its least coded point
+is a countable collection of Borel comparisons. Finiteness ensures that the
+least value is attained. Moreover \(S_{n+1}\subseteq S_n\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}166-\allowbreak{}175}
+\unituses{\ref{oa:polish-standard-borel-cardinality-classification}, \ref{oa:countable-sections-lusin-novikov-countable-section-enumeration}, \ref{oa:countable-sections-countable-section-borel-projection-counting-images}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. R is a countable Borel principal relation on a standard Borel Z, and R\_n are increasing full-unit finite Borel equivalence relations whose union is R, with R\_0 diagonal. c\_1,c\_2:R->P are Borel homomorphisms, arrows (y,x) run from x to y, and c\_2 c\_1\textasciicircum{}(-1) belongs to K on every arrow. No measure or uniform finite-class-size bound enters the displayed construction. The current Borel correction g\_n:Z->K is given and eta\_n=2\textasciicircum{}(-n-1).\end{standing}
+\begin{lemma}[Finite classes admit Borel correction radii controlling an arbitrary compatible group metric]\label{oa:adaptive-borel-radii-for-finite-class-corrections}
+Set \(\eta_n=2^{-n-1}\). For each old root \(t\in S_n\), choose
+a positive Borel radius \(\varepsilon_n(t)\) such that
+\begin{equation*}
+d\bigl(g_n(x)c_1(x,t)v c_1(t,x),g_n(x)\bigr)<\eta_n
+ \quad(x\,R_n\,t,\ d(v,1)<\varepsilon_n(t)).
+\tag{F14b}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Continuity gives such a radius simultaneously for the finitely many \(x\)
+in that class. Its choice can be made Borel without taking an uncountable
+supremum. Fix a countable dense set \((p_j)\) in \(P\), test the radii
+\(2^{-k}\), and require the displayed distances to be at most \(\eta_n/2\)
+for every enumerated class point and every \(p_j\) in the open ball.
+These are countably many Borel tests. A sufficiently small radius passes.
+Density and continuity then give a bound of \(\eta_n/2<\eta_n\) throughout
+that open ball. Take the first passing radius.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}188-\allowbreak{}202}
+\unituses{\ref{oa:nested-finite-class-least-code-selectors}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. R is a countable Borel principal relation on a standard Borel Z, and R\_n are increasing full-unit finite Borel equivalence relations whose union is R, with R\_0 diagonal. c\_1,c\_2:R->P are Borel homomorphisms, arrows (y,x) run from x to y, and c\_2 c\_1\textasciicircum{}(-1) belongs to K on every arrow. No measure or uniform finite-class-size bound enters the displayed construction.\end{standing}
+\begin{lemma}[Dense subgroup choices correct the new root arrows while staying within the adaptive radii]\label{oa:dense-subgroup-corrections-on-new-root-arrows}
+For \(t\in S_n\), write \(r(t)=t_{n+1}(t)\). Since the least point of a
+new class is also least in its old class, \(r(t)\in S_{n+1}\).
+Choose a countable sequence \((b_j)\) in \(H\) dense in \(K\), including \(1\).
+Such a sequence is obtained by choosing a point of \(H\) in each nonempty
+member of a countable base of \(K\). Put
+\begin{equation*}
+e(t)=c_2(t,r(t))c_1(t,r(t))^{-1}\in K,\qquad
+ w_n(t)=b(t)^{-1}e(t),
+\tag{F14c}
+\end{equation*}
+where \(b(t)\) is the first \(b_j\) making
+\(d(b_j^{-1}e(t),1)<\varepsilon_n(t)\). Density and continuity guarantee
+a choice, and its first-index rule is Borel. At \(t\in S_{n+1}\), prescribe
+\(b(t)=1\), so \(w_n(t)=1\). For old roots \(t,t'\) in the same new class,
+their common \(r\) and the cocycle identities give
+\begin{equation*}
+c_2(t',t)
+ =b(t')w_n(t')c_1(t',t)w_n(t)^{-1}b(t)^{-1}.
+\tag{F14d}
+\end{equation*}
+Thus the discrepancy from the cocycle corrected by \(w_n\) is in \(H\):
+it is \(b(t')\) times a conjugate of \(b(t)^{-1}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}204-\allowbreak{}225}
+\unituses{\ref{oa:nested-finite-class-least-code-selectors}, \ref{oa:adaptive-borel-radii-for-finite-class-corrections}, \ref{oa:closure-of-a-normal-subgroup}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. R is a countable Borel principal relation on a standard Borel Z, and R\_n are increasing full-unit finite Borel equivalence relations whose union is R, with R\_0 diagonal. c\_1,c\_2:R->P are Borel homomorphisms, arrows (y,x) run from x to y, and c\_2 c\_1\textasciicircum{}(-1) belongs to K on every arrow. No measure or uniform finite-class-size bound enters the displayed construction.\end{standing}
+\begin{lemma}[Extending a root correction moves units by the prescribed amount and preserves every old corrected arrow exactly]\label{oa:extended-unit-corrections-preserve-old-cocycle-arrows}
+Extend this correction from old roots to every point by
+\begin{equation*}
+g_{n+1}(x)=
+ g_n(x)c_1(x,t_n(x))w_n(t_n(x))c_1(t_n(x),x).
+\tag{F14e}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Normality of \(K\) makes this \(K\)-valued. It is Borel, is one on
+\(S_{n+1}\), and (F14b) gives \(d(g_{n+1}(x),g_n(x))<\eta_n\).
+For an old pair \(y\,R_n\,x\), put \(t=t_n(y)=t_n(x)\).
+Substitution, with every factor kept in order, gives
+\begin{equation*}
+\begin{aligned}
+ A_{n+1}(y,x)
+ &=g_n(y)c_1(y,t)w_n(t)
+   \bigl[c_1(t,y)c_1(y,x)c_1(x,t)\bigr]
+   w_n(t)^{-1}c_1(t,x)g_n(x)^{-1}\\
+ &=g_n(y)c_1(y,x)g_n(x)^{-1}=A_n(y,x).
+ \end{aligned}
+\tag{F14f}
+\end{equation*}
+The bracket is \(1\). Consequently \(D_{n+1}=D_n\) on \(R_n\) exactly.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}227-\allowbreak{}247}
+\unituses{\ref{oa:nested-finite-class-least-code-selectors}, \ref{oa:adaptive-borel-radii-for-finite-class-corrections}, \ref{oa:dense-subgroup-corrections-on-new-root-arrows}, \ref{oa:closure-of-a-normal-subgroup}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. R is a countable Borel principal relation on a standard Borel Z, and R\_n are increasing full-unit finite Borel equivalence relations whose union is R, with R\_0 diagonal. c\_1,c\_2:R->P are Borel homomorphisms, arrows (y,x) run from x to y, and c\_2 c\_1\textasciicircum{}(-1) belongs to K on every arrow. No measure or uniform finite-class-size bound enters the displayed construction.\end{standing}
+\begin{lemma}[The finite-stage discrepancy belongs to the subgroup on every newly added arrow]\label{oa:new-finite-stage-errors-remain-in-the-subgroup}
+On pairs of old roots, (F14e) is just \(g_{n+1}=w_n\), so (F14d)
+puts the new discrepancy in \(H\). Any pair in \(R_{n+1}\) factors through
+its two old roots. The outer arrows lie in \(R_n\), and the middle arrow
+is a pair of roots. For any composable return arrows \(\gamma,\delta\),
+multiplication of \(c_2=D_{n+1}A_{n+1}\) gives
+\begin{equation*}
+D_{n+1}(\gamma\delta)
+ =D_{n+1}(\gamma)\,
+   A_{n+1}(\gamma)D_{n+1}(\delta)A_{n+1}(\gamma)^{-1}.
+\tag{F14g}
+\end{equation*}
+Normality of \(H\) therefore proves \(D_{n+1}|_{R_{n+1}}\in H\).
+This completes the induction.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}249-\allowbreak{}261}
+\unituses{\ref{oa:dense-subgroup-corrections-on-new-root-arrows}, \ref{oa:extended-unit-corrections-preserve-old-cocycle-arrows}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. R is a countable Borel principal relation on a standard Borel Z, and R\_n are increasing full-unit finite Borel equivalence relations whose union is R, with R\_0 diagonal. c\_1,c\_2:R->P are Borel homomorphisms, arrows (y,x) run from x to y, and c\_2 c\_1\textasciicircum{}(-1) belongs to K on every arrow. No measure or uniform finite-class-size bound enters the displayed construction.\end{standing}
+\begin{theorem}[An exact increasing finite Borel exhaustion yields a closure-valued correction and stabilized subgroup-valued errors]\label{oa:pointwise-finite-exhaustion-cocycle-reduction}
+The marker lemma supplies the exact finite exhaustion. Apply the fully proved finite-relation cohomology reduction, Theorem 6.1, with its small-correction and extension proofs. The return system is nonsingular, and a probability equivalent to \(\nu\) supplies its standard measured base. The theorem gives Borel \(g:Z\to K\) and \(\ell:R_S\to H\) with
+\begin{equation*}
+c_2(y,z)=\ell(y,z)g(y)c_1(y,z)g(z)^{-1}.
+\tag{F14}
+\end{equation*}
+Its construction preserves each old arrow's discrepancy exactly when enlarging a finite stage; only the corrections on units converge. Hence \(\ell\) takes values in \(H\), even when \(H\) is nonclosed. Neither ergodicity nor a uniform bound on finite class sizes is required by that proof.
+\end{theorem}
+\begin{proof}
+\textbf{Constructing the return correction.} Here are the finite-stage maps behind
+(F14). This also specifies where membership in \(H\), rather than merely in
+\(K=\overline H\), enters the argument. Write the marker exhaustion as
+\(R_0\subseteq R_1\subseteq\cdots\), with \(R_0\) the diagonal and union \(R_S\).
+Choose an injective Borel code \(\beta:Z\to[0,1]\). In each finite
+\(R_n\)-class let \(t_n(x)\) be the point with least code, and put
+\(S_n=\{x:t_n(x)=x\}\). These maps are Borel: the countable-section theorem
+enumerates the class by Borel partial maps, and being its least coded point
+is a countable collection of Borel comparisons. Finiteness ensures that the
+least value is attained. Moreover \(S_{n+1}\subseteq S_n\).
+
+Fix a complete compatible metric \(d\) on \(P\); no invariance of this
+metric under multiplication is required. Start with \(g_0=1\). At stage
+\(n\), define the cocycle and its discrepancy on the whole return relation by
+\begin{equation*}
+A_n(y,x)=g_n(y)c_1(y,x)g_n(x)^{-1},\qquad
+ D_n(y,x)=c_2(y,x)A_n(y,x)^{-1}.
+\tag{F14a}
+\end{equation*}
+We maintain \(g_n:Z\to K\), \(g_n|_{S_n}=1\), and \(D_n|_{R_n}\in H\).
+All three conditions hold at \(n=0\).
+
+Set \(\eta_n=2^{-n-1}\). For each old root \(t\in S_n\), choose
+a positive Borel radius \(\varepsilon_n(t)\) such that
+\begin{equation*}
+d\bigl(g_n(x)c_1(x,t)v c_1(t,x),g_n(x)\bigr)<\eta_n
+ \quad(x\,R_n\,t,\ d(v,1)<\varepsilon_n(t)).
+\tag{F14b}
+\end{equation*}
+Continuity gives such a radius simultaneously for the finitely many \(x\)
+in that class. Its choice can be made Borel without taking an uncountable
+supremum. Fix a countable dense set \((p_j)\) in \(P\), test the radii
+\(2^{-k}\), and require the displayed distances to be at most \(\eta_n/2\)
+for every enumerated class point and every \(p_j\) in the open ball.
+These are countably many Borel tests. A sufficiently small radius passes.
+Density and continuity then give a bound of \(\eta_n/2<\eta_n\) throughout
+that open ball. Take the first passing radius.
+
+For \(t\in S_n\), write \(r(t)=t_{n+1}(t)\). Since the least point of a
+new class is also least in its old class, \(r(t)\in S_{n+1}\).
+Choose a countable sequence \((b_j)\) in \(H\) dense in \(K\), including \(1\).
+Such a sequence is obtained by choosing a point of \(H\) in each nonempty
+member of a countable base of \(K\). Put
+\begin{equation*}
+e(t)=c_2(t,r(t))c_1(t,r(t))^{-1}\in K,\qquad
+ w_n(t)=b(t)^{-1}e(t),
+\tag{F14c}
+\end{equation*}
+where \(b(t)\) is the first \(b_j\) making
+\(d(b_j^{-1}e(t),1)<\varepsilon_n(t)\). Density and continuity guarantee
+a choice, and its first-index rule is Borel. At \(t\in S_{n+1}\), prescribe
+\(b(t)=1\), so \(w_n(t)=1\). For old roots \(t,t'\) in the same new class,
+their common \(r\) and the cocycle identities give
+\begin{equation*}
+c_2(t',t)
+ =b(t')w_n(t')c_1(t',t)w_n(t)^{-1}b(t)^{-1}.
+\tag{F14d}
+\end{equation*}
+Thus the discrepancy from the cocycle corrected by \(w_n\) is in \(H\):
+it is \(b(t')\) times a conjugate of \(b(t)^{-1}\).
+
+Extend this correction from old roots to every point by
+\begin{equation*}
+g_{n+1}(x)=
+ g_n(x)c_1(x,t_n(x))w_n(t_n(x))c_1(t_n(x),x).
+\tag{F14e}
+\end{equation*}
+Normality of \(K\) makes this \(K\)-valued. It is Borel, is one on
+\(S_{n+1}\), and (F14b) gives \(d(g_{n+1}(x),g_n(x))<\eta_n\).
+For an old pair \(y\,R_n\,x\), put \(t=t_n(y)=t_n(x)\).
+Substitution, with every factor kept in order, gives
+\begin{equation*}
+\begin{aligned}
+ A_{n+1}(y,x)
+ &=g_n(y)c_1(y,t)w_n(t)
+   \bigl[c_1(t,y)c_1(y,x)c_1(x,t)\bigr]
+   w_n(t)^{-1}c_1(t,x)g_n(x)^{-1}\\
+ &=g_n(y)c_1(y,x)g_n(x)^{-1}=A_n(y,x).
+ \end{aligned}
+\tag{F14f}
+\end{equation*}
+The bracket is \(1\). Consequently \(D_{n+1}=D_n\) on \(R_n\) exactly.
+
+On pairs of old roots, (F14e) is just \(g_{n+1}=w_n\), so (F14d)
+puts the new discrepancy in \(H\). Any pair in \(R_{n+1}\) factors through
+its two old roots. The outer arrows lie in \(R_n\), and the middle arrow
+is a pair of roots. For any composable return arrows \(\gamma,\delta\),
+multiplication of \(c_2=D_{n+1}A_{n+1}\) gives
+\begin{equation*}
+D_{n+1}(\gamma\delta)
+ =D_{n+1}(\gamma)\,
+   A_{n+1}(\gamma)D_{n+1}(\delta)A_{n+1}(\gamma)^{-1}.
+\tag{F14g}
+\end{equation*}
+Normality of \(H\) therefore proves \(D_{n+1}|_{R_{n+1}}\in H\).
+This completes the induction.
+
+The summable bounds \(\eta_n\) make \((g_n(x))\) Cauchy at every \(x\).
+Let \(g(x)=\lim_n g_n(x)\); completeness and closedness of \(K\) give
+\(g(x)\in K\). The limit is Borel. Indeed, for every nonempty closed
+\(C\subseteq P\), its inverse image is the Borel set
+\begin{equation*}
+\{x:g(x)\in C\}
+ =\bigcap_{k\ge1}\ \bigcup_{N\ge0}\ \bigcap_{n\ge N}
+       \{x:d(g_n(x),C)<1/k\}.
+\tag{F14h}
+\end{equation*}
+The empty closed set has empty inverse image.
+
+For an arrow \((y,x)\), take the first \(n\) with \((y,x)\in R_n\)
+and set \(\ell(y,x)=D_n(y,x)\). The first-stage sets are Borel, and
+(F14f) makes every later value identical. Hence \(\ell\) is Borel and
+\(H\)-valued. Passing to the limit in
+\(c_2(y,x)=D_m(y,x)g_m(y)c_1(y,x)g_m(x)^{-1}\), for \(m\ge n\),
+proves (F14). The argument takes a limit only in the closed group \(K\);
+the value in \(H\) was already fixed at a finite stage.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}158-\allowbreak{}163; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}263-\allowbreak{}281}
+\unituses{\ref{oa:nested-finite-class-least-code-selectors}, \ref{oa:adaptive-borel-radii-for-finite-class-corrections}, \ref{oa:dense-subgroup-corrections-on-new-root-arrows}, \ref{oa:extended-unit-corrections-preserve-old-cocycle-arrows}, \ref{oa:new-finite-stage-errors-remain-in-the-subgroup}, \ref{oa:polish-pointwise-borel-metric-limit}}\end{unitnotes}
+
+\section{Flow cocycle examples}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. The base is aperiodic ergodic nonsingular, r=1, P=R additively, H=Q and K=R.\end{standing}
+\begin{example}[A unit-roof real cocycle has the exact integer crossing discrepancy for both time signs]\label{oa:unit-roof-real-cocycle-integer-discrepancy}
+Take an aperiodic ergodic nonsingular base, roof \(r=1\), and the additive target \(P=\mathbb R\) with \(H=\mathbb Q\) and \(K=\overline H=\mathbb R\). Use the strict cocycles \(\rho_1(t,x)=0\) and \(\rho_2(t,x)=t\). For \(0\le u<1\), put
+\begin{equation*}
+n=\lfloor u+t\rfloor,\qquad v=u+t-n,\qquad
+ F_t(z,u)=(S^nz,v),\qquad 0\le v<1.
+\tag{E3}
+\end{equation*}
+\end{example}
+\begin{proof}
+The floor convention includes an exact roof hit in the next interval. It also works when \(u+t<0\); replacing the floor by truncation toward zero would give the wrong base point.
+
+The return cocycles are \(c_1(S^nz,z)=0\) and \(c_2(S^nz,z)=n\). Thus the base reduction takes \(g=0\) and \(\ell(S^nz,z)=n\). The vertical correction and its discrepancy are
+\begin{equation*}
+f(z,u)=u,\qquad h(t,(z,u))=n,\qquad
+ \rho_2(t,(z,u))=n+v-u=t.
+\tag{E4}
+\end{equation*}
+Here \(f\) can be irrational, whereas \(h\) is always an integer and therefore lies in \(H\). Its additive cocycle law can also be checked without an appeal to the reduction theorem: if \(n_s=\lfloor u+s\rfloor\) and \(u_s=u+s-n_s\), then
+\begin{equation*}
+\lfloor u_s+t\rfloor+n_s
+   =\lfloor u+s+t-n_s\rfloor+n_s
+   =\lfloor u+s+t\rfloor.
+\tag{E5}
+\end{equation*}
+This is a special additive example; a discrepancy in a general noncommutative reduction need not satisfy the ordinary untwisted cocycle law.
+
+Two exact calculations check both signs:
+\begin{equation*}
+\begin{array}{c|c|c|c|c}
+ u&t&n&v&n+v-u\\\hline
+ \tfrac34&\tfrac74&2&\tfrac12&\tfrac74\\
+ \tfrac14&-\tfrac32&-2&\tfrac34&-\tfrac32
+ \end{array}
+\tag{E6}
+\end{equation*}
+In the second row, \(u+t=-5/4\) lies in \([-2,-1)\), so the endpoint lies over \(S^{-2}z\), at height \(3/4\). These are local orbit calculations within the stated suspension, and do not replace its base by a finite system.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}485-\allowbreak{}517}
+\unituses{\ref{oa:signed-roof-sums-and-borel-crossing-integers}, \ref{oa:three-arrow-reconstruction-of-strict-flow-cocycles}, \ref{oa:reconstructing-the-flow-correction-from-returns}}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets.\end{standing}
+\begin{remark}[The transport figure describes the proved three-arrow order and exact negative unit-roof crossing]\label{oa:flow-cocycle-transport-figure-description}
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: three-transports-crossings.png)}}
+\caption{The cocycle travels down to the source section, along the return arrow, then up to the target. Its product is up times return times down. Below, a unit-roof negative crossing starts at u=1/4, moves by -3/2, and ends at height 3/4 over S\^{}-2 z.}
+\end{figure}
+
+\emph{Travel order and multiplication order.} The upper panel shows the three transports in (E1)--(E2): the chronological path is down, return, up, so the cocycle is \(a_i(y,v)c_i(y,z)a_i(z,u)^{-1}\). The horizontal arrow denotes the signed return transport, and the vertical lengths are schematic. The lower panel is an exact unit-roof calculation: \(u=1/4\), \(t=-3/2\), \(u+t=-5/4\in[-2,-1)\), \(n=-2\), and \(v=3/4\). Therefore \(h+f(F_tx)-f(x)=-2+3/4-1/4=-3/2\), as proved in (E3)--(E6). The finitely many displayed cells are a local segment of an orbit, not a finite base system. See the transport and unit-roof calculations. Reproduction source, exact constants and checks, SVG, and figure/font terms.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}519-\allowbreak{}521}\end{unitnotes}
+\begin{standing}P is a group, x2 is the source and x1 the range, and a is a P-valued map.\end{standing}
+\begin{lemma}[The multiplicative coboundary cancels under the inverse range gauge and the non-inverted source gauge]\label{oa:vertical-coboundary-gauge-cancellation}
+In multiplicative notation, if \(\rho(x_1,x_2)=a(x_1)a(x_2)^{-1}\), the cancellation is
+\begin{equation*}
+a(x_1)^{-1}\rho(x_1,x_2)a(x_2)=1.
+\tag{X2}
+\end{equation*}
+More generally (E2) gives \(a_i(y,v)^{-1}\sigma_i(t,(z,u))a_i(z,u)=c_i(y,z)\). The inverse belongs at the range, and the non-inverted factor at the source.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}538-\allowbreak{}543}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. b1,b2,k are group-valued pointwise maps and k takes values in K; f=b2\textasciicircum{}(-1)k b1.\end{standing}
+\begin{lemma}[The closed-pair condition on two gauges is exactly equivalent to membership of the transported correction in K]\label{oa:paired-gauge-condition-equivalent-to-closure-membership}
+Write \(d=b_2b_1^{-1}\). Normality of \(K\) gives
+\begin{equation*}
+f=(b_2^{-1}kb_2)(b_2^{-1}b_1),\qquad
+ b_2^{-1}b_1=b_2^{-1}d^{-1}b_2.
+\tag{X5}
+\end{equation*}
+Thus \(d\in K\) puts both factors in \(K\). In fact, for \(k\in K\), this condition is equivalent to \(f\in K\): if \(f\in K\), the first factor in (X5) is already in \(K\), so \(b_2^{-1}b_1\in K\), and conjugating its inverse puts \(d\) in \(K\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}568-\allowbreak{}574}
+\unituses{\ref{oa:closure-of-a-normal-subgroup}}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets.\end{standing}
+\begin{example}[Two independent constant gauges can leave zero cocycles unchanged while moving the correction outside K]\label{oa:independent-constant-gauges-can-break-the-pair-condition}
+Constant independent gauges can violate it. In the additive group \(P=\mathbb R\), take \(H=K=\{0\}\), \(k=0\), \(b_1=0\), \(b_2=1\), and both original cocycles identically zero. Both transformed cocycles are still zero, but this choice gives \(f=-1\notin K\). The example shows the defect in the independent choice of gauges; choosing the two gauges together removes it.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}576-\allowbreak{}576}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. rho\_1 and rho\_2 are jointly Borel P-valued maps. For every fixed s,t their cocycle laws hold for almost every x. For every fixed t, rho\_\allowbreak{}2(t,x)rho\_\allowbreak{}1(t,x)\textasciicircum{}(-\allowbreak{}1) belongs to K for almost every x. Exceptional sets can depend on the fixed parameters.\end{standing}
+\begin{lemma}[The exercise repeats the exact paired-gauge return factorization and its fixed-time quantifier]\label{oa:paired-gauge-cancellation-exercise-occurrence}
+The order also determines how the discrepancy returns to the original representatives in the paired-gauge argument. If
+\[
+ \begin{aligned}
+ \sigma_i(t,x)&=b_i(F_tx)\rho_i(t,x)b_i(x)^{-1},\\
+ \sigma_2(t,x)&=h_\sigma(t,x)k(F_tx)\sigma_1(t,x)k(x)^{-1},
+ \end{aligned}
+\]
+then, writing \(x'=F_tx\), multiplication by \(b_2(x')^{-1}\) on the left and by \(b_2(x)\) on the right gives
+\begin{equation*}
+\begin{aligned}
+ \rho_2(t,x)
+ &=\underbrace{b_2(x')^{-1}h_\sigma(t,x)b_2(x')}_{h(t,x)}\\
+ &\quad{}\cdot\underbrace{b_2(x')^{-1}k(x')b_1(x')}_{f(x')}
+   \rho_1(t,x)
+   \underbrace{b_1(x)^{-1}k(x)^{-1}b_2(x)}_{f(x)^{-1}}.
+ \end{aligned}
+\tag{X6}
+\end{equation*}
+Normality puts \(h(t,x)\) in \(H\), and (X5) puts \(f\) in \(K\). If the gauge identities hold almost everywhere for each fixed \(t\), (X6) has that same quantifier. The exact factor calculation does not convert it into an identity for all times on one common conull set.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}578-\allowbreak{}596}
+\unituses{\ref{oa:return-through-paired-cohomological-gauges}, \ref{oa:paired-gauge-condition-equivalent-to-closure-membership}}\end{unitnotes}
+\begin{standing}The target is additive and x2 is the source and x1 the range.\end{standing}
+\begin{exercise}[The additive gauge exercise computes both signs and selects the cancelling one]\label{oa:additive-vertical-gauge-sign-test}
+For an additive kernel cocycle \(\rho(x_1,x_2)=a(x_1)-a(x_2)\), compare \(a(x_1)+\rho(x_1,x_2)-a(x_2)\) with \(-a(x_1)+\rho(x_1,x_2)+a(x_2)\). Here \(x_2\) is the source and \(x_1\) the range.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Substitution gives
+\begin{equation*}
+\begin{aligned}
+ a(x_1)+\rho(x_1,x_2)-a(x_2)&=2\bigl(a(x_1)-a(x_2)\bigr),\\
+ -a(x_1)+\rho(x_1,x_2)+a(x_2)&=0.
+ \end{aligned}
+\tag{X1}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}528-\allowbreak{}528}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. The model is a unit-roof suspension and rho(t,x)=1 for x on the section and t nonzero, and0 elsewhere.\end{standing}
+\begin{exercise}[A cocycle representative can satisfy every fixed-pair law almost everywhere and fail at every point of the return section]\label{oa:null-section-can-contain-every-cocycle-exception}
+In a unit-roof suspension put \(Q=Z\times\{0\}\), and define an additive real-valued map by
+\begin{equation*}
+\rho(t,x)=
+ \begin{cases}1,&x\in Q\text{ and }t\ne0,\\0,&\text{otherwise.}\end{cases}
+\tag{X3}
+\end{equation*}
+Check its fixed-parameter cocycle law almost everywhere, and its failure when restricted to \(Q\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} The map is jointly Borel. The product measure class makes \(Q\) null: on each finite-measure member \(Z_k\) of a countable base cover, the rectangle \(Z_k\times\{0\}\) has measure \(\nu(Z_k)\,du(\{0\})=0\); take their union. For fixed \(t\), the function \(\rho(t,\cdot)\) equals the zero cocycle off \(Q\). For fixed \(s,t\), all terms in the cocycle identity vanish off \(Q\cup F_{-s}Q\), a null set by nonsingularity. However, for every \(x=(z,0)\),
+\begin{equation*}
+\rho(2,x)=1,\qquad
+ \rho(1,F_1x)+\rho(1,x)=1+1=2,
+ \qquad F_1(z,0)=(Sz,0).
+\tag{X4}
+\end{equation*}
+A section can consist entirely of exceptional points. One must obtain the strict representative before restricting it to the section; the ambient fixed-parameter almost-everywhere laws alone provide no such restriction.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}547-\allowbreak{}553}
+\unituses{\ref{oa:sigma-finite-product-measure-construction}, \ref{oa:abstract-sigma-finite-tonelli-fubini}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}3}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal.\end{standing}
+\begin{unit}[The paired-gauge exercise contains the exact membership equivalence, its counterexample and the return factorization]\label{oa:paired-gauge-condition-exercise-navigation}
+Suppose \(H\) is normal in \(P\), \(K=\overline H\), and \(k(x)\in K\). If strictification uses gauges \(b_1,b_2\), why is the condition \(b_2(x)b_1(x)^{-1}\in K\) needed when recovering \(f(x)=b_2(x)^{-1}k(x)b_1(x)\)?
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}566-\allowbreak{}566}\end{unitnotes}
+
+\section{Flow cocycle strictification}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. L is any Polish group with a compatible complete metric d. Path classes are taken modulo Lebesgue null sets in R, and D(p,q)=integral min(1,d(p(t),q(t))) exp(-abs(t))/2 dt. rho:R times X->L is jointly Borel and satisfies the cocycle law for almost every x for each fixed pair of times. The output sigma is strict on one invariant conull Borel subset; b is defined Borel on X. Proper ergodicity is not assumed.\end{standing}
+\begin{theorem}[Every measurable Polish-valued real-flow cocycle has a cohomologous strict representative with explicit Borel gauge]\label{oa:cohomologous-strictification-of-polish-flow-cocycles}
+We now prove the cohomologous strictification used in the second route. It needs only a strict nonsingular Borel real flow on a standard sigma-finite space; proper ergodicity will be used only when the strict cocycle is reduced on a suspension. Let \(L\) be any Polish group with a compatible complete metric \(d\), and write
+\begin{equation*}
+w(t)=\tfrac12e^{-|t|},\qquad
+ \mathcal P=L^0(\mathbb R,L),\qquad
+ D(p,q)=\int_{\mathbb R}\min\{1,d(p(t),q(t))\}w(t)\,dt.
+\tag{F19}
+\end{equation*}
+Paths are identified modulo Lebesgue null sets. The metric is convergence in the finite measure \(w(t)dt\), whose null sets are the Lebesgue null sets.
+\end{theorem}
+\begin{proof}
+Apply this repair to \(j=Q\Phi\), where \(\Phi\) is (F21). For a fixed \(s\), the cocycle law and Fubini give
+\begin{equation*}
+T_s\Phi(x)=\Phi(F_sx)\rho(s,x)
+ \quad\text{in }\mathcal P\text{ for almost every }x.
+\tag{F28}
+\end{equation*}
+Thus \(j(F_sx)=A_sj(x)\) almost everywhere, as required. Regard its repaired map \(j'\) as a path-valued Borel function \(\zeta:X_0\to Y\subseteq\mathcal P\). Exact equivariance says that \(T_s\zeta(x)\) and \(\zeta(F_sx)\) belong to the same constant orbit. Their quotient is consequently a constant path. Define
+\begin{equation*}
+\sigma(s,x)=\Gamma\!\left(\zeta(F_sx)^{-1}T_s\zeta(x)\right),
+ \qquad
+ T_s\zeta(x)=\zeta(F_sx)\sigma(s,x).
+\tag{F29}
+\end{equation*}
+The formula and continuity of \(\Gamma\) on constants make \(\sigma\) jointly Borel.
+
+For all \(s,t,x\), translate the second equation in (F29) by \(t\), apply it at \(F_sx\), and use commutation with right constants. One obtains
+\[
+ T_{t+s}\zeta(x)
+   =\zeta(F_{t+s}x)\sigma(t,F_sx)\sigma(s,x).
+\]
+The constant in (F29) is unique; hence \(\sigma\) satisfies the strict cocycle law. At zero its value is the identity.
+
+On the conull Borel set where \(j'=j\), the paths \(\Phi(x)\) and \(\zeta(x)\) are in the same constant orbit. Set
+\[
+ b(x)=\Gamma(\zeta(x)^{-1}\Phi(x))
+\]
+there, and set \(b=1\) elsewhere. For each fixed \(s\), both \(x\) and \(F_sx\) lie in this good set almost everywhere by nonsingularity. Comparing (F28) with (F29) gives
+\begin{equation*}
+\sigma(s,x)=b(F_sx)\rho(s,x)b(x)^{-1}
+ \quad\text{almost everywhere for each fixed }s.
+\tag{F30}
+\end{equation*}
+This proves cohomologous strictification with no Haar measure on the target group.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}320-\allowbreak{}327; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}398-\allowbreak{}430}
+\unituses{\ref{oa:polish-path-group-and-constant-embedding}, \ref{oa:joint-continuity-of-measurable-path-translation}, \ref{oa:borel-map-into-measurable-path-space}, \ref{oa:borel-selector-for-right-constant-path-orbits}, \ref{oa:essential-value-repair-of-almost-equivariance}, \ref{oa:abstract-sigma-finite-tonelli-fubini}}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. rho\_1 and rho\_2 are jointly Borel P-valued maps. For every fixed s,t their cocycle laws hold for almost every x. For every fixed t, rho\_\allowbreak{}2(t,x)rho\_\allowbreak{}1(t,x)\textasciicircum{}(-\allowbreak{}1) belongs to K for almost every x. Exceptional sets can depend on the fixed parameters.\end{standing}
+\begin{theorem}[Strictifying the closed paired target preserves both the paired gauge and paired strict cocycle constraints]\label{oa:paired-cohomologous-strictification-with-closed-gauge}
+Apply this entire construction to the single \(L\)-valued pair from (F8). Then \(b=(b_1,b_2)\) also takes values in \(L\), including its default identity values. In particular,
+\begin{equation*}
+b_2(x)b_1(x)^{-1}\in K,\qquad
+ \sigma_2(t,x)\sigma_1(t,x)^{-1}\in K
+\tag{F31}
+\end{equation*}
+at every source where the strict pair is used. The pair is strictified together; the closure condition survives the change of coordinates.
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}432-\allowbreak{}438}
+\unituses{\ref{oa:cohomologous-strictification-of-polish-flow-cocycles}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37\#\allowbreak{}15}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}147-\allowbreak{}163}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. rho\_1 and rho\_2 are jointly Borel P-valued maps. For every fixed s,t their cocycle laws hold for almost every x. For every fixed t, rho\_\allowbreak{}2(t,x)rho\_\allowbreak{}1(t,x)\textasciicircum{}(-\allowbreak{}1) belongs to K for almost every x. Exceptional sets can depend on the fixed parameters. The flow is properly ergodic: invariant Borel sets are null or conull, and no single real orbit is conull.\end{standing}
+\begin{theorem}[Two measurable flow cocycles agreeing modulo the closed normal subgroup admit a closure-valued gauge and subgroup-valued discrepancy]\label{oa:properly-ergodic-flow-cocycle-reduction}
+Let \(F:\mathbb R\times X\to X\) be a strict jointly Borel action on a standard Borel space carrying a nonzero sigma-finite measure \(\mu\). Every \(F_t\) is nonsingular, meaning that it and its inverse preserve null sets. Assume the flow is \textbf{properly ergodic}: invariant Borel sets are null or conull, and the measure is not concentrated on one orbit. Replacing \(\mu\) by an equivalent probability changes none of these hypotheses or any almost-everywhere assertion below.
+
+Let \(P\) be a Polish group, let \(H\) be a Borel normal subgroup, and put \(K=\overline H\). The group \(H\) need not be closed, and \(P\) need not be locally compact or abelian. We are given jointly Borel maps \(\rho_i:\mathbb R\times X\to P\), \(i=1,2\), satisfying
+\begin{equation*}
+\rho_i(t+s,x)=\rho_i(t,F_sx)\rho_i(s,x)
+ \quad\text{for almost every }x,\text{ for each fixed }s,t.
+\tag{F1}
+\end{equation*}
+Suppose also that
+\begin{equation*}
+\rho_2(t,x)\rho_1(t,x)^{-1}\in K
+ \quad\text{for almost every }x,\text{ for each fixed }t.
+\tag{F2}
+\end{equation*}
+
+\textbf{Cocycle reduction theorem.} There are Borel maps \(f:X\to K\) and \(h:\mathbb R\times X\to H\) such that
+\begin{equation*}
+\rho_2(t,x)=h(t,x)f(F_tx)\rho_1(t,x)f(x)^{-1}
+ \quad\text{for almost every }x,\text{ for each fixed }t.
+\tag{F3}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+\par\noindent\textbf{Suspension coordinates and signed crossings}\par 
+
+The suspension theorem gives an invariant conull Borel model
+\begin{equation*}
+X_r=\{(z,u):z\in Z,\ 0\le u<r(z)\},
+ \qquad [\mu_r]=[(\nu\times du)|_{X_r}],
+ \qquad r(z)\ge\delta>0,
+\tag{F5}
+\end{equation*}
+where \(Z\) is standard Borel, \(\nu\) is a nonzero sigma-finite measure, \(r\) is finite and Borel, and \(S:Z\to Z\) is an ergodic nonsingular Borel automorphism. The model map and its inverse are Borel and intertwine every time. Thus cocycles transfer by composition without any loss of joint Borel measurability, and conclusions can be transferred back.
+
+The base can be restricted to an invariant conull aperiodic set. Indeed, the periodic part is Borel and invariant. If it were conull, one of the countably many least positive periods would hold conull by ergodicity. The corresponding finite classes have a Borel root selector: enumerate each class and minimize a fixed injective Borel real code over it. Push an equivalent probability to these roots. Every Borel event in this pushforward has probability zero or one, because its inverse image is invariant. Such a probability on a standard Borel space is a point mass: push it further by an injective code into \([0,1]\), and use nested dyadic intervals of probability one. The base is consequently concentrated on one finite orbit, and its suspension on one real orbit. This contradicts proper ergodicity. Remove the periodic part and keep the notation \(Z,S,r\).
+
+Define signed roof sums for every integer \(n\):
+\begin{equation*}
+R_n(z)=
+ \begin{cases}
+ \displaystyle\sum_{j=0}^{n-1}r(S^jz),&n>0,\\
+ 0,&n=0,\\
+ \displaystyle-\sum_{j=n}^{-1}r(S^jz),&n<0.
+ \end{cases}
+ \qquad
+ R_{m+n}(z)=R_m(S^nz)+R_n(z).
+\tag{F6}
+\end{equation*}
+The identity follows by joining the successive oriented roof intervals; cancelling common terms proves it also when the indices have opposite signs. The lower bound makes the sums tend to the appropriate infinities. For \(x=(z,u)\) and \(t\in\mathbb R\), there is therefore one integer \(n=n(t,x)\) with
+\begin{equation*}
+R_n(z)\le u+t<R_{n+1}(z),\qquad
+ v=u+t-R_n(z),\qquad F_tx=(S^nz,v).
+\tag{F7}
+\end{equation*}
+The countably many Borel inequalities make \(n,v\) jointly Borel. Aperiodicity makes \(n\) unique for the base arrow \((S^nz,z)\) as well. We orient that arrow from \(z\) to \(S^nz\).
+
+Independent changes of representatives should not be allowed to lose the subgroup condition. Package it into the target:
+\begin{equation*}
+L=\{(p_1,p_2)\in P\times P:p_2p_1^{-1}\in K\}.
+\tag{F8}
+\end{equation*}
+It is closed. It is a subgroup because the quotient map to \(P/K\) makes it the equal-image subgroup of \(P\times P\); equivalently, direct multiplication and inversion use normality of \(K\). A closed subgroup of a Polish group is Polish.
+
+Replace \((\rho_1(t,x),\rho_2(t,x))\) by \((1,1)\) wherever it is outside \(L\). This is a jointly Borel modification. For each fixed \(t\), the changed set is null by (F2). For each fixed \(s,t\), its cocycle law can change only on the union of the three modification sets at \(s,t+s\), and the inverse image under \(F_s\) of the modification set at \(t\), together with the original law's null set. Nonsingularity makes this union null.
+
+Apply Theorem 3.1, strict versions, with acting group \(\mathbb R\) and target \(L\). Its hypotheses are exactly a strict nonsingular standard measured action of an lcsc group, a Polish target, joint Borel measurability, and the fixed-pair almost-everywhere cocycle law. Its path-space and Haar-repair proof yields an invariant conull Borel \(E\subseteq X_r\) and a strict jointly Borel pair \((\sigma_1,\sigma_2):\mathbb R\times E\to L\), satisfying
+\begin{equation*}
+\adjustbox{max width=\displaywidth}{$\displaystyle \sigma_i(t,\cdot)=\rho_i(t,\cdot)\quad\text{almost everywhere for each fixed }t,
+ \qquad
+ \sigma_2(t,x)\sigma_1(t,x)^{-1}\in K\quad(t\in\mathbb R,\ x\in E).$} \tag{F9}
+\end{equation*}
+The strict law includes the unit value and holds for all time pairs and all points of \(E\).
+
+We can now pass to the section. Put \(Z_0=\{z:(z,0)\in E\}\). This is Borel. Invariance gives \((z,u)\in E\) exactly when \(z\in Z_0\), and \(z\in Z_0\) exactly when \(Sz\in Z_0\). The complement's zero product measure in (F5), together with \(r(z)>0\), makes \(\nu(Z\setminus Z_0)=0\). Restrict to this base. The strict pair is now defined at every section point and every point above it.
+
+\par\noindent\textbf{Reduce the returns and reconstruct every flow arrow}\par 
+
+For the strict pair define
+\begin{equation*}
+a_i(z,u)=\sigma_i(u,(z,0)),\qquad
+ c_i(S^nz,z)=\sigma_i(R_n(z),(z,0)).
+\tag{F12}
+\end{equation*}
+The graph of each \(S^n\) is Borel; the graphs are disjoint by aperiodicity, and their countable union is \(R_S\). Thus the second formula is Borel on \(R_S\). The strict law and (F6) make \(c_i\) a cocycle on this relation. The closed-pair condition gives \(c_2c_1^{-1}\in K\) at every arrow.
+
+For \(F_t(z,u)=(y,v)\), the three successive arrows go down to \((z,0)\), through the return arrow to \((y,0)\), and up to \((y,v)\). Their times sum to \(-u+R_n(z)+v=t\). The strict inverse and composition laws therefore give
+\begin{equation*}
+\sigma_i(t,(z,u))=a_i(y,v)c_i(y,z)a_i(z,u)^{-1}.
+\tag{F13}
+\end{equation*}
+This includes negative crossings. In particular the gauge removing vertical transport uses the inverse at the range:
+\(a_i(F_tx)^{-1}\sigma_i(t,x)a_i(x)=c_i(y,z)\).
+
+The marker lemma supplies the exact finite exhaustion. Apply the fully proved finite-relation cohomology reduction, Theorem 6.1, with its small-correction and extension proofs. The return system is nonsingular, and a probability equivalent to \(\nu\) supplies its standard measured base. The theorem gives Borel \(g:Z\to K\) and \(\ell:R_S\to H\) with
+\begin{equation*}
+c_2(y,z)=\ell(y,z)g(y)c_1(y,z)g(z)^{-1}.
+\tag{F14}
+\end{equation*}
+Its construction preserves each old arrow's discrepancy exactly when enlarging a finite stage; only the corrections on units converge. Hence \(\ell\) takes values in \(H\), even when \(H\) is nonclosed. Neither ergodicity nor a uniform bound on finite class sizes is required by that proof.
+
+\textbf{Constructing the return correction.} Here are the finite-stage maps behind
+(F14). This also specifies where membership in \(H\), rather than merely in
+\(K=\overline H\), enters the argument. Write the marker exhaustion as
+\(R_0\subseteq R_1\subseteq\cdots\), with \(R_0\) the diagonal and union \(R_S\).
+Choose an injective Borel code \(\beta:Z\to[0,1]\). In each finite
+\(R_n\)-class let \(t_n(x)\) be the point with least code, and put
+\(S_n=\{x:t_n(x)=x\}\). These maps are Borel: the countable-section theorem
+enumerates the class by Borel partial maps, and being its least coded point
+is a countable collection of Borel comparisons. Finiteness ensures that the
+least value is attained. Moreover \(S_{n+1}\subseteq S_n\).
+
+Fix a complete compatible metric \(d\) on \(P\); no invariance of this
+metric under multiplication is required. Start with \(g_0=1\). At stage
+\(n\), define the cocycle and its discrepancy on the whole return relation by
+\begin{equation*}
+A_n(y,x)=g_n(y)c_1(y,x)g_n(x)^{-1},\qquad
+ D_n(y,x)=c_2(y,x)A_n(y,x)^{-1}.
+\tag{F14a}
+\end{equation*}
+We maintain \(g_n:Z\to K\), \(g_n|_{S_n}=1\), and \(D_n|_{R_n}\in H\).
+All three conditions hold at \(n=0\).
+
+Set \(\eta_n=2^{-n-1}\). For each old root \(t\in S_n\), choose
+a positive Borel radius \(\varepsilon_n(t)\) such that
+\begin{equation*}
+d\bigl(g_n(x)c_1(x,t)v c_1(t,x),g_n(x)\bigr)<\eta_n
+ \quad(x\,R_n\,t,\ d(v,1)<\varepsilon_n(t)).
+\tag{F14b}
+\end{equation*}
+Continuity gives such a radius simultaneously for the finitely many \(x\)
+in that class. Its choice can be made Borel without taking an uncountable
+supremum. Fix a countable dense set \((p_j)\) in \(P\), test the radii
+\(2^{-k}\), and require the displayed distances to be at most \(\eta_n/2\)
+for every enumerated class point and every \(p_j\) in the open ball.
+These are countably many Borel tests. A sufficiently small radius passes.
+Density and continuity then give a bound of \(\eta_n/2<\eta_n\) throughout
+that open ball. Take the first passing radius.
+
+For \(t\in S_n\), write \(r(t)=t_{n+1}(t)\). Since the least point of a
+new class is also least in its old class, \(r(t)\in S_{n+1}\).
+Choose a countable sequence \((b_j)\) in \(H\) dense in \(K\), including \(1\).
+Such a sequence is obtained by choosing a point of \(H\) in each nonempty
+member of a countable base of \(K\). Put
+\begin{equation*}
+e(t)=c_2(t,r(t))c_1(t,r(t))^{-1}\in K,\qquad
+ w_n(t)=b(t)^{-1}e(t),
+\tag{F14c}
+\end{equation*}
+where \(b(t)\) is the first \(b_j\) making
+\(d(b_j^{-1}e(t),1)<\varepsilon_n(t)\). Density and continuity guarantee
+a choice, and its first-index rule is Borel. At \(t\in S_{n+1}\), prescribe
+\(b(t)=1\), so \(w_n(t)=1\). For old roots \(t,t'\) in the same new class,
+their common \(r\) and the cocycle identities give
+\begin{equation*}
+c_2(t',t)
+ =b(t')w_n(t')c_1(t',t)w_n(t)^{-1}b(t)^{-1}.
+\tag{F14d}
+\end{equation*}
+Thus the discrepancy from the cocycle corrected by \(w_n\) is in \(H\):
+it is \(b(t')\) times a conjugate of \(b(t)^{-1}\).
+
+Extend this correction from old roots to every point by
+\begin{equation*}
+g_{n+1}(x)=
+ g_n(x)c_1(x,t_n(x))w_n(t_n(x))c_1(t_n(x),x).
+\tag{F14e}
+\end{equation*}
+Normality of \(K\) makes this \(K\)-valued. It is Borel, is one on
+\(S_{n+1}\), and (F14b) gives \(d(g_{n+1}(x),g_n(x))<\eta_n\).
+For an old pair \(y\,R_n\,x\), put \(t=t_n(y)=t_n(x)\).
+Substitution, with every factor kept in order, gives
+\begin{equation*}
+\begin{aligned}
+ A_{n+1}(y,x)
+ &=g_n(y)c_1(y,t)w_n(t)
+   \bigl[c_1(t,y)c_1(y,x)c_1(x,t)\bigr]
+   w_n(t)^{-1}c_1(t,x)g_n(x)^{-1}\\
+ &=g_n(y)c_1(y,x)g_n(x)^{-1}=A_n(y,x).
+ \end{aligned}
+\tag{F14f}
+\end{equation*}
+The bracket is \(1\). Consequently \(D_{n+1}=D_n\) on \(R_n\) exactly.
+
+On pairs of old roots, (F14e) is just \(g_{n+1}=w_n\), so (F14d)
+puts the new discrepancy in \(H\). Any pair in \(R_{n+1}\) factors through
+its two old roots. The outer arrows lie in \(R_n\), and the middle arrow
+is a pair of roots. For any composable return arrows \(\gamma,\delta\),
+multiplication of \(c_2=D_{n+1}A_{n+1}\) gives
+\begin{equation*}
+D_{n+1}(\gamma\delta)
+ =D_{n+1}(\gamma)\,
+   A_{n+1}(\gamma)D_{n+1}(\delta)A_{n+1}(\gamma)^{-1}.
+\tag{F14g}
+\end{equation*}
+Normality of \(H\) therefore proves \(D_{n+1}|_{R_{n+1}}\in H\).
+This completes the induction.
+
+The summable bounds \(\eta_n\) make \((g_n(x))\) Cauchy at every \(x\).
+Let \(g(x)=\lim_n g_n(x)\); completeness and closedness of \(K\) give
+\(g(x)\in K\). The limit is Borel. Indeed, for every nonempty closed
+\(C\subseteq P\), its inverse image is the Borel set
+\begin{equation*}
+\{x:g(x)\in C\}
+ =\bigcap_{k\ge1}\ \bigcup_{N\ge0}\ \bigcap_{n\ge N}
+       \{x:d(g_n(x),C)<1/k\}.
+\tag{F14h}
+\end{equation*}
+The empty closed set has empty inverse image.
+
+For an arrow \((y,x)\), take the first \(n\) with \((y,x)\in R_n\)
+and set \(\ell(y,x)=D_n(y,x)\). The first-stage sets are Borel, and
+(F14f) makes every later value identical. Hence \(\ell\) is Borel and
+\(H\)-valued. Passing to the limit in
+\(c_2(y,x)=D_m(y,x)g_m(y)c_1(y,x)g_m(x)^{-1}\), for \(m\ge n\),
+proves (F14). The argument takes a limit only in the closed group \(K\);
+the value in \(H\) was already fixed at a finite stage.
+
+Put, for \(x=(z,u)\) and \(F_tx=(y,v)\),
+\begin{equation*}
+\begin{aligned}
+ k(z,u)&=a_2(z,u)g(z)a_1(z,u)^{-1},\\
+ h_\sigma(t,x)&=a_2(y,v)\ell(y,z)a_2(y,v)^{-1}.
+ \end{aligned}
+\tag{F15}
+\end{equation*}
+All maps are Borel. Normality gives \(h_\sigma\in H\). Also
+\begin{equation*}
+k(z,u)=
+ \bigl[a_2(z,u)g(z)a_2(z,u)^{-1}\bigr]
+ \bigl[a_2(z,u)a_1(z,u)^{-1}\bigr]\in K,
+\tag{F16}
+\end{equation*}
+using normality for the first factor and the pair condition for the second.
+
+The factor order can be checked without commuting anything:
+\begin{equation*}
+\begin{aligned}
+ &k(y,v)\sigma_1(t,(z,u))k(z,u)^{-1}\\
+ &\quad=a_2(y,v)g(y)c_1(y,z)g(z)^{-1}a_2(z,u)^{-1}.
+ \end{aligned}
+\tag{F17}
+\end{equation*}
+Multiplication on the left by \(h_\sigma\), followed by (F14) and (F13), yields
+\begin{equation*}
+\sigma_2(t,x)
+   =h_\sigma(t,x)k(F_tx)\sigma_1(t,x)k(x)^{-1}
+ \qquad(t\in\mathbb R,\ x\in E).
+\tag{F18}
+\end{equation*}
+For the exact-representative strictification in (F9), take \(f=k\) and \(h=h_\sigma\), transfer them to the original invariant conull model, and extend them by the identity elsewhere. For each fixed \(t\), the two equalities in (F9) then turn (F18) into (F3). This proves the theorem.
+
+\par\noindent\textbf{An alternative: paths and a selected constant orbit}\par 
+
+We now prove the cohomologous strictification used in the second route. It needs only a strict nonsingular Borel real flow on a standard sigma-finite space; proper ergodicity will be used only when the strict cocycle is reduced on a suspension. Let \(L\) be any Polish group with a compatible complete metric \(d\), and write
+\begin{equation*}
+w(t)=\tfrac12e^{-|t|},\qquad
+ \mathcal P=L^0(\mathbb R,L),\qquad
+ D(p,q)=\int_{\mathbb R}\min\{1,d(p(t),q(t))\}w(t)\,dt.
+\tag{F19}
+\end{equation*}
+Paths are identified modulo Lebesgue null sets. The metric is convergence in the finite measure \(w(t)dt\), whose null sets are the Lebesgue null sets.
+
+The space \(\mathcal P\) is Polish. For completeness, choose from a metric Cauchy sequence a subsequence whose consecutive distances are at most \(2^{-2n}\). The set where its consecutive pointwise distance exceeds \(2^{-n}\) has probability at most \(2^{-n}\). The measure of the union of these sets after index \(N\) tends to zero. Outside their limsup the path values are Cauchy in \(d\), so have a pointwise limit in \(L\). Set a default value on the remaining null set. The limit is measurable, and bounded convergence gives metric convergence of the subsequence; the Cauchy property gives convergence of the whole sequence.
+
+For separability, first approximate any measurable path by a countably valued path with values in a fixed countable dense subset of \(L\), using first-index choices in balls of a prescribed radius. Truncate to finitely many values outside a set of small probability. Every Borel subset of \(\mathbb R\) is approximable in the probability \(w(t)dt\) by the algebra of finite unions of rational intervals: the class of approximable sets contains that algebra and is closed under complements and countable unions by finite-measure truncation, so the monotone-class theorem applies. Completed-measurable sets have the same approximation by Borel versions. This produces a countable dense family of simple paths.
+
+Pointwise multiplication and inversion make \(\mathcal P\) a Polish group. Indeed, convergence in measure has a pointwise almost-everywhere convergent subsequence; continuity of multiplication and inversion, followed by the same subsequence argument for every subsequence, proves continuity of these operations. Constant paths form a closed subgroup identified with \(L\). On constants the metric is \(\min\{1,d\}\), so the inverse identification, denoted \(\Gamma\), is continuous.
+
+Translation \(T_sp(t)=p(t+s)\) satisfies
+\begin{equation*}
+D(T_sp,T_sq)\le e^{|s|}D(p,q).
+\tag{F20}
+\end{equation*}
+For simple paths on rational intervals, continuity in \(s\) follows by estimating the measure of the small intervals swept out by their endpoints. Density and (F20) extend it to all paths and give joint continuity in \((s,p)\). Translations commute with multiplication by right constants.
+
+For a jointly Borel \(L\)-valued cocycle \(\rho\), define
+\begin{equation*}
+\Phi(x)=[t\mapsto\rho(t,x)]\in\mathcal P.
+\tag{F21}
+\end{equation*}
+Its distances to the countable dense simple paths are Borel parameter integrals. Consequently \(\Phi\) is Borel.
+
+Every right-constant orbit \(pL=\{pa:a\in L\}\) is closed. If \(pa_n\to q\) in measure, choose a subsequence converging pointwise almost everywhere. At one time in that conull set,
+\(a_n\to p(t)^{-1}q(t)=a\); at every other good time the same limit gives \(q=pa\). Thus \(q\in pL\).
+
+We construct a Borel choice depending only on this closed orbit. Fix dense sequences \((a_j)\) in \(L\) and \((p_j)\) in \(\mathcal P\). For every open \(V\subseteq\mathcal P\),
+\begin{equation*}
+pL\cap V\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ pa_j\in V\text{ for some }j.
+\tag{F22}
+\end{equation*}
+These are Borel tests. Choose the first centre \(p_j\) whose open ball of radius \(1/2\) meets \(pL\). At stage \(n>1\), choose the first centre whose ball of radius \(2^{-n}\) meets \(pL\) and whose distance from the preceding centre is less than \(2^{-(n-1)}+2^{-n}\). Such a centre exists: start at a point of the orbit in the preceding open ball, then choose a dense centre sufficiently close to it. Every choice is Borel.
+
+The centre sequence is Cauchy, and its distances from the closed orbit tend to zero. Let \(Q(p)\) be its limit. It belongs to \(pL\), and it is Borel as a pointwise limit of Borel maps into a Polish space. Since all the tests depend only on the orbit,
+\begin{equation*}
+Q(pa)=Q(p),\qquad Q(Q(p))=Q(p).
+\tag{F23}
+\end{equation*}
+Hence \(Y=\{p:Q(p)=p\}\) is a standard Borel subset of \(\mathcal P\), selecting exactly one path from each constant orbit. On \(Y\), put
+\begin{equation*}
+A_sy=Q(T_sy).
+\tag{F24}
+\end{equation*}
+This is a jointly Borel action: translation takes constant orbits to constant orbits, so (F23) gives \(A_sA_t=A_{s+t}\) and \(A_0=\operatorname{id}\).
+
+\#\# Recover one equivariant map by essential values
+
+Suppose a Borel \(j:X\to Y\) satisfies \(j(F_sx)=A_sj(x)\) almost everywhere for every fixed \(s\). Put
+\begin{equation*}
+\Theta_x(t)=A_{-t}j(F_tx).
+\tag{F25}
+\end{equation*}
+Fubini gives essential constancy with value \(j(x)\) for almost every \(x\). There is also an explicit Borel test for all sources at which essential constancy holds. Choose an injective Borel code \(\chi:Y\to[0,1]\) with Borel image and inverse. Take the mean of \(\chi(\Theta_x(t))\) against \(w(t)dt\), require its variance to be zero and its mean to lie in \(\chi(Y)\). Each condition is Borel by parameter integration and Borel coding. Call the resulting set \(X_0\); applying \(\chi^{-1}\) to the mean gives a Borel \(j':X_0\to Y\).
+
+Variance zero means the scalar function equals its mean almost everywhere, and injectivity of the code gives the unique essential value in \(Y\). Conversely any essentially constant path passes the test. Thus \(X_0\) is conull and \(j'=j\) almost everywhere. The exact point actions give
+\begin{equation*}
+\Theta_{F_sx}(t)=A_s\Theta_x(t+s).
+\tag{F26}
+\end{equation*}
+Translation preserves Lebesgue null sets. A bijection of \(Y\) carries a path with one essential value to a path with one essential value, and its inverse proves the converse. Therefore \(X_0\) is invariant under every \(F_s\), and (F26) identifies the values:
+\begin{equation*}
+j'(F_sx)=A_sj'(x)\qquad(s\in\mathbb R,\ x\in X_0).
+\tag{F27}
+\end{equation*}
+No uncountable intersection of good sets was used.
+
+\#\# A strict cocycle in the same measurable cohomology class
+
+Apply this repair to \(j=Q\Phi\), where \(\Phi\) is (F21). For a fixed \(s\), the cocycle law and Fubini give
+\begin{equation*}
+T_s\Phi(x)=\Phi(F_sx)\rho(s,x)
+ \quad\text{in }\mathcal P\text{ for almost every }x.
+\tag{F28}
+\end{equation*}
+Thus \(j(F_sx)=A_sj(x)\) almost everywhere, as required. Regard its repaired map \(j'\) as a path-valued Borel function \(\zeta:X_0\to Y\subseteq\mathcal P\). Exact equivariance says that \(T_s\zeta(x)\) and \(\zeta(F_sx)\) belong to the same constant orbit. Their quotient is consequently a constant path. Define
+\begin{equation*}
+\sigma(s,x)=\Gamma\!\left(\zeta(F_sx)^{-1}T_s\zeta(x)\right),
+ \qquad
+ T_s\zeta(x)=\zeta(F_sx)\sigma(s,x).
+\tag{F29}
+\end{equation*}
+The formula and continuity of \(\Gamma\) on constants make \(\sigma\) jointly Borel.
+
+For all \(s,t,x\), translate the second equation in (F29) by \(t\), apply it at \(F_sx\), and use commutation with right constants. One obtains
+\[
+ T_{t+s}\zeta(x)
+   =\zeta(F_{t+s}x)\sigma(t,F_sx)\sigma(s,x).
+\]
+The constant in (F29) is unique; hence \(\sigma\) satisfies the strict cocycle law. At zero its value is the identity.
+
+On the conull Borel set where \(j'=j\), the paths \(\Phi(x)\) and \(\zeta(x)\) are in the same constant orbit. Set
+\[
+ b(x)=\Gamma(\zeta(x)^{-1}\Phi(x))
+\]
+there, and set \(b=1\) elsewhere. For each fixed \(s\), both \(x\) and \(F_sx\) lie in this good set almost everywhere by nonsingularity. Comparing (F28) with (F29) gives
+\begin{equation*}
+\sigma(s,x)=b(F_sx)\rho(s,x)b(x)^{-1}
+ \quad\text{almost everywhere for each fixed }s.
+\tag{F30}
+\end{equation*}
+This proves cohomologous strictification with no Haar measure on the target group.
+
+Apply this entire construction to the single \(L\)-valued pair from (F8). Then \(b=(b_1,b_2)\) also takes values in \(L\), including its default identity values. In particular,
+\begin{equation*}
+b_2(x)b_1(x)^{-1}\in K,\qquad
+ \sigma_2(t,x)\sigma_1(t,x)^{-1}\in K
+\tag{F31}
+\end{equation*}
+at every source where the strict pair is used. The pair is strictified together; the closure condition survives the change of coordinates.
+
+For this alternative pair, the suspension, marker and return arguments give the same \(k,h_\sigma\) and exact identity (F18). Define
+\begin{equation*}
+\begin{aligned}
+ f(x)&=b_2(x)^{-1}k(x)b_1(x),\\
+ h(t,x)&=b_2(F_tx)^{-1}h_\sigma(t,x)b_2(F_tx).
+ \end{aligned}
+\tag{F32}
+\end{equation*}
+Normality of \(H\) gives \(h\in H\). For the correction,
+\begin{equation*}
+f(x)=
+ \bigl[b_2(x)^{-1}k(x)b_2(x)\bigr]
+ \bigl[b_2(x)^{-1}b_1(x)\bigr]\in K.
+\tag{F33}
+\end{equation*}
+The first factor belongs to \(K\) by normality. The second is the conjugate by \(b_2(x)^{-1}\) of \((b_2(x)b_1(x)^{-1})^{-1}\), so (F31) and normality put it in \(K\) as well.
+
+Fix \(t\). Substitute both equalities (F30) in (F18), on their common conull set. Multiplying by \(b_2(F_tx)^{-1}\) on the left and \(b_2(x)\) on the right leaves precisely (F3) with (F32). Extend \(f,h\) by the identity on the omitted invariant null set and transfer through the suspension isomorphism. This proves the same theorem while retaining the explicit cohomological gauges.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}10-\allowbreak{}29}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III} (2003); Corollary XIII.3.29}
+\unituses{\ref{oa:paired-cohomologous-strictification-with-closed-gauge}, \ref{oa:exact-suspension-model-for-properly-ergodic-flows}, \ref{oa:properly-ergodic-suspension-base-aperiodicity}, \ref{oa:signed-roof-sums-and-borel-crossing-integers}, \ref{oa:invariant-conull-suspension-restricts-to-conull-section-base}, \ref{oa:aperiodic-borel-automorphism-finite-exhaustion}, \ref{oa:strict-flow-cocycles-on-the-return-relation}, \ref{oa:three-arrow-reconstruction-of-strict-flow-cocycles}, \ref{oa:pointwise-finite-exhaustion-cocycle-reduction}, \ref{oa:reconstructing-the-flow-correction-from-returns}, \ref{oa:return-through-paired-cohomological-gauges}}\end{unitnotes}
+
+\section{Hyperfinite cocycle reduction}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{theorem}[Finite relations admit arbitrarily small closure-valued unit corrections]\label{oa:small-finite-relation-correction}
+On a finite-class full-unit relation \(F\), given a positive Borel function \(\varepsilon\), there are Borel \(f:X\to K\) and \(h:F\to H\) such that
+
+\begin{equation*}
+q=hp^f,\qquad d(f(x),1)<\varepsilon(x),\qquad f(t(x))=1.
+\tag{CLR.5}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Here \(t\) is the finite least-point selector. To prove it, put \(p_x=p(x,t(x))\), \(q_x=q(x,t(x))\), and \(d_x=q_xp_x^{-1}\in K\). Choose a countable subset \(\{k_j\}\subset H\) dense in \(K\), using a countable base of \(K\). At a nonroot take the first \(k_j\) such that \(d(k_j^{-1}d_x,1)<\varepsilon(x)\); at a root use \(k_x=1\). Density and continuity ensure existence and the first-index rule is Borel. Set \(f(x)=k_x^{-1}d_x\). Then
+
+\begin{equation*}
+q(y,x)=k_y p^f(y,x)k_x^{-1}.
+\tag{CLR.6}
+\end{equation*}
+
+Thus \(h=q(p^f)^{-1}\) is Borel and lies in \(H\), by normality. This proves (CLR.5), including variable finite class sizes; it is LIFT Lemma 4.1.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}62-\allowbreak{}66}
+\unituses{\ref{oa:finite-borel-class-sorting}, \ref{oa:closure-of-a-normal-subgroup}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[Finite transported errors admit positive Borel control radii]\label{oa:borel-radii-for-finite-transport-errors}
+For each old root \(t\), choose a Borel radius \(\varepsilon(t)>0\) which makes
+
+\begin{equation*}
+d\bigl(f_n(x)p(x,t)wp(t,x),f_n(x)\bigr)<\eta
+ \quad(x\,F_n\,t)
+\tag{CLR.8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+whenever \(d(w,1)<\varepsilon(t)\). Here is a measurable choice rather than an appeal to pointwise continuity alone. Test radii \(2^{-j}\), requiring the left side to be at most \(\eta/2\) for every member of the finite class and every point of a fixed countable dense subset of \(P\) in the indicated open ball. Finite selection and countably many comparisons make these Borel tests. Continuity makes some sufficiently small radius pass, and density extends its bound to the whole open ball. Take the first passing radius.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}86-\allowbreak{}94}
+\unituses{\ref{oa:finite-borel-class-sorting}}\end{unitnotes}
+\begin{standing}P is a group, H is normal, and qj,aj belong to P with qj aj\textasciicircum{}(-1) in H.\end{standing}
+\begin{lemma}[Products preserve errors in a normal subgroup]\label{oa:normal-subgroup-discrepancies-compose}
+Normality makes this \(K\)-valued; (CLR.8) gives the distance bound. On an old arrow the inserted terms have the same root and cancel, giving \(p^{f_{n+1}}=p^{f_n}\) exactly. On a new arrow split the transport at its two old roots. Each old leg and the quotient leg has discrepancy in \(H\); normality keeps the discrepancy of their product in \(H\). Hence \(h_{n+1}=q(p^{f_{n+1}})^{-1}\) works everywhere and agrees exactly with \(h_n\) on old arrows. At a new root all inserted and old values are one. This proves (CLR.7), the full extension argument of LIFT Lemma 5.1. No invariant metric on \(P\) was assumed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}103-\allowbreak{}103}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{theorem}[Finite-stage corrections can move summably while preserving every old error]\label{oa:finite-corrections-preserve-old-errors}
+Suppose \(f_n,h_n\) satisfy \(q=h_np^{f_n}\) on \(F_n\), with \(f_n=1\) on \(S_n\). For any \(\eta>0\) they can be extended to \(F_{n+1}\) so that
+
+\begin{equation*}
+d(f_{n+1}(x),f_n(x))<\eta,\qquad
+ h_{n+1}|_{F_n}=h_n,\qquad f_{n+1}|_{S_{n+1}}=1.
+\tag{CLR.7}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+For each old root \(t\), choose a Borel radius \(\varepsilon(t)>0\) which makes
+
+\begin{equation*}
+d\bigl(f_n(x)p(x,t)wp(t,x),f_n(x)\bigr)<\eta
+ \quad(x\,F_n\,t)
+\tag{CLR.8}
+\end{equation*}
+
+whenever \(d(w,1)<\varepsilon(t)\). Here is a measurable choice rather than an appeal to pointwise continuity alone. Test radii \(2^{-j}\), requiring the left side to be at most \(\eta/2\) for every member of the finite class and every point of a fixed countable dense subset of \(P\) in the indicated open ball. Finite selection and countably many comparisons make these Borel tests. Continuity makes some sufficiently small radius pass, and density extends its bound to the whole open ball. Take the first passing radius.
+
+Apply (CLR.5) on \(F_{n+1}|_{S_n}\) with these radii to obtain \(w:S_n\to K\), equal to one on \(S_{n+1}\), whose quotient-arrow discrepancies lie in \(H\). Define
+
+\begin{equation*}
+f_{n+1}(x)=f_n(x)p(x,t_nx)w(t_nx)p(t_nx,x).
+\tag{CLR.9}
+\end{equation*}
+
+Normality makes this \(K\)-valued; (CLR.8) gives the distance bound. On an old arrow the inserted terms have the same root and cancel, giving \(p^{f_{n+1}}=p^{f_n}\) exactly. On a new arrow split the transport at its two old roots. Each old leg and the quotient leg has discrepancy in \(H\); normality keeps the discrepancy of their product in \(H\). Hence \(h_{n+1}=q(p^{f_{n+1}})^{-1}\) works everywhere and agrees exactly with \(h_n\) on old arrows. At a new root all inserted and old values are one. This proves (CLR.7), the full extension argument of LIFT Lemma 5.1. No invariant metric on \(P\) was assumed.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}78-\allowbreak{}83}
+\unituses{\ref{oa:small-finite-relation-correction}, \ref{oa:borel-radii-for-finite-transport-errors}, \ref{oa:normal-subgroup-discrepancies-compose}, \ref{oa:closure-of-a-normal-subgroup}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{unit}[Small corrections with exact error preservation]\label{oa:cohomology-source-section-2}
+Let \(P\) be a Polish group with a compatible complete metric \(d\), let \(H\) be a Borel normal subgroup, and put \(K=\overline H\). It is a closed normal subgroup: conjugation carries limits of elements of \(H\) to limits in \(H\). Suppose \(p,q:R\to P\) are Borel homomorphisms and
+
+\begin{equation*}
+q(y,x)p(y,x)^{-1}\in K.
+\tag{CLR.4}
+\end{equation*}
+
+We write \(p^f(y,x)=f(y)p(y,x)f(x)^{-1}\).
+
+\textbf{Finite correction.} On a finite-class full-unit relation \(F\), given a positive Borel function \(\varepsilon\), there are Borel \(f:X\to K\) and \(h:F\to H\) such that
+
+\begin{equation*}
+q=hp^f,\qquad d(f(x),1)<\varepsilon(x),\qquad f(t(x))=1.
+\tag{CLR.5}
+\end{equation*}
+
+Here \(t\) is the finite least-point selector. To prove it, put \(p_x=p(x,t(x))\), \(q_x=q(x,t(x))\), and \(d_x=q_xp_x^{-1}\in K\). Choose a countable subset \(\{k_j\}\subset H\) dense in \(K\), using a countable base of \(K\). At a nonroot take the first \(k_j\) such that \(d(k_j^{-1}d_x,1)<\varepsilon(x)\); at a root use \(k_x=1\). Density and continuity ensure existence and the first-index rule is Borel. Set \(f(x)=k_x^{-1}d_x\). Then
+
+\begin{equation*}
+q(y,x)=k_y p^f(y,x)k_x^{-1}.
+\tag{CLR.6}
+\end{equation*}
+
+Thus \(h=q(p^f)^{-1}\) is Borel and lies in \(H\), by normality. This proves (CLR.5), including variable finite class sizes; it is LIFT Lemma 4.1.
+
+\textbf{Extension with exact preservation.} Suppose \(f_n,h_n\) satisfy \(q=h_np^{f_n}\) on \(F_n\), with \(f_n=1\) on \(S_n\). For any \(\eta>0\) they can be extended to \(F_{n+1}\) so that
+
+\begin{equation*}
+d(f_{n+1}(x),f_n(x))<\eta,\qquad
+ h_{n+1}|_{F_n}=h_n,\qquad f_{n+1}|_{S_{n+1}}=1.
+\tag{CLR.7}
+\end{equation*}
+
+For each old root \(t\), choose a Borel radius \(\varepsilon(t)>0\) which makes
+
+\begin{equation*}
+d\bigl(f_n(x)p(x,t)wp(t,x),f_n(x)\bigr)<\eta
+ \quad(x\,F_n\,t)
+\tag{CLR.8}
+\end{equation*}
+
+whenever \(d(w,1)<\varepsilon(t)\). Here is a measurable choice rather than an appeal to pointwise continuity alone. Test radii \(2^{-j}\), requiring the left side to be at most \(\eta/2\) for every member of the finite class and every point of a fixed countable dense subset of \(P\) in the indicated open ball. Finite selection and countably many comparisons make these Borel tests. Continuity makes some sufficiently small radius pass, and density extends its bound to the whole open ball. Take the first passing radius.
+
+Apply (CLR.5) on \(F_{n+1}|_{S_n}\) with these radii to obtain \(w:S_n\to K\), equal to one on \(S_{n+1}\), whose quotient-arrow discrepancies lie in \(H\). Define
+
+\begin{equation*}
+f_{n+1}(x)=f_n(x)p(x,t_nx)w(t_nx)p(t_nx,x).
+\tag{CLR.9}
+\end{equation*}
+
+Normality makes this \(K\)-valued; (CLR.8) gives the distance bound. On an old arrow the inserted terms have the same root and cancel, giving \(p^{f_{n+1}}=p^{f_n}\) exactly. On a new arrow split the transport at its two old roots. Each old leg and the quotient leg has discrepancy in \(H\); normality keeps the discrepancy of their product in \(H\). Hence \(h_{n+1}=q(p^{f_{n+1}})^{-1}\) works everywhere and agrees exactly with \(h_n\) on old arrows. At a new root all inserted and old values are one. This proves (CLR.7), the full extension argument of LIFT Lemma 5.1. No invariant metric on \(P\) was assumed.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}53-\allowbreak{}103}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[Summable complete-metric corrections and stabilized subgroup errors have a Borel limit]\label{oa:summable-unit-corrections-and-stabilized-errors}
+Begin with (CLR.5) on \(F_1\), then apply (CLR.7) with successive bounds \(2^{-n}\). At every unit the corrections form a Cauchy sequence in the complete metric. Its limit \(f\) is Borel and lies in closed \(K\). On an arrow in \(F_n\), the errors \(h_m\) are exactly constant for \(m\geq n\). Define \(h\) by that constant, using the first stage containing the arrow. It is Borel and lies in \(H\), even if \(H\) is not closed. Pass to the limit only in the unit corrections in the finite-stage identity. Continuity of multiplication and inversion proves (CLR.10). This is also LIFT Theorem 6.1.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}114-\allowbreak{}114}
+\unituses{\ref{oa:finite-corrections-preserve-old-errors}, \ref{oa:polish-pointwise-borel-metric-limit}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{theorem}[Cocycles agreeing modulo a closed normal subgroup admit subgroup-valued stabilized errors]\label{oa:hyperfinite-cohomology-reduction}
+Under (CLR.1) and (CLR.4), there are Borel maps \(f:X\to K\) and \(h:R\to H\) with
+
+\begin{equation*}
+q(y,x)=h(y,x)f(y)p(y,x)f(x)^{-1}.
+\tag{CLR.10}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Begin with (CLR.5) on \(F_1\), then apply (CLR.7) with successive bounds \(2^{-n}\). At every unit the corrections form a Cauchy sequence in the complete metric. Its limit \(f\) is Borel and lies in closed \(K\). On an arrow in \(F_n\), the errors \(h_m\) are exactly constant for \(m\geq n\). Define \(h\) by that constant, using the first stage containing the arrow. It is Borel and lies in \(H\), even if \(H\) is not closed. Pass to the limit only in the unit corrections in the finite-stage identity. Continuity of multiplication and inversion proves (CLR.10). This is also LIFT Theorem 6.1.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}107-\allowbreak{}111}
+\unituses{\ref{oa:small-finite-relation-correction}, \ref{oa:finite-corrections-preserve-old-errors}, \ref{oa:summable-unit-corrections-and-stabilized-errors}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[The subgroup error satisfies an explicit twisted cocycle identity]\label{oa:twisted-cocycle-law-for-errors}
+The error is generally a twisted cocycle. Put \(a=p^f\). At composable arrows \(\gamma_2,\gamma_1\), substitute \(q=ha\) in the two homomorphism laws and cancel the rightmost factor. The exact result is
+
+\begin{equation*}
+h(\gamma_2\gamma_1)
+ =h(\gamma_2)a(\gamma_2)h(\gamma_1)a(\gamma_2)^{-1}.
+\tag{CLR.11}
+\end{equation*}
+
+If \(P\) is abelian, the conjugation disappears. Merely taking limits of \(H\)-valued errors would prove membership in \(K\) only; exact stabilization in (CLR.7) is what preserves the stronger conclusion.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}116-\allowbreak{}124}
+\unituses{\ref{oa:hyperfinite-cohomology-reduction}, \ref{oa:normal-subgroup-discrepancies-compose}}\end{unitnotes}
+\begin{standing}P=R additively, H=Q, K=R; the relation has two points.\end{standing}
+\begin{example}[A two-point rational-error problem requires a closure-valued correction]\label{oa:rational-error-irrational-unit-correction}
+The correction need not be \(H\)-valued. For the additive group \(P=\mathbb R\), \(H=\mathbb Q\), and a two-point full relation, take \(p=0\) and \(q(1,0)=\sqrt2\). If both \(f\) and \(h\) were rational-valued, (CLR.10) on this arrow would express \(\sqrt2\) as a sum of three rational numbers, a contradiction. Taking \(f(0)=0,f(1)=\sqrt2\) and \(h=0\) satisfies the required closure-valued version.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}126-\allowbreak{}126}\end{unitnotes}
+\begin{standing}P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. The flow is strict, jointly Borel and nonsingular; the paired cocycle laws and membership in L hold almost everywhere for each fixed time or fixed pair of times.\end{standing}
+\begin{lemma}[Paired cocycles preserve the normal-closure constraint in a closed Polish subgroup]\label{oa:closed-paired-cocycle-group}
+We first use the complete cohomologous strictification proof in FLOW, Sections \textbf{An alternative: paths and a selected constant orbit}, \textbf{Recover one equivariant map by essential values}, and \textbf{A strict cocycle in the same measurable cohomology class}, equations (F19)--(F31). Apply it to the closed Polish subgroup
+\end{lemma}
+\begin{proof}
+\begin{equation*}
+L=\{(u,v)\in P^2:v u^{-1}\in K\}.
+\tag{CLR.14}
+\end{equation*}
+
+It is a subgroup by normality of \(K\), and closed by continuity. Replace the original pair by \((1,1)\) wherever it is outside \(L\). At each fixed time this changes a null set. For a fixed cocycle identity only three such sets, one translated by a nonsingular map, occur; thus the pair is still a measurable \(L\)-valued cocycle.
+
+For clarity, the strictification proof works in the Polish path group \(L^0(\mathbb R,L)\). It selects a representative of each closed right-constant orbit by a sequence of Borel first-hit balls. Translation gives an action on the selected paths. The almost-equivariant unit map is repaired by the unique essential value of its orbit path; a Borel code's zero-variance test identifies the good set and proves it is invariant, without taking an uncountable intersection of conull sets. Comparing the translated selected paths recovers a strict cocycle. Thus the cited proof supplies an invariant conull set, a Borel \(b=(b_1,b_2):X\to L\), and a strict pair \((\sigma_1,\sigma_2)\) in \(L\), with
+
+\begin{equation*}
+\sigma_i(t,x)=b_i(T_tx)\rho_i(t,x)b_i(x)^{-1}
+\tag{CLR.15}
+\end{equation*}
+
+almost everywhere for each fixed \(t\). Strictifying the pair together preserves both \(b_2b_1^{-1}\in K\) and \(\sigma_2\sigma_1^{-1}\in K\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}147-\allowbreak{}163}
+\unituses{\ref{oa:closure-of-a-normal-subgroup}}
+\unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}84-\allowbreak{}91}\end{unitnotes}
+\begin{standing}An aperiodic nonsingular suspension with finite Borel roof r>=delta>0 is given, together with strict Borel cocycles sigma\_i.\end{standing}
+\begin{lemma}[Strict suspension cocycles factor into vertical and signed return transports]\label{oa:signed-return-cocycles-in-a-suspension}
+Let \(R_n(z)\) be the signed roof sums: zero for \(n=0\), \(\sum_{j=0}^{n-1}r(S^jz)\) for positive \(n\), and \(-\sum_{j=n}^{-1}r(S^jz)\) for negative \(n\). The unique integer with \(R_n(z)\leq u+t<R_{n+1}(z)\) gives
+
+\begin{equation*}
+T_t(z,u)=(S^nz,v),\qquad v=u+t-R_n(z).
+\tag{CLR.17}
+\end{equation*}
+
+Define the vertical and return transports
+
+\begin{equation*}
+a_i(z,u)=\sigma_i(u,(z,0)),\qquad
+ c_i(S^nz,z)=\sigma_i(R_n(z),(z,0)).
+\tag{CLR.18}
+\end{equation*}
+
+Aperiodicity makes the return arrows unambiguous, and their disjoint countable graph presentation makes \(c_i\) Borel. The strict law makes \(c_i\) homomorphisms and gives
+
+\begin{equation*}
+\sigma_i(t,(z,u))=a_i(S^nz,v)c_i(S^nz,z)a_i(z,u)^{-1}.
+\tag{CLR.19}
+\end{equation*}
+
+The motion is down, return, up. Removing the vertical terms uses the inverse at the range, namely \(a_i(T_tx)^{-1}\sigma_i(t,x)a_i(x)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}174-\allowbreak{}196}
+\unituses{\ref{oa:exact-suspension-model-for-properly-ergodic-flows}}\end{unitnotes}
+\begin{standing}P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. The flow is ergodic and has no conull orbit, as specified in the properly-ergodic input of OA-FLOW-L37:10 and OA-FLOW-L38:16. It is strict, jointly Borel, nonsingular and on a nonzero standard sigma-finite space. The initial paired cocycles obey their laws almost everywhere for each fixed pair of times, and agree modulo K almost everywhere for each fixed time.\end{standing}
+\begin{theorem}[Return-relation cohomology and paired gauges assemble to the original flow equation]\label{oa:flow-cocycle-return-and-gauge-assembly}
+The full marker lemma in FLOW, \textbf{Finite relations from decreasing markers}, constructs an increasing finite exhaustion of the base orbit relation: nested separated Borel marker sets give finite intervals, their intersection meets an orbit at most once, and the saturation of that intersection is handled by growing integer intervals about its unique marker. Thus Section 3 applies and gives \(g:Z\to K\), \(\ell:R_S\to H\) with \(c_2=\ell c_1^g\). For \(x=(z,u)\) and \(T_tx=(y,v)\), set
+
+\begin{equation*}
+\begin{aligned}
+ k(z,u)&=a_2(z,u)g(z)a_1(z,u)^{-1},\\
+ h_\sigma(t,x)&=a_2(y,v)\ell(y,z)a_2(y,v)^{-1}.
+ \end{aligned}
+\tag{CLR.20}
+\end{equation*}
+
+Normality puts \(h_\sigma\) in \(H\); also \(k=(a_2ga_2^{-1})(a_2a_1^{-1})\in K\). Substitute (CLR.19) in \(k(T_tx)\sigma_1(t,x)k(x)^{-1}\). The \(a_1\) factors cancel, leaving \(a_2(y,v)g(y)c_1(y,z)g(z)^{-1}a_2(z,u)^{-1}\). Left multiplication by \(h_\sigma\) changes the middle return transport into \(c_2\). We have proved the strict analogue of (CLR.13).
+
+Return to the original cocycles by
+
+\begin{equation*}
+\begin{aligned}
+ f(x)&=b_2(x)^{-1}k(x)b_1(x),\\
+ h(t,x)&=b_2(T_tx)^{-1}h_\sigma(t,x)b_2(T_tx).
+ \end{aligned}
+\tag{CLR.21}
+\end{equation*}
+
+The second map lies in \(H\) by normality. For the first, write \(f=(b_2^{-1}kb_2)(b_2^{-1}b_1)\); both factors lie in \(K\), using the paired gauge condition and normality. Substitute (CLR.15) in the strict identity and cancel the outer \(b_2\) factors. This proves (CLR.13) for each fixed time on its conull set. Extending by identity on the omitted invariant null part finishes the proof. No all-time assertion for the original representatives follows from this argument.
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}198-\allowbreak{}220}
+\unituses{\ref{oa:hyperfinite-cohomology-reduction}, \ref{oa:twisted-cocycle-law-for-errors}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting\#\allowbreak{}16}, \ref{oa:signed-return-cocycles-in-a-suspension}, \ref{oa:aperiodic-borel-automorphism-finite-exhaustion}, \ref{oa:exact-suspension-model-for-properly-ergodic-flows}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{unit}[Measurable flows and their return cocycles]\label{oa:cohomology-source-section-4}
+Let \(T\) be a strict jointly Borel nonsingular properly ergodic real flow on a nonzero standard sigma-finite space. Proper ergodicity means that no orbit is conull. Let \(\rho_1,\rho_2:\mathbb R\times X\to P\) be jointly Borel maps satisfying the cocycle laws almost everywhere for each fixed pair of times, and suppose
+
+\begin{equation*}
+\rho_2(t,x)\rho_1(t,x)^{-1}\in K
+ \quad\text{almost everywhere for each fixed }t.
+\tag{CLR.12}
+\end{equation*}
+
+Then there are Borel \(f:X\to K\) and \(h:\mathbb R\times X\to H\) such that
+
+\begin{equation*}
+\rho_2(t,x)=h(t,x)f(T_tx)\rho_1(t,x)f(x)^{-1}
+\tag{CLR.13}
+\end{equation*}
+
+almost everywhere for each fixed \(t\). The exceptional set may depend on \(t\).
+
+We first use the complete cohomologous strictification proof in FLOW, Sections \textbf{An alternative: paths and a selected constant orbit}, \textbf{Recover one equivariant map by essential values}, and \textbf{A strict cocycle in the same measurable cohomology class}, equations (F19)--(F31). Apply it to the closed Polish subgroup
+
+\begin{equation*}
+L=\{(u,v)\in P^2:v u^{-1}\in K\}.
+\tag{CLR.14}
+\end{equation*}
+
+It is a subgroup by normality of \(K\), and closed by continuity. Replace the original pair by \((1,1)\) wherever it is outside \(L\). At each fixed time this changes a null set. For a fixed cocycle identity only three such sets, one translated by a nonsingular map, occur; thus the pair is still a measurable \(L\)-valued cocycle.
+
+For clarity, the strictification proof works in the Polish path group \(L^0(\mathbb R,L)\). It selects a representative of each closed right-constant orbit by a sequence of Borel first-hit balls. Translation gives an action on the selected paths. The almost-equivariant unit map is repaired by the unique essential value of its orbit path; a Borel code's zero-variance test identifies the good set and proves it is invariant, without taking an uncountable intersection of conull sets. Comparing the translated selected paths recovers a strict cocycle. Thus the cited proof supplies an invariant conull set, a Borel \(b=(b_1,b_2):X\to L\), and a strict pair \((\sigma_1,\sigma_2)\) in \(L\), with
+
+\begin{equation*}
+\sigma_i(t,x)=b_i(T_tx)\rho_i(t,x)b_i(x)^{-1}
+\tag{CLR.15}
+\end{equation*}
+
+almost everywhere for each fixed \(t\). Strictifying the pair together preserves both \(b_2b_1^{-1}\in K\) and \(\sigma_2\sigma_1^{-1}\in K\).
+
+The complete suspension theorem in SUSP, equation (S32), identifies an invariant conull part with
+
+\begin{equation*}
+D_r=\{(z,u):0\leq u<r(z)\},\qquad r(z)\geq\delta>0,
+\tag{CLR.16}
+\end{equation*}
+
+in the measure class of \(\nu(dz)\,du\). The base transformation \(S\) is aperiodic, ergodic, Borel and nonsingular. The proof constructs separated crossings, removes first-hit and last-hit orbits, and obtains the product measure class by positive-density averaging on the integer hitting cover. It does not restrict ambient measure to the section, which has ambient measure zero. Invariance of the strictification set means it consists of whole vertical fibres; its complement being product-null implies that the excluded base points form a \(\nu\)-null set. We can therefore use the strict pair at every point of the retained section.
+
+Let \(R_n(z)\) be the signed roof sums: zero for \(n=0\), \(\sum_{j=0}^{n-1}r(S^jz)\) for positive \(n\), and \(-\sum_{j=n}^{-1}r(S^jz)\) for negative \(n\). The unique integer with \(R_n(z)\leq u+t<R_{n+1}(z)\) gives
+
+\begin{equation*}
+T_t(z,u)=(S^nz,v),\qquad v=u+t-R_n(z).
+\tag{CLR.17}
+\end{equation*}
+
+Define the vertical and return transports
+
+\begin{equation*}
+a_i(z,u)=\sigma_i(u,(z,0)),\qquad
+ c_i(S^nz,z)=\sigma_i(R_n(z),(z,0)).
+\tag{CLR.18}
+\end{equation*}
+
+Aperiodicity makes the return arrows unambiguous, and their disjoint countable graph presentation makes \(c_i\) Borel. The strict law makes \(c_i\) homomorphisms and gives
+
+\begin{equation*}
+\sigma_i(t,(z,u))=a_i(S^nz,v)c_i(S^nz,z)a_i(z,u)^{-1}.
+\tag{CLR.19}
+\end{equation*}
+
+The motion is down, return, up. Removing the vertical terms uses the inverse at the range, namely \(a_i(T_tx)^{-1}\sigma_i(t,x)a_i(x)\).
+
+The full marker lemma in FLOW, \textbf{Finite relations from decreasing markers}, constructs an increasing finite exhaustion of the base orbit relation: nested separated Borel marker sets give finite intervals, their intersection meets an orbit at most once, and the saturation of that intersection is handled by growing integer intervals about its unique marker. Thus Section 3 applies and gives \(g:Z\to K\), \(\ell:R_S\to H\) with \(c_2=\ell c_1^g\). For \(x=(z,u)\) and \(T_tx=(y,v)\), set
+
+\begin{equation*}
+\begin{aligned}
+ k(z,u)&=a_2(z,u)g(z)a_1(z,u)^{-1},\\
+ h_\sigma(t,x)&=a_2(y,v)\ell(y,z)a_2(y,v)^{-1}.
+ \end{aligned}
+\tag{CLR.20}
+\end{equation*}
+
+Normality puts \(h_\sigma\) in \(H\); also \(k=(a_2ga_2^{-1})(a_2a_1^{-1})\in K\). Substitute (CLR.19) in \(k(T_tx)\sigma_1(t,x)k(x)^{-1}\). The \(a_1\) factors cancel, leaving \(a_2(y,v)g(y)c_1(y,z)g(z)^{-1}a_2(z,u)^{-1}\). Left multiplication by \(h_\sigma\) changes the middle return transport into \(c_2\). We have proved the strict analogue of (CLR.13).
+
+Return to the original cocycles by
+
+\begin{equation*}
+\begin{aligned}
+ f(x)&=b_2(x)^{-1}k(x)b_1(x),\\
+ h(t,x)&=b_2(T_tx)^{-1}h_\sigma(t,x)b_2(T_tx).
+ \end{aligned}
+\tag{CLR.21}
+\end{equation*}
+
+The second map lies in \(H\) by normality. For the first, write \(f=(b_2^{-1}kb_2)(b_2^{-1}b_1)\); both factors lie in \(K\), using the paired gauge condition and normality. Substitute (CLR.15) in the strict identity and cancel the outer \(b_2\) factors. This proves (CLR.13) for each fixed time on its conull set. Extending by identity on the omitted invariant null part finishes the proof. No all-time assertion for the original representatives follows from this argument.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}130-\allowbreak{}220}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. rho is an equivalent probability and D is a countable dense subgroup of R\_+ under multiplication.\end{standing}
+\begin{theorem}[A hyperfinite relation modulus is cohomologous to a prescribed dense countable group]\label{oa:modulus-reduction-to-a-dense-countable-group}
+Return to the countable hyperfinite relation. Choose an equivalent probability \(\rho\); let \(\delta_\rho\) be its positive Borel modulus, with arrow convention
+
+\begin{equation*}
+d\nu_r^\rho=\delta_\rho\,d\nu_s^\rho.
+\tag{CLR.22}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Its homomorphism law and Borel conull model are proved in 1. Counting arrows and fixing the derivative. Let \(D\) be any countable dense subgroup of \(\mathbb R_+^\times\), for example \(2^{\mathbb Q}\). It is Borel, normal and has closure \(\mathbb R_+^\times\). Apply Section 3 to \(p=1\), \(q=\delta_\rho\). There exist a positive finite Borel \(f\) and a \(D\)-valued cocycle \(a\) such that
+
+\begin{equation*}
+\delta_\rho(y,x)=a(y,x)\frac{f(y)}{f(x)}.
+\tag{CLR.23}
+\end{equation*}
+
+The ordinary cocycle law for \(a\) follows from (CLR.11), since this target is abelian.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}224-\allowbreak{}238}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}relation-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}measure-\allowbreak{}change\#\allowbreak{}1}, \ref{oa:hyperfinite-cohomology-reduction}, \ref{oa:twisted-cocycle-law-for-errors}}\end{unitnotes}
+\begin{standing}eta is a nonzero sigma-finite Borel measure and D is a countable dense subgroup of positive reals.\end{standing}
+\begin{lemma}[An equivalent sigma-finite measure admits a positive integrable density valued in a dense countable subgroup]\label{oa:countable-subgroup-integrable-density}
+The equivalent measure \(\eta=f^{-1}\rho\) is sigma finite: the sets \(\{f^{-1}\leq n\}\) have finite \(\eta\)-measure and exhaust the units. The measure-change formula 3. Unitary transport between equivalent measures gives \(\delta_\eta=a\). To obtain a probability without losing the countable range, partition the units into Borel sets \(E_j\) of finite \(\eta\)-measure. Choose \(d_j\in D\) positive and sufficiently small that \(d_j\eta(E_j)\leq2^{-j}\). Such elements exist by density. Put
+
+\begin{equation*}
+c=\sum_{j\geq1}d_j1_{E_j},\qquad
+ Z=\int c\,d\eta,\qquad
+ q=\frac{c}{Zf},\qquad \lambda=q\rho.
+\tag{CLR.24}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Then \(0<Z<\infty\), \(q\) is positive and finite everywhere on the retained model, and \(\lambda\) is an equivalent probability. Its modulus is
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}240-\allowbreak{}247}
+\unituses{\ref{oa:polish-borel-envelope-outer-measure}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. rho,D,f,a are the objects constructed in19; q in this statement denotes the positive probability density, not the earlier P-valued cocycle.\end{standing}
+\begin{theorem}[A hyperfinite measured relation has an equivalent probability with modulus in a prescribed dense countable subgroup]\label{oa:probability-reweighting-preserves-countable-modulus-range}
+The equivalent measure \(\eta=f^{-1}\rho\) is sigma finite: the sets \(\{f^{-1}\leq n\}\) have finite \(\eta\)-measure and exhaust the units. The measure-change formula 3. Unitary transport between equivalent measures gives \(\delta_\eta=a\). To obtain a probability without losing the countable range, partition the units into Borel sets \(E_j\) of finite \(\eta\)-measure. Choose \(d_j\in D\) positive and sufficiently small that \(d_j\eta(E_j)\leq2^{-j}\). Such elements exist by density. Put
+
+\begin{equation*}
+c=\sum_{j\geq1}d_j1_{E_j},\qquad
+ Z=\int c\,d\eta,\qquad
+ q=\frac{c}{Zf},\qquad \lambda=q\rho.
+\tag{CLR.24}
+\end{equation*}
+
+Then \(0<Z<\infty\), \(q\) is positive and finite everywhere on the retained model, and \(\lambda\) is an equivalent probability. Its modulus is
+
+\begin{equation*}
+r(y,x):=\delta_\lambda(y,x)
+ =\frac{q(y)}{q(x)}\delta_\rho(y,x)
+ =\frac{c(y)}{c(x)}a(y,x)\in D.
+\tag{CLR.25}
+\end{equation*}
+
+The normalization constant cancels in the arrow ratio. This proves the countable-range reweighting theorem, including infinite original mass and nonergodic relations. It asserts membership in the chosen group; it does not assert that every element of \(D\) occurs.
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}240-\allowbreak{}258}
+\unituses{\ref{oa:modulus-reduction-to-a-dense-countable-group}, \ref{oa:countable-subgroup-integrable-density}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}relation-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}measure-\allowbreak{}change\#\allowbreak{}3}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{unit}[Countable-range modular reweighting]\label{oa:cohomology-source-section-5}
+Return to the countable hyperfinite relation. Choose an equivalent probability \(\rho\); let \(\delta_\rho\) be its positive Borel modulus, with arrow convention
+
+\begin{equation*}
+d\nu_r^\rho=\delta_\rho\,d\nu_s^\rho.
+\tag{CLR.22}
+\end{equation*}
+
+Its homomorphism law and Borel conull model are proved in 1. Counting arrows and fixing the derivative. Let \(D\) be any countable dense subgroup of \(\mathbb R_+^\times\), for example \(2^{\mathbb Q}\). It is Borel, normal and has closure \(\mathbb R_+^\times\). Apply Section 3 to \(p=1\), \(q=\delta_\rho\). There exist a positive finite Borel \(f\) and a \(D\)-valued cocycle \(a\) such that
+
+\begin{equation*}
+\delta_\rho(y,x)=a(y,x)\frac{f(y)}{f(x)}.
+\tag{CLR.23}
+\end{equation*}
+
+The ordinary cocycle law for \(a\) follows from (CLR.11), since this target is abelian.
+
+The equivalent measure \(\eta=f^{-1}\rho\) is sigma finite: the sets \(\{f^{-1}\leq n\}\) have finite \(\eta\)-measure and exhaust the units. The measure-change formula 3. Unitary transport between equivalent measures gives \(\delta_\eta=a\). To obtain a probability without losing the countable range, partition the units into Borel sets \(E_j\) of finite \(\eta\)-measure. Choose \(d_j\in D\) positive and sufficiently small that \(d_j\eta(E_j)\leq2^{-j}\). Such elements exist by density. Put
+
+\begin{equation*}
+c=\sum_{j\geq1}d_j1_{E_j},\qquad
+ Z=\int c\,d\eta,\qquad
+ q=\frac{c}{Zf},\qquad \lambda=q\rho.
+\tag{CLR.24}
+\end{equation*}
+
+Then \(0<Z<\infty\), \(q\) is positive and finite everywhere on the retained model, and \(\lambda\) is an equivalent probability. Its modulus is
+
+\begin{equation*}
+r(y,x):=\delta_\lambda(y,x)
+ =\frac{q(y)}{q(x)}\delta_\rho(y,x)
+ =\frac{c(y)}{c(x)}a(y,x)\in D.
+\tag{CLR.25}
+\end{equation*}
+
+The normalization constant cancels in the arrow ratio. This proves the countable-range reweighting theorem, including infinite original mass and nonergodic relations. It asserts membership in the chosen group; it does not assert that every element of \(D\) occurs.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}224-\allowbreak{}258}\end{unitnotes}
+\begin{standing}A unit-roof suspension with the base-\allowbreak{}times-\allowbreak{}Lebesgue measure class is given; the target group is additive R.\end{standing}
+\begin{example}[An almost-everywhere cocycle representative can fail at every point of a return section]\label{oa:null-section-cocycle-representative-example}
+In a unit-roof suspension let \(Q=Z\times\{0\}\), and let an additive real-valued map equal one when \(x\in Q\) and \(t\ne0\), and zero otherwise. For each fixed \(t\) it equals the zero cocycle almost everywhere. For fixed \(s,t\) its cocycle identity holds off \(Q\cup T_{-s}Q\), a null set. At every section point, however, its value at time two is one while the sum of its two time-one values is two. This verifies why (CLR.15) must precede (CLR.18).
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}348-\allowbreak{}348}\end{unitnotes}
+\begin{standing}The suspension has unit roof and targetP=R,H=Q additively.\end{standing}
+\begin{example}[Integer return errors obey the signed floor formula]\label{oa:signed-suspension-discrepancy-example}
+For a unit roof, additive \(P=\mathbb R\), \(H=\mathbb Q\), and cocycles \(\rho_1=0,\rho_2(t,x)=t\), take \(f(z,u)=u\) and \(h(t,(z,u))=\lfloor u+t\rfloor\). Writing \(n=\lfloor u+t\rfloor\) and \(v=u+t-n\) gives \(t=n+v-u\), proving (CLR.13). For \(u=1/5,t=-7/5\), one obtains \(n=-2,v=4/5\) and \(-2+4/5-1/5=-7/5\). Truncation toward zero would select the wrong return arrow.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}350-\allowbreak{}350}
+\unituses{\ref{oa:signed-return-cocycles-in-a-suspension}}\end{unitnotes}
+
+\section{Recovered components}
+\begin{standing}Lebesgue measurable E of positive measure; prescribed a>0.\end{standing}
+\begin{lemma}[Every prescribed positive affine slope returns a positive-measure piece]\label{oa:every-prescribed-positive-affine-slope-returns-a-positive-measure-piece}
+An arrow \(x\mapsto ax+b\) has source-counting derivative \(a\). For every prescribed \(a=\lambda^n\) and every positive Borel \(E\), choose a bounded subset \(E_0\subset E\) of finite positive measure. The function
+\[
+F_a(b)=\int_{E_0}\mathbf1_{E_0}(ax+b)\,dx
+\]
+is continuous: after the substitution \(z=ax\), it is the pairing of two \(L^2\) indicators under translation, divided by \(a\). Tonelli gives \(\int_\mathbb R F_a(b)\,db=\mu(E_0)^2>0\). Hence some open interval of \(b\)'s has positive \(F_a\), and some rational \(b\) in it belongs to \(D_\lambda\). Thus an arrow graph with exact derivative \(\lambda^n\) meets every \(E\times E\) in positive source-counting measure. Every reduced essential range contains all these powers, while every derivative is one of the powers. Closure in \([0,\infty)\) gives precisely \(\{0\}\cup\lambda^{\mathbb Z}\). The invariant conull free restriction does not change any of these ranges.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}259-\allowbreak{}263}
+\unituses{\ref{oa:abstract-sigma-finite-tonelli-fubini}}\end{unitnotes}
+
+\section{Return cocycles and transport}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. Z is standard Borel, S is an aperiodic nonsingular Borel automorphism, r:Z->(0,infinity) is finite Borel with r>=delta>0, and X\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\} has the suspension flow and the restricted product measure class of nu times Lebesgue. The pair sigma\_i is strict jointly Borel on an invariant conull suspension and satisfies sigma\_2 sigma\_1\textasciicircum{}(-1) in K at every time and source there.\end{standing}
+\begin{lemma}[A strict flow cocycle induces a Borel return cocycle with the closed-pair condition on every arrow]\label{oa:strict-flow-cocycles-on-the-return-relation}
+For the strict pair define
+\begin{equation*}
+a_i(z,u)=\sigma_i(u,(z,0)),\qquad
+ c_i(S^nz,z)=\sigma_i(R_n(z),(z,0)).
+\tag{F12}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The graph of each \(S^n\) is Borel; the graphs are disjoint by aperiodicity, and their countable union is \(R_S\). Thus the second formula is Borel on \(R_S\). The strict law and (F6) make \(c_i\) a cocycle on this relation. The closed-pair condition gives \(c_2c_1^{-1}\in K\) at every arrow.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}142-\allowbreak{}148}
+\unituses{\ref{oa:signed-roof-sums-and-borel-crossing-integers}, \ref{oa:polish-measurable-graphs-and-countable-separation}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. Z is standard Borel, S is an aperiodic nonsingular Borel automorphism, r:Z->(0,infinity) is finite Borel with r>=delta>0, and X\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\} has the suspension flow and the restricted product measure class of nu times Lebesgue. The pair sigma\_i is strict jointly Borel on an invariant conull suspension and satisfies sigma\_2 sigma\_1\textasciicircum{}(-1) in K at every time and source there.\end{standing}
+\begin{lemma}[Every strict flow cocycle factors as upward transport, signed return transport and inverse downward transport]\label{oa:three-arrow-reconstruction-of-strict-flow-cocycles}
+In the return reconstruction, write \(x=(z,u)\) and \(F_tx=(y,v)\), where \(y=S^nz\) and \(t=R_n(z)+v-u\). For a strict cocycle \(\sigma_i\), set
+\begin{equation*}
+a_i(z,u)=\sigma_i(u,(z,0)),\qquad
+ c_i(y,z)=\sigma_i(R_n(z),(z,0)).
+\tag{E1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For \(F_t(z,u)=(y,v)\), the three successive arrows go down to \((z,0)\), through the return arrow to \((y,0)\), and up to \((y,v)\). Their times sum to \(-u+R_n(z)+v=t\). The strict inverse and composition laws therefore give
+\begin{equation*}
+\sigma_i(t,(z,u))=a_i(y,v)c_i(y,z)a_i(z,u)^{-1}.
+\tag{F13}
+\end{equation*}
+This includes negative crossings. In particular the gauge removing vertical transport uses the inverse at the range:
+\(a_i(F_tx)^{-1}\sigma_i(t,x)a_i(x)=c_i(y,z)\).
+
+The arrow from \((z,u)\) down to \((z,0)\) has value \(a_i(z,u)^{-1}\). Indeed, the strict cocycle law at times \(u,-u\), together with its value \(1\) at time zero (a group element equal to its own square), makes these two vertical values inverses. Next travel from \((z,0)\) to \((y,0)\), with value \(c_i(y,z)\), and finally up to \((y,v)\), with value \(a_i(y,v)\). Each new arrow multiplies on the left, so
+\begin{equation*}
+\sigma_i(t,(z,u))
+   =\underbrace{a_i(y,v)}_{\text{up}}
+      \underbrace{c_i(y,z)}_{\text{return}}
+      \underbrace{a_i(z,u)^{-1}}_{\text{down}}.
+\tag{E2}
+\end{equation*}
+For example, applying the cocycle law first to the times \(-u,R_n(z)\) and then to \(R_n(z)-u,v\) gives exactly (E2). The signed sum \(R_n\) handles negative returns as well. The path is traversed down, return, up; its group factors are read from right to left. No commutation of factors is involved.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}150-\allowbreak{}156; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}467-\allowbreak{}481}
+\unituses{\ref{oa:signed-roof-sums-and-borel-crossing-integers}, \ref{oa:strict-flow-cocycles-on-the-return-relation}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. Z is standard Borel, S is an aperiodic nonsingular Borel automorphism, r:Z->(0,infinity) is finite Borel with r>=delta>0, and X\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\} has the suspension flow and the restricted product measure class of nu times Lebesgue. The pair sigma\_i is strict jointly Borel on an invariant conull suspension and satisfies sigma\_2 sigma\_1\textasciicircum{}(-1) in K at every time and source there.\end{standing}
+\begin{theorem}[The return correction reconstructs a Borel closure-valued flow gauge and subgroup-valued discrepancy]\label{oa:reconstructing-the-flow-correction-from-returns}
+Put, for \(x=(z,u)\) and \(F_tx=(y,v)\),
+\begin{equation*}
+\begin{aligned}
+ k(z,u)&=a_2(z,u)g(z)a_1(z,u)^{-1},\\
+ h_\sigma(t,x)&=a_2(y,v)\ell(y,z)a_2(y,v)^{-1}.
+ \end{aligned}
+\tag{F15}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+All maps are Borel. Normality gives \(h_\sigma\in H\). Also
+\begin{equation*}
+k(z,u)=
+ \bigl[a_2(z,u)g(z)a_2(z,u)^{-1}\bigr]
+ \bigl[a_2(z,u)a_1(z,u)^{-1}\bigr]\in K,
+\tag{F16}
+\end{equation*}
+using normality for the first factor and the pair condition for the second.
+
+The factor order can be checked without commuting anything:
+\begin{equation*}
+\begin{aligned}
+ &k(y,v)\sigma_1(t,(z,u))k(z,u)^{-1}\\
+ &\quad=a_2(y,v)g(y)c_1(y,z)g(z)^{-1}a_2(z,u)^{-1}.
+ \end{aligned}
+\tag{F17}
+\end{equation*}
+Multiplication on the left by \(h_\sigma\), followed by (F14) and (F13), yields
+\begin{equation*}
+\sigma_2(t,x)
+   =h_\sigma(t,x)k(F_tx)\sigma_1(t,x)k(x)^{-1}
+ \qquad(t\in\mathbb R,\ x\in E).
+\tag{F18}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}283-\allowbreak{}313}
+\unituses{\ref{oa:three-arrow-reconstruction-of-strict-flow-cocycles}, \ref{oa:pointwise-finite-exhaustion-cocycle-reduction}, \ref{oa:closure-of-a-normal-subgroup}}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. rho\_1 and rho\_2 are jointly Borel P-valued maps. For every fixed s,t their cocycle laws hold for almost every x. For every fixed t, rho\_\allowbreak{}2(t,x)rho\_\allowbreak{}1(t,x)\textasciicircum{}(-\allowbreak{}1) belongs to K for almost every x. Exceptional sets can depend on the fixed parameters. The paired strictification and the exact strict-flow reduction on its invariant conull suspension are given.\end{standing}
+\begin{theorem}[Paired cohomological gauges transport the exact strict reduction back to the original fixed-time representatives]\label{oa:return-through-paired-cohomological-gauges}
+For this alternative pair, the suspension, marker and return arguments give the same \(k,h_\sigma\) and exact identity (F18). Define
+\begin{equation*}
+\begin{aligned}
+ f(x)&=b_2(x)^{-1}k(x)b_1(x),\\
+ h(t,x)&=b_2(F_tx)^{-1}h_\sigma(t,x)b_2(F_tx).
+ \end{aligned}
+\tag{F32}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Normality of \(H\) gives \(h\in H\). For the correction,
+\begin{equation*}
+f(x)=
+ \bigl[b_2(x)^{-1}k(x)b_2(x)\bigr]
+ \bigl[b_2(x)^{-1}b_1(x)\bigr]\in K.
+\tag{F33}
+\end{equation*}
+The first factor belongs to \(K\) by normality. The second is the conjugate by \(b_2(x)^{-1}\) of \((b_2(x)b_1(x)^{-1})^{-1}\), so (F31) and normality put it in \(K\) as well.
+
+Fix \(t\). Substitute both equalities (F30) in (F18), on their common conull set. Multiplying by \(b_2(F_tx)^{-1}\) on the left and \(b_2(x)\) on the right leaves precisely (F3) with (F32). Extend \(f,h\) by the identity on the omitted invariant null set and transfer through the suspension isomorphism. This proves the same theorem while retaining the explicit cohomological gauges.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}443-\allowbreak{}460}
+\unituses{\ref{oa:paired-cohomologous-strictification-with-closed-gauge}, \ref{oa:reconstructing-the-flow-correction-from-returns}, \ref{oa:closure-of-a-normal-subgroup}}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. rho\_1 and rho\_2 are jointly Borel P-valued maps. For every fixed s,t their cocycle laws hold for almost every x. For every fixed t, rho\_\allowbreak{}2(t,x)rho\_\allowbreak{}1(t,x)\textasciicircum{}(-\allowbreak{}1) belongs to K for almost every x. Exceptional sets can depend on the fixed parameters. Borel f:X->K and h:R times X->H satisfy the reduction identity for almost every x for each fixed t.\end{standing}
+\begin{lemma}[The subgroup discrepancy obeys the explicitly conjugated cocycle identity with the original fixed-pair quantifier]\label{oa:twisted-flow-discrepancy-law}
+This is a statement about the given representatives, with the displayed quantifiers. It does not assert that those representatives satisfy an identity at every time on one common conull set. The discrepancy \(h\) is generally not an ordinary cocycle. If
+\end{lemma}
+\begin{proof}
+\(\widetilde\rho_1(t,x)=f(F_tx)\rho_1(t,x)f(x)^{-1}\), substitution in (F1) gives
+\begin{equation*}
+\begin{aligned}
+ h(t+s,x)={}&h(t,F_sx)\widetilde\rho_1(t,F_sx)
+                 h(s,x)\widetilde\rho_1(t,F_sx)^{-1}
+ \end{aligned}
+\tag{F4}
+\end{equation*}
+almost everywhere for each fixed \(s,t\). Normality of \(H\) keeps this product in \(H\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}32-\allowbreak{}41}\end{unitnotes}

@@ -1,0 +1,374 @@
+% OA OA.4.08: Conditional expectations and operator-valued weights. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Conditional expectations and operator-valued weights}
+\chaptermark{Conditional expectations and operator-valued}
+\label{oa:OA.4.08}
+\begin{chapterintro}
+The reviewed portion develops amenable expectations; expectation examples; finite relation expectations; modular expectations. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Amenable expectations}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{unit}[Averaging an action and the invariant faithful state refinement]\label{oa:averaging-an-action-and-the-invariant-faithful-state-refinement}
+Let \(G\) be amenable and let \(\alpha:G\to\operatorname{Aut}(M)\) be continuous in the pointwise predual-norm topology specified in SF-12. Let \(N=M^\alpha\). The algebra \(N\) is a von Neumann subalgebra: it is the intersection of the ultraweakly closed fixed spaces of the normal automorphisms \(\alpha_g\).
+
+Choose a two-sided Haar mean \(m\). For \(x\in M\), define
+
+\begin{equation*}
+\omega(E_mx)=m\bigl(g\mapsto\omega(\alpha_gx)\bigr),
+ \qquad \omega\in M_*.
+\tag{AMH.15}
+\end{equation*}
+
+The coefficient is bounded continuous, and its mean has absolute value at most \(\|\omega\|\|x\|\). The exact duality \(M=(M_*)^*\), proved in CP-06, therefore gives a unique element \(E_mx\in M\). This proves existence on the whole algebra, not merely on a dense subalgebra.
+
+Linearity, preservation of the identity and positivity follow from (AMH.15). Complete positivity follows by applying the same argument to every positive normal functional on a matrix algebra \(M_n(M)\): its evaluation on the entrywise mean is the mean of its nonnegative evaluations on \([\alpha_g(x_{ij})]\). Positive normal functionals separate the positive cone, so that matrix is positive.
+
+Left invariance gives \(\alpha_sE_mx=E_mx\), and right invariance gives \(E_m\alpha_sx=E_mx\). If \(b,c\in N\), then \(\alpha_g(bxc)=b\alpha_g(x)c\); evaluating normal functionals in (AMH.15) gives
+
+\begin{equation*}
+E_m(bxc)=bE_m(x)c,\qquad E_m|_N=1_N.
+\tag{AMH.16}
+\end{equation*}
+
+Thus \(E_m\) is a unital completely positive \(N\)-bimodule projection onto \(N\). Such an averaging projection need not be normal.
+
+Now assume a faithful normal state \(\varphi\) satisfies \(\varphi\alpha_g=\varphi\) for every \(g\). Equation (AMH.15) gives \(\varphi E_m=\varphi\). If \(0\leq x_i\uparrow x\) is a bounded net, put \(y=\sup_iE_mx_i\leq E_mx\). Normality of \(\varphi\) gives
+
+\[
+ \varphi(E_mx-y)
+ =\varphi(x)-\sup_i\varphi(x_i)=0.
+\]
+
+Faithfulness forces \(E_mx=y\). By NP-04, \(E_m\) is normal. It is faithful as well: \(E_mx=0\), \(x\geq0\), implies \(\varphi(x)=0\) and hence \(x=0\).
+
+This is the unique \(\varphi\)-preserving conditional expectation onto \(N\). In the GNS space let \(e_N\) be the projection onto \(\overline{\Lambda_\varphi(N)}\). For \(a\in N\), (AMH.16) gives
+
+\[
+ \langle\Lambda_\varphi(E_mx),\Lambda_\varphi(a)\rangle
+ =\varphi(a^*E_mx)
+ =\varphi(a^*x).
+\]
+
+As \(\Lambda_\varphi(E_mx)\) belongs to that closed subspace, we obtain
+
+\begin{equation*}
+\Lambda_\varphi(E_mx)=e_N\Lambda_\varphi(x).
+\tag{AMH.17}
+\end{equation*}
+
+Any other state-preserving bimodule projection satisfies the same identity. Faithfulness makes the GNS map injective, proving uniqueness. Consequently the expectation is independent of the chosen two-sided mean.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}291-\allowbreak{}335}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{unit}[Inverse action strong averages and full modular domains]\label{oa:inverse-action-strong-averages-and-full-modular-domains}
+Under the invariant faithful normal state hypothesis, write \(H=H_\varphi\), \(\Omega=\Lambda_\varphi(1)\), and
+
+\[
+ U_g\Lambda_\varphi(x)=\Lambda_\varphi(\alpha_gx).
+\]
+
+State invariance makes this unitary, with inverse \(U_{g^{-1}}\), and \(U_gxU_g^*=\alpha_g(x)\). Strong continuity follows on the dense GNS range from
+
+\[
+ \|U_g\Lambda_\varphi(x)-\Lambda_\varphi(x)\|^2
+ =2\varphi(x^*x)-2\operatorname{Re}\varphi(x^*\alpha_gx)
+ \longrightarrow0
+\]
+
+at the identity, and then on every vector by uniform boundedness.
+
+The fixed-vector space of \(U\) is exactly \(e_NH\). One inclusion follows because \(U\) fixes \(\Lambda_\varphi(N)\). If \(\eta\) is fixed, the vector functional
+\(x\mapsto\langle x\Omega,\eta\rangle\) is normal in the faithful normal GNS representation. Equation (AMH.15) gives
+
+\[
+ \langle\Lambda_\varphi(E_mx),\eta\rangle
+ =m(g\mapsto\langle U_g\Lambda_\varphi(x),\eta\rangle)
+ =\langle\Lambda_\varphi(x),\eta\rangle.
+\]
+
+Using (AMH.17) and density, \(\eta=e_N\eta\).
+
+Let \(p_i\) be a left Reiter net from AMH-03. To retain the direction of that invariance, average the \textbf{inverse} action:
+
+\begin{equation*}
+B_i=\int p_i(g)U_{g^{-1}}\,dg,\qquad
+ A_i(x)=\int p_i(g)\alpha_{g^{-1}}(x)\,dg.
+\tag{AMH.18}
+\end{equation*}
+
+The first integral is the strong vector integral. The second is the ultraweak integral, equivalently the adjoint of the Bochner integral of the predual maps. Norm continuity of predual orbits and the sigma-compact support of an \(L^1\) density make that integral legitimate. Each \(A_i\) is a normal unital completely positive map preserving \(\varphi\). For all \(h\),
+
+\begin{equation*}
+\|B_i(U_h-1)\|
+ \leq\|L_{h^{-1}}p_i-p_i\|_1\longrightarrow0.
+\tag{AMH.19}
+\end{equation*}
+
+Indeed substitute \(g=hk\) in the first term; left Haar measure is unchanged. The closed span of the vectors \((U_h-1)\xi\) is the orthogonal complement of the fixed vectors, since being orthogonal to every such vector is exactly being fixed by every \(U_h^*\). The contractions \(B_i\) vanish asymptotically on that span and equal the identity on fixed vectors. Hence
+
+\begin{equation*}
+B_i\longrightarrow e_N\ \text{strongly},\qquad
+ \|\Lambda_\varphi(A_i(x)-E_mx)\|\longrightarrow0.
+\tag{AMH.20}
+\end{equation*}
+
+The GNS identity behind the second assertion follows by testing normal vector functionals in the ultraweak integral. Using \(\int p_i(g)U_g\) with only a left Reiter condition would not justify the coboundary estimate (AMH.19).
+
+There is also exact modular compatibility, beyond this \(L^2\) limit. The initial Tomita map sends \(x\Omega\) to \(x^*\Omega\). Each \(U_g\) preserves that core and commutes with its involution. Graph closure, adjoints and uniqueness of polar decomposition give
+
+\[
+ U_gS_\varphi=S_\varphi U_g,\qquad
+ U_gJ_\varphi=J_\varphi U_g,\qquad
+ U_g\Delta_\varphi=\Delta_\varphi U_g
+\]
+
+with equality of domains, as in ANC-06. Every spectral projection of \(\Delta_\varphi\) commutes with every \(U_g\); it and its complement therefore preserve the fixed-vector space. Consequently \(e_N\) commutes with that spectral measure and with \(J_\varphi\), and
+
+\begin{equation*}
+e_ND(\Delta_\varphi^z)\subset D(\Delta_\varphi^z),\qquad
+ \Delta_\varphi^z e_N\xi=e_N\Delta_\varphi^z\xi
+ \quad(\xi\in D(\Delta_\varphi^z),\ z\in\mathbb C).
+\tag{AMH.21}
+\end{equation*}
+
+For clarity, this is spectral reduction: the domain is the set of vectors with finite integral of \(\lambda^{2\operatorname{Re}z}\) against their spectral measure. Orthogonal projection to a reducing subspace decreases that integral. No boundedness of \(\Delta_\varphi\) or of its powers is assumed.
+
+Put \(\psi=\varphi|_N\). Its GNS space identifies with \(e_NH\), and \(\Omega\) remains cyclic and separating there. The projection \(e_N\) commutes with the closed \(S_\varphi\) and maps its graph core \(M\Omega\) into \(N\Omega\) by (AMH.17). Projecting any graph-core approximating sequence shows that \(N\Omega\) is a graph core for \(S_\varphi|_{e_NH}\). Therefore
+
+\begin{equation*}
+\begin{aligned}
+ S_\psi&=S_\varphi|_{e_NH},&
+ J_\psi&=J_\varphi|_{e_NH},\\
+ \Delta_\psi&=\Delta_\varphi|_{e_NH},\\
+ D(\Delta_\psi^z)&=e_NH\cap D(\Delta_\varphi^z).
+ \end{aligned}
+\tag{AMH.22}
+\end{equation*}
+
+This proves equality of the full closed operators and their maximal domains.
+
+Finally the same unitary calculation gives
+\(\alpha_g\sigma_t^\varphi=\sigma_t^\varphi\alpha_g\).
+The normality of \(\sigma_t^\varphi\) allows it to be moved through the coefficient definition (AMH.15), yielding
+
+\begin{equation*}
+E_m\sigma_t^\varphi=\sigma_t^\varphi E_m,\qquad
+ \sigma_t^\psi=\sigma_t^\varphi|_N.
+\tag{AMH.23}
+\end{equation*}
+
+The restriction identity follows also directly from (AMH.22) on \(e_NH\). This is the modular meaning of the expectation constructed by amenable averaging.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}339-\allowbreak{}429}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[A two sided Haar mean gives a completely positive fixed algebra projection]\label{oa:a-two-sided-haar-mean-gives-a-completely-positive-fixed-algebra-projection}
+Let \(G\) be amenable and let \(\alpha:G\to\operatorname{Aut}(M)\) be continuous in the pointwise predual-norm topology specified in SF-12. Let \(N=M^\alpha\). The algebra \(N\) is a von Neumann subalgebra: it is the intersection of the ultraweakly closed fixed spaces of the normal automorphisms \(\alpha_g\).
+\end{lemma}
+\begin{proof}
+Choose a two-sided Haar mean \(m\). For \(x\in M\), define
+
+\begin{equation*}
+\omega(E_mx)=m\bigl(g\mapsto\omega(\alpha_gx)\bigr),
+ \qquad \omega\in M_*.
+\tag{AMH.15}
+\end{equation*}
+
+The coefficient is bounded continuous, and its mean has absolute value at most \(\|\omega\|\|x\|\). The exact duality \(M=(M_*)^*\), proved in CP-06, therefore gives a unique element \(E_mx\in M\). This proves existence on the whole algebra, not merely on a dense subalgebra.
+
+Linearity, preservation of the identity and positivity follow from (AMH.15). Complete positivity follows by applying the same argument to every positive normal functional on a matrix algebra \(M_n(M)\): its evaluation on the entrywise mean is the mean of its nonnegative evaluations on \([\alpha_g(x_{ij})]\). Positive normal functionals separate the positive cone, so that matrix is positive.
+
+Left invariance gives \(\alpha_sE_mx=E_mx\), and right invariance gives \(E_m\alpha_sx=E_mx\). If \(b,c\in N\), then \(\alpha_g(bxc)=b\alpha_g(x)c\); evaluating normal functionals in (AMH.15) gives
+
+\begin{equation*}
+E_m(bxc)=bE_m(x)c,\qquad E_m|_N=1_N.
+\tag{AMH.16}
+\end{equation*}
+
+Thus \(E_m\) is a unital completely positive \(N\)-bimodule projection onto \(N\). Such an averaging projection need not be normal.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}291-\allowbreak{}310}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging\#\allowbreak{}10}, \ref{oa:the-normal-automorphism-fixed-algebra-is-a-von-neumann-algebra}, \ref{oa:the-concrete-predual-has-its-exact-quotient-and-functional-norms}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[An invariant faithful normal state makes the mean projection normal and faithful]\label{oa:an-invariant-faithful-normal-state-makes-the-mean-projection-normal-and-faithful}
+Now assume a faithful normal state \(\varphi\) satisfies \(\varphi\alpha_g=\varphi\) for every \(g\). Equation (AMH.15) gives \(\varphi E_m=\varphi\). If \(0\leq x_i\uparrow x\) is a bounded net, put \(y=\sup_iE_mx_i\leq E_mx\). Normality of \(\varphi\) gives
+
+\[
+ \varphi(E_mx-y)
+ =\varphi(x)-\sup_i\varphi(x_i)=0.
+\]
+
+Faithfulness forces \(E_mx=y\). By NP-04, \(E_m\) is normal. It is faithful as well: \(E_mx=0\), \(x\geq0\), implies \(\varphi(x)=0\) and hence \(x=0\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}312-\allowbreak{}319}
+\unituses{\ref{oa:a-two-sided-haar-mean-gives-a-completely-positive-fixed-algebra-projection}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[The GNS projection identity makes the invariant expectation unique]\label{oa:the-gns-projection-identity-makes-the-invariant-expectation-unique}
+This is the unique \(\varphi\)-preserving conditional expectation onto \(N\). In the GNS space let \(e_N\) be the projection onto \(\overline{\Lambda_\varphi(N)}\). For \(a\in N\), (AMH.16) gives
+
+\[
+ \langle\Lambda_\varphi(E_mx),\Lambda_\varphi(a)\rangle
+ =\varphi(a^*E_mx)
+ =\varphi(a^*x).
+\]
+
+As \(\Lambda_\varphi(E_mx)\) belongs to that closed subspace, we obtain
+
+\begin{equation*}
+\Lambda_\varphi(E_mx)=e_N\Lambda_\varphi(x).
+\tag{AMH.17}
+\end{equation*}
+
+Any other state-preserving bimodule projection satisfies the same identity. Faithfulness makes the GNS map injective, proving uniqueness. Consequently the expectation is independent of the chosen two-sided mean.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}321-\allowbreak{}335}
+\unituses{\ref{oa:an-invariant-faithful-normal-state-makes-the-mean-projection-normal-and-faithful}, \ref{oa:the-exact-positive-form-quotient-and-its-hilbert-completion}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[Inverse action integrals define normal completely positive averages]\label{oa:inverse-action-integrals-define-normal-completely-positive-averages}
+Let \(p_i\) be a left Reiter net from AMH-03. To retain the direction of that invariance, average the \textbf{inverse} action:
+
+\begin{equation*}
+B_i=\int p_i(g)U_{g^{-1}}\,dg,\qquad
+ A_i(x)=\int p_i(g)\alpha_{g^{-1}}(x)\,dg.
+\tag{AMH.18}
+\end{equation*}
+
+The first integral is the strong vector integral. The second is the ultraweak integral, equivalently the adjoint of the Bochner integral of the predual maps. Norm continuity of predual orbits and the sigma-compact support of an \(L^1\) density make that integral legitimate. Each \(A_i\) is a normal unital completely positive map preserving \(\varphi\). For all \(h\),
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}366-\allowbreak{}373}
+\unituses{\ref{oa:the-invariant-state-gives-a-strongly-continuous-gns-unitary-action}, \ref{oa:the-concrete-predual-has-its-exact-quotient-and-functional-norms}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps\#\allowbreak{}4}, \ref{oa:coset-direct-sums-and-the-exact-local-haar-dual}}\end{unitnotes}
+
+\section{Expectation examples}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{unit}[Examples for normality and modular averaging]\label{oa:examples-for-normality-and-modular-averaging}
+Let \(\mathbb Z\) translate \(\ell^\infty(\mathbb Z)\). Normalized indicators of \([-n,n]\) have translation boundary tending to zero for every finite set of translations, so the group is amenable by AMH-03. Its fixed algebra is the constants, and (AMH.15) is \(E(f)=m(f)1\). Every singleton has the same mean value \(c\geq0\); finite disjoint unions force \(kc\leq1\) for every \(k\), hence \(c=0\). Thus
+
+\[
+ E(1_{[-n,n]})=0,\qquad 1_{[-n,n]}\uparrow1,\qquad E(1)=1.
+\]
+
+This expectation is not normal. There is no invariant normal state: its point masses would all equal the same \(c\), whereas countable additivity requires their sum to be one. This explains precisely why the preserved normal state in AMH-06 changes the conclusion.
+
+\textbf{A state-preserving average need not be tracial.} In \(M_2(\mathbb C)\), set
+
+\[
+ D=\begin{pmatrix}1/3&0\\0&2/3\end{pmatrix},\quad
+ \varphi(x)=\operatorname{Tr}(Dx),\quad
+ u=\begin{pmatrix}1&0\\0&e^{i\theta}\end{pmatrix},
+ \qquad \theta/(2\pi)\notin\mathbb Q.
+\]
+
+Let \(\alpha_k=\operatorname{Ad}(u^k)\). Since \(uD=Du\), the state is invariant, and the fixed algebra is the diagonal algebra. Its expectation is
+
+\[
+ E(x)=\begin{pmatrix}x_{11}&0\\0&x_{22}\end{pmatrix}.
+\]
+
+Identify GNS vectors with \(xD^{1/2}\) in Hilbert--Schmidt space. The involution is
+\(S\xi=D^{-1/2}\xi^*D^{1/2}\); its polar factors are
+
+\[
+ J\xi=\xi^*,\qquad \Delta\xi=D\xi D^{-1}.
+\]
+
+Hence the eigenvalues on \(E_{12},E_{21}\) are \(1/2,2\); both diagonal matrix units have eigenvalue one. The Hilbert projection \(e_N\) deletes the off-diagonal coordinates, commutes with \(\Delta\), and leaves the restricted modular operator equal to one. All domains here are the whole finite-dimensional spaces, in agreement with (AMH.22), while the modular operator on \(M\) is nontrivial.
+
+The inverse-action averages in (AMH.18) with \(p_n=1_{[-n,n]}/(2n+1)\) multiply each off-diagonal entry by one of the conjugate scalars
+
+\[
+ c_n=\frac1{2n+1}\sum_{k=-n}^{n}e^{ik\theta},\qquad
+ |c_n|\leq\frac{2}{(2n+1)|1-e^{i\theta}|}\longrightarrow0.
+\]
+
+Thus
+
+\[
+ \|\Lambda_\varphi(A_nx-Ex)\|^2
+ =|c_n|^2\left(\frac23|x_{12}|^2+\frac13|x_{21}|^2\right).
+\]
+
+This gives an exact norm test for the averaging direction, the unequal state weights and the fixed-space projection.
+
+\textbf{Compact-uniform estimates are stronger than separate level choices.} In AMH-04, the layer identity controls an integral over levels for each translation. It does not directly select a single level working for an uncountable compact set. The positive-measure good set \(B_a\), followed by \(D\subset B_aB_a^{-1}\), is the step that makes one compact Følner set work for all the prescribed translations. Neither a countable dense subset of \(G\) nor an intersection of uncountably many full-measure sets appears in that argument.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}433-\allowbreak{}481}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{example}[Translation invariant mean expectations on integers are singular]\label{oa:translation-invariant-mean-expectations-on-integers-are-singular}
+Let \(\mathbb Z\) translate \(\ell^\infty(\mathbb Z)\). Normalized indicators of \([-n,n]\) have translation boundary tending to zero for every finite set of translations, so the group is amenable by AMH-03. Its fixed algebra is the constants, and (AMH.15) is \(E(f)=m(f)1\). Every singleton has the same mean value \(c\geq0\); finite disjoint unions force \(kc\leq1\) for every \(k\), hence \(c=0\). Thus
+
+\[
+ E(1_{[-n,n]})=0,\qquad 1_{[-n,n]}\uparrow1,\qquad E(1)=1.
+\]
+
+This expectation is not normal. There is no invariant normal state: its point masses would all equal the same \(c\), whereas countable additivity requires their sum to be one. This explains precisely why the preserved normal state in AMH-06 changes the conclusion.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}433-\allowbreak{}439}
+\unituses{\ref{oa:five-equivalent-reiter-net-and-compact-approximation-formulations}, \ref{oa:a-two-sided-haar-mean-gives-a-completely-positive-fixed-algebra-projection}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{example}[A nontracial invariant matrix state has diagonal expectation]\label{oa:a-nontracial-invariant-matrix-state-has-diagonal-expectation}
+In \(M_2(\mathbb C)\), set
+
+\[
+ D=\begin{pmatrix}1/3&0\\0&2/3\end{pmatrix},\quad
+ \varphi(x)=\operatorname{Tr}(Dx),\quad
+ u=\begin{pmatrix}1&0\\0&e^{i\theta}\end{pmatrix},
+ \qquad \theta/(2\pi)\notin\mathbb Q.
+\]
+
+Let \(\alpha_k=\operatorname{Ad}(u^k)\). Since \(uD=Du\), the state is invariant, and the fixed algebra is the diagonal algebra. Its expectation is
+
+\[
+ E(x)=\begin{pmatrix}x_{11}&0\\0&x_{22}\end{pmatrix}.
+\]
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}441-\allowbreak{}454}
+\unituses{\ref{oa:the-gns-projection-identity-makes-the-invariant-expectation-unique}}\end{unitnotes}
+
+\section{Finite relation expectations}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[Finite-relation expectations preserve all diagonal weights and converge strongly star]\label{oa:finite-relation-expectations-preserve-diagonal-weights}
+For the exhaustion (CLR.1), let \(P_n\) multiply by \(1_{F_n}\). The matrix-field compression construction in 5. Scalar matrices and modular matrix fields and 6. Expectations that retain every diagonal weight gives faithful normal expectations \(E_n:M\to L(F_n)\) preserving the diagonal expectation and every diagonal weight, including \(\varphi_h\) and \(\varphi_q\). For variable class sizes, partition the unit space into the Borel \(F_n\)-invariant sets of each size and apply the same matrix-field compression on each summand. Compression to the closed arrow space \(P_n\mathcal H_\rho\) gives the bounded direct sum; diagonal preservation proves the weight identity by integration. These expectations are nested and converge strongly* to the identity, as in the full arrow-exhaustion proof AFM-06.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}329-\allowbreak{}329}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}dyadic-\allowbreak{}approximation-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}weights\#\allowbreak{}5}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}dyadic-\allowbreak{}approximation-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}weights\#\allowbreak{}6}, \ref{oa:finite-borel-class-sorting}}\end{unitnotes}
+\begin{standing}R is a countable standard Borel principal relation on a nonzero standard sigma-finite space with quasi-invariant measure. On the retained invariant conull Borel set, R is the increasing union of full-unit finite-class Borel relations Fn. P is a Polish group equipped with a compatible complete metric d. H is a Borel normal subgroup and K=closure(H). No invariant-metric assumption is made. For the cohomology statements p,q:R->P are Borel homomorphisms with q(y,x)p(y,x)\textasciicircum{}(-1) in K. The arrow(y,x) is directed from x to y.\end{standing}
+\begin{lemma}[Finite-relation expectations fix the relative diagonal cocycle]\label{oa:relative-diagonal-cocycles-survive-finite-expectations}
+The integrand is integrable by the domain hypothesis and the sets decrease to empty. This proves graph convergence, including the mixed Tomita graph at \(z=1/2\), with no bound on \(h,q\) or the ratios. The cocycle lies in the common diagonal and is fixed by every \(E_n\). These are matrix-field stages; no modular-invariance claim for scalar matrix subalgebras is needed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cohomology-\allowbreak{}lifting-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}reweighting.\allowbreak{}md:\allowbreak{}344-\allowbreak{}344}
+\unituses{\ref{oa:finite-relation-expectations-preserve-diagonal-weights}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}relation-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}measure-\allowbreak{}change\#\allowbreak{}6}}\end{unitnotes}
+
+\section{Modular expectations}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[Restriction to the fixed algebra identifies the full Tomita operators]\label{oa:restriction-to-the-fixed-algebra-identifies-the-full-tomita-operators}
+Put \(\psi=\varphi|_N\). Its GNS space identifies with \(e_NH\), and \(\Omega\) remains cyclic and separating there. The projection \(e_N\) commutes with the closed \(S_\varphi\) and maps its graph core \(M\Omega\) into \(N\Omega\) by (AMH.17). Projecting any graph-core approximating sequence shows that \(N\Omega\) is a graph core for \(S_\varphi|_{e_NH}\). Therefore
+
+\begin{equation*}
+\begin{aligned}
+ S_\psi&=S_\varphi|_{e_NH},&
+ J_\psi&=J_\varphi|_{e_NH},\\
+ \Delta_\psi&=\Delta_\varphi|_{e_NH},\\
+ D(\Delta_\psi^z)&=e_NH\cap D(\Delta_\varphi^z).
+ \end{aligned}
+\tag{AMH.22}
+\end{equation*}
+
+This proves equality of the full closed operators and their maximal domains.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}407-\allowbreak{}418}
+\unituses{\ref{oa:the-gns-projection-identity-makes-the-invariant-expectation-unique}, \ref{oa:invariant-automorphisms-commute-with-the-closed-modular-objects}, \ref{oa:the-invariant-vector-projection-reduces-modular-spectral-data}, \ref{oa:the-fixed-projection-preserves-every-maximal-complex-modular-power-domain}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[The invariant expectation intertwines modular groups]\label{oa:the-invariant-expectation-intertwines-modular-groups}
+Finally the same unitary calculation gives
+\(\alpha_g\sigma_t^\varphi=\sigma_t^\varphi\alpha_g\).
+The normality of \(\sigma_t^\varphi\) allows it to be moved through the coefficient definition (AMH.15), yielding
+
+\begin{equation*}
+E_m\sigma_t^\varphi=\sigma_t^\varphi E_m,\qquad
+ \sigma_t^\psi=\sigma_t^\varphi|_N.
+\tag{AMH.23}
+\end{equation*}
+
+The restriction identity follows also directly from (AMH.22) on \(e_NH\). This is the modular meaning of the expectation constructed by amenable averaging.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}420-\allowbreak{}429}
+\unituses{\ref{oa:a-two-sided-haar-mean-gives-a-completely-positive-fixed-algebra-projection}, \ref{oa:invariant-automorphisms-commute-with-the-closed-modular-objects}, \ref{oa:restriction-to-the-fixed-algebra-identifies-the-full-tomita-operators}}\end{unitnotes}

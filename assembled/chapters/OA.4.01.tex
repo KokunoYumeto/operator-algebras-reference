@@ -1,0 +1,367 @@
+% OA OA.4.01: Weights, semicyclic representations, normality and semifiniteness. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Weights, semicyclic representations, normality and semifiniteness}
+\chaptermark{Weights}
+\label{oa:OA.4.01}
+\begin{chapterintro}
+The reviewed portion develops arbitrary cardinality weight models; cyclic gns providers; finite domain gns providers; finite domains and gns involution. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Arbitrary cardinality weight models}
+\begin{standing}I is an arbitrary nonempty index set and each r\_i is a finite positive real number; M is the bounded product over I of M2(C), and h,k are the matrices in37.\end{standing}
+\begin{lemma}[Arbitrary block sums of the matrix densities give faithful normal semifinite weights]\label{oa:arbitrary-block-sums-of-positive-matrix-densities-are-semifinite-weights}
+On
+\(M=\prod_{i\in I}M_2(\mathbb C)\), choose arbitrary positive numbers \(r_i\), with no common upper bound, and let
+
+\begin{equation*}
+\varphi(x)=\sum_i r_i\operatorname{Tr}(h x_i),\qquad
+ \psi(x)=\sum_i r_i\operatorname{Tr}(k x_i),
+\tag{HS.37}
+\end{equation*}
+
+using (HS.31) and an arbitrary nonempty index set \(I\). Show that the exact domination constant and the endpoint remain \(C_*\) and the bounded family \(v_i=v\).
+\end{lemma}
+\begin{proof}
+\textbf{Solution.} All sums are suprema of finite subsums. Both weights are faithful and normal. Finite-coordinate positive elements have finite weight; finite-coordinate projections increase strongly to one, proving semifiniteness. Summing the block inequalities gives \(\psi\leq C_*\varphi\) on every positive, including infinite sums. A rank-one test in one block forces \(C\geq C_*\). In each block the scalar \(r_i^{it}\) cancels between numerator and denominator, leaving the same unitary cocycle and \(v\). The continuation is a bounded constant block family. The full density operators can still be unbounded and not trace-measurable. No countability of \(I\) enters this argument. Formula (HS.25) retains its finite \(\psi\)-linear domain; positive block sums may also be evaluated directly without subtracting infinities.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}386-\allowbreak{}397}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}8}}\end{unitnotes}
+\begin{standing}The model in41 is used and sup\_i r\_i=infinity. The canonical trace is tau=sum\_i Tr; trace-\allowbreak{}measurability requires projections e with arbitrarily small tau(1-e) and eH in the operator domain.\end{standing}
+\begin{example}[Unbounded block scales give unbounded densities that fail canonical trace measurability]\label{oa:unbounded-discrete-density-scales-need-not-be-trace-measurable}
+On
+\(M=\prod_{i\in I}M_2(\mathbb C)\), choose arbitrary positive numbers \(r_i\), with no common upper bound, and let
+
+\begin{equation*}
+\varphi(x)=\sum_i r_i\operatorname{Tr}(h x_i),\qquad
+ \psi(x)=\sum_i r_i\operatorname{Tr}(k x_i),
+\tag{HS.37}
+\end{equation*}
+
+using (HS.31) and an arbitrary nonempty index set \(I\). Show that the exact domination constant and the endpoint remain \(C_*\) and the bounded family \(v_i=v\).
+\end{example}
+\begin{proof}
+\textbf{Solution.} All sums are suprema of finite subsums. Both weights are faithful and normal. Finite-coordinate positive elements have finite weight; finite-coordinate projections increase strongly to one, proving semifiniteness. Summing the block inequalities gives \(\psi\leq C_*\varphi\) on every positive, including infinite sums. A rank-one test in one block forces \(C\geq C_*\). In each block the scalar \(r_i^{it}\) cancels between numerator and denominator, leaving the same unitary cocycle and \(v\). The continuation is a bounded constant block family. The full density operators can still be unbounded and not trace-measurable. No countability of \(I\) enters this argument. Formula (HS.25) retains its finite \(\psi\)-linear domain; positive block sums may also be evaluated directly without subtracting infinities.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}386-\allowbreak{}397}
+\unituses{\ref{oa:arbitrary-block-sums-of-positive-matrix-densities-are-semifinite-weights}, \ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:spectral-powers-and-ranges-container}}\end{unitnotes}
+
+\section{Cyclic gns providers}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero cases, with the specified isometric forced unitization and inherited cone. For the cyclic-vector theorem omega is a bounded positive complex-linear functional, and the GNS quotient is the finite-domain construction specialized to n=A. Inner products are first-variable linear. The finite-set index consists of finite F contained in A and epsilon>0, ordered by F increasing and epsilon decreasing.\end{standing}
+\begin{example}[The arbitrary counting sum is a faithful lower semicontinuous weight]\label{oa:the-arbitrary-counting-sum-is-a-faithful-lower-semicontinuous-weight}
+Let \(I\) be uncountable and \(A=c_0(I)\). Define the counting weight by
+
+\begin{equation*}
+\begin{gathered}
+ \tau(a)=\sum_{i\in I}a_i\quad(a\in A_+),\\
+ \mathfrak n_\tau=\ell^2(I).
+ \end{gathered}
+\tag{BG.11}
+\end{equation*}
+\end{example}
+\begin{proof}
+We spell out the spaces in this example. The algebra \(c_0(I)\) consists of scalar families \(a\) for which \(\{i:|a_i|\geq\varepsilon\}\) is finite for every \(\varepsilon>0\). Such a family is bounded. Sums, products and conjugation preserve this property: use the union of the two half-threshold sets for a sum, and boundedness of one factor for a product. The supremum norm is submultiplicative and satisfies \(\|a^*a\|=\|a\|^2\). A uniformly Cauchy sequence has a uniform coordinatewise limit; a half-threshold estimate puts that limit in \(c_0(I)\). Thus this is a C*-algebra. Its positive cone is exactly the pointwise nonnegative families, because coordinatewise square roots remain in \(c_0(I)\).
+
+Define \(\ell^2(I)\) by finiteness of \(\sup_{F\subset I,\ F\text{ finite}}\sum_{i\in F}|x_i|^2\), and let its square root be \(\|x\|_2\). Finite-sum Cauchy--Schwarz gives the triangle inequality and the pairing \(\langle x,y\rangle=\sum_i x_i\overline{y_i}\). These sums converge as nets over finite subsets: choose a finite subset capturing all but an arbitrarily small part of each square sum, then apply Cauchy--Schwarz to the remaining finite sums. If \((x^{(n)})\) is Cauchy in this norm, every coordinate converges to some \(x_i\). For a fixed late \(n\), pass to the limit in each finite sum of \(|x_i^{(n)}-x_i^{(m)}|^2\). The Cauchy bound survives uniformly over finite subsets, so \(x^{(n)}-x\) has arbitrarily small square norm. In particular \(x\in\ell^2(I)\), proving completeness. Finite-support truncations are dense by the definition of the supremum. This proves the Hilbert-space realization used below for arbitrary \(I\).
+
+The sum defining \(\tau\) is the supremum of finite partial sums. Additivity follows in both directions: every partial sum of \(a+b\) is bounded by \(\tau(a)+\tau(b)\), while the union of finite sets for \(a\) and \(b\) bounds their two partial sums by a partial sum of \(a+b\). Taking suprema proves equality, also when a value is infinite. Nonnegative homogeneity is immediate, with \(0\cdot\infty=0\). Thus \(\tau\) is a weight. It is faithful and lower semicontinuous, being that supremum of continuous positive functionals; finite-support positive truncations make it semifinite. Indeed, these truncations lie below the original positive element, have finite weight, and their weights have supremum equal to its weight. A positive element of weight zero has every coordinate zero, proving faithfulness. Finite coordinate projections have norm one and arbitrarily large weight, so the weight is unbounded. Every square-summable family vanishes at infinity, so its finite left ideal is indeed the stated subspace of \(A\). The GNS space is the actual \(\ell^2(I)\), with \(\Lambda_\tau\) the inclusion and \(\pi_\tau\) diagonal multiplication. This representation is faithful, because its action on each coordinate vector detects that coordinate. It is nondegenerate: finite coordinate projections converge on every square-summable vector by convergence of the finite partial norm sums.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}159-\allowbreak{}173}
+\unituses{\ref{oa:arbitrary-coordinate-families-vanishing-at-infinity-form-a-c-star-algebra}, \ref{oa:the-finite-positive-order-supremum-condition-for-a-weight}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero cases, with the specified isometric forced unitization and inherited cone. For the cyclic-vector theorem omega is a bounded positive complex-linear functional, and the GNS quotient is the finite-domain construction specialized to n=A. Inner products are first-variable linear. The finite-set index consists of finite F contained in A and epsilon>0, ordered by F increasing and epsilon decreasing.\end{standing}
+\begin{example}[The counting weight has its exact square summable GNS domain]\label{oa:the-counting-weight-has-its-exact-square-summable-gns-domain}
+The sum defining \(\tau\) is the supremum of finite partial sums. Additivity follows in both directions: every partial sum of \(a+b\) is bounded by \(\tau(a)+\tau(b)\), while the union of finite sets for \(a\) and \(b\) bounds their two partial sums by a partial sum of \(a+b\). Taking suprema proves equality, also when a value is infinite. Nonnegative homogeneity is immediate, with \(0\cdot\infty=0\). Thus \(\tau\) is a weight. It is faithful and lower semicontinuous, being that supremum of continuous positive functionals; finite-support positive truncations make it semifinite. Indeed, these truncations lie below the original positive element, have finite weight, and their weights have supremum equal to its weight. A positive element of weight zero has every coordinate zero, proving faithfulness. Finite coordinate projections have norm one and arbitrarily large weight, so the weight is unbounded. Every square-summable family vanishes at infinity, so its finite left ideal is indeed the stated subspace of \(A\). The GNS space is the actual \(\ell^2(I)\), with \(\Lambda_\tau\) the inclusion and \(\pi_\tau\) diagonal multiplication. This representation is faithful, because its action on each coordinate vector detects that coordinate. It is nondegenerate: finite coordinate projections converge on every square-summable vector by convergence of the finite partial norm sums.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}173-\allowbreak{}173}
+\unituses{\ref{oa:arbitrary-coordinate-families-vanishing-at-infinity-form-a-c-star-algebra}, \ref{oa:arbitrary-index-square-summable-families-form-their-hilbert-completion}, \ref{oa:the-arbitrary-counting-sum-is-a-faithful-lower-semicontinuous-weight}, \ref{oa:the-finite-energy-form-gives-the-gns-hilbert-quotient}, \ref{oa:finite-left-multiplication-extends-to-a-contractive-star-representation}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero cases, with the specified isometric forced unitization and inherited cone. For the cyclic-vector theorem omega is a bounded positive complex-linear functional, and the GNS quotient is the finite-domain construction specialized to n=A. Inner products are first-variable linear. The finite-set index consists of finite F contained in A and epsilon>0, ordered by F increasing and epsilon decreasing.\end{standing}
+\begin{lemma}[Diagonal counting GNS multiplication is faithful and nondegenerate]\label{oa:diagonal-counting-gns-multiplication-is-faithful-and-nondegenerate}
+The sum defining \(\tau\) is the supremum of finite partial sums. Additivity follows in both directions: every partial sum of \(a+b\) is bounded by \(\tau(a)+\tau(b)\), while the union of finite sets for \(a\) and \(b\) bounds their two partial sums by a partial sum of \(a+b\). Taking suprema proves equality, also when a value is infinite. Nonnegative homogeneity is immediate, with \(0\cdot\infty=0\). Thus \(\tau\) is a weight. It is faithful and lower semicontinuous, being that supremum of continuous positive functionals; finite-support positive truncations make it semifinite. Indeed, these truncations lie below the original positive element, have finite weight, and their weights have supremum equal to its weight. A positive element of weight zero has every coordinate zero, proving faithfulness. Finite coordinate projections have norm one and arbitrarily large weight, so the weight is unbounded. Every square-summable family vanishes at infinity, so its finite left ideal is indeed the stated subspace of \(A\). The GNS space is the actual \(\ell^2(I)\), with \(\Lambda_\tau\) the inclusion and \(\pi_\tau\) diagonal multiplication. This representation is faithful, because its action on each coordinate vector detects that coordinate. It is nondegenerate: finite coordinate projections converge on every square-summable vector by convergence of the finite partial norm sums.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}173-\allowbreak{}173}
+\unituses{\ref{oa:the-counting-weight-has-its-exact-square-summable-gns-domain}, \ref{oa:arbitrary-index-square-summable-families-form-their-hilbert-completion}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero cases, with the specified isometric forced unitization and inherited cone. For the cyclic-vector theorem omega is a bounded positive complex-linear functional, and the GNS quotient is the finite-domain construction specialized to n=A. Inner products are first-variable linear. The finite-set index consists of finite F contained in A and epsilon>0, ordered by F increasing and epsilon decreasing.\end{standing}
+\begin{example}[The uncountable counting representation has no cyclic vector]\label{oa:the-uncountable-counting-representation-has-no-cyclic-vector}
+For every \(\xi\in\ell^2(I)\), its support is countable. Indeed, for each positive integer \(n\), only finitely many coordinates can have modulus at least \(1/n\); their union contains every nonzero coordinate. Diagonal multiplication cannot enlarge that support. Hence
+
+\begin{equation*}
+\begin{gathered}
+ \overline{\pi_\tau(A)\xi}
+ \subseteq\ell^2(\operatorname{supp}\xi)\\
+ \ne\ell^2(I).
+ \end{gathered}
+\tag{BG.12}
+\end{equation*}
+
+There is no cyclic vector. Nor could a single vector represent the counting weight: testing all coordinate projections would require every coordinate modulus to be one. This example supplies the exact finite-domain boundary of the bounded-functional theorem, without a countability assumption or a claim that every unbounded weight fails to have a cyclic GNS representation.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}175-\allowbreak{}186}
+\unituses{\ref{oa:diagonal-counting-gns-multiplication-is-faithful-and-nondegenerate}, \ref{oa:a-square-summable-arbitrary-index-family-has-countable-support}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero cases, with the specified isometric forced unitization and inherited cone. For the cyclic-vector theorem omega is a bounded positive complex-linear functional, and the GNS quotient is the finite-domain construction specialized to n=A. Inner products are first-variable linear. The finite-set index consists of finite F contained in A and epsilon>0, ordered by F increasing and epsilon decreasing.\end{standing}
+\begin{example}[No one square summable vector represents the uncountable counting weight]\label{oa:no-one-square-summable-vector-represents-the-uncountable-counting-weight}
+There is no cyclic vector. Nor could a single vector represent the counting weight: testing all coordinate projections would require every coordinate modulus to be one. This example supplies the exact finite-domain boundary of the bounded-functional theorem, without a countability assumption or a claim that every unbounded weight fails to have a cyclic GNS representation.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}186-\allowbreak{}186}
+\unituses{\ref{oa:the-arbitrary-counting-sum-is-a-faithful-lower-semicontinuous-weight}, \ref{oa:the-counting-weight-has-its-exact-square-summable-gns-domain}, \ref{oa:arbitrary-index-square-summable-families-form-their-hilbert-completion}}\end{unitnotes}
+
+\section{Finite domain gns providers}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{unit}[Finite elements and the algebra of a C star weight]\label{oa:finite-elements-and-the-algebra-of-a-c-star-weight}
+A weight \(\varphi:A_+\to[0,\infty]\) is additive and homogeneous for nonnegative scalars, with \(0\cdot\infty=0\). Define
+
+\begin{equation*}
+F_\varphi=\{a\in A_+:\varphi(a)<\infty\},\qquad
+\mathfrak n_\varphi=\{x\in A:x^*x\in F_\varphi\},\qquad
+\mathfrak m_\varphi=\operatorname{span}_{\mathbb C}F_\varphi.
+\tag{CS.1}
+\end{equation*}
+
+An order property sometimes required of a weight is
+
+\begin{equation*}
+\varphi(a)=\sup\{\varphi(b):0\leq b\leq a,\ b\in F_\varphi\}.
+\tag{CS.4}
+\end{equation*}
+
+This is a separate assertion until an equivalence with norm density has been proved under the relevant hypotheses. Merely finding a nonzero finite \(b\leq a\) does not establish the equality.
+\end{unit}
+\begin{proof}
+Additivity makes \(\varphi\) monotone: if \(0\leq b\leq a\), then
+\(\varphi(a)=\varphi(b)+\varphi(a-b)\).
+Consequently \(F_\varphi\) is a hereditary cone, stable under finite positive sums. The operator inequalities
+
+\begin{equation*}
+(x+y)^*(x+y)\leq2x^*x+2y^*y,\qquad
+x^*a^*ax\leq\|a\|^2x^*x
+\tag{CS.2}
+\end{equation*}
+
+show that \(\mathfrak n_\varphi\) is a linear left ideal. To justify the inequalities in the abstract algebra, the difference in the first is \((x-y)^*(x-y)\geq0\). For the second, AC4 gives \(a^*a\leq\|a\|^2 1\) in the forced unitization, and conjugation by \(x\) preserves order. Both resulting elements lie in the original algebra, whose cone is inherited by UZ07. Scalar multiplication preserves the finite domain because \((\lambda x)^*(\lambda x)=|\lambda|^2x^*x\), including the zero scalar.
+
+There is a unique positive complex-linear extension \(\varphi_0\) of \(\varphi\) to \(\mathfrak m_\varphi\). On the real span of \(F_\varphi\), set
+\(\varphi_0(a-b)=\varphi(a)-\varphi(b)\).
+If \(a-b=c-d\), then \(a+d=c+b\), so additivity gives the same value from both presentations. Complexification gives a linear functional. If \(a-b\geq0\), then \(0\leq a-b\leq a\), making \(a-b\) finite and \(\varphi_0(a-b)=\varphi(a-b)\geq0\). This proves positivity, not just well-definedness. Every self-adjoint element in the complex span of the finite cone is in its real span: take the real part of any finite complex linear combination. Combining its nonnegative and negative real coefficients writes it as \(a-b\) with \(a,b\in F_\varphi\). The argument just given therefore proves the exact identity \(\mathfrak m_\varphi\cap A_+=F_\varphi\), and also verifies that the complex extension has the unique required values on every positive element of its domain.
+
+Finite squares and polarization yield
+
+\begin{equation*}
+\mathfrak m_\varphi
+=\operatorname{span}_{\mathbb C}
+\{y^*x:x,y\in\mathfrak n_\varphi\}.
+\tag{CS.3}
+\end{equation*}
+
+One inclusion follows by polarizing \((x+\lambda y)^*(x+\lambda y)\). For the other, \(a\in F_\varphi\) has \(a^{1/2}\in\mathfrak n_\varphi\) and \(a=(a^{1/2})^*a^{1/2}\). The product
+\((x^*y)(u^*v)=x^*(yu^*v)\)
+is again of the form in (CS.3), since \(\mathfrak n_\varphi\) is a left ideal. Thus \(\mathfrak m_\varphi\) is a *-subalgebra, although it need not be a two-sided ideal in \(A\).
+
+The weight is \textbf{norm densely defined} when \(\overline{\mathfrak n_\varphi}^{\,\|\cdot\|}=A\), equivalently when \(\mathfrak m_\varphi\) is norm dense. If \(\mathfrak n_\varphi\) is dense, approximate \(a^{1/2}\) for \(a\in A_+\) and use the squares of those approximants to approximate \(a\) by finite positive elements. The estimate
+
+\[
+ \begin{aligned}
+ &\|x^*x-y^*y\|\\
+ &\quad\leq(\|x\|+\|y\|)\|x-y\|.
+ \end{aligned}
+\]
+
+follows by adding and subtracting \(x^*y\). It proves the required convergence. AC4 and UZ07 express every element of the original algebra as a linear combination of positive elements, so density in the positive cone implies density of its complex span. Conversely, (CS.3) and the left-ideal property give \(\mathfrak m_\varphi\subseteq\mathfrak n_\varphi\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}9-\allowbreak{}65}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[A weight has a hereditary finite positive cone]\label{oa:a-weight-has-a-hereditary-finite-positive-cone}
+A weight \(\varphi:A_+\to[0,\infty]\) is additive and homogeneous for nonnegative scalars, with \(0\cdot\infty=0\). Define
+
+\begin{equation*}
+F_\varphi=\{a\in A_+:\varphi(a)<\infty\},\qquad
+\mathfrak n_\varphi=\{x\in A:x^*x\in F_\varphi\},\qquad
+\mathfrak m_\varphi=\operatorname{span}_{\mathbb C}F_\varphi.
+\tag{CS.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Additivity makes \(\varphi\) monotone: if \(0\leq b\leq a\), then
+\(\varphi(a)=\varphi(b)+\varphi(a-b)\).
+Consequently \(F_\varphi\) is a hereditary cone, stable under finite positive sums. The operator inequalities
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}9-\allowbreak{}20}
+\unituses{\ref{oa:the-positive-cone-as-spectra-and-squares}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[Finite square vectors form a linear left ideal]\label{oa:finite-square-vectors-form-a-linear-left-ideal}
+Consequently \(F_\varphi\) is a hereditary cone, stable under finite positive sums. The operator inequalities
+
+\begin{equation*}
+(x+y)^*(x+y)\leq2x^*x+2y^*y,\qquad
+x^*a^*ax\leq\|a\|^2x^*x
+\tag{CS.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+show that \(\mathfrak n_\varphi\) is a linear left ideal. To justify the inequalities in the abstract algebra, the difference in the first is \((x-y)^*(x-y)\geq0\). For the second, AC4 gives \(a^*a\leq\|a\|^2 1\) in the forced unitization, and conjugation by \(x\) preserves order. Both resulting elements lie in the original algebra, whose cone is inherited by UZ07. Scalar multiplication preserves the finite domain because \((\lambda x)^*(\lambda x)=|\lambda|^2x^*x\), including the zero scalar.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}20-\allowbreak{}28}
+\unituses{\ref{oa:a-weight-has-a-hereditary-finite-positive-cone}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}, \ref{oa:the-original-positive-cone-and-norm-inside-the-forced-algebra}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[The finite cone has a unique positive linear extension]\label{oa:the-finite-cone-has-a-unique-positive-linear-extension}
+There is a unique positive complex-linear extension \(\varphi_0\) of \(\varphi\) to \(\mathfrak m_\varphi\). On the real span of \(F_\varphi\), set
+\(\varphi_0(a-b)=\varphi(a)-\varphi(b)\).
+If \(a-b=c-d\), then \(a+d=c+b\), so additivity gives the same value from both presentations. Complexification gives a linear functional. If \(a-b\geq0\), then \(0\leq a-b\leq a\), making \(a-b\) finite and \(\varphi_0(a-b)=\varphi(a-b)\geq0\). This proves positivity, not just well-definedness. Every self-adjoint element in the complex span of the finite cone is in its real span: take the real part of any finite complex linear combination. Combining its nonnegative and negative real coefficients writes it as \(a-b\) with \(a,b\in F_\varphi\). The argument just given therefore proves the exact identity \(\mathfrak m_\varphi\cap A_+=F_\varphi\), and also verifies that the complex extension has the unique required values on every positive element of its domain.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}30-\allowbreak{}32}
+\unituses{\ref{oa:a-weight-has-a-hereditary-finite-positive-cone}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[Finite products span the weight algebra]\label{oa:finite-products-span-the-weight-algebra}
+Finite squares and polarization yield
+
+\begin{equation*}
+\mathfrak m_\varphi
+=\operatorname{span}_{\mathbb C}
+\{y^*x:x,y\in\mathfrak n_\varphi\}.
+\tag{CS.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+One inclusion follows by polarizing \((x+\lambda y)^*(x+\lambda y)\). For the other, \(a\in F_\varphi\) has \(a^{1/2}\in\mathfrak n_\varphi\) and \(a=(a^{1/2})^*a^{1/2}\). The product
+\((x^*y)(u^*v)=x^*(yu^*v)\)
+is again of the form in (CS.3), since \(\mathfrak n_\varphi\) is a left ideal. Thus \(\mathfrak m_\varphi\) is a *-subalgebra, although it need not be a two-sided ideal in \(A\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}34-\allowbreak{}45}
+\unituses{\ref{oa:finite-square-vectors-form-a-linear-left-ideal}, \ref{oa:the-finite-cone-has-a-unique-positive-linear-extension}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}, \ref{oa:the-original-positive-cone-and-norm-inside-the-forced-algebra}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[The two finite weight domains have the same norm density]\label{oa:the-two-finite-weight-domains-have-the-same-norm-density}
+The weight is \textbf{norm densely defined} when \(\overline{\mathfrak n_\varphi}^{\,\|\cdot\|}=A\), equivalently when \(\mathfrak m_\varphi\) is norm dense. If \(\mathfrak n_\varphi\) is dense, approximate \(a^{1/2}\) for \(a\in A_+\) and use the squares of those approximants to approximate \(a\) by finite positive elements. The estimate
+
+\[
+ \begin{aligned}
+ &\|x^*x-y^*y\|\\
+ &\quad\leq(\|x\|+\|y\|)\|x-y\|.
+ \end{aligned}
+\]
+
+follows by adding and subtracting \(x^*y\). It proves the required convergence. AC4 and UZ07 express every element of the original algebra as a linear combination of positive elements, so density in the positive cone implies density of its complex span. Conversely, (CS.3) and the left-ideal property give \(\mathfrak m_\varphi\subseteq\mathfrak n_\varphi\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}47-\allowbreak{}56}
+\unituses{\ref{oa:finite-square-vectors-form-a-linear-left-ideal}, \ref{oa:finite-products-span-the-weight-algebra}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}, \ref{oa:the-original-positive-cone-and-norm-inside-the-forced-algebra}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[The finite energy form gives the GNS Hilbert quotient]\label{oa:the-finite-energy-form-gives-the-gns-hilbert-quotient}
+For \(x,y\in\mathfrak n_\varphi\), put
+\([x,y]_\varphi=\varphi_0(y^*x)\).
+Positivity of \([x+ty,x+ty]_\varphi\) for every \(t\in\mathbb C\) gives Cauchy--Schwarz:
+
+\begin{equation*}
+|[x,y]_\varphi|^2\leq[x,x]_\varphi[y,y]_\varphi.
+\tag{CS.5}
+\end{equation*}
+
+Here the quadratic is
+
+\[
+ \begin{aligned}
+ &[x+ty,x+ty]_\varphi\\
+ &\quad=[x,x]_\varphi\\
+ &\qquad+2\operatorname{Re}(\overline t[x,y]_\varphi)\\
+ &\qquad+|t|^2[y,y]_\varphi.
+ \end{aligned}
+\]
+
+The finite extension is self-adjoint, because it is real on its real self-adjoint part; this justifies the two conjugate cross terms. If \([y,y]_\varphi=0\) but \([x,y]_\varphi\ne0\), setting \(t=-r[x,y]_\varphi\) for arbitrarily large positive \(r\) makes the quadratic negative. Otherwise its minimum is obtained at \(t=-[x,y]_\varphi/[y,y]_\varphi\), and gives (CS.5).
+
+The null space \(\mathcal Z_\varphi=\{x:\varphi(x^*x)=0\}\) is a left ideal by (CS.2). It is linear by the same sum and scaling inequalities. Cauchy--Schwarz makes every null vector orthogonal to every vector, so the pairing is independent of both quotient representatives and is positive definite after quotienting. Complete the inner-product quotient \(\mathfrak n_\varphi/\mathcal Z_\varphi\) to obtain \(H_\varphi\), and write \(\Lambda_\varphi\) for the quotient map. Left multiplication defines
+
+\begin{equation*}
+\langle\Lambda_\varphi(x),\Lambda_\varphi(y)\rangle
+=\varphi_0(y^*x),\qquad
+\pi_\varphi(a)\Lambda_\varphi(x)=\Lambda_\varphi(ax).
+\tag{CS.6}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}69-\allowbreak{}97}
+\unituses{\ref{oa:finite-square-vectors-form-a-linear-left-ideal}, \ref{oa:the-finite-cone-has-a-unique-positive-linear-extension}, \ref{oa:finite-products-span-the-weight-algebra}, \ref{oa:prehilbert-completion-and-dense-extension}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[Finite left multiplication extends to a contractive star representation]\label{oa:finite-left-multiplication-extends-to-a-contractive-star-representation}
+\begin{equation*}
+\langle\Lambda_\varphi(x),\Lambda_\varphi(y)\rangle
+=\varphi_0(y^*x),\qquad
+\pi_\varphi(a)\Lambda_\varphi(x)=\Lambda_\varphi(ax).
+\tag{CS.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The second inequality in (CS.2) proves that this operator is well-defined and has norm at most \(\|a\|\). Multiplication on the dense quotient domain gives
+\(\pi_\varphi(ab)=\pi_\varphi(a)\pi_\varphi(b)\), while
+
+\[
+\langle\pi_\varphi(a)\Lambda_\varphi(x),\Lambda_\varphi(y)\rangle
+=\varphi_0(y^*ax)
+=\langle\Lambda_\varphi(x),\pi_\varphi(a^*)\Lambda_\varphi(y)\rangle.
+\]
+
+Hence \(\pi_\varphi\) is a *-representation. The range of \(\Lambda_\varphi\) is dense by construction; this does not produce a single cyclic vector. The triple is unique up to its uniquely determined unitary: for a second triple \((K,\rho,L)\), send \(\Lambda_\varphi(x)\) to \(L(x)\). Equality of the pairings makes this map well-defined and isometric. It extends by BK01 to an isometry of the completions; its range is closed, since an isometric image of a complete space is complete, and dense by the defining property of \(L\). Hence it is onto. The formulas on the dense quotient show that this unitary intertwines the representations. If the finite-energy domain is zero, the Hilbert space and representation are zero and all these assertions still hold.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}94-\allowbreak{}109}
+\unituses{\ref{oa:finite-square-vectors-form-a-linear-left-ideal}, \ref{oa:the-finite-energy-form-gives-the-gns-hilbert-quotient}, \ref{oa:prehilbert-completion-and-dense-extension}, \ref{oa:rectangular-adjoints-and-cstar-norm}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{example}[A faithful two coordinate weight has a nonfaithful GNS representation]\label{oa:a-faithful-two-coordinate-weight-has-a-nonfaithful-gns-representation}
+On \(A=\mathbb C^2\), define \(\varphi(a,b)=a\) for \(a,b\geq0\) with \(b=0\), and \(\varphi(a,b)=+\infty\) when \(b>0\). This is a faithful weight, but \(\mathfrak n_\varphi=\mathbb C\oplus0\). Its GNS space is one-dimensional and \(\pi_\varphi(a,b)\) acts by \(a\), so the faithful weight has a nonfaithful GNS representation. An even more extreme weight can have \(\mathfrak n_\varphi=\{0\}\).
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}113-\allowbreak{}113}
+\unituses{\ref{oa:the-finite-energy-form-gives-the-gns-hilbert-quotient}, \ref{oa:finite-left-multiplication-extends-to-a-contractive-star-representation}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[The finite domain GNS triple has its unique intertwining unitary]\label{oa:the-finite-domain-gns-triple-has-its-unique-intertwining-unitary}
+Hence \(\pi_\varphi\) is a *-representation. The range of \(\Lambda_\varphi\) is dense by construction; this does not produce a single cyclic vector. The triple is unique up to its uniquely determined unitary: for a second triple \((K,\rho,L)\), send \(\Lambda_\varphi(x)\) to \(L(x)\). Equality of the pairings makes this map well-defined and isometric. It extends by BK01 to an isometry of the completions; its range is closed, since an isometric image of a complete space is complete, and dense by the defining property of \(L\). Hence it is onto. The formulas on the dense quotient show that this unitary intertwines the representations. If the finite-energy domain is zero, the Hilbert space and representation are zero and all these assertions still hold.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}109-\allowbreak{}109}
+\unituses{\ref{oa:the-finite-energy-form-gives-the-gns-hilbert-quotient}, \ref{oa:finite-left-multiplication-extends-to-a-contractive-star-representation}, \ref{oa:prehilbert-completion-and-dense-extension}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{lemma}[Weight faithfulness is exactly a zero GNS null space]\label{oa:weight-faithfulness-is-exactly-a-zero-gns-null-space}
+The weight is faithful exactly when \(\mathcal Z_\varphi=\{0\}\). Indeed, \(\varphi(a)=0\) for \(a\geq0\) puts \(a^{1/2}\) in the null space, and \(\varphi(x^*x)=0\) detects its elements. Faithfulness of the weight alone does not make \(\pi_\varphi\) faithful if too few elements have finite weight.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}111-\allowbreak{}111}
+\unituses{\ref{oa:the-finite-energy-form-gives-the-gns-hilbert-quotient}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}, \ref{oa:the-original-positive-cone-and-norm-inside-the-forced-algebra}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{definition}[The finite positive order supremum condition for a weight]\label{oa:the-finite-positive-order-supremum-condition-for-a-weight}
+An order property sometimes required of a weight is
+
+\begin{equation*}
+\varphi(a)=\sup\{\varphi(b):0\leq b\leq a,\ b\in F_\varphi\}.
+\tag{CS.4}
+\end{equation*}
+
+This is a separate assertion until an equivalence with norm density has been proved under the relevant hypotheses. Merely finding a nonzero finite \(b\leq a\) does not establish the equality.
+\end{definition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}58-\allowbreak{}65}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including zero and nonunital algebras. A weight phi:\allowbreak{}A\_\allowbreak{}+→[0,infinity] is additive and nonnegative homogeneous with0 times infinity=0. Its finite positive cone is F, finite-square left ideal is n, and complex span of F is m. Inner products are linear in the first variable; the GNS construction uses the stated finite-energy domain and its null quotient.\end{standing}
+\begin{example}[The infinite scalar weight has zero finite energy domain]\label{oa:the-infinite-scalar-weight-has-zero-finite-energy-domain}
+On \(A=\mathbb C^2\), define \(\varphi(a,b)=a\) for \(a,b\geq0\) with \(b=0\), and \(\varphi(a,b)=+\infty\) when \(b>0\). This is a faithful weight, but \(\mathfrak n_\varphi=\mathbb C\oplus0\). Its GNS space is one-dimensional and \(\pi_\varphi(a,b)\) acts by \(a\), so the faithful weight has a nonfaithful GNS representation. An even more extreme weight can have \(\mathfrak n_\varphi=\{0\}\).
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}113-\allowbreak{}113}
+\unituses{\ref{oa:the-finite-energy-form-gives-the-gns-hilbert-quotient}, \ref{oa:finite-left-multiplication-extends-to-a-contractive-star-representation}}\end{unitnotes}
+
+\section{Finite domains and gns involution}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. A is a C-star algebra, omega is a sigma-invariant weight, and the bounded closed-strip condition holds for every pair in a\_omega=n\_omega intersect n\_omega*. Lambda\_omega is the GNS quotient map; x\_n belong to a\_omega, Lambda\_\allowbreak{}omega(x\_\allowbreak{}n)-\allowbreak{}>0, and Lambda\_omega(x\_n*) converges.\end{standing}
+\begin{theorem}[The strip condition makes the finite-domain GNS involution well defined and closable]\label{oa:kms-strip-closability-for-a-cstar-weight}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Closability from the strip condition.}) Let \(A\) be a C*-algebra, \(\sigma\) a group of \(*\)-automorphisms, and \(\omega\) a weight on \(A\) that is \(\sigma\)-invariant and satisfies the strip condition (10.1) for all \(x,y\in\mathfrak a_\omega\), with \(\omega\) extended linearly to \(\mathfrak m_\omega\). Let \(\Lambda_\omega\) be its GNS map. If \(x_n\in\mathfrak a_\omega\), \(\Lambda_\omega(x_n)\to0\) and \(\Lambda_\omega(x_n^*)\to\eta\), then \(\eta=0\). Hence \(\Lambda_\omega(x)\mapsto\Lambda_\omega(x^*)\) is a well-defined, closable, conjugate-linear map on \(\Lambda_\omega(\mathfrak a_\omega)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  We use (W1)--(W2) for \(\omega\) on \(A\): the finite domains, the linear extension of \(\omega\) to \(\mathfrak m_\omega\), and the GNS map \(\Lambda_\omega\) into the completion \(H_\omega\) of \(\mathfrak n_\omega\) modulo null vectors. For a weight on a C*-algebra they are constructed in Finite domains and the GNS space of a C*-weight, §§CS-01--CS-02. Let \(y\in\mathfrak a_\omega\), and let \(F_n\) be the strip function of the pair \((y,x_n^*)\). By (W2) for \(\omega\),
+  \[
+\adjustbox{max width=\displaywidth}{$\displaystyle F_n(t)=\omega(\sigma_t(y)x_n^*)=\langle\Lambda_\omega(x_n^*),\Lambda_\omega(\sigma_t(y^*))\rangle,\qquad F_n(t+i)=\omega(x_n^*\sigma_t(y))=\langle\Lambda_\omega(\sigma_t(y)),\Lambda_\omega(x_n)\rangle .$}
+\]
+  Invariance gives \(\|\Lambda_\omega(\sigma_t(y^*))\|^2=\omega(\sigma_t(yy^*))=\|\Lambda_\omega(y^*)\|^2\) and similarly for \(\sigma_t(y)\). So on the lower line \(|F_n-F_m|\le\|\Lambda_\omega(x_n^*)-\Lambda_\omega(x_m^*)\|\,\|\Lambda_\omega(y^*)\|\), and on the upper line \(|F_n-F_m|\le\|\Lambda_\omega(y)\|\,\|\Lambda_\omega(x_n)-\Lambda_\omega(x_m)\|\), uniformly in \(t\). The bounded-strip maximum principle makes \((F_n)\) uniformly Cauchy on \(\mathbb S(1)\). The limit \(F\) is bounded, continuous, holomorphic inside, vanishes on the upper line, and equals \(\langle\eta,\Lambda_\omega(\sigma_t(y^*))\rangle\) on the lower line. Boundary uniqueness gives \(F=0\), so \(\langle\eta,\Lambda_\omega(y^*)\rangle=F(0)=0\). As \(\mathfrak a_\omega^*=\mathfrak a_\omega\), \(\eta\) is orthogonal to \(\Lambda_\omega(\mathfrak a_\omega)\). But \(\eta\) is a limit of vectors \(\Lambda_\omega(x_n^*)\) in that subspace, so \(\eta=0\). With the constant sequence \(x_n=x\), this shows that \(\Lambda_\omega(x)=0\) implies \(\Lambda_\omega(x^*)=0\), so the map is well defined.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}571-\allowbreak{}571}
+\unituses{\ref{oa:finite-elements-and-the-algebra-of-a-c-star-weight}, \ref{oa:banach-bounded-strip-maximum}, \ref{oa:banach-closed-strip-boundary-uniqueness}, \ref{oa:analytic-kernel-locally-uniform-holomorphy-occurrence}}\end{unitnotes}
+\begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain.\end{standing}
+\begin{remark}[The strip closability proof retains general C-star weights]\label{oa:cstar-weight-strip-closability-scope-note}
+\emph{Remark.} Part (1) proves the closability statement without assuming the weight faithful, semifinite or lower semicontinuous.
+\end{remark}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}587-\allowbreak{}587}\end{unitnotes}

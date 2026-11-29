@@ -1,0 +1,947 @@
+% OA OA.10.04: Foliations: transverse measures, foliation algebras, index. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Foliations: transverse measures, foliation algebras, index}
+\chaptermark{Foliations}
+\label{oa:OA.10.04}
+\begin{chapterintro}
+The reviewed portion develops affine principal connections; complexification of curvature kernels; exterior calculus and infinitesimal actions; induced covariant derivatives; principal connection forms and curvature; principal transport and lasso parameters. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Affine principal connections}
+\begin{standing}Manifolds and Lie groups are finite dimensional, smooth, Hausdorff and second countable. P is a principal rightG-bundle; F carries a smooth leftG-action. Associated orbits use(p,v)a=(pa,a\textasciicircum{}−1v).\allowbreak{} For the adjoint bundle the action isAd. The affine description retains nonemptiness; existence of a connection is a separate gate.\end{standing}
+\begin{lemma}[Horizontal equivariant forms are exactly admissible connection differences]\label{oa:connection-affine-form-34}
+
+\end{lemma}
+\begin{proof}
+Subtraction in (A.4) cancels the reproduced \(X\) and preserves equivariance; this proves the first assertion. Conversely addition of a horizontal equivariant form preserves both conditions of (A.4), proving the last assertion once the correspondence is established.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}144-\allowbreak{}144}
+\unituses{\ref{oa:circle-gaussian-connection-2}}\end{unitnotes}
+\begin{standing}Manifolds and Lie groups are finite dimensional, smooth, Hausdorff and second countable. P is a principal rightG-bundle; F carries a smooth leftG-action. Associated orbits use(p,v)a=(pa,a\textasciicircum{}−1v).\allowbreak{} For the adjoint bundle the action isAd. The affine description retains nonemptiness; existence of a connection is a separate gate.\end{standing}
+\begin{lemma}[The adjoint-valued form descends independently of lift and fibre point]\label{oa:connection-affine-form-35}
+For such an \(\alpha\), define
+\begin{equation*}
+\beta_x(v)=[p,\alpha_p(w)],
+\qquad p\in P_x,\quad d\pi_p w=v.
+\tag{A.10}
+\end{equation*}
+There is a lift \(w\), for example in any local product chart. Changing \(w\) at fixed \(p\) changes it by a vertical vector and hence leaves the value unchanged. Replacing \(p\) by \(pa\), we may use \(dR_a w\); equivariance gives
+\([pa,\alpha_{pa}(dR_a w)]=[pa,\operatorname{Ad}(a^{-1})\alpha_p(w)]=[p,\alpha_p(w)]\).
+PB B.1 supplies the last associated-bundle identity. Thus (A.10) is a well-defined fibrewise linear map \(TM\to\operatorname{ad}(P)\). A local section \(s\) gives its coordinates \(s^*\alpha\), proving smoothness.
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}146-\allowbreak{}154}
+\unituses{\ref{oa:connection-affine-bundle-4}, \ref{oa:connection-affine-bundle-24}}\end{unitnotes}
+\begin{standing}Manifolds and Lie groups are finite dimensional, smooth, Hausdorff and second countable. P is a principal rightG-bundle; F carries a smooth leftG-action. Associated orbits use(p,v)a=(pa,a\textasciicircum{}−1v).\allowbreak{} For the adjoint bundle the action isAd. The affine description retains nonemptiness; existence of a connection is a separate gate.\end{standing}
+\begin{lemma}[The fibre isomorphisms reconstruct the unique equivariant horizontal form]\label{oa:connection-affine-form-36}
+Conversely, for each \(p\) over \(x\) and \(w\in T_pP\), there is a unique \(X\in\mathfrak g\) with \(\beta_x(d\pi_p w)=[p,X]\), since \(X\mapsto[p,X]\) is an isomorphism by PB B.1. Define \(\alpha_p(w)=X\). This is linear in \(w\); in a local section chart it has coordinates \(\operatorname{Ad}(g^{-1})\beta_i(d\pi w)\), so it is smooth. The formula also proves horizontality and equivariance. Its construction is pointwise inverse to (A.10). Addition acts freely and transitively on connections, since their actual difference is uniquely determined. □
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}156-\allowbreak{}156}
+\unituses{\ref{oa:connection-affine-bundle-4}, \ref{oa:connection-affine-bundle-24}}\end{unitnotes}
+\begin{standing}Manifolds and Lie groups are finite dimensional, smooth, Hausdorff and second countable. P is a principal rightG-bundle; F carries a smooth leftG-action. Associated orbits use(p,v)a=(pa,a\textasciicircum{}−1v).\allowbreak{} For the adjoint bundle the action isAd. The affine description retains nonemptiness; existence of a connection is a separate gate.\end{standing}
+\begin{lemma}[The actual difference gives the free transitive affine action]\label{oa:connection-affine-form-37}
+Conversely, for each \(p\) over \(x\) and \(w\in T_pP\), there is a unique \(X\in\mathfrak g\) with \(\beta_x(d\pi_p w)=[p,X]\), since \(X\mapsto[p,X]\) is an isomorphism by PB B.1. Define \(\alpha_p(w)=X\). This is linear in \(w\); in a local section chart it has coordinates \(\operatorname{Ad}(g^{-1})\beta_i(d\pi w)\), so it is smooth. The formula also proves horizontality and equivariance. Its construction is pointwise inverse to (A.10). Addition acts freely and transitively on connections, since their actual difference is uniquely determined. □
+\end{lemma}
+\begin{proof}
+Subtraction in (A.4) cancels the reproduced \(X\) and preserves equivariance; this proves the first assertion. Conversely addition of a horizontal equivariant form preserves both conditions of (A.4), proving the last assertion once the correspondence is established.
+
+For such an \(\alpha\), define
+\begin{equation*}
+\beta_x(v)=[p,\alpha_p(w)],
+\qquad p\in P_x,\quad d\pi_p w=v.
+\tag{A.10}
+\end{equation*}
+There is a lift \(w\), for example in any local product chart. Changing \(w\) at fixed \(p\) changes it by a vertical vector and hence leaves the value unchanged. Replacing \(p\) by \(pa\), we may use \(dR_a w\); equivariance gives
+\([pa,\alpha_{pa}(dR_a w)]=[pa,\operatorname{Ad}(a^{-1})\alpha_p(w)]=[p,\alpha_p(w)]\).
+PB B.1 supplies the last associated-bundle identity. Thus (A.10) is a well-defined fibrewise linear map \(TM\to\operatorname{ad}(P)\). A local section \(s\) gives its coordinates \(s^*\alpha\), proving smoothness.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}156-\allowbreak{}156}
+\unituses{\ref{oa:connection-affine-form-34}, \ref{oa:connection-affine-form-35}, \ref{oa:connection-affine-form-36}}\end{unitnotes}
+\begin{standing}Manifolds and Lie groups are finite dimensional, smooth, Hausdorff and second countable. P is a principal rightG-bundle; F carries a smooth leftG-action. Associated orbits use(p,v)a=(pa,a\textasciicircum{}−1v).\allowbreak{} For the adjoint bundle the action isAd. The affine description retains nonemptiness; existence of a connection is a separate gate.\end{standing}
+\begin{theorem}[Connection differences and adjoint-valued one-forms]\label{oa:connection-affine-form-4}
+The difference of two principal connection forms is a horizontal, adjoint-equivariant \(\mathfrak g\)-valued one-form. Here horizontal means that it vanishes on every vertical vector. Such forms correspond bijectively to \(\Omega^1(M,\operatorname{ad}(P))\). Adding any one of them to a connection again gives a connection, so the set of connections, when nonempty, is an affine space over \(\Omega^1(M,\operatorname{ad}(P))\).
+\end{theorem}
+\begin{proof}
+Subtraction in (A.4) cancels the reproduced \(X\) and preserves equivariance; this proves the first assertion. Conversely addition of a horizontal equivariant form preserves both conditions of (A.4), proving the last assertion once the correspondence is established.
+
+For such an \(\alpha\), define
+\begin{equation*}
+\beta_x(v)=[p,\alpha_p(w)],
+\qquad p\in P_x,\quad d\pi_p w=v.
+\tag{A.10}
+\end{equation*}
+There is a lift \(w\), for example in any local product chart. Changing \(w\) at fixed \(p\) changes it by a vertical vector and hence leaves the value unchanged. Replacing \(p\) by \(pa\), we may use \(dR_a w\); equivariance gives
+\([pa,\alpha_{pa}(dR_a w)]=[pa,\operatorname{Ad}(a^{-1})\alpha_p(w)]=[p,\alpha_p(w)]\).
+PB B.1 supplies the last associated-bundle identity. Thus (A.10) is a well-defined fibrewise linear map \(TM\to\operatorname{ad}(P)\). A local section \(s\) gives its coordinates \(s^*\alpha\), proving smoothness.
+
+Conversely, for each \(p\) over \(x\) and \(w\in T_pP\), there is a unique \(X\in\mathfrak g\) with \(\beta_x(d\pi_p w)=[p,X]\), since \(X\mapsto[p,X]\) is an isomorphism by PB B.1. Define \(\alpha_p(w)=X\). This is linear in \(w\); in a local section chart it has coordinates \(\operatorname{Ad}(g^{-1})\beta_i(d\pi w)\), so it is smooth. The formula also proves horizontality and equivariance. Its construction is pointwise inverse to (A.10). Addition acts freely and transitively on connections, since their actual difference is uniquely determined.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}142-\allowbreak{}142}
+\unituses{\ref{oa:connection-affine-form-34}, \ref{oa:connection-affine-form-35}, \ref{oa:connection-affine-form-36}, \ref{oa:connection-affine-form-37}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}142-\allowbreak{}142}\end{unitnotes}
+
+\section{Complexification of curvature kernels}
+\begin{standing}V and h are finite-dimensional real spaces, with h a real Lie algebra and a specified real representation ρ:h→End(V). No faithfulness, irreducibility, semisimplicity or complete reducibility is assumed.\end{standing}
+\begin{lemma}[The two Bianchi kernels commute with complexification]\label{oa:real-module-comparison-176}
+Let a real Lie algebra act irreducibly on a nonzero finite-dimensional real vector space \(V\). Its complexification \(V_{\mathbb C}\) is either irreducible or is the direct sum of two irreducible conjugate complex submodules \(W\oplus\overline W\). The reducible case occurs exactly when \(V\) has an invariant real operator \(J\) with \(J^2=-I\). For any real representation, the curvature space \(K\) and derivative-curvature space \(K^1\) commute with complexification.
+\end{lemma}
+\begin{proof}
+Finally, the definitions in F.6 express \(K\) as the kernel of the real linear Bianchi map, and \(K^1\) as the kernel of another real linear Bianchi map on \(V^*\otimes K\). Finite tensor spaces and exterior powers complexify coefficientwise in a real basis. For a real linear map \(B\), the equation \(B(u+iv)=0\) is equivalent to \(Bu=Bv=0\); hence \(\ker B_{\mathbb C}=(\ker B)_{\mathbb C}\). Apply this successively to the two maps. No complete-reducibility theorem or spectral theorem is involved.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}3583-\allowbreak{}3583}
+\unituses{\ref{oa:real-module-comparison-175}}\end{unitnotes}
+
+\section{Exterior calculus and infinitesimal actions}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Lie-algebra-valued exterior forms and the graded bracket]\label{oa:curvature-lie-1}
+Let \(\mathfrak g\) be a finite dimensional real Lie algebra. A \(\mathfrak g\)-valued form is a smooth alternating multilinear map into \(\mathfrak g\); exterior differentiation acts on its coordinates in any fixed vector-space basis. There is a well-defined bracket
+\begin{equation*}
+[a\otimes X,b\otimes Y]=(a\wedge b)\otimes[X,Y]_{\mathfrak g}.
+\tag{A.1}
+\end{equation*}
+For forms \(\alpha,\beta,\gamma\) of degrees \(p,q,r\), respectively, it satisfies
+\begin{equation*}
+\begin{aligned}
+{}[\alpha,\beta]&=-(-1)^{pq}[\beta,\alpha],\\
+[\alpha,[\beta,\gamma]]
+&=[[\alpha,\beta],\gamma]+(-1)^{pq}[\beta,[\alpha,\gamma]],\\
+d[\alpha,\beta]&=[d\alpha,\beta]+(-1)^p[\alpha,d\beta].
+\end{aligned}
+\tag{A.2}
+\end{equation*}
+It commutes with pullback. Its evaluation is the shuffle sum
+\begin{equation*}
+[\alpha,\beta](v_1,\ldots,v_{p+q})
+=\sum_{\sigma\in\mathrm{Sh}(p,q)}\operatorname{sgn}(\sigma)
+ [\alpha(v_{\sigma(1)},\ldots,v_{\sigma(p)}),
+ \beta(v_{\sigma(p+1)},\ldots,v_{\sigma(p+q)})]_{\mathfrak g}.
+\tag{A.3}
+\end{equation*}
+Here a shuffle preserves the order inside each of the two displayed blocks.
+\end{lemma}
+\begin{proof}
+Fix a basis \(e_a\) of \(\mathfrak g\). Every valued form is uniquely \(\sum_a\alpha^a e_a\). Define the bracket by
+\(\sum_{a,b}\alpha^a\wedge\beta^b[e_a,e_b]\).
+A change of basis has constant coefficients; bilinearity of the vector-space bracket cancels the basis-change matrices and their inverses in this expression. Thus it is independent of the basis. The same constant-coordinate argument proves independence of the definition of \(d\).
+
+The wedge product of scalar forms is the shuffle sum by its alternating multilinear definition: choosing which \(p\) of the ordered vectors enter the first factor specifies exactly one shuffle, and the remaining \(q\) enter the second. Applying this to each basis coefficient gives (A.3). Equivalently it is the full permutation sum divided by \(p!q!\): reordering within the two blocks changes both the permutation sign and the alternating factor's sign, leaving the term unchanged, with exactly \(p!q!\) repetitions.
+
+For the first identity of (A.2), scalar graded commutativity contributes \((-1)^{pq}\), and the Lie bracket contributes a minus sign. For the second, it suffices by trilinearity to take \(\alpha=aX,\beta=bY,\gamma=cZ\) with constant \(X,Y,Z\). Move the scalar factors in each term to the order \(a\wedge b\wedge c\). The factor \((-1)^{pq}\) in the last term cancels the sign from moving \(b\) past \(a\). The remaining identity is
+\([X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]]\), the Lie algebra Jacobi identity. The exterior product rule in DG-CHAR-17 D.1 gives the last identity of (A.2) coefficient by coefficient. Pullback preserves scalar wedges and their coefficients, so it preserves this bracket too.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}11-\allowbreak{}34}
+\unituses{\ref{oa:scalar-exterior-7}, \ref{oa:intrinsic-lie-bracket-8}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}11-\allowbreak{}34}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Bracket naturality for related vector fields]\label{oa:curvature-lie-113}
+
+\end{lemma}
+\begin{proof}
+We first prove the needed naturality for maps that need not be invertible. Suppose \(f:N\to N'\), and fields \(U,V\) on \(N\) are respectively \(f\)-related to \(U',V'\). For a smooth local function \(a\) on \(N'\), the chain rule gives
+\[
+U(a\circ f)=(U'a)\circ f,\qquad V(a\circ f)=(V'a)\circ f.
+\]
+Applying these identities twice and subtracting gives
+\([U,V](a\circ f)=([U',V']a)\circ f\).
+Local coordinate functions on \(N'\) determine tangent vectors, so the brackets are \(f\)-related. This is a local argument and needs no extension of the functions beyond their coordinate neighbourhood.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}147-\allowbreak{}153}
+\unituses{\ref{oa:intrinsic-lie-bracket-8}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{corollary}[The degree-one bracket has coefficient two]\label{oa:curvature-lie-128}
+\begin{equation*}
+[\omega,\omega](v,w)=2[\omega(v),\omega(w)]_{\mathfrak g}.
+\tag{A.4}
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The wedge product of scalar forms is the shuffle sum by its alternating multilinear definition: choosing which \(p\) of the ordered vectors enter the first factor specifies exactly one shuffle, and the remaining \(q\) enter the second. Applying this to each basis coefficient gives (A.3). Equivalently it is the full permutation sum divided by \(p!q!\): reordering within the two blocks changes both the permutation sign and the alternating factor's sign, leaving the term unchanged, with exactly \(p!q!\) repetitions.
+
+For the first identity of (A.2), scalar graded commutativity contributes \((-1)^{pq}\), and the Lie bracket contributes a minus sign. For the second, it suffices by trilinearity to take \(\alpha=aX,\beta=bY,\gamma=cZ\) with constant \(X,Y,Z\). Move the scalar factors in each term to the order \(a\wedge b\wedge c\). The factor \((-1)^{pq}\) in the last term cancels the sign from moving \(b\) past \(a\). The remaining identity is
+\([X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]]\), the Lie algebra Jacobi identity. The exterior product rule in DG-CHAR-17 D.1 gives the last identity of (A.2) coefficient by coefficient. Pullback preserves scalar wedges and their coefficients, so it preserves this bracket too.
+
+In particular, for a one-form \(\omega\),
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}45-\allowbreak{}49}
+\unituses{\ref{oa:curvature-lie-1}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{corollary}[Repeated one-forms in graded Jacobi]\label{oa:curvature-lie-129}
+For later use the Jacobi identity gives
+\begin{equation*}
+[\omega,[\omega,\omega]]=0,\qquad
+[\omega,[\omega,\alpha]]=\tfrac12[[\omega,\omega],\alpha].
+\tag{A.5}
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Indeed (A.2) with its first two entries equal to \(\omega\) gives the second equality. With all three entries \(\omega\), it says that twice the first expression equals \([[\omega,\omega],\omega]\), which by graded antisymmetry is its negative. Three times the expression is therefore zero, proving the first equality over the real numbers.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}50-\allowbreak{}56}
+\unituses{\ref{oa:curvature-lie-1}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Insertion is a derivation of degree minus one]\label{oa:curvature-lie-131}
+For a vector field \(X\), insertion is
+\[
+(\iota_X\alpha)(X_1,\ldots,X_{k-1})
+=\alpha(X,X_1,\ldots,X_{k-1}),
+\]
+and is zero on functions. It is a derivation of degree \(-1\):
+\begin{equation*}
+\iota_X(\alpha\wedge\beta)
+ =\iota_X\alpha\wedge\beta+(-1)^p\alpha\wedge\iota_X\beta,
+\qquad p=\deg\alpha.
+\tag{A.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For a wedge of one-forms \(\lambda_1\wedge\cdots\wedge\lambda_k\), expansion of its alternating evaluation in the first argument gives
+\[
+\iota_X(\lambda_1\wedge\cdots\wedge\lambda_k)
+=\sum_{j=1}^k(-1)^{j-1}\lambda_j(X)
+ \lambda_1\wedge\cdots\wedge\widehat\lambda_j\wedge\cdots\wedge\lambda_k.
+\]
+Every form is locally a sum of such wedges with smooth scalar coefficients. Dividing this sum into insertions in the first and second factors of a product proves (A.6). Inserting twice also gives
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}58-\allowbreak{}69}
+\unituses{\ref{oa:scalar-exterior-7}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Insertion operators anticommute]\label{oa:curvature-lie-130}
+\(\iota_X\iota_Y+\iota_Y\iota_X=0\), since the two first arguments are exchanged.
+\end{lemma}
+\begin{proof}
+Every form is locally a sum of such wedges with smooth scalar coefficients. Dividing this sum into insertions in the first and second factors of a product proves (A.6). Inserting twice also gives
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}109-\allowbreak{}109}
+\unituses{\ref{oa:curvature-lie-131}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[The exterior differential evaluated on arbitrary fields]\label{oa:curvature-lie-132}
+For a scalar or fixed-vector-space-valued \(k\)-form,
+\begin{equation*}
+\begin{aligned}
+(d\alpha)(X_0,\ldots,X_k)
+={}&\sum_{i=0}^k(-1)^i
+ X_i\bigl(\alpha(X_0,\ldots,\widehat X_i,\ldots,X_k)\bigr)\\
+&+\sum_{i<j}(-1)^{i+j}
+ \alpha([X_i,X_j],X_0,\ldots,\widehat X_i,\ldots,\widehat X_j,\ldots,X_k).
+\end{aligned}
+\tag{A.7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+To verify (A.7), let \(Q\) be its proposed right side. It is alternating: exchanging adjacent arguments reindexes its single-index terms, exchanges the corresponding pairs in its double sum, and reverses the bracket when that pair itself is exchanged. Each resulting term has the opposite sign. It is linear over smooth functions in every argument. By alternation it suffices to check the first argument. Replace \(X_0\) by \(fX_0\). In the term with \(i=j>0\) of the first sum, the extra contribution is
+\((-1)^j(X_jf)\alpha(X_0,\ldots,\widehat X_j,\ldots,X_k)\).
+In the bracket term indexed by \((0,j)\), use
+\([fX_0,X_j]=f[X_0,X_j]-(X_jf)X_0\), which follows from the operator definition of the bracket in PB C.3. This gives exactly the negative of that extra contribution. Every other term simply acquires the factor \(f\). Thus \(Q\) is a differential form. On coordinate vector fields all brackets vanish, and the remaining sum is the alternating derivative of the coefficient functions, exactly the coordinate definition of \(d\) in DG-CHAR-17 D.1. Equality on the coordinate basis proves (A.7).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}70-\allowbreak{}79}
+\unituses{\ref{oa:scalar-exterior-7}, \ref{oa:intrinsic-lie-bracket-8}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Cartan formula for the local-flow Lie derivative]\label{oa:curvature-lie-133}
+Let \(\varphi_t\) be the local flow of \(X\). The Lie derivative
+\(\mathcal L_X\alpha=\left.\frac{d}{dt}\right|_0\varphi_t^*\alpha\)
+exists and satisfies
+\begin{equation*}
+\mathcal L_X=d\iota_X+\iota_Xd,\qquad
+\mathcal L_Xd=d\mathcal L_X,\qquad
+[\mathcal L_X,\iota_Y]=\iota_{[X,Y]},\qquad
+[\mathcal L_X,\mathcal L_Y]=\mathcal L_{[X,Y]}.
+\tag{A.8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Local tools 2.1 gives a smooth local solution \(\varphi_t(x)\) of the autonomous equation. Uniqueness gives \(\varphi_{t+s}(x)=\varphi_t(\varphi_s(x))\) whenever both sides are defined; in particular \(\varphi_{-t}\) is a local inverse. Thus pullback by the flow is well defined and differentiable at zero on a neighbourhood of each point. No complete vector field is required.
+
+For a wedge of one-forms \(\lambda_1\wedge\cdots\wedge\lambda_k\), expansion of its alternating evaluation in the first argument gives
+\[
+\iota_X(\lambda_1\wedge\cdots\wedge\lambda_k)
+=\sum_{j=1}^k(-1)^{j-1}\lambda_j(X)
+ \lambda_1\wedge\cdots\wedge\widehat\lambda_j\wedge\cdots\wedge\lambda_k.
+\]
+Every form is locally a sum of such wedges with smooth scalar coefficients. Dividing this sum into insertions in the first and second factors of a product proves (A.6). Inserting twice also gives
+\(\iota_X\iota_Y+\iota_Y\iota_X=0\), since the two first arguments are exchanged.
+
+To verify (A.7), let \(Q\) be its proposed right side. It is alternating: exchanging adjacent arguments reindexes its single-index terms, exchanges the corresponding pairs in its double sum, and reverses the bracket when that pair itself is exchanged. Each resulting term has the opposite sign. It is linear over smooth functions in every argument. By alternation it suffices to check the first argument. Replace \(X_0\) by \(fX_0\). In the term with \(i=j>0\) of the first sum, the extra contribution is
+\((-1)^j(X_jf)\alpha(X_0,\ldots,\widehat X_j,\ldots,X_k)\).
+In the bracket term indexed by \((0,j)\), use
+\([fX_0,X_j]=f[X_0,X_j]-(X_jf)X_0\), which follows from the operator definition of the bracket in PB C.3. This gives exactly the negative of that extra contribution. Every other term simply acquires the factor \(f\). Thus \(Q\) is a differential form. On coordinate vector fields all brackets vanish, and the remaining sum is the alternating derivative of the coefficient functions, exactly the coordinate definition of \(d\) in DG-CHAR-17 D.1. Equality on the coordinate basis proves (A.7).
+
+Pullback preserves wedges. Differentiating this identity for \(\varphi_t\) proves that \(\mathcal L_X\) is a derivation of degree zero. On a function \(f\) it is \(Xf\). Since
+\(\varphi_t^*df=d(f\circ\varphi_t)\), smoothness and equality of mixed derivatives, proved in DG-CHAR-17 D.0, give
+\(\mathcal L_Xdf=d(Xf)\).
+
+The operator \(d\iota_X+\iota_Xd\) is also a derivation of degree zero. This follows directly by applying the two graded product rules: the two terms involving \(d\alpha\wedge\iota_X\beta\) cancel, as do the two involving \(\iota_X\alpha\wedge d\beta\); the remaining terms are its action on \(\alpha\), wedged with \(\beta\), and \(\alpha\) wedged with its action on \(\beta\). On \(f\) it is \(Xf\), and on \(df\) it is \(d(Xf)\), because \(d^2=0\). Functions and their coordinate differentials generate forms locally, so equality on them proves Cartan's formula. Multiplication of that formula by \(d\) on either side, using \(d^2=0\), proves commutation with \(d\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}81-\allowbreak{}86}
+\unituses{\ref{oa:curvature-lie-131}, \ref{oa:homogeneous-local-12}, \ref{oa:scalar-exterior-6}, \ref{oa:scalar-exterior-7}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Evaluation formula for the Lie derivative of a form]\label{oa:curvature-lie-136}
+Its evaluation is
+\begin{equation*}
+(\mathcal L_X\alpha)(Y_1,\ldots,Y_k)
+=X\bigl(\alpha(Y_1,\ldots,Y_k)\bigr)
+ -\sum_j\alpha(Y_1,\ldots,[X,Y_j],\ldots,Y_k).
+\tag{A.9}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Finally the proposed right side of (A.9) is a degree-zero derivation on forms: expanding an evaluation of a wedge distributes both differentiation and the bracket replacements over its two factors. It agrees with \(\mathcal L_X\) on functions. On \(df\), evaluated at \(Y\), it is \(X(Yf)-[X,Y]f=Y(Xf)=d(Xf)(Y)\). The same local-generator argument proves (A.9).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}91-\allowbreak{}96}
+\unituses{\ref{oa:curvature-lie-133}, \ref{oa:intrinsic-lie-bracket-8}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Commutators of the required graded derivations]\label{oa:curvature-lie-137}
+The commutator of a degree-zero derivation and a degree-\(-1\) derivation is a degree-\(-1\) derivation: expanding each composition on a product cancels the two mixed terms. Thus \([\mathcal L_X,\iota_Y]\) and \(\iota_{[X,Y]}\) can again be compared on \(f\) and \(df\). Both give zero on \(f\); on \(df\) the first gives \(X(Yf)-Y(Xf)=[X,Y]f\), also the second's value. This proves the third identity. The same product expansion makes \([\mathcal L_X,\mathcal L_Y]\) a degree-zero derivation. It equals \(\mathcal L_{[X,Y]}\) on functions by the definition of the bracket, and on \(df\) by commutation with \(d\). Hence it equals it everywhere.
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}122-\allowbreak{}122}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Lie derivative and insertion commutator]\label{oa:curvature-lie-134}
+\begin{equation*}
+\mathcal L_X=d\iota_X+\iota_Xd,\qquad
+\mathcal L_Xd=d\mathcal L_X,\qquad
+[\mathcal L_X,\iota_Y]=\iota_{[X,Y]},\qquad
+[\mathcal L_X,\mathcal L_Y]=\mathcal L_{[X,Y]}.
+\tag{A.8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The commutator of a degree-zero derivation and a degree-\(-1\) derivation is a degree-\(-1\) derivation: expanding each composition on a product cancels the two mixed terms. Thus \([\mathcal L_X,\iota_Y]\) and \(\iota_{[X,Y]}\) can again be compared on \(f\) and \(df\). Both give zero on \(f\); on \(df\) the first gives \(X(Yf)-Y(Xf)=[X,Y]f\), also the second's value. This proves the third identity. The same product expansion makes \([\mathcal L_X,\mathcal L_Y]\) a degree-zero derivation. It equals \(\mathcal L_{[X,Y]}\) on functions by the definition of the bracket, and on \(df\) by commutation with \(d\). Hence it equals it everywhere.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}87-\allowbreak{}87}
+\unituses{\ref{oa:curvature-lie-131}, \ref{oa:curvature-lie-133}, \ref{oa:curvature-lie-137}, \ref{oa:intrinsic-lie-bracket-8}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Lie differentiation preserves the vector-field bracket]\label{oa:curvature-lie-135}
+\begin{equation*}
+\mathcal L_X=d\iota_X+\iota_Xd,\qquad
+\mathcal L_Xd=d\mathcal L_X,\qquad
+[\mathcal L_X,\iota_Y]=\iota_{[X,Y]},\qquad
+[\mathcal L_X,\mathcal L_Y]=\mathcal L_{[X,Y]}.
+\tag{A.8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The commutator of a degree-zero derivation and a degree-\(-1\) derivation is a degree-\(-1\) derivation: expanding each composition on a product cancels the two mixed terms. Thus \([\mathcal L_X,\iota_Y]\) and \(\iota_{[X,Y]}\) can again be compared on \(f\) and \(df\). Both give zero on \(f\); on \(df\) the first gives \(X(Yf)-Y(Xf)=[X,Y]f\), also the second's value. This proves the third identity. The same product expansion makes \([\mathcal L_X,\mathcal L_Y]\) a degree-zero derivation. It equals \(\mathcal L_{[X,Y]}\) on functions by the definition of the bracket, and on \(df\) by commutation with \(d\). Hence it equals it everywhere.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}88-\allowbreak{}88}
+\unituses{\ref{oa:curvature-lie-133}, \ref{oa:curvature-lie-137}, \ref{oa:intrinsic-lie-bracket-8}}\end{unitnotes}
+\begin{standing}Lie groups and manifolds are finite dimensional, Hausdorff and smooth; second countability is assumed as stated, and the generated subgroup topology is proved second countable. Lie algebras are real; a complex representation uses its underlying real smooth group and complex-linear matrices. Forms have scalar or fixed finite-dimensional vector-space coefficients. Lie-valued forms use the shuffle wedge convention, and the Maurer form is left invariant. Fundamental fields use the specified right action.\end{standing}
+\begin{lemma}[Insertion, exterior evaluation and the Cartan identities]\label{oa:curvature-lie-2}
+For a vector field \(X\), insertion is
+\[
+(\iota_X\alpha)(X_1,\ldots,X_{k-1})
+=\alpha(X,X_1,\ldots,X_{k-1}),
+\]
+and is zero on functions. It is a derivation of degree \(-1\):
+\begin{equation*}
+\iota_X(\alpha\wedge\beta)
+ =\iota_X\alpha\wedge\beta+(-1)^p\alpha\wedge\iota_X\beta,
+\qquad p=\deg\alpha.
+\tag{A.6}
+\end{equation*}
+For a scalar or fixed-vector-space-valued \(k\)-form,
+\begin{equation*}
+\begin{aligned}
+(d\alpha)(X_0,\ldots,X_k)
+={}&\sum_{i=0}^k(-1)^i
+ X_i\bigl(\alpha(X_0,\ldots,\widehat X_i,\ldots,X_k)\bigr)\\
+&+\sum_{i<j}(-1)^{i+j}
+ \alpha([X_i,X_j],X_0,\ldots,\widehat X_i,\ldots,\widehat X_j,\ldots,X_k).
+\end{aligned}
+\tag{A.7}
+\end{equation*}
+Let \(\varphi_t\) be the local flow of \(X\). The Lie derivative
+\(\mathcal L_X\alpha=\left.\frac{d}{dt}\right|_0\varphi_t^*\alpha\)
+exists and satisfies
+\begin{equation*}
+\mathcal L_X=d\iota_X+\iota_Xd,\qquad
+\mathcal L_Xd=d\mathcal L_X,\qquad
+[\mathcal L_X,\iota_Y]=\iota_{[X,Y]},\qquad
+[\mathcal L_X,\mathcal L_Y]=\mathcal L_{[X,Y]}.
+\tag{A.8}
+\end{equation*}
+Its evaluation is
+\begin{equation*}
+(\mathcal L_X\alpha)(Y_1,\ldots,Y_k)
+=X\bigl(\alpha(Y_1,\ldots,Y_k)\bigr)
+ -\sum_j\alpha(Y_1,\ldots,[X,Y_j],\ldots,Y_k).
+\tag{A.9}
+\end{equation*}
+All these statements for fixed-vector-space coefficients mean the corresponding componentwise identities.
+\end{lemma}
+\begin{proof}
+Local tools 2.1 gives a smooth local solution \(\varphi_t(x)\) of the autonomous equation. Uniqueness gives \(\varphi_{t+s}(x)=\varphi_t(\varphi_s(x))\) whenever both sides are defined; in particular \(\varphi_{-t}\) is a local inverse. Thus pullback by the flow is well defined and differentiable at zero on a neighbourhood of each point. No complete vector field is required.
+
+For a wedge of one-forms \(\lambda_1\wedge\cdots\wedge\lambda_k\), expansion of its alternating evaluation in the first argument gives
+\[
+\iota_X(\lambda_1\wedge\cdots\wedge\lambda_k)
+=\sum_{j=1}^k(-1)^{j-1}\lambda_j(X)
+ \lambda_1\wedge\cdots\wedge\widehat\lambda_j\wedge\cdots\wedge\lambda_k.
+\]
+Every form is locally a sum of such wedges with smooth scalar coefficients. Dividing this sum into insertions in the first and second factors of a product proves (A.6). Inserting twice also gives
+\(\iota_X\iota_Y+\iota_Y\iota_X=0\), since the two first arguments are exchanged.
+
+To verify (A.7), let \(Q\) be its proposed right side. It is alternating: exchanging adjacent arguments reindexes its single-index terms, exchanges the corresponding pairs in its double sum, and reverses the bracket when that pair itself is exchanged. Each resulting term has the opposite sign. It is linear over smooth functions in every argument. By alternation it suffices to check the first argument. Replace \(X_0\) by \(fX_0\). In the term with \(i=j>0\) of the first sum, the extra contribution is
+\((-1)^j(X_jf)\alpha(X_0,\ldots,\widehat X_j,\ldots,X_k)\).
+In the bracket term indexed by \((0,j)\), use
+\([fX_0,X_j]=f[X_0,X_j]-(X_jf)X_0\), which follows from the operator definition of the bracket in PB C.3. This gives exactly the negative of that extra contribution. Every other term simply acquires the factor \(f\). Thus \(Q\) is a differential form. On coordinate vector fields all brackets vanish, and the remaining sum is the alternating derivative of the coefficient functions, exactly the coordinate definition of \(d\) in DG-CHAR-17 D.1. Equality on the coordinate basis proves (A.7).
+
+Pullback preserves wedges. Differentiating this identity for \(\varphi_t\) proves that \(\mathcal L_X\) is a derivation of degree zero. On a function \(f\) it is \(Xf\). Since
+\(\varphi_t^*df=d(f\circ\varphi_t)\), smoothness and equality of mixed derivatives, proved in DG-CHAR-17 D.0, give
+\(\mathcal L_Xdf=d(Xf)\).
+
+The operator \(d\iota_X+\iota_Xd\) is also a derivation of degree zero. This follows directly by applying the two graded product rules: the two terms involving \(d\alpha\wedge\iota_X\beta\) cancel, as do the two involving \(\iota_X\alpha\wedge d\beta\); the remaining terms are its action on \(\alpha\), wedged with \(\beta\), and \(\alpha\) wedged with its action on \(\beta\). On \(f\) it is \(Xf\), and on \(df\) it is \(d(Xf)\), because \(d^2=0\). Functions and their coordinate differentials generate forms locally, so equality on them proves Cartan's formula. Multiplication of that formula by \(d\) on either side, using \(d^2=0\), proves commutation with \(d\).
+
+The commutator of a degree-zero derivation and a degree-\(-1\) derivation is a degree-\(-1\) derivation: expanding each composition on a product cancels the two mixed terms. Thus \([\mathcal L_X,\iota_Y]\) and \(\iota_{[X,Y]}\) can again be compared on \(f\) and \(df\). Both give zero on \(f\); on \(df\) the first gives \(X(Yf)-Y(Xf)=[X,Y]f\), also the second's value. This proves the third identity. The same product expansion makes \([\mathcal L_X,\mathcal L_Y]\) a degree-zero derivation. It equals \(\mathcal L_{[X,Y]}\) on functions by the definition of the bracket, and on \(df\) by commutation with \(d\). Hence it equals it everywhere.
+
+Finally the proposed right side of (A.9) is a degree-zero derivation on forms: expanding an evaluation of a wedge distributes both differentiation and the bracket replacements over its two factors. It agrees with \(\mathcal L_X\) on functions. On \(df\), evaluated at \(Y\), it is \(X(Yf)-[X,Y]f=Y(Xf)=d(Xf)(Y)\). The same local-generator argument proves (A.9).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}58-\allowbreak{}98}
+\unituses{\ref{oa:curvature-lie-131}, \ref{oa:curvature-lie-132}, \ref{oa:curvature-lie-133}, \ref{oa:curvature-lie-134}, \ref{oa:curvature-lie-135}, \ref{oa:curvature-lie-136}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}58-\allowbreak{}98}\end{unitnotes}
+
+\section{Induced covariant derivatives}
+\begin{standing}Principal bundles have smooth right actions of finite-dimensional real Lie groups; manifolds are finite dimensional, Hausdorff and second countable. The general associated-section theorem allows a smooth leftG-manifoldF. For valued forms and covariant derivatives, rho:G→GL(W) is a smooth finite-dimensional real or complex representation andr=d rho\_e. Forms have nonnegative integer degree; degree0 is the corresponding smooth function. Endomorphism wedge products use the stated shuffle order followed by actual left matrix action.\end{standing}
+\begin{lemma}[The unique horizontal lift commutes with the principal right action]\label{oa:associated-form-connection-38}
+
+\end{lemma}
+\begin{proof}
+From the uniqueness in (A.5) and equivariance of the connection,
+\(L_{pa}(v)=dR_a L_p(v)\).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}246-\allowbreak{}247}
+\unituses{\ref{oa:circle-gaussian-connection-1}, \ref{oa:circle-gaussian-connection-2}}\end{unitnotes}
+\begin{standing}Principal bundles have smooth right actions of finite-dimensional real Lie groups; manifolds are finite dimensional, Hausdorff and second countable. The general associated-section theorem allows a smooth leftG-manifoldF. For valued forms and covariant derivatives, rho:G→GL(W) is a smooth finite-dimensional real or complex representation andr=d rho\_e. Forms have nonnegative integer degree; degree0 is the corresponding smooth function. Endomorphism wedge products use the stated shuffle order followed by actual left matrix action.\end{standing}
+\begin{lemma}[Equivariant differentiation defines a smooth associated covariant derivative]\label{oa:associated-form-connection-39}
+Differentiating \(u(pa)=\rho(a^{-1})u(p)\) for a constant \(a\) yields
+\[
+du_{pa}(dR_a w)=\rho(a^{-1})du_p(w).
+\]
+The associated relation in PB B.1 now proves that (D.1) is independent of \(p\). Smoothness follows in local charts from smoothness of \(u,L\) and the associated quotient chart.
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}248-\allowbreak{}252}
+\unituses{\ref{oa:associated-form-connection-38}, \ref{oa:connection-affine-bundle-4}, \ref{oa:associated-form-bundle-5}}\end{unitnotes}
+\begin{standing}Principal bundles have smooth right actions of finite-dimensional real Lie groups; manifolds are finite dimensional, Hausdorff and second countable. The general associated-section theorem allows a smooth leftG-manifoldF. For valued forms and covariant derivatives, rho:G→GL(W) is a smooth finite-dimensional real or complex representation andr=d rho\_e. Forms have nonnegative integer degree; degree0 is the corresponding smooth function. Endomorphism wedge products use the stated shuffle order followed by actual left matrix action.\end{standing}
+\begin{lemma}[The derivative of an equivariant function on a fundamental vector has the negative sign]\label{oa:associated-form-connection-40}
+For a vertical vector, use the equivariance along \(p\exp(tX)\). The derivative at zero of \(\rho(\exp(-tX))\) is \(-\rho_*X\), by the chain rule and \(d\exp_0=\mathrm{id}\), proved in Local tools 2.3. Therefore
+\begin{equation*}
+du_p(\zeta_X(p))=-\rho_*X\,u(p).
+\tag{D.3}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}254-\allowbreak{}257}
+\unituses{\ref{oa:homogeneous-local-14}, \ref{oa:associated-form-bundle-5}}\end{unitnotes}
+\begin{standing}Principal bundles have smooth right actions of finite-dimensional real Lie groups; manifolds are finite dimensional, Hausdorff and second countable. The general associated-section theorem allows a smooth leftG-manifoldF. For valued forms and covariant derivatives, rho:G→GL(W) is a smooth finite-dimensional real or complex representation andr=d rho\_e. Forms have nonnegative integer degree; degree0 is the corresponding smooth function. Endomorphism wedge products use the stated shuffle order followed by actual left matrix action.\end{standing}
+\begin{lemma}[Subtracting the vertical section component gives the local plus-sign formula]\label{oa:associated-form-connection-41}
+At \(p=s(x)\), the vector \(ds(v)-\zeta_{A(v)}(s(x))\) projects to \(v\) and has zero \(\omega\)-value. It is \(L_{s(x)}(v)\) by (A.5). Substitution into (D.1), followed by (D.3), gives (D.2).
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}259-\allowbreak{}259}
+\unituses{\ref{oa:circle-gaussian-connection-2}, \ref{oa:circle-gaussian-connection-3}, \ref{oa:associated-form-connection-39}, \ref{oa:associated-form-connection-40}}\end{unitnotes}
+\begin{standing}Principal bundles have smooth right actions of finite-dimensional real Lie groups; manifolds are finite dimensional, Hausdorff and second countable. The general associated-section theorem allows a smooth leftG-manifoldF. For valued forms and covariant derivatives, rho:G→GL(W) is a smooth finite-dimensional real or complex representation andr=d rho\_e. Forms have nonnegative integer degree; degree0 is the corresponding smooth function. Endomorphism wedge products use the stated shuffle order followed by actual left matrix action.\end{standing}
+\begin{lemma}[The induced derivative has its precise linearity and Leibniz laws]\label{oa:associated-form-connection-42}
+The map \(v\mapsto L_p(v)\) and the differential \(du_p\) are linear, so multiplication of a vector field by a smooth scalar multiplies (D.1) by that scalar. Constant linear combinations of sections give the same linear combinations of their equivariant functions and differentials. For \(f\sigma\), that function is \((f\circ\pi)u\); its differential on \(L_p(v)\) is
+\(df_x(v)u(p)+f(x)du_p(L_p(v))\)
+by the product rule and \(d\pi L_p=\mathrm{id}\). This proves Leibniz. All formulas also hold for vector fields by applying them at each point. □
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}261-\allowbreak{}263}
+\unituses{\ref{oa:associated-form-connection-39}, \ref{oa:associated-form-bundle-5}, \ref{oa:connection-affine-bundle-24}, \ref{oa:elementary-smooth-4}}\end{unitnotes}
+\begin{standing}Principal bundles have smooth right actions of finite-dimensional real Lie groups; manifolds are finite dimensional, Hausdorff and second countable. The general associated-section theorem allows a smooth leftG-manifoldF. For valued forms and covariant derivatives, rho:G→GL(W) is a smooth finite-dimensional real or complex representation andr=d rho\_e. Forms have nonnegative integer degree; degree0 is the corresponding smooth function. Endomorphism wedge products use the stated shuffle order followed by actual left matrix action.\end{standing}
+\begin{theorem}[The induced covariant derivative and its exact local expression]\label{oa:associated-form-connection-10}
+If a section \(\sigma\) corresponds by PB B.2 to the equivariant function \(u:P\to W\), define
+\begin{equation*}
+(\nabla_v\sigma)(x)=[p,du_p(L_p(v))],
+\qquad v\in T_xM,\quad p\in P_x.
+\tag{D.1}
+\end{equation*}
+This is well defined and smooth. For a local section \(s\) and coordinate function \(u_s=u\circ s\), its formula is
+\begin{equation*}
+(\nabla\sigma)_s=du_s+\rho_*(A)u_s.
+\tag{D.2}
+\end{equation*}
+It is linear over smooth functions in the tangent direction, linear over constants in \(\sigma\), and satisfies
+\(\nabla_v(f\sigma)=df(v)\sigma+f\nabla_v\sigma\).
+\end{theorem}
+\begin{proof}
+From the uniqueness in (A.5) and equivariance of the connection,
+\(L_{pa}(v)=dR_a L_p(v)\).
+Differentiating \(u(pa)=\rho(a^{-1})u(p)\) for a constant \(a\) yields
+\[
+du_{pa}(dR_a w)=\rho(a^{-1})du_p(w).
+\]
+The associated relation in PB B.1 now proves that (D.1) is independent of \(p\). Smoothness follows in local charts from smoothness of \(u,L\) and the associated quotient chart.
+
+For a vertical vector, use the equivariance along \(p\exp(tX)\). The derivative at zero of \(\rho(\exp(-tX))\) is \(-\rho_*X\), by the chain rule and \(d\exp_0=\mathrm{id}\), proved in Local tools 2.3. Therefore
+\begin{equation*}
+du_p(\zeta_X(p))=-\rho_*X\,u(p).
+\tag{D.3}
+\end{equation*}
+At \(p=s(x)\), the vector \(ds(v)-\zeta_{A(v)}(s(x))\) projects to \(v\) and has zero \(\omega\)-value. It is \(L_{s(x)}(v)\) by (A.5). Substitution into (D.1), followed by (D.3), gives (D.2).
+
+The map \(v\mapsto L_p(v)\) and the differential \(du_p\) are linear, so multiplication of a vector field by a smooth scalar multiplies (D.1) by that scalar. Constant linear combinations of sections give the same linear combinations of their equivariant functions and differentials. For \(f\sigma\), that function is \((f\circ\pi)u\); its differential on \(L_p(v)\) is
+\(df_x(v)u(p)+f(x)du_p(L_p(v))\)
+by the product rule and \(d\pi L_p=\mathrm{id}\). This proves Leibniz. All formulas also hold for vector fields by applying them at each point.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}232-\allowbreak{}244}
+\unituses{\ref{oa:associated-form-connection-38}, \ref{oa:associated-form-connection-39}, \ref{oa:associated-form-connection-40}, \ref{oa:associated-form-connection-41}, \ref{oa:associated-form-connection-42}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}232-\allowbreak{}244}\end{unitnotes}
+
+\section{Principal connection forms and curvature}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[The vertical tangent bundle in fibre coordinates]\label{oa:circle-gaussian-connection-24}
+
+\end{lemma}
+\begin{proof}
+In a fibre-bundle chart and then an ordinary chart of its model fibre, write tangent coordinates as \((v,w)\), with \(d\pi(v,w)=v\). Thus \(VE\) has local form \(\{0\}\times\mathbb R^k\), proving it is a smooth vector subbundle.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}30-\allowbreak{}30}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[A vertical retraction has an explicit smooth horizontal graph]\label{oa:circle-gaussian-connection-25}
+Suppose \(\Phi\) is given. In these coordinates its condition on vertical vectors forces the form
+\[
+\Phi(v,w)=(0,B(p)v+w)
+\]
+for a smooth matrix \(B(p)\). Its kernel is the graph \(\{(v,-B(p)v)\}\), with smooth frame obtained by taking \(v\) to be each coordinate basis vector. This proves smoothness and the complement property without assuming a constant-rank theorem for bundle maps. The formula \(L_p(v)=(v,-B(p)v)\) is its smooth lift, and direct substitution gives (A.1).
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}32-\allowbreak{}36}
+\unituses{\ref{oa:circle-gaussian-connection-24}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[The complement, projection and lift maps are smooth inverses]\label{oa:circle-gaussian-connection-26}
+Conversely, for a given smooth complement \(HE\), \(d\pi_p|_{H_pE}\) is injective because its kernel is \(H_pE\cap V_pE=0\); it is onto because every tangent vector decomposes into its horizontal and vertical parts. In local frames of \(HE\) and \(TM\), it is therefore an invertible matrix. Local tools 0.4 makes its inverse smooth. This gives \(L_p\) and the smooth \(\Phi\) in (A.1).
+
+Finally if \(L_p\) is given, it is injective since \(d\pi_p L_p=\mathrm{id}\). In the same product coordinates it has form \(L_p(v)=(v,C(p)v)\); hence its image is a smooth complement and \(w-L_p(d\pi_p w)\) is its vertical projection. All three constructions are inverse in these coordinates. The claimed projection identities follow either from them or from \(\Phi|_{VE}=\mathrm{id}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}38-\allowbreak{}40}
+\unituses{\ref{oa:circle-gaussian-connection-24}, \ref{oa:circle-gaussian-connection-25}, \ref{oa:elementary-smooth-5}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Horizontal complements, vertical projections and lifts]\label{oa:circle-gaussian-connection-1}
+For a smooth fibre bundle \(\pi:E\to M\), put \(VE=\ker d\pi\). The following data are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A smooth subbundle \(HE\) with \(TE=HE\oplus VE\).
+\item
+  A smooth fibrewise linear map \(\Phi:TE\to VE\) whose restriction to \(VE\) is the identity.
+\item
+  A smooth family of linear maps \(L_p:T_{\pi(p)}M\to T_pE\), with \(d\pi_p L_p=\mathrm{id}\).
+\end{enumerate}
+
+The correspondence is
+\begin{equation*}
+HE=\ker\Phi,\qquad
+\Phi(w)=w-L_p(d\pi_p w),\qquad
+L_p=(d\pi_p|_{H_pE})^{-1}.
+\tag{A.1}
+\end{equation*}
+In particular \(\Phi^2=\Phi\), its image is \(VE\), and \(\mathrm{id}-\Phi\) is the horizontal projection.
+\end{lemma}
+\begin{proof}
+In a fibre-bundle chart and then an ordinary chart of its model fibre, write tangent coordinates as \((v,w)\), with \(d\pi(v,w)=v\). Thus \(VE\) has local form \(\{0\}\times\mathbb R^k\), proving it is a smooth vector subbundle.
+
+Suppose \(\Phi\) is given. In these coordinates its condition on vertical vectors forces the form
+\[
+\Phi(v,w)=(0,B(p)v+w)
+\]
+for a smooth matrix \(B(p)\). Its kernel is the graph \(\{(v,-B(p)v)\}\), with smooth frame obtained by taking \(v\) to be each coordinate basis vector. This proves smoothness and the complement property without assuming a constant-rank theorem for bundle maps. The formula \(L_p(v)=(v,-B(p)v)\) is its smooth lift, and direct substitution gives (A.1).
+
+Conversely, for a given smooth complement \(HE\), \(d\pi_p|_{H_pE}\) is injective because its kernel is \(H_pE\cap V_pE=0\); it is onto because every tangent vector decomposes into its horizontal and vertical parts. In local frames of \(HE\) and \(TM\), it is therefore an invertible matrix. Local tools 0.4 makes its inverse smooth. This gives \(L_p\) and the smooth \(\Phi\) in (A.1).
+
+Finally if \(L_p\) is given, it is injective since \(d\pi_p L_p=\mathrm{id}\). In the same product coordinates it has form \(L_p(v)=(v,C(p)v)\); hence its image is a smooth complement and \(w-L_p(d\pi_p w)\) is its vertical projection. All three constructions are inverse in these coordinates. The claimed projection identities follow either from them or from \(\Phi|_{VE}=\mathrm{id}\).
+
+There is also a useful criterion for a map to preserve a connection. Let \(f:E\to E'\) be smooth over the same base, so \(\pi' f=\pi\), with vertical projections \(\Phi,\Phi'\). Call \(f\) \textbf{parallel} when
+\[
+df\circ\Phi=\Phi'\circ df.
+\]
+This holds exactly when \(df(H_pE)\subset H_{f(p)}E'\) for every \(p\); \(f\) need not be invertible. To prove this, differentiate \(\pi'f=\pi\), which shows that \(df\) sends vertical vectors to vertical vectors. If the displayed identity holds, a vector killed by \(\Phi\) is sent to one killed by \(\Phi'\). Conversely decompose an arbitrary vector uniquely as \(w=h+v\), horizontal plus vertical. When horizontal vectors are preserved, \(\Phi' df(w)=df(v)=df\Phi(w)\), proving the identity.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}15-\allowbreak{}28}
+\unituses{\ref{oa:circle-gaussian-connection-24}, \ref{oa:circle-gaussian-connection-25}, \ref{oa:circle-gaussian-connection-26}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}15-\allowbreak{}28}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[The fundamental-vector trivialization and its exact adjoint transformation]\label{oa:circle-gaussian-connection-27}
+The map \(X\mapsto\zeta_X(p)\) is a smoothly varying linear isomorphism \(\mathfrak g\to V_pP\), and
+\begin{equation*}
+dR_a\,\zeta_X(p)=\zeta_{\operatorname{Ad}(a^{-1})X}(pa).
+\tag{A.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+PB A.2 shows that \(a\mapsto pa\) is a diffeomorphism from \(G\) onto \(P_{\pi(p)}\), so its derivative is the asserted linear isomorphism. In a local product chart it is \((p,X)\mapsto(0,dL_g X)\) when \(p=s(x)g\). Multiplication is smooth, and its inverse trivialization uses \(dL_{g^{-1}}\), also smooth. Thus the isomorphisms and their inverses vary smoothly. Differentiating
+\[
+(p\exp(tX))a=pa\exp(t\operatorname{Ad}(a^{-1})X),
+\]
+which is the conjugation identity in Local tools 2.3, proves (A.3).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}56-\allowbreak{}59}
+\unituses{\ref{oa:bundle-division-2}, \ref{oa:curvature-lie-115}, \ref{oa:homogeneous-local-14}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Vertical projections and reproducing equivariant principal forms]\label{oa:circle-gaussian-connection-28}
+Principal connections correspond bijectively to \(\omega\in\Omega^1(P,\mathfrak g)\) satisfying
+\begin{equation*}
+\omega_p(\zeta_X(p))=X,\qquad
+\omega_{pa}(dR_a w)=\operatorname{Ad}(a^{-1})\omega_p(w).
+\tag{A.4}
+\end{equation*}
+Their horizontal distribution, vertical projection and lift are given by
+\begin{equation*}
+H_pP=\ker\omega_p,\qquad
+\Phi_p(w)=\zeta_{\omega_p(w)}(p),\qquad
+d\pi_p L_p(v)=v,\quad \omega_p(L_p(v))=0.
+\tag{A.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For a principal complement, its vertical projection \(\Phi\) commutes with \(dR_a\): right translation preserves both the vertical subbundle, since \(\pi R_a=\pi\), and the given horizontal subbundle, so it carries each of the two components of a vector to the corresponding components of its image. Define \(\omega_p=\zeta_p^{-1}\Phi_p\). Smoothness follows from A.1 and the smooth inverse just proved. Vertical reproduction gives the first equation of (A.4); commutation and (A.3) give the second.
+
+Conversely (A.4) makes the map \(\Phi\) in (A.5) a smooth vertical projection equal to the identity on vertical vectors. By A.1 its kernel is a smooth complement, and \(\ker\Phi=\ker\omega\) because \(\zeta_p\) is injective. The second equation in (A.4) preserves this kernel under \(dR_a\), in both directions by replacing \(a\) by \(a^{-1}\). Thus it is principal. The lift in (A.5) exists, is unique and is smooth by A.1. Reproduction of vertical vectors also shows that constructing \(\omega\) back from \(\Phi\) recovers it exactly. For a smooth vector field \(X\) on the base, its unique horizontal lift is \(X^H(p)=L_p(X(\pi(p)))\). Smoothness follows from that of \(L\) and \(X\). Both \(dR_aX^H(p)\) and \(X^H(pa)\) are horizontal and project to \(X(\pi(p))\); uniqueness of the lift gives their equality.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}61-\allowbreak{}72}
+\unituses{\ref{oa:circle-gaussian-connection-1}, \ref{oa:circle-gaussian-connection-27}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Principal forms and equivariant horizontal connections]\label{oa:circle-gaussian-connection-2}
+The map \(X\mapsto\zeta_X(p)\) is a smoothly varying linear isomorphism \(\mathfrak g\to V_pP\), and
+\begin{equation*}
+dR_a\,\zeta_X(p)=\zeta_{\operatorname{Ad}(a^{-1})X}(pa).
+\tag{A.3}
+\end{equation*}
+Principal connections correspond bijectively to \(\omega\in\Omega^1(P,\mathfrak g)\) satisfying
+\begin{equation*}
+\omega_p(\zeta_X(p))=X,\qquad
+\omega_{pa}(dR_a w)=\operatorname{Ad}(a^{-1})\omega_p(w).
+\tag{A.4}
+\end{equation*}
+Their horizontal distribution, vertical projection and lift are given by
+\begin{equation*}
+H_pP=\ker\omega_p,\qquad
+\Phi_p(w)=\zeta_{\omega_p(w)}(p),\qquad
+d\pi_p L_p(v)=v,\quad \omega_p(L_p(v))=0.
+\tag{A.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+PB A.2 shows that \(a\mapsto pa\) is a diffeomorphism from \(G\) onto \(P_{\pi(p)}\), so its derivative is the asserted linear isomorphism. In a local product chart it is \((p,X)\mapsto(0,dL_g X)\) when \(p=s(x)g\). Multiplication is smooth, and its inverse trivialization uses \(dL_{g^{-1}}\), also smooth. Thus the isomorphisms and their inverses vary smoothly. Differentiating
+\[
+(p\exp(tX))a=pa\exp(t\operatorname{Ad}(a^{-1})X),
+\]
+which is the conjugation identity in Local tools 2.3, proves (A.3).
+
+For a principal complement, its vertical projection \(\Phi\) commutes with \(dR_a\): right translation preserves both the vertical subbundle, since \(\pi R_a=\pi\), and the given horizontal subbundle, so it carries each of the two components of a vector to the corresponding components of its image. Define \(\omega_p=\zeta_p^{-1}\Phi_p\). Smoothness follows from A.1 and the smooth inverse just proved. Vertical reproduction gives the first equation of (A.4); commutation and (A.3) give the second.
+
+Conversely (A.4) makes the map \(\Phi\) in (A.5) a smooth vertical projection equal to the identity on vertical vectors. By A.1 its kernel is a smooth complement, and \(\ker\Phi=\ker\omega\) because \(\zeta_p\) is injective. The second equation in (A.4) preserves this kernel under \(dR_a\), in both directions by replacing \(a\) by \(a^{-1}\). Thus it is principal. The lift in (A.5) exists, is unique and is smooth by A.1. Reproduction of vertical vectors also shows that constructing \(\omega\) back from \(\Phi\) recovers it exactly. For a smooth vector field \(X\) on the base, its unique horizontal lift is \(X^H(p)=L_p(X(\pi(p)))\). Smoothness follows from that of \(L\) and \(X\). Both \(dR_aX^H(p)\) and \(X^H(pa)\) are horizontal and project to \(X(\pi(p))\); uniqueness of the lift gives their equality.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}56-\allowbreak{}72}
+\unituses{\ref{oa:circle-gaussian-connection-1}, \ref{oa:circle-gaussian-connection-27}, \ref{oa:circle-gaussian-connection-28}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}56-\allowbreak{}72}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[The local principal-potential formula from the tangent product map]\label{oa:circle-gaussian-connection-29}
+Define the left Maurer--Cartan one-form on \(G\) by
+\[
+\theta_g(\eta)=dL_{g^{-1}}\eta.
+\]
+For a local section \(s:U\to P\) set \(A=s^*\omega\in\Omega^1(U,\mathfrak g)\). In the chart \(\Psi(x,g)=s(x)g\), the full connection form is
+\begin{equation*}
+(\Psi^*\omega)_{(x,g)}(v,\eta)
+=\operatorname{Ad}(g^{-1})A_x(v)+\theta_g(\eta).
+\tag{A.6}
+\end{equation*}
+For \(s'=sh\), with smooth \(h:U\to G\), the potentials satisfy
+\begin{equation*}
+A'=\operatorname{Ad}(h^{-1})A+h^*\theta.
+\tag{A.7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Differentiating \(\Psi\) in its two variables gives
+\[
+d\Psi(v,\eta)=dR_g(ds(v))+d(a\mapsto s(x)a)_g\eta.
+\]
+Write \(\eta=dL_g X\), where \(X=\theta_g\eta\). The second term is \(\zeta_X(s(x)g)\), since \(a=g\exp(tX)\) has initial velocity \(\eta\). Applying (A.4) proves (A.6). Evaluating it along \(x\mapsto(x,h(x))\) proves (A.7).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}85-\allowbreak{}98}
+\unituses{\ref{oa:circle-gaussian-connection-2}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Maurer product law and exact gluing of local potentials]\label{oa:circle-gaussian-connection-30}
+Every smooth \(A\) defines a connection on the product chart by (A.6). Potentials on a principal atlas give a global connection exactly when they obey (A.7) on overlaps.
+\end{lemma}
+\begin{proof}
+We check the converse and the overlap assertion. Under right multiplication by a constant \(a\), the left form satisfies
+\begin{equation*}
+\theta_{ga}(dR_a\eta)=\operatorname{Ad}(a^{-1})\theta_g(\eta).
+\tag{A.8}
+\end{equation*}
+Indeed for \(\eta=dL_g X\), the curve \(g\exp(tX)a=ga\exp(t\operatorname{Ad}(a^{-1})X)\) verifies this identity, and all \(\eta\) have that form. Formula (A.6) therefore satisfies equivariance because
+\(\operatorname{Ad}((ga)^{-1})=\operatorname{Ad}(a^{-1})\operatorname{Ad}(g^{-1})\).
+A fundamental vector in this chart is \((0,dL_g X)\), on which (A.6) is \(X\). A.2 now proves that it is a connection.
+
+For variable \(g,h\), the product rule for multiplication gives
+\begin{equation*}
+\theta_{gh}\bigl(d\mu_{(g,h)}(\eta,\nu)\bigr)
+=\operatorname{Ad}(h^{-1})\theta_g(\eta)+\theta_h(\nu).
+\tag{A.9}
+\end{equation*}
+To verify this, split the differential into \(dR_h\eta+dL_g\nu\). Its first term is handled by (A.8), and applying \(dL_{(gh)^{-1}}dL_g=dL_{h^{-1}}\) to the second gives the other term.
+
+If \(s_j=s_i h\), the coordinate identification is \((x,g)\) in the \(j\)-chart with \((x,h(x)g)\) in the \(i\)-chart. Applying (A.9) to this product turns the \(i\)-formula into
+\[
+\operatorname{Ad}(g^{-1})
+\bigl(\operatorname{Ad}(h^{-1})A_i+h^*\theta\bigr)+\theta_g.
+\]
+This equals the \(j\)-formula exactly when (A.7) holds. Equality follows for every tangent vector, so the local one-forms glue smoothly; conversely a global form has (A.7) by the first part.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}100-\allowbreak{}100}
+\unituses{\ref{oa:circle-gaussian-connection-2}, \ref{oa:circle-gaussian-connection-29}, \ref{oa:curvature-lie-115}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Local potentials, section changes and the exact gluing law]\label{oa:circle-gaussian-connection-3}
+Define the left Maurer--Cartan one-form on \(G\) by
+\[
+\theta_g(\eta)=dL_{g^{-1}}\eta.
+\]
+For a local section \(s:U\to P\) set \(A=s^*\omega\in\Omega^1(U,\mathfrak g)\). In the chart \(\Psi(x,g)=s(x)g\), the full connection form is
+\begin{equation*}
+(\Psi^*\omega)_{(x,g)}(v,\eta)
+=\operatorname{Ad}(g^{-1})A_x(v)+\theta_g(\eta).
+\tag{A.6}
+\end{equation*}
+For \(s'=sh\), with smooth \(h:U\to G\), the potentials satisfy
+\begin{equation*}
+A'=\operatorname{Ad}(h^{-1})A+h^*\theta.
+\tag{A.7}
+\end{equation*}
+Every smooth \(A\) defines a connection on the product chart by (A.6). Potentials on a principal atlas give a global connection exactly when they obey (A.7) on overlaps.
+\end{lemma}
+\begin{proof}
+Differentiating \(\Psi\) in its two variables gives
+\[
+d\Psi(v,\eta)=dR_g(ds(v))+d(a\mapsto s(x)a)_g\eta.
+\]
+Write \(\eta=dL_g X\), where \(X=\theta_g\eta\). The second term is \(\zeta_X(s(x)g)\), since \(a=g\exp(tX)\) has initial velocity \(\eta\). Applying (A.4) proves (A.6). Evaluating it along \(x\mapsto(x,h(x))\) proves (A.7).
+
+We check the converse and the overlap assertion. Under right multiplication by a constant \(a\), the left form satisfies
+\begin{equation*}
+\theta_{ga}(dR_a\eta)=\operatorname{Ad}(a^{-1})\theta_g(\eta).
+\tag{A.8}
+\end{equation*}
+Indeed for \(\eta=dL_g X\), the curve \(g\exp(tX)a=ga\exp(t\operatorname{Ad}(a^{-1})X)\) verifies this identity, and all \(\eta\) have that form. Formula (A.6) therefore satisfies equivariance because
+\(\operatorname{Ad}((ga)^{-1})=\operatorname{Ad}(a^{-1})\operatorname{Ad}(g^{-1})\).
+A fundamental vector in this chart is \((0,dL_g X)\), on which (A.6) is \(X\). A.2 now proves that it is a connection.
+
+For variable \(g,h\), the product rule for multiplication gives
+\begin{equation*}
+\theta_{gh}\bigl(d\mu_{(g,h)}(\eta,\nu)\bigr)
+=\operatorname{Ad}(h^{-1})\theta_g(\eta)+\theta_h(\nu).
+\tag{A.9}
+\end{equation*}
+To verify this, split the differential into \(dR_h\eta+dL_g\nu\). Its first term is handled by (A.8), and applying \(dL_{(gh)^{-1}}dL_g=dL_{h^{-1}}\) to the second gives the other term.
+
+If \(s_j=s_i h\), the coordinate identification is \((x,g)\) in the \(j\)-chart with \((x,h(x)g)\) in the \(i\)-chart. Applying (A.9) to this product turns the \(i\)-formula into
+\[
+\operatorname{Ad}(g^{-1})
+\bigl(\operatorname{Ad}(h^{-1})A_i+h^*\theta\bigr)+\theta_g.
+\]
+This equals the \(j\)-formula exactly when (A.7) holds. Equality follows for every tangent vector, so the local one-forms glue smoothly; conversely a global form has (A.7) by the first part.
+
+The same calculation gives a single curve identity for principal connections. For any smooth curves \(p(t)\) in \(P\) and \(a(t)\) in \(G\),
+\[
+\begin{aligned}
+&\omega_{p(t)a(t)}\!\left(\frac{d}{dt}(p(t)a(t))\right)\\
+ &=\operatorname{Ad}(a(t)^{-1})\omega_{p(t)}(p'(t))\\
+ &\quad+\theta_{a(t)}(a'(t)).
+\end{aligned}
+\]
+Indeed the differential of the action splits the product velocity into \(dR_a p'\) and the velocity of \(a\mapsto pa\). The first has the stated value by equivariance; writing \(a'=dL_a Y\) makes the second the fundamental vector \(\zeta_Y(pa)\), whose value is \(Y=\theta_a a'\). Conversely, suppose a smooth \(\mathfrak g\)-valued one-form obeys this identity for all such curves. Constant \(a(t)=a\) gives equivariance on every tangent vector, since each is represented by a smooth coordinate curve. Constant \(p(t)=p\) and \(a(t)=\exp(tY)\), evaluated at zero, give vertical reproduction. A.2 then makes the form a principal connection.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}85-\allowbreak{}100}
+\unituses{\ref{oa:circle-gaussian-connection-2}, \ref{oa:circle-gaussian-connection-29}, \ref{oa:circle-gaussian-connection-30}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}85-\allowbreak{}100}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[A bundle map is parallel exactly when it preserves horizontals]\label{oa:circle-gaussian-connection-31}
+There is also a useful criterion for a map to preserve a connection. Let \(f:E\to E'\) be smooth over the same base, so \(\pi' f=\pi\), with vertical projections \(\Phi,\Phi'\). Call \(f\) \textbf{parallel} when
+\[
+df\circ\Phi=\Phi'\circ df.
+\]
+This holds exactly when \(df(H_pE)\subset H_{f(p)}E'\) for every \(p\); \(f\) need not be invertible. To prove this, differentiate \(\pi'f=\pi\), which shows that \(df\) sends vertical vectors to vertical vectors. If the displayed identity holds, a vector killed by \(\Phi\) is sent to one killed by \(\Phi'\). Conversely decompose an arbitrary vector uniquely as \(w=h+v\), horizontal plus vertical. When horizontal vectors are preserved, \(\Phi' df(w)=df(v)=df\Phi(w)\), proving the identity. □
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}42-\allowbreak{}46}
+\unituses{\ref{oa:circle-gaussian-connection-1}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Smooth equivariant horizontal lifts of base vector fields]\label{oa:circle-gaussian-connection-32}
+Conversely (A.4) makes the map \(\Phi\) in (A.5) a smooth vertical projection equal to the identity on vertical vectors. By A.1 its kernel is a smooth complement, and \(\ker\Phi=\ker\omega\) because \(\zeta_p\) is injective. The second equation in (A.4) preserves this kernel under \(dR_a\), in both directions by replacing \(a\) by \(a^{-1}\). Thus it is principal. The lift in (A.5) exists, is unique and is smooth by A.1. Reproduction of vertical vectors also shows that constructing \(\omega\) back from \(\Phi\) recovers it exactly. For a smooth vector field \(X\) on the base, its unique horizontal lift is \(X^H(p)=L_p(X(\pi(p)))\). Smoothness follows from that of \(L\) and \(X\). Both \(dR_aX^H(p)\) and \(X^H(pa)\) are horizontal and project to \(X(\pi(p))\); uniqueness of the lift gives their equality. □
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}83-\allowbreak{}83}
+\unituses{\ref{oa:circle-gaussian-connection-1}, \ref{oa:circle-gaussian-connection-2}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[The curve-product identity characterizes principal connection forms]\label{oa:circle-gaussian-connection-33}
+The same calculation gives a single curve identity for principal connections. For any smooth curves \(p(t)\) in \(P\) and \(a(t)\) in \(G\),
+\[
+\begin{aligned}
+&\omega_{p(t)a(t)}\!\left(\frac{d}{dt}(p(t)a(t))\right)\\
+ &=\operatorname{Ad}(a(t)^{-1})\omega_{p(t)}(p'(t))\\
+ &\quad+\theta_{a(t)}(a'(t)).
+\end{aligned}
+\]
+Indeed the differential of the action splits the product velocity into \(dR_a p'\) and the velocity of \(a\mapsto pa\). The first has the stated value by equivariance; writing \(a'=dL_a Y\) makes the second the fundamental vector \(\zeta_Y(pa)\), whose value is \(Y=\theta_a a'\). Conversely, suppose a smooth \(\mathfrak g\)-valued one-form obeys this identity for all such curves. Constant \(a(t)=a\) gives equivariance on every tangent vector, since each is represented by a smooth coordinate curve. Constant \(p(t)=p\) and \(a(t)=\exp(tY)\), evaluated at zero, give vertical reproduction. A.2 then makes the form a principal connection. □
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}132-\allowbreak{}140}
+\unituses{\ref{oa:circle-gaussian-connection-2}, \ref{oa:circle-gaussian-connection-27}, \ref{oa:homogeneous-local-14}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Infinitesimal right-equivariance of a principal form]\label{oa:circle-gaussian-curvature-203}
+
+\end{lemma}
+\begin{proof}
+The flow of \(\zeta_X\) is \(R_{\exp(tX)}\), because differentiating \(p\exp(tX)\) at time \(t\) gives its fundamental vector, and Local tools 2.3 gives this curve for all \(t\). The equivariance in Conn A.2 and (A.10) give
+\begin{equation*}
+\mathcal L_{\zeta_X}\omega
+=\left.\frac{d}{dt}\right|_0\operatorname{Ad}(\exp(-tX))\omega
+=-[X,\omega].
+\tag{A.18}
+\end{equation*}
+Here \(d\exp_0=\mathrm{id}\) from Local tools 2.3 justifies the chain rule; no exponential-series identity is being assumed. Also \(\iota_{\zeta_X}\omega=X\), a constant zero-form. Cartan's formula yields
+\(\iota_{\zeta_X}d\omega=-[X,\omega]\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}204-\allowbreak{}212}
+\unituses{\ref{oa:circle-gaussian-connection-2}, \ref{oa:curvature-lie-115}, \ref{oa:homogeneous-local-14}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Cartan insertion cancels the two curvature terms vertically]\label{oa:circle-gaussian-curvature-204}
+Here \(d\exp_0=\mathrm{id}\) from Local tools 2.3 justifies the chain rule; no exponential-series identity is being assumed. Also \(\iota_{\zeta_X}\omega=X\), a constant zero-form. Cartan's formula yields
+\(\iota_{\zeta_X}d\omega=-[X,\omega]\).
+From (A.4), \(\frac12\iota_{\zeta_X}[\omega,\omega]=[X,\omega]\). The sum is zero. The fundamental vectors span each vertical space by Conn A.2, proving horizontality.
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}211-\allowbreak{}213}
+\unituses{\ref{oa:circle-gaussian-curvature-203}, \ref{oa:curvature-lie-2}, \ref{oa:curvature-lie-128}, \ref{oa:circle-gaussian-connection-27}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Curvature is adjoint-equivariant by exact pullback naturality]\label{oa:circle-gaussian-curvature-205}
+For fixed \(a\), pullback commutes with \(d\) and the valued bracket. The constant linear map \(\operatorname{Ad}(a^{-1})\) commutes with coefficient differentiation and preserves the Lie algebra bracket by PB C.3. Applying these facts to \(R_a^*\omega=\operatorname{Ad}(a^{-1})\omega\) proves equivariance of \(\Omega\).
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}215-\allowbreak{}215}
+\unituses{\ref{oa:curvature-lie-1}, \ref{oa:curvature-lie-115}, \ref{oa:circle-gaussian-connection-2}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Horizontal curvature is the bracket defect and vanishes exactly for involutivity]\label{oa:circle-gaussian-curvature-206}
+If \(U,V\) are horizontal, \(\omega(U)=\omega(V)=0\). Formula (A.7) gives \(d\omega(U,V)=-\omega([U,V])\), and the bracket term in (A.14) vanishes. This proves (A.16). Since \(\Omega\) is horizontal, all its values are recovered by horizontally projecting its two arguments; on those arguments it is \(d\omega\). This is \(\Omega=h^*d\omega\).
+
+Every horizontal tangent vector extends locally to a horizontal field by expanding it in a smooth horizontal frame, whose existence is Conn A.1. Thus vanishing of \(\Omega\) is equivalent to \(\omega([U,V])=0\) for all local horizontal fields, which is precisely the asserted closure under brackets. No existence theorem for integral leaves is claimed in this equivalence.
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}217-\allowbreak{}219}
+\unituses{\ref{oa:circle-gaussian-curvature-204}, \ref{oa:curvature-lie-2}, \ref{oa:circle-gaussian-connection-1}, \ref{oa:circle-gaussian-connection-25}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[The section curvature and its unique vertical-correction reconstruction]\label{oa:circle-gaussian-curvature-207}
+In a section chart \(p=s(x)g\), put \(A=s^*\omega\). Then
+\begin{equation*}
+F=s^*\Omega=dA+\tfrac12[A,A],\qquad
+\Omega_{s(x)g}(dR_gds(v)+\zeta_X,\ dR_gds(w)+\zeta_Y)
+=\operatorname{Ad}(g^{-1})F_x(v,w).
+\tag{A.17}
+\end{equation*}
+Every tangent vector at \(s(x)g\) has the displayed form, with a unique vertical correction.
+\end{lemma}
+\begin{proof}
+Pulling (A.14) back by \(s\) proves the formula for \(F\). The projection of \(dR_gds(v)\) is \(v\). Subtracting it from an arbitrary tangent vector with base projection \(v\) leaves a vertical vector, uniquely \(\zeta_X\) by Conn A.2. Horizontality removes both vertical corrections in (A.17), and equivariance evaluates the remaining pair as \(\operatorname{Ad}(g^{-1})s^*\Omega(v,w)\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}195-\allowbreak{}202}
+\unituses{\ref{oa:circle-gaussian-curvature-204}, \ref{oa:circle-gaussian-curvature-205}, \ref{oa:circle-gaussian-connection-2}, \ref{oa:circle-gaussian-connection-27}}\end{unitnotes}
+\begin{standing}Smooth finite-dimensional fibre bundles; for principal assertions G is a finite-dimensional real Lie group acting on the right and zeta\_\allowbreak{}X(p)=d(a↦pa)\_\allowbreak{}eX.\allowbreak{} Manifolds are Hausdorff and second countable. A principal connection is a smooth right-invariant complement to the vertical tangent bundle. The Lie-valued bracket conventions are those of the already read curvatureA.1–A.3.\end{standing}
+\begin{lemma}[Principal curvature, its horizontal bracket formula and section expression]\label{oa:circle-gaussian-curvature-4}
+The two-form
+\begin{equation*}
+\Omega=d\omega+\tfrac12[\omega,\omega]
+\tag{A.14}
+\end{equation*}
+is horizontal and adjoint-equivariant:
+\begin{equation*}
+\iota_{\zeta_X}\Omega=0,\qquad R_a^*\Omega=\operatorname{Ad}(a^{-1})\Omega.
+\tag{A.15}
+\end{equation*}
+For horizontal vector fields \(U,V\),
+\begin{equation*}
+\Omega(U,V)=-\omega([U,V]).
+\tag{A.16}
+\end{equation*}
+Consequently \(\Omega=h^*d\omega\), where \(h^*\alpha\) means applying \(h\) to each argument. The horizontal distribution is closed under vector-field brackets if and only if \(\Omega=0\).
+
+In a section chart \(p=s(x)g\), put \(A=s^*\omega\). Then
+\begin{equation*}
+F=s^*\Omega=dA+\tfrac12[A,A],\qquad
+\Omega_{s(x)g}(dR_gds(v)+\zeta_X,\ dR_gds(w)+\zeta_Y)
+=\operatorname{Ad}(g^{-1})F_x(v,w).
+\tag{A.17}
+\end{equation*}
+Every tangent vector at \(s(x)g\) has the displayed form, with a unique vertical correction.
+\end{lemma}
+\begin{proof}
+The flow of \(\zeta_X\) is \(R_{\exp(tX)}\), because differentiating \(p\exp(tX)\) at time \(t\) gives its fundamental vector, and Local tools 2.3 gives this curve for all \(t\). The equivariance in Conn A.2 and (A.10) give
+\begin{equation*}
+\mathcal L_{\zeta_X}\omega
+=\left.\frac{d}{dt}\right|_0\operatorname{Ad}(\exp(-tX))\omega
+=-[X,\omega].
+\tag{A.18}
+\end{equation*}
+Here \(d\exp_0=\mathrm{id}\) from Local tools 2.3 justifies the chain rule; no exponential-series identity is being assumed. Also \(\iota_{\zeta_X}\omega=X\), a constant zero-form. Cartan's formula yields
+\(\iota_{\zeta_X}d\omega=-[X,\omega]\).
+From (A.4), \(\frac12\iota_{\zeta_X}[\omega,\omega]=[X,\omega]\). The sum is zero. The fundamental vectors span each vertical space by Conn A.2, proving horizontality.
+
+For fixed \(a\), pullback commutes with \(d\) and the valued bracket. The constant linear map \(\operatorname{Ad}(a^{-1})\) commutes with coefficient differentiation and preserves the Lie algebra bracket by PB C.3. Applying these facts to \(R_a^*\omega=\operatorname{Ad}(a^{-1})\omega\) proves equivariance of \(\Omega\).
+
+If \(U,V\) are horizontal, \(\omega(U)=\omega(V)=0\). Formula (A.7) gives \(d\omega(U,V)=-\omega([U,V])\), and the bracket term in (A.14) vanishes. This proves (A.16). Since \(\Omega\) is horizontal, all its values are recovered by horizontally projecting its two arguments; on those arguments it is \(d\omega\). This is \(\Omega=h^*d\omega\).
+
+Every horizontal tangent vector extends locally to a horizontal field by expanding it in a smooth horizontal frame, whose existence is Conn A.1. Thus vanishing of \(\Omega\) is equivalent to \(\omega([U,V])=0\) for all local horizontal fields, which is precisely the asserted closure under brackets. No existence theorem for integral leaves is claimed in this equivalence.
+
+Pulling (A.14) back by \(s\) proves the formula for \(F\). The projection of \(dR_gds(v)\) is \(v\). Subtracting it from an arbitrary tangent vector with base projection \(v\) leaves a vertical vector, uniquely \(\zeta_X\) by Conn A.2. Horizontality removes both vertical corrections in (A.17), and equivariance evaluates the remaining pair as \(\operatorname{Ad}(g^{-1})s^*\Omega(v,w)\).
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}178-\allowbreak{}202}
+\unituses{\ref{oa:circle-gaussian-curvature-203}, \ref{oa:circle-gaussian-curvature-204}, \ref{oa:circle-gaussian-curvature-205}, \ref{oa:circle-gaussian-curvature-206}, \ref{oa:circle-gaussian-curvature-207}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}178-\allowbreak{}202}\end{unitnotes}
+\begin{standing}U1 is the unit circle in C with multiplication; q(t)=exp\_(U1)(it) uses radian coordinate t and kernel2piZ. Paths and homotopies are continuous; finite piecewise-C1 regularity is stated explicitly when differential integrals are used. A torus is a compact connected abelian Lie group. A chosen full exponential lattice basis A:R\textasciicircum{}r→t identifies Lambda with A Z\textasciicircum{}r; r=0 uses the zero space and point group.\end{standing}
+\begin{lemma}[Abelian local potentials have the exact integrated horizontal equation]\label{oa:circle-gaussian-curvature-208}
+The global one-form is defined in D.0. In every angle chart it is the differential of the coordinate, so \(d(d\theta)=0\). The Lie algebra is abelian, and A.4 gives zero curvature. On a lifted path with real angle \(u(t)\), the scalar horizontal equation is
+\(g'=-i\alpha u'(t)g\).
+Conn E.1, or differentiation and uniqueness in C.2, gives
+\[
+g(1)=g(0)\exp(-i\alpha(u(1)-u(0))).
+\]
+Lemma D.0 makes the endpoint difference \(2\pi n\) for loops and proves that all integers occur. This proves (D.11). It also makes that difference zero for every nullhomotopic loop, proving the restricted assertion without using an external flatness theorem.
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}1049-\allowbreak{}1055}
+\unituses{\ref{oa:circle-gaussian-connection-3}, \ref{oa:circle-gaussian-connection-23}, \ref{oa:circle-gaussian-curvature-197}}\end{unitnotes}
+\begin{standing}U1 is the unit circle in C with multiplication; q(t)=exp\_(U1)(it) uses radian coordinate t and kernel2piZ. Paths and homotopies are continuous; finite piecewise-C1 regularity is stated explicitly when differential integrals are used. A torus is a compact connected abelian Lie group. A chosen full exponential lattice basis A:R\textasciicircum{}r→t identifies Lambda with A Z\textasciicircum{}r; r=0 uses the zero space and point group.\end{standing}
+\begin{exercise}[Curvature and oriented circle transport of the plane potential]\label{oa:circle-gaussian-curvature-25}
+On the product \(U(1)\)-bundle over \(\mathbb R^2\), take \(A=i(x\,dy-y\,dx)\). Compute curvature and transport around the positively oriented circle of radius \(r\) centred at the origin.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} Scalar coefficients commute, so \(F=dA=2i\,dx\wedge dy\), because \(d(x\,dy)=dx\wedge dy\) and \(d(y\,dx)=dy\wedge dx=-dx\wedge dy\). Along \(x=r\cos\phi,y=r\sin\phi\), the circle derivative identities of Conn E.1 give \(x\,dy-y\,dx=r^2d\phi\). The horizontal equation is \(g'=-ir^2g\), so its endpoint factor is \(\exp(-2\pi i r^2)\). For \(r=0\) the path is constant and the same formula gives one. Reversing orientation gives the inverse factor, by C.2.
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}1059-\allowbreak{}1059}
+\unituses{\ref{oa:circle-gaussian-curvature-4}, \ref{oa:circle-gaussian-curvature-208}, \ref{oa:circle-gaussian-connection-22}, \ref{oa:circle-gaussian-connection-23}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}1059-\allowbreak{}1059}\end{unitnotes}
+\begin{standing}U1 is the unit circle in C with multiplication; q(t)=exp\_(U1)(it) uses radian coordinate t and kernel2piZ. Paths and homotopies are continuous; finite piecewise-C1 regularity is stated explicitly when differential integrals are used. A torus is a compact connected abelian Lie group. A chosen full exponential lattice basis A:R\textasciicircum{}r→t identifies Lambda with A Z\textasciicircum{}r; r=0 uses the zero space and point group.\end{standing}
+\begin{lemma}[An explicit base and gauge isomorphism relates the prospective and printed potentials]\label{oa:circle-gaussian-curvature-218}
+\begin{equation*}
+A=(i,i\alpha)\,x\,dy.
+\tag{D.15}
+\end{equation*}
+It is a smooth Lie algebra valued potential, so Conn A.3 gives a principal connection. Its curvature is
+\((i,i\alpha)\,dx\wedge dy\).
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}1113-\allowbreak{}1117}
+\unituses{\ref{oa:circle-gaussian-connection-3}, \ref{oa:circle-gaussian-connection-33}, \ref{oa:circle-gaussian-curvature-208}}\end{unitnotes}
+
+\section{Principal transport and lasso parameters}
+\begin{standing}Principal bundles, their Lie groups and manifolds are finite dimensional, Hausdorff, second countable and smooth. The base is connected whenever full/restricted holonomy is asserted, and a point p in its fibre over x is fixed. Paths are continuous and C1 on finitely many closed pieces, with finite one-sided derivatives at the endpoints. Based homotopies are continuous and fix the base point. A smooth parameter family satisfies the precise fixed-subdivision joint-derivative assumptions of C.2. c*d traverses c first and d second. Principal actions are on the right, and g\_p(c) is defined by T\_c(p)=p g\_p(c).\end{standing}
+\begin{lemma}[Transport identities for finite C1 pieces and waiting intervals]\label{oa:holonomy-foundations-140}
+For fixed \(z\), its Lie algebra coefficient is continuous on each closed time piece. Local tools 2.2 solves it over that piece, for every initial group value. The finite trivializing subdivision constructed in Conn C.1 works for continuous paths and therefore works here. Solving successively gives a unique whole lift, \(C^1\) on each piece. Equivariance, reversal and concatenation follow by applying the chain rule on each \(C^1\) piece and uniqueness, exactly to the curves \(p(t)a\), \(p(a+b-t)\), and the concatenated lifts, respectively. A piecewise \(C^1\) nondecreasing reparametrization with finitely many pieces likewise preserves the endpoint transport: \(p\circ\tau\) is horizontal wherever differentiated, and is constant on intervals on which \(\tau\) is constant. In particular a path followed by its reverse has identity transport.
+\end{lemma}
+\begin{proof}
+In a section chart the horizontal equation is still
+\begin{equation*}
+g'=-dR_g\,A_{\gamma_z(t)}(\partial_t\gamma_z(t)).
+\tag{C.5}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}763-\allowbreak{}763}
+\unituses{\texttt{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions\textasciitilde{}DG-\allowbreak{}FND\textasciitilde{}src\textasciitilde{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport\#\allowbreak{}8}, \texttt{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions\textasciitilde{}DG-\allowbreak{}FND\textasciitilde{}src\textasciitilde{}connections-\allowbreak{}and-\allowbreak{}parallel-\allowbreak{}transport\#\allowbreak{}9}, \ref{oa:homogeneous-local-13}}\end{unitnotes}
+\begin{standing}Principal bundles, their Lie groups and manifolds are finite dimensional, Hausdorff, second countable and smooth. The base is connected whenever full/restricted holonomy is asserted, and a point p in its fibre over x is fixed. Paths are continuous and C1 on finitely many closed pieces, with finite one-sided derivatives at the endpoints. Based homotopies are continuous and fix the base point. A smooth parameter family satisfies the precise fixed-subdivision joint-derivative assumptions of C.2. c*d traverses c first and d second. Principal actions are on the right, and g\_p(c) is defined by T\_c(p)=p g\_p(c).\end{standing}
+\begin{lemma}[Smooth identity-containing holonomy curves for small lassos]\label{oa:holonomy-foundations-146}
+For the parameter assertion take one lasso with stem \(\alpha\), inner base point \(y\), and coordinate loop \(u(t)\) in a convex open ball \(B\), with \(u(0)=u(1)=b\), the coordinate of \(y\). Set
+\begin{equation*}
+u_s(t)=b+s(u(t)-b).
+\tag{C.10}
+\end{equation*}
+For \(0\le s\le1\) this stays in \(B\). Its full image over this parameter interval is a compact subset of \(B\). It therefore stays in \(B\) for \(s\) in an open interval containing \([0,1]\): the image has positive distance from the closed complement, as follows by taking finitely many smaller balls inside \(B\), and \(|u_s-u_{s'}|\le |s-s'|\max_t|u(t)-b|\). If the maximum is zero the assertion is immediate. In each fixed \(C^1\) time piece, \(u_s\) and its time derivative satisfy all hypotheses of C.2. The fixed stem and reverse stem add no parameter dependence. Their holonomy is consequently a smooth \(G\)-valued function of \(s\). At \(s=0\) the inner loop is constant and the two stem transports cancel, giving \(e\). At \(s=1\) it is the prescribed lasso. Every inner loop is contractible by its coordinate straight-line contraction; conjugating that contraction by the stem gives a based nullhomotopy of the lasso. The inverse lasso has the inverse smooth holonomy family. □
+\end{lemma}
+\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}812-\allowbreak{}817}
+\unituses{\ref{oa:holonomy-foundations-16}, \ref{oa:holonomy-foundations-140}, \ref{oa:holonomy-foundations-157}, \ref{oa:elementary-smooth-2}}\end{unitnotes}

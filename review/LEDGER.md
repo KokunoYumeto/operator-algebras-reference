@@ -362,3 +362,128 @@ This interval organizes the complete general quotient-integration lesson, the co
 The source-output logging defect is explicitly corrected in the current worktree. Checkpoint13 contains two raw source-read outputs totaling7581bytes and a separate9204-byte inventory projection; prior source-exclusion assertions were incorrect for that archive. Earlier ZIPs remain immutable. Thirty-two current source-derived logs now hold omission receipts preserving commands, original byte counts and hashes, while raw source output is outside the archive tree. The corrected logger, packaging guard, detailed correction and independent bounded archive audit are retained. This repair does not count as mathematical movement.
 
 The latest hourly review was10:13:11UTC, comparing09:13 and10:13 dated open-row inventories; its no-movement counter is0. No hourly review is due at this checkpoint. The next review is11:13:11UTC (12:13:11CET), compared against10:13. The next checkpoint is11:43:11UTC (12:43:11CET). This entry records readiness only; actual archive creation and successful durable saving have separate receipts.
+
+
+### 2026-11-29 03:44:51 Europe/Berlin — continuation from checkpoint 14
+
+Continuation run `20261129T024451Z` began at 02:44:51 UTC. The supplied continuation archive was unpacked once; its source directories now live in `source/`, and checkpoint 14 work is restored in `work/` with the compatibility alias `OA_REFERENCE_work`. Earlier judgments, key reservations, history, and all open gates are retained. No prior conversation supplies evidence. Model: GPT-6 Astra Pro; effort is not exposed by the runtime.
+
+Checkpoint 15 is scheduled for 03:29:51 UTC (04:29:51 Europe/Berlin); subsequent checkpoints follow every 45 minutes of this continuation. The first progress review for this continuation is scheduled for 05:44:51 UTC (06:44:51 Europe/Berlin), with hourly reviews thereafter. Earlier progress reviews remain historical evidence. The task continues from Part I; no restoration or structural validation is counted as mathematical movement.
+
+### 2026-11-29 04:29 Europe/Berlin — checkpoint 15 ready
+
+Readiness recorded at 03:29:04 UTC for the scheduled 03:29:51 UTC gate. Canonical tables are frozen. The validated assembly has 2,117 source-read originals, 1,504 recovered rows, 3,621 reviewed rows, 3,058 canonical homes, 563 aliases and 11,002 reviewed relations. All 20,494 original keys remain accounted for among 21,998 total rows. Compared with checkpoint 14, 143 originals have changed from unread to source-read and proposed, and 271 missed units have been recovered. Full proof certificates, completed chapters and completed parts remain zero.
+
+This interval organizes the remaining analytic-strip and bounded-modular-integral results; compact Gelfand pairs, enveloping algebras, algebraic characters and finite induction; extreme contractions and matrix blocks; compact fixed-set and Polish models; the remaining Effros algebra and companion results; and measured cohomology/lifting components. The compact analytic lattice gate is closed by an authored finite-dimensional highest-weight existence argument and its normalized integration map. The compressed-generators assertion is refined with an exact matrix counterexample. A fixed-set measure claim is refuted at its unrestricted scope and replaced by its proved nonsingular scope. Relative modular coefficients retain their precise measure-change factors. These local results do not supply the later full ordered proof-check phase.
+
+Structural validation passes for 6,933 exact lesson cuts and 18 explicitly identified authored-proof cuts. The selected proof graph has zero cyclic components, 289 boundary edges and 497 later-chapter dependencies. Eleven navigation memberships are stored as contains fields, and three exact-alias edges use the accepted relation enum; old-to-new label and authored-proof-locator receipts retain each repair. The validation and graph programs certify their stated structural properties only. Unresolved references, original-credit scope, whole dependency proofs and the 84-chapter gap census remain open.
+
+The Haar compact-control source and the full flow strictification source have been read and saved as pending evidence. They have no new canonical rows in this checkpoint. The next work is their serialization, exact integration of the paired strictification provider into the cohomology reduction, and continued Part I reading. The next checkpoint is 04:14:51 UTC (05:14:51 Europe/Berlin); the first continuation progress review remains 05:44:51 UTC (06:44:51 Europe/Berlin). Actual archive creation and successful saving have separate receipts. No fetched paper, scan or unchanged attached source is included in the archive.
+
+### Checkpoint 15 saved successfully
+
+Success recorded at 2026-11-29 03:30:53 UTC. Archive creation began after the scheduled 03:29:51 UTC gate. The ZIP has 5,497 members and 18,044,184 bytes, SHA-256 `2f996e8b3f8d3f18d443832569cf30879dc5e566c1500b408b87d7aa53cb02b5`; the CRC check and current source-exclusion guard passed. Native file identity: `libfile_288ea9cff044819191db26480cef94a4`. The file identity attributes were applied successfully. Exact receipt: `audit/CHECKPOINT_15_SAVE_RECEIPT.json`. Earlier checkpoints remain untouched. Writers are released to continue Part I. Next checkpoint: 04:14:51 UTC; first continuation progress review: 05:44:51 UTC.
+
+### 2026-11-29 05:12:22 Europe/Berlin — checkpoint16 ready
+
+Readiness recorded at04:12:22UTC for the04:14:51UTC gate. The current state has2,204 reviewed originals(+87 since checkpoint15),1,786 recovered rows(+282),3,399 reviewed homes,591 aliases and11,975 reviewed relations. All20,494 original keys remain accounted for among22,280 rows. Source-read status changes and actual provider closures are mathematical movement; packaging and hash/schema repairs are not.
+
+The paired flow strictification provider now closes CLR16's local construction gate through beta=b^-1. The full suspension, Haar compact-control/modular averaging, vector-field/predual, diagonal-commutant, direct-integral remainder, compact density substitution and curvature foundations batches are integrated. The general Lie homomorphism/Ad proof closes RT-CPT05#20's bounded-provider gate. All these results retain exact assumptions, proof routes and exposure histories. Full ordered certificates, completed chapters and completed parts remain zero.
+
+Structural validation checks7,653 printed cuts and28 authored proof cuts. The selected graph has0 cycles,358 boundary edges and542 later-chapter dependencies. These outputs certify structure only. The exact source-bound field audit settles120 candidates, and22 vector candidates have explicit decisions. Original-priority searches and unresolved references remain recorded with their actual gates.
+
+The discrete means/Folner source is fully read and pending serialization; current canonical counts exclude it. Next checkpoint04:59:51UTC(05:59:51Europe/Berlin); first continuation progress review05:44:51UTC(06:44:51Europe/Berlin). Actual packaging and successful saving receive separate receipts. Work continues after the checkpoint.
+
+### Checkpoint16 saved successfully
+
+Success recorded at2026-11-29 04:15:24UTC. Packaging began at the scheduled04:14:51UTC gate. The archive has6,120 members and19,210,220bytes, SHA-256 `a3ddf5e2f9ec887a2c1405709656632ab416c633827ee7b81ab85c70d634e63d`. CRC and current source-exclusion checks passed. Native identity `libfile_bad72343626881918e50d33fd54bfd46`; file identity attributes applied. The exact receipt is audit/CHECKPOINT_16_SAVE_RECEIPT.json. Earlier checkpoints remain untouched. Writers are released: pending curvature proofs, discrete means/Folner serialization and analytic/modular dependency continuations resume. Root continues field-source attribution and the remaining harmonic/arithmetic Part I candidates. Next checkpoint04:59:51UTC; first continuation progress review05:44:51UTC.
+
+### 2026-11-29 05:56:57 Europe/Berlin — checkpoint17 ready
+
+Readiness is recorded at2026-11-29T04:56:57.333043+00:00 for the04:59:51UTC gate. Since checkpoint16,102 original rows changed from unread to source-read organization and335 additional recovered components were serialized. Aggregate counts are2,306 reviewed originals,2,121 recovered rows,3,770 homes,657 aliases and12,933 reviewed relations. Source-read progress and narrowed provider gates constitute movement; packaging is not counted as movement.
+
+The new batches cover discrete Folner arguments, compact Haar remainder, holonomy/real-module/analytic local tools, bounded cone and halfstrip/analytic generators, complete local fields and restricted products. The local Haar normalization wording is repaired by an explicit rescaling and a counting-measure counterexample. Prospective exposure histories, original Ostrowski date evidence and exact map comparisons are retained. Full ordered certificates and completed parts/chapters remain0.
+
+Validation passes8,480 printed and51 authored cuts over22,615 rows and59,921 edges. Selected graph:0 cycles,481 boundary edges,555 later-chapter dependencies. The next checkpoint and first continuation progress review are05:44:51UTC; work resumes immediately after the actual save receipt.
+
+## Checkpoint 17 saved — 2026-11-29 05:01:27 UTC
+
+Frozen aggregate: 2,306 original records individually reviewed; 2,121 recovered results; 22,615 total records; 18,188 original records remain unread. Full dependency-inclusive proof certificates remain zero. Structural validation passed and the selected dependency graph has no cycle. The archive has 6,908 members, 20,523,703 bytes, SHA-256 `1d67f79925be82fd7007c12a66ac1c7af33618d8ecac81556c1061310f964a72`, passes ZIP CRC and source-copy guards, and was persistently saved with file identity `libfile_bc2b607a8cdc8191bf7eeee9ff16a992`; returned xattrs were applied. Scheduled gate: 04:59:51 UTC; context compaction delayed packaging to 05:00:54 UTC. Next gate and first three-hour progress review: 05:44:51 UTC. Work resumes immediately.
+
+### 2026-11-29 06:51:11 Europe/Berlin — checkpoint18 ready
+
+Readiness recorded at2026-11-29T05:51:11.511411+00:00 for05:44:51UTC. Since checkpoint17,61 original rows changed from unread to individually source-read and206 additional recovered components were serialized. The current aggregate has2,367 reviewed originals,2,327 recovered results,4,006 homes,688 aliases and13,662 reviewed relations. Every original key remains present.
+
+The interval closes precise continuous-transfer, commutator-support, circle/disk and adelic provider gates. Exact profinite, p-adic, Cantor and solenoid maps determine the selected homes. The explicit Q(sqrt(-17)) example refutes the published unit-box auxiliary cover, and the actual compact-cover bound repairs that step. These mathematical decisions and original-row status changes are movement; packaging and metadata are excluded.
+
+Structural validation passes8,967 printed cuts and80 authored cuts over22,821 rows. The selected graph has11,106 internal edges,550 boundary edges,598 later-chapter dependencies and0 cycles. Full certificates and completed chapters/parts remain0. The first three-hour review was scheduled for05:44:51UTC and compares the complete current open-row inventory with restored checkpoint14 before packaging. Work continues after saving.
+
+### 2026-11-29T05:51:12.226235+00:00 — first three-hour continuation review, scheduled05:44:51UTC
+
+Against the restored checkpoint14 baseline, 393 original records changed from unread to individually source-read and proposed; the original count rose from1,974 to2,367. Recovered rows rose from1,233 to2,327. No original row regressed. The changed-key table is audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261129T054451Z.tsv, and every open part, chapter and unit is in audit/PROGRESS_OPEN_ROWS_20261129T054451Z.tsv.
+
+The concrete provider closures and exact counterexample are recorded in audit/PROGRESS_REVIEW_20261129T054451Z.json. Packaging, metadata and repeated descriptions are excluded from movement. Full proof certificates, completed chapters and completed parts remain0. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is07:44:51 Europe/Berlin; the next checkpoint is07:29:51 Europe/Berlin.
+
+### 2026-11-29T06:52:15.711350+01:00 — checkpoint18 saved
+
+Checkpoint18 was scheduled for05:44:51UTC and saved at2026-11-29T05:52:15.711350+00:00. The delay and the exact two aggregate repairs are recorded in audit/CHECKPOINT_18_SAVE_RECEIPT.json. The archive has7,417 members and21,538,983 bytes, passed CRC, and contains0 source-copy violations. SHA256:f0417063423aeb0a5b08516adbcc56c5e2b2f310d8b0dbf298b576ac8932f829. The saved file metadata was applied to the local archive. All earlier archives remain unchanged. The first progress review found393 original-row status changes and0 consecutive reviews without movement. Work resumes immediately; checkpoint19 remains due06:29:51UTC, and the next hourly review06:44:51UTC.
+
+### 2026-11-29T07:24:54.606125+01:00 — checkpoint19 ready
+
+The aggregate is source-validated and its frozen inputs match. Since checkpoint18,64 original rows moved from unread to reviewed and256 components were recovered. Counts:2,431 reviewed originals,2,583 recovered rows,4,301 homes,713 aliases,14,549 reviewed relations,6,487 unresolved edge rows. These source-status changes and exact provider reductions are movement; packaging and metadata are excluded.
+
+The structural check passes9,573 source cuts and101 authored cuts over23,077 rows. The aggregate selected graph has11,956 internal edges,463 boundary edges,618 later-chapter dependencies and0 cycles. The aggregate count is authoritative; agent overlay checks retain their own exact input scope. No full mathematical certificate or completed part/chapter is claimed.
+
+The new arithmetic proof and second-reader audit preserve the global Radon argument, the exact SL/PSL counting factor and the resolved Tools14/sixth-turn citation scope. The integrated-representation, standard-form and smooth-quotient premises have exact new providers. Read audit/CURRENT_CONTINUATION.md and each sealed receipt for full paths and pending gates. Checkpoint19 remains due06:29:51UTC; the next progress review is06:44:51UTC, and checkpoint20 is07:14:51UTC. Continue after saving.
+
+Before checkpoint19 packaging, root reserved NT-ADL-03 original1–6/new7–120 and saved the current prospective proof reconstruction after the exact1–32 and heading exposure. No original from it is counted reviewed.
+
+## 2026-11-29T06:33:55.325309+00:00 — checkpoint 19 saved
+
+Archive `OA_REFERENCE_checkpoint_19.zip` saved after the 06:29:51 UTC gate. Its exact package metadata is in `audit/CHECKPOINT_19_SAVE_RECEIPT.json`; local Library identity metadata was applied. The next checkpoint is due 07:14:51 UTC and the next hourly progress review is due 06:44:51 UTC. Work continues; no chapter, part, or full certificate has been declared complete.
+
+### 2026-11-29T06:45:04.101838+00:00 — second continuation progress review, scheduled06:44:51UTC
+
+Against the checkpoint18 aggregate recorded by the preceding dated review, 70 original records changed from unread to individually source-read and proposed; the original count rose from2,367 to2,437. Recovered rows rose from2,327 to2,608. No original row regressed. The changed-key table is audit/PROGRESS_CHANGED_ORIGINAL_ROWS_20261129T064451Z.tsv, and every open part, chapter and unit is in audit/PROGRESS_OPEN_ROWS_20261129T064451Z.tsv.
+
+The concrete provider closures and exact counterexample are recorded in audit/PROGRESS_REVIEW_20261129T064451Z.json. Packaging, metadata and repeated descriptions are excluded from movement. Full proof certificates, completed chapters and completed parts remain0. Consecutive reviews without movement: 0. Decision: Continue. The next hourly review is08:44:51 Europe/Berlin; the next checkpoint is08:14:51 Europe/Berlin.
+
+### 2026-11-29T08:10:04.817715+01:00 — checkpoint20 ready
+
+Since checkpoint19, 41 original rows changed from unread to source-read and 252 components were recovered. Counts: 2,472 reviewed originals, 2,835 recovered rows, 4,578 homes, 729 aliases, 15,356 reviewed relations and 6,485 unresolved edge rows. The source-status changes and explicit smaller provider gates constitute movement; packaging and event-label census do not.
+
+Structural validation passes 10,117 source cuts and 124 authored cuts across 23,329 rows. The selected graph has 12,704 internal edges, 456 boundary edges, 656 later-chapter dependencies and0 cycles. Event vocabulary is a separately recorded open gate; no full mathematical certificate, part or chapter is claimed.
+
+The arithmetic batch and independent second reading establish the recorded product-formula and exact primary-credit maps. The concrete-predual/GNS, graph-multiplier and smooth-form batches close their documented local provider gates. Read audit/CURRENT_CONTINUATION.md and the sealed receipts for all scopes and pending work. Checkpoint20 gate07:14:51UTC, next hourly review07:44:51UTC, checkpoint21 gate07:59:51UTC. Continue after saving.
+
+Checkpoint20 saved at 2026-11-29T07:15:50.999601+00:00; archive SHA-256 7d1a1c6beef5513e2eb2a701aac34507644a58a709f70b8dc3650d556fc44f2c; 24716061bytes, 8933members, CRC passed, source-copy violations0, returned file attributes applied. Exact save receipt: audit/CHECKPOINT_20_SAVE_RECEIPT.json. The scheduled gate was07:14:51UTC. Continue; checkpoint21 due07:59:51UTC and hourly review07:44:51UTC.
+
+### 2026-11-29T07:45:11.414033+00:00 — third continuation progress review, scheduled07:44:51UTC
+
+Against the immediately preceding dated inventory, 66 original rows changed from unread to individually source-read; the count rose from2,437 to2,503. Recovered rows rose from2,608 to2,987. No original regressed. Every changed key and every open unit, chapter and part is in the matching dated audit TSVs.
+
+The exact provider closures are recorded in audit/PROGRESS_REVIEW_20261129T074451Z.json. Packaging and event-vocabulary metadata do not count as movement. Full proof certificates, completed chapters and completed parts remain0. Consecutive reviews without movement: 0. Decision: Continue. Next review09:44:51 Europe/Berlin; checkpoint21 is08:59:51 Europe/Berlin. Continue after each gate.
+
+### 2026-11-29T08:56:11.286171+01:00 — checkpoint21 ready
+
+Since checkpoint20,36 original rows changed from unread to source-read and171 recovered components were added. The validated aggregate has2,508 reviewed originals,3,006 recovered rows,4,744 homes,770 aliases,15,998 reviewed relations and6,485 unresolved edge rows. No full proof certificate, part or chapter is complete.
+
+The third hourly review recorded66 original status changes against the preceding dated inventory, with no regressions and counter0. The new density/support, polar, unitization/order and curvature providers have exact local proofs and scope maps. The bounded second reader found and verified the repaired BD8→BD10 dependency. Kaplansky/Halmos primary scope and the pending Fuglede bounded-domain map are documented individually. Historical event-label repairs preserve all prior rows and are excluded from movement.
+
+Structural validation passes10,470 source and162 authored cuts across23,500 rows. The selected graph has13,237 internal edges,405 boundary edges and0 cycles. Next gates: checkpoint21 at07:59:51UTC; hourly review and checkpoint22 at08:44:51UTC. Save and continue.
+
+## Checkpoint 21 saved — 2026-11-29T08:03:30.123934+00:00
+
+Scheduled gate 07:59:51 UTC; actual save above. OA_REFERENCE_checkpoint_21.zip: 27,283,389 bytes; 10,025 members; SHA-256 38cdd4237a9dd6c1a130dfe954a6658a91d4e675c5be08d39be74c0bda002edf; CRC passed; zero source-copy violations. Persistent save and all returned identity metadata succeeded. Snapshot: 2,508 reviewed originals, 3,006 recovered components, 5,514 reviewed rows; 15,998 reviewed relations; zero full recursive certificates. Canonical freeze released after save. Next checkpoint and hourly review: 08:44:51 UTC. Work continues.
+
+### 2026-11-29T08:44:54.887017+00:00 — fourth continuation progress review, scheduled08:44:51UTC
+
+Against the immediately preceding dated inventory,79 original rows changed from unread to individually source-read; reviewed originals rose from2,503 to2,582. Recovered rows rose from2,987 to3,295. No original regressed. The dated changed-key and complete open-row TSVs preserve the actual comparison.
+
+Full certificates, completed chapters and completed parts remain0. Packaging and event-label correction are excluded from movement. Consecutive reviews without movement:0. Decision:Continue. Next checkpoint09:29:51UTC and next hourly review09:44:51UTC. Continue after each gate.
+
+### 2026-11-29T08:45:16.490742+00:00 — checkpoint22 ready
+
+Since checkpoint21,74 originals changed to individually source-read and289 recovered rows were added. Validated totals:2,582 reviewed originals,3,295 recovered,5,091 homes,786 aliases and17,123 reviewed relations. Full certificates, completed parts and completed chapters remain0.
+
+The dated hourly review records79 original changes against its preceding dated inventory and counter0. Exact KD calculus, CF/GN, right-density/WH and curvature provider work is recorded in the named final receipts. The frozen validation has11,128 source and207 authored cuts, with0 selected cycles. Save checkpoint22 at the current gate and continue. Next checkpoint09:29:51UTC; next review09:44:51UTC.

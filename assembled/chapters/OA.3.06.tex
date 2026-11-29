@@ -1,0 +1,60 @@
+% OA OA.3.06: Tensor products of von Neumann algebras, commutation theorem. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Tensor products of von Neumann algebras, commutation theorem}
+\chaptermark{Tensor products of von Neumann algebras}
+\label{oa:OA.3.06}
+\begin{chapterintro}
+The reviewed portion develops abelian spatial tensor products. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Abelian spatial tensor products}
+\begin{standing}Gamma is locally compact Hausdorff and mu is a positive Radon measure, with no sigma-finiteness assumption. Nullity means null on every compact subset. A map is mu-measurable when its restriction to each compact is continuous on compact subsets with arbitrarily small measure complement. Integrals are the supremum of compact-\allowbreak{}restriction integrals for nonnegative functions and the associated local integral for integrable functions. Lp classes are modulo local almost-everywhere equality. Inner products are linear in the first variable. The constant fibre h is an arbitrary complex Hilbert space unless a separability hypothesis is explicitly added.\end{standing}
+\begin{lemma}[The generated diagonal-fibre algebra has the stated spatial tensor-product identification]\label{oa:local-radon-spatial-tensor-identification}
+Let \(\mathcal N=(\mathcal A\cup(1\otimes M))''\), where \(1\otimes M=\{1\otimes a:a\in M\}\). It is the smallest von Neumann algebra on \(L^2_{\mathfrak h}(\Gamma,\mu)\) that contains \(\mathcal A\) and \(1\otimes M\). Under the unitary of Proposition 7.1, \(\mathcal A=\pi_0(L^\infty)\otimes1\), and \(\pi_0(L^\infty)\) is a von Neumann algebra by Corollary 8.4(1). So \(\mathcal N\) is the spatial tensor product of \(\pi_0(L^\infty)\) and \(M\). As a W\(^*\)-algebra, \(\mathcal N\) is therefore the tensor product \(L^\infty(\Gamma,\mu)\bar\otimes M\), with \(\pi(F)(1\otimes a)\) corresponding to \(F\otimes a\), because the tensor product of W\(^*\)-algebras does not depend on the faithful normal representations used (see Results used from other lessons). This applies here for three reasons. \(L^\infty(\Gamma,\mu)\) is a W\(^*\)-algebra, with predual \(L^1\) by Proposition 2.5(2). \(\pi_0\) is faithful, by Proposition 2.5(3). And \(\pi_0\) is normal, since \(\langle\pi_0(F)f,g\rangle=\int Ff\bar g\,d\mu\) with \(f\bar g\in L^1\). We use this identification only to state part 3 of the next theorem in abstract form.
+\end{lemma}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}442-\allowbreak{}442}
+\unituses{\ref{oa:vv-local-radon-l1-duality}, \ref{oa:vv-local-scalar-multiplication-isometry}, \ref{oa:local-hilbert-l2-tensor-unitary}, \ref{oa:local-radon-scalar-masa}, \texttt{tensor-\allowbreak{}products-\allowbreak{}of-\allowbreak{}operator-\allowbreak{}algebras/\allowbreak{}spatial-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras\#\allowbreak{}27}, \texttt{tensor-\allowbreak{}products-\allowbreak{}of-\allowbreak{}operator-\allowbreak{}algebras/\allowbreak{}spatial-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras\#\allowbreak{}28}}\end{unitnotes}
+\begin{standing}Gamma is locally compact Hausdorff and mu is a positive Radon measure, with no sigma-finiteness assumption. Nullity means null on every compact subset. A map is mu-measurable when its restriction to each compact is continuous on compact subsets with arbitrarily small measure complement. Integrals are the supremum of compact-\allowbreak{}restriction integrals for nonnegative functions and the associated local integral for integrable functions. Lp classes are modulo local almost-everywhere equality. Inner products are linear in the first variable. The constant fibre h is an arbitrary complex Hilbert space unless a separability hypothesis is explicitly added. s is a selector satisfying S1 representative, S2 linearity, S3 the pointwise norm bound, S4 conjugation, and S5: for each compact K one locally null N\_K works simultaneously for all scalar classes vanishing locally almost everywhere on K. M is a concrete von Neumann algebra on h and N=(A union(1 tensor M)) double-prime.\end{standing}
+\begin{lemma}[The selector field of an element of the diagonal-fibre tensor algebra lies in M at every point]\label{oa:selector-fibres-in-the-given-von-neumann-algebra}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every \(T\in\mathcal N\) is \(\int^\oplus x_T\) for a bounded measurable field \(x_T\) with \(x_T(\gamma)\in M\) and \(\|x_T(\gamma)\|\leq\|T\|\) for every \(\gamma\). With a selector we take \(x_T=x^s_T\). Conversely, every bounded measurable field with values in \(M\) l.a.e. defines an element of \(\mathcal N\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(\mathcal A\) is abelian and commutes with \(1\otimes M\). So both generating sets of \(\mathcal N\) lie in the von Neumann algebra \(\mathcal A'\), and \(\mathcal N\subseteq\mathcal A'\). Theorem 8.3 gives \(x^s_T\) with \(\|x^s_T(\gamma)\|\leq\|T\|\). For \(b\in M'\), the operator \(1\otimes b\) commutes with \(\mathcal A\) and with \(1\otimes M\), hence with \(\mathcal N\). By Lemma 8.1(3), \(F^T_{b\xi,\eta}=F^T_{\xi,b^*\eta}\). Applying \(s\) gives \(x^s_T(\gamma)b=b\,x^s_T(\gamma)\) for every \(\gamma\). So \(x^s_T(\gamma)\in M''=M\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}446-\allowbreak{}446}
+\unituses{\ref{oa:selector-radon-decomposable-commutant}, \ref{oa:local-coefficient-density-constant-transport}}\end{unitnotes}
+\begin{standing}Gamma is locally compact Hausdorff and mu is a positive Radon measure, with no sigma-finiteness assumption. Nullity means null on every compact subset. A map is mu-measurable when its restriction to each compact is continuous on compact subsets with arbitrarily small measure complement. Integrals are the supremum of compact-\allowbreak{}restriction integrals for nonnegative functions and the associated local integral for integrable functions. Lp classes are modulo local almost-everywhere equality. Inner products are linear in the first variable. The constant fibre h is an arbitrary complex Hilbert space unless a separability hypothesis is explicitly added. s is a selector satisfying S1 representative, S2 linearity, S3 the pointwise norm bound, S4 conjugation, and S5: for each compact K one locally null N\_K works simultaneously for all scalar classes vanishing locally almost everywhere on K. M is concrete and N=(A union(1 tensor M)) double-prime.\end{standing}
+\begin{lemma}[Every bounded measurable M-valued field integrates into the generated tensor algebra]\label{oa:bounded-m-valued-fields-belong-to-the-spatial-algebra}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every \(T\in\mathcal N\) is \(\int^\oplus x_T\) for a bounded measurable field \(x_T\) with \(x_T(\gamma)\in M\) and \(\|x_T(\gamma)\|\leq\|T\|\) for every \(\gamma\). With a selector we take \(x_T=x^s_T\). Conversely, every bounded measurable field with values in \(M\) l.a.e. defines an element of \(\mathcal N\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Conversely, let \(y\) be bounded and measurable with \(y(\gamma)\in M\) l.a.e., and let \(R\in\mathcal N'\). Then \(R\in\mathcal A'\) and \(R\) commutes with \(1\otimes M\). So, as above, \(x^s_R(\gamma)\in M'\) for every \(\gamma\). Hence \(y(\gamma)x^s_R(\gamma)=x^s_R(\gamma)y(\gamma)\) l.a.e., and \(\int^\oplus y\) commutes with \(R=\int^\oplus x^s_R\). Therefore \(\int^\oplus y\in\mathcal N''=\mathcal N\).
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}446-\allowbreak{}446}
+\unituses{\ref{oa:selector-radon-decomposable-commutant}, \ref{oa:local-field-integral-star-homomorphism}, \ref{oa:local-coefficient-density-constant-transport}}\end{unitnotes}
+\begin{standing}Gamma is locally compact Hausdorff and mu is a positive Radon measure, with no sigma-finiteness assumption. Nullity means null on every compact subset. A map is mu-measurable when its restriction to each compact is continuous on compact subsets with arbitrarily small measure complement. Integrals are the supremum of compact-\allowbreak{}restriction integrals for nonnegative functions and the associated local integral for integrable functions. Lp classes are modulo local almost-everywhere equality. Inner products are linear in the first variable. The constant fibre h is an arbitrary complex Hilbert space unless a separability hypothesis is explicitly added. h is separable and M is a concrete von Neumann algebra.\end{standing}
+\begin{lemma}[Countable commutant witnesses give everywhere M-valued representatives in a separable fibre]\label{oa:separable-m-valued-fibre-repair}
+
+\end{lemma}
+\begin{proof}
+Use the fields of Theorem 8.2. They are unique l.a.e. (Proposition 7.6(2)), which gives the independence in (2) directly. The unit ball of \(B(\mathfrak h)\) with the strong topology embeds in \(\mathfrak h^{\mathbb N}\) via \(b\mapsto(b\xi_k)_k\), for a dense sequence \((\xi_k)\), so every subset of it is separable. So \(M'\) and \(M\) contain countable subsets whose commutants are \(M''=M\) and \(M'\), respectively. Commuting with those countable sets holds l.a.e., by Proposition 7.6(2). This replaces the pointwise identities in (1): the field \(x\) of Theorem 8.2 for \(T\) has \(x(\gamma)\in M\) outside a locally null set \(Z\). Put \(x_T=x\) off \(Z\) and \(x_T=0\) on \(Z\). This changes neither measurability (Lemma 1.2(1)) nor the operator (Proposition 7.6(1)), and now \(x_T(\gamma)\in M\) for every \(\gamma\), as Lemma 6.3 requires in (2). Parts (3) and (4) are unchanged.
+\end{proof}
+\begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}472-\allowbreak{}472}
+\unituses{\ref{oa:separable-radon-diagonal-commutant}, \ref{oa:local-field-integral-star-homomorphism}, \ref{oa:separable-local-field-uniqueness}, \ref{oa:separable-strong-operator-countable-commutant-witnesses}}\end{unitnotes}

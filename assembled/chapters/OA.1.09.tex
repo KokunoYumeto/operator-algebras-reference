@@ -935,6 +935,30 @@ Together with \(s_U(x)\to q(x)\), this proves \(r_U\to q\) weak-star. In particu
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}dual-\allowbreak{}balls-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}convexity.\allowbreak{}md:\allowbreak{}238-\allowbreak{}244}
 \unituses{\ref{oa:dcc-weak-star-krein-milman-occurrence}, \ref{oa:dcc-unit-ball-zero-weight-normalization}}\end{unitnotes}
 
+\section{Extreme contractions}
+\begin{standing}Locally compact Hausdorff X, including the empty space; sup norm and pointwise order on C0(X).\end{standing}
+\begin{lemma}[Extreme points of scalar continuous-function balls]\label{oa:extreme-points-of-scalar-continuous-function-balls}
+Let \(A=C_0(X)\), where \(X\) is locally compact Hausdorff.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The extreme points of \(A_1\) are exactly the functions of modulus one everywhere. Their existence forces \(X\) to be compact; they are then the unitaries of \(A\).
+\item
+  The extreme points of \(A_1\cap A_+\) are exactly the projections, that is, the continuous functions taking only the values \(0,1\) and vanishing at infinity.
+\item
+  If \(0\leq h\leq1\) is not a projection, there is \(a\in A_+\), with \(\|a\|\leq1\) and \(ha\neq0\), such that \(0\leq h(1\pm a)\leq1\). Products with \(1\pm a\) can be computed in the unitization.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If \(|f(t_0)|<1\), choose a compactly supported continuous bump \(g\geq0\), nonzero at \(t_0\), in a neighbourhood on which \(|f|\leq c<1\). For sufficiently small \(\varepsilon>0\), both \(f+\varepsilon g\) and \(f-\varepsilon g\) lie in the unit ball. Thus \(f\) is not extreme. Conversely, suppose \(|z|=1\) and \(|z\pm w|\leq1\). The identity \(|z+w|^2+|z-w|^2=2+2|w|^2\) forces \(w=0\). Thus a point of modulus one is extreme in the scalar unit disk; evaluating any midpoint identity at every \(t\in X\) proves extremality of \(f\). If \(|f|=1\) everywhere and \(f\in C_0(X)\), the set where \(|f|\geq1/2\) is all of \(X\), so \(X\) is compact.
+
+A function taking values in \(\{0,1\}\) is pointwise extreme in the interval \([0,1]\). If \(h(t_0)\in(0,1)\), choose a nonnegative bump \(g\), with \(g(t_0)>0\), supported where \(\delta\leq h\leq1-\delta\) for some \(\delta>0\). A small multiple \(a=\varepsilon g\) satisfies the third assertion. The two distinct positive contractions \(h(1+a),h(1-a)\) have midpoint \(h\). This proves the second assertion as well.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}extreme-\allowbreak{}points-\allowbreak{}and-\allowbreak{}matrix-\allowbreak{}blocks.\allowbreak{}md:\allowbreak{}15-\allowbreak{}19}
+\unituses{\ref{oa:locally-compact-urysohn-cutoff}}\end{unitnotes}
+
 \section{Real convex functions}
 \begin{standing}h is continuous convex on an open real interval. The converse assumes a C1 function with increasing derivative; the C2 consequence has nonnegative second derivative.\end{standing}
 \begin{lemma}[Right derivatives and integral recovery of a convex function]\label{oa:convex-right-derivative-integral}

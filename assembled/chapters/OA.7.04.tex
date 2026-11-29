@@ -1,0 +1,632 @@
+% OA OA.7.04: Amenable relations, hyperfiniteness, orbit equivalence. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Amenable relations, hyperfiniteness, orbit equivalence}
+\chaptermark{Amenable relations}
+\label{oa:OA.7.04}
+\begin{chapterintro}
+The reviewed portion develops borel marker exhaustions; suspension construction; suspension coordinates and negative times; suspension cover measure classes; suspension cover operator algebras; suspension exercises; suspension integer cover; suspension measure classes; suspension subdivision examples. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Borel marker exhaustions}
+\begin{standing}S is an aperiodic Borel automorphism of a standard Borel space Z. No measure or ergodicity is required.\end{standing}
+\begin{lemma}[An aperiodic Borel automorphism has an exact increasing finite-relation exhaustion]\label{oa:aperiodic-borel-automorphism-finite-exhaustion}
+If \(S\) is an aperiodic Borel automorphism of a standard Borel \(Z\), its orbit relation \(R_S\) is an increasing union of finite Borel equivalence relations.
+\end{lemma}
+\begin{proof}
+Start with \(Q_0=Z\). At stage \(n\ge1\), join distinct \(x,y\in Q_{n-1}\) when \(y=S^kx\) for some integer \(k\) with \(0<|k|<n\). This is a Borel graph with finitely many neighbours at each vertex.
+
+Here is the Borel selection used at that stage. Fix an injective Borel code \(b:Z\to\{0,1\}^{\mathbb N}\). At a vertex \(x\), choose the least prefix length that distinguishes \(b(x)\) from the codes of every neighbour. It exists because there are finitely many neighbours. Its choice is Borel: failure at a given length is a finite-section Borel projection, or directly the finite union of the tests at the finitely many iterates \(S^kx\). The pair consisting of that length and the prefix is a countable Borel coloring. Adjacent vertices cannot share a color.
+
+Enumerate the colors. At each color select all vertices having no already selected neighbour. Each such set is Borel, and same-color vertices are nonadjacent. Their countable union is a Borel independent set; every omitted vertex has a selected neighbour, because this was the reason for its rejection. Apply this rule to obtain a maximal independent \(Q_n\subseteq Q_{n-1}\).
+
+Two distinct points of \(Q_n\) on one orbit are at least \(n\) integer steps apart. Every point of \(Q_{n-1}\) is within \(n-1\) steps of \(Q_n\), including distance zero for selected points. Induction gives
+\begin{equation*}
+\text{every point of }Z\text{ is within }
+ L_n=\sum_{j=1}^n(j-1)
+ \text{ steps of a point of }Q_n.
+\tag{F10}
+\end{equation*}
+For \(n=1\) this simply says \(Q_1=Z\). Thus, on each orbit, markers occur in both directions and have bounded finite gaps.
+
+The intersection \(Q_\infty=\bigcap_nQ_n\) meets an orbit in at most one point: two points at a finite distance cannot meet every separation bound. Its saturation
+\begin{equation*}
+B=\bigcup_{k\in\mathbb Z}S^kQ_\infty
+\tag{F11}
+\end{equation*}
+is Borel and invariant. On \(Z\setminus B\), let the stage-\(n\) classes be the finite intervals starting at a \(Q_n\)-marker and ending just before the next marker. The last marker at or before a point is found by a bounded search using (F10); membership in an interval is consequently Borel. Finiteness follows from the bounded gaps. Since \(Q_{n+1}\subseteq Q_n\), these relations increase. The adjacent pair \(x,Sx\) lies in different stage-\(n\) intervals exactly when \(Sx\) is a marker. As \(Sx\notin Q_\infty\), this obstruction disappears at some stage and remains absent thereafter. Any two orbit points are joined by finitely many adjacent pairs, so eventually lie in one class.
+
+On \(B\), every point has a unique representation \(S^kq\) with \(q\in Q_\infty\); uniqueness uses aperiodicity. Countable search gives Borel \(q\) and \(k\). At stage \(n\), put all coordinates \(-n\le k\le n\) over a fixed \(q\) in one class and leave the other points as singletons. These are finite Borel equivalence relations, increasing to the whole relation on \(B\).
+
+Combine the two constructions on their invariant Borel pieces. The resulting finite relations have every unit, increase, and exhaust \(R_S\) exactly.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}109-\allowbreak{}109}
+\unituses{\ref{oa:polish-standard-borel-cardinality-classification}}\end{unitnotes}
+
+\section{Suspension construction}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic.\end{standing}
+\begin{lemma}[A continuous averaged observable separates two orbit neighborhoods and has a uniform time-Lipschitz bound]\label{oa:averaged-continuous-observable-for-section-crossings}
+The continuous action on \(\Gamma\) is not everywhere trivial. Otherwise the identity map would be orbit constant, and the preceding observation would concentrate \(v\) at a point. Choose \(y_0\in\Gamma\) and \(t_0>0\) with \(F_{t_0}y_0\ne y_0\). In the metric space \(\Gamma\), choose neighbourhoods \(U,W\) of these two points with disjoint closures. Joint continuity supplies a nonempty open neighbourhood \(V\) of \(y_0\) and \(a\in(0,t_0)\) such that
+\begin{equation*}
+F_sV\subset U,\qquad F_{t_0+s}V\subset W
+       \quad(0\leq s\leq a).
+\tag{S11}
+\end{equation*}
+For example, first choose sufficiently small product neighbourhoods at \((0,y_0)\) and \((t_0,y_0)\), then shrink their common spatial neighbourhood and their time intervals.
+
+Choose \(b:\Gamma\to[0,1]\) continuous, equal to one on \(\overline U\) and zero on \(\overline W\). The formula
+\(b(y)=d(y,\overline W)/(d(y,\overline U)+d(y,\overline W))\)
+has these properties. Define
+\begin{equation*}
+\psi(y)=\frac1a\int_0^a b(F_sy)\,ds,\qquad
+ \delta=\frac a4.
+\tag{S12}
+\end{equation*}
+This function is continuous: joint continuity gives uniform convergence of the integrands on the compact time interval near any fixed \(y\), by a finite product-neighbourhood cover. It equals one on \(V\) and zero on \(F_{t_0}V\). Comparing the two translated integration intervals gives
+\begin{equation*}
+|\psi(F_ty)-\psi(F_sy)|\leq\frac2a|t-s|.
+\tag{S13}
+\end{equation*}
+Indeed the symmetric difference of intervals of length \(a\), translated by \(t-s\), has length at most \(2|t-s|\), and \(0\leq b\leq1\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}160-\allowbreak{}181}
+\unituses{\ref{oa:invariant-full-support-continuous-flow-model}, \ref{oa:zero-one-probability-on-standard-borel-space-is-a-point-mass}, \ref{oa:proper-ergodicity-transports-to-the-continuous-model}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}3}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}7}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. psi and delta are those of13.\end{standing}
+\begin{lemma}[One-sided strict level crossings form a Borel section]\label{oa:borel-one-sided-strict-crossing-section}
+Set
+\begin{equation*}
+Z_0=\{y\in\Gamma:\psi(y)=1/2,\
+                 \psi(F_ty)<1/2\text{ for all }0<t<\delta\}.
+\tag{S14}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The strict uncountable-time condition has an exact Borel test. The compact intervals
+\begin{equation*}
+I_n=[\delta/(n+2),\,\delta-\delta/(n+2)]
+       \quad(n\geq1)
+\tag{S15}
+\end{equation*}
+increase to \((0,\delta)\). Membership in \(Z_0\) is equivalent to \(\psi(y)=1/2\) and
+\(\max_{t\in I_n}\psi(F_ty)<1/2\) for every \(n\). Each maximum is continuous in \(y\): continuity on a compact parameter set gives a locally uniform bound on the change of the integrand, which bounds the change of its maximum. The compact tests therefore make \(Z_0\) Borel. They allow a different positive gap below \(1/2\) on each \(I_n\); continuity at zero would preclude demanding one positive gap for all \(0<t<\delta\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}183-\allowbreak{}196}
+\unituses{\ref{oa:averaged-continuous-observable-for-section-crossings}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Z0 is the one-sided crossing section14.\end{standing}
+\begin{lemma}[The hitting times of the strict crossing section are closed, locally finite and uniformly separated]\label{oa:uniformly-separated-flow-section-hitting-times}
+For \(y\in\Gamma\), let \(\mathcal T(y)=\{t:F_ty\in Z_0\}\). Distinct hits differ by at least \(\delta\). If \(t_1<t_2<t_1+\delta\) were hits, (S14) at \(F_{t_1}y\) would give \(\psi(F_{t_2}y)<1/2\), contradicting the second hit. Thus \(\mathcal T(y)\) is countable and locally finite; it is also closed, since a convergent sequence of distinct hits would contradict the same separation.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}198-\allowbreak{}198}
+\unituses{\ref{oa:borel-one-sided-strict-crossing-section}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. The section and observable are those of13–15.\end{standing}
+\begin{lemma}[The crossing section has Borel conull saturation]\label{oa:positive-open-set-meets-crossing-section-and-saturation-is-conull}
+Every orbit through \(V\) meets \(Z_0\). For \(y\in V\), the continuous function \(t\mapsto\psi(F_ty)\) starts at one and has value zero at \(t_0\). On \([0,t_0]\), let \(t_1\) be its first zero and \(t_2\) its last value \(1/2\) before that zero. The relevant closed subsets of the compact interval attain these times. Between \(t_2\) and \(t_1\) the function is strictly below \(1/2\), since a later value at least \(1/2\) would force another equality before the zero. By (S13), \(t_1-t_2\geq a/4=\delta\). Hence \(F_{t_2}y\in Z_0\).
+
+The relation \(\{(y,t):F_ty\in Z_0\}\) is Borel with countable time sections. The countable-section theorem makes its projection, the saturation of \(Z_0\), Borel. It is invariant and contains \(V\), whose measure is positive by full support. Ergodicity therefore makes this saturation conull.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}200-\allowbreak{}202}
+\unituses{\ref{oa:averaged-continuous-observable-for-section-crossings}, \ref{oa:borel-one-sided-strict-crossing-section}, \ref{oa:uniformly-separated-flow-section-hitting-times}, \ref{oa:countable-sections-countable-section-borel-projection-counting-images}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic.\end{standing}
+\begin{lemma}[The orbits with a first or last section hit form invariant null Borel sets]\label{oa:removing-first-and-last-section-hits}
+Enumerate the hitting times by partial Borel functions, using the same theorem. Within the saturation, the event that all hits are bounded above is Borel: it says that for some integer \(N\), every defined enumerated value is at most \(N\). It is invariant, because moving the starting point translates its set of hitting times. A nonempty separated set bounded above has a largest member: a sequence approaching its supremum must eventually be constant, by separation. The maximum \(t_{\max}(y)\) is Borel, as the supremum of the enumerated partial values. Thus
+\begin{equation*}
+q(y)=F_{t_{\max}(y)}y
+\tag{S16}
+\end{equation*}
+is Borel on this event. Since
+\(\mathcal T(F_sy)=\mathcal T(y)-s\), its value is unchanged by every \(F_s\).
+
+If the event had positive measure, ergodicity would make it conull. The orbit-constant map observation would make \(q(y)\) one fixed point almost everywhere. Every such \(y\) belongs to the orbit of that point, contradicting proper ergodicity. Thus the last-hit event is null. Applying the identical argument to the minimum of a hitting set bounded below shows that the first-hit event is null.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}207-\allowbreak{}215}
+\unituses{\ref{oa:zero-one-probability-on-standard-borel-space-is-a-point-mass}, \ref{oa:uniformly-separated-flow-section-hitting-times}, \ref{oa:positive-open-set-meets-crossing-section-and-saturation-is-conull}, \ref{oa:countable-sections-lusin-novikov-countable-section-enumeration}, \ref{oa:countable-sections-countable-section-borel-projection-counting-images}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic.\end{standing}
+\begin{lemma}[The retained flow has Borel ordered hit times with an exact half-open convention]\label{oa:borel-ordered-bi-infinite-return-times}
+Remove these two invariant Borel null sets and the nonsaturated set, and intersect with \(Y\cap\Gamma\). Denote the retained invariant conull standard Borel space by \(\Gamma_1\), and put \(Z=Z_0\cap\Gamma_1\). Every orbit in \(\Gamma_1\) now meets \(Z\) at times unbounded in both directions. The unique increasing enumeration relative to time zero is
+\begin{equation*}
+\cdots<\tau_{-1}(y)<\tau_0(y)\leq0
+              <\tau_1(y)<\tau_2(y)<\cdots.
+\tag{S17}
+\end{equation*}
+Each \(\tau_j\) is Borel. For instance, \(\tau_0\) is the largest enumerated value at most zero and \(\tau_1\) the smallest positive one; these extrema are attained by separation and unboundedness. Their values are countable suprema or infima of Borel partial values. Subsequent extrema beyond an already selected time are obtained in the same way, and recover every hit. When zero is a hit, it is \(\tau_0\); the half-open interval containing zero begins at that hit.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}217-\allowbreak{}223}
+\unituses{\ref{oa:uniformly-separated-flow-section-hitting-times}, \ref{oa:removing-first-and-last-section-hits}, \ref{oa:countable-sections-lusin-novikov-countable-section-enumeration}, \ref{oa:countable-sections-countable-section-borel-projection-counting-images}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z).\end{standing}
+\begin{lemma}[The first-return map is a Borel automorphism with a finite uniformly positive roof]\label{oa:borel-first-return-automorphism-and-positive-roof}
+For \(z\in Z\), one has \(\tau_0(z)=0\). Define
+\begin{equation*}
+r(z)=\tau_1(z),\qquad
+ Sz=F_{r(z)}z,\qquad
+ S^{-1}z=F_{\tau_{-1}(z)}z.
+\tag{S18}
+\end{equation*}
+The predecessor and successor are inverse by their order among the hits. Hence \(S\) is a Borel automorphism and \(r\) is Borel, finite, and at least \(\delta\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}225-\allowbreak{}232}
+\unituses{\ref{oa:borel-ordered-bi-infinite-return-times}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z).\end{standing}
+\begin{theorem}[The half-open roof bundle is Borel-isomorphic to the retained flow space]\label{oa:exact-half-open-suspension-chart-and-inverse}
+Let
+\begin{equation*}
+D_r=\{(z,u)\in Z\times\mathbb R:0\leq u<r(z)\},
+ \qquad
+ \Psi(z,u)=F_uz.
+\tag{S27}
+\end{equation*}
+The preceding-hit formula supplies the inverse directly:
+\end{theorem}
+\begin{proof}
+\begin{equation*}
+\Psi^{-1}(y)=\bigl(F_{\tau_0(y)}y,\,-\tau_0(y)\bigr).
+\tag{S28}
+\end{equation*}
+Indeed, if \(z=F_{\tau_0(y)}y\), then its next return occurs after
+\(r(z)=\tau_1(y)-\tau_0(y)>-\tau_0(y)\). The proposed inverse therefore lies in \(D_r\) and maps to \(y\). Conversely, when \(0\leq u<r(z)\), the last hit at or before time zero for \(F_uz\) is \(-u\): translating a hit list subtracts \(u\), and there is no hit strictly between \(0\) and \(r(z)\) at \(z\). Formula (S28) recovers \((z,u)\). Both maps are Borel by parameter evaluation and the Borel hitting times, so \(\Psi\) is a Borel isomorphism onto \(\Gamma_1\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}237-\allowbreak{}250}
+\unituses{\ref{oa:borel-ordered-bi-infinite-return-times}, \ref{oa:borel-first-return-automorphism-and-positive-roof}}\end{unitnotes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite Borel measure mu. F is a strict jointly Borel real action, and each F\_t preserves the measure class. The flow is properly ergodic: every invariant Borel set is null or conull, and no single real orbit is conull.\end{standing}
+\begin{theorem}[Every properly ergodic nonsingular Borel real flow has an exact suspension model with aperiodic base and a roof bounded below]\label{oa:exact-suspension-model-for-properly-ergodic-flows}
+Every nonzero standard sigma-finite nonsingular properly ergodic Borel real flow has an invariant conull Borel subset \(X_*\) with the following description. There are a standard Borel probability space \((Z,\nu)\), an aperiodic ergodic nonsingular Borel automorphism \(S:Z\to Z\), a finite Borel function \(r:Z\to(0,\infty)\), and a constant \(\delta>0\) such that \(r(z)\geq\delta\) everywhere. There is a Borel isomorphism
+\begin{equation*}
+\Xi:D_r\longrightarrow X_*,
+ \qquad
+ [\Xi_*(\nu(dz)\,du|_{D_r})]=[\mu|_{X_*}],
+ \qquad
+ \Xi F_t^{\,r}=F_t\Xi
+       \quad(t\in\mathbb R).
+\tag{S32}
+\end{equation*}
+The last equality holds at every point, with \(F^r\) given by (S29)--(S30). In particular the invariant conull original flow is free.
+\end{theorem}
+\begin{proof}
+Combine \(\Psi\) with the Borel inverse \(J^{-1}\) on the retained part of \(Y\cap\Gamma\). Every deletion made above was Borel, invariant and null. Equations (S10), (S27)--(S31) and (PT6)--(PT8) supply exact equivariance, the Borel chart, all-time vertical motion, the product measure class, nonsingularity of the base, and aperiodicity. The initial replacement (S2) was equivalent to \(\mu\), which proves exactly the measure-class identity in (S32).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}310-\allowbreak{}320}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); Theorem XII.3.2 and Corollary XII.3.3}
+\unituses{\ref{oa:sigma-finite-measure-to-equivalent-probability}, \ref{oa:exact-borel-continuous-model-of-a-flow}, \ref{oa:invariant-full-support-continuous-flow-model}, \ref{oa:proper-ergodicity-transports-to-the-continuous-model}, \ref{oa:positive-open-set-meets-crossing-section-and-saturation-is-conull}, \ref{oa:removing-first-and-last-section-hits}, \ref{oa:borel-ordered-bi-infinite-return-times}, \ref{oa:borel-first-return-automorphism-and-positive-roof}, \ref{oa:exact-half-open-suspension-chart-and-inverse}, \ref{oa:signed-roof-formulas-give-exact-all-time-flow}, \ref{oa:suspension-chart-transports-the-measure-class-to-a-product}, \ref{oa:fixed-time-top-strip-proves-return-nonsingularity}, \ref{oa:return-map-ergodicity-in-exact-and-completed-classes}, \ref{oa:aperiodic-return-base-and-free-retained-flow}}\end{unitnotes}
+
+\section{Suspension coordinates and negative times}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. Z is standard Borel, S is an aperiodic nonsingular Borel automorphism, r:Z->(0,infinity) is finite Borel with r>=delta>0, and X\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\} has the suspension flow and the restricted product measure class of nu times Lebesgue. The pair sigma\_i is strict jointly Borel on an invariant conull suspension and satisfies sigma\_2 sigma\_1\textasciicircum{}(-1) in K at every time and source there.\end{standing}
+\begin{lemma}[Signed roof sums determine the unique Borel crossing integer at every positive and negative time]\label{oa:signed-roof-sums-and-borel-crossing-integers}
+Define signed roof sums for every integer \(n\):
+\begin{equation*}
+R_n(z)=
+ \begin{cases}
+ \displaystyle\sum_{j=0}^{n-1}r(S^jz),&n>0,\\
+ 0,&n=0,\\
+ \displaystyle-\sum_{j=n}^{-1}r(S^jz),&n<0.
+ \end{cases}
+ \qquad
+ R_{m+n}(z)=R_m(S^nz)+R_n(z).
+\tag{F6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The identity follows by joining the successive oriented roof intervals; cancelling common terms proves it also when the indices have opposite signs. The lower bound makes the sums tend to the appropriate infinities. For \(x=(z,u)\) and \(t\in\mathbb R\), there is therefore one integer \(n=n(t,x)\) with
+\begin{equation*}
+R_n(z)\le u+t<R_{n+1}(z),\qquad
+ v=u+t-R_n(z),\qquad F_tx=(S^nz,v).
+\tag{F7}
+\end{equation*}
+The countably many Borel inequalities make \(n,v\) jointly Borel. Aperiodicity makes \(n\) unique for the base arrow \((S^nz,z)\) as well. We orient that arrow from \(z\) to \(S^nz\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}61-\allowbreak{}79}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z).\end{standing}
+\begin{theorem}[The signed roof formula yields exact suspension transport at positive and negative times]\label{oa:signed-roof-formulas-give-exact-all-time-flow}
+Define the signed roof sums
+\begin{equation*}
+R_0(z)=0,\qquad
+ R_k(z)=\sum_{j=0}^{k-1}r(S^jz)\ (k>0),\qquad
+ R_k(z)=-\sum_{j=k}^{-1}r(S^jz)\ (k<0).
+\tag{S29}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+They are exactly \(\tau_k(z)\). Since \(r\geq\delta\), they tend to \(+\infty\) and \(-\infty\) in the two directions. For each \((t,z,u)\), there is a unique integer \(k\) with
+\(R_k(z)\leq u+t<R_{k+1}(z)\), and the suspension action is
+\begin{equation*}
+F_t^{\,r}(z,u)
+       =\bigl(S^kz,\ u+t-R_k(z)\bigr).
+\tag{S30}
+\end{equation*}
+The integer \(k\) is Borel by these countably many inequalities. The second coordinate lies in \([0,r(S^kz))\). Only finitely many roofs are crossed in any bounded time interval, by the lower bound \(\delta\). For the integer \(k\) in (S30), the point \(F_{u+t}z\) lies between its \(k\)-th and \((k+1)\)-st hits. Its preceding hit is \(S^kz\), and its elapsed time since that hit is \(u+t-R_k(z)\). Formula (S28) consequently gives
+\(\Psi F_t^{\,r}=F_t\Psi\) for every \(t,z,u\).
+Conjugating the original action by this Borel isomorphism proves the group law, including negative times and exact roof hits. Thus (S30) is a strict jointly Borel flow.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}252-\allowbreak{}268}
+\unituses{\ref{oa:borel-ordered-bi-infinite-return-times}, \ref{oa:borel-first-return-automorphism-and-positive-roof}, \ref{oa:exact-half-open-suspension-chart-and-inverse}}\end{unitnotes}
+
+\section{Suspension cover measure classes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{lemma}[The lifted flow preserves the counting-product measure class and the integer shift preserves its measure]\label{oa:lifted-flow-nonsingular-counting-product-class}
+Restrict \(v\) to \(\Gamma_1\), still a probability. Give \(\widehat\Gamma\) the measure \(M=\#_{\mathbb Z}\otimes v\) and transport it by (S22) to a measure \(\kappa\) on \(\mathbb R\times Z\). It is nonzero and sigma finite. The integer shift \(L\) preserves \(M\). For the flow lift, a nonnegative Borel test \(f\) gives
+\begin{equation*}
+\int f(\widehat F_t(m,y))\,dM(m,y)
+   =\int_{\Gamma_1}\sum_{k\in\mathbb Z}f(k,F_ty)\,dv(y).
+\tag{S24}
+\end{equation*}
+The equality simply reindexes \(k=m+n(t,y)\) for each \(y\). Nonsingularity of \(F_t\) shows that this integral is zero exactly when \(\int f\,dM=0\). Thus each \(\widehat F_t\) preserves the measure class of \(M\). By (S23), every \(R_t\) and \(B\) preserves the class of \(\kappa\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}380-\allowbreak{}386}
+\unituses{\ref{oa:commuting-lifted-real-and-integer-actions}, \ref{oa:real-coordinate-cover-isomorphism-and-inverse}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}5}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{theorem}[The cover class is a real product class and its deck action induces a nonsingular base map]\label{oa:cover-translation-product-class-and-nonsingular-base}
+There is an explicit equivalent probability on the cover: replace counting measure by \(p_m=2^{-|m|}/3\), whose sum is one, and pull back \(p\otimes v\) through \(\Phi\). Let \(\widehat\nu\) be its marginal on \(Z\). The product-class lemma now gives
+\begin{equation*}
+[\kappa]=[ds\,\widehat\nu(dz)].
+\tag{S25}
+\end{equation*}
+Moreover \(S\) is nonsingular for \(\widehat\nu\). For every Borel \(A\subseteq Z\),
+\begin{equation*}
+B^{-1}(\mathbb R\times A)=\mathbb R\times S^{-1}A.
+\tag{S26}
+\end{equation*}
+A full vertical cylinder is product-null exactly when its base is \(\widehat\nu\)-null. Equations (S25)--(S26) and nonsingularity of \(B\) therefore give
+\(\widehat\nu(A)=0\) if and only if \(\widehat\nu(S^{-1}A)=0\).
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}388-\allowbreak{}399}
+\unituses{\ref{oa:global-vertical-translation-product-class}, \ref{oa:deck-transformation-sign-and-all-integer-powers}, \ref{oa:lifted-flow-nonsingular-counting-product-class}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{lemma}[The cover marginal and the direct roof marginal have the same transverse null sets]\label{oa:cover-and-roof-transverse-probabilities-have-identical-null-sets}
+This cover marginal has the same null sets as the probability \(\nu\) obtained directly in (PT6). For \(0\leq u<r(z)\), one has \(n(u,z)=0\), hence
+\(\Phi(u,z)=(0,\Psi(z,u))\).
+The restriction of \(M\) to \(\{0\}\times\Gamma_1\) is \(v|_{\Gamma_1}\). Thus (S25), with product coordinates interchanged, identifies the class of \(\widehat\nu(dz)\,du|_{D_r}\) with the pullback \(\lambda\) used in (PT6). A tube over \(A\subseteq Z\) has zero product measure exactly when its base is null, since \(0<r(z)<\infty\). Comparing the two product descriptions on these tubes gives \([\widehat\nu]=[\nu]\). We may consequently use \(ds\,\nu(dz)\) for the cover class as well. The cover recovers the same transverse null sets.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}401-\allowbreak{}403}
+\unituses{\ref{oa:exact-half-open-suspension-chart-and-inverse}, \ref{oa:suspension-chart-transports-the-measure-class-to-a-product}, \ref{oa:real-coordinate-cover-isomorphism-and-inverse}, \ref{oa:cover-translation-product-class-and-nonsingular-base}, \ref{oa:abstract-sigma-finite-tonelli-fubini}}\end{unitnotes}
+
+\section{Suspension cover operator algebras}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{lemma}[Both coordinate actions and their joint cover action are free]\label{oa:free-coordinate-actions-and-free-joint-cover-action}
+The cover also gives a useful operator-algebra conclusion. Equip
+\(\widehat\Gamma=\mathbb Z\times\Gamma_1\) with the class of \(M=\#\otimes v\), and use the commuting actions \(L\) and \(\widehat F\) in (S21). Through \(\Phi\), this is the class of \(ds\,\nu(dz)\) on \(\mathbb R\times Z\), with actions \(B\) and \(R\) in (S23).
+\end{lemma}
+\begin{proof}
+Both coordinate actions are free: \(L\) shifts the integer coordinate, and \(R_t\) shifts the real coordinate. They generate a free joint \(\mathbb Z\times\mathbb R\) action on the final retained cover. If \(L^k\widehat F_t(m,y)=(m,y)\), the second coordinate gives \(F_ty=y\); freeness of the retained original flow gives \(t=0\), then \(k=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}408-\allowbreak{}411}
+\unituses{\ref{oa:aperiodic-return-base-and-free-retained-flow}, \ref{oa:commuting-lifted-real-and-integer-actions}, \ref{oa:deck-transformation-sign-and-all-integer-powers}}\end{unitnotes}
+
+\section{Suspension exercises}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{exercise}[The return exercise repeats the first-return index and negative deck shift]\label{oa:first-return-deck-sign-exercise-occurrence}
+For \(z\in Z\), verify the hitting cocycle at the first return and determine the integer change under \(B\).
+\end{exercise}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}591-\allowbreak{}591}
+\unituses{\ref{oa:signed-integer-hitting-cocycle}, \ref{oa:deck-transformation-sign-and-all-integer-powers}}\end{unitnotes}
+\begin{standing}delta>0 and the displayed local path is used on[0,delta].\end{standing}
+\begin{exercise}[The crossing test requires separate positive gaps on compact time intervals]\label{oa:compact-crossing-gap-exercise}
+Suppose locally
+\(\psi(F_ty)=\tfrac12(1-t/\delta)\) for \(0\leq t\leq\delta\). Does (S14) require a single \(\varepsilon>0\) such that
+\(\psi(F_ty)\leq1/2-\varepsilon\) for every \(0<t<\delta\)?
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} No.~The values tend to \(1/2\) as \(t\downarrow0\), so no such uniform gap exists. On the particular compact interval \(I_n\) in (S15), the maximum occurs at \(t=\delta/(n+2)\), and its gap from \(1/2\) is
+\begin{equation*}
+\frac1{2(n+2)}>0.
+\tag{S38}
+\end{equation*}
+These gaps shrink with \(n\). This is precisely why the Borel test uses a separate strict maximum inequality for each compact interval.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}600-\allowbreak{}602}\end{unitnotes}
+\begin{standing}Lebesgue measure on R and a nonnegative integrable averaging density w are used.\end{standing}
+\begin{exercise}[Everywhere-positive averaging weights detect the nullity of the full vertical section]\label{oa:positive-averaging-weight-section-nullity-exercise}
+Explain the role of \(w(u-s)>0\) in (S6), and what fails in that argument if the weight is supported on a short interval.
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} With an everywhere positive weight, the inner integral is zero exactly when \(E_z\) is Lebesgue null, independently of the starting point \(s\). A short supported weight can miss a positive-measure part of \(E_z\). For example, if its support lies in \([-1,1]\), \(s=0\) and \(E_z=[2,3]\), the weighted integral is zero although \(|E_z|=1\). The implication identifying the inner zero set with a condition depending only on the nullity of the entire vertical section would therefore fail. The positive exponential weight proves exactly the equivalence needed in (S7).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}611-\allowbreak{}611}\end{unitnotes}
+
+\section{Suspension integer cover}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{lemma}[The signed crossing index is an exact integer-valued Borel cocycle]\label{oa:signed-integer-hitting-cocycle}
+For \(t\in\mathbb R\) and \(y\in\Gamma_1\), define
+\begin{equation*}
+n(t,y)=j\quad\Longleftrightarrow\quad
+          \tau_j(y)\leq t<\tau_{j+1}(y).
+\tag{S19}
+\end{equation*}
+This integer-valued function is jointly Borel, because its level sets have the displayed Borel inequalities. Translating and reindexing the ordered hit list gives
+\begin{equation*}
+\tau_j(F_ty)=\tau_{j+n(t,y)}(y)-t,\qquad
+ n(s+t,y)=n(s,F_ty)+n(t,y).
+\tag{S20}
+\end{equation*}
+The first identity follows by observing which hit is the last one at or before the new time zero. It is valid also when \(t\) is itself a hit, by the half-open convention. The second follows by testing which two consecutive terms contain \(s\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}329-\allowbreak{}341}
+\unituses{\ref{oa:borel-ordered-bi-infinite-return-times}, \ref{oa:signed-roof-formulas-give-exact-all-time-flow}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{lemma}[The integer hitting cocycle gives strict commuting real and integer cover actions]\label{oa:commuting-lifted-real-and-integer-actions}
+On \(\widehat\Gamma=\mathbb Z\times\Gamma_1\), put
+\begin{equation*}
+\widehat F_t(m,y)=(m+n(t,y),F_ty),\qquad
+ L(m,y)=(m-1,y).
+\tag{S21}
+\end{equation*}
+Equation (S20) proves the action law for \(\widehat F\), including the inverse at \(-t\); \(n(0,y)=0\) gives the identity. The action commutes with \(L\). Their useful coordinates are the Borel isomorphism
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}343-\allowbreak{}349}
+\unituses{\ref{oa:signed-integer-hitting-cocycle}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{theorem}[The real-coordinate cover has an explicit Borel isomorphism and inverse]\label{oa:real-coordinate-cover-isomorphism-and-inverse}
+\begin{equation*}
+\begin{aligned}
+ \Phi:\mathbb R\times Z&\longrightarrow\widehat\Gamma,\\
+ \Phi(s,z)&=(n(s,z),F_sz),\\
+ \Phi^{-1}(m,y)&=
+       \bigl(-\tau_{-m}(y),\,F_{\tau_{-m}(y)}y\bigr).
+ \end{aligned}
+\tag{S22}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+To verify the inverse, let \(z=F_{\tau_{-m}(y)}y\) and \(s=-\tau_{-m}(y)\). At the chosen hit, \(n(\tau_{-m}(y),y)=-m\); (S20) then gives \(n(s,z)=m\), while \(F_sz=y\). Conversely, if \(m=n(s,z)\) and \(y=F_sz\), the first part of (S20) gives
+\(\tau_{-m}(y)=\tau_0(z)-s=-s\), recovering the original \((s,z)\). Countable pasting over \(m\) proves Borel measurability of the inverse. No injectivity of a single flow orbit map is needed for this calculation.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}351-\allowbreak{}360}
+\unituses{\ref{oa:borel-ordered-bi-infinite-return-times}, \ref{oa:signed-integer-hitting-cocycle}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{lemma}[The deck map subtracts the roof and is conjugate to the negative integer shift]\label{oa:deck-transformation-sign-and-all-integer-powers}
+In these coordinates the two commuting actions are
+\begin{equation*}
+R_t(s,z)=(s+t,z),\qquad
+ B(s,z)=(s-r(z),Sz),\qquad
+ \Phi R_t=\widehat F_t\Phi,\quad \Phi B=L\Phi.
+\tag{S23}
+\end{equation*}
+The first intertwining identity is (S20). For the second, \(n(r(z),z)=1\), so
+\(n(s-r(z),Sz)=n(s,z)-1\), and \(F_{s-r(z)}Sz=F_sz\). This fixes the minus sign in \(B\): crossing from a chosen section point to its successor reduces the real coordinate by one roof and reduces the integer coordinate by one. The inverse is
+\(B^{-1}(s,z)=(s+r(S^{-1}z),S^{-1}z)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}362-\allowbreak{}371}
+\unituses{\ref{oa:signed-roof-formulas-give-exact-all-time-flow}, \ref{oa:signed-integer-hitting-cocycle}, \ref{oa:commuting-lifted-real-and-integer-actions}, \ref{oa:real-coordinate-cover-isomorphism-and-inverse}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{remark}[The cover figure records the local first-return sign example]\label{oa:integer-cover-figure-caption}
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: signed-deck-map.svg)}}
+\caption{The deck map subtracts the roof and lowers the integer label while preserving the flow point}
+\end{figure}
+
+The diagram shows a local orbit segment with \(r(z)=2\), \(r(Sz)=3\), and \(s=11/4\). The two lifts \((11/4,z)\) and \((3/4,Sz)\) represent the same point \(y=F_{11/4}z=F_{3/4}(Sz)\). Formula (S23) sends them to the cover points \((1,y)\) and \((0,y)\): the orange deck arrow subtracts \(2\) from the time coordinate and \(1\) from the hitting label. Shading marks the half-open fundamental roof intervals; it does not depict a finite return system. The proof is (S19)--(S23). Reproduction source, exact rational checks, and component terms accompany the original figure.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}373-\allowbreak{}375}\end{unitnotes}
+
+\section{Suspension measure classes}
+\begin{standing}X is a standard Borel space with a nonzero sigma-finite measure mu. F is a strict jointly Borel action of R, and every F\_t and its inverse preserve null sets. P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. rho\_1 and rho\_2 are jointly Borel P-valued maps. For every fixed s,t their cocycle laws hold for almost every x. For every fixed t, rho\_\allowbreak{}2(t,x)rho\_\allowbreak{}1(t,x)\textasciicircum{}(-\allowbreak{}1) belongs to K for almost every x. Exceptional sets can depend on the fixed parameters. The flow is properly ergodic: invariant Borel sets are null or conull, and no single real orbit is conull. A suspension model with product measure class and an ergodic nonsingular base S is given.\end{standing}
+\begin{lemma}[A properly ergodic suspension has an invariant conull aperiodic base]\label{oa:properly-ergodic-suspension-base-aperiodicity}
+The base can be restricted to an invariant conull aperiodic set. Indeed, the periodic part is Borel and invariant. If it were conull, one of the countably many least positive periods would hold conull by ergodicity. The corresponding finite classes have a Borel root selector: enumerate each class and minimize a fixed injective Borel real code over it. Push an equivalent probability to these roots. Every Borel event in this pushforward has probability zero or one, because its inverse image is invariant. Such a probability on a standard Borel space is a point mass: push it further by an injective code into \([0,1]\), and use nested dyadic intervals of probability one. The base is consequently concentrated on one finite orbit, and its suspension on one real orbit. This contradicts proper ergodicity. Remove the periodic part and keep the notation \(Z,S,r\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}59-\allowbreak{}59}
+\unituses{\ref{oa:polish-standard-borel-cardinality-classification}, \ref{oa:countable-sections-countable-section-borel-projection-counting-images}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}5}}\end{unitnotes}
+\begin{standing}P is a Polish group with a compatible complete metric d; no invariance of d is assumed. H is a Borel normal subgroup and K is its closure, which is closed and normal. Z is standard Borel, S is an aperiodic nonsingular Borel automorphism, r:Z->(0,infinity) is finite Borel with r>=delta>0, and X\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\} has the suspension flow and the restricted product measure class of nu times Lebesgue. The pair sigma\_i is strict jointly Borel on an invariant conull suspension and satisfies sigma\_2 sigma\_1\textasciicircum{}(-1) in K at every time and source there. E is an invariant conull Borel subset of the suspension.\end{standing}
+\begin{lemma}[An invariant conull suspension set induces an invariant conull base set despite the section being ambient-null]\label{oa:invariant-conull-suspension-restricts-to-conull-section-base}
+We can now pass to the section. Put \(Z_0=\{z:(z,0)\in E\}\). This is Borel. Invariance gives \((z,u)\in E\) exactly when \(z\in Z_0\), and \(z\in Z_0\) exactly when \(Sz\in Z_0\). The complement's zero product measure in (F5), together with \(r(z)>0\), makes \(\nu(Z\setminus Z_0)=0\). Restrict to this base. The strict pair is now defined at every section point and every point above it.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L37.\allowbreak{}md:\allowbreak{}102-\allowbreak{}102}
+\unituses{\ref{oa:abstract-sigma-finite-tonelli-fubini}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z).\end{standing}
+\begin{theorem}[The suspension chart induces a product measure class with a probability on the whole base]\label{oa:suspension-chart-transports-the-measure-class-to-a-product}
+Pull back the probability \(v|_{\Gamma_1}\) by \(\Psi\), obtaining a probability \(\lambda\) on \(D_r\), and let \(\nu\) be its marginal on \(Z\). On the domain where no roof is crossed, \(F_t^{\,r}\) is exactly the partial translation \(T_t\) in (PT1). Nonsingularity of the original \(F_t\) therefore supplies the partial-translation property for \(\lambda\). Applying (PT2) gives
+\begin{equation*}
+[\lambda]=[\nu(dz)\,du|_{D_r}],
+ \qquad
+ [\Psi_*(\nu(dz)\,du|_{D_r})]=[v|_{\Gamma_1}].
+\tag{PT6}
+\end{equation*}
+The product restriction is sigma finite: its parts \(0\leq u\leq n\) have measure at most \(n\). Thus unbounded roofs cause no difficulty, and every \(F_t^{\,r}\) is nonsingular for this product class.
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}270-\allowbreak{}277}
+\unituses{\ref{oa:partial-interval-translation-product-class}, \ref{oa:exact-half-open-suspension-chart-and-inverse}, \ref{oa:signed-roof-formulas-give-exact-all-time-flow}, \ref{oa:sigma-finite-product-measure-construction}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The product class and probability nu of22 are fixed.\end{standing}
+\begin{lemma}[A single fixed flow time proves nonsingularity of the first-return map]\label{oa:fixed-time-top-strip-proves-return-nonsingularity}
+We also obtain nonsingularity of the return map without using a variable-time map on an ambient measure. Fix \(h=\delta/2\). For a Borel set \(A\subseteq Z\), the fixed-time map \(F_h^{\,r}\) carries the top strip onto the bottom strip:
+\begin{equation*}
+\begin{aligned}
+ U_A&=\{(z,u):z\in A,\ r(z)-h\leq u<r(z)\},\\
+ V_{SA}&=\{(z,v):z\in SA,\ 0\leq v<h\},\\
+ F_h^{\,r}(z,u)&=(Sz,u+h-r(z)),\qquad
+ F_h^{\,r}(U_A)=V_{SA}.
+ \end{aligned}
+\tag{PT7}
+\end{equation*}
+There is exactly one crossing, since \(r(z)\geq\delta>h\) both before and after the return. The inverse uses \(S^{-1}\) and \(u=r(S^{-1}z)+v-h\), so this is equality of Borel sets, including their half-open edges. Their product measures are \(h\nu(A)\) and \(h\nu(SA)\). Nonsingularity of this one fixed-time flow map yields
+\begin{equation*}
+\nu(A)=0\quad\Longleftrightarrow\quad\nu(SA)=0.
+\tag{PT8}
+\end{equation*}
+Replacing \(A\) by \(S^{-1}A\) gives the usual inverse-image formulation as well. Hence \(S\) is nonsingular for \(\nu\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}279-\allowbreak{}294}
+\unituses{\ref{oa:borel-first-return-automorphism-and-positive-roof}, \ref{oa:signed-roof-formulas-give-exact-all-time-flow}, \ref{oa:suspension-chart-transports-the-measure-class-to-a-product}, \ref{oa:abstract-sigma-finite-tonelli-fubini}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). nu is the transverse probability from22.\end{standing}
+\begin{lemma}[The return automorphism is ergodic for its transverse probability class]\label{oa:return-map-ergodicity-in-exact-and-completed-classes}
+If a Borel set \(A\subseteq Z\) is \(S\)-invariant, the part of \(D_r\) above \(A\) is flow invariant. Its product measure is zero exactly when \(\nu(A)=0\), because every roof is positive; the same statement applies to its complement. Flow ergodicity therefore implies that \(S\) is ergodic. For an \(S\)-invariant set modulo null sets, remove the \(S\)-saturation of its invariance failure set. This is a countable union of null sets by nonsingularity, and outside it the set is exactly invariant. Thus the equivalent measured formulation of ergodicity holds as well.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}296-\allowbreak{}296}
+\unituses{\ref{oa:exact-half-open-suspension-chart-and-inverse}, \ref{oa:signed-roof-formulas-give-exact-all-time-flow}, \ref{oa:suspension-chart-transports-the-measure-class-to-a-product}, \ref{oa:fixed-time-top-strip-proves-return-nonsingularity}, \ref{oa:abstract-sigma-finite-tonelli-fubini}}\end{unitnotes}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). nu and the ergodic nonsingular base class have been constructed.\end{standing}
+\begin{theorem}[The return base is aperiodic on an invariant conull set, and the retained flow is free]\label{oa:aperiodic-return-base-and-free-retained-flow}
+We can now make \(S\) aperiodic on an invariant conull Borel set. The sets of points of exact finite period \(n\) are Borel and invariant. If their union had positive measure, one of them would be conull by ergodicity. On that set, choose in each finite orbit the point with smallest value of a fixed injective Borel real code. This is a Borel orbit-constant map: its finitely many comparisons are Borel and its minimum is unique. The zero-or-one probability argument then concentrates \(\nu\) on a single finite \(S\)-orbit. The whole tube above that finite orbit is one flow orbit, by (S29)--(S30). The product-class identification would concentrate \(v\), and hence the original measure, on that flow orbit, a contradiction.
+
+Remove the periodic points from \(Z\) and their corresponding tube from \(\Gamma_1\). These are invariant Borel null sets in their respective spaces. Keep the same notation for the restrictions. Now
+\begin{equation*}
+S^nz\ne z\quad(z\in Z,\ n\in\mathbb Z\setminus\{0\}).
+\tag{S31}
+\end{equation*}
+The retained flow is free as well. If a point \(F_uz\) has period \(t>0\), then \(F_tz=z\). Thus \(t\) is a positive hit time at \(z\), and (S29) gives \(S^kz=z\) for its positive hit index \(k\), contradicting (S31).
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}298-\allowbreak{}305}
+\unituses{\ref{oa:zero-one-probability-on-standard-borel-space-is-a-point-mass}, \ref{oa:borel-first-return-automorphism-and-positive-roof}, \ref{oa:suspension-chart-transports-the-measure-class-to-a-product}, \ref{oa:return-map-ergodicity-in-exact-and-completed-classes}, \ref{oa:polish-standard-borel-cardinality-classification}, \ref{oa:abstract-sigma-finite-tonelli-fubini}}\end{unitnotes}
+
+\section{Suspension subdivision examples}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow.\end{standing}
+\begin{lemma}[Irrational circle rotation is probability preserving and ergodic]\label{oa:irrational-circle-rotation-fourier-ergodicity}
+Write \(\mathbb T=\mathbb R/\mathbb Z\), let \(m\) be normalized Lebesgue measure, and fix an irrational \(\alpha\in(0,1)\). The complete circle Fourier proof, with period one, gives translation invariance of \(m\) and completeness of \(e_n(x)=e^{2\pi inx}\) in \(L^2(\mathbb T,m)\). The only further analytic inputs are the parameter integration and Tonelli argument and the half-open suspension coordinates in the fundamental-domain construction.
+
+\par\noindent\textbf{The common properly ergodic flow}\par 
+\end{lemma}
+\begin{proof}
+Put \(Ax=x+\alpha\) on \(\mathbb T\). It preserves \(m\), is invertible and has no periodic point. It is ergodic. Indeed, if \(f\in L^2(m)\) satisfies \(f\circ A=f\), translation invariance gives
+\begin{equation*}
+\widehat{f\circ A}(n)=e^{2\pi in\alpha}\widehat f(n).
+\tag{NU1}
+\end{equation*}
+For \(n\ne0\), irrationality makes the displayed phase different from one, so all nonconstant Fourier coefficients vanish. Completeness makes \(f\) constant. Applying this to invariant-set indicators proves ergodicity, including invariance modulo null sets.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}463-\allowbreak{}472}
+\unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CC\#\allowbreak{}1}}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow. zeta is a root of unity and h is a nonzero bounded measurable eigenfunction.\end{standing}
+\begin{lemma}[Irrational rotation has only the trivial finite-order bounded eigenvalue]\label{oa:finite-order-eigenvalues-of-irrational-rotation}
+We will also need the following exact distinction. If \(\zeta\) is a root of unity and a nonzero bounded measurable \(f\) satisfies \(f\circ A=\zeta f\) almost everywhere, then \(\zeta=1\) and \(f\) is constant almost everywhere. Such an \(f\) belongs to \(L^2(m)\) and has a nonzero Fourier coefficient. Equation (NU1) gives \(\zeta=e^{2\pi in\alpha}\) for its index \(n\). If \(\zeta^k=1\) for some positive integer \(k\), then \(kn\alpha\in\mathbb Z\), forcing \(n=0\). Ergodicity supplies the final assertion.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}474-\allowbreak{}474}
+\unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CC\#\allowbreak{}1}}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow.\end{standing}
+\begin{example}[The irrational-rotation unit-roof formula defines a free properly ergodic probability flow]\label{oa:common-properly-ergodic-probability-unit-roof-flow}
+On the standard Borel probability space
+\[
+ X=\mathbb T\times[0,1),\qquad \mu=m(dx)\,dv,
+\]
+define, for every real \(t\),
+\begin{equation*}
+n=\lfloor v+t\rfloor,\qquad
+ F_t(x,v)=(A^n x,\,v+t-n).
+\tag{NU2}
+\end{equation*}
+\end{example}
+\begin{proof}
+The floor function makes this jointly Borel. Its half-open convention applies at negative times and at every seam. The identity
+\[
+ \lfloor v+t+s\rfloor
+ =\lfloor v+t\rfloor+
+   \lfloor v+t-\lfloor v+t\rfloor+s\rfloor
+\]
+proves the action law and the inverse \(F_{-t}\). Each \(F_t\) preserves \(\mu\): partition \([0,1)\) according to the integer \(\lfloor v+t\rfloor\), apply translation in the vertical coordinate and the measure-preserving map \(A^n\) in the circle coordinate, and note that the resulting vertical intervals partition \([0,1)\). This proves the integral identity for nonnegative Borel functions, hence for the whole measure.
+
+The flow is ergodic in the exact Borel sense used in the theorem. If a Borel indicator \(g\) is invariant under every \(F_t\), then \(F_{-v}(x,v)=(x,0)\) gives \(g(x,v)=g(x,0)\). Invariance under \(F_1\) makes the Borel function \(x\mapsto g(x,0)\) invariant under \(A\), so it is constant almost everywhere. Integration in \(v\) proves that the original invariant set is null or conull. The passage from invariant measurable classes to invariant Borel representatives is also supplied by the orbit-averaging argument (S36).
+
+Every orbit is the Borel null set
+\begin{equation*}
+\bigcup_{n\in\mathbb Z}\{A^n x\}\times[0,1).
+\tag{NU3}
+\end{equation*}
+Each singleton in the circle has measure zero, and the union is countable. Thus the flow is properly ergodic. It is free at every point: if (NU2) equals \((x,v)\), then \(A^n x=x\) forces \(n=0\), and the vertical equality forces \(t=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}476-\allowbreak{}501}
+\unituses{\ref{oa:irrational-circle-rotation-fourier-ergodicity}, \ref{oa:abstract-sigma-finite-tonelli-fubini}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}3}}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow. q is a positive integer.\end{standing}
+\begin{example}[Every finite roof subdivision has an explicit aperiodic ergodic probability return automorphism]\label{oa:subdivided-return-base-all-integer-powers}
+For each integer \(q\geq1\), set
+\[
+ Z_q=\mathbb T\times\{0,\ldots,q-1\},\qquad
+ \nu_q=m\otimes\frac1q\sum_{j=0}^{q-1}\delta_j,
+ \qquad r_q=\frac1q,
+\]
+and define
+\begin{equation*}
+B_q(x,j)=
+ \begin{cases}
+ (x,j+1),&0\leq j<q-1,\\
+ (Ax,0),&j=q-1.
+ \end{cases}
+\tag{NU4}
+\end{equation*}
+\end{example}
+\begin{proof}
+Its inverse sends \((x,j)\) to \((x,j-1)\) for \(j>0\), and \((x,0)\) to \((A^{-1}x,q-1)\). Hence it is an invertible Borel probability-preserving transformation. For every integer \(k\), write the Euclidean division
+\begin{equation*}
+j+k=qm+\ell,\qquad 0\leq\ell<q.
+ \quad\text{Then}\quad
+ B_q^k(x,j)=(A^m x,\ell).
+\tag{NU5}
+\end{equation*}
+For positive and negative powers this follows by iterating (NU4) and its displayed inverse; crossing the last or first level changes the circle coordinate by \(A\) or \(A^{-1}\), respectively.
+
+The transformation \(B_q\) is aperiodic: a fixed point of \(B_q^k\) would require \(q\mid k\) and \(A^{k/q}x=x\), hence \(k=0\). It is ergodic as well. Invariance of a measurable function under \(B_q\) identifies its \(q\) level functions almost everywhere and makes their common value \(A\)-invariant. The finite collection of exceptional sets causes no difficulty, and the preceding Fourier proof makes the common value constant. In particular this argument applies to indicators.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}505-\allowbreak{}529}
+\unituses{\ref{oa:irrational-circle-rotation-fourier-ergodicity}}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow. q, Z\_q, nu\_q and r\_q are those of44.\end{standing}
+\begin{lemma}[The subdivision chart preserves the explicitly normalized suspension probability]\label{oa:subdivision-chart-exact-probability-normalization}
+Let \(G^{(q)}\) be the suspension over \(B_q\) with constant roof \(1/q\). Normalize its finite product measure to a probability:
+\begin{equation*}
+D_q=Z_q\times[0,1/q),\qquad
+ d\eta_q=q\,d\nu_q\,du.
+\tag{NU6}
+\end{equation*}
+The factor \(q\) is necessary because \(\nu_q\,du\) has total mass \(1/q\). Define
+\begin{equation*}
+\Xi_q((x,j),u)=(x,\,u+j/q),
+ \qquad
+ \Xi_q^{-1}(x,v)=((x,\lfloor qv\rfloor),\,v-\lfloor qv\rfloor/q).
+\tag{NU7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+These are inverse Borel maps, including the subdivision boundaries. They preserve the specified probabilities: for every nonnegative Borel \(H\),
+\begin{equation*}
+\int_{D_q}H(\Xi_q(z,u))\,d\eta_q
+ =\sum_{j=0}^{q-1}\int_{\mathbb T}\int_0^{1/q}
+       H(x,u+j/q)\,du\,dm(x)
+ =\int_X H\,d\mu.
+\tag{NU8}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}531-\allowbreak{}550}
+\unituses{\ref{oa:subdivided-return-base-all-integer-powers}, \ref{oa:abstract-sigma-finite-tonelli-fubini}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}3}}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow. q is a positive integer and the exact probability charts of45 are used.\end{standing}
+\begin{theorem}[Every subdivision suspension is exactly conjugate to the same real flow]\label{oa:subdivision-suspensions-conjugate-at-the-same-real-time}
+The conjugacy preserves every real time. To verify this without omitting negative times, put \(k=\lfloor q(u+t)\rfloor\), \(u'=u+t-k/q\in[0,1/q)\), and divide \(j+k=qm+\ell\) as in (NU5). The suspension rule gives
+\[
+ G_t^{(q)}((x,j),u)=((A^m x,\ell),u'),\qquad
+ u+j/q+t=m+\ell/q+u'.
+\]
+Since \(0\leq\ell/q+u'<1\), the integer in (NU2) is precisely \(m\). Therefore
+\begin{equation*}
+\Xi_q G_t^{(q)}=F_t\Xi_q
+ \qquad(t\in\mathbb R)
+\tag{NU9}
+\end{equation*}
+holds at every point. In the common flow, the corresponding section is
+\(\Sigma_q=\bigcup_{j=0}^{q-1}\mathbb T\times\{j/q\}\).
+Every first positive return has time \(1/q\), and its return map is exactly (NU4). The base measure \(\nu_q\) is specified by (NU6)--(NU8); it is not a restriction of the ambient measure to the null set \(\Sigma_q\).
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}553-\allowbreak{}566}
+\unituses{\ref{oa:common-properly-ergodic-probability-unit-roof-flow}, \ref{oa:subdivided-return-base-all-integer-powers}, \ref{oa:subdivision-chart-exact-probability-normalization}}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow.\end{standing}
+\begin{remark}[The half-roof figure illustrates the exact two-level subdivision]\label{oa:half-roof-subdivision-figure-caption}
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: nonunique-return-bases.svg)}}
+\caption{A unit roof and its two half-roof return levels describe the same flow}
+\end{figure}
+
+For \(q=2\), the lower half is \((x,0,u)\) and the upper half is \((x,1,u)\), both with \(0\leq u<1/2\). The middle return changes only the level. The top return changes \(x\) to \(Ax\) and returns to level zero. The horizontal identification is (NU7); the two heights in the picture are the exact return heights, while the width is a schematic circle coordinate. The proof is (NU5)--(NU9).
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}568-\allowbreak{}570}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow. q is a positive integer; eigenfunctions are nonzero bounded measurable classes and eigenvalues have finite order.\end{standing}
+\begin{theorem}[The finite-order bounded eigenvalues of the q-level return base are exactly the qth roots of unity]\label{oa:finite-order-eigenvalues-of-subdivided-return-bases}
+A finite-order measurable eigenvalue means a root of unity \(\zeta\) for which a nonzero bounded measurable \(h\) satisfies \(h\circ B_q=\zeta h\) almost everywhere. Write \(h_j(x)=h(x,j)\). The successive levels and the last return in (NU4) give
+\begin{equation*}
+h_j=\zeta^j h_0,\qquad h_0\circ A=\zeta^q h_0.
+\tag{NU10}
+\end{equation*}
+Here \(h_0\ne0\), since otherwise all the level functions vanish. The finite-order eigenvalue calculation following (NU1) forces \(\zeta^q=1\). Conversely, whenever \(\zeta^q=1\), the bounded function \(h(x,j)=\zeta^j\) satisfies the eigenvalue equation, including at the top return. Thus the set is exactly
+\begin{equation*}
+E_{\mathrm{fin}}(B_q)=\{\zeta\in\mathbb C:\zeta^q=1\}.
+\tag{NU11}
+\end{equation*}
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}574-\allowbreak{}582}
+\unituses{\ref{oa:finite-order-eigenvalues-of-irrational-rotation}, \ref{oa:subdivided-return-base-all-integer-powers}}\end{unitnotes}
+\begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow. p and q are distinct positive integers.\end{standing}
+\begin{theorem}[The common flow admits return bases that are pairwise nonconjugate by measure-class Borel maps]\label{oa:one-flow-has-pairwise-nonconjugate-subdivision-bases}
+These sets have different cardinalities for different \(q\). A measure-class-preserving conjugacy would preserve them: composition carries a bounded eigenfunction to a bounded eigenfunction with the same eigenvalue, and nonsingularity in both directions preserves its nonzero almost-everywhere class. Applying the inverse conjugacy gives equality of the two sets, a contradiction. This argument does not assume that such a conjugacy would preserve the particular probability measures.
+
+Consequently the \(B_q\) are pairwise nonconjugate in the nonsingular category, while (NU7)--(NU9) identify all their suspensions with the single properly ergodic flow \(F\). In particular \(B_1=A\) has no eigenvalue \(-1\), whereas \(h(x,j)=(-1)^j\) is a \(-1\) eigenfunction for \(B_2\). The suspension theorem therefore gives no uniqueness of its return base. \(\square\)
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}584-\allowbreak{}586}
+\unituses{\ref{oa:subdivision-suspensions-conjugate-at-the-same-real-time}, \ref{oa:finite-order-eigenvalues-of-subdivided-return-bases}}\end{unitnotes}

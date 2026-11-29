@@ -1,0 +1,486 @@
+% OA OA.4.06: Connes cocycles, Radon-Nikodym theorems, change of weight. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Connes cocycles, Radon-Nikodym theorems, change of weight}
+\chaptermark{Connes cocycles}
+\label{oa:OA.4.06}
+\begin{chapterintro}
+The reviewed portion develops analytic generator graphs; closed halfstrip and full finite domain; domination and cocycle endpoints; domination and cocycle examples; relative generator finite pairings. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+\end{chapterintro}
+
+\section{Analytic generator graphs}
+\begin{standing}M is an arbitrary von Neumann algebra; alpha is a real one-parameter group of complex-linear isometries, with each real orbit pointwise sigma-weakly continuous. Every alpha\_t is onto with inverse alpha\_-t. No multiplicativity is assumed. Analytic values are endpoints of bounded sigma-weakly continuous maps on the entire closed strip, holomorphic inside.\end{standing}
+\begin{unit}[Finite-functionals specialization and ordered matrix endpoints]\label{oa:analytic-generator-section-8}
+\par\noindent\textbf{Finite functionals and a noncommuting endpoint}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}343-\allowbreak{}343}\end{unitnotes}
+
+\section{Closed halfstrip and full finite domain}
+\begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
+\begin{unit}[Sharp scalar scale and noncommuting endpoint computations]\label{oa:halfstrip-section-6}
+\par\noindent\textbf{Sharp scale and a noncommuting endpoint}\par 
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}309-\allowbreak{}309}\end{unitnotes}
+
+\section{Domination and cocycle endpoints}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem.\end{standing}
+\begin{lemma}[The numerator-first balanced weight realizes the cocycle in its12 matrix corner]\label{oa:numerator-first-balanced-weight-fixes-the-cocycle-corner}
+
+\end{lemma}
+\begin{proof}
+Apply GC-03/04/08 with the numerator first. On \(N=M_2(M)\) take
+
+\begin{equation*}
+\Omega(X)=\psi(X_{11})+\varphi(X_{22}),\qquad
+ A=C^{-1/2}E_{12},\qquad \alpha=\sigma^\Omega.
+\tag{HS.26}
+\end{equation*}
+
+This is faithful normal semifinite; its diagonal modular restrictions and matrix-unit covariance give
+
+\begin{equation*}
+\alpha_t(A)=C^{-1/2}u_tE_{12},\qquad
+ AA^*=C^{-1}E_{11}\in N_\Omega.
+\tag{HS.27}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}268-\allowbreak{}282}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}3}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}7}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem.\end{standing}
+\begin{lemma}[The12 matrix unit converts weight domination to a conjugation contraction]\label{oa:balanced-matrix-conjugation-tests-exact-weight-domination}
+For any positive matrix \(X\), direct multiplication gives
+
+\begin{equation*}
+A X A^*=C^{-1}X_{22}E_{11},\qquad
+ \Omega(AXA^*)=C^{-1}\psi(X_{22}).
+\tag{HS.28}
+\end{equation*}
+
+If condition 1 holds, this is at most \(\varphi(X_{22})\leq\Omega(X)\). HS-02/03 produce a closed half-strip extension of \(\alpha_t(A)\), with endpoint norm at most one. Its \(12\) matrix entry is \(C^{-1/2}u_z\); other entries vanish by scalar boundary uniqueness. Thus condition 2 follows.
+
+Conversely, the stipulated \(u_z\) extends \(\alpha_t(A)\), with endpoint norm at most one. HS-03 gives \(\Omega(AXA^*)\leq\Omega(X)\) on all \(N_+\). Put \(X=xE_{22}\). Formula (HS.28) yields condition 1 for every positive \(x\), including infinite values. The order of the matrix indices in (HS.28) is essential: \(E_{12}XE_{21}=X_{22}E_{11}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}284-\allowbreak{}294}
+\unituses{\ref{oa:numerator-first-balanced-weight-fixes-the-cocycle-corner}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem. psi<=C phi holds on every positive element.\end{standing}
+\begin{lemma}[Domination constructs the bounded normalized cocycle half-strip]\label{oa:weight-domination-produces-the-bounded-cocycle-halfstrip}
+If condition 1 holds, this is at most \(\varphi(X_{22})\leq\Omega(X)\). HS-02/03 produce a closed half-strip extension of \(\alpha_t(A)\), with endpoint norm at most one. Its \(12\) matrix entry is \(C^{-1/2}u_z\); other entries vanish by scalar boundary uniqueness. Thus condition 2 follows.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}292-\allowbreak{}292}
+\unituses{\ref{oa:numerator-first-balanced-weight-fixes-the-cocycle-corner}, \ref{oa:balanced-matrix-conjugation-tests-exact-weight-domination}, \ref{oa:dominated-conjugation-has-a-contractive-lower-endpoint}, \ref{oa:closed-strip-uniqueness-and-maximum-navigation}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem. u has the stipulated bounded lower half-strip extension and ||u\_\allowbreak{}-\allowbreak{}i/\allowbreak{}2||<=sqrt(C).\allowbreak{}\end{standing}
+\begin{lemma}[The bounded cocycle endpoint implies weight domination on the entire positive cone]\label{oa:bounded-cocycle-endpoint-implies-domination-on-all-positives}
+Conversely, the stipulated \(u_z\) extends \(\alpha_t(A)\), with endpoint norm at most one. HS-03 gives \(\Omega(AXA^*)\leq\Omega(X)\) on all \(N_+\). Put \(X=xE_{22}\). Formula (HS.28) yields condition 1 for every positive \(x\), including infinite values. The order of the matrix indices in (HS.28) is essential: \(E_{12}XE_{21}=X_{22}E_{11}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}294-\allowbreak{}294}
+\unituses{\ref{oa:numerator-first-balanced-weight-fixes-the-cocycle-corner}, \ref{oa:endpoint-norm-controls-conjugation-on-all-positive-elements}, \ref{oa:balanced-matrix-conjugation-tests-exact-weight-domination}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem. v=u\_-i/2 is the bounded endpoint supplied by the equivalent conditions.\end{standing}
+\begin{lemma}[The cocycle endpoint gives the exact weight identity on the numerator finite ideal]\label{oa:cocycle-endpoint-identifies-the-numerator-finite-domain}
+and has the exact finite-domain identity
+
+\begin{equation*}
+u_{-i/2}^*x u_{-i/2}\in\mathfrak m_\varphi,\qquad
+ \psi(x)=\varphi(u_{-i/2}^*x u_{-i/2})
+ \quad(x\in\mathfrak m_\psi).
+\tag{HS.25}
+\end{equation*}
+
+The domination statement includes infinite positive values. The complex linear endpoint identity has the stated \(\psi\)-finite domain.
+\end{lemma}
+\begin{proof}
+For the endpoint formula, if \(x\in\mathfrak m_\psi\), then \(X=xE_{11}\in\mathfrak m_\Omega\). Apply HS-04 with \(A\), whose endpoint is \(B=C^{-1/2}u_{-i/2}E_{12}\). It gives
+
+\begin{equation*}
+C^{-1}\psi(x)
+ =\Omega(AA^*X)=\Omega(B^*XB)
+ =C^{-1}\varphi(u_{-i/2}^*xu_{-i/2}).
+\tag{HS.29}
+\end{equation*}
+
+HS-04 supplies finiteness of the final linear value. Cancel the positive finite scalar \(C^{-1}\) to obtain (HS.25).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}257-\allowbreak{}266}
+\unituses{\ref{oa:numerator-first-balanced-weight-fixes-the-cocycle-corner}, \ref{oa:centralizer-endpoint-identity-on-the-exact-finite-linear-domain}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem. The cocycle strip of32 or33 is given.\end{standing}
+\begin{lemma}[The cocycle strip satisfies the scale C\textasciicircum{}y and is unique]\label{oa:cocycle-halfstrip-has-the-sharp-interpolation-scale}
+The extension is unique, satisfies
+
+\begin{equation*}
+\|u_{t-iy}\|\leq C^y\quad(0\leq y\leq1/2),
+\tag{HS.24}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Finally apply the weighted strip estimate HS-01 to \(\alpha_z(A)\). The real-edge norm is \(C^{-1/2}\), and the lower-edge norm is at most one. Multiplying its norm bound by \(\sqrt C\) gives \(C^y\). Boundary uniqueness proves uniqueness of \(u_z\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}250-\allowbreak{}255}
+\unituses{\ref{oa:weighted-three-lines-bound-for-a-closed-operator-strip}, \ref{oa:closed-strip-uniqueness-and-maximum-navigation}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem.\end{standing}
+\begin{theorem}[Weight domination is equivalent to the bounded normalized cocycle endpoint]\label{oa:weight-domination-is-a-bounded-normalized-cocycle-endpoint}
+Let \(\varphi,\psi\) be faithful normal semifinite weights on an arbitrary von Neumann algebra \(M\), and fix \(C>0\). The following are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\psi(x)\leq C\varphi(x)\) for every \(x\in M_+\).
+\item
+  The normalized cocycle \(u_t=[D\psi:D\varphi]_t\) has a bounded sigma-weakly continuous \(M\)-valued extension to \(-1/2\leq\operatorname{Im}z\leq0\), holomorphic inside, with \(\|u_{-i/2}\|\leq\sqrt C\).
+\end{enumerate}
+
+The extension is unique, satisfies
+
+\begin{equation*}
+\|u_{t-iy}\|\leq C^y\quad(0\leq y\leq1/2),
+\tag{HS.24}
+\end{equation*}
+
+and has the exact finite-domain identity
+
+\begin{equation*}
+u_{-i/2}^*x u_{-i/2}\in\mathfrak m_\varphi,\qquad
+ \psi(x)=\varphi(u_{-i/2}^*x u_{-i/2})
+ \quad(x\in\mathfrak m_\psi).
+\tag{HS.25}
+\end{equation*}
+
+The domination statement includes infinite positive values. The complex linear endpoint identity has the stated \(\psi\)-finite domain.
+\end{theorem}
+\begin{proof}
+Apply GC-03/04/08 with the numerator first. On \(N=M_2(M)\) take
+
+\begin{equation*}
+\Omega(X)=\psi(X_{11})+\varphi(X_{22}),\qquad
+ A=C^{-1/2}E_{12},\qquad \alpha=\sigma^\Omega.
+\tag{HS.26}
+\end{equation*}
+
+This is faithful normal semifinite; its diagonal modular restrictions and matrix-unit covariance give
+
+\begin{equation*}
+\alpha_t(A)=C^{-1/2}u_tE_{12},\qquad
+ AA^*=C^{-1}E_{11}\in N_\Omega.
+\tag{HS.27}
+\end{equation*}
+
+For any positive matrix \(X\), direct multiplication gives
+
+\begin{equation*}
+A X A^*=C^{-1}X_{22}E_{11},\qquad
+ \Omega(AXA^*)=C^{-1}\psi(X_{22}).
+\tag{HS.28}
+\end{equation*}
+
+If condition 1 holds, this is at most \(\varphi(X_{22})\leq\Omega(X)\). HS-02/03 produce a closed half-strip extension of \(\alpha_t(A)\), with endpoint norm at most one. Its \(12\) matrix entry is \(C^{-1/2}u_z\); other entries vanish by scalar boundary uniqueness. Thus condition 2 follows.
+
+Conversely, the stipulated \(u_z\) extends \(\alpha_t(A)\), with endpoint norm at most one. HS-03 gives \(\Omega(AXA^*)\leq\Omega(X)\) on all \(N_+\). Put \(X=xE_{22}\). Formula (HS.28) yields condition 1 for every positive \(x\), including infinite values. The order of the matrix indices in (HS.28) is essential: \(E_{12}XE_{21}=X_{22}E_{11}\).
+
+For the endpoint formula, if \(x\in\mathfrak m_\psi\), then \(X=xE_{11}\in\mathfrak m_\Omega\). Apply HS-04 with \(A\), whose endpoint is \(B=C^{-1/2}u_{-i/2}E_{12}\). It gives
+
+\begin{equation*}
+C^{-1}\psi(x)
+ =\Omega(AA^*X)=\Omega(B^*XB)
+ =C^{-1}\varphi(u_{-i/2}^*xu_{-i/2}).
+\tag{HS.29}
+\end{equation*}
+
+HS-04 supplies finiteness of the final linear value. Cancel the positive finite scalar \(C^{-1}\) to obtain (HS.25).
+
+Finally apply the weighted strip estimate HS-01 to \(\alpha_z(A)\). The real-edge norm is \(C^{-1/2}\), and the lower-edge norm is at most one. Multiplying its norm bound by \(\sqrt C\) gives \(C^y\). Boundary uniqueness proves uniqueness of \(u_z\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}245-\allowbreak{}266}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); VIII.3 Theorem3.17 and Lemma3.18(i)–(iii)}
+\unituses{\ref{oa:weight-domination-produces-the-bounded-cocycle-halfstrip}, \ref{oa:bounded-cocycle-endpoint-implies-domination-on-all-positives}, \ref{oa:cocycle-endpoint-identifies-the-numerator-finite-domain}, \ref{oa:cocycle-halfstrip-has-the-sharp-interpolation-scale}}\end{unitnotes}
+
+\section{Domination and cocycle examples}
+\begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem. M is nonzero and psi=C phi.\end{standing}
+\begin{example}[Scalar rescaling attains the full interpolation scale]\label{oa:scalar-weight-rescaling-attains-every-cocycle-strip-bound}
+If \(\psi=C\varphi\), the normalized cocycle is \(u_t=C^{it}1\), by PT-04/11. Its continuation is
+
+\begin{equation*}
+u_{t-iy}=C^y C^{it}1,\qquad u_{-i/2}=\sqrt C\,1.
+\tag{HS.30}
+\end{equation*}
+
+Thus (HS.24) is sharp, including \(0<C<1\). The real orbit consists of unitaries, even when its imaginary-time norm is less than one.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}311-\allowbreak{}318}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}invariant-\allowbreak{}weight-\allowbreak{}densities\#\allowbreak{}4}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}invariant-\allowbreak{}weight-\allowbreak{}densities\#\allowbreak{}11}}\end{unitnotes}
+\begin{standing}M=M2(C), phi(x)=Tr(hx), psi(x)=Tr(kx), h=diag(1,4), and k=[[5,-3],[-3,5]].\end{standing}
+\begin{example}[The noncommuting matrix densities give the endpoint k\textasciicircum{}(1/2)h\textasciicircum{}(-1/2)]\label{oa:noncommuting-two-by-two-densities-have-an-ordered-endpoint}
+On \(M_2(\mathbb C)\), set
+
+\begin{equation*}
+h=\begin{pmatrix}1&0\\0&4\end{pmatrix},\qquad
+ k=\begin{pmatrix}5&-3\\-3&5\end{pmatrix},\qquad
+ \varphi(x)=\operatorname{Tr}(hx),\quad
+ \psi(x)=\operatorname{Tr}(kx).
+\tag{HS.31}
+\end{equation*}
+\end{example}
+\begin{proof}
+These are faithful finite normal weights. GC-09, with numerator and denominator interchanged, gives
+
+\begin{equation*}
+u_t=k^{it}h^{-it},\qquad
+ v=u_{-i/2}=k^{1/2}h^{-1/2}
+ =\frac{\sqrt2}{2}
+     \begin{pmatrix}3&-1/2\\ -1&3/2\end{pmatrix}.
+\tag{HS.32}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}320-\allowbreak{}338}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}8}, \ref{oa:spectral-powers-and-ranges-container}}\end{unitnotes}
+\begin{standing}The matrix densities and endpoint v of37 are fixed.\end{standing}
+\begin{example}[The two-by-two example has exact domination constant (25+3sqrt(41))/8]\label{oa:noncommuting-density-domination-constant-is-computed-exactly}
+The least domination constant is
+
+\begin{equation*}
+C_*=\|v\|^2
+ =\left\|\begin{pmatrix}5&-3/2\\ -3/2&5/4\end{pmatrix}\right\|
+ =\frac{25+3\sqrt{41}}8.
+\tag{HS.33}
+\end{equation*}
+\end{example}
+\begin{proof}
+Indeed \(\psi\leq C\varphi\) on positives is equivalent to \(k\leq Ch\): rank-one positives test the operator order, and finite trace cyclicity proves the converse. Congruence by \(h^{-1/2}\) gives \(v^*v\leq C1\). Its two eigenvalues are \((25\pm3\sqrt{41})/8\), verifying the exact maximum in (HS.33).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}340-\allowbreak{}349}
+\unituses{\ref{oa:noncommuting-two-by-two-densities-have-an-ordered-endpoint}}\end{unitnotes}
+\begin{standing}The matrix densities and endpoint v of37 are fixed.\end{standing}
+\begin{example}[The ordered endpoint recovers the numerator by an exact matrix identity]\label{oa:ordered-matrix-endpoint-recovers-the-numerator-weight}
+The correct endpoint recovers the numerator:
+
+\begin{equation*}
+\varphi(v^*xv)=\operatorname{Tr}(v h v^*x)
+ =\operatorname{Tr}(kx)=\psi(x).
+\tag{HS.34}
+\end{equation*}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}351-\allowbreak{}357}
+\unituses{\ref{oa:noncommuting-two-by-two-densities-have-an-ordered-endpoint}}\end{unitnotes}
+\begin{standing}The matrix densities and endpoint v of37 are fixed.\end{standing}
+\begin{example}[Reversing the endpoint factors changes the resulting weight by an explicit matrix test]\label{oa:reversing-the-matrix-endpoint-changes-its-induced-weight}
+The reversed product \(w=h^{-1/2}k^{1/2}=v^*\) gives instead
+
+\begin{equation*}
+w h w^*=
+ \begin{pmatrix}13/2&-15/4\\ -15/4&37/8\end{pmatrix}.
+\tag{HS.35}
+\end{equation*}
+
+At \(x=E_{11}\), the wrong endpoint gives \(13/2\) instead of \(5\). This checks the factor order in (HS.25) without relying on a commuting model.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}359-\allowbreak{}367}
+\unituses{\ref{oa:noncommuting-two-by-two-densities-have-an-ordered-endpoint}}\end{unitnotes}
+\begin{standing}The product weights in41 are fixed; no upper bound on the positive family r\_i is assumed.\end{standing}
+\begin{example}[Arbitrary positive block scales preserve the sharp constant and bounded cocycle endpoint]\label{oa:unbounded-block-scales-preserve-the-exact-domination-endpoint}
+using (HS.31) and an arbitrary nonempty index set \(I\). Show that the exact domination constant and the endpoint remain \(C_*\) and the bounded family \(v_i=v\).
+\end{example}
+\begin{proof}
+\textbf{Solution.} All sums are suprema of finite subsums. Both weights are faithful and normal. Finite-coordinate positive elements have finite weight; finite-coordinate projections increase strongly to one, proving semifiniteness. Summing the block inequalities gives \(\psi\leq C_*\varphi\) on every positive, including infinite sums. A rank-one test in one block forces \(C\geq C_*\). In each block the scalar \(r_i^{it}\) cancels between numerator and denominator, leaving the same unitary cocycle and \(v\). The continuation is a bounded constant block family. The full density operators can still be unbounded and not trace-measurable. No countability of \(I\) enters this argument. Formula (HS.25) retains its finite \(\psi\)-linear domain; positive block sums may also be evaluated directly without subtracting infinities.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}395-\allowbreak{}397}
+\unituses{\ref{oa:noncommuting-two-by-two-densities-have-an-ordered-endpoint}, \ref{oa:noncommuting-density-domination-constant-is-computed-exactly}, \ref{oa:arbitrary-block-sums-of-positive-matrix-densities-are-semifinite-weights}, \ref{oa:cocycle-endpoint-identifies-the-numerator-finite-domain}}\end{unitnotes}
+\begin{standing}The product model of41 is used with an unbounded positive family r\_i.\end{standing}
+\begin{exercise}[The exact endpoint survives arbitrary products and unbounded density scales]\label{oa:unbounded-density-product-halfstrip-problem}
+On
+\(M=\prod_{i\in I}M_2(\mathbb C)\), choose arbitrary positive numbers \(r_i\), with no common upper bound, and let
+
+\begin{equation*}
+\varphi(x)=\sum_i r_i\operatorname{Tr}(h x_i),\qquad
+ \psi(x)=\sum_i r_i\operatorname{Tr}(k x_i),
+\tag{HS.37}
+\end{equation*}
+
+using (HS.31) and an arbitrary nonempty index set \(I\). Show that the exact domination constant and the endpoint remain \(C_*\) and the bounded family \(v_i=v\).
+\end{exercise}
+\begin{proof}
+\textbf{Solution.} All sums are suprema of finite subsums. Both weights are faithful and normal. Finite-coordinate positive elements have finite weight; finite-coordinate projections increase strongly to one, proving semifiniteness. Summing the block inequalities gives \(\psi\leq C_*\varphi\) on every positive, including infinite sums. A rank-one test in one block forces \(C\geq C_*\). In each block the scalar \(r_i^{it}\) cancels between numerator and denominator, leaving the same unitary cocycle and \(v\). The continuation is a bounded constant block family. The full density operators can still be unbounded and not trace-measurable. No countability of \(I\) enters this argument. Formula (HS.25) retains its finite \(\psi\)-linear domain; positive block sums may also be evaluated directly without subtracting infinities.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}386-\allowbreak{}395}
+\unituses{\ref{oa:arbitrary-block-sums-of-positive-matrix-densities-are-semifinite-weights}, \ref{oa:unbounded-block-scales-preserve-the-exact-domination-endpoint}, \ref{oa:unbounded-discrete-density-scales-need-not-be-trace-measurable}}\end{unitnotes}
+
+\section{Relative generator finite pairings}
+\begin{standing}phi and psi are faithful normal semifinite weights on arbitrary M; u\_t=[Dpsi:Dphi]\_t is the numerator-first normalized cocycle, and tau\_t(a)=u\_t sigma\_t\textasciicircum{}phi(a). Finite-ideal products mean their complex linear product span.\end{standing}
+\begin{lemma}[The normalized relative cocycle defines a normal complex-linear isometry group]\label{oa:normalized-relative-cocycle-defines-a-normal-isometry-group}
+Let \(\varphi,\psi\) be faithful normal semifinite weights and let \(u_t=[D\psi:D\varphi]_t\), with numerator \(\psi\) and reference \(\varphi\). Set
+
+\begin{equation*}
+\tau_t(a)=u_t\sigma_t^\varphi(a).
+\tag{AG.26}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The cocycle law gives a one-parameter group of complex-linear isometries; its inverse is \(\tau_{-t}\). Normality and pointwise sigma-weak continuity follow from GC's unitary cocycle and the modular automorphisms.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}285-\allowbreak{}292}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}7}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}6}}\end{unitnotes}
+\begin{standing}phi and psi are faithful normal semifinite weights on arbitrary M; u\_t=[Dpsi:Dphi]\_t is the numerator-first normalized cocycle, and tau\_t(a)=u\_t sigma\_t\textasciicircum{}phi(a). Finite-ideal products mean their complex linear product span.\end{standing}
+\begin{lemma}[The balanced12 corner has the exact two mixed finite-ideal tests]\label{oa:balanced-relative-generator-has-exact-row-and-column-ideal-tests}
+On \(M_2(M)\) use the balanced weight
+
+\begin{equation*}
+\Omega(X)=\psi(X_{11})+\varphi(X_{22})\quad(X\geq0),
+ \qquad A=aE_{12},\quad B=bE_{12}.
+\tag{AG.28}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+GC-03/04/08 give \(\sigma_t^\Omega(aE_{12})=\tau_t(a)E_{12}\). The finite left ideal of \(\Omega\) consists of matrices whose first column is in \(\mathfrak n_\psi\) and whose second column is in \(\mathfrak n_\varphi\). Its adjoint ideal has the corresponding first and second \textbf{rows} in \(\mathfrak n_\psi^*\) and \(\mathfrak n_\varphi^*\). Matrix multiplication therefore gives exactly
+
+\begin{equation*}
+A\mathfrak n_\Omega^*\subseteq\mathfrak n_\Omega^*
+ \iff a\mathfrak n_\varphi^*\subseteq\mathfrak n_\psi^*,
+ \qquad
+ \mathfrak n_\Omega B\subseteq\mathfrak n_\Omega
+ \iff\mathfrak n_\psi b\subseteq\mathfrak n_\varphi.
+\tag{AG.29}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}304-\allowbreak{}320}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}3}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}7}}\end{unitnotes}
+\begin{standing}phi and psi are faithful normal semifinite weights on arbitrary M; u\_t=[Dpsi:Dphi]\_t is the numerator-first normalized cocycle, and tau\_t(a)=u\_t sigma\_t\textasciicircum{}phi(a). Finite-ideal products mean their complex linear product span.\end{standing}
+\begin{lemma}[The balanced finite pairing reduces exactly to the mixed product span]\label{oa:balanced-relative-finite-pairings-are-exactly-the-mixed-product-span}
+For \(Z\in\mathfrak m_\Omega\), write \(Z\) as a finite sum of products \(Y^*X\) of elements of \(\mathfrak n_\Omega\). Then
+
+\begin{equation*}
+Z_{21}=\sum_{X,Y}\sum_{j=1}^2Y_{j2}^*X_{j1}
+ \in\operatorname{span}\mathfrak n_\varphi^*\mathfrak n_\psi.
+\tag{AG.30}
+\end{equation*}
+
+Conversely every elementary product in this span is realized by such a matrix, using one nonzero entry of \(Y\) and one of \(X\) in the same row. Under the inclusions (AG.29), \(AZ,ZB\) are in \(\mathfrak m_\Omega\), and
+
+\begin{equation*}
+\Omega(AZ)=\psi(aZ_{21}),\qquad
+ \Omega(ZB)=\varphi(Z_{21}b).
+\tag{AG.31}
+\end{equation*}
+
+Both values are finite complex-linear weight values: for an elementary product \(y^*x\), the left one is \(\psi((ya^*)^*x)\) with both factors in \(\mathfrak n_\psi\), and the right one is \(\varphi(y^*(xb))\) with both factors in \(\mathfrak n_\varphi\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}323-\allowbreak{}339}
+\unituses{\ref{oa:balanced-relative-generator-has-exact-row-and-column-ideal-tests}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}phi and psi are faithful normal semifinite weights on arbitrary M; u\_t=[Dpsi:Dphi]\_t is the numerator-first normalized cocycle, and tau\_t(a)=u\_t sigma\_t\textasciicircum{}phi(a). Finite-ideal products mean their complex linear product span.\end{standing}
+\begin{lemma}[The relative strip and the balanced12 strip have an exact isometric correspondence]\label{oa:relative-strip-and-balanced-corner-strip-correspond-isometrically}
+AG-06 for \(\Omega,A,B\) is thus exactly (AG.27). Finally the matrix strip stays in its 12 corner: all other entries vanish on its real edge, so scalar boundary uniqueness makes them vanish throughout. The 12 entry supplies the relative strip; conversely a relative strip supplies the matrix strip. Their norms agree. This proves VIII.3.25 for arbitrary faithful normal semifinite weights, including all three finite-domain assertions. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}341-\allowbreak{}341}
+\unituses{\ref{oa:single-weight-imaginary-generator-is-the-exact-finite-pair-test}, \ref{oa:balanced-relative-generator-has-exact-row-and-column-ideal-tests}, \ref{oa:balanced-relative-finite-pairings-are-exactly-the-mixed-product-span}, \ref{oa:closed-strip-uniqueness-and-maximum-navigation}}\end{unitnotes}
+\begin{standing}phi and psi are faithful normal semifinite weights on arbitrary M; u\_t=[Dpsi:Dphi]\_t is the numerator-first normalized cocycle, and tau\_t(a)=u\_t sigma\_t\textasciicircum{}phi(a). Finite-ideal products mean their complex linear product span.\end{standing}
+\begin{theorem}[The relative lower unit generator is characterized by its two mixed ideals and finite pairings]\label{oa:relative-imaginary-generator-is-the-exact-mixed-finite-pair-test}
+For \(a,b\in M\), one has \((a,b)\in\mathcal G(\tau_{-i})\) if and only if
+
+\begin{equation*}
+a\mathfrak n_\varphi^*\subseteq\mathfrak n_\psi^*,\qquad
+ \mathfrak n_\psi b\subseteq\mathfrak n_\varphi,\qquad
+ \psi(ax)=\varphi(xb)
+ \quad(x\in\operatorname{span}\mathfrak n_\varphi^*\mathfrak n_\psi).
+\tag{AG.27}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+On \(M_2(M)\) use the balanced weight
+
+\begin{equation*}
+\Omega(X)=\psi(X_{11})+\varphi(X_{22})\quad(X\geq0),
+ \qquad A=aE_{12},\quad B=bE_{12}.
+\tag{AG.28}
+\end{equation*}
+
+GC-03/04/08 give \(\sigma_t^\Omega(aE_{12})=\tau_t(a)E_{12}\). The finite left ideal of \(\Omega\) consists of matrices whose first column is in \(\mathfrak n_\psi\) and whose second column is in \(\mathfrak n_\varphi\). Its adjoint ideal has the corresponding first and second \textbf{rows} in \(\mathfrak n_\psi^*\) and \(\mathfrak n_\varphi^*\). Matrix multiplication therefore gives exactly
+
+\begin{equation*}
+A\mathfrak n_\Omega^*\subseteq\mathfrak n_\Omega^*
+ \iff a\mathfrak n_\varphi^*\subseteq\mathfrak n_\psi^*,
+ \qquad
+ \mathfrak n_\Omega B\subseteq\mathfrak n_\Omega
+ \iff\mathfrak n_\psi b\subseteq\mathfrak n_\varphi.
+\tag{AG.29}
+\end{equation*}
+
+For \(Z\in\mathfrak m_\Omega\), write \(Z\) as a finite sum of products \(Y^*X\) of elements of \(\mathfrak n_\Omega\). Then
+
+\begin{equation*}
+Z_{21}=\sum_{X,Y}\sum_{j=1}^2Y_{j2}^*X_{j1}
+ \in\operatorname{span}\mathfrak n_\varphi^*\mathfrak n_\psi.
+\tag{AG.30}
+\end{equation*}
+
+Conversely every elementary product in this span is realized by such a matrix, using one nonzero entry of \(Y\) and one of \(X\) in the same row. Under the inclusions (AG.29), \(AZ,ZB\) are in \(\mathfrak m_\Omega\), and
+
+\begin{equation*}
+\Omega(AZ)=\psi(aZ_{21}),\qquad
+ \Omega(ZB)=\varphi(Z_{21}b).
+\tag{AG.31}
+\end{equation*}
+
+Both values are finite complex-linear weight values: for an elementary product \(y^*x\), the left one is \(\psi((ya^*)^*x)\) with both factors in \(\mathfrak n_\psi\), and the right one is \(\varphi(y^*(xb))\) with both factors in \(\mathfrak n_\varphi\).
+
+AG-06 for \(\Omega,A,B\) is thus exactly (AG.27). Finally the matrix strip stays in its 12 corner: all other entries vanish on its real edge, so scalar boundary uniqueness makes them vanish throughout. The 12 entry supplies the relative strip; conversely a relative strip supplies the matrix strip. Their norms agree. This proves VIII.3.25 for arbitrary faithful normal semifinite weights, including all three finite-domain assertions.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}294-\allowbreak{}301}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); VIII.3.25}
+\unituses{\ref{oa:normalized-relative-cocycle-defines-a-normal-isometry-group}, \ref{oa:balanced-relative-generator-has-exact-row-and-column-ideal-tests}, \ref{oa:balanced-relative-finite-pairings-are-exactly-the-mixed-product-span}, \ref{oa:relative-strip-and-balanced-corner-strip-correspond-isometrically}}\end{unitnotes}
+\begin{standing}phi andpsi are faithful bounded normal positive functionals onM; tau is their normalized relative group.\end{standing}
+\begin{lemma}[Faithful finite normal functionals reduce the mixed test to all of M]\label{oa:finite-normal-functionals-give-the-full-algebra-pair-test}
+For a bounded positive normal functional \(\varphi\), \(\varphi(x^*x)\leq\|x\|^2\varphi(1)\), so \(\mathfrak n_\varphi=M\). If both \(\varphi,\psi\) are faithful such functionals, AG-07 becomes
+
+\begin{equation*}
+(a,b)\in\mathcal G(\tau_{-i})
+ \iff\psi(ax)=\varphi(xb)\quad(x\in M).
+\tag{AG.32}
+\end{equation*}
+
+This proves precisely VIII.3.26. Finiteness of the two functionals is what removes the ideal hypotheses.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}345-\allowbreak{}353}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II} (2003); VIII.3.26}
+\unituses{\ref{oa:relative-imaginary-generator-is-the-exact-mixed-finite-pair-test}}\end{unitnotes}
+\begin{standing}M=M2(C), phi=Tr(h point),psi=Tr(k point), h=diag(1,4),k=[[5,-\allowbreak{}3],[-\allowbreak{}3,5]].\allowbreak{}\end{standing}
+\begin{lemma}[The finite matrix relative endpoint is exactlyk a h inverse]\label{oa:matrix-relative-generator-has-the-ordered-endpoint-kah-inverse}
+For an exact noncommuting example take \(M=M_2(\mathbb C)\), \(\varphi(x)=\operatorname{Tr}(hx)\), \(\psi(x)=\operatorname{Tr}(kx)\), with
+
+\begin{equation*}
+h=\begin{pmatrix}1&0\\0&4\end{pmatrix},\qquad
+ k=\begin{pmatrix}5&-3\\-3&5\end{pmatrix},\qquad
+ \tau_t(a)=k^{it}ah^{-it},\qquad\tau_{-i}(a)=kah^{-1}.
+\tag{AG.33}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The eigenvalues of \(k\) are \(2,8\), so both functionals are faithful. Cyclicity of the finite trace transforms (AG.32) into \(ka=bh\), because the trace pairing on all matrices is nondegenerate.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}355-\allowbreak{}364}
+\unituses{\ref{oa:finite-normal-functionals-give-the-full-algebra-pair-test}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}8}, \ref{oa:spectral-powers-and-ranges-container}}\end{unitnotes}
+\begin{standing}The matrix model of36 is fixed anda=E12.\end{standing}
+\begin{lemma}[One matrix pairing detects the reversed relative endpoint order]\label{oa:matrix-pairing-detects-reversed-relative-endpoint-factors}
+For \(a=E_{12}\) the correct endpoint and a reversed-order candidate are
+
+\begin{equation*}
+b=\begin{pmatrix}0&5/4\\0&-3/4\end{pmatrix},\qquad
+ b'=h^{-1}ka=\begin{pmatrix}0&5\\0&-3/4\end{pmatrix}.
+\tag{AG.34}
+\end{equation*}
+
+With \(x=E_{21}\) one computes \(\psi(ax)=5\), \(\varphi(xb)=5\), whereas \(\varphi(xb')=20\). This detects the factor order by one finite pairing. The model illustrates the theorem; it does not replace its arbitrary semifinite scope.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}366-\allowbreak{}374}
+\unituses{\ref{oa:matrix-relative-generator-has-the-ordered-endpoint-kah-inverse}}\end{unitnotes}
+\begin{standing}M is the bounded product over an arbitrary nonempty index set ofM2(C), with weights sum\_j r\_jTr(h point\_j),sum\_j r\_jTr(k point\_j),r\_j>0, and the fixed matrices of36.\end{standing}
+\begin{lemma}[The product relative generator has full domain and the same block endpoint]\label{oa:product-relative-generator-has-full-domain-despite-infinite-weight-mass}
+Take an arbitrary nonempty set \(I\), positive numbers \(r_j\), and \(M=\prod_{j\in I}M_2(\mathbb C)\). Define \(\varphi(x)=\sum_j r_j\operatorname{Tr}(hx_j)\) and \(\psi(x)=\sum_j r_j\operatorname{Tr}(kx_j)\) on positive elements, with the matrices of (AG.33). Find the relative generator. \textbf{Solution.} Interpret each sum as the supremum of finite subsums. Finite-coordinate truncations prove normality and semifiniteness; strict positivity of the densities proves faithfulness. Blockwise modular calculus gives \(u_t(j)=(r_jk)^{it}(r_jh)^{-it}=k^{it}h^{-it}\), so the masses cancel. The two spectra of \(h,k\) lie in fixed positive compact intervals, and their logarithms are bounded independently of \(j\). Hence \(\tau_z(a)_j=k^{iz}a_jh^{-iz}\) is a norm-entire map on the product, bounded on each horizontal strip. Its generator has domain all of \(M\), with endpoint \(b_j=ka_jh^{-1}\). AG-07 nevertheless uses the actual weighted finite ideals in its pairings. Uniform matrix bounds imply these ideals coincide as sets, are invariant under the indicated bounded block multipliers, and each elementary mixed product has finite absolute weight pairing by weighted Cauchy--Schwarz. The finite-pair equality follows blockwise and summing those absolutely convergent pairings. If \(\sum_jr_j=\infty\), the weights are not finite functionals, so the all-\(M\) complex weight test in (AG.32) is unavailable even though this particular generator has full domain. No countability or boundedness of the masses is assumed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}386-\allowbreak{}386}
+\unituses{\ref{oa:arbitrary-block-sums-of-positive-matrix-densities-are-semifinite-weights}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}supported-\allowbreak{}gns-\allowbreak{}balanced-\allowbreak{}cocycles\#\allowbreak{}8}, \ref{oa:spectral-powers-and-ranges-container}}\end{unitnotes}
+\begin{standing}The arbitrary product model of38 is fixed.\end{standing}
+\begin{lemma}[The product pairings retain exact weighted square-summable finite ideals]\label{oa:product-relative-pairings-retain-their-weighted-square-summable-domains}
+Take an arbitrary nonempty set \(I\), positive numbers \(r_j\), and \(M=\prod_{j\in I}M_2(\mathbb C)\). Define \(\varphi(x)=\sum_j r_j\operatorname{Tr}(hx_j)\) and \(\psi(x)=\sum_j r_j\operatorname{Tr}(kx_j)\) on positive elements, with the matrices of (AG.33). Find the relative generator. \textbf{Solution.} Interpret each sum as the supremum of finite subsums. Finite-coordinate truncations prove normality and semifiniteness; strict positivity of the densities proves faithfulness. Blockwise modular calculus gives \(u_t(j)=(r_jk)^{it}(r_jh)^{-it}=k^{it}h^{-it}\), so the masses cancel. The two spectra of \(h,k\) lie in fixed positive compact intervals, and their logarithms are bounded independently of \(j\). Hence \(\tau_z(a)_j=k^{iz}a_jh^{-iz}\) is a norm-entire map on the product, bounded on each horizontal strip. Its generator has domain all of \(M\), with endpoint \(b_j=ka_jh^{-1}\). AG-07 nevertheless uses the actual weighted finite ideals in its pairings. Uniform matrix bounds imply these ideals coincide as sets, are invariant under the indicated bounded block multipliers, and each elementary mixed product has finite absolute weight pairing by weighted Cauchy--Schwarz. The finite-pair equality follows blockwise and summing those absolutely convergent pairings. If \(\sum_jr_j=\infty\), the weights are not finite functionals, so the all-\(M\) complex weight test in (AG.32) is unavailable even though this particular generator has full domain. No countability or boundedness of the masses is assumed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}386-\allowbreak{}386}
+\unituses{\ref{oa:relative-imaginary-generator-is-the-exact-mixed-finite-pair-test}, \ref{oa:product-relative-generator-has-full-domain-despite-infinite-weight-mass}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}2}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}gns\#\allowbreak{}5}}\end{unitnotes}
+\begin{standing}The product model of38 is fixed, with no countability or uniform boundedness requirement on the masses.\end{standing}
+\begin{exercise}[Infinite block weight masses coexist with a full relative generator domain]\label{oa:infinite-weight-masses-and-full-relative-generator-domain}
+Take an arbitrary nonempty set \(I\), positive numbers \(r_j\), and \(M=\prod_{j\in I}M_2(\mathbb C)\). Define \(\varphi(x)=\sum_j r_j\operatorname{Tr}(hx_j)\) and \(\psi(x)=\sum_j r_j\operatorname{Tr}(kx_j)\) on positive elements, with the matrices of (AG.33). Find the relative generator. \textbf{Solution.} Interpret each sum as the supremum of finite subsums. Finite-coordinate truncations prove normality and semifiniteness; strict positivity of the densities proves faithfulness. Blockwise modular calculus gives \(u_t(j)=(r_jk)^{it}(r_jh)^{-it}=k^{it}h^{-it}\), so the masses cancel. The two spectra of \(h,k\) lie in fixed positive compact intervals, and their logarithms are bounded independently of \(j\). Hence \(\tau_z(a)_j=k^{iz}a_jh^{-iz}\) is a norm-entire map on the product, bounded on each horizontal strip. Its generator has domain all of \(M\), with endpoint \(b_j=ka_jh^{-1}\). AG-07 nevertheless uses the actual weighted finite ideals in its pairings. Uniform matrix bounds imply these ideals coincide as sets, are invariant under the indicated bounded block multipliers, and each elementary mixed product has finite absolute weight pairing by weighted Cauchy--Schwarz. The finite-pair equality follows blockwise and summing those absolutely convergent pairings. If \(\sum_jr_j=\infty\), the weights are not finite functionals, so the all-\(M\) complex weight test in (AG.32) is unavailable even though this particular generator has full domain. No countability or boundedness of the masses is assumed.
+\end{exercise}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}386-\allowbreak{}386}
+\unituses{\ref{oa:product-relative-generator-has-full-domain-despite-infinite-weight-mass}, \ref{oa:product-relative-pairings-retain-their-weighted-square-summable-domains}}\end{unitnotes}

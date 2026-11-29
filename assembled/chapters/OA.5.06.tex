@@ -3,8 +3,81 @@
 \chaptermark{Compact and ergodic actions}
 \label{oa:OA.5.06}
 \begin{chapterintro}
-The reviewed portion develops ergodic decomposition; g abelian systems; invariant and ergodic states; large groups of automorphisms. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+The reviewed portion develops amenable action averages; ergodic decomposition; g abelian systems; invariant and ergodic states; large groups of automorphisms; suspension cover fixed algebras. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
 \end{chapterintro}
+
+\section{Amenable action averages}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[Invariant GNS vectors are exactly the fixed algebra GNS subspace]\label{oa:invariant-gns-vectors-are-exactly-the-fixed-algebra-gns-subspace}
+The fixed-vector space of \(U\) is exactly \(e_NH\). One inclusion follows because \(U\) fixes \(\Lambda_\varphi(N)\). If \(\eta\) is fixed, the vector functional
+\(x\mapsto\langle x\Omega,\eta\rangle\) is normal in the faithful normal GNS representation. Equation (AMH.15) gives
+
+\[
+ \langle\Lambda_\varphi(E_mx),\eta\rangle
+ =m(g\mapsto\langle U_g\Lambda_\varphi(x),\eta\rangle)
+ =\langle\Lambda_\varphi(x),\eta\rangle.
+\]
+
+Using (AMH.17) and density, \(\eta=e_N\eta\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}355-\allowbreak{}364}
+\unituses{\ref{oa:the-gns-projection-identity-makes-the-invariant-expectation-unique}, \ref{oa:the-invariant-state-gives-a-strongly-continuous-gns-unitary-action}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[A left Reiter net controls inverse action coboundaries]\label{oa:a-left-reiter-net-controls-inverse-action-coboundaries}
+\begin{equation*}
+\|B_i(U_h-1)\|
+ \leq\|L_{h^{-1}}p_i-p_i\|_1\longrightarrow0.
+\tag{AMH.19}
+\end{equation*}
+
+Indeed substitute \(g=hk\) in the first term; left Haar measure is unchanged. The closed span of the vectors \((U_h-1)\xi\) is the orthogonal complement of the fixed vectors, since being orthogonal to every such vector is exactly being fixed by every \(U_h^*\). The contractions \(B_i\) vanish asymptotically on that span and equal the identity on fixed vectors. Hence
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}374-\allowbreak{}380}
+\unituses{\ref{oa:five-equivalent-reiter-net-and-compact-approximation-formulations}, \ref{oa:inverse-action-integrals-define-normal-completely-positive-averages}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[Inverse Reiter unitary averages converge strongly to invariant vectors]\label{oa:inverse-reiter-unitary-averages-converge-strongly-to-invariant-vectors}
+Indeed substitute \(g=hk\) in the first term; left Haar measure is unchanged. The closed span of the vectors \((U_h-1)\xi\) is the orthogonal complement of the fixed vectors, since being orthogonal to every such vector is exactly being fixed by every \(U_h^*\). The contractions \(B_i\) vanish asymptotically on that span and equal the identity on fixed vectors. Hence
+
+\begin{equation*}
+B_i\longrightarrow e_N\ \text{strongly},\qquad
+ \|\Lambda_\varphi(A_i(x)-E_mx)\|\longrightarrow0.
+\tag{AMH.20}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}380-\allowbreak{}384}
+\unituses{\ref{oa:invariant-gns-vectors-are-exactly-the-fixed-algebra-gns-subspace}, \ref{oa:a-left-reiter-net-controls-inverse-action-coboundaries}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{lemma}[Inverse action averages converge in the invariant state L2 norm]\label{oa:inverse-action-averages-converge-in-the-invariant-state-l2-norm}
+\begin{equation*}
+B_i\longrightarrow e_N\ \text{strongly},\qquad
+ \|\Lambda_\varphi(A_i(x)-E_mx)\|\longrightarrow0.
+\tag{AMH.20}
+\end{equation*}
+
+The GNS identity behind the second assertion follows by testing normal vector functionals in the ultraweak integral. Using \(\int p_i(g)U_g\) with only a left Reiter condition would not justify the coboundary estimate (AMH.19).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}383-\allowbreak{}387}
+\unituses{\ref{oa:inverse-action-integrals-define-normal-completely-positive-averages}, \ref{oa:inverse-reiter-unitary-averages-converge-strongly-to-invariant-vectors}, \ref{oa:the-gns-projection-identity-makes-the-invariant-expectation-unique}}\end{unitnotes}
+\begin{standing}G is an arbitrary locally compact Hausdorff group with fixed left Haar measure; local L-infinity means the completed coset space L1(G)*. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. All approximation limits use nets. For the operator-algebra portions, alpha is an action by normal automorphisms of M, continuous in the pointwise predual-norm topology; N is the fixed algebra. A faithful normal alpha-invariant state phi is assumed only in the units explicitly stating it; the initial mean averaging construction has no such hypothesis.\end{standing}
+\begin{example}[Exact state weighted convergence rate of the matrix averages]\label{oa:exact-state-weighted-convergence-rate-of-the-matrix-averages}
+The inverse-action averages in (AMH.18) with \(p_n=1_{[-n,n]}/(2n+1)\) multiply each off-diagonal entry by one of the conjugate scalars
+
+\[
+ c_n=\frac1{2n+1}\sum_{k=-n}^{n}e^{ik\theta},\qquad
+ |c_n|\leq\frac{2}{(2n+1)|1-e^{i\theta}|}\longrightarrow0.
+\]
+
+Thus
+
+\[
+ \|\Lambda_\varphi(A_nx-Ex)\|^2
+ =|c_n|^2\left(\frac23|x_{12}|^2+\frac13|x_{21}|^2\right).
+\]
+
+This gives an exact norm test for the averaging direction, the unequal state weights and the fixed-space projection.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}465-\allowbreak{}479}
+\unituses{\ref{oa:inverse-action-integrals-define-normal-completely-positive-averages}, \ref{oa:a-nontracial-invariant-matrix-state-has-diagonal-expectation}, \ref{oa:the-matrix-modular-operator-and-its-fixed-algebra-restriction}}\end{unitnotes}
 
 \section{Ergodic decomposition}
 \begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. G is an arbitrary abstract group acting by star automorphisms; no topological continuity or amenability is assumed. phi is an invariant state when its GNS objects are used; the complete invariant state space can be empty.\end{standing}
@@ -84,7 +157,7 @@ The reviewed portion develops ergodic decomposition; g abelian systems; invarian
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}962-\allowbreak{}962}
-\unituses{\ref{oa:extending-commuting-representations-to-continuous-algebra-valued-functions}, \ref{oa:c0-character-space-and-algebraic-reconstruction}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark\#\allowbreak{}8}}\end{unitnotes}
+\unituses{\ref{oa:extending-commuting-representations-to-continuous-algebra-valued-functions}, \ref{oa:c0-character-space-and-algebraic-reconstruction}, \ref{oa:algebraic-positivity-gives-hermitian-forms-and-cauchy-schwarz}}\end{unitnotes}
 \begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. G is an arbitrary abstract group acting by star automorphisms; no topological continuity or amenability is assumed. phi is an invariant state when its GNS objects are used; the complete invariant state space can be empty.\end{standing}
 \begin{theorem}[Maximal abelian joint commutants give orthogonal ergodic decompositions]\label{oa:maximal-abelian-joint-commutants-give-ergodic-decompositions}
 Let \(G\) act on \(A\), \(\varphi\in\mathfrak S^G\), and let \(\mathcal C\) be a maximal abelian von Neumann subalgebra of \(\mathfrak M_\varphi=\pi_\varphi(A)'\cap U_\varphi(G)'\), that is, \(\mathcal C'\cap\mathfrak M_\varphi=\mathcal C\). Let \(\mu\) be the orthogonal measure with \(\mathcal C_\mu=\mathcal C\) (Theorem 13.1). Then:
@@ -307,7 +380,7 @@ This example separates conditions (i) and (ii): the compressed algebra is commut
 In fact every invariant state satisfies (i). An invariant state has a diagonal density matrix \(D\); its GNS space is \(\{X\in M_n:\ X\text{ vanishes on }\ker D\}\) with \(\xi=D^{1/2}\) and the Hilbert--Schmidt inner product, \(U_sX=sXs^*\), \(H_0\) is its diagonal part, and \(e_0\pi(x)e_0\) is multiplication by \(\operatorname{diag}(x_{11},\dots,x_{nn})\). So the system is \(G\)-abelian, and \(\mathfrak S^G\), the \((n-1)\)-simplex of diagonal states, is a simplex, as Theorem 23.5 predicts. The example shows that (ii) is strictly stronger than (i).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}1277-\allowbreak{}1279}
-\unituses{\ref{oa:unitary-implementation-of-an-invariant-state}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark\#\allowbreak{}25}}\end{unitnotes}
+\unituses{\ref{oa:unitary-implementation-of-an-invariant-state}, \ref{oa:the-unique-gns-unitary-preserves-both-action-and-distinguished-vector}}\end{unitnotes}
 \begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. G is an arbitrary abstract group acting by star automorphisms; no topological continuity or amenability is assumed. phi is an invariant state when its GNS objects are used; the complete invariant state space can be empty.\end{standing}
 \begin{exercise}[Invariant states and ergodic decomposition for a two-element matrix action]\label{oa:ergodic-decomposition-for-a-two-element-matrix-action}
 Let \(G=\mathbb Z_2\) act on \(M_2(\mathbb C)\) by \(\operatorname{Ad}\operatorname{diag}(1,-1)\), and \(\varphi=\tau\). Find \(\mathfrak S^G\), \(\partial_e\mathfrak S^G\), \(\mathfrak M_\tau\), and the unique maximal measure of \(\tau\) on \(\mathfrak S^G\).
@@ -394,7 +467,7 @@ Let \(G=\mathbb Z_2\) act on \(M_2(\mathbb C)\) by \(\operatorname{Ad}\operatorn
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}912-\allowbreak{}912}
-\unituses{\ref{oa:invariant-commutant-radon-nikodym-correspondence}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones\#\allowbreak{}41}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark\#\allowbreak{}12}}\end{unitnotes}
+\unituses{\ref{oa:invariant-commutant-radon-nikodym-correspondence}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}, \ref{oa:positive-functionals-on-unital-involutive-banach-algebras-have-exact-bounds}}\end{unitnotes}
 
 \section{Large groups of automorphisms}
 \begin{standing}A is a nonzero unital complex C-star algebra; its state space has the weak-star topology. GNS inner products are linear in the first variable; the GNS representation of a state is unital and cyclic. Representing measures are finite positive Radon probability measures. General boundary assertions use Baire pseudo-support unless metrizability is explicitly stated. G is an arbitrary abstract group acting by star automorphisms; no topological continuity or amenability is assumed. phi is an invariant state when its GNS objects are used; the complete invariant state space can be empty.\end{standing}
@@ -539,3 +612,20 @@ Finally assume (S). (ii)\(\Rightarrow\)(iii): by the proof of (b), each \(a\) ha
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}1341-\allowbreak{}1343}
 \unituses{\ref{oa:large-actions-and-local-commutator-conditions}, \ref{oa:compact-convex-operator-orbit-closures}, \ref{oa:extending-pointwise-commutator-tests-to-all-vectors}, \ref{oa:commutative-fixed-space-compression-and-convex-commutator-tests}, \ref{oa:invariant-state-simplex-of-a-g-abelian-system}, \ref{oa:convex-unitary-averages-and-fixed-vector-projection}, \ref{oa:ergodicity-and-the-joint-commutant}, \ref{oa:joint-commutant-of-a-g-abelian-state}, \ref{oa:commuting-compressions-and-abelian-subalgebras}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem\#\allowbreak{}47}, \ref{oa:compact-finite-intersection-and-subnet-principles}}\end{unitnotes}
+
+\section{Suspension cover fixed algebras}
+\begin{standing}Gamma is a closed Polish support carrying an equivalent probability v of full support and a continuous real action F. Y is an invariant Borel subset of full measure giving the exact original model. The action is properly ergodic. Gamma1 is the invariant conull Borel set whose hits on a Borel section Z are bi-infinite and delta-separated, delta>0. The ordered times obey tau\_\allowbreak{}0(y)<=0<tau\_\allowbreak{}1(y).\allowbreak{} The roof r(z)=tau\_1(z) is finite Borel and at least delta, and S(z)=F\_r(z)(z). The final retained base is aperiodic. Its probability nu gives the product measure class on D\_\allowbreak{}r=\{(z,u):\allowbreak{}0<=u<r(z)\}.\allowbreak{} The chart Psi(z,u)=F\_u z is a measure-class Borel isomorphism onto Gamma1, and the retained flow is free.\end{standing}
+\begin{theorem}[Invariant bounded flow classes have exact invariant representatives, and the joint cover fixed algebra is scalar]\label{oa:invariant-class-repair-and-joint-cover-ergodicity}
+The joint action is ergodic. At the level of exactly invariant Borel sets, (S34) reduces this to ergodicity of \(F\). The same conclusion holds for fixed \(L^\infty\) classes. To justify the passage, let a bounded Borel \(h\) on \(\Gamma_1\) satisfy \(h\circ F_t=h\) almost everywhere for each \(t\). Fubini gives, for almost every \(y\), that the path \(t\mapsto h(F_ty)\) is essentially constant. The set of such \(y\)'s is Borel, for example by the vanishing of
+\begin{equation*}
+\int_{\mathbb R^2}
+     |h(F_ty)-h(F_sy)|^2
+     \frac{e^{-|t|}}2\frac{e^{-|s|}}2\,dt\,ds.
+\tag{S36}
+\end{equation*}
+It is invariant under every \(F_t\), since translations preserve Lebesgue null sets. On that set the integral
+\(\int h(F_ty)e^{-|t|}dt/2\)
+is its unique constant path value, is Borel, is exactly invariant, and equals \(h(y)\) almost everywhere. Set it to zero on the invariant null complement. Ergodicity makes this invariant representative constant: its real and imaginary level sets are invariant. Thus the joint fixed algebra is scalar. Statements (S33)--(S35) concern the two coordinate actions individually; no integrability assertion about their joint action is needed.
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}447-\allowbreak{}456}
+\unituses{\ref{oa:integer-fixed-cover-algebra-and-residual-real-flow}, \ref{oa:borel-parameter-integrals-for-flow-paths}, \ref{oa:abstract-sigma-finite-tonelli-fubini}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SC\#\allowbreak{}3}}\end{unitnotes}

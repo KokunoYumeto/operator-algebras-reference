@@ -16,6 +16,67 @@ It tends to zero. Rectangular partial sums converge to the product by continuity
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CF.\allowbreak{}md:\allowbreak{}31-\allowbreak{}33}
 \unituses{\ref{oa:absolute-norm-series-converge-unconditionally}}\end{unitnotes}
 
+\section{Bounded nonunital gns}
+\begin{standing}G is arbitrary locally compact Hausdorff with fixed left Haar and Delta convention integral f(tg)dt=Delta(g)\textasciicircum{}-\allowbreak{}1 integral f(t)dt. A=L1(G) has (f*a)(t)=integral f(s)a(s\textasciicircum{}-1 t)ds and f-\allowbreak{}star(t)=Delta(t)\textasciicircum{}-\allowbreak{}1 conjugate(f(t\textasciicircum{}-\allowbreak{}1)).\allowbreak{} Inner products are linear in the first variable. L-infinity is the completed local Haar dual of L1. Equality of these classes is local almost-everywhere equality; no global raw-Haar null-set conclusion is added. GNS assertions use a bounded positive functional on A, while finite-kernel assertions start with an everywhere continuous scalar function satisfying the stated finite matrix inequalities.\end{standing}
+\begin{lemma}[The exact binomial square root in the Banach unitization]\label{oa:the-exact-binomial-square-root-in-the-banach-unitization}
+Left multiplication has the exact norm bound needed for completion. Fix \(a\in A\) and \(\rho>\|a\|_1\). In the unitization, the real binomial series
+
+\begin{equation*}
+d=(1-\rho^{-2}a^**a)^{1/2}
+ =\sum_{n\ge0}{1/2\choose n}(-\rho^{-2}a^**a)^n
+\tag{PF.82}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The series has an elementary algebraic verification. Put \(c_n=(-1)^n{1/2\choose n}\). Then \(c_0=1\) and \((n+1)c_{n+1}=(n-\tfrac12)c_n\), so \(|c_n|\le1\). For \(x=\rho^{-2}a^**a\), the bound \(\|x\|<1\) makes \(\sum c_nx^n\) absolutely convergent in the Banach unitization. Define \(b_n=\sum_{j=0}^n c_jc_{n-j}\). The coefficient recurrence and the symmetry under \(j\mapsto n-j\) give \((n+1)b_{n+1}=2\sum_{j=0}^n(j-\tfrac12)c_jc_{n-j}=(n-1)b_n\). Hence \(b_0=1\), \(b_1=-1\), and \(b_n=0\) for \(n\ge2\). The product series may be grouped by total degree: its absolute norm sum is bounded by \((\sum_n|c_n|\|x\|^n)^2\), and the omitted tails tend to zero. Consequently \(d^2=1-x\). Since the coefficients are real, \(x=x^*\), and the involution is norm-continuous, \(d=d^*\). This proves the asserted square-root identity without a prior representation or a C*-algebra functional calculus. For \(b\in A\), \(d*b\) is in \(A\), so positivity gives
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1016-\allowbreak{}1024}
+\unituses{\ref{oa:unitization-algebra-sum-norm-and-product-description}, \ref{oa:group-l1-banach-star-algebra}}\end{unitnotes}
+
+\section{Gns algebraic foundations}
+\begin{standing}All algebras are complex and associative. The representation, invariant-subspace and positive-form assertions apply to algebraic star algebras. Hilbert inner products are linear in their first variable. The norm estimates, series and GNS multiplication construction explicitly assume an involutive Banach algebra whose involution is isometric. An identity is not assumed to have norm one unless this is stated. Positive means omega(x-star x)>=0 for every x. The selected construction does not assume continuity of omega. Zero spaces and zero functionals are included.\end{standing}
+\begin{lemma}[The finite binomial coefficient identity used by the square root]\label{oa:the-finite-binomial-coefficient-identity-used-by-the-square-root}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \emph{The binomial series.} Put \(c_n=\binom{1/2}{n}\). Then \(|c_n|\le1\), because \(|c_{n+1}/c_n|=|n-\frac12|/(n+1)<1\). And \(\sum_{k=0}^nc_kc_{n-k}\) is \(1\) for \(n\le1\) and \(0\) for \(n\ge2\). Indeed, Vandermonde's identity \(\sum_k\binom ak\binom b{n-k}=\binom{a+b}n\) holds for all positive integers \(a,b\) by counting subsets, both sides are polynomials in \((a,b)\). Fix a positive integer \(b\); their difference, as a polynomial in \(a\), has infinitely many integer roots and is zero. Each coefficient of that polynomial is itself a polynomial in \(b\), zero at every positive integer, hence zero. Thus the identity holds for all complex \(a,b\), in particular \(a=b=\frac12\), where the right side is \(\binom1n\). So \(\big(\sum_nc_nz^n\big)^2=1+z\) as power series, which is what Lemma 4.1 uses.
+\end{itemize}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}1171-\allowbreak{}1171}\end{unitnotes}
+\begin{standing}All algebras are complex and associative. The representation, invariant-subspace and positive-form assertions apply to algebraic star algebras. Hilbert inner products are linear in their first variable. The norm estimates, series and GNS multiplication construction explicitly assume an involutive Banach algebra whose involution is isometric. An identity is not assumed to have norm one unless this is stated. Positive means omega(x-star x)>=0 for every x. The selected construction does not assume continuity of omega. Zero spaces and zero functionals are included.\end{standing}
+\begin{lemma}[The binomial root converges and respects adjoints and commutants]\label{oa:the-binomial-root-converges-and-respects-adjoints-and-commutants}
+Let \(A\) be unital and \(a\in A\) with \(r(1-a)<1\). Put \(c_0=1\) and \(c_n=\binom{1/2}{n}=\frac{(1/2)(1/2-1)\cdots(1/2-n+1)}{n!}\) for \(n\geq1\); the coefficient identity needed below is proved in the final background list. The series \(b=\sum_{n\ge0}c_n(a-1)^n\) converges absolutely in \(A\), \(b^2=a\), and \(b\) commutes with every element that commutes with \(a\). If \(a=a^*\), then \(b=b^*\).
+\end{lemma}
+\begin{proof}
+We have \(c_0=1\) and \(|c_{n+1}|=|c_n|\,|\tfrac12-n|/(n+1)\le|c_n|\), so \(|c_n|\le1\). Choose \(q\) with \(r(1-a)<q<1\). By the spectral radius formula, \(\|(a-1)^n\|\le q^n\) for all large \(n\), so \(\sum_n|c_n|\|(a-1)^n\|<\infty\). The finite Vandermonde identity proved in the background list gives \(\sum_{k=0}^nc_kc_{n-k}=1\) for \(n=0,1\) and \(\sum_{k=0}^nc_kc_{n-k}=0\) for \(n\ge2\). Lemma 0.1 of the Banach-algebra lesson proves that the Cauchy product of absolutely convergent series can be regrouped, so \[
+\begin{gathered}
+b^2\\
+=\sum_n\big(\sum_kc_kc_{n-k}\big)(a-1)^n\\
+=1+(a-1)\\
+=a.
+\end{gathered}
+\] The partial sums commute with every element commuting with \(a\), and so does their limit. If \(a=a^*\), the partial sums are self-adjoint because the \(c_n\) are real, and the involution is continuous, so \(b^*=b\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}123-\allowbreak{}123}
+\unituses{\ref{oa:the-finite-binomial-coefficient-identity-used-by-the-square-root}, \ref{oa:spectral-radius-formula-general-banach-algebras}, \ref{oa:absolute-banach-algebra-products-and-regrouping}}\end{unitnotes}
+\begin{standing}All algebras are complex and associative. The representation, invariant-subspace and positive-form assertions apply to algebraic star algebras. Hilbert inner products are linear in their first variable. The norm estimates, series and GNS multiplication construction explicitly assume an involutive Banach algebra whose involution is isometric. An identity is not assumed to have norm one unless this is stated. Positive means omega(x-star x)>=0 for every x. The selected construction does not assume continuity of omega. Zero spaces and zero functionals are included.\end{standing}
+\begin{lemma}[The spectral-radius binomial series gives a self-adjoint square root]\label{oa:the-spectral-radius-binomial-series-gives-a-self-adjoint-square-root}
+Let \(A\) be unital and \(a\in A\) with \(r(1-a)<1\). Put \(c_0=1\) and \(c_n=\binom{1/2}{n}=\frac{(1/2)(1/2-1)\cdots(1/2-n+1)}{n!}\) for \(n\geq1\); the coefficient identity needed below is proved in the final background list. The series \(b=\sum_{n\ge0}c_n(a-1)^n\) converges absolutely in \(A\), \(b^2=a\), and \(b\) commutes with every element that commutes with \(a\). If \(a=a^*\), then \(b=b^*\).
+\end{lemma}
+\begin{proof}
+We have \(c_0=1\) and \(|c_{n+1}|=|c_n|\,|\tfrac12-n|/(n+1)\le|c_n|\), so \(|c_n|\le1\). Choose \(q\) with \(r(1-a)<q<1\). By the spectral radius formula, \(\|(a-1)^n\|\le q^n\) for all large \(n\), so \(\sum_n|c_n|\|(a-1)^n\|<\infty\). The finite Vandermonde identity proved in the background list gives \(\sum_{k=0}^nc_kc_{n-k}=1\) for \(n=0,1\) and \(\sum_{k=0}^nc_kc_{n-k}=0\) for \(n\ge2\). Lemma 0.1 of the Banach-algebra lesson proves that the Cauchy product of absolutely convergent series can be regrouped, so \[
+\begin{gathered}
+b^2\\
+=\sum_n\big(\sum_kc_kc_{n-k}\big)(a-1)^n\\
+=1+(a-1)\\
+=a.
+\end{gathered}
+\] The partial sums commute with every element commuting with \(a\), and so does their limit. If \(a=a^*\), the partial sums are self-adjoint because the \(c_n\) are real, and the involution is continuous, so \(b^*=b\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}123-\allowbreak{}123}
+\unituses{\ref{oa:the-finite-binomial-coefficient-identity-used-by-the-square-root}, \ref{oa:the-binomial-root-converges-and-respects-adjoints-and-commutants}}\end{unitnotes}
+
 \section{Involutions and c star norms}
 \begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. A is an involutive Banach algebra; the definitions of unitary elements require A unital.\end{standing}
 \begin{definition}[Self-adjoint, normal and unitary elements and projections]\label{oa:self-adjoint-normal-unitary-projection-definitions}
@@ -119,3 +180,11 @@ Let \(A\) be a C*-algebra.
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}72-\allowbreak{}75}
 \unituses{\ref{oa:normal-element-spectral-radius-and-unique-c-star-norm}, \ref{oa:cartesian-decomposition-and-c-star-unit-norms}, \ref{oa:resolvent-series-bounds-and-compact-spectrum}, \ref{oa:algebraic-spectrum-identities}, \ref{oa:hfc-exponentials-principal-logarithms-and-the-identity-component}, \ref{oa:hfc-holomorphic-invertibility-spectral-mapping-and-composition}, \ref{oa:nonempty-spectrum-nontrivial-banach-algebra}}
 \unitalso{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}exact/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}50F1FFA37C83/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}76-\allowbreak{}79; NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}72-\allowbreak{}75}\end{unitnotes}
+
+\section{Recovered components}
+\begin{standing}Nonzero unital complex Banach division algebra.\end{standing}
+\begin{lemma}[The Banach division-algebra specialization of Gelfand-Mazur]\label{oa:the-banach-division-algebra-specialization-of-gelfand-mazur}
+The historical development explains the order of the prerequisites. Nagumo's 1936 paper {[}Nagumo{]} studies normed algebras as linear metric rings, connecting the invertible group to topological-group questions associated with Hilbert's fifth problem. Gelfand's 1941 paper {[}Gelfand{]} establishes the spectral viewpoint. Nonemptiness of the spectrum implies that a complex Banach division algebra consists of scalars: for \(a\), choose \(\lambda\in\sigma(a)\); the noninvertible element \(a-\lambda1\) must then be zero. This is the Gelfand--Mazur theorem, announced earlier by Mazur {[}Mazur{]}. Section 5 of Banach algebras, spectrum and holomorphic functional calculus proves both results. The topology of the invertible group continues in Invertible components and exponential laws.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}extreme-\allowbreak{}points-\allowbreak{}and-\allowbreak{}matrix-\allowbreak{}blocks.\allowbreak{}md:\allowbreak{}347-\allowbreak{}347}
+\unituses{\ref{oa:gelfand-mazur-for-normed-division-algebras}}\end{unitnotes}
