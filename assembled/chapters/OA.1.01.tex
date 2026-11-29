@@ -746,6 +746,57 @@ Let \(E\) be a normed space and \(C\subseteq E\) closed and convex. Show that \(
 \unitcredit{Hans Hahn, \emph{Über lineare Gleichungssysteme in linearen Räumen} (1927); Journal für die reine und angewandte Mathematik 157 (1927), 214–229; DOI 10.\allowbreak{}1515/\allowbreak{}crll.\allowbreak{}1927.\allowbreak{}157.\allowbreak{}214; Stefan Banach, \emph{Sur les fonctionnelles linéaires} (1929); Studia Mathematica 1 (1929), 211–216; DOI 10.\allowbreak{}4064/\allowbreak{}sm-\allowbreak{}1-\allowbreak{}1-\allowbreak{}211-\allowbreak{}216}
 \unituses{\ref{oa:locally-convex-separation-and-extension}}
 \unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces.\allowbreak{}md:\allowbreak{}412-\allowbreak{}412}\end{unitnotes}
+\begin{standing}X is a real locally convex topological vector space. No Hausdorff, completeness, normability, boundedness or sequential hypothesis is imposed. Convex combinations use real coefficients. The point separation assertion takes a nonempty closed convex C and a point outside C.\end{standing}
+\begin{lemma}[Finite gauges of open convex absorbing neighborhoods]\label{oa:finite-gauges-of-open-convex-absorbing-neighborhoods}
+Let \(X\) be a real locally convex topological vector space, \(C\subset X\) a nonempty closed convex set, and \(x_0\notin C\). The definition of a locally convex topology gives a symmetric open convex neighborhood \(V\) of zero such that \((x_0+V)\cap C=\varnothing\). Symmetry implies \(x_0\notin C+V\). Choose \(c_0\in C\) and put
+\[
+A=C+V-c_0,\qquad y=x_0-c_0.
+\]
+\end{lemma}
+\begin{proof}
+The set \(A\) is open and convex, contains zero, and does not contain \(y\). It is absorbing: continuity of \(t\mapsto tx\) at zero places a sufficiently small positive multiple of every \(x\) in \(A\). Its gauge is consequently finite:
+\begin{equation*}
+p_A(x)=\inf\{t>0:x\in tA\}.
+\tag{NP.4}
+\end{equation*}
+It is nonnegative and positively homogeneous. If \(s>p_A(x)\) and \(t>p_A(z)\), then \(x\in sA\) and \(z\in tA\). To see the first assertion, choose a smaller admissible dilation and use convexity with zero to enlarge it to \(sA\); the second is identical. Convexity now gives \(x+z\in(s+t)A\). Letting \(s,t\) decrease to their infima proves subadditivity.
+
+Moreover \(A=\{x:p_A(x)<1\}\). An admissible dilation smaller than one lies in \(A\) by convexity. Conversely, if \(x\in A\), openness and continuity of \(t\mapsto tx\) allow a scalar \(t>1\) with \(tx\in A\); then \(p_A(x)\le1/t<1\). Thus \(p_A(y)\ge1\).
+\end{proof}
+\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}foundations/\allowbreak{}bounded-\allowbreak{}topology-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}104-\allowbreak{}115}\end{unitnotes}
+\begin{standing}X is a real locally convex topological vector space. No Hausdorff, completeness, normability, boundedness or sequential hypothesis is imposed. Convex combinations use real coefficients. The point separation assertion takes a nonempty closed convex C and a point outside C.\end{standing}
+\begin{lemma}[Real locally convex separation with a common positive margin]\label{oa:real-locally-convex-separation-with-a-common-positive-margin}
+Let \(X\) be a real locally convex topological vector space, \(C\subset X\) a nonempty closed convex set, and \(x_0\notin C\). The definition of a locally convex topology gives a symmetric open convex neighborhood \(V\) of zero such that \((x_0+V)\cap C=\varnothing\). Symmetry implies \(x_0\notin C+V\). Choose \(c_0\in C\) and put
+\[
+A=C+V-c_0,\qquad y=x_0-c_0.
+\]
+The set \(A\) is open and convex, contains zero, and does not contain \(y\). It is absorbing: continuity of \(t\mapsto tx\) at zero places a sufficiently small positive multiple of every \(x\) in \(A\). Its gauge is consequently finite:
+\begin{equation*}
+p_A(x)=\inf\{t>0:x\in tA\}.
+\tag{NP.4}
+\end{equation*}
+It is nonnegative and positively homogeneous. If \(s>p_A(x)\) and \(t>p_A(z)\), then \(x\in sA\) and \(z\in tA\). To see the first assertion, choose a smaller admissible dilation and use convexity with zero to enlarge it to \(sA\); the second is identical. Convexity now gives \(x+z\in(s+t)A\). Letting \(s,t\) decrease to their infima proves subadditivity.
+
+Moreover \(A=\{x:p_A(x)<1\}\). An admissible dilation smaller than one lies in \(A\) by convexity. Conversely, if \(x\in A\), openness and continuity of \(t\mapsto tx\) allow a scalar \(t>1\) with \(tx\in A\); then \(p_A(x)\le1/t<1\). Thus \(p_A(y)\ge1\).
+
+On \(\mathbb Ry\), define \(f(ty)=t p_A(y)\). For positive \(t\) this is \(p_A(ty)\); for negative \(t\), domination follows from \(-p_A(y)\le p_A(-y)\), a consequence of subadditivity at zero. NP1 extends \(f\) to a real linear \(\ell\le p_A\). On the open neighborhood \(A\cap(-A)\) we have \(|\ell|<1\), so \(\ell\) is continuous: scaling this neighborhood by any positive \(\varepsilon\) makes \(|\ell|<\varepsilon\).
+
+We have \(\ell(y)=p_A(y)\ge1\). A sufficiently small positive multiple \(v_0\) of \(y\) belongs to \(V\); set \(\delta=\ell(v_0)>0\). For every \(c\in C\), the vector \(c+v_0-c_0\) belongs to \(A\). Therefore
+\begin{equation*}
+\ell(c)<\ell(c_0)+1-\delta
+\le\ell(x_0)-\delta.
+\tag{NP.5}
+\end{equation*}
+This proves strict point separation with a common positive margin. No Hausdorff assumption entered the proof.
+\end{lemma}
+\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}foundations/\allowbreak{}bounded-\allowbreak{}topology-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}104-\allowbreak{}125}
+\unituses{\ref{oa:finite-gauges-of-open-convex-absorbing-neighborhoods}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}bounded-\allowbreak{}topology-\allowbreak{}foundations\#\allowbreak{}11}}\end{unitnotes}
+\begin{standing}X is a real locally convex topological vector space. No Hausdorff, completeness, normability, boundedness or sequential hypothesis is imposed. Convex combinations use real coefficients. The point separation assertion takes a nonempty closed convex C and a point outside C.\end{standing}
+\begin{lemma}[Convex closures as continuous real half-space intersections]\label{oa:convex-closures-as-continuous-real-half-space-intersections}
+For completeness, the closure of a convex set is convex. If \(a,b\) lie in that closure and \(0\le t\le1\), continuity of \((u,v)\mapsto tu+(1-t)v\) lets points of the original set approximate \(ta+(1-t)b\) in every neighborhood; each approximating convex combination belongs to the set. Applying (NP.5) to its closure shows that the closure of a nonempty convex set is the intersection of all closed half-spaces, defined by continuous real linear functionals, that contain it. The empty set is closed separately. Thus two locally convex topologies with the same continuous real dual have exactly the same closures of convex sets. There is no boundedness, completeness or sequential-closure restriction. CP09--CP10 establish the requisite dual equality for the operator topologies before using this conclusion.
+\end{lemma}
+\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}foundations/\allowbreak{}bounded-\allowbreak{}topology-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}127-\allowbreak{}127}
+\unituses{\ref{oa:real-locally-convex-separation-with-a-common-positive-margin}}\end{unitnotes}
 
 \section{Baire category, uniform boundedness and mapping theorems}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. H is a Hilbert space, with no dimension restriction.\end{standing}
@@ -2238,6 +2289,23 @@ for real linear functionals \(a\) on \(\mathfrak t\). The joint zero eigenspace 
 \end{lemma}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}06.\allowbreak{}md:\allowbreak{}67-\allowbreak{}67}\end{unitnotes}
 
+\section{Normal weight characterization}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Product real duals and the exact graph closure comparison]\label{oa:product-real-duals-and-the-exact-graph-closure-comparison}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The duals of the strong topologies:} the continuous linear duals of the sigma-strong and sigma-strong* topologies are \(M_*\). Thus a convex subset of \(M\) has the same closure for either of these topologies as for the ultraweak topology. The analogous real statement holds on \(M_{\mathrm{sa}}\).
+\item
+  \textbf{Convex separation and compactness:} Hahn--Banach separation for locally convex spaces; weak* compactness of dual norm balls; weak compactness of Hilbert balls; and Krein--Smulian: a convex subset of a dual Banach space is weak* closed if and only if its intersection with every closed norm ball is weak* closed.
+\end{itemize}
+
+The exact written proofs for DUAL are CP06, CP07, CP11 and the bounded support proof in NP3. The topology proofs are CP08--CP10. Only the support part of CP12 is used; its later order-normal converse depends on the theorem proved here. The convex proofs are CV1--CV4, with the full Hahn--Banach and point-separation proofs in NP1--NP2. CV2 proves Hilbert-ball compactness, CV3 proves Krein--Šmulian at arbitrary real or complex Banach-space generality, and CV4 proves the product-topology and ball-test conversions.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}42-\allowbreak{}45}
+\unituses{\ref{oa:the-underlying-real-dual-is-the-real-part-of-the-predual}, \ref{oa:riesz-frechet-hilbert-dual}, \ref{oa:convex-closures-as-continuous-real-half-space-intersections}}\end{unitnotes}
+
 \section{Phillips and schur}
 \begin{standing}Γ is an arbitrary set, possibly empty. Arbitrary nonnegative sums are suprema of finite subsums, with empty sum zero. The statements concern sequences, not arbitrary nets. No countability assumption on Γ is imposed. Each a\_n is absolutely summable; coordinatewise convergence is to zero. δ is strictly positive.\end{standing}
 \begin{lemma}[Finite disjoint capture of coordinatewise-null summable families]\label{oa:sliding-hump-disjoint-finite-capture}
@@ -2367,6 +2435,13 @@ Conversely, fix \(K\) and \(\varepsilon>0\). The set \(K\setminus K_\infty\) lie
 \end{lemma}
 \begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}
 \unituses{\ref{oa:hahn-banach-norm-duality-consequences}}\end{unitnotes}
+
+\section{State coefficient topology}
+\begin{standing}X is a real or complex normed space. The net ell\_i lies in X*, has norm at most 2, and tends pointwise to 0. Q is norm compact.\end{standing}
+\begin{lemma}[Bounded pointwise dual convergence is uniform on compact tests]\label{oa:bounded-pointwise-dual-convergence-is-uniform-on-compact-tests}
+is norm compact in \(L^1(G)\), and its image is norm compact in \(C^*(G)\) because the full group norm is at most the \(L^1\)-norm. Bounded weak* convergence of the functionals is uniform on this compact test set. Explicitly, for any tolerance cover \(\mathcal Q_K\) by finitely many norm balls; weak* convergence at their centers and \(\|\varphi_i-\varphi_0\|\le2\) control all points in the balls. Hence
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1368-\allowbreak{}1368}\end{unitnotes}
 
 \section{Weak hilbert balls}
 \begin{standing}Hilbert spaces are complex, with inner products linear in the first variable; arbitrary Hilbert dimension is allowed. The zero Hilbert space is allowed unless the unit explicitly states otherwise. Set theory with choice and the complete real and complex fields are standing foundations. R≥0. Weak topology is pointwise convergence against bounded linear functionals, equivalently the inner-product coordinates.\end{standing}

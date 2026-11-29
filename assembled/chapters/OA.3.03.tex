@@ -3,7 +3,7 @@
 \chaptermark{Projections}
 \label{oa:OA.3.03}
 \begin{chapterintro}
-The reviewed portion develops corners of factors; finite dimensionality and projections. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
+The reviewed portion develops corners of factors; finite dimensionality and projections; normal weight characterization; universal bidual representations. These results provide source-linked inputs to the later operator-algebra arguments. The chapter remains partial: unreviewed lessons and the standard-material coverage census must be completed before its scope can be certified.
 \end{chapterintro}
 
 \section{Corners of factors}
@@ -15,7 +15,7 @@ Let \(\mathcal N\) be a factor on \(H\) and \(e\in\mathcal N\) a nonzero project
 \(\mathcal N_e\) is a von Neumann algebra (Lemma 12.2(3)). Let \(z\) be a projection in its centre, say \(z=eye|_{eH}\) with \(y\in\mathcal N\), and let \(\tilde z=eye\), a projection in \(\mathcal N\) with \(\tilde z\leq e\). For \(x\in\mathcal N\), \(\tilde z\,exe=exe\,\tilde z\), since \(z\) is central in \(\mathcal N_e\). So \(\tilde zx(e-\tilde z)=\tilde z(exe)(e-\tilde z)=(exe)\tilde z(e-\tilde z)=0\). The projection \(f\) onto \([\mathcal N(e-\tilde z)H]\) commutes with \(\mathcal N\), and also with \(\mathcal N'\), because \(\mathcal N'\mathcal N(e-\tilde z)H=\mathcal N(e-\tilde z)\mathcal N'H\). So \(f\in\mathcal N\cap\mathcal N'=\mathbb C1\). If \(e\neq\tilde z\), then \(f=1\), and \(\tilde z\) vanishes on \([\mathcal N(e-\tilde z)H]=H\), so \(\tilde z=0\). Thus \(z\in\{0,1\}\). An abelian von Neumann algebra whose only projections are \(0\) and \(1\) is \(\mathbb C1\), because the spectral projections of a self-adjoint element lie in it (the spectral theorem).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}1069-\allowbreak{}1069}
-\unituses{\ref{oa:commutants-of-reduced-von-neumann-algebras}, \ref{oa:bounded-self-adjoint-spectral-theorem}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem\#\allowbreak{}18}}\end{unitnotes}
+\unituses{\ref{oa:commutants-of-reduced-von-neumann-algebras}, \ref{oa:bounded-self-adjoint-spectral-theorem}, \ref{oa:the-double-commutant-theorem-with-its-support-projection}}\end{unitnotes}
 
 \section{Finite dimensionality and projections}
 \begin{standing}H is a complex Hilbert space, with no separability assumption. All operators are bounded. A von Neumann algebra, when present, acts nondegenerately; compression acts on the indicated projected Hilbert space.\end{standing}
@@ -27,3 +27,198 @@ Suppose not. Then every nonzero projection dominates a minimal one, since a stri
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}899-\allowbreak{}899}
 \unituses{\ref{oa:bounded-self-adjoint-spectral-theorem}, \ref{oa:spectral-projections-and-support}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}, \ref{oa:zorn-maximality-from-choice}}\end{unitnotes}
+
+\section{Normal weight characterization}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Sigma finite projections and faithful corner-state maps]\label{oa:sigma-finite-projections-and-faithful-corner-state-maps}
+Let \(\mathcal P\) be these projections and define
+
+\[
+J=\bigcup_{p\in\mathcal P}pMp.
+\]
+\end{lemma}
+\begin{proof}
+Call a projection \(p\) \textbf{sigma-finite} if \(pMp\) has a faithful normal state; include \(0\) in this class. Equivalently, a nonzero such \(p\) is the support of a normal state on \(M\): extend a state of \(pMp\) by \(x\mapsto\omega(pxp)\), or restrict a state with support \(p\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}95-\allowbreak{}101}
+\unituses{\ref{oa:bounded-positive-functional-support-from-null-projection-joins}, \ref{oa:faithful-corner-states-and-states-with-specified-support}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Finite and arbitrary joins of projections by supports]\label{oa:finite-and-arbitrary-joins-of-projections-by-supports}
+For finitely many projections \(e_j\), the kernel of \(a=\sum_j e_j\) is \(\bigcap_j\ker e_j\), since \(\langle a\xi,\xi\rangle=\sum_j\|e_j\xi\|^2\). Hence \(s(a)\), constructed in BK06, is the projection onto the closed span of their ranges and is their join. For an arbitrary family take the increasing net of finite joins. BK04 gives its strong limit \(q\in M\). Bounded multiplication gives \(q^2=q=q^*\). It contains each original range, and every projection containing those ranges bounds every finite join and then \(q\); thus it is the required arbitrary join.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}105-\allowbreak{}105}
+\unituses{\ref{oa:support-from-continuous-resolvents}, \ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:bounded-weak-ultraweak-coefficient-tests}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Subprojections and countable joins of sigma finite projections]\label{oa:subprojections-and-countable-joins-of-sigma-finite-projections}
+Subprojections and countable joins of members of \(\mathcal P\) again belong to \(\mathcal P\). Equivalent projections have this property simultaneously. Consequently \(J\) is a two-sided *-ideal, and the ultraweak limit of a sequence in \(J\) belongs to \(J\).
+
+\textbf{Joins used in the proof.} For finitely many projections \(e_j\), the kernel of \(a=\sum_j e_j\) is \(\bigcap_j\ker e_j\), since \(\langle a\xi,\xi\rangle=\sum_j\|e_j\xi\|^2\). Hence \(s(a)\), constructed in BK06, is the projection onto the closed span of their ranges and is their join. For an arbitrary family take the increasing net of finite joins. BK04 gives its strong limit \(q\in M\). Bounded multiplication gives \(q^2=q=q^*\). It contains each original range, and every projection containing those ranges bounds every finite join and then \(q\); thus it is the required arbitrary join.
+\end{lemma}
+\begin{proof}
+Restrict a faithful corner state to a nonzero subprojection and normalize it. For \(p_n\in\mathcal P\), choose normal states \(\omega_n\) supported on the nonzero \(p_n\). A sum with strictly positive summable coefficients has support \(\bigvee_n p_n\). To check this last assertion, put \(q=\bigvee_n p_n\). The sum vanishes on \(1-q\). If \(a\in(qMq)_+\) and every \(\omega_n(a)=0\), corner faithfulness gives \(p_nap_n=0\), hence \(a^{1/2}p_n=0\). Since the ranges of the \(p_n\) span a dense subspace of \(qH\), this forces \(a=0\). Thus the normalized sum is faithful on \(qMq\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}103-\allowbreak{}107}
+\unituses{\ref{oa:sigma-finite-projections-and-faithful-corner-state-maps}, \ref{oa:finite-and-arbitrary-joins-of-projections-by-supports}, \ref{oa:norm-closure-of-the-specified-predual-and-its-positive-cone}, \ref{oa:bounded-positive-functional-support-from-null-projection-joins}, \ref{oa:the-unique-positive-square-root-and-its-commutation-property}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Faithful corner states transported by a partial isometry]\label{oa:faithful-corner-states-transported-by-a-partial-isometry}
+If \(u^*u=p\), \(uu^*=q\), a faithful state on \(pMp\) transports to \(qMq\) by \(a\mapsto\omega(u^*au)\). This proves invariance under equivalence.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}109-\allowbreak{}109}
+\unituses{\ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}, \ref{oa:corner-compression-transports-the-exact-ultraweak-tests}, \ref{oa:sigma-finite-projections-and-faithful-corner-state-maps}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[The sigma finite corner union is a two-sided star ideal]\label{oa:the-sigma-finite-corner-union-is-a-two-sided-star-ideal}
+Subprojections and countable joins of members of \(\mathcal P\) again belong to \(\mathcal P\). Equivalent projections have this property simultaneously. Consequently \(J\) is a two-sided *-ideal, and the ultraweak limit of a sequence in \(J\) belongs to \(J\).
+
+\textbf{Joins used in the proof.} For finitely many projections \(e_j\), the kernel of \(a=\sum_j e_j\) is \(\bigcap_j\ker e_j\), since \(\langle a\xi,\xi\rangle=\sum_j\|e_j\xi\|^2\). Hence \(s(a)\), constructed in BK06, is the projection onto the closed span of their ranges and is their join. For an arbitrary family take the increasing net of finite joins. BK04 gives its strong limit \(q\in M\). Bounded multiplication gives \(q^2=q=q^*\). It contains each original range, and every projection containing those ranges bounds every finite join and then \(q\); thus it is the required arbitrary join.
+
+\textbf{Proof.} Restrict a faithful corner state to a nonzero subprojection and normalize it. For \(p_n\in\mathcal P\), choose normal states \(\omega_n\) supported on the nonzero \(p_n\). A sum with strictly positive summable coefficients has support \(\bigvee_n p_n\). To check this last assertion, put \(q=\bigvee_n p_n\). The sum vanishes on \(1-q\). If \(a\in(qMq)_+\) and every \(\omega_n(a)=0\), corner faithfulness gives \(p_nap_n=0\), hence \(a^{1/2}p_n=0\). Since the ranges of the \(p_n\) span a dense subspace of \(qH\), this forces \(a=0\). Thus the normalized sum is faithful on \(qMq\).
+
+If \(u^*u=p\), \(uu^*=q\), a faithful state on \(pMp\) transports to \(qMq\) by \(a\mapsto\omega(u^*au)\). This proves invariance under equivalence.
+\end{lemma}
+\begin{proof}
+An element belongs to \(J\) precisely when its left and right support projections belong to \(\mathcal P\): one direction follows by taking subprojections; the other uses their finite join. The right support of \(ax\) is at most the right support of \(x\). The two supports of \(ax\) are equivalent by polar decomposition, so \(ax\in J\) if \(x\in J\). Adjoints give the right ideal property, while finite joins handle sums. Finally, if \(x_n\in J\), one countable join \(q\in\mathcal P\) satisfies \(x_n=qx_nq\) for all \(n\). If \(x_n\to x\) ultraweakly, fixed multiplication gives \(x=qxq\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}103-\allowbreak{}111}
+\unituses{\ref{oa:subprojections-and-countable-joins-of-sigma-finite-projections}, \ref{oa:faithful-corner-states-transported-by-a-partial-isometry}, \ref{oa:bounded-polar-strong-star-regularization}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[A sequence of sigma finite corner elements stays in one corner]\label{oa:a-sequence-of-sigma-finite-corner-elements-stays-in-one-corner}
+An element belongs to \(J\) precisely when its left and right support projections belong to \(\mathcal P\): one direction follows by taking subprojections; the other uses their finite join. The right support of \(ax\) is at most the right support of \(x\). The two supports of \(ax\) are equivalent by polar decomposition, so \(ax\in J\) if \(x\in J\). Adjoints give the right ideal property, while finite joins handle sums. Finally, if \(x_n\in J\), one countable join \(q\in\mathcal P\) satisfies \(x_n=qx_nq\) for all \(n\). If \(x_n\to x\) ultraweakly, fixed multiplication gives \(x=qxq\). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}111-\allowbreak{}111}
+\unituses{\ref{oa:subprojections-and-countable-joins-of-sigma-finite-projections}, \ref{oa:the-sigma-finite-corner-union-is-a-two-sided-star-ideal}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Orthogonal sigma finite projections sum to the identity]\label{oa:orthogonal-sigma-finite-projections-sum-to-the-identity}
+There is an orthogonal family \((p_i)_{i\in I}\subseteq\mathcal P\) with sum \(1\). Indeed, every nonzero projection \(e\) contains a nonzero member of \(\mathcal P\): choose \(\omega\in M_*^+\) with \(\omega(e)>0\), compress to \(eMe\), and take its support. A maximal orthogonal family, obtained by Zorn's lemma, must therefore have supremum \(1\). No assertion that \(I\) is countable is made.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}113-\allowbreak{}113}
+\unituses{\ref{oa:sigma-finite-projections-and-faithful-corner-state-maps}, \ref{oa:finite-and-arbitrary-joins-of-projections-by-supports}, \ref{oa:positive-vector-series-detect-operators-and-positivity}, \ref{oa:corner-compression-transports-the-exact-ultraweak-tests}, \ref{oa:bounded-positive-functional-support-from-null-projection-joins}, \texttt{ext:\allowbreak{}ZFC axiom of choice}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Sigma finite projections and the countable corner ideal]\label{oa:sigma-finite-projections-and-the-countable-corner-ideal}
+Call a projection \(p\) \textbf{sigma-finite} if \(pMp\) has a faithful normal state; include \(0\) in this class. Equivalently, a nonzero such \(p\) is the support of a normal state on \(M\): extend a state of \(pMp\) by \(x\mapsto\omega(pxp)\), or restrict a state with support \(p\).
+
+Let \(\mathcal P\) be these projections and define
+
+\[
+J=\bigcup_{p\in\mathcal P}pMp.
+\]
+
+\textbf{Projection facts.} Subprojections and countable joins of members of \(\mathcal P\) again belong to \(\mathcal P\). Equivalent projections have this property simultaneously. Consequently \(J\) is a two-sided *-ideal, and the ultraweak limit of a sequence in \(J\) belongs to \(J\).
+\end{lemma}
+\begin{proof}
+\textbf{Joins used in the proof.} For finitely many projections \(e_j\), the kernel of \(a=\sum_j e_j\) is \(\bigcap_j\ker e_j\), since \(\langle a\xi,\xi\rangle=\sum_j\|e_j\xi\|^2\). Hence \(s(a)\), constructed in BK06, is the projection onto the closed span of their ranges and is their join. For an arbitrary family take the increasing net of finite joins. BK04 gives its strong limit \(q\in M\). Bounded multiplication gives \(q^2=q=q^*\). It contains each original range, and every projection containing those ranges bounds every finite join and then \(q\); thus it is the required arbitrary join.
+
+\textbf{Proof.} Restrict a faithful corner state to a nonzero subprojection and normalize it. For \(p_n\in\mathcal P\), choose normal states \(\omega_n\) supported on the nonzero \(p_n\). A sum with strictly positive summable coefficients has support \(\bigvee_n p_n\). To check this last assertion, put \(q=\bigvee_n p_n\). The sum vanishes on \(1-q\). If \(a\in(qMq)_+\) and every \(\omega_n(a)=0\), corner faithfulness gives \(p_nap_n=0\), hence \(a^{1/2}p_n=0\). Since the ranges of the \(p_n\) span a dense subspace of \(qH\), this forces \(a=0\). Thus the normalized sum is faithful on \(qMq\).
+
+If \(u^*u=p\), \(uu^*=q\), a faithful state on \(pMp\) transports to \(qMq\) by \(a\mapsto\omega(u^*au)\). This proves invariance under equivalence.
+
+An element belongs to \(J\) precisely when its left and right support projections belong to \(\mathcal P\): one direction follows by taking subprojections; the other uses their finite join. The right support of \(ax\) is at most the right support of \(x\). The two supports of \(ax\) are equivalent by polar decomposition, so \(ax\in J\) if \(x\in J\). Adjoints give the right ideal property, while finite joins handle sums. Finally, if \(x_n\in J\), one countable join \(q\in\mathcal P\) satisfies \(x_n=qx_nq\) for all \(n\). If \(x_n\to x\) ultraweakly, fixed multiplication gives \(x=qxq\). \(\square\)
+
+There is an orthogonal family \((p_i)_{i\in I}\subseteq\mathcal P\) with sum \(1\). Indeed, every nonzero projection \(e\) contains a nonzero member of \(\mathcal P\): choose \(\omega\in M_*^+\) with \(\omega(e)>0\), compress to \(eMe\), and take its support. A maximal orthogonal family, obtained by Zorn's lemma, must therefore have supremum \(1\). No assertion that \(I\) is countable is made.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}95-\allowbreak{}113}
+\unituses{\ref{oa:sigma-finite-projections-and-faithful-corner-state-maps}, \ref{oa:finite-and-arbitrary-joins-of-projections-by-supports}, \ref{oa:subprojections-and-countable-joins-of-sigma-finite-projections}, \ref{oa:faithful-corner-states-transported-by-a-partial-isometry}, \ref{oa:the-sigma-finite-corner-union-is-a-two-sided-star-ideal}, \ref{oa:a-sequence-of-sigma-finite-corner-elements-stays-in-one-corner}, \ref{oa:orthogonal-sigma-finite-projections-sum-to-the-identity}}\end{unitnotes}
+
+\section{Universal bidual representations}
+\begin{standing}N is a concrete von Neumann algebra with its identity on its Hilbert space, and I is an ultraweakly closed two-sided star ideal of N. Zero ideals and the zero Hilbert space are included.\end{standing}
+\begin{lemma}[Resolvent cutoffs put every positive ideal support back in the ideal]\label{oa:resolvent-cutoffs-put-every-positive-ideal-support-back-in-the-ideal}
+Let \(N\) be a concrete von Neumann algebra and \(I\) an ultraweakly
+closed two-sided *-ideal. For \(b\in I_+\), the elements
+
+\[
+ b(b+\varepsilon1)^{-1}\in I,\qquad \varepsilon>0,
+\]
+
+are bounded by one and increase strongly to the support \(s(b)\) as
+\(\varepsilon\) decreases to zero, by OA-MOD-BK-06. Hence \(s(b)\in I\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}331-\allowbreak{}339}
+\unituses{\ref{oa:support-from-continuous-resolvents}}\end{unitnotes}
+\begin{standing}N is a concrete von Neumann algebra with its identity on its Hilbert space, and I is an ultraweakly closed two-sided star ideal of N. Zero ideals and the zero Hilbert space are included.\end{standing}
+\begin{lemma}[Positive ideal supports have a supremum lying in the ideal]\label{oa:positive-ideal-supports-have-a-supremum-lying-in-the-ideal}
+For two positive elements, the null space of their sum is the
+intersection of their null spaces: evaluate its nonnegative quadratic
+form. Therefore
+\(s(b+c)=s(b)\vee s(c)\).
+The supports of the positive elements of \(I\) form an upward-directed
+family of projections. Their supremum \(p\) belongs to \(I\), by bounded
+monotone convergence and ultraweak closedness. Include the support of
+zero, so this assertion also covers \(I=0\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}340-\allowbreak{}347}
+\unituses{\ref{oa:resolvent-cutoffs-put-every-positive-ideal-support-back-in-the-ideal}, \ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:support-from-continuous-resolvents}}\end{unitnotes}
+\begin{standing}N is a concrete von Neumann algebra with its identity on its Hilbert space, and I is an ultraweakly closed two-sided star ideal of N. Zero ideals and the zero Hilbert space are included.\end{standing}
+\begin{lemma}[Conjugation of the ideal supports proves centrality of their supremum]\label{oa:conjugation-of-the-ideal-supports-proves-centrality-of-their-supremum}
+For every unitary \(v\in N\), conjugation carries \(I_+\) onto itself
+and \(s(vbv^*)=vs(b)v^*\), so \(vpv^*=p\). By OA-MOD-BK-08, \(p\) commutes
+with all of \(N\): it is central.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}349-\allowbreak{}351}
+\unituses{\ref{oa:positive-ideal-supports-have-a-supremum-lying-in-the-ideal}, \ref{oa:four-unitaries-span-unital-operator-algebra}}\end{unitnotes}
+\begin{standing}N is a concrete von Neumann algebra with its identity on its Hilbert space, and I is an ultraweakly closed two-sided star ideal of N. Zero ideals and the zero Hilbert space are included.\end{standing}
+\begin{lemma}[The unique central support projection generates the whole closed ideal]\label{oa:the-unique-central-support-projection-generates-the-whole-closed-ideal}
+For \(a\in I\), both \(a^*a\) and \(aa^*\) lie in \(I_+\), and their
+supports are at most \(p\). Since
+\(\|a(1-p)\xi\|^2=\langle a^*a(1-p)\xi,(1-p)\xi\rangle=0\),
+one has \(a=ap\); similarly \(a=pa\).
+Conversely \(p\in I\) and the ideal property give \(Np\subseteq I\).
+Thus
+
+\begin{equation*}
+I=Np.
+\tag{UB.17}
+\end{equation*}
+
+The projection is unique, because it is the identity of that ideal.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}352-\allowbreak{}364}
+\unituses{\ref{oa:positive-ideal-supports-have-a-supremum-lying-in-the-ideal}, \ref{oa:conjugation-of-the-ideal-supports-proves-centrality-of-their-supremum}, \ref{oa:support-from-continuous-resolvents}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero algebras. j\_A:A to A** is evaluation, pi\_u is the faithful nondegenerate universal representation, and M=pi\_u(A) double commutant on its specified Hilbert space. R:M\_* to A* is the already proved onto linear isometry R(rho)=rho composed with pi\_u. A** initially has its Banach dual norm and weak-star topology. A representation pi:A to B(K) is allowed to be degenerate. K0 is closure of span pi(A)K and q its orthogonal projection. Nondegenerate assertions use K0=K; the zero Hilbert space is included. Concrete normal means ultraweakly continuous. All topological convergence uses arbitrary nets, with only explicitly proved uniform bounds.\end{standing}
+\begin{theorem}[Closed von Neumann ideals and the central kernel of a bidual extension]\label{oa:closed-von-neumann-ideals-and-the-central-kernel-of-a-bidual-extension}
+Let \(N\) be a concrete von Neumann algebra and \(I\) an ultraweakly
+closed two-sided *-ideal. For \(b\in I_+\), the elements
+\end{theorem}
+\begin{proof}
+\[
+ b(b+\varepsilon1)^{-1}\in I,\qquad \varepsilon>0,
+\]
+
+are bounded by one and increase strongly to the support \(s(b)\) as
+\(\varepsilon\) decreases to zero, by OA-MOD-BK-06. Hence \(s(b)\in I\).
+For two positive elements, the null space of their sum is the
+intersection of their null spaces: evaluate its nonnegative quadratic
+form. Therefore
+\(s(b+c)=s(b)\vee s(c)\).
+The supports of the positive elements of \(I\) form an upward-directed
+family of projections. Their supremum \(p\) belongs to \(I\), by bounded
+monotone convergence and ultraweak closedness. Include the support of
+zero, so this assertion also covers \(I=0\).
+
+For every unitary \(v\in N\), conjugation carries \(I_+\) onto itself
+and \(s(vbv^*)=vs(b)v^*\), so \(vpv^*=p\). By OA-MOD-BK-08, \(p\) commutes
+with all of \(N\): it is central.
+For \(a\in I\), both \(a^*a\) and \(aa^*\) lie in \(I_+\), and their
+supports are at most \(p\). Since
+\(\|a(1-p)\xi\|^2=\langle a^*a(1-p)\xi,(1-p)\xi\rangle=0\),
+one has \(a=ap\); similarly \(a=pa\).
+Conversely \(p\in I\) and the ideal property give \(Np\subseteq I\).
+Thus
+
+\begin{equation*}
+I=Np.
+\tag{UB.17}
+\end{equation*}
+
+The projection is unique, because it is the identity of that ideal.
+
+Apply this result to \(\ker T\) from OA-MOD-UB-06, after the concrete
+identification \(A^{**}\cong M\). Set \(z=1-p\). Then
+
+\begin{equation*}
+T(X)=T(zX),\qquad \ker(T|_{zA^{**}})=0.
+\tag{UB.18}
+\end{equation*}
+
+OA-MOD-UB-02 makes this restriction isometric.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}331-\allowbreak{}332}
+\unituses{\ref{oa:resolvent-cutoffs-put-every-positive-ideal-support-back-in-the-ideal}, \ref{oa:positive-ideal-supports-have-a-supremum-lying-in-the-ideal}, \ref{oa:conjugation-of-the-ideal-supports-proves-centrality-of-their-supremum}, \ref{oa:the-unique-central-support-projection-generates-the-whole-closed-ideal}, \ref{oa:the-normal-extension-kernel-has-an-exact-complementary-central-corner}, \ref{oa:the-complementary-central-restriction-preserves-the-exact-c-star-norm}}\end{unitnotes}

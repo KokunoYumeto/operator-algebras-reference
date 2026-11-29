@@ -3112,6 +3112,24 @@ The Hilbert--Schmidt norm enters only through Lemma 11.1: a block of rank at mos
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}1253-\allowbreak{}1253}
 \unituses{\ref{oa:finite-rank-almost-reducing-spectral-projections}, \ref{oa:trace-class-singular-value-characterization}, \ref{oa:trace-class-obstruction-to-diagonalization}, \ref{oa:kato-rosenblum-trace-class-scattering}}\end{unitnotes}
 
+\section{Abstract analyticity and complete tomita algebras}
+\begin{standing}Delta is positive, injective and self-adjoint on H; s is real, and every power uses its maximal spectral domain.\end{standing}
+\begin{lemma}[The sum of opposite half powers has its exact self-adjoint domain and bounded inverse]\label{oa:abstract-tomita-completion-provider-116}
+On that domain it agrees with
+\(D_s=e^{-s/2}\Delta^{1/2}+e^{s/2}\Delta^{-1/2}\).
+This is the self-adjoint spectral function on
+\(D(\Delta^{1/2})\cap D(\Delta^{-1/2})\): positivity of the summands makes integrability of its square equivalent to integrability of both squares. Its scalar value is at least two, so it has a bounded everywhere-defined inverse. The operators \(T_s\) and \(D_s^{-1}\) agree on the dense range just proved, giving
+
+\begin{equation*}
+T_s=D_s^{-1}
+ =e^{s/2}\Delta^{1/2}(\Delta+e^s)^{-1}
+ =\int_{\mathbb R}k_s(t)\Delta^{it}\,dt.
+\tag{MF.55}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}726-\allowbreak{}734}
+\unituses{\ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
+
 \section{Banach algebra preliminaries}
 \begin{standing}Algebras are complex and associative; commutativity, an identity and completeness are imposed only where stated. The zero algebra is unital with identity 0. A general unital Banach algebra is not assumed to satisfy ||1||=1. An involution is conjugate-linear, reverses products and squares to the identity. An involutive Banach algebra here has an isometric involution; a C*-algebra additionally satisfies ||x*x||=||x||².\end{standing}
 \begin{definition}[Involutions, involutive Banach algebras and the C*-identity]\label{oa:involutive-banach-algebras-and-c-star-definition}
@@ -3388,6 +3406,50 @@ For the general claim, \(\sigma_B(x)\subseteq\sigma_A(x)\) is Proposition 4.2(3)
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}249-\allowbreak{}252}
 \unituses{\ref{oa:algebraic-spectrum-identities}, \texttt{ext:\allowbreak{}elementary determinant multiplicativity for finite complex matrices}, \ref{oa:banach-disc-algebra-spectrum-and-subalgebra-boundaries}}\end{unitnotes}
+
+\section{Block models right gaussian bounds and complex cores}
+\begin{standing}Delta is an injective positive self-adjoint operator on an arbitrary complex Hilbert space. Its complex powers have maximal spectral domains, and r>0. The family w1,...,wm is finite.\end{standing}
+\begin{lemma}[The finite common-power domain is a Hilbert space in its graph norm]\label{oa:modular-tail-provider-165}
+For finitely many \(w_1,\ldots,w_m\), put
+
+\begin{equation*}
+D_W=\bigcap_{j=1}^mD(\Delta^{w_j}),\qquad
+\|\eta\|_W^2=\|\eta\|^2+\sum_{j=1}^m\|\Delta^{w_j}\eta\|^2.
+\tag{MF.78}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The common domain is complete in the displayed graph norm: a Cauchy sequence has limits for its original vector and each image, and closedness of each power identifies all the limits. For \(\eta\in D_W\), \(0\leq g_r\leq1\) and \(g_r\to1\) pointwise give
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}1022-\allowbreak{}1027}
+\unituses{\ref{oa:modular-tail-provider-163}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
+\begin{standing}Delta is an injective positive self-adjoint operator on an arbitrary complex Hilbert space. Its complex powers have maximal spectral domains, and r>0. The family w1,...,wm is finite.\end{standing}
+\begin{lemma}[Gaussian smoothing is bounded from H into the finite graph domain]\label{oa:modular-tail-provider-166}
+With \(a_j=\operatorname{Re}w_j\), one has
+
+\begin{equation*}
+\|G_r\eta\|_W\leq C_{r,W}\|\eta\|,\qquad
+C_{r,W}=\left(1+\sum_{j=1}^me^{2ra_j^2}\right)^{1/2}.
+\tag{MF.79}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The spectral norm estimate proves (MF.77); summing its squares together with \(\|G_r\|\leq1\) proves (MF.79). Equality in the uniform bound need not be attained on a particular operator's spectrum.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}1030-\allowbreak{}1035}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem\#\allowbreak{}164}, \ref{oa:modular-tail-provider-165}}\end{unitnotes}
+\begin{standing}Delta is an injective positive self-adjoint operator on an arbitrary complex Hilbert space. Its complex powers have maximal spectral domains, and r>0. The family w1,...,wm is finite.\end{standing}
+\begin{lemma}[Gaussian smoothing converges in each finite common complex graph norm]\label{oa:modular-tail-provider-167}
+The common domain is complete in the displayed graph norm: a Cauchy sequence has limits for its original vector and each image, and closedness of each power identifies all the limits. For \(\eta\in D_W\), \(0\leq g_r\leq1\) and \(g_r\to1\) pointwise give
+
+\begin{equation*}
+\|G_r\eta-\eta\|_W\longrightarrow0
+\quad(r\to\infty)
+\tag{MF.81}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}1047-\allowbreak{}1052}
+\unituses{\ref{oa:modular-tail-provider-163}, \ref{oa:modular-tail-provider-165}, \ref{oa:vector-dominated-spectral-convergence}}\end{unitnotes}
 
 \section{Bounded calculus contract}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars.\end{standing}
@@ -4035,7 +4097,7 @@ The domain is a complex vector space and \(A^*\) is conjugate-linear. Indeed, re
 \(A^*(\lambda y)=\overline\lambda A^*y\).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}tomita-\allowbreak{}closability.\allowbreak{}md:\allowbreak{}88-\allowbreak{}104}
-\unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CI.\allowbreak{}md:\allowbreak{}15-\allowbreak{}21}\end{unitnotes}
+\unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CI.\allowbreak{}md:\allowbreak{}15-\allowbreak{}21; OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}23-\allowbreak{}29}\end{unitnotes}
 \begin{standing}H and K are arbitrary complex Hilbert spaces, including the zero space; inner products are linear in the first variable. Operators include their specified domains. Antilinear operators have complex-linear domains; the adjoint convention is <Ax,y>=<A*y,x>. No separability assumption is imposed.\end{standing}
 \begin{lemma}[The bounded-functional test for the antilinear adjoint domain]\label{oa:antilinear-adjoint-bounded-functional-domain-test}
 The Riesz theorem gives the equivalent test
@@ -5887,6 +5949,14 @@ For the second claim, let \(f(1/m)=2^{m^2}\) for \(m\geq3\), and \(f=0\) at all 
 \end{example}
 \begin{unitnotes}\unitsource{function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}511-\allowbreak{}511}\end{unitnotes}
 
+\section{Compact coefficient actions}
+\begin{standing}G has the fixed locally compact Hausdorff left Haar standing, H=L2(G), N=lambda(G) double-prime, and W is the actual PF149/150 shear. Products of Radon spaces use Haar77. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{} A(G) is the original pair-defined space with exact predual map146, norm 147 and involution148. E is the linear span of compact-vector left coefficients; it is not assumed closed under multiplication. The formula Gamma\_\allowbreak{}tilde(x)=W*(x tensor I)W is defined on B(H). Its restriction to N is Gamma154. Group-like means a nonzero x in B(H) satisfying this formula equal to x tensor x; membership in N is proved before using its predual.\end{standing}
+\begin{lemma}[Summable squared errors identify the uniform and L2 limits on the whole Haar space]\label{oa:summable-squared-errors-identify-the-uniform-and-l2-limits-on-the-whole-haar-space}
+The maps \(x:H\to H\) and \(\Theta_x:A(G)\to A(G)\) are bounded. Apply them to (PF.38), use (PF.35), and compare the \(L^2\) and uniform limits. Choose a subsequence whose squared \(L^2\) errors have finite sum. Sequential monotone convergence applied to the sum of their squared pointwise errors gives convergence almost everywhere on the whole measure space, even when it is not sigma-finite. The uniform limit of the continuous representatives is \(\Theta_x(f^n)\), so the two limits agree almost everywhere. Consequently
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}514-\allowbreak{}514}
+\unituses{\ref{oa:nonnegative-monotone-convergence-arbitrary-measure}, \ref{oa:nonnegative-integral-additivity-and-series}}\end{unitnotes}
+
 \section{Compact function approximation}
 \begin{standing}The interval [a,b] is closed and bounded, with a≤b. Functions and polynomials are complex, with a real-coefficient conclusion for real functions.\end{standing}
 \begin{corollary}[Polynomial approximation on a closed interval]\label{oa:sw-weierstrass-closed-interval}
@@ -6185,6 +6255,21 @@ If \(\mu\notin f(\sigma(T))\), applying the calculus to \(1/(f-\mu)\) gives an i
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}66-\allowbreak{}74}
 \unituses{\ref{oa:selfadjoint-interval-continuous-calculus}, \ref{oa:selfadjoint-spectrum-approximate-eigenvectors}, \ref{oa:interval-calculus-vanishing-on-spectrum}, \ref{oa:continuous-extension-from-real-compact-set}}\end{unitnotes}
 
+\section{Double commutant topologies}
+\begin{standing}H is an arbitrary complex Hilbert space, including the zero space. Inner products are linear in the first variable. Operators are bounded and everywhere defined. No separability hypothesis is imposed. The six operator topologies have exactly the vector and square-\allowbreak{}summable-\allowbreak{}vector seminorms at source 43–52. The starred maps are treated over the underlying real Hilbert space when real linearity is needed. Every bounded-net conclusion retains a common finite operator-norm bound. Self-adjointness and nondegeneracy are imposed only on the components whose statements state them.\end{standing}
+\begin{lemma}[Monotone positive nets converge in the stated sequence topologies]\label{oa:monotone-positive-nets-converge-in-the-stated-sequence-topologies}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \emph{Increasing nets.} If \(0\le x_\lambda\) increases and \(\sup_\lambda\|x_\lambda\|<\infty\), then \(x_\lambda\) converges strongly to its least upper bound, by Vigier's theorem (V). The operators are self-adjoint, so by (d) the convergence is also \(\sigma\)-strong\(^*\) and \(\sigma\)-weak.
+\end{enumerate}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}73-\allowbreak{}73}
+\unituses{\ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:bounded-strong-convergence-upgrades-to-sequence-tests}, \ref{oa:continuous-identity-maps-among-the-operator-topologies}}\end{unitnotes}
+
 \section{Elementary operator norm tests}
 \begin{standing}p and q are commuting orthogonal projections on any Hilbert space.\end{standing}
 \begin{lemma}[Distinct commuting orthogonal projections have norm distance one]\label{oa:commuting-projections-have-unit-distance-when-distinct}
@@ -6242,6 +6327,125 @@ Let \(A=C(\mathbb T)\), the continuous functions on the unit circle, and let \(z
 \end{example}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}banach-\allowbreak{}algebras-\allowbreak{}spectrum-\allowbreak{}holomorphic-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}gelfand-\allowbreak{}theory.\allowbreak{}md:\allowbreak{}651-\allowbreak{}651}
 \unituses{\ref{oa:hfc-exponentials-principal-logarithms-and-the-identity-component}, \ref{oa:exact-exponential-kernel-and-circle}}\end{unitnotes}
+
+\section{Full multiplier graphs and two quadratic calculus}
+\begin{standing}S is a closed densely defined antilinear involution on a complex Hilbert space; D(S) is given either its inherited Hilbert norm or its graph norm.\end{standing}
+\begin{lemma}[The inherited domain topology is compared through explicit identity maps]\label{oa:hilbert-approximation-graph-provider-52}
+The induced Hilbert topology on \(D(S)\) is not its graph-norm topology. Nor does this proposition assert that the \(\mathcal A_l\) graph is closed in \(H\times M\). A later example shows that even operator-norm convergence in the second coordinate does not justify that larger ambient space.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}107-\allowbreak{}107}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including the zero space, with inner product linear in the first variable. x\_i and x are bounded operators on H, indexed by an arbitrary directed set. D1,D2 are dense complex-linear subspaces; x\_i xi tends to x xi on D1, and x\_i-star eta tends to x-star eta on D2. No uniform operator-norm bound is assumed.\end{standing}
+\begin{lemma}[One bounded self-adjoint block records both first-order maps]\label{oa:hilbert-approximation-graph-provider-53}
+On \(H\oplus H\) form the bounded self-adjoint operators
+
+\begin{equation*}
+h_i=\begin{pmatrix}0&x_i^*\\x_i&0\end{pmatrix},
+\qquad
+h=\begin{pmatrix}0&x^*\\x&0\end{pmatrix}.
+\tag{HAP.11}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For \(\zeta=(\xi,\eta)\in D_1\oplus D_2\), the two limits in (HAP.9) give \(h_i\zeta\to h\zeta\). This product subspace is dense in \(H\oplus H\), hence is a graph core for the bounded operator \(h\). Apply SK-09 to the bounded continuous function \(g(t)=f(t^2)\). It gives \(g(h_i)\to g(h)\) strongly.
+
+Since \(h_i^2=\operatorname{diag}(x_i^*x_i,x_i x_i^*)\), the composition and direct-sum properties of bounded functional calculus give
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}132-\allowbreak{}138}
+\unituses{\ref{oa:rectangular-adjoints-and-cstar-norm}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including the zero space, with inner product linear in the first variable. x\_i and x are bounded operators on H, indexed by an arbitrary directed set. D1,D2 are dense complex-linear subspaces; x\_i xi tends to x xi on D1, and x\_i-star eta tends to x-star eta on D2. No uniform operator-norm bound is assumed.\end{standing}
+\begin{lemma}[The direct sum of the two test spaces is a graph core for the limit block]\label{oa:hilbert-approximation-graph-provider-54}
+Each dense test set may be replaced by its complex linear span, because convergence in its half of (HAP.9) extends through finite linear combinations. The two subspaces may be different; no common dense intersection is required.
+\end{lemma}
+\begin{proof}
+For \(\zeta=(\xi,\eta)\in D_1\oplus D_2\), the two limits in (HAP.9) give \(h_i\zeta\to h\zeta\). This product subspace is dense in \(H\oplus H\), hence is a graph core for the bounded operator \(h\). Apply SK-09 to the bounded continuous function \(g(t)=f(t^2)\). It gives \(g(h_i)\to g(h)\) strongly.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}130-\allowbreak{}130}
+\unituses{\ref{oa:hilbert-approximation-graph-provider-53}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including the zero space, with inner product linear in the first variable. x\_i and x are bounded operators on H, indexed by an arbitrary directed set. D1,D2 are dense complex-linear subspaces; x\_i xi tends to x xi on D1, and x\_i-star eta tends to x-star eta on D2. No uniform operator-norm bound is assumed. f is bounded continuous on [0,infinity).\end{standing}
+\begin{lemma}[The common-core spectral theorem applies to the bounded function f(t squared)]\label{oa:hilbert-approximation-graph-provider-55}
+For \(\zeta=(\xi,\eta)\in D_1\oplus D_2\), the two limits in (HAP.9) give \(h_i\zeta\to h\zeta\). This product subspace is dense in \(H\oplus H\), hence is a graph core for the bounded operator \(h\). Apply SK-09 to the bounded continuous function \(g(t)=f(t^2)\). It gives \(g(h_i)\to g(h)\) strongly.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}141-\allowbreak{}141}
+\unituses{\ref{oa:hilbert-approximation-graph-provider-54}, \ref{oa:common-core-strong-resolvent-convergence}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including the zero space, with inner product linear in the first variable. x\_i and x are bounded operators on H, indexed by an arbitrary directed set. D1,D2 are dense complex-linear subspaces; x\_i xi tends to x xi on D1, and x\_i-star eta tends to x-star eta on D2. No uniform operator-norm bound is assumed. f is bounded continuous on [0,infinity).\end{standing}
+\begin{lemma}[The block functional calculus is the exact diagonal quadratic calculus]\label{oa:hilbert-approximation-graph-provider-56}
+Since \(h_i^2=\operatorname{diag}(x_i^*x_i,x_i x_i^*)\), the composition and direct-sum properties of bounded functional calculus give
+
+\[
+g(h_i)=
+\begin{pmatrix}f(x_i^*x_i)&0\\0&f(x_i x_i^*)\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+Those properties also follow by uniformly approximating \(f\) by polynomials on an interval containing the spectrum of the individual \(h_i^2\); the interval may depend on \(i\). Testing the two coordinate subspaces proves (HAP.10).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}143-\allowbreak{}148}
+\unituses{\ref{oa:hilbert-approximation-graph-provider-53}, \ref{oa:selfadjoint-interval-continuous-calculus}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including the zero space, with inner product linear in the first variable. x\_i and x are bounded operators on H, indexed by an arbitrary directed set. D1,D2 are dense complex-linear subspaces; x\_i xi tends to x xi on D1, and x\_i-star eta tends to x-star eta on D2. No uniform operator-norm bound is assumed. f is bounded continuous on [0,infinity).\end{standing}
+\begin{lemma}[Coordinate inclusions and projections give both strong quadratic limits]\label{oa:hilbert-approximation-graph-provider-57}
+\begin{equation*}
+f(x_i^*x_i)\longrightarrow f(x^*x),\qquad
+f(x_i x_i^*)\longrightarrow f(xx^*)
+\quad\hbox{strongly}.
+\tag{HAP.10}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Those properties also follow by uniformly approximating \(f\) by polynomials on an interval containing the spectrum of the individual \(h_i^2\); the interval may depend on \(i\). Testing the two coordinate subspaces proves (HAP.10).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}122-\allowbreak{}125}
+\unituses{\ref{oa:hilbert-approximation-graph-provider-55}, \ref{oa:hilbert-approximation-graph-provider-56}}\end{unitnotes}
+\begin{standing}H=ell2 of the positive integers, P\_n is the projection onto e\_n, x\_n=n P\_n, x=0, D1=D2=c00.\end{standing}
+\begin{example}[An explicit dense-core sequence loses the quadratic limit for an unbounded function]\label{oa:hilbert-approximation-graph-provider-58}
+Boundedness of \(f\) is essential. Knowing both first-order limits on a dense domain does not alone provide convergence of the unrestricted quadratic products.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}152-\allowbreak{}152}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including the zero space, with inner product linear in the first variable. x\_i and x are bounded operators on H, indexed by an arbitrary directed set. D1,D2 are dense complex-linear subspaces; x\_i xi tends to x xi on D1, and x\_i-star eta tends to x-star eta on D2. No uniform operator-norm bound is assumed. f is bounded continuous on [0,infinity).\end{standing}
+\begin{lemma}[Two quadratic functional calculi converge from the separate dense test spaces]\label{oa:hilbert-approximation-graph-provider-3}
+Let \((x_i)\) be a net of bounded operators on \(H\), and let \(x\in B(H)\). Suppose dense linear subspaces \(D_1,D_2\subseteq H\) satisfy
+
+\begin{equation*}
+x_i\xi\longrightarrow x\xi\quad(\xi\in D_1),\qquad
+x_i^*\eta\longrightarrow x^*\eta\quad(\eta\in D_2).
+\tag{HAP.9}
+\end{equation*}
+
+For every bounded continuous \(f:[0,\infty)\to\mathbb C\),
+
+\begin{equation*}
+f(x_i^*x_i)\longrightarrow f(x^*x),\qquad
+f(x_i x_i^*)\longrightarrow f(xx^*)
+\quad\hbox{strongly}.
+\tag{HAP.10}
+\end{equation*}
+
+No bound on \(\sup_i\|x_i\|\) is assumed.
+
+Each dense test set may be replaced by its complex linear span, because convergence in its half of (HAP.9) extends through finite linear combinations. The two subspaces may be different; no common dense intersection is required.
+\end{lemma}
+\begin{proof}
+On \(H\oplus H\) form the bounded self-adjoint operators
+
+\begin{equation*}
+h_i=\begin{pmatrix}0&x_i^*\\x_i&0\end{pmatrix},
+\qquad
+h=\begin{pmatrix}0&x^*\\x&0\end{pmatrix}.
+\tag{HAP.11}
+\end{equation*}
+
+For \(\zeta=(\xi,\eta)\in D_1\oplus D_2\), the two limits in (HAP.9) give \(h_i\zeta\to h\zeta\). This product subspace is dense in \(H\oplus H\), hence is a graph core for the bounded operator \(h\). Apply SK-09 to the bounded continuous function \(g(t)=f(t^2)\). It gives \(g(h_i)\to g(h)\) strongly.
+
+Since \(h_i^2=\operatorname{diag}(x_i^*x_i,x_i x_i^*)\), the composition and direct-sum properties of bounded functional calculus give
+
+\[
+g(h_i)=
+\begin{pmatrix}f(x_i^*x_i)&0\\0&f(x_i x_i^*)\end{pmatrix}.
+\]
+
+Those properties also follow by uniformly approximating \(f\) by polynomials on an interval containing the spectrum of the individual \(h_i^2\); the interval may depend on \(i\). Testing the two coordinate subspaces proves (HAP.10).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}111-\allowbreak{}130}
+\unituses{\ref{oa:hilbert-approximation-graph-provider-53}, \ref{oa:hilbert-approximation-graph-provider-54}, \ref{oa:hilbert-approximation-graph-provider-55}, \ref{oa:hilbert-approximation-graph-provider-56}, \ref{oa:hilbert-approximation-graph-provider-57}}\end{unitnotes}
 
 \section{Function approximation}
 \begin{standing}The domain is [0,1], scalars are real, and A consists of p(x+1) with p(0)=0.\end{standing}
@@ -7310,6 +7514,32 @@ gives continuous scalar multiplication. Each inclusion \(C_K\to C_c\) is continu
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}446-\allowbreak{}446}
 \unituses{\ref{oa:haar-modular-lp-consequences-and-core}}\end{unitnotes}
 
+\section{Natural cone weight comparison}
+\begin{standing}M is an arbitrary von Neumann algebra and phi1,phi2 are n.s.f. weights. Their faithful normal nondegenerate GNS maps are Lambda\_j,pi\_j on H\_j; finite-star algebras and their closed involutions are the actual WH9/11/12 constructions. Inner products are linear in the first variable. N=M2(M), rho is the displayed diagonal sum of the two weights, and its GNS slots H\_ij are actual copies of H\_j. Every relative operator T\_ij is defined by the closure of its single-entry finite-star graph. Every unbounded identity below includes its domain. For cone statements, P\_chi is the actual SF3 natural cone, with its analytic-generator and full finite-star generator closures, self-duality and J-fixedness. MF51 supplies the specific commutant identity on each of these full GNS algebras. No countability, sigma-finiteness or faithful normal state assumption is added.\end{standing}
+\begin{lemma}[The relative closed form identifies the exact adjoint-product modulus]\label{oa:the-relative-closed-form-identifies-the-exact-adjoint-product-modulus}
+The closed involution \(S_\rho^2=I\) shows that \(T_{ji}=T_{ij}^{-1}\), including domains and ranges. The quadratic form of \(S_\rho\) is an orthogonal sum of its four slot forms, because different slots are sent to different slots. Hence \(\Delta_\rho=S_\rho^*S_\rho\) reduces every slot, and its restriction on \(H_{ij}\) is a positive injective self-adjoint operator \(D_{ij}\). Its half-power has domain \(D(T_{ij})\). Polar decomposition gives
+
+\begin{equation*}
+T_{ij}=K_{ij}D_{ij}^{1/2},
+\tag{SF.27}
+\end{equation*}
+
+where \(K_{ij}:H_j\to H_i\) is antiunitary. Indeed \(T_{ij}\) has zero kernel and dense range, as follows from the inverse and dense-domain assertions. The polar antiunitary \(J_\rho\) sends slot \((i,j)\) to \((j,i)\) by \(K_{ij}\). Since \(J_\rho^2=I\), \(K_{ji}=K_{ij}^{-1}\). On the diagonal,
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}429-\allowbreak{}436}
+\unituses{\ref{oa:each-relative-involution-is-the-exact-closure-of-its-single-entry-graph}, \ref{oa:closed-antilinear-operator-graph-inner-product}, \ref{oa:densely-defined-antilinear-adjoint-convention}, \ref{oa:closed-nonnegative-form-representation}}\end{unitnotes}
+\begin{standing}M is an arbitrary von Neumann algebra and phi1,phi2 are n.s.f. weights. Their faithful normal nondegenerate GNS maps are Lambda\_j,pi\_j on H\_j; finite-star algebras and their closed involutions are the actual WH9/11/12 constructions. Inner products are linear in the first variable. N=M2(M), rho is the displayed diagonal sum of the two weights, and its GNS slots H\_ij are actual copies of H\_j. Every relative operator T\_ij is defined by the closure of its single-entry finite-star graph. Every unbounded identity below includes its domain. For cone statements, P\_chi is the actual SF3 natural cone, with its analytic-generator and full finite-star generator closures, self-duality and J-fixedness. MF51 supplies the specific commutant identity on each of these full GNS algebras. No countability, sigma-finiteness or faithful normal state assumption is added.\end{standing}
+\begin{lemma}[The relative modulus defines an onto antiunitary by completion]\label{oa:the-relative-modulus-defines-an-onto-antiunitary-by-completion}
+\begin{equation*}
+T_{ij}=K_{ij}D_{ij}^{1/2},
+\tag{SF.27}
+\end{equation*}
+
+where \(K_{ij}:H_j\to H_i\) is antiunitary. Indeed \(T_{ij}\) has zero kernel and dense range, as follows from the inverse and dense-domain assertions. The polar antiunitary \(J_\rho\) sends slot \((i,j)\) to \((j,i)\) by \(K_{ij}\). Since \(J_\rho^2=I\), \(K_{ji}=K_{ij}^{-1}\). On the diagonal,
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}432-\allowbreak{}436}
+\unituses{\ref{oa:the-transposed-relative-operator-is-the-inverse-on-its-actual-range}, \ref{oa:the-relative-closed-form-identifies-the-exact-adjoint-product-modulus}, \ref{oa:prehilbert-completion-and-dense-extension}}\end{unitnotes}
+
 \section{Operator order}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. The sesquilinear form is positive semidefinite. For the unit-sphere supremum H is nonzero; replace it by the unit-ball supremum to cover H=\{0\}.\end{standing}
 \begin{lemma}[Positive-form Cauchy–Schwarz and positive operator bounds]\label{oa:positive-form-cauchy-schwarz-gp}
@@ -7396,7 +7626,8 @@ a(a+\lambda I)^{-1}
 \end{equation*}
 \end{corollary}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}194-\allowbreak{}202}
-\unituses{\ref{oa:positive-inversion-reverses-order}}\end{unitnotes}
+\unituses{\ref{oa:positive-inversion-reverses-order}}
+\unitalso{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}867-\allowbreak{}867}\end{unitnotes}
 
 \section{Operator order limits}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. M is a concrete unital von Neumann algebra on H. The positive increasing net is indexed by a nonempty directed set and has a common bound C I with C finite. For the decreasing statement, retain this bound or restrict to a cofinal tail below one term.\end{standing}
@@ -7433,6 +7664,22 @@ The congruences are positive and increasing, and fixed multiplication preserves 
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}operator-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}153-\allowbreak{}161}
 \unituses{\ref{oa:sequential-completeness-cauchy-nets}, \ref{oa:positive-operator-quadratic-estimate}, \ref{oa:commutant-basic-operator-topologies}, \ref{oa:concrete-von-neumann-characterizations}, \ref{oa:bounded-weak-ultraweak-coefficient-tests}}
 \unitalso{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}58-\allowbreak{}58}\end{unitnotes}
+
+\section{Original algebra vector approximation with exact multiplier bound}
+\begin{standing}H is a complex Hilbert space, T is bounded on H, and k is the real clipping function in 69, restricted to[0,||T|| squared] for the polynomial approximation.\end{standing}
+\begin{lemma}[The cutoff intertwines the two quadratic products on each individual spectrum]\label{oa:hilbert-approximation-vector-provider-72}
+Both lie in \(\mathcal B_l\) by covariance. Continuous functional calculus and polynomial intertwining give
+
+\begin{equation*}
+T_n^*k(T_nT_n^*)=k(T_n^*T_n)T_n^*.
+\tag{HAP.25}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For this identity it is enough to approximate \(k\) uniformly on the compact interval \([0,\|T_n\|^2]\); polynomial intertwining follows by induction. Thus \(\lambda_{w_n}^*=\lambda_{z_n}\). The ideal-intersection identity (HAP.4) puts \(w_n\) in \(\mathcal A_l\) and gives \(Sw_n=z_n\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}325-\allowbreak{}329}
+\unituses{\ref{oa:hilbert-approximation-vector-provider-69}, \ref{oa:selfadjoint-interval-continuous-calculus}}\end{unitnotes}
 
 \section{Polynomial and lattice approximation}
 \begin{standing}P\_0=0 and P\_\allowbreak{}(n+1)(t)=P\_\allowbreak{}n(t)+(t²-\allowbreak{}P\_\allowbreak{}n(t)²)/\allowbreak{}2.\allowbreak{} The quantitative estimates are for |t|≤1 and integers n≥1.\end{standing}
@@ -7649,6 +7896,30 @@ Let \(A_{\mathbb R}\) be the set of real functions in \(A\). For \(f\in A\), sel
 \unituses{\ref{oa:real-c0-stone-weierstrass}, \ref{oa:real-stone-weierstrass-with-common-zero}, \ref{oa:compact-closed-in-hausdorff-space}}
 \unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}function-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}approximation/\allowbreak{}src/\allowbreak{}the-\allowbreak{}stone-\allowbreak{}weierstrass-\allowbreak{}theorem-\allowbreak{}for-\allowbreak{}functions-\allowbreak{}vanishing-\allowbreak{}at-\allowbreak{}infinity.\allowbreak{}md:\allowbreak{}329-\allowbreak{}336}\end{unitnotes}
 
+\section{Positive matrix calculus}
+\begin{standing}q is a positive Hermitian2-by-2 complex matrix, with its usual coordinate Hilbert metric; h is any Hermitian2-by-2 matrix.\end{standing}
+\begin{lemma}[A positive two-by-two matrix has an explicit positive square root]\label{oa:real-coercivity-notes-provider-14}
+We first supply the finite-dimensional positive square root used here. For a positive Hermitian matrix
+\[
+q=\begin{pmatrix}\alpha&z\\\overline z&\beta\end{pmatrix},
+\]
+\end{lemma}
+\begin{proof}
+testing the two coordinate vectors gives \(\alpha,\beta\geq0\). If \(\alpha>0\), testing \((-z/\alpha,1)\) gives \(\beta-|z|^2/\alpha\geq0\). If \(\alpha=0\), varying the first coordinate in \((w,1)\) forces \(z=0\). Thus \(\det q=\alpha\beta-|z|^2\geq0\). A nonzero positive \(q\) has \(t=\alpha+\beta>0\), since zero diagonal entries would force \(z=0\). Put \(\delta=\sqrt{\det q}\). Direct multiplication gives
+\[
+q^2-tq+\delta^2 I=0,\qquad
+r=\frac{q+\delta I}{\sqrt{t+2\delta}}\geq0,\qquad r^2=q.
+\]
+For \(q=0\) take \(r=0\). This constructs the required positive root using only real square roots and matrix multiplication. Every Hermitian matrix \(h=(h_{ij})\) is a difference of positive matrices: with \(c=2\max_{i,j}|h_{ij}|\), the entrywise estimate
+\[
+|\langle hv,v\rangle|
+\leq \max_{i,j}|h_{ij}|(|v_1|+|v_2|)^2
+\leq c\|v\|^2
+\]
+makes \(h+cI\) and \(cI\) positive. Each is of the form \(r^*r\) by the construction above. The real span of the algebra-positive matrices is therefore exactly the Hermitian part.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}119-\allowbreak{}134}\end{unitnotes}
+
 \section{Positive symmetric operators and form closures}
 \begin{standing}T is a densely defined complex-linear positive symmetric operator on an arbitrary complex Hilbert space H. Inner products are linear in the first variable. Positivity means <Tx,x> is real nonnegative on D(T). No closedness of T is required for the form-closure extension. The affiliation components additionally assume T is closed and affiliated with the specified von Neumann algebra M.\end{standing}
 \begin{lemma}[The positive symmetric operator defines an energy inner product]\label{oa:positive-symmetric-energy-inner-product}
@@ -7741,6 +8012,252 @@ If \(T\) is affiliated with \(M\), every unitary \(w\in M'\) preserves \(D(T)\) 
 We will apply the lemma to the closed positive symmetric extension of an initially defined multiplier. Positivity passes through graph closure, so this application has all the stated hypotheses.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}77-\allowbreak{}77}\end{unitnotes}
+
+\section{Quantitative modular resolvents and joint graph forms}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in the first variable. A is the full left Hilbert algebra, D its full right algebra with product eta theta=R\_theta eta. S is the original closed left involution, F=S-star the closed right involution, Delta=S-star S, S=J Delta\textasciicircum{}(1/2), F=J Delta\textasciicircum{}(-1/2). The original bounded coordinates are C=sqrt(R), Dcoord=sqrt(2I-R), T=C Dcoord. They have C squared+Dcoord squared=2I, D(S)=ran C, D(F)=ran Dcoord, D(Delta)=ran R and Delta R=2I-R. The letter Dcoord here denotes the source bounded operator D and is distinguished typographically from the full right algebra. All coordinate maps are the exact MF30 maps on the same H. Real full-algebra covariance and JMJ=M-prime are the already proved MC/MP conclusions collected in MF50/51/55–59. The quantitative resolvent consequences below do not serve as premises for those earlier results. No separability or bounded inverse of Delta is assumed.\end{standing}
+\begin{definition}[The two half-power domains carry their actual joint graph norm]\label{oa:modular-resolvent-weak-provider-43}
+Put \(A=\Delta^{1/2}\) in this section, and set
+
+\begin{equation*}
+V=D(A)\cap D(A^{-1}),\qquad
+\|\zeta\|_V^2=\|\zeta\|^2+\|A\zeta\|^2+\|A^{-1}\zeta\|^2.
+\tag{MF.14}
+\end{equation*}
+
+We prove that \(\mathcal A\cap D(\Delta^{-1/2})\) is dense in \(V\) for this joint norm.
+\end{definition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}206-\allowbreak{}214}
+\unituses{\ref{oa:modular-full-algebra-provider-28}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in the first variable. A is the full left Hilbert algebra, D its full right algebra with product eta theta=R\_theta eta. S is the original closed left involution, F=S-star the closed right involution, Delta=S-star S, S=J Delta\textasciicircum{}(1/2), F=J Delta\textasciicircum{}(-1/2). The original bounded coordinates are C=sqrt(R), Dcoord=sqrt(2I-R), T=C Dcoord. They have C squared+Dcoord squared=2I, D(S)=ran C, D(F)=ran Dcoord, D(Delta)=ran R and Delta R=2I-R. The letter Dcoord here denotes the source bounded operator D and is distinguished typographically from the full right algebra. All coordinate maps are the exact MF30 maps on the same H. Real full-algebra covariance and JMJ=M-prime are the already proved MC/MP conclusions collected in MF50/51/55–59. The quantitative resolvent consequences below do not serve as premises for those earlier results. No separability or bounded inverse of Delta is assumed.\end{standing}
+\begin{lemma}[The common half-power domain is exactly the range of T]\label{oa:modular-resolvent-weak-provider-44}
+The bounded coordinates in (MF.5--6) give \(V=\operatorname{ran}T\). One inclusion follows from \(T=CD\). Conversely, if \(x=Cu=Dv\), then
+\(x=CD(Du+Cv)/2\), using \(C^2+D^2=2I\). On \(x=Tu\) they also give
+
+\[
+Ax=D^2u,\qquad A^{-1}x=C^2u,\qquad
+(A+A^{-1})x=2u.
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}216-\allowbreak{}222}
+\unituses{\ref{oa:modular-full-algebra-provider-30}, \ref{oa:modular-resolvent-weak-provider-43}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in the first variable. A is the full left Hilbert algebra, D its full right algebra with product eta theta=R\_theta eta. S is the original closed left involution, F=S-star the closed right involution, Delta=S-star S, S=J Delta\textasciicircum{}(1/2), F=J Delta\textasciicircum{}(-1/2). The original bounded coordinates are C=sqrt(R), Dcoord=sqrt(2I-R), T=C Dcoord. They have C squared+Dcoord squared=2I, D(S)=ran C, D(F)=ran Dcoord, D(Delta)=ran R and Delta R=2I-R. The letter Dcoord here denotes the source bounded operator D and is distinguished typographically from the full right algebra. All coordinate maps are the exact MF30 maps on the same H. Real full-algebra covariance and JMJ=M-prime are the already proved MC/MP conclusions collected in MF50/51/55–59. The quantitative resolvent consequences below do not serve as premises for those earlier results. No separability or bounded inverse of Delta is assumed.\end{standing}
+\begin{lemma}[The sum of opposite half powers has an explicit bounded inverse]\label{oa:modular-resolvent-weak-provider-45}
+Thus \(Q=A+A^{-1}\) has exactly the domain \(V\), and
+\(Q^{-1}=T/2\), \(AQ^{-1}=(2I-R)/2\), \(A^{-1}Q^{-1}=R/2\)
+are bounded, the latter two by one.
+\end{lemma}
+\begin{proof}
+The bounded coordinates in (MF.5--6) give \(V=\operatorname{ran}T\). One inclusion follows from \(T=CD\). Conversely, if \(x=Cu=Dv\), then
+\(x=CD(Du+Cv)/2\), using \(C^2+D^2=2I\). On \(x=Tu\) they also give
+
+\[
+Ax=D^2u,\qquad A^{-1}x=C^2u,\qquad
+(A+A^{-1})x=2u.
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}224-\allowbreak{}226}
+\unituses{\ref{oa:modular-resolvent-weak-provider-44}}\end{unitnotes}
+
+\section{Real hilbert coercive equations}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{lemma}[Realification preserves the Hilbert norm and closed-subspace completeness]\label{oa:real-coercivity-notes-provider-5}
+Throughout, the complex inner product is linear in its first variable. Write
+\[
+(x,y)_{\mathbb R}=\operatorname{Re}\langle x,y\rangle.
+\]
+\end{lemma}
+\begin{proof}
+A closed real subspace is complete for this real inner product. No complex-linearity, finite dimension, or countability assumption is imposed on it.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}9-\allowbreak{}13}
+\unituses{\ref{oa:real-complex-inner-product-inequalities-rc}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}11-\allowbreak{}15}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{lemma}[Compressed multiplication by i is a real skew-adjoint contraction]\label{oa:real-coercivity-notes-provider-6}
+The compression of multiplication by \(i\) is the bounded real-linear operator
+\[
+C:E\longrightarrow E,\qquad Cx=P_E(ix).
+\]
+\end{lemma}
+\begin{proof}
+It satisfies \(\|C\|\leq1\) and
+\begin{equation*}
+(Cx,y)_{\mathbb R}=-(x,Cy)_{\mathbb R}.
+\tag{RC.3}
+\end{equation*}
+The last identity follows from \(\operatorname{Re}\langle ix,y\rangle=-\operatorname{Re}\langle x,iy\rangle\), followed by real orthogonal projection. Put
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}61-\allowbreak{}70}
+\unituses{\ref{oa:real-closed-subspace-projection-rc}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}46-\allowbreak{}55}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{lemma}[The scalar equation has two coercive real operator bounds]\label{oa:real-coercivity-notes-provider-7}
+The last identity follows from \(\operatorname{Re}\langle ix,y\rangle=-\operatorname{Re}\langle x,iy\rangle\), followed by real orthogonal projection. Put
+\[
+A=aI+bC,\qquad A^*=aI-bC.
+\]
+\end{lemma}
+\begin{proof}
+Here the star denotes the adjoint for the real inner product; its displayed formula follows directly from (RC.3). For every \(x\in E\),
+\[
+(Ax,x)_{\mathbb R}=(A^*x,x)_{\mathbb R}=a\|x\|^2.
+\]
+Cauchy--Schwarz therefore gives
+\begin{equation*}
+\|Ax\|\geq a\|x\|,\qquad
+\|A^*x\|\geq a\|x\|.
+\tag{RC.4}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}70-\allowbreak{}82}
+\unituses{\ref{oa:real-complex-inner-product-inequalities-rc}, \ref{oa:real-coercivity-notes-provider-6}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}55-\allowbreak{}67}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{lemma}[The compressed scalar operator is onto with a bounded exact inverse]\label{oa:real-coercivity-notes-provider-8}
+The first inequality makes \(A\) injective and its range closed: convergence of \(Ax_n\) forces \(x_n\) to be Cauchy, and continuity identifies the limit. If \(y\) is orthogonal to its range, then \((x,A^*y)_{\mathbb R}=0\) for every \(x\), hence \(A^*y=0\) and \(y=0\). A proper closed range would have a nonzero orthogonal residual by the projection construction above. Thus the range is all of \(E\), and \(\|A^{-1}\|\leq a^{-1}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}84-\allowbreak{}84}
+\unituses{\ref{oa:real-closed-subspace-projection-rc}, \ref{oa:real-coercivity-notes-provider-5}, \ref{oa:real-coercivity-notes-provider-7}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}69-\allowbreak{}69}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{lemma}[Real Riesz gives the unique coercive solution and its precise bound]\label{oa:real-coercivity-notes-provider-9}
+Represent \(\ell\) in the original real inner product by \(v\). Set \(\eta=A^{-1}v\). For \(\eta,\zeta\in E\),
+\[
+(A\eta,\zeta)_{\mathbb R}
+=\operatorname{Re}\bigl((a+ib)\langle\eta,\zeta\rangle\bigr).
+\]
+This proves (RC.1), uniqueness, and (RC.2). The proof also covers \(E=\{0\}\). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}86-\allowbreak{}91}
+\unituses{\ref{oa:real-riesz-representation-rc}, \ref{oa:real-coercivity-notes-provider-8}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}71-\allowbreak{}76}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{example}[The reciprocal real-part constant is attained]\label{oa:real-coercivity-notes-provider-10}
+The constant \(a^{-1}\) is sharp: take \(H=\mathbb C\), \(E=\mathbb R\), and \(\ell(t)=t\). Then \(C=0\) and the solution is \(\eta=a^{-1}\), for every \(b\).
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}93-\allowbreak{}93}
+\unituses{\ref{oa:real-coercivity-notes-provider-9}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}78-\allowbreak{}78}\end{unitnotes}
+\begin{standing}K is any closed real subspace of H, E=(iK) real-\allowbreak{}orthogonal-\allowbreak{}complement, and xi belongs to K. No standardness assumption is imposed.\end{standing}
+\begin{lemma}[The modular pairing is a bounded real functional on its exact real space]\label{oa:real-coercivity-notes-provider-11}
+Let \(K\) be a closed real subspace of \(H\) and set
+\[
+E=(iK)^{\perp_{\mathbb R}}.
+\]
+\end{lemma}
+\begin{proof}
+For \(\xi\in K\) and \(\zeta\in E\), the number \(\langle\xi,\zeta\rangle\) is real: its imaginary part is the negative of \(\operatorname{Re}\langle i\xi,\zeta\rangle\). Thus
+\[
+\ell_\xi(\zeta)=\langle\xi,\zeta\rangle
+\]
+is a bounded real-linear functional on \(E\), of norm at most \(\|\xi\|\). Applying the theorem yields a unique \(\eta\in E\) with
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}97-\allowbreak{}105}
+\unituses{\ref{oa:real-complex-inner-product-inequalities-rc}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}82-\allowbreak{}90}\end{unitnotes}
+\begin{standing}K,E,xi satisfy notes-RC11; lambda has positive real part.\end{standing}
+\begin{lemma}[The actual modular coercive vector is A inverse P\_E xi]\label{oa:real-coercivity-notes-provider-12}
+is a bounded real-linear functional on \(E\), of norm at most \(\|\xi\|\). Applying the theorem yields a unique \(\eta\in E\) with
+\begin{equation*}
+\langle\xi,\zeta\rangle
+=\operatorname{Re}\bigl(\lambda\langle\eta,\zeta\rangle\bigr)
+\quad(\zeta\in E),\qquad
+\|\eta\|\leq\frac{\|\xi\|}{\operatorname{Re}\lambda}.
+\tag{RC.5}
+\end{equation*}
+When \(\operatorname{Re}\lambda=1\), this is exactly the existence-and-uniqueness assertion needed at the start of Lemma 5.6. The representing real vector is \(v=P_E\xi\); no new inner product is introduced. The standard-real-subspace assumptions \(K\cap iK=\{0\}\) and \(\overline{K+iK}=H\), needed elsewhere in modular theory, are unnecessary for this equation itself.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}105-\allowbreak{}113}
+\unituses{\ref{oa:real-closed-subspace-projection-rc}, \ref{oa:real-coercivity-notes-provider-9}, \ref{oa:real-coercivity-notes-provider-11}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}90-\allowbreak{}98}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{remark}[The vector equation is the specified input to bounded multiplication]\label{oa:real-coercivity-notes-provider-13}
+The remaining bounded-multiplication assertion is proved in the continuation From a coercive vector equation to bounded multiplication, GP1--GP5. It derives the graph-projection identities, a positive lower bound for the first block, and the sharp estimate for the resulting right multiplier. Its continuous-cutoff construction is proved in GP0. The vector equation here is its input; the full modular theorem requires further steps.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}115-\allowbreak{}115}
+\unituses{\ref{oa:real-coercivity-notes-provider-12}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{remark}[The bibliography retains the primary-work scope as open]\label{oa:real-coercivity-notes-provider-19}
+\par\noindent\textbf{Source and scope}\par 
+
+Marc A. Rieffel and Alfons Van Daele, \emph{A bounded operator approach to Tomita--Takesaki theory}, Pacific Journal of Mathematics \textbf{69} (1977), 187--221, \href{https://msp.org/pjm/1977/69-1/pjm-v69-n1-p17-s.pdf}{freely readable publisher PDF}. The relevant source locations are Notation 5.1, Definition 5.5, and the first proof paragraph of Lemma 5.6, printed pages 208 and 211. Its subsequent bounded-multiplication argument occupies pages 212--213.
+
+The argument above proves the real equation and its norm bound, and gives an explicit example of the distinction between coercivity and symmetry. It does not replace the later graph-projection, commutant, spectral, or analytic parts of the modular construction. All exposition and calculations here are independently written.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}183-\allowbreak{}187}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}151-\allowbreak{}155}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{theorem}[The real coercive equation has one exact solution with a sharp norm bound]\label{oa:real-coercivity-notes-provider-1}
+Let \(E\) be a closed real subspace of a complex Hilbert space. Let \(\lambda=a+ib\), where \(a>0\), and let \(\ell:E\to\mathbb R\) be bounded and real-linear. There is exactly one \(\eta\in E\) satisfying
+\begin{equation*}
+\operatorname{Re}\bigl(\lambda\langle\eta,\zeta\rangle\bigr)
+=\ell(\zeta)\qquad(\zeta\in E).
+\tag{RC.1}
+\end{equation*}
+It obeys
+\begin{equation*}
+\|\eta\|\leq\frac{\|\ell\|}{a}.
+\tag{RC.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The compression of multiplication by \(i\) is the bounded real-linear operator
+\[
+C:E\longrightarrow E,\qquad Cx=P_E(ix).
+\]
+It satisfies \(\|C\|\leq1\) and
+\begin{equation*}
+(Cx,y)_{\mathbb R}=-(x,Cy)_{\mathbb R}.
+\tag{RC.3}
+\end{equation*}
+The last identity follows from \(\operatorname{Re}\langle ix,y\rangle=-\operatorname{Re}\langle x,iy\rangle\), followed by real orthogonal projection. Put
+\[
+A=aI+bC,\qquad A^*=aI-bC.
+\]
+Here the star denotes the adjoint for the real inner product; its displayed formula follows directly from (RC.3). For every \(x\in E\),
+\[
+(Ax,x)_{\mathbb R}=(A^*x,x)_{\mathbb R}=a\|x\|^2.
+\]
+Cauchy--Schwarz therefore gives
+\begin{equation*}
+\|Ax\|\geq a\|x\|,\qquad
+\|A^*x\|\geq a\|x\|.
+\tag{RC.4}
+\end{equation*}
+The first inequality makes \(A\) injective and its range closed: convergence of \(Ax_n\) forces \(x_n\) to be Cauchy, and continuity identifies the limit. If \(y\) is orthogonal to its range, then \((x,A^*y)_{\mathbb R}=0\) for every \(x\), hence \(A^*y=0\) and \(y=0\). A proper closed range would have a nonzero orthogonal residual by the projection construction above. Thus the range is all of \(E\), and \(\|A^{-1}\|\leq a^{-1}\).
+
+Represent \(\ell\) in the original real inner product by \(v\). Set \(\eta=A^{-1}v\). For \(\eta,\zeta\in E\),
+\[
+(A\eta,\zeta)_{\mathbb R}
+=\operatorname{Re}\bigl((a+ib)\langle\eta,\zeta\rangle\bigr).
+\]
+This proves (RC.1), uniqueness, and (RC.2). The proof also covers \(E=\{0\}\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}49-\allowbreak{}58}
+\unituses{\ref{oa:real-coercivity-notes-provider-5}, \ref{oa:real-coercivity-notes-provider-6}, \ref{oa:real-coercivity-notes-provider-7}, \ref{oa:real-coercivity-notes-provider-8}, \ref{oa:real-coercivity-notes-provider-9}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}34-\allowbreak{}43}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. E is a closed real subspace, with real pairing Re<x,y> and the identical norm. lambda=a+ib has a>0. ell is a bounded real-linear functional on E. The zero subspace is included; no countability or complex-linearity of E is assumed.\end{standing}
+\begin{remark}[The older source retains the bounded-multiplication continuation as a locator]\label{oa:real-coercivity-src-provider-17}
+The remaining assertion of Lemma 5.6 concerns bounded multiplication when \(\xi\) also belongs to the left Hilbert algebra. Its graph-projection and spectral-cutoff argument is on \href{https://msp.org/pjm/1977/69-1/pjm-v69-n1-p17-s.pdf\#page=27}{printed pages 212--213}. That assertion is separate from the real equation proved here. The replacement supplies the same vector identity with the same hypotheses, so it can be used at the start of that argument. No whole modular theorem follows from (RC.5) alone.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}100-\allowbreak{}100}
+\unituses{\ref{oa:real-coercivity-notes-provider-12}}\end{unitnotes}
+
+\section{Regular standard coefficients}
+\begin{standing}G is a locally compact Hausdorff group with left Haar measure dg. Its continuous modular homomorphism delta obeys integral F(tg)dt=delta(g)\textasciicircum{}(-\allowbreak{}1) integral F(t)dt and integral F(t\textasciicircum{}(-\allowbreak{}1))dt=integral F(t)delta(t)\textasciicircum{}(-\allowbreak{}1)dt.\allowbreak{} No second countability, sigma-compactness or unimodularity is imposed. H=L2(G,dg) has first-\allowbreak{}variable-\allowbreak{}linear inner product. K=C\_c(G) uses the displayed convolution and f sharp(t)=delta(t)\textasciicircum{}(-\allowbreak{}1) conjugate(f(t\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} M\_l=lambda(G) double-prime and M\_r=rho(G) double-prime are concrete nondegenerate von Neumann algebras. The source-defined A(G) is the set of scalar functions alpha*beta vee for alpha,beta in L2(G). The equality with the predual image is proved below through the actual regular Hilbert-algebra and weight GNS unitary. The full multiplication/\allowbreak{}coproduct theorem of originalPF8 is left unpromoted.\end{standing}
+\begin{lemma}[The modular multiplication domain has the exact weighted Radon graph norm]\label{oa:the-modular-multiplication-domain-has-the-exact-weighted-radon-graph-norm}
+Let \(D\) be multiplication by \(\delta\) on its maximal positive spectral domain, and define
+
+\begin{equation*}
+(J\xi)(t)=\delta(t)^{-1/2}\overline{\xi(t^{-1})}.
+\tag{PF.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Haar inversion shows that \(J\) is antiunitary and \(J^2=1\). On \(\mathcal K\), \(JD^{1/2}f=f^\sharp\). The graph norm of \(D^{1/2}\) is the \(L^2\) norm for the Radon measure \((1+\delta)dg\); density of \(C_c(G)\) for that measure makes \(\mathcal K\) a graph core. Therefore the closure of the algebraic involution is exactly \(S=JD^{1/2}\), and its modular operator is \(D\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}86-\allowbreak{}93}
+\unituses{\ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:positive-self-adjoint-square-root}, \ref{oa:radon-strict-positive-continuous-density}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:haar-modular-lp-consequences-and-core}}\end{unitnotes}
 
 \section{Selfadjointness and range tests}
 \begin{standing}K is densely defined, positive and symmetric on a complex Hilbert space; ran(I+K) is dense.\end{standing}
@@ -8724,6 +9241,531 @@ for the ordered lists. Repeated eigenvalues cause no exception. The Weyl quotien
 \end{corollary}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}07.\allowbreak{}md:\allowbreak{}188-\allowbreak{}192}
 \unituses{\ref{oa:rt7-hermitian-optimal-unitary-orbit-distance}}\end{unitnotes}
+
+\section{Standard real subspaces and bounded coordinates}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[A standard real space has two exact real projection maps]\label{oa:bounded-real-subspace-provider-8}
+Let \(K\) be a closed real subspace of a complex Hilbert space \(H\), satisfying
+\begin{equation*}
+K\cap iK=\{0\},\qquad \overline{K+iK}=H.
+\tag{RS1.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Write \(P,Q\) for the real orthogonal projections onto \(K,iK\), and put
+\begin{equation*}
+R=P+Q,\qquad B=P-Q.
+\tag{RS1.2}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}11-\allowbreak{}19}
+\unituses{\ref{oa:real-closed-subspace-projection-rc}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The sum is complex-linear self-adjoint and the difference conjugate-linear]\label{oa:bounded-real-subspace-provider-9}
+Projection uniqueness gives \(Q(ix)=iPx\) and \(P(ix)=iQx\). Thus \(R\) is complex-linear and \(B\) is conjugate-linear. Both are self-adjoint as real operators. A complex-linear real-self-adjoint operator is complex-self-adjoint: its real pairing equality, tested also after multiplying one vector by \(i\), gives the imaginary equality. In particular
+\begin{equation*}
+0\leq R\leq2I,\qquad
+\langle Rx,x\rangle=\|Px\|^2+\|Qx\|^2.
+\tag{RS1.3}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}21-\allowbreak{}25}
+\unituses{\ref{oa:bounded-real-subspace-provider-8}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[Both positive coordinate factors are injective]\label{oa:bounded-real-subspace-provider-10}
+\begin{equation*}
+0\leq R\leq2I,\qquad
+\langle Rx,x\rangle=\|Px\|^2+\|Qx\|^2.
+\tag{RS1.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+If \(Rx=0\), then \(Px=Qx=0\), and density of \(K+iK\) forces \(x=0\). Similarly
+\[
+\langle(2I-R)x,x\rangle
+=\|(I-P)x\|^2+\|(I-Q)x\|^2
+\]
+shows that \(2I-R\) is injective, because \(K\cap iK=\{0\}\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}23-\allowbreak{}32}
+\unituses{\ref{oa:bounded-real-subspace-provider-8}, \ref{oa:bounded-real-subspace-provider-9}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The projection algebra gives the exact square and commutations]\label{oa:bounded-real-subspace-provider-11}
+Direct multiplication of the projection identities gives
+\begin{equation*}
+B^2=P+Q-PQ-QP=R(2I-R),
+\quad B^2P=PB^2,
+\quad B^2Q=QB^2.
+\tag{RS1.4}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}34-\allowbreak{}39}
+\unituses{\ref{oa:bounded-real-subspace-provider-8}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The bounded square root has dense range and the exact B norm]\label{oa:bounded-real-subspace-provider-12}
+By GP0 applied to the positive contraction \(R/2\), define
+\begin{equation*}
+T=\bigl(R(2I-R)\bigr)^{1/2}.
+\tag{RS1.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The scalar inequalities \(0\leq r(2-r)\leq1\) on \([0,2]\) imply \(0\leq T\leq I\). It is complex-linear and commutes with \(R\). It also commutes with \(P,Q,B\): approximate the square-root function of \(B^2\) uniformly by real polynomials and use (RS1.4), remembering that real coefficients commute with a conjugate-linear operator. The product \(R(2I-R)\) is injective because its two commuting factors are injective, so \(T\) is injective.
+
+For a bounded self-adjoint complex operator, the orthogonal complement of its range is its kernel: this follows by moving the operator across each inner product. Hence \(T\) and \(T^2\) have dense range. Also
+\begin{equation*}
+\|Bx\|^2=(B^2x,x)_{\mathbb R}=\|Tx\|^2.
+\tag{RS1.6}
+\end{equation*}
+The first equality uses real self-adjointness of \(B\); it is not a complex-adjoint formula for an antilinear map.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}41-\allowbreak{}53}
+\unituses{\ref{oa:bounded-real-subspace-provider-10}, \ref{oa:bounded-real-subspace-provider-11}, \ref{oa:bernstein-positive-contraction-calculus}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The range isometry extends to an onto conjugate-linear isometry]\label{oa:bounded-real-subspace-provider-13}
+On the dense range of \(T\), define
+\begin{equation*}
+J(Tx)=Bx.
+\tag{RS2.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Injectivity of \(T\) makes this well-defined, and (RS1.6) makes it an isometry. It extends uniquely to a conjugate-linear isometry on all \(H\), by completeness. The range of \(B\) is real-dense: a vector real-orthogonal to it lies in \(\ker B\), which is zero by (RS1.6). Thus the extended isometry has dense range; its range is closed because convergent images have Cauchy preimages. Consequently \(J\) is onto.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}57-\allowbreak{}62}
+\unituses{\ref{oa:bounded-real-subspace-provider-12}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The extended map is an involutive antiunitary commuting with T]\label{oa:bounded-real-subspace-provider-14}
+The commutation of \(B\) and \(T\) proves \(JT=TJ\), first on \(\operatorname{ran}T\) and then by continuity. Since \(B=JT=TJ\),
+\[
+J^2T^2=B^2=T^2.
+\]
+Density of \(\operatorname{ran}T^2\) gives \(J^2=I\). Norm preservation and the polarization identity show
+\begin{equation*}
+\langle Jx,Jy\rangle=\overline{\langle x,y\rangle},
+\qquad \langle Jx,y\rangle=\langle Jy,x\rangle.
+\tag{RS2.2}
+\end{equation*}
+For example, polarization recovers the real part from the norms of sums and differences, and the imaginary part from the norms with \(iy\); conjugate-linearity reverses that latter sign. This proves antiunitarity directly.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}64-\allowbreak{}74}
+\unituses{\ref{oa:bounded-real-subspace-provider-11}, \ref{oa:bounded-real-subspace-provider-12}, \ref{oa:bounded-real-subspace-provider-13}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[Conjugation transports each real projection and the sum]\label{oa:bounded-real-subspace-provider-15}
+Multiplying the projections gives \(BP=(I-Q)B\) and \(BQ=(I-P)B\). Since \(T\) commutes with \(P,Q\), substitute \(B=TJ\) and cancel the injective \(T\). We obtain
+\begin{equation*}
+JP=(I-Q)J,\qquad JQ=(I-P)J,
+\qquad JR=(2I-R)J.
+\tag{RS2.3}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}76-\allowbreak{}80}
+\unituses{\ref{oa:bounded-real-subspace-provider-11}, \ref{oa:bounded-real-subspace-provider-12}, \ref{oa:bounded-real-subspace-provider-14}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The dual real space is exactly JK and is standard]\label{oa:bounded-real-subspace-provider-16}
+Set
+\[
+E=(iK)^{\perp_{\mathbb R}}=\ker Q.
+\]
+\end{lemma}
+\begin{proof}
+Equations (RS2.3) and \(J^2=I\) imply
+\begin{equation*}
+JK=E,\qquad J(iK)=K^{\perp_{\mathbb R}}.
+\tag{RS2.4}
+\end{equation*}
+For example the first identity follows from \(JPJ=I-Q\) by equality of ranges, not just an inclusion.
+
+The subspace \(E\) is again standard. Indeed \(iE=K^{\perp_{\mathbb R}}\), so \(E\cap iE=(K+iK)^{\perp_{\mathbb R}}=\{0\}\), while the real orthogonal complement of \(E+iE\) is \(iK\cap K=\{0\}\). A proper closed real subspace would have a nonzero orthogonal residual by the projection theorem, proving density. Its projections are \(P_E=I-Q\) and \(Q_E=I-P\). Consequently its associated operators are
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}82-\allowbreak{}93}
+\unituses{\ref{oa:bounded-real-subspace-provider-15}, \ref{oa:real-closed-subspace-projection-rc}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The dual real construction has the precise complementary coordinate]\label{oa:bounded-real-subspace-provider-17}
+The subspace \(E\) is again standard. Indeed \(iE=K^{\perp_{\mathbb R}}\), so \(E\cap iE=(K+iK)^{\perp_{\mathbb R}}=\{0\}\), while the real orthogonal complement of \(E+iE\) is \(iK\cap K=\{0\}\). A proper closed real subspace would have a nonzero orthogonal residual by the projection theorem, proving density. Its projections are \(P_E=I-Q\) and \(Q_E=I-P\). Consequently its associated operators are
+\begin{equation*}
+R_E=2I-R,\qquad B_E=B,\qquad T_E=T,\qquad J_E=J.
+\tag{RS2.5}
+\end{equation*}
+Here equality of \(T_E\) follows from the identical defining continuous function, and equality of \(J_E\) follows from (RS2.1) on the same dense range.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}93-\allowbreak{}98}
+\unituses{\ref{oa:bounded-real-subspace-provider-16}, \ref{oa:bounded-real-subspace-provider-14}, \ref{oa:bernstein-positive-contraction-calculus}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[Continuous endpoint cutoffs converge strongly to identity]\label{oa:bounded-real-subspace-provider-18}
+For \(n\geq1\), set
+\begin{equation*}
+g_n(r)=\min\{1,nr,n(2-r)\}\quad(0\leq r\leq2),
+\qquad D=R(2I-R).
+\tag{RS3.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The functions are symmetric under \(r\mapsto2-r\), vanish at the endpoints and lie between zero and one. They equal one on \([1/n,2-1/n]\). Hence
+\begin{equation*}
+\|(I-g_n(R))D\|\leq2/n.
+\tag{RS3.2}
+\end{equation*}
+The operator \(D\) has dense range, being self-adjoint and injective. Since \(\|I-g_n(R)\|\leq1\), (RS3.2) proves \(g_n(R)x\to x\) for every \(x\): approximate \(x\) by a vector in the range of \(D\), and then use the uniform bound on the approximation error.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}104-\allowbreak{}115}
+\unituses{\ref{oa:bounded-real-subspace-provider-10}, \ref{oa:bernstein-positive-contraction-calculus}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[Bounded continuous functions on the open interval have a precise strong calculus]\label{oa:bounded-real-subspace-provider-19}
+If \(f\) is bounded and continuous on \((0,2)\), the function \(fg_n\) extends continuously by zero at the endpoints. Its operators have norm at most \(\|f\|_\infty\), and on vectors in \(\operatorname{ran}D\),
+\begin{equation*}
+\|((fg_n)(R)-(fg_m)(R))Dx\|
+\leq\|f\|_\infty(2/n+2/m)\|x\|.
+\tag{RS3.3}
+\end{equation*}
+Density and the uniform bound therefore give a strong limit, denoted \(f(R)\), with \(\|f(R)\|\leq\|f\|_\infty\). It agrees with GP0 when \(f\) extends continuously to \([0,2]\), because the corresponding product with \(g_n(R)\) converges strongly.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}117-\allowbreak{}123}
+\unituses{\ref{oa:bounded-real-subspace-provider-18}, \ref{oa:bernstein-positive-contraction-calculus}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The endpoint extension preserves products, adjoints and the unit]\label{oa:bounded-real-subspace-provider-20}
+This extension preserves sums, products and adjoints. To check products, the approximating product is \((fhg_n^2)(R)\). Its difference from \((fhg_n)(R)\), tested after \(D\), tends to zero by the same bound as (RS3.2); the uniform operator bounds extend convergence to all vectors. Products of uniformly bounded strongly convergent operators converge strongly, since
+\[
+\|(A_nB_n-AB)x\|
+\leq\|A_n\|\|(B_n-B)x\|+\|(A_n-A)Bx\|.
+\]
+For adjoints, pass to the limit in the inner-product equality between \((fg_n)(R)\) and \((\overline f g_n)(R)\). In particular \(1(R)=I\). Real polynomial transport in (RS2.3), complex conjugation of coefficients by \(J\), and the symmetry of \(g_n\) give
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}125-\allowbreak{}130}
+\unituses{\ref{oa:bounded-real-subspace-provider-18}, \ref{oa:bounded-real-subspace-provider-19}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[Antiunitary transport conjugates values and complements the coordinate]\label{oa:bounded-real-subspace-provider-21}
+For adjoints, pass to the limit in the inner-product equality between \((fg_n)(R)\) and \((\overline f g_n)(R)\). In particular \(1(R)=I\). Real polynomial transport in (RS2.3), complex conjugation of coefficients by \(J\), and the symmetry of \(g_n\) give
+\begin{equation*}
+Jf(R)J=\widetilde f(R),\qquad
+\widetilde f(r)=\overline{f(2-r)}.
+\tag{RS3.4}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}130-\allowbreak{}135}
+\unituses{\ref{oa:bounded-real-subspace-provider-15}, \ref{oa:bounded-real-subspace-provider-18}, \ref{oa:bounded-real-subspace-provider-20}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The logarithmic coordinate defines an exact unitary group]\label{oa:bounded-real-subspace-provider-22}
+For real \(t\), define
+\begin{equation*}
+U_t=f_t(R),\qquad
+f_t(r)=\exp\left(it\log\frac{2-r}{r}\right).
+\tag{RS3.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Multiplicativity, conjugation and \(|f_t|=1\) give \(U_{s+t}=U_sU_t\), \(U_0=I\), and \(U_t^*=U_{-t}\). Thus every \(U_t\) is unitary. To prove strong continuity, first observe that
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}137-\allowbreak{}143}
+\unituses{\ref{oa:bounded-real-subspace-provider-20}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The group is strongly continuous on the whole Hilbert space]\label{oa:bounded-real-subspace-provider-23}
+Multiplicativity, conjugation and \(|f_t|=1\) give \(U_{s+t}=U_sU_t\), \(U_0=I\), and \(U_t^*=U_{-t}\). Thus every \(U_t\) is unitary. To prove strong continuity, first observe that
+\begin{equation*}
+\sup_{0<r<2}|f_t(r)-f_s(r)|r(2-r)\longrightarrow0
+\quad\text{as }t\to s.
+\tag{RS3.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Near the endpoints the last factor is uniformly small and the first factor is at most two. On any remaining compact interval, the logarithm is bounded and the exponentials converge uniformly. Equation (RS3.6) proves continuity on \(\operatorname{ran}D\); the unitary norm bound and density extend it to all \(H\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}143-\allowbreak{}149}
+\unituses{\ref{oa:bounded-real-subspace-provider-18}, \ref{oa:bounded-real-subspace-provider-22}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{lemma}[The group preserves both real spaces and has the exact dual sign]\label{oa:bounded-real-subspace-provider-24}
+This constructs a group determined by \(K\). Its identification with the modular powers for the original closed algebra involution requires the later core identification; it is not assumed here.
+\end{lemma}
+\begin{proof}
+Since \(\widetilde f_t=f_t\), (RS3.4) gives \(JU_t=U_tJ\). The group also commutes with \(R,T\), and hence with \(B=TJ\). The identities \(P=(R+B)/2\), \(Q=(R-B)/2\), regarded as real-operator identities, give
+\begin{equation*}
+U_tK=K,\qquad U_tE=E.
+\tag{RS3.7}
+\end{equation*}
+Both inclusions are equalities by using \(-t\). For the dual real subspace \(E\), (RS2.5) reverses the ratio in (RS3.5), so its group is \(U_{-t}\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}151-\allowbreak{}158}
+\unituses{\ref{oa:bounded-real-subspace-provider-17}, \ref{oa:bounded-real-subspace-provider-21}, \ref{oa:bounded-real-subspace-provider-22}, \ref{oa:bounded-real-subspace-provider-23}}\end{unitnotes}
+\begin{standing}H=C squared with its usual complex inner product and q>0; K\_q=\{(z,q conjugate(z)):z in C\}. All displayed coordinate maps act on this same H.\end{standing}
+\begin{lemma}[The two-coordinate real space is standard by an explicit inverse map]\label{oa:bounded-real-subspace-provider-41}
+In \(H=\mathbb C^2\), with its usual inner product, let
+\begin{equation*}
+K_q=\{(z,q\overline z):z\in\mathbb C\},\qquad q>0.
+\tag{RS7.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+It is closed. Comparing the two coordinates of a vector in \(K_q\cap iK_q\) gives zero. Also any \((u,v)\) has a decomposition into \((z,q\overline z)+i(w,q\overline w)\): solve \(z+iw=u\), \(z-iw=\overline v/q\), which yields \(z=(u+\overline v/q)/2\) and \(w=(u-\overline v/q)/(2i)\). Hence it is standard.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}320-\allowbreak{}325}\end{unitnotes}
+\begin{standing}H=C squared with its usual complex inner product and q>0; K\_q=\{(z,q conjugate(z)):z in C\}. All displayed coordinate maps act on this same H.\end{standing}
+\begin{lemma}[Least squares computes both actual real projection maps]\label{oa:bounded-real-subspace-provider-42}
+Minimizing \(|u-z|^2+|v-q\overline z|^2\), or completing its square, gives
+\begin{equation*}
+P(u,v)=\frac{(u+q\overline v,\ q\overline u+q^2v)}{1+q^2},
+\quad
+Q(u,v)=\frac{(u-q\overline v,\ -q\overline u+q^2v)}{1+q^2}.
+\tag{RS7.2}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}327-\allowbreak{}332}
+\unituses{\ref{oa:bounded-real-subspace-provider-41}, \ref{oa:real-closed-subspace-projection-rc}}\end{unitnotes}
+\begin{standing}H=C squared with its usual complex inner product and q>0; K\_q=\{(z,q conjugate(z)):z in C\}. All displayed coordinate maps act on this same H.\end{standing}
+\begin{lemma}[The projection coordinates determine the exact scalar T and conjugation]\label{oa:bounded-real-subspace-provider-43}
+Therefore
+\begin{equation*}
+R=\begin{pmatrix}2/(1+q^2)&0\\0&2q^2/(1+q^2)\end{pmatrix},
+\quad T=\frac{2q}{1+q^2}I,
+\quad J(u,v)=(\overline v,\overline u),
+\tag{RS7.3}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}334-\allowbreak{}339}
+\unituses{\ref{oa:bounded-real-subspace-provider-12}, \ref{oa:bounded-real-subspace-provider-13}, \ref{oa:bounded-real-subspace-provider-42}}\end{unitnotes}
+\begin{standing}H=C squared with its usual complex inner product and q>0; K\_q=\{(z,q conjugate(z)):z in C\}. All displayed coordinate maps act on this same H.\end{standing}
+\begin{lemma}[The dual coordinate map and both phase factors are explicit]\label{oa:bounded-real-subspace-provider-44}
+and
+\begin{equation*}
+JK_q=K_{1/q},\qquad
+U_t=\begin{pmatrix}q^{2it}&0\\0&q^{-2it}\end{pmatrix}.
+\tag{RS7.4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For the first identity, write \((qz,\overline z)=(w,q^{-1}\overline w)\). At \(q=2\), the eigenvalues of \(R\) are \(2/5\) and \(8/5\), while \(T=(4/5)I\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}341-\allowbreak{}347}
+\unituses{\ref{oa:bounded-real-subspace-provider-22}, \ref{oa:bounded-real-subspace-provider-43}}\end{unitnotes}
+\begin{standing}H=C squared with its usual complex inner product and q>0; K\_q=\{(z,q conjugate(z)):z in C\}. All displayed coordinate maps act on this same H. q=2.\end{standing}
+\begin{example}[The diagram records exact real and imaginary coordinate restrictions]\label{oa:bounded-real-subspace-provider-45}
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: bounded-real-subspaces.svg)}}
+\caption{Real and imaginary coordinate planes for K\_2, iK\_2 and the dual K\_1/2, with the exact action of J.}
+\end{figure}
+
+\emph{Both panels use exact coordinates from (RS7.1--RS7.4) at \(q=2\). In the real plane, \(J\) sends \((1,2)\) to \((2,1)\); in the imaginary plane it sends the coordinate vector \((1,-2)\) to \((2,-1)\), because conjugation changes both signs before exchanging the coordinates. The dual line is perpendicular to the \(iK\) line in each panel. Together the panels describe these real subspaces of the four-dimensional real space underlying \(\mathbb C^2\). Reproducible figure source.}
+\end{example}
+\begin{proof}
+For the first identity, write \((qz,\overline z)=(w,q^{-1}\overline w)\). At \(q=2\), the eigenvalues of \(R\) are \(2/5\) and \(8/5\), while \(T=(4/5)I\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}349-\allowbreak{}351}
+\unituses{\ref{oa:bounded-real-subspace-provider-42}, \ref{oa:bounded-real-subspace-provider-43}, \ref{oa:bounded-real-subspace-provider-44}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{remark}[The modular and primary-source continuations retain their exact scope]\label{oa:bounded-real-subspace-provider-46}
+\par\noindent\textbf{The integral continuation and remaining identifications}\par 
+
+RS1--RS3 establish the real-subspace operators and their strongly continuous group. RS4--RS5 supply the algebraic core, right-vector density and involution identities; RS6 supplies both bounded equations. The continuation The integral kernel and the first modular commutation identities proves their integral representations, weighted uniqueness, covariance on the product core and the first generated-commutant inclusion. The subsequent commutant and full-algebra proof supplies the symmetric inclusion, right-product density, full-algebra identities and equality with the original closed involution. The unbounded modular-operator proof then identifies the positive operator, polar data and imaginary powers, with exact domains. No whole modular theorem or whole-course prerequisite closure is claimed here.
+
+\textbf{Free source.} Marc A. Rieffel and Alfons Van Daele, \emph{A bounded operator approach to Tomita--Takesaki theory}, Pacific Journal of Mathematics \textbf{69} (1977), 187--221. \href{https://msp.org/pjm/1977/69-1/pjm-v69-n1-p17-s.pdf}{Publisher PDF}. Selected passages: Definition 2.1 and Proposition 2.2, printed 188--189; Proposition 3.1, Definition 3.2 and Proposition 3.3, printed 193--194; Corollary 5.7 and Lemma 5.8, printed 213--214. The continuous-cutoff construction in RS3 proves the required group properties directly instead of invoking the spectral measure used in the source.
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}353-\allowbreak{}357}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{proposition}[The real projections give injective bounded modular coordinates]\label{oa:bounded-real-subspace-provider-1}
+Let \(K\) be a closed real subspace of a complex Hilbert space \(H\), satisfying
+\begin{equation*}
+K\cap iK=\{0\},\qquad \overline{K+iK}=H.
+\tag{RS1.1}
+\end{equation*}
+Write \(P,Q\) for the real orthogonal projections onto \(K,iK\), and put
+\begin{equation*}
+R=P+Q,\qquad B=P-Q.
+\tag{RS1.2}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Projection uniqueness gives \(Q(ix)=iPx\) and \(P(ix)=iQx\). Thus \(R\) is complex-linear and \(B\) is conjugate-linear. Both are self-adjoint as real operators. A complex-linear real-self-adjoint operator is complex-self-adjoint: its real pairing equality, tested also after multiplying one vector by \(i\), gives the imaginary equality. In particular
+\begin{equation*}
+0\leq R\leq2I,\qquad
+\langle Rx,x\rangle=\|Px\|^2+\|Qx\|^2.
+\tag{RS1.3}
+\end{equation*}
+If \(Rx=0\), then \(Px=Qx=0\), and density of \(K+iK\) forces \(x=0\). Similarly
+\[
+\langle(2I-R)x,x\rangle
+=\|(I-P)x\|^2+\|(I-Q)x\|^2
+\]
+shows that \(2I-R\) is injective, because \(K\cap iK=\{0\}\).
+
+Direct multiplication of the projection identities gives
+\begin{equation*}
+B^2=P+Q-PQ-QP=R(2I-R),
+\quad B^2P=PB^2,
+\quad B^2Q=QB^2.
+\tag{RS1.4}
+\end{equation*}
+By GP0 applied to the positive contraction \(R/2\), define
+\begin{equation*}
+T=\bigl(R(2I-R)\bigr)^{1/2}.
+\tag{RS1.5}
+\end{equation*}
+The scalar inequalities \(0\leq r(2-r)\leq1\) on \([0,2]\) imply \(0\leq T\leq I\). It is complex-linear and commutes with \(R\). It also commutes with \(P,Q,B\): approximate the square-root function of \(B^2\) uniformly by real polynomials and use (RS1.4), remembering that real coefficients commute with a conjugate-linear operator. The product \(R(2I-R)\) is injective because its two commuting factors are injective, so \(T\) is injective.
+
+For a bounded self-adjoint complex operator, the orthogonal complement of its range is its kernel: this follows by moving the operator across each inner product. Hence \(T\) and \(T^2\) have dense range. Also
+\begin{equation*}
+\|Bx\|^2=(B^2x,x)_{\mathbb R}=\|Tx\|^2.
+\tag{RS1.6}
+\end{equation*}
+The first equality uses real self-adjointness of \(B\); it is not a complex-adjoint formula for an antilinear map.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}11-\allowbreak{}53}
+\unituses{\ref{oa:bounded-real-subspace-provider-8}, \ref{oa:bounded-real-subspace-provider-9}, \ref{oa:bounded-real-subspace-provider-10}, \ref{oa:bounded-real-subspace-provider-11}, \ref{oa:bounded-real-subspace-provider-12}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{proposition}[The dense-range construction gives the conjugation and exact dual space]\label{oa:bounded-real-subspace-provider-2}
+On the dense range of \(T\), define
+\begin{equation*}
+J(Tx)=Bx.
+\tag{RS2.1}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Injectivity of \(T\) makes this well-defined, and (RS1.6) makes it an isometry. It extends uniquely to a conjugate-linear isometry on all \(H\), by completeness. The range of \(B\) is real-dense: a vector real-orthogonal to it lies in \(\ker B\), which is zero by (RS1.6). Thus the extended isometry has dense range; its range is closed because convergent images have Cauchy preimages. Consequently \(J\) is onto.
+
+The commutation of \(B\) and \(T\) proves \(JT=TJ\), first on \(\operatorname{ran}T\) and then by continuity. Since \(B=JT=TJ\),
+\[
+J^2T^2=B^2=T^2.
+\]
+Density of \(\operatorname{ran}T^2\) gives \(J^2=I\). Norm preservation and the polarization identity show
+\begin{equation*}
+\langle Jx,Jy\rangle=\overline{\langle x,y\rangle},
+\qquad \langle Jx,y\rangle=\langle Jy,x\rangle.
+\tag{RS2.2}
+\end{equation*}
+For example, polarization recovers the real part from the norms of sums and differences, and the imaginary part from the norms with \(iy\); conjugate-linearity reverses that latter sign. This proves antiunitarity directly.
+
+Multiplying the projections gives \(BP=(I-Q)B\) and \(BQ=(I-P)B\). Since \(T\) commutes with \(P,Q\), substitute \(B=TJ\) and cancel the injective \(T\). We obtain
+\begin{equation*}
+JP=(I-Q)J,\qquad JQ=(I-P)J,
+\qquad JR=(2I-R)J.
+\tag{RS2.3}
+\end{equation*}
+Set
+\[
+E=(iK)^{\perp_{\mathbb R}}=\ker Q.
+\]
+Equations (RS2.3) and \(J^2=I\) imply
+\begin{equation*}
+JK=E,\qquad J(iK)=K^{\perp_{\mathbb R}}.
+\tag{RS2.4}
+\end{equation*}
+For example the first identity follows from \(JPJ=I-Q\) by equality of ranges, not just an inclusion.
+
+The subspace \(E\) is again standard. Indeed \(iE=K^{\perp_{\mathbb R}}\), so \(E\cap iE=(K+iK)^{\perp_{\mathbb R}}=\{0\}\), while the real orthogonal complement of \(E+iE\) is \(iK\cap K=\{0\}\). A proper closed real subspace would have a nonzero orthogonal residual by the projection theorem, proving density. Its projections are \(P_E=I-Q\) and \(Q_E=I-P\). Consequently its associated operators are
+\begin{equation*}
+R_E=2I-R,\qquad B_E=B,\qquad T_E=T,\qquad J_E=J.
+\tag{RS2.5}
+\end{equation*}
+Here equality of \(T_E\) follows from the identical defining continuous function, and equality of \(J_E\) follows from (RS2.1) on the same dense range.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}57-\allowbreak{}98}
+\unituses{\ref{oa:bounded-real-subspace-provider-13}, \ref{oa:bounded-real-subspace-provider-14}, \ref{oa:bounded-real-subspace-provider-15}, \ref{oa:bounded-real-subspace-provider-16}, \ref{oa:bounded-real-subspace-provider-17}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in its first variable. K is a closed real subspace, K intersect iK=\{0\}, and K+iK is dense. P,Q are the real orthogonal projections onto K,iK; R=P+Q is the complex-linear projection sum and B=P-Q the conjugate-linear difference. Orthogonality of real spaces uses Re<x,y>. All current operators are bounded unless an original algebra involution is explicitly named.\end{standing}
+\begin{proposition}[Endpoint cutoffs construct the strongly continuous unitary group]\label{oa:bounded-real-subspace-provider-3}
+The function \(r\mapsto((2-r)/r)^{it}\) need not extend continuously to either endpoint of \([0,2]\). We construct its operator without importing a Borel calculus.
+
+For \(n\geq1\), set
+\begin{equation*}
+g_n(r)=\min\{1,nr,n(2-r)\}\quad(0\leq r\leq2),
+\qquad D=R(2I-R).
+\tag{RS3.1}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+The functions are symmetric under \(r\mapsto2-r\), vanish at the endpoints and lie between zero and one. They equal one on \([1/n,2-1/n]\). Hence
+\begin{equation*}
+\|(I-g_n(R))D\|\leq2/n.
+\tag{RS3.2}
+\end{equation*}
+The operator \(D\) has dense range, being self-adjoint and injective. Since \(\|I-g_n(R)\|\leq1\), (RS3.2) proves \(g_n(R)x\to x\) for every \(x\): approximate \(x\) by a vector in the range of \(D\), and then use the uniform bound on the approximation error.
+
+If \(f\) is bounded and continuous on \((0,2)\), the function \(fg_n\) extends continuously by zero at the endpoints. Its operators have norm at most \(\|f\|_\infty\), and on vectors in \(\operatorname{ran}D\),
+\begin{equation*}
+\|((fg_n)(R)-(fg_m)(R))Dx\|
+\leq\|f\|_\infty(2/n+2/m)\|x\|.
+\tag{RS3.3}
+\end{equation*}
+Density and the uniform bound therefore give a strong limit, denoted \(f(R)\), with \(\|f(R)\|\leq\|f\|_\infty\). It agrees with GP0 when \(f\) extends continuously to \([0,2]\), because the corresponding product with \(g_n(R)\) converges strongly.
+
+This extension preserves sums, products and adjoints. To check products, the approximating product is \((fhg_n^2)(R)\). Its difference from \((fhg_n)(R)\), tested after \(D\), tends to zero by the same bound as (RS3.2); the uniform operator bounds extend convergence to all vectors. Products of uniformly bounded strongly convergent operators converge strongly, since
+\[
+\|(A_nB_n-AB)x\|
+\leq\|A_n\|\|(B_n-B)x\|+\|(A_n-A)Bx\|.
+\]
+For adjoints, pass to the limit in the inner-product equality between \((fg_n)(R)\) and \((\overline f g_n)(R)\). In particular \(1(R)=I\). Real polynomial transport in (RS2.3), complex conjugation of coefficients by \(J\), and the symmetry of \(g_n\) give
+\begin{equation*}
+Jf(R)J=\widetilde f(R),\qquad
+\widetilde f(r)=\overline{f(2-r)}.
+\tag{RS3.4}
+\end{equation*}
+
+For real \(t\), define
+\begin{equation*}
+U_t=f_t(R),\qquad
+f_t(r)=\exp\left(it\log\frac{2-r}{r}\right).
+\tag{RS3.5}
+\end{equation*}
+Multiplicativity, conjugation and \(|f_t|=1\) give \(U_{s+t}=U_sU_t\), \(U_0=I\), and \(U_t^*=U_{-t}\). Thus every \(U_t\) is unitary. To prove strong continuity, first observe that
+\begin{equation*}
+\sup_{0<r<2}|f_t(r)-f_s(r)|r(2-r)\longrightarrow0
+\quad\text{as }t\to s.
+\tag{RS3.6}
+\end{equation*}
+Near the endpoints the last factor is uniformly small and the first factor is at most two. On any remaining compact interval, the logarithm is bounded and the exponentials converge uniformly. Equation (RS3.6) proves continuity on \(\operatorname{ran}D\); the unitary norm bound and density extend it to all \(H\).
+
+Since \(\widetilde f_t=f_t\), (RS3.4) gives \(JU_t=U_tJ\). The group also commutes with \(R,T\), and hence with \(B=TJ\). The identities \(P=(R+B)/2\), \(Q=(R-B)/2\), regarded as real-operator identities, give
+\begin{equation*}
+U_tK=K,\qquad U_tE=E.
+\tag{RS3.7}
+\end{equation*}
+Both inclusions are equalities by using \(-t\). For the dual real subspace \(E\), (RS2.5) reverses the ratio in (RS3.5), so its group is \(U_{-t}\).
+
+This constructs a group determined by \(K\). Its identification with the modular powers for the original closed algebra involution requires the later core identification; it is not assumed here.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}102-\allowbreak{}158}
+\unituses{\ref{oa:bounded-real-subspace-provider-18}, \ref{oa:bounded-real-subspace-provider-19}, \ref{oa:bounded-real-subspace-provider-20}, \ref{oa:bounded-real-subspace-provider-21}, \ref{oa:bounded-real-subspace-provider-22}, \ref{oa:bounded-real-subspace-provider-23}, \ref{oa:bounded-real-subspace-provider-24}}\end{unitnotes}
+\begin{standing}H=C squared with its usual complex inner product and q>0; K\_q=\{(z,q conjugate(z)):z in C\}. All displayed coordinate maps act on this same H.\end{standing}
+\begin{example}[The complete two-coordinate real model has exact projections and phases]\label{oa:bounded-real-subspace-provider-7}
+In \(H=\mathbb C^2\), with its usual inner product, let
+\begin{equation*}
+K_q=\{(z,q\overline z):z\in\mathbb C\},\qquad q>0.
+\tag{RS7.1}
+\end{equation*}
+\end{example}
+\begin{proof}
+It is closed. Comparing the two coordinates of a vector in \(K_q\cap iK_q\) gives zero. Also any \((u,v)\) has a decomposition into \((z,q\overline z)+i(w,q\overline w)\): solve \(z+iw=u\), \(z-iw=\overline v/q\), which yields \(z=(u+\overline v/q)/2\) and \(w=(u-\overline v/q)/(2i)\). Hence it is standard.
+
+Minimizing \(|u-z|^2+|v-q\overline z|^2\), or completing its square, gives
+\begin{equation*}
+P(u,v)=\frac{(u+q\overline v,\ q\overline u+q^2v)}{1+q^2},
+\quad
+Q(u,v)=\frac{(u-q\overline v,\ -q\overline u+q^2v)}{1+q^2}.
+\tag{RS7.2}
+\end{equation*}
+Therefore
+\begin{equation*}
+R=\begin{pmatrix}2/(1+q^2)&0\\0&2q^2/(1+q^2)\end{pmatrix},
+\quad T=\frac{2q}{1+q^2}I,
+\quad J(u,v)=(\overline v,\overline u),
+\tag{RS7.3}
+\end{equation*}
+and
+\begin{equation*}
+JK_q=K_{1/q},\qquad
+U_t=\begin{pmatrix}q^{2it}&0\\0&q^{-2it}\end{pmatrix}.
+\tag{RS7.4}
+\end{equation*}
+For the first identity, write \((qz,\overline z)=(w,q^{-1}\overline w)\). At \(q=2\), the eigenvalues of \(R\) are \(2/5\) and \(8/5\), while \(T=(4/5)I\).
+
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: bounded-real-subspaces.svg)}}
+\caption{Real and imaginary coordinate planes for K\_2, iK\_2 and the dual K\_1/2, with the exact action of J.}
+\end{figure}
+
+\emph{Both panels use exact coordinates from (RS7.1--RS7.4) at \(q=2\). In the real plane, \(J\) sends \((1,2)\) to \((2,1)\); in the imaginary plane it sends the coordinate vector \((1,-2)\) to \((2,-1)\), because conjugation changes both signs before exchanging the coordinates. The dual line is perpendicular to the \(iK\) line in each panel. Together the panels describe these real subspaces of the four-dimensional real space underlying \(\mathbb C^2\). Reproducible figure source.}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}320-\allowbreak{}351}
+\unituses{\ref{oa:bounded-real-subspace-provider-41}, \ref{oa:bounded-real-subspace-provider-42}, \ref{oa:bounded-real-subspace-provider-43}, \ref{oa:bounded-real-subspace-provider-44}, \ref{oa:bounded-real-subspace-provider-45}}\end{unitnotes}
 
 \section{Supports and polar decomposition}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. a is positive in a concrete unital von Neumann algebra M. Epsilon tends to zero through positive reals.\end{standing}

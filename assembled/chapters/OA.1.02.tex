@@ -348,7 +348,7 @@ Completeness and closedness give a minimizing limit. Varying that limit by \(t e
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}34-\allowbreak{}34}
 \unituses{\ref{oa:real-complex-inner-product-inequalities-rc}}
-\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}scalar-\allowbreak{}integrals-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}representation.\allowbreak{}md:\allowbreak{}28-\allowbreak{}28}\end{unitnotes}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}scalar-\allowbreak{}integrals-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}representation.\allowbreak{}md:\allowbreak{}28-\allowbreak{}28; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}19-\allowbreak{}24}\end{unitnotes}
 \begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
 \begin{theorem}[Nearest point in a closed convex Hilbert-space subset]\label{oa:nearest-point-closed-convex-hilbert}
 Let \(C\) be a nonempty closed convex subset of a real or complex Hilbert space \(H\), and \(\xi\in H\). There is exactly one \(c_0\in C\) with \(\|\xi-c_0\|=\operatorname{dist}(\xi,C)\).
@@ -380,7 +380,7 @@ one may take \(v=\ell(u)u/\|u\|^2\). The case \(\ell=0\) uses \(v=0\). The norm 
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}41-\allowbreak{}41}
 \unituses{\ref{oa:real-complex-inner-product-inequalities-rc}, \ref{oa:real-closed-subspace-projection-rc}}
-\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}scalar-\allowbreak{}integrals-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}representation.\allowbreak{}md:\allowbreak{}35-\allowbreak{}35}\end{unitnotes}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}scalar-\allowbreak{}integrals-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}representation.\allowbreak{}md:\allowbreak{}35-\allowbreak{}35; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}26-\allowbreak{}30}\end{unitnotes}
 \begin{standing}The Hilbert spaces are complex unless the statement explicitly allows real scalars. Inner products are linear in the first variable. B(H) denotes bounded linear operators; no separability is assumed unless stated.\end{standing}
 \begin{theorem}[Orthogonal projection and double orthogonal complements]\label{oa:hilbert-orthogonal-projection}
 Let \(L\) be a closed subspace of a real or complex Hilbert space \(H\). Then:
@@ -986,7 +986,8 @@ For finite sums, \(\|\sum_iB(\xi_i,\eta_i)\|^2=\sum_{i,j}\langle\xi_i,\xi_j\rang
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}262-\allowbreak{}262}
-\unituses{\ref{oa:gram-preserving-bilinear-tensor-extension}, \ref{oa:radon-l2-elementary-products}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:compact-product-tensor-approximation}, \ref{oa:radon-product-compact-rectangles}, \ref{oa:locally-compact-shrinking-exhaustion-and-countability}, \ref{oa:scalar-l2-hilbert-completeness}}\end{unitnotes}
+\unituses{\ref{oa:gram-preserving-bilinear-tensor-extension}, \ref{oa:radon-l2-elementary-products}, \ref{oa:radon-lp-compact-function-density}, \ref{oa:compact-product-tensor-approximation}, \ref{oa:radon-product-compact-rectangles}, \ref{oa:locally-compact-shrinking-exhaustion-and-countability}, \ref{oa:scalar-l2-hilbert-completeness}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}19-\allowbreak{}32}\end{unitnotes}
 \begin{standing}X,Y locally compact Hausdorff. Radon means compact-finite, outer regular on all Borel sets and inner regular on opens; not necessarily inner regular on arbitrary Borel sets. Functions use Borel representatives; a.e.-Borel means agreement with a Borel function outside a Borel null set. Nonzero-set sigma-finiteness is distinct from sigma-finiteness of closed topological support. Hilbert spaces complex with inner product linear in first variable.\end{standing}
 \begin{proposition}[L2 sections and the squared-norm identity]\label{oa:radon-l2-section-norm-formula}
 \leavevmode
@@ -2073,6 +2074,133 @@ For every \(\xi\in\ell^2(I)\), its support is countable. Indeed, for each positi
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}175-\allowbreak{}175}
 \unituses{\ref{oa:arbitrary-index-square-summable-families-form-their-hilbert-completion}}\end{unitnotes}
 
+\section{Double commutant amplification}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[Matrix entries determine a bounded operator]\label{oa:matrix-entries-determine-a-bounded-operator}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(X\) is determined by its entries, and \(\|X_{ij}\|\le\|X\|\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \(\langle XU_j\xi,U_i\eta\rangle=\langle X_{ij}\xi,\eta\rangle\), and the vectors \(U_j\xi\) span a dense subspace (the finitely supported families). If all entries vanish, \(\langle X\zeta,\zeta'\rangle=0\) on this dense subspace, so \(X=0\). The norm bound holds because \(U_i^*\) and \(U_j\) have norm at most \(1\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}172-\allowbreak{}172}
+\unituses{\ref{oa:coordinate-hilbert-sums-and-their-finite-support-completion}, \ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[Adjoint and unconditional product formulas for entries]\label{oa:adjoint-and-unconditional-product-formulas-for-entries}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \((\alpha X+\beta Y)_{ij}=\alpha X_{ij}+\beta Y_{ij}\) and \((X^*)_{ij}=(X_{ji})^*\). For each \(\xi\in H\),
+  \begin{equation*}
+(XY)_{ij}\xi=\sum_kX_{ik}Y_{kj}\xi ,
+\tag{3.2}
+\end{equation*}
+  with unconditional convergence in norm.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Linearity is clear, and \((X^*)_{ij}=U_i^*X^*U_j=(U_j^*XU_i)^*\). For the product, \[
+  \begin{gathered}
+  (XY)_{ij}\xi\\
+  =U_i^*X\big(\sum_kU_kU_k^*\big)YU_j\xi\\
+  =\sum_kU_i^*XU_k\,U_k^*YU_j\xi.
+  \end{gathered}
+  \] The sum converges unconditionally because \(\sum_kU_kU_k^*\eta\) does and \(U_i^*X\) is bounded.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}173-\allowbreak{}178}
+\unituses{\ref{oa:coordinate-hilbert-sums-and-their-finite-support-completion}, \ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[Matrix units and their coordinate entries]\label{oa:matrix-units-and-their-coordinate-entries}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  The operators \(E_{ij}=U_iU_j^*\) (the \emph{matrix units}) have entries \((E_{ij})_{kl}=\delta_{ki}\delta_{jl}1_H\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \(U_k^*U_iU_j^*U_l=\delta_{ki}\delta_{jl}1_H\). \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}179-\allowbreak{}179}
+\unituses{\ref{oa:coordinate-hilbert-sums-and-their-finite-support-completion}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[The two entry formulas for amplified commutation]\label{oa:the-two-entry-formulas-for-amplified-commutation}
+
+\end{lemma}
+\begin{proof}
+For \(s\in S\), \((X\pi(s))_{ij}=U_i^*XU_js=X_{ij}s\) and \((\pi(s)X)_{ij}=sX_{ij}\). By Lemma 3.1(1), \(X\) commutes with \(\pi(s)\) exactly when \(X_{ij}s=sX_{ij}\) for all \(i,j\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}224-\allowbreak{}224}
+\unituses{\ref{oa:the-diagonal-amplification-and-its-exact-norm}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[The orbit projection kills the common-kernel residual]\label{oa:the-orbit-projection-kills-the-common-kernel-residual}
+Let \(S\subseteq B(H)\) be closed under products and adjoints, and suppose no nonzero vector is killed by every element of \(S\). Then \(\xi\in[S\xi]\) for every \(\xi\in H\). By Proposition 2.4(1), this applies to every nondegenerate \(*\)-subalgebra.
+\end{lemma}
+\begin{proof}
+Let \(L=[S\xi]\) and let \(p\) be its projection. Since \(s(t\xi)=(st)\xi\), the subspace \(L\) is invariant under \(S\). As \(S^*=S\), Proposition 2.1(5) gives \(p\in S'\). For \(s\in S\), \(s\xi\in L\), so \(0=(1-p)s\xi=s(1-p)\xi\). Thus every \(s\in S\) kills \((1-p)\xi\), and so \((1-p)\xi=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}238-\allowbreak{}240}
+\unituses{\texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem\#\allowbreak{}82}, \ref{oa:hilbert-orthogonal-projection}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[Exact transport between the orbit lemma and the representation theorem]\label{oa:exact-transport-between-the-orbit-lemma-and-the-representation-theorem}
+Let \(S\subseteq B(H)\) be closed under products and adjoints, and suppose no nonzero vector is killed by every element of \(S\). Then \(\xi\in[S\xi]\) for every \(\xi\in H\). By Proposition 2.4(1), this applies to every nondegenerate \(*\)-subalgebra.
+
+\textbf{Proof.} Let \(L=[S\xi]\) and let \(p\) be its projection. Since \(s(t\xi)=(st)\xi\), the subspace \(L\) is invariant under \(S\). As \(S^*=S\), Proposition 2.1(5) gives \(p\in S'\). For \(s\in S\), \(s\xi\in L\), so \(0=(1-p)s\xi=s(1-p)\xi\). Thus every \(s\in S\) kills \((1-p)\xi\), and so \((1-p)\xi=0\). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}238-\allowbreak{}240}
+\unituses{\texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem\#\allowbreak{}15}, \ref{oa:every-vector-is-in-its-own-closed-orbit-in-a-nondegenerate-representation}, \ref{oa:the-null-space-equals-the-orthogonal-complement-of-the-essential-space}}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[A zero-column algebra separates spanning and kernel tests]\label{oa:a-zero-column-algebra-separates-spanning-and-kernel-tests}
+On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of Proposition 2.4(1) differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}244-\allowbreak{}244}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[A zero-row algebra tests the adjoint premise with zero kernel]\label{oa:a-zero-row-algebra-tests-the-adjoint-premise-with-zero-kernel}
+On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of Proposition 2.4(1) differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}244-\allowbreak{}244}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[The zero algebra tests the nondegeneracy premise]\label{oa:the-zero-algebra-tests-the-nondegeneracy-premise}
+On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of Proposition 2.4(1) differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}244-\allowbreak{}244}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
+\begin{lemma}[Finite basis projections and the noncompact identity]\label{oa:finite-basis-projections-and-the-noncompact-identity}
+Let \(\dim H=\infty\). Then \(K(H)\) is a norm-closed \(*\)-subalgebra that contains every \(\theta_{\xi,\xi}\), so it is nondegenerate. The proof of Proposition 2.4(4) uses only rank-one operators, so \(K(H)'=\mathbb C1\) and \(K(H)''=B(H)\). By Theorem 4.4, \(K(H)\) is dense in \(B(H)\) for all six topologies; for instance, the finite-rank projections onto spans of finitely many vectors of an orthonormal basis increase strongly to \(1\). But \(1\notin K(H)\), so \(K(H)\) is not a von Neumann algebra. Being norm closed is not enough.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}318-\allowbreak{}318}
+\unituses{\ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:metric-compactness-completeness-total-boundedness}, \ref{oa:compact-operators-and-finite-rank-approximation}, \ref{oa:bounded-strong-convergence-upgrades-to-sequence-tests}, \ref{oa:continuous-identity-maps-among-the-operator-topologies}}\end{unitnotes}
+
 \section{Finite dimensional linear algebra}
 \begin{standing}Gamma is a subgroup of a finite-dimensional real Euclidean space and each bounded set meets Gamma in finitely many points. The chosen line meets Gamma nontrivially.\end{standing}
 \begin{lemma}[The intersection of a boundedly finite Euclidean subgroup with a nonzero line is cyclic]\label{oa:discrete-euclidean-line-cyclic}
@@ -2193,6 +2321,24 @@ Indeed choose a quotient representative within \(\varepsilon/2\) of its infimum 
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1166-\allowbreak{}1170}
 \unituses{\ref{oa:normal-functionals-have-arbitrarily-close-vector-series-costs}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:normed-space-completion-and-extension}}\end{unitnotes}
 
+\section{Full multiplier graphs and two quadratic calculus}
+\begin{standing}H is an arbitrary complex Hilbert space and the operators are in B(H).\end{standing}
+\begin{definition}[The four operator topologies are specified by their actual vector tests]\label{oa:hilbert-approximation-graph-provider-47}
+Strong convergence of bounded operators means convergence on each vector; strong* convergence additionally requires convergence of the adjoints. Neither assertion about an arbitrary net supplies a uniform operator-norm bound unless one is proved. Sigma-strong convergence uses square-summable vector families as tests; sigma-strong* includes the adjoints. These topologies imply their corresponding strong topologies.
+\end{definition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}60-\allowbreak{}60}\end{unitnotes}
+\begin{standing}H is an arbitrary complex Hilbert space and the operators are in B(H).\end{standing}
+\begin{lemma}[Identity maps from the stronger operator topologies are continuous]\label{oa:hilbert-approximation-graph-provider-48}
+Strong convergence of bounded operators means convergence on each vector; strong* convergence additionally requires convergence of the adjoints. Neither assertion about an arbitrary net supplies a uniform operator-norm bound unless one is proved. Sigma-strong convergence uses square-summable vector families as tests; sigma-strong* includes the adjoints. These topologies imply their corresponding strong topologies.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}60-\allowbreak{}60}
+\unituses{\ref{oa:hilbert-approximation-graph-provider-47}}\end{unitnotes}
+\begin{standing}H=ell2 of the positive integers; the directed set consists of finite subsets F of H and positive integers n, ordered by inclusion and the ordinary order.\end{standing}
+\begin{example}[A strongly-star null net can have unbounded norms on every tail]\label{oa:hilbert-approximation-graph-provider-59}
+Strong convergence of bounded operators means convergence on each vector; strong* convergence additionally requires convergence of the adjoints. Neither assertion about an arbitrary net supplies a uniform operator-norm bound unless one is proved. Sigma-strong convergence uses square-summable vector families as tests; sigma-strong* includes the adjoints. These topologies imply their corresponding strong topologies.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}60-\allowbreak{}60}\end{unitnotes}
+
 \section{Gns algebraic foundations}
 \begin{standing}All algebras are complex and associative. The representation, invariant-subspace and positive-form assertions apply to algebraic star algebras. Hilbert inner products are linear in their first variable. The norm estimates, series and GNS multiplication construction explicitly assume an involutive Banach algebra whose involution is isometric. An identity is not assumed to have norm one unless this is stated. Positive means omega(x-star x)>=0 for every x. The selected construction does not assume continuity of omega. Zero spaces and zero functionals are included.\end{standing}
 \begin{lemma}[Invariant orthogonal complements are equivalent to commuting projections]\label{oa:invariant-orthogonal-complements-are-equivalent-to-commuting-projections}
@@ -2217,7 +2363,8 @@ Let \(\mathcal S\subseteq B(H)\) be a self-adjoint set of operators, that is, \(
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}44-\allowbreak{}47}
-\unituses{\ref{oa:hilbert-orthogonal-projection}, \ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\unituses{\ref{oa:hilbert-orthogonal-projection}, \ref{oa:hilbert-adjoints-and-numerical-radius}}
+\unitalso{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}118-\allowbreak{}118}\end{unitnotes}
 \begin{standing}All algebras are complex and associative. The representation, invariant-subspace and positive-form assertions apply to algebraic star algebras. Hilbert inner products are linear in their first variable. The norm estimates, series and GNS multiplication construction explicitly assume an involutive Banach algebra whose involution is isometric. An identity is not assumed to have norm one unless this is stated. Positive means omega(x-star x)>=0 for every x. The selected construction does not assume continuity of omega. Zero spaces and zero functionals are included.\end{standing}
 \begin{lemma}[Invariant subspaces projections and the exact orthogonal sum unitary]\label{oa:invariant-subspaces-projections-and-the-exact-orthogonal-sum-unitary}
 Let \(\mathcal S\subseteq B(H)\) be a self-adjoint set of operators, that is, \(T^*\in\mathcal S\) whenever \(T\in\mathcal S\). Let \(M\) be a closed subspace with projection \(p\). The following are equivalent:
@@ -2457,6 +2604,26 @@ Let \(\mu\) be a finite measure and \(h>0\) almost everywhere with \(\int h\,d\m
 \begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}248-\allowbreak{}248}
 \unituses{\ref{oa:vv-local-vector-lp-function-model}, \ref{oa:local-measurability-operations-and-borel-versions}, \ref{oa:holder-minkowski-arbitrary-measures}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
 
+\section{Hilbert weight recovery}
+\begin{standing}M is a concrete von Neumann algebra, a,b belong to M\_+, and C:H to H direct sum H is the indicated bounded column.\end{standing}
+\begin{lemma}[The square-root column polar factor has entries in the algebra]\label{oa:the-square-root-column-polar-factor-has-entries-in-the-algebra}
+Suppose \(a,b\in P\), with square-root vectors \(\xi,\eta\). Write \(t=(a+b)^{1/2}\). The polar decomposition of the column operator
+
+\begin{equation*}
+\binom{a^{1/2}}{b^{1/2}}=\binom{u}{v}t
+\tag{WH.14}
+\end{equation*}
+
+lies in the rectangular matrix algebra over \(M\). Its initial projection is \(p=s(t)\), so
+
+\[
+u^*u+v^*v=p,\qquad up=u,\quad vp=v,\qquad
+a^{1/2}=ut,\quad b^{1/2}=vt.
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}196-\allowbreak{}208}
+\unituses{\ref{oa:bounded-polar-strong-star-regularization}, \ref{oa:support-from-continuous-resolvents}, \ref{oa:dw-provider-14}, \ref{oa:dw-provider-15}}\end{unitnotes}
+
 \section{Maximal tori}
 \begin{standing}Finite dimension; the zero-dimensional Hilbert space and empty family are included. Invariant subspaces reduce skew-adjoint operators, which justifies restriction in the induction.\end{standing}
 \begin{lemma}[Simultaneous diagonalization of commuting skew-adjoint operators]\label{oa:rt6-commuting-skew-adjoint-simultaneous-diagonalization}
@@ -2545,6 +2712,37 @@ Directing by finite vector sets and tolerances proves strong approximation of \(
 \begin{unitnotes}\unitsource{measurable-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}direct-\allowbreak{}integrals/\allowbreak{}src/\allowbreak{}vector-\allowbreak{}valued-\allowbreak{}functions-\allowbreak{}tensor-\allowbreak{}products-\allowbreak{}with-\allowbreak{}lp-\allowbreak{}and-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}100-\allowbreak{}100}
 \unituses{\ref{oa:local-measurability-operations-and-borel-versions}, \ref{oa:local-integral-sum-over-compact-pieces}, \ref{oa:vv-local-hilbert-valued-l2}}\end{unitnotes}
 
+\section{Natural cone geometry}
+\begin{standing}M is a von Neumann algebra, phi an n.s.f. weight, and its faithful nondegenerate GNS representation is identified with M. H has first-\allowbreak{}variable-\allowbreak{}linear inner product; S=J Delta\textasciicircum{}(1/2) is the actual closed involution of its full left Hilbert algebra. P is the natural cone constructed in SF3; its complex dual tests actual real nonnegative inner products. Reviewed SF51/52/59 provide closedness, convexity, self-duality and pointwise J-fixedness. The actual analytic algebra A0 and its products/\allowbreak{}nondegeneracy are MF7/MF9 inputs, bound to the actually read MF72/73/84/85 components. MF51 gives the specific full-algebra identity JMJ=M prime. The independent central identity is HAP31. Every occurrence of a support projection uses the bounded normal-functional support of CP59/60.\end{standing}
+\begin{lemma}[Distance minimization in the real fixed space has a unique closest point]\label{oa:distance-minimization-in-the-real-fixed-space-has-a-unique-closest-point}
+Here are the needed projection details. A minimizing sequence for the distance from \(v\) to a nonempty closed convex set is Cauchy, by the parallelogram identity applied to its midpoints. Its limit is the unique closest point \(p\). For the cone \(P\), comparison with \(tp\), \(t\ge0\), gives \(\langle v-p,p\rangle=0\). Comparison with \(p+t\eta\), \(t\ge0,\eta\in P\), gives \(\langle v-p,\eta\rangle\le0\). Thus \(m=p-v\) belongs to the real dual cone in \(H_J\), which is \(P\) by SF-04, and \(p\perp m\). Conversely, if \(v=p-m\) with \(p,m\in P\) orthogonal, then for every \(\eta\in P\),
+\end{lemma}
+\begin{proof}
+\[
+ \|v-\eta\|^2=\|p-\eta\|^2+\|m\|^2+2\langle\eta,m\rangle
+ \ge\|m\|^2,
+\]
+
+with equality only at \(\eta=p\). This proves uniqueness. Apply (SF.16) to
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}293-\allowbreak{}293}
+\unituses{\ref{oa:quarter-power-natural-cone-provider-51}, \ref{oa:quarter-power-natural-cone-provider-52}}\end{unitnotes}
+
+\section{Normal weight characterization}
+\begin{standing}K is an arbitrary complex Hilbert space, with inner product linear in its first variable.\end{standing}
+\begin{lemma}[Hilbert ball weak compactness through the Riesz map]\label{oa:hilbert-ball-weak-compactness-through-the-riesz-map}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Convex separation and compactness:} Hahn--Banach separation for locally convex spaces; weak* compactness of dual norm balls; weak compactness of Hilbert balls; and Krein--Smulian: a convex subset of a dual Banach space is weak* closed if and only if its intersection with every closed norm ball is weak* closed.
+\end{itemize}
+
+The exact written proofs for DUAL are CP06, CP07, CP11 and the bounded support proof in NP3. The topology proofs are CP08--CP10. Only the support part of CP12 is used; its later order-normal converse depends on the theorem proved here. The convex proofs are CV1--CV4, with the full Hahn--Banach and point-separation proofs in NP1--NP2. CV2 proves Hilbert-ball compactness, CV3 proves Krein--Šmulian at arbitrary real or complex Banach-space generality, and CV4 proves the product-topology and ball-test conversions.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}43-\allowbreak{}45}
+\unituses{\ref{oa:riesz-frechet-hilbert-dual}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}bounded-\allowbreak{}topology-\allowbreak{}foundations\#\allowbreak{}4}}\end{unitnotes}
+
 \section{Operator topologies}
 \begin{standing}Xi→X and Yi→Y strongly along the same directed set, and sup\_i ||Xi||<∞. The maps have compatible Hilbert-space source and target spaces.\end{standing}
 \begin{lemma}[Strong products converge when the left factors are uniformly bounded]\label{oa:strong-product-left-uniform-bound}
@@ -2560,6 +2758,17 @@ Write \(U_i=I-2iR_i\), \(U=I-2iR\). These are the unitary Cayley transforms. The
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}spectral-\allowbreak{}calculus-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}391-\allowbreak{}396}
 \unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}69-\allowbreak{}69; foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}39-\allowbreak{}41}\end{unitnotes}
+
+\section{Original algebra vector approximation with exact multiplier bound}
+\begin{standing}H is an arbitrary complex Hilbert space; Q\_i and Q are bounded operators; C=sup\_i||Q\_i|| is finite; D is Hilbert-norm dense and Q\_i eta tends to Q eta for eta in D.\end{standing}
+\begin{lemma}[A uniform operator bound extends convergence from a dense test space]\label{oa:hilbert-approximation-vector-provider-81}
+Finally (HAP.2) gives strong convergence of \(L_{a_n}\) and \(L_{a_n}^*\) on the dense domain \(\mathcal A_r\). Their uniform bounds extend it to all of \(H\): for uniformly bounded \(Q_n,Q\), approximate a fixed vector by \(\eta\in\mathcal A_r\) in
+
+\[
+\|(Q_n-Q)v\|\leq(\sup_n\|Q_n\|+\|Q\|)\|v-\eta\|+\|(Q_n-Q)\eta\|.
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}385-\allowbreak{}388}\end{unitnotes}
 
 \section{Orthogonal reflections}
 \begin{standing}E is a real inner-product space and α is nonzero. The displayed decomposition proves the formula in arbitrary dimension; no completeness, finite dimension, or root system is required.\end{standing}

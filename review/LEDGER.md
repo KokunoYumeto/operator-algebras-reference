@@ -487,3 +487,99 @@ Full certificates, completed chapters and completed parts remain0. Packaging and
 Since checkpoint21,74 originals changed to individually source-read and289 recovered rows were added. Validated totals:2,582 reviewed originals,3,295 recovered,5,091 homes,786 aliases and17,123 reviewed relations. Full certificates, completed parts and completed chapters remain0.
 
 The dated hourly review records79 original changes against its preceding dated inventory and counter0. Exact KD calculus, CF/GN, right-density/WH and curvature provider work is recorded in the named final receipts. The frozen validation has11,128 source and207 authored cuts, with0 selected cycles. Save checkpoint22 at the current gate and continue. Next checkpoint09:29:51UTC; next review09:44:51UTC.
+
+### 2026-11-29T08:46:15.333975+00:00 — checkpoint22 saved
+
+OA_REFERENCE_checkpoint_22.zip: 28904320bytes, 10896members, SHA256 0204bd8375216b6d51c45897bb4496e12e7f89be0ca8f29a59dd243d4d4e8d08. CRC passed and source-copy violations0. Scheduled gate08:44:51UTC; actual save above. Continue immediately. Next checkpoint09:29:51UTC; next hourly review09:44:51UTC.
+
+### 2026-11-29T09:26:25.212012+00:00 — checkpoint23 ready
+
+Since checkpoint22,70original rows changed from unread and261recovered rows were added. Validated totals:2,652reviewed originals,3,556recovered,5,387homes,821aliases and18,118reviewed relations. Full certificates, completed chapters and completed parts remain0.
+
+The exact new KD, BI/NP/CP, FL/OW/WH and curvature/transport proof work is recorded in the four final receipts. The earlier WH interface refinement preserves its checkpoint22 bytes and closes only the proved local gates. Structural checks find0 selected cycles. Save at09:29:51UTC, then continue. Latest hourly review remains08:44:51; next review09:44:51 and next checkpoint10:14:51UTC.
+
+## Checkpoint23 saved — 2026-11-29T09:32:08.934563+00:00
+
+Scheduled09:29:51UTC; actual saved after packaging at 2026-11-29T09:32:08.934563+00:00. Archive OA_REFERENCE_checkpoint_23.zip;30364925bytes;11728members;SHA256 5e5bfa0d00a583a47d8c9d59ccc866e9121cbf97f7ecd4cf34d11cb949761101. CRC passed; source-copy violations0; all returned version attributes applied. Flat receipt audit/CHECKPOINT_23_SAVE_RECEIPT.json. Continue all reading tracks. Next hourly review09:44:51UTC; next checkpoint24 at10:14:51UTC.
+
+### 2026-11-29T09:44:51.190072+00:00 — fifth continuation progress review, scheduled09:44:51UTC
+
+Against the preceding08:44:51 dated inventory,84 original rows changed from unread to individually source-read. Reviewed originals:2,666; recovered rows:3,595; no original regressed. The complete changed-key and open-row TSVs are retained.
+
+Full certificates and completed chapters/parts remain0. Packaging and metadata are excluded. Consecutive no-progress counter:0. Decision:Continue. Next checkpoint10:14:51UTC; next review10:44:51UTC.
+
+### 2026-11-29T10:08:40.547842+00:00 — checkpoint24 ready
+
+Since checkpoint23,57original rows changed from unread and207recovered rows were added. Validated totals:2,709reviewed originals,3,763recovered,5,643homes,829aliases and19,013reviewed relations. All20,494originals remain represented; full certificates and completed chapters/parts remain0.
+
+The four owned receipts record KD31–40, CP/NW, WG/DW and connection/Hopf work. The second-reader KD37/39/40 estimates require no local correction. Prior bytes and guarded refinements are preserved. Structural validation finds0selected cycles. Save at10:14:51UTC and continue. Latest hourly review09:44:51; next10:44:51; next checkpoint10:59:51UTC.
+
+### 2026-11-29T10:15:51.245135+00:00 — checkpoint24 saved
+
+OA_REFERENCE_checkpoint_24.zip was saved after its scheduled10:14:51UTC gate. It contains12,558members,32,041,778bytes,SHA256 60b220f74ea3b1a28e86ab72338011ecfcba1aab8ee565a9347f53a53372d2cc; CRC passed and0source-copy violations. Exact flat receipt:audit/CHECKPOINT_24_SAVE_RECEIPT.json. The four continuation tracks resume; next review10:44:51UTC and checkpoint25at10:59:51UTC. This checkpoint does not end the task.
+
+### 2026-11-29T10:44:51.038464+00:00 — sixth continuation progress review, scheduled10:44:51UTC
+
+Against the preceding09:44:51 dated inventory,73 original rows changed from unread to individually source-read. Reviewed originals:2,739; recovered rows:3,901; no original regressed. The complete changed-key and open-row TSVs are retained.
+
+Full certificates and completed chapters/parts remain0. Packaging and metadata are excluded. Consecutive no-progress counter:0. Decision:Continue. Next checkpoint10:59:51UTC; next review11:44:51UTC.
+
+### 2026-11-29T10:57:55.592304+00:00 — checkpoint25 ready
+
+Since checkpoint24, 40 original rows changed from unread and 235 recovered components were added. Validated aggregate: 2,749 reviewed originals, 3,998 recovered, 5,911 homes, 836 aliases and 19,931 reviewed edges. Full certificates and completed chapters/parts remain0. The four frozen inventories and guarded Tomita credit refinement retain their exact prior bytes. Save at10:59:51UTC and continue. Next checkpoint and hourly review11:44:51UTC.
+
+The first checkpoint25 frozen-assembly verifier was launched concurrently with its dependent validation and saw the previous aggregate receipt; its assertion stopped before changes. The verifier was rerun only after both validation and graph audit completed and then checked all929 input hashes successfully. The recorded failed invocation is retained.
+
+### 2026-11-29T11:00:46.363906+00:00 — checkpoint25 saved
+
+OA_REFERENCE_checkpoint_25.zip: 33,912,641 bytes, 13,503 members, SHA256 bdfdfaf3a4f0893098c93ca8b28757841f1513f630b51340822ce500a23af0c1; CRC passed and no source-copy violations. Persistent save succeeded and all returned file attributes were applied. Scheduled10:59:51UTC; next checkpoint26 and hourly review11:44:51UTC. Resume all four tracks immediately.
+
+### 2026-11-29T11:44:51.667101+00:00 — seventh continuation progress review, scheduled11:44:51UTC
+
+Against the preceding10:44:51 dated inventory,54 original rows changed from unread to individually source-read. Reviewed originals:2,793; recovered rows:4,237; no original regressed. The complete changed-key and open-row TSVs are retained.
+
+Full certificates and completed chapters/parts remain0. Packaging and metadata are excluded. Consecutive no-progress counter:0. Decision:Continue. Next checkpoint12:29:51UTC; next review12:44:51UTC.
+
+### 2026-11-29T11:44:54.143830+00:00 — checkpoint26 ready
+
+The four frozen inventories add44 individually read original records and239 recovered components since checkpoint25. Aggregate2793 originals,4237 recovered,7030 reviewed rows,6178 homes,852 aliases and20845 reviewed edges. The seventh hourly review records 54 original status changes against10:44 and retains counter0. All original keys remain represented; full certificates and completed chapters/parts remain0. Exact prior bytes and the strip guarded refinements are preserved. Save at the11:44:51UTC gate and continue.
+
+### 2026-11-29T11:45:40.053320+00:00 — checkpoint26 saved
+
+OA_REFERENCE_checkpoint_26.zip: 35,622,137 bytes, 14,368 members, SHA256 cadc8ec3cb9755ecaf5bd0b3776abc946548a92149fc5aa6d0cdf9f25b90723d; CRC passed and no source-copy violations. The persistent save and every returned file attribute succeeded. The11:44:51 hourly review records54 original status changes and336 recovered additions against10:44, counter0 andContinue. Next checkpoint27 at12:29:51UTC; next review12:44:51UTC. Resume all four tracks now.
+
+### 2026-11-29T12:24:20.688942+00:00 — checkpoint27 ready
+
+The four frozen inventories add38 individually read original records and247 recovered components since checkpoint26. Aggregate2831 originals,4484 recovered,7315 reviewed rows, 6461 homes, 854 aliases and 21938 reviewed edges. All62 original KD records and the full1258-line lesson are organized; the mathematical and historical completion gates remain explicit. Exact prior bytes are preserved for the KD49, SF2 and MF guarded refinements. The next hourly baseline remains2793/4237/7030. Save at12:29:51UTC and continue.
+
+### 2026-11-29T12:31:14.801772+00:00 — checkpoint27 saved
+
+OA_REFERENCE_checkpoint_27.zip saved successfully after its12:29:51UTC gate: 37476474 bytes, 15343 members, SHA256 3784f98eefc926a7e2b69e58be5b8393abacdc79ac3ee72302dc12655fc14182; CRC passed and current source-copy audit found0 violations. All returned version attributes were applied. Canonical inventory2831 reviewed originals,4484 recovered,7315 reviewed rows; full certificates0. Continue all four tracks. Next review12:44:51UTC against exact11:44 baseline2793/4237/7030; next checkpoint28 at13:14:51UTC.
+
+### 2026-11-29T12:44:51.030885+00:00 — eighth continuation progress review, scheduled12:44:51UTC
+
+Against the preceding11:44:51 dated inventory,42 original rows changed from unread to individually source-read. Reviewed originals:2,835; recovered rows:4,495; no original regressed. The complete changed-key and open-row TSVs are retained.
+
+Full certificates and completed chapters/parts remain0. Packaging and metadata are excluded. Consecutive no-progress counter:0. Decision:Continue. Next checkpoint13:14:51UTC; next review13:44:51UTC.
+
+### 2026-11-29T13:08:27.775976+00:00 — checkpoint28 ready
+
+The frozen inventories add34 original records and129 recovered components since checkpoint27. Aggregate2865 reviewed originals,4613 recovered,7478 reviewed rows,6618 homes,860 aliases and22518 reviewed edges. Structural validation and the selected graph pass;1095 frozen assembly inputs are unchanged. Root CF44-53, audit PF6-8/33/45, strip MF13-21 and compact coordinate/fundamental-class/global-integration work are locally sealed. Exact source exposure and historical gates remain explicit. The next hourly baseline is2835/4495/7330. Save at13:14:51UTC and continue.
+
+## Late primary reading before the checkpoint28 package
+
+The actual Fukamiya-Misonou-Takeda1954 paper has now been read in text and in all five rendered page images, pp89-93. Theorem1 explicitly includes an identity; Theorem2 uses the real-dual Banach-lattice formulation. The exact restriction/complexification maps are positive inverse real-linear isometries, proved by a unit-scalar phase argument. The introduction assigns sections1,2,3 to Misonou,Fukamiya,Takeda, respectively. A concrete closed-interval endpoint obstruction in the printed first proof is recorded, with the open-interval repair as the next proof-comparison work. No canonical attribution changes are made during the hold. Read continuation/root_cstar_order_pending/FMT1954_PRIMARY_READ.json before resuming credit work; its primary PDF SHA256 is0861251b9dc0adb69352d963e723c53ad69744bf41f4e28492bf375a973a98c0. The original files and page images remain outside the archive.
+
+### 2026-11-29T13:17:09.743231+00:00 — checkpoint28 saved
+
+OA_REFERENCE_checkpoint_28.zip saved with CRC passed,0 current source-copy violations and all returned local identity metadata applied. SHA256 d6fa76242f8756278085f2969abfa49c053ce8b18f8bcaf7a17585f97b71efed. Next checkpoint13:59:51UTC; next hourly review13:44:51UTC uses the exact12:44 baseline2835/4495/7330. Resume every track immediately.
+
+### 2026-11-29T13:44:51.040372+00:00 — ninth continuation progress review, scheduled13:44:51UTC
+
+Against the preceding12:44:51 dated inventory,49 original rows changed from unread to individually source-read. Reviewed originals:2,884; recovered rows:4,686; no original regressed. The complete changed-key and open-row TSVs are retained.
+
+Full certificates and completed chapters/parts remain0. Packaging and metadata are excluded. Consecutive no-progress counter:0. Decision:Continue. Next checkpoint13:59:51UTC; next review14:44:51UTC.
+
+### 2026-11-29T13:57:12.552028+00:00 — checkpoint29 ready
+
+Since checkpoint28,27 original records changed from unread and127 recovered components were added. Aggregate2892 reviewed originals,4740 recovered,7632 reviewed rows,6762 homes,870 aliases and23013 reviewed edges. Structural validation passes; selected graph20115 internal,254 boundary,1074 later-chapter edges,0 cycles;1147 frozen inputs unchanged. Root ideal/hull-kernel maps, audit regular right/compact actions, HAP graphs/vectors and compact metric/Pfaffian/fibre support work are locally organized. The guarded1954 credit refinement preserves mathematical proofs and edges. Full certificates/chapters/parts0. Save13:59:51UTC, then continue. Next combined review/checkpoint gate14:44:51UTC, exact hourly baseline2884/4686/7570.

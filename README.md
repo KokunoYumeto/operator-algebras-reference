@@ -23,11 +23,13 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (2319 pages) is the reference as far as the review
-has reached: 39 chapters with 5091 units, 3024 of them with their proofs, and 786
-restatements listed under the unit that is their home. It is the review's checkpoint 22 (28 November 2026), and it
+[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (3017 pages) is the reference as far as the review
+has reached: 39 chapters with 6762 units, 3717 of them with their proofs, and 870
+restatements listed under the unit that is their home. It is the review's checkpoint 29 (28 November 2026), and it
 grows as the review goes on.
 
 **The same units as web pages:** [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/), a page

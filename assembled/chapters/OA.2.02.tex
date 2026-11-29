@@ -403,6 +403,177 @@ For \(t\in[0,1)\) let \(d_k(t)\in\{0,1\}\) be the \(k\)-th binary digit of \(t\)
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}239-\allowbreak{}239}\end{unitnotes}
 
+\section{Closed ideals and character spaces}
+\begin{standing}A is a complex C-star algebra; I is a closed two-sided ideal of A; J is a closed two-sided ideal of the C-star algebra I, all with inherited norms.\end{standing}
+\begin{exercise}[A closed ideal of a closed ideal is an ideal of the ambient algebra]\label{oa:cf-closed-ideal-transitivity}
+Let \(I\) be a closed ideal of \(A\) and \(J\) a closed ideal of the C*-algebra \(I\). Show that \(J\) is an ideal of \(A\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Let \(x\in J\), \(a\in A\), and let \((u)\) be the approximate identity of Theorem 11.4 for the closed ideal \(J\) of the C*-algebra \(I\). Then \(ux\to x\), and \(au\in I\), since \(u\in J\subseteq I\) and \(I\) is an ideal of \(A\). So \((au)x\in IJ\subseteq J\), and \(ax=\lim(au)x\in J\), as \(J\) is closed. Similarly \(xa=\lim x(ua)\in J\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}917-\allowbreak{}917}
+\unituses{\ref{oa:positive-contractions-direct-the-approximate-identity-of-any-one-sided-ideal}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra; B is a norm-closed star subalgebra, and m is a norm-closed two-sided ideal.\end{standing}
+\begin{exercise}[The sum of a C-star subalgebra and a closed ideal is a C-star subalgebra]\label{oa:cf-subalgebra-plus-closed-ideal}
+If \(B\) is a C*-subalgebra and \(\mathfrak m\) a closed ideal of \(A\), then \(B+\mathfrak m\) is a C*-subalgebra.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} \(B+\mathfrak m\) is a \(*\)-subalgebra, because \((b+x)(b'+x')=bb'+(bx'+xb'+xx')\) and \(\mathfrak m\) is a self-adjoint ideal (Theorem 15.1). Let \(\pi:A\to A/\mathfrak m\). By Corollary 15.4, applied to \(\pi|_B\), the set \(\pi(B)\) is closed. So \(B+\mathfrak m=\pi^{-1}(\pi(B))\) is closed.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}921-\allowbreak{}921}
+\unituses{\ref{oa:closed-ideal-quotients-with-their-exact-approximate-identity-norm}, \ref{oa:the-exact-isometric-quotient-map-onto-a-star-homomorphism-range}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{lemma}[Hull and kernel are closed and reverse inclusion]\label{oa:cf-hull-kernel-definitions-and-order}
+Let \(A\) be abelian, with character space \(\Omega\). For a closed set \(\Gamma\subseteq\Omega\) and a closed ideal \(\mathfrak m\) put
+\[
+\begin{gathered}
+\mathfrak m_\Gamma\\
+=\{x\in A: \ \omega(x)=0\ \text{for all }\omega\in\Gamma\},\\
+\Gamma_{\mathfrak m}\\
+=\{\omega\in\Omega: \ \omega(x)=0\ \text{for all }x\in\mathfrak m\}.
+\end{gathered}
+\]
+1. \(\Gamma\mapsto\mathfrak m_\Gamma\) and \(\mathfrak m\mapsto\Gamma_{\mathfrak m}\) are mutually inverse bijections, reversing inclusion, between the closed subsets of \(\Omega\) and the closed ideals of \(A\).
+\end{lemma}
+\begin{proof}
+\(\mathfrak m_\Gamma\) is an intersection of kernels of characters, so it is a closed ideal; \(\Gamma_{\mathfrak m}\) is weak* closed. Clearly \(\mathfrak m\subseteq\mathfrak m_{\Gamma_{\mathfrak m}}\) and \(\Gamma\subseteq\Gamma_{\mathfrak m_\Gamma}\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}927-\allowbreak{}936}
+\unituses{\ref{oa:commutative-c-star-gelfand-naimark}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{lemma}[Quotient characters recover every closed ideal from its hull]\label{oa:cf-hull-kernel-ideal-recovery}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\Gamma\mapsto\mathfrak m_\Gamma\) and \(\mathfrak m\mapsto\Gamma_{\mathfrak m}\) are mutually inverse bijections, reversing inclusion, between the closed subsets of \(\Omega\) and the closed ideals of \(A\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  \emph{\(\mathfrak m_{\Gamma_{\mathfrak m}}\subseteq\mathfrak m\).} Let \(x_0\notin\mathfrak m\). Then \(\rho(x_0)\neq0\) in the abelian C*-algebra \(A/\mathfrak m\) (Theorem 15.1). By Theorem 2.1 its Gelfand transform is not zero, so some character \(\omega'\) of \(A/\mathfrak m\) has \(\omega'(\rho(x_0))\neq0\). Then \(\omega=\omega'\circ\rho\) is a character of \(A\) that vanishes on \(\mathfrak m\), so \(\omega\in\Gamma_{\mathfrak m}\), and \(\omega(x_0)\neq0\); so \(x_0\notin\mathfrak m_{\Gamma_{\mathfrak m}}\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}936-\allowbreak{}936}
+\unituses{\ref{oa:closed-ideal-quotients-with-their-exact-approximate-identity-norm}, \ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:cf-hull-kernel-definitions-and-order}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{lemma}[Compactly supported separation recovers the closed set from its kernel]\label{oa:cf-hull-kernel-closed-set-recovery}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\Gamma\mapsto\mathfrak m_\Gamma\) and \(\mathfrak m\mapsto\Gamma_{\mathfrak m}\) are mutually inverse bijections, reversing inclusion, between the closed subsets of \(\Omega\) and the closed ideals of \(A\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{\(\Gamma_{\mathfrak m_\Gamma}\subseteq\Gamma\).} Let \(\omega_0\notin\Gamma\). By Urysohn's lemma in its locally compact form, there is \(f\in C_c(\Omega)\) with \(f(\omega_0)=1\) and \(f=0\) on \(\Gamma\). The element \(x\) with \(\hat x=f\) lies in \(\mathfrak m_\Gamma\) and \(\omega_0(x)\neq0\), so \(\omega_0\notin\Gamma_{\mathfrak m_\Gamma}\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}936-\allowbreak{}936}
+\unituses{\ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:cf-hull-kernel-definitions-and-order}, \ref{oa:locally-compact-urysohn-cutoff}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{lemma}[Character pullback identifies the quotient spectrum with the hull]\label{oa:cf-quotient-character-homeomorphism}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  If \(\rho:A\to A/\mathfrak m\) is the quotient map, then \(\omega'\mapsto\omega'\circ\rho\) is a homeomorphism of \(\operatorname{Ch}(A/\mathfrak m)\) onto \(\Gamma_{\mathfrak m}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  A character \(\omega\) of \(A\) vanishing on \(\mathfrak m\) factors as \(\omega=\omega'\circ\rho\), with \(\omega'(x+\mathfrak m)=\omega(x)\) a character of \(A/\mathfrak m\); conversely \(\omega'\circ\rho\) is a character (nonzero because \(\rho\) is onto) vanishing on \(\mathfrak m\). So the map is a bijection onto \(\Gamma_{\mathfrak m}\). It is weak* continuous, and so is its inverse: if \(\omega'_\alpha\circ\rho\to\omega'\circ\rho\) pointwise on \(A\), then \(\omega'_\alpha\to\omega'\) pointwise on \(A/\mathfrak m\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}937-\allowbreak{}937}
+\unituses{\ref{oa:closed-ideal-quotients-with-their-exact-approximate-identity-norm}, \ref{oa:commutative-c-star-gelfand-naimark}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{lemma}[Restriction and the explicit character extension identify the open complement]\label{oa:cf-ideal-character-restriction-homeomorphism}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Restriction \(\omega\mapsto\omega|_{\mathfrak m}\) is a homeomorphism of \(\Omega\setminus\Gamma_{\mathfrak m}\) onto \(\operatorname{Ch}(\mathfrak m)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  For \(\omega\in\Omega\), \(\omega|_{\mathfrak m}\) is a homomorphism, nonzero exactly when \(\omega\notin\Gamma_{\mathfrak m}\). The restriction map \(I\) is weak* continuous.
+  \emph{Injective.} For \(\omega_1\neq\omega_2\) in \(\Omega\setminus\Gamma_{\mathfrak m}\), Urysohn's lemma gives \(f\in C_c(\Omega)\) with \(f(\omega_1)=1\) and \(f=0\) on the closed set \(\Gamma_{\mathfrak m}\cup\{\omega_2\}\). By (1), the element with transform \(f\) lies in \(\mathfrak m\), and it separates \(I(\omega_1)\) from \(I(\omega_2)\).
+  \emph{Surjective.} Let \(\chi\in\operatorname{Ch}(\mathfrak m)\) and \(e\in\mathfrak m\) with \(\chi(e)=1\). Put \(\omega(x)=\chi(ex)\) for \(x\in A\), which makes sense because \(ex\in\mathfrak m\). Since \(A\) is commutative, \(\omega(xy)=\chi(exy)\chi(e)=\chi(ex\cdot ey)=\omega(x)\omega(y)\), and for \(x\in\mathfrak m\), \(\omega(x)=\chi(e)\chi(x)=\chi(x)\). So \(\omega\) is a character with \(I(\omega)=\chi\).
+  \emph{Open.} Let \(\omega_0\in W\subseteq\Omega\setminus\Gamma_{\mathfrak m}\) with \(W\) open. Choose \(f\in C_c(\Omega)\) with \(f(\omega_0)=1\) and support in \(W\), and let \(x\in\mathfrak m\) have \(\hat x=f\). The set \(\{\chi\in\operatorname{Ch}(\mathfrak m):\chi(x)\neq0\}\) is open, contains \(I(\omega_0)\), and lies in \(I(W)\), because \(\chi=I(\omega)\) with \(\omega(x)=f(\omega)\neq0\) forces \(\omega\in W\). So \(I\) is open, hence a homeomorphism.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}938-\allowbreak{}938}
+\unituses{\ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:cf-hull-kernel-ideal-recovery}, \ref{oa:cf-hull-kernel-closed-set-recovery}, \ref{oa:locally-compact-urysohn-cutoff}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{lemma}[Restriction gives the isometric quotient onto functions on the closed set]\label{oa:cf-closed-set-restriction-quotient}
+Identifying \(A\) with \(C_0(\Omega)\) (Theorem 2.1 and Proposition 2.2): \(\mathfrak m_\Gamma\) is the set of functions vanishing on \(\Gamma\); restriction to \(\Gamma\) identifies \(A/\mathfrak m_\Gamma\) with \(C_0(\Gamma)\); and \(\mathfrak m_\Gamma\) is \(C_0(\Omega\setminus\Gamma)\). The ideal \(\mathfrak m_\Gamma\) is called the \emph{kernel} of \(\Gamma\), and \(\Gamma_{\mathfrak m}\) the \emph{hull} of \(\mathfrak m\).
+\end{lemma}
+\begin{proof}
+\emph{The concrete description.} Under \(A=C_0(\Omega)\), (1) says that \(\mathfrak m_\Gamma\) is the set of functions vanishing on \(\Gamma\). The map \(f\mapsto f|_\Gamma\) is a \(*\)-homomorphism into \(C_0(\Gamma)\) with kernel \(\mathfrak m_\Gamma\). Its range is closed (Corollary 15.4), separates the points of \(\Gamma\) and vanishes nowhere on it (Urysohn), so it is \(C_0(\Gamma)\) by the Stone--Weierstrass theorem. Likewise \(\mathfrak m_\Gamma\), as a C*-algebra, has character space \(\Omega\setminus\Gamma\) by (3), so it is \(C_0(\Omega\setminus\Gamma)\) by Theorem 2.1.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}940-\allowbreak{}940}
+\unituses{\ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:c0-character-space-and-algebraic-reconstruction}, \ref{oa:the-exact-isometric-quotient-map-onto-a-star-homomorphism-range}, \ref{oa:locally-compact-urysohn-cutoff}, \ref{oa:complex-c0-stone-weierstrass}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{lemma}[Extension by zero identifies the open-complement function algebra with the ideal]\label{oa:cf-open-complement-ideal-isometry}
+Identifying \(A\) with \(C_0(\Omega)\) (Theorem 2.1 and Proposition 2.2): \(\mathfrak m_\Gamma\) is the set of functions vanishing on \(\Gamma\); restriction to \(\Gamma\) identifies \(A/\mathfrak m_\Gamma\) with \(C_0(\Gamma)\); and \(\mathfrak m_\Gamma\) is \(C_0(\Omega\setminus\Gamma)\). The ideal \(\mathfrak m_\Gamma\) is called the \emph{kernel} of \(\Gamma\), and \(\Gamma_{\mathfrak m}\) the \emph{hull} of \(\mathfrak m\).
+\end{lemma}
+\begin{proof}
+\emph{The concrete description.} Under \(A=C_0(\Omega)\), (1) says that \(\mathfrak m_\Gamma\) is the set of functions vanishing on \(\Gamma\). The map \(f\mapsto f|_\Gamma\) is a \(*\)-homomorphism into \(C_0(\Gamma)\) with kernel \(\mathfrak m_\Gamma\). Its range is closed (Corollary 15.4), separates the points of \(\Gamma\) and vanishes nowhere on it (Urysohn), so it is \(C_0(\Gamma)\) by the Stone--Weierstrass theorem. Likewise \(\mathfrak m_\Gamma\), as a C*-algebra, has character space \(\Omega\setminus\Gamma\) by (3), so it is \(C_0(\Omega\setminus\Gamma)\) by Theorem 2.1.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}940-\allowbreak{}940}
+\unituses{\ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:cf-ideal-character-restriction-homeomorphism}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm; every ideal called closed is a norm-closed two-sided ideal. All subalgebras have the inherited norm. For the hull-kernel results A is abelian, Omega=Ch(A) has its pointwise (weak-star) topology and is locally compact Hausdorff. G:\allowbreak{}A-\allowbreak{}>C0(Omega),G(a)(omega)=omega(a), is the fixed isometric star Gelfand map with its established inverse. Gamma is closed in Omega; m is a closed ideal; U=Omega minus Gamma.\end{standing}
+\begin{proposition}[Closed ideals correspond to closed spectral sets with exact quotient and open-ideal maps]\label{oa:cf-hull-kernel-and-character-spaces}
+Let \(A\) be abelian, with character space \(\Omega\). For a closed set \(\Gamma\subseteq\Omega\) and a closed ideal \(\mathfrak m\) put
+\[
+\begin{gathered}
+\mathfrak m_\Gamma\\
+=\{x\in A: \ \omega(x)=0\ \text{for all }\omega\in\Gamma\},\\
+\Gamma_{\mathfrak m}\\
+=\{\omega\in\Omega: \ \omega(x)=0\ \text{for all }x\in\mathfrak m\}.
+\end{gathered}
+\]
+1. \(\Gamma\mapsto\mathfrak m_\Gamma\) and \(\mathfrak m\mapsto\Gamma_{\mathfrak m}\) are mutually inverse bijections, reversing inclusion, between the closed subsets of \(\Omega\) and the closed ideals of \(A\).
+2. If \(\rho:A\to A/\mathfrak m\) is the quotient map, then \(\omega'\mapsto\omega'\circ\rho\) is a homeomorphism of \(\operatorname{Ch}(A/\mathfrak m)\) onto \(\Gamma_{\mathfrak m}\).
+3. Restriction \(\omega\mapsto\omega|_{\mathfrak m}\) is a homeomorphism of \(\Omega\setminus\Gamma_{\mathfrak m}\) onto \(\operatorname{Ch}(\mathfrak m)\).
+
+Identifying \(A\) with \(C_0(\Omega)\) (Theorem 2.1 and Proposition 2.2): \(\mathfrak m_\Gamma\) is the set of functions vanishing on \(\Gamma\); restriction to \(\Gamma\) identifies \(A/\mathfrak m_\Gamma\) with \(C_0(\Gamma)\); and \(\mathfrak m_\Gamma\) is \(C_0(\Omega\setminus\Gamma)\). The ideal \(\mathfrak m_\Gamma\) is called the \emph{kernel} of \(\Gamma\), and \(\Gamma_{\mathfrak m}\) the \emph{hull} of \(\mathfrak m\).
+\end{proposition}
+\begin{proof}
+\(\mathfrak m_\Gamma\) is an intersection of kernels of characters, so it is a closed ideal; \(\Gamma_{\mathfrak m}\) is weak* closed. Clearly \(\mathfrak m\subseteq\mathfrak m_{\Gamma_{\mathfrak m}}\) and \(\Gamma\subseteq\Gamma_{\mathfrak m_\Gamma}\).
+(1) \emph{\(\mathfrak m_{\Gamma_{\mathfrak m}}\subseteq\mathfrak m\).} Let \(x_0\notin\mathfrak m\). Then \(\rho(x_0)\neq0\) in the abelian C*-algebra \(A/\mathfrak m\) (Theorem 15.1). By Theorem 2.1 its Gelfand transform is not zero, so some character \(\omega'\) of \(A/\mathfrak m\) has \(\omega'(\rho(x_0))\neq0\). Then \(\omega=\omega'\circ\rho\) is a character of \(A\) that vanishes on \(\mathfrak m\), so \(\omega\in\Gamma_{\mathfrak m}\), and \(\omega(x_0)\neq0\); so \(x_0\notin\mathfrak m_{\Gamma_{\mathfrak m}}\).
+\emph{\(\Gamma_{\mathfrak m_\Gamma}\subseteq\Gamma\).} Let \(\omega_0\notin\Gamma\). By Urysohn's lemma in its locally compact form, there is \(f\in C_c(\Omega)\) with \(f(\omega_0)=1\) and \(f=0\) on \(\Gamma\). The element \(x\) with \(\hat x=f\) lies in \(\mathfrak m_\Gamma\) and \(\omega_0(x)\neq0\), so \(\omega_0\notin\Gamma_{\mathfrak m_\Gamma}\).
+(2) A character \(\omega\) of \(A\) vanishing on \(\mathfrak m\) factors as \(\omega=\omega'\circ\rho\), with \(\omega'(x+\mathfrak m)=\omega(x)\) a character of \(A/\mathfrak m\); conversely \(\omega'\circ\rho\) is a character (nonzero because \(\rho\) is onto) vanishing on \(\mathfrak m\). So the map is a bijection onto \(\Gamma_{\mathfrak m}\). It is weak* continuous, and so is its inverse: if \(\omega'_\alpha\circ\rho\to\omega'\circ\rho\) pointwise on \(A\), then \(\omega'_\alpha\to\omega'\) pointwise on \(A/\mathfrak m\).
+(3) For \(\omega\in\Omega\), \(\omega|_{\mathfrak m}\) is a homomorphism, nonzero exactly when \(\omega\notin\Gamma_{\mathfrak m}\). The restriction map \(I\) is weak* continuous.
+\emph{Injective.} For \(\omega_1\neq\omega_2\) in \(\Omega\setminus\Gamma_{\mathfrak m}\), Urysohn's lemma gives \(f\in C_c(\Omega)\) with \(f(\omega_1)=1\) and \(f=0\) on the closed set \(\Gamma_{\mathfrak m}\cup\{\omega_2\}\). By (1), the element with transform \(f\) lies in \(\mathfrak m\), and it separates \(I(\omega_1)\) from \(I(\omega_2)\).
+\emph{Surjective.} Let \(\chi\in\operatorname{Ch}(\mathfrak m)\) and \(e\in\mathfrak m\) with \(\chi(e)=1\). Put \(\omega(x)=\chi(ex)\) for \(x\in A\), which makes sense because \(ex\in\mathfrak m\). Since \(A\) is commutative, \(\omega(xy)=\chi(exy)\chi(e)=\chi(ex\cdot ey)=\omega(x)\omega(y)\), and for \(x\in\mathfrak m\), \(\omega(x)=\chi(e)\chi(x)=\chi(x)\). So \(\omega\) is a character with \(I(\omega)=\chi\).
+\emph{Open.} Let \(\omega_0\in W\subseteq\Omega\setminus\Gamma_{\mathfrak m}\) with \(W\) open. Choose \(f\in C_c(\Omega)\) with \(f(\omega_0)=1\) and support in \(W\), and let \(x\in\mathfrak m\) have \(\hat x=f\). The set \(\{\chi\in\operatorname{Ch}(\mathfrak m):\chi(x)\neq0\}\) is open, contains \(I(\omega_0)\), and lies in \(I(W)\), because \(\chi=I(\omega)\) with \(\omega(x)=f(\omega)\neq0\) forces \(\omega\in W\). So \(I\) is open, hence a homeomorphism.
+\emph{The concrete description.} Under \(A=C_0(\Omega)\), (1) says that \(\mathfrak m_\Gamma\) is the set of functions vanishing on \(\Gamma\). The map \(f\mapsto f|_\Gamma\) is a \(*\)-homomorphism into \(C_0(\Gamma)\) with kernel \(\mathfrak m_\Gamma\). Its range is closed (Corollary 15.4), separates the points of \(\Gamma\) and vanishes nowhere on it (Urysohn), so it is \(C_0(\Gamma)\) by the Stone--Weierstrass theorem. Likewise \(\mathfrak m_\Gamma\), as a C*-algebra, has character space \(\Omega\setminus\Gamma\) by (3), so it is \(C_0(\Omega\setminus\Gamma)\) by Theorem 2.1.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}927-\allowbreak{}940}
+\unituses{\ref{oa:cf-hull-kernel-definitions-and-order}, \ref{oa:cf-hull-kernel-ideal-recovery}, \ref{oa:cf-hull-kernel-closed-set-recovery}, \ref{oa:cf-quotient-character-homeomorphism}, \ref{oa:cf-ideal-character-restriction-homeomorphism}, \ref{oa:cf-closed-set-restriction-quotient}, \ref{oa:cf-open-complement-ideal-isometry}}\end{unitnotes}
+
 \section{Commutative c star representation}
 \begin{standing}All algebras are complex. A C*-algebra is complete with an isometric involution and ||a*a||=||a||². The zero C*-algebra is allowed and has 1=0; its intrinsic spectrum is empty. Whenever a norm is taken on C(empty), it is zero. Forced unitization adjoins a new unit even if A was already unital; sigma-prime is computed there and equals sigma union \{0\} in a unital algebra. A unital C*-subalgebra contains the ambient identity. A merely unital subalgebra with another identity is treated through quasi-spectra. A is abelian; its character space has the weak* topology.\end{standing}
 \begin{theorem}[Commutative Gelfand–Naimark representation]\label{oa:commutative-c-star-gelfand-naimark}
@@ -608,7 +779,8 @@ Let \(A\) be a C*-algebra and \(\varepsilon>0\).
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}758-\allowbreak{}760}
-\unituses{\ref{oa:positive-order-is-preserved-by-each-resolvent-cutoff}, \ref{oa:cutoff-membership-norm-and-monotonicity-in-the-parameter}, \ref{oa:the-cutoff-error-on-the-ideal-generated-by-a-positive-element}}\end{unitnotes}
+\unituses{\ref{oa:positive-order-is-preserved-by-each-resolvent-cutoff}, \ref{oa:cutoff-membership-norm-and-monotonicity-in-the-parameter}, \ref{oa:the-cutoff-error-on-the-ideal-generated-by-a-positive-element}}
+\unitalso{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}746-\allowbreak{}746}\end{unitnotes}
 \begin{standing}A is an arbitrary complex C-star algebra, including zero. Scalar inverses and bounds use its forced unitization, with its own nonzero identity. The original algebra is the isometrically embedded closed ideal. For epsilon>0, f\_\allowbreak{}epsilon(t)=t/\allowbreak{}(t+epsilon) on [0,infinity). Continuous functions vanishing at zero return to A by CF86. Positive order and square roots use the proved CF38/CF41 components. A left approximate identity satisfies u\_i x to x; a right approximate identity satisfies x u\_i to x. A two-sided ideal is meant whenever the qualifier left or right is omitted.\end{standing}
 \begin{lemma}[The exact closure of the right ideal generated by a positive element]\label{oa:the-exact-closure-of-the-right-ideal-generated-by-a-positive-element}
 \leavevmode
@@ -1108,6 +1280,219 @@ Let \(\pi:A\to B\) be a \(*\)-homomorphism of C*-algebras. Then \(\ker\pi\) is a
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}913-\allowbreak{}913}
 \unituses{\ref{oa:the-quotient-factor-of-a-star-homomorphism-is-an-algebraic-injection}, \ref{oa:the-inverse-range-map-and-the-exact-quotient-norm-are-explicit}}\end{unitnotes}
+
+\section{Cstar ideal examples}
+\begin{standing}The first definition applies to a complex Banach algebra A and an arbitrary subset J. The increasing-\allowbreak{}positive convention and h>=0 generated-ideal notation apply when A is a C-star algebra.\end{standing}
+\begin{definition}[Approximate identities and generated one-sided closed ideals]\label{oa:cf-approximate-identity-and-generated-ideal-definitions}
+Let \(A\) be a Banach algebra and \(J\subseteq A\). A net \((u_i)\) in \(A\) is a \emph{right approximate identity for \(J\)} if \(\|xu_i-x\|\to0\) for every \(x\in J\), a \emph{left} one if \(\|u_ix-x\|\to0\), and an \emph{approximate identity for \(J\)} if both hold; for \(J=A\) we say ``of \(A\)''. It is \emph{bounded} if \(\sup_i\|u_i\|<\infty\). In a C*-algebra one often also asks that \(0\leq u_i\leq u_j\) for \(i\leq j\) and \(\|u_i\|\leq1\); we call such a net \emph{increasing and contractive}.
+
+For \(h\in A_+\), the \emph{closed right ideal generated by \(h\)} is the smallest closed right ideal of \(A\) containing \(h\), the closure of \(hA+\mathbb Ch\); similarly on the left. For \(\varepsilon>0\) and \(t\geq0\) put \(f_\varepsilon(t)=t/(t+\varepsilon)\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}754-\allowbreak{}754; foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}756-\allowbreak{}756}\end{unitnotes}
+\begin{standing}A is a complex Banach algebra and h is an element of A; the source uses positive h in a C-star algebra.\end{standing}
+\begin{lemma}[The generated closed right and left ideals have exact algebraic closure formulas]\label{oa:cf-generated-one-sided-ideal-closure-formula}
+For \(h\in A_+\), the \emph{closed right ideal generated by \(h\)} is the smallest closed right ideal of \(A\) containing \(h\), the closure of \(hA+\mathbb Ch\); similarly on the left. For \(\varepsilon>0\) and \(t\geq0\) put \(f_\varepsilon(t)=t/(t+\varepsilon)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}756-\allowbreak{}756}\end{unitnotes}
+\begin{standing}A=C\textasciicircum{}3 with coordinatewise operations and maximum norm; the identity is(1,1,1).\end{standing}
+\begin{example}[Adding the ambient identity produces the displayed non-ideal subalgebra]\label{oa:cf-adjoining-ambient-unit-ideal-obstruction}
+Adjoining an identity need not preserve the ideal property. For example, in \(A=\mathbb C^3\) with coordinatewise multiplication, \(I=\mathbb C\oplus0\oplus0\) is an ideal, while \(I+\mathbb C1_A\) consists of the triples \((a,b,b)\). It contains \((0,1,1)\), but multiplication by \((0,1,0)\in A\) gives \((0,1,0)\), which is outside it. Thus adjoining the ambient identity does not in general reduce questions about ideals to the unital case. Approximate identities supply the needed internal approximations.
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}752-\allowbreak{}752}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm. Scalar inverses are taken in the explicitly named forced unitization, which contains A as an isometric two-sided ideal. A left ideal satisfies AJ subset J; a right ideal satisfies JA subset J. An unqualified ideal is two-sided. Closed means norm closed. J is a norm-closed left ideal,0<=x<=y and y belongs to J.\end{standing}
+\begin{lemma}[Positive domination enters a closed left ideal through the generated-ideal estimate]\label{oa:cf-hereditary-left-ideal-domination-proof}
+If \(\mathfrak m\) is a closed ideal of \(A\), \(0\leq x\leq y\) and \(y\in\mathfrak m\), then \(x\in\mathfrak m\). In fact this holds for every closed left ideal \(\mathfrak m\).
+\end{lemma}
+\begin{proof}
+\emph{Solution.} \((x^{1/2})^*x^{1/2}=x\leq y\). By Corollary 11.3(2), in its left form, \(x^{1/2}\) lies in the closed left ideal generated by \(y\), which is inside \(\mathfrak m\). Then \(x=x^{1/2}x^{1/2}\in\mathfrak m\), since \(\mathfrak m\) is a left ideal. A second solution uses the approximate identity \((u_i)\) of \(\mathfrak m\) from Theorem 11.4: \[
+\begin{gathered}
+\|x^{1/2}-x^{1/2}u_i\|^2\\
+=\|(1-u_i)x(1-u_i)\|\\
+\leq\|(1-u_i)y(1-u_i)\|\\
+\leq\|y-yu_i\|\to0,
+\end{gathered}
+\] and \(x^{1/2}u_i\in\mathfrak m\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}845-\allowbreak{}845}
+\unituses{\ref{oa:generated-one-sided-ideals-and-the-sharp-domination-estimate}, \ref{oa:cf-generated-one-sided-ideal-closure-formula}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm. Scalar inverses are taken in the explicitly named forced unitization, which contains A as an isometric two-sided ideal. A left ideal satisfies AJ subset J; a right ideal satisfies JA subset J. An unqualified ideal is two-sided. Closed means norm closed. J is a norm-closed left ideal,0<=x<=y and y belongs to J.\end{standing}
+\begin{lemma}[The internal positive approximate identity proves hereditary membership]\label{oa:cf-hereditary-left-ideal-approximate-unit-proof}
+\emph{Solution.} \((x^{1/2})^*x^{1/2}=x\leq y\). By Corollary 11.3(2), in its left form, \(x^{1/2}\) lies in the closed left ideal generated by \(y\), which is inside \(\mathfrak m\). Then \(x=x^{1/2}x^{1/2}\in\mathfrak m\), since \(\mathfrak m\) is a left ideal. A second solution uses the approximate identity \((u_i)\) of \(\mathfrak m\) from Theorem 11.4: \[
+\begin{gathered}
+\|x^{1/2}-x^{1/2}u_i\|^2\\
+=\|(1-u_i)x(1-u_i)\|\\
+\leq\|(1-u_i)y(1-u_i)\|\\
+\leq\|y-yu_i\|\to0,
+\end{gathered}
+\] and \(x^{1/2}u_i\in\mathfrak m\).
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}847-\allowbreak{}854}
+\unituses{\ref{oa:positive-contractions-direct-the-approximate-identity-of-any-one-sided-ideal}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm. Scalar inverses are taken in the explicitly named forced unitization, which contains A as an isometric two-sided ideal. A left ideal satisfies AJ subset J; a right ideal satisfies JA subset J. An unqualified ideal is two-sided. Closed means norm closed. J is a closed left or right ideal,0<=x<=y and y belongs to J.\end{standing}
+\begin{exercise}[Closed one-sided ideals contain every dominated positive element]\label{oa:cf-closed-one-sided-ideal-heredity}
+If \(\mathfrak m\) is a closed ideal of \(A\), \(0\leq x\leq y\) and \(y\in\mathfrak m\), then \(x\in\mathfrak m\). In fact this holds for every closed left ideal \(\mathfrak m\).
+\end{exercise}
+\begin{proof}
+\emph{Solution.} \((x^{1/2})^*x^{1/2}=x\leq y\). By Corollary 11.3(2), in its left form, \(x^{1/2}\) lies in the closed left ideal generated by \(y\), which is inside \(\mathfrak m\). Then \(x=x^{1/2}x^{1/2}\in\mathfrak m\), since \(\mathfrak m\) is a left ideal. A second solution uses the approximate identity \((u_i)\) of \(\mathfrak m\) from Theorem 11.4: \[
+\begin{gathered}
+\|x^{1/2}-x^{1/2}u_i\|^2\\
+=\|(1-u_i)x(1-u_i)\|\\
+\leq\|(1-u_i)y(1-u_i)\|\\
+\leq\|y-yu_i\|\to0,
+\end{gathered}
+\] and \(x^{1/2}u_i\in\mathfrak m\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}845-\allowbreak{}845}
+\unituses{\ref{oa:cf-hereditary-left-ideal-domination-proof}, \ref{oa:cf-hereditary-left-ideal-approximate-unit-proof}}\end{unitnotes}
+\begin{standing}A=C[-1,1] with supremum norm and pointwise operations; f(t)=t+i|t| and I=fA.\end{standing}
+\begin{example}[The two one-sided phase limits obstruct adjoint membership in a principal ideal]\label{oa:cf-two-sided-phase-jump-ideal}
+In \(A=C([-1,1])\), put \(f(t)=t+i|t|\) and \(I=fA\). This is a two-sided algebraic ideal. For \(t>0\) the ratio \(\overline{f(t)}/f(t)\) is \(-i\), and for \(t<0\) it is \(i\). A continuous function cannot have these two one-sided limits at \(0\), so \(\bar f\notin I\), although \(f\in I\). Thus \(I^*\ne I\).
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}856-\allowbreak{}856}\end{unitnotes}
+\begin{standing}A=C[-1,1], f(t)=t+i|t|, I=fA, and J=\{h in A:h(0)=0\}.\end{standing}
+\begin{lemma}[The principal phase-jump ideal is dense in the evaluation kernel]\label{oa:cf-phase-jump-ideal-exact-closure}
+Its closure is precisely \(J=\{h\in A:h(0)=0\}\). Certainly \(I\subseteq J\). Conversely, for \(h\in J\) and \(\varepsilon>0\), set
+\[
+h_\varepsilon(t)=\frac{h(t)|f(t)|^2}{|f(t)|^2+\varepsilon}
+=f(t)\frac{h(t)\overline{f(t)}}{|f(t)|^2+\varepsilon}\in I.
+\]
+Given \(\delta>0\), continuity of \(h\) makes \(|h|<\delta\) on some interval about \(0\). There \(|h-h_\varepsilon|\leq\delta\); on the compact complement, \(|f|^2\) has a positive minimum, so \(h_\varepsilon\to h\) uniformly. Hence \(\overline I=J\). In particular \(\bar f\in\overline I\setminus I\), so \(I\) is not closed.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}858-\allowbreak{}863}
+\unituses{\ref{oa:cf-two-sided-phase-jump-ideal}}\end{unitnotes}
+\begin{standing}I and J are exactly the principal ideal and its closure in 179-180.\end{standing}
+\begin{lemma}[Positive cutoffs inside the algebraic ideal approximate its entire closure]\label{oa:cf-internal-positive-cutoffs-for-dense-principal-ideal}
+Theorem 11.4 still supplies positive approximate identities inside \(I\) for its closure. It does not assert that \(I\) is self-adjoint. The closedness hypothesis in Theorem 15.1 is what permits a C*-algebra quotient. For related examples and the closed-ideal proof, see \href{https://bruceblackadar.com/Mathematics/Cycr.pdf}{Blackadar, \emph{Operator Algebras}, II.5.2.1 and II.5.1.1, corrected author version}.
+\end{lemma}
+\begin{proof}
+Its closure is precisely \(J=\{h\in A:h(0)=0\}\). Certainly \(I\subseteq J\). Conversely, for \(h\in J\) and \(\varepsilon>0\), set
+\[
+h_\varepsilon(t)=\frac{h(t)|f(t)|^2}{|f(t)|^2+\varepsilon}
+=f(t)\frac{h(t)\overline{f(t)}}{|f(t)|^2+\varepsilon}\in I.
+\]
+Given \(\delta>0\), continuity of \(h\) makes \(|h|<\delta\) on some interval about \(0\). There \(|h-h_\varepsilon|\leq\delta\); on the compact complement, \(|f|^2\) has a positive minimum, so \(h_\varepsilon\to h\) uniformly. Hence \(\overline I=J\). In particular \(\bar f\in\overline I\setminus I\), so \(I\) is not closed.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}865-\allowbreak{}865}
+\unituses{\ref{oa:positive-contractions-direct-the-approximate-identity-of-any-one-sided-ideal}, \ref{oa:cf-phase-jump-ideal-exact-closure}}\end{unitnotes}
+\begin{standing}A,I,J are as in 179-180; I in the constant-function expression denotes the identity function, while the quotient ideal is the previously named principal ideal.\end{standing}
+\begin{example}[The nonclosed principal quotient has a nonzero zero-seminorm coset and a failed adjoint operation]\label{oa:cf-nonclosed-principal-quotient-explicit-defects}
+Theorem 11.4 still supplies positive approximate identities inside \(I\) for its closure. It does not assert that \(I\) is self-adjoint. The closedness hypothesis in Theorem 15.1 is what permits a C*-algebra quotient. For related examples and the closed-ideal proof, see \href{https://bruceblackadar.com/Mathematics/Cycr.pdf}{Blackadar, \emph{Operator Algebras}, II.5.2.1 and II.5.1.1, corrected author version}.
+\end{example}
+\begin{proof}
+\textbf{Example 11.7} (A nonclosed ideal need not be self-adjoint). In \(A=C([-1,1])\), put \(f(t)=t+i|t|\) and \(I=fA\). This is a two-sided algebraic ideal. For \(t>0\) the ratio \(\overline{f(t)}/f(t)\) is \(-i\), and for \(t<0\) it is \(i\). A continuous function cannot have these two one-sided limits at \(0\), so \(\bar f\notin I\), although \(f\in I\). Thus \(I^*\ne I\).
+
+Its closure is precisely \(J=\{h\in A:h(0)=0\}\). Certainly \(I\subseteq J\). Conversely, for \(h\in J\) and \(\varepsilon>0\), set
+\[
+h_\varepsilon(t)=\frac{h(t)|f(t)|^2}{|f(t)|^2+\varepsilon}
+=f(t)\frac{h(t)\overline{f(t)}}{|f(t)|^2+\varepsilon}\in I.
+\]
+Given \(\delta>0\), continuity of \(h\) makes \(|h|<\delta\) on some interval about \(0\). There \(|h-h_\varepsilon|\leq\delta\); on the compact complement, \(|f|^2\) has a positive minimum, so \(h_\varepsilon\to h\) uniformly. Hence \(\overline I=J\). In particular \(\bar f\in\overline I\setminus I\), so \(I\) is not closed.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}865-\allowbreak{}865}
+\unituses{\ref{oa:cf-two-sided-phase-jump-ideal}, \ref{oa:cf-phase-jump-ideal-exact-closure}}\end{unitnotes}
+\begin{standing}A=C[-1,1] and I=(t+i|t|)A.\end{standing}
+\begin{example}[The phase-jump principal ideal has the stated adjoint and closure properties]\label{oa:cf-phase-jump-nonclosed-ideal-example}
+In \(A=C([-1,1])\), put \(f(t)=t+i|t|\) and \(I=fA\). This is a two-sided algebraic ideal. For \(t>0\) the ratio \(\overline{f(t)}/f(t)\) is \(-i\), and for \(t<0\) it is \(i\). A continuous function cannot have these two one-sided limits at \(0\), so \(\bar f\notin I\), although \(f\in I\). Thus \(I^*\ne I\).
+\end{example}
+\begin{proof}
+Its closure is precisely \(J=\{h\in A:h(0)=0\}\). Certainly \(I\subseteq J\). Conversely, for \(h\in J\) and \(\varepsilon>0\), set
+\[
+h_\varepsilon(t)=\frac{h(t)|f(t)|^2}{|f(t)|^2+\varepsilon}
+=f(t)\frac{h(t)\overline{f(t)}}{|f(t)|^2+\varepsilon}\in I.
+\]
+Given \(\delta>0\), continuity of \(h\) makes \(|h|<\delta\) on some interval about \(0\). There \(|h-h_\varepsilon|\leq\delta\); on the compact complement, \(|f|^2\) has a positive minimum, so \(h_\varepsilon\to h\) uniformly. Hence \(\overline I=J\). In particular \(\bar f\in\overline I\setminus I\), so \(I\) is not closed.
+
+Theorem 11.4 still supplies positive approximate identities inside \(I\) for its closure. It does not assert that \(I\) is self-adjoint. The closedness hypothesis in Theorem 15.1 is what permits a C*-algebra quotient. For related examples and the closed-ideal proof, see \href{https://bruceblackadar.com/Mathematics/Cycr.pdf}{Blackadar, \emph{Operator Algebras}, II.5.2.1 and II.5.1.1, corrected author version}.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}856-\allowbreak{}856}
+\unituses{\ref{oa:cf-two-sided-phase-jump-ideal}, \ref{oa:cf-phase-jump-ideal-exact-closure}, \ref{oa:cf-internal-positive-cutoffs-for-dense-principal-ideal}, \ref{oa:cf-nonclosed-principal-quotient-explicit-defects}}\end{unitnotes}
+\begin{standing}A=M2(C) on standard C\textasciicircum{}2, Eij are matrix units, L=M2(C)E11.\end{standing}
+\begin{example}[The first-column matrix space is a closed left ideal with a concrete adjoint obstruction]\label{oa:cf-first-column-closed-left-ideal}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \emph{A closed left ideal need not be self-adjoint.} In \(M_2(\mathbb C)\), \(L=\{x:xE_{11}=x\}\), the matrices with zero second column, is a closed left ideal. It contains \(E_{21}\) but not \(E_{21}^*=E_{12}\).
+\end{itemize}
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}902-\allowbreak{}902}\end{unitnotes}
+\begin{standing}A=C[0,1], h(0)=0,h(t)=t exp(i/t) for t>0, and I=hA.\end{standing}
+\begin{example}[The oscillatory principal ideal has an explicit adjoint and norm-closure witness]\label{oa:cf-oscillating-principal-ideal-adjoint-obstruction}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \emph{An ideal that is not closed need not be self-adjoint.} In \(C([0,1])\), let \(h(t)=te^{i/t}\) for \(t>0\) and \(h(0)=0\), and let \(I=hC([0,1])\), an ideal. If \(\bar h=hg\) with \(g\) continuous, then \(g(t)=e^{-2i/t}\) for \(t>0\), which has no limit at \(0\). So \(\bar h\notin I\).
+\end{itemize}
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}903-\allowbreak{}903}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm. Scalar inverses are taken in the explicitly named forced unitization, which contains A as an isometric two-sided ideal. A left ideal satisfies AJ subset J; a right ideal satisfies JA subset J. An unqualified ideal is two-sided. Closed means norm closed.\end{standing}
+\begin{example}[The two explicit ideals witness the stated closedness and sidedness requirements]\label{oa:cf-closed-ideal-hypothesis-counterexamples}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \emph{A closed left ideal need not be self-adjoint.} In \(M_2(\mathbb C)\), \(L=\{x:xE_{11}=x\}\), the matrices with zero second column, is a closed left ideal. It contains \(E_{21}\) but not \(E_{21}^*=E_{12}\).
+\item
+  \emph{An ideal that is not closed need not be self-adjoint.} In \(C([0,1])\), let \(h(t)=te^{i/t}\) for \(t>0\) and \(h(0)=0\), and let \(I=hC([0,1])\), an ideal. If \(\bar h=hg\) with \(g\) continuous, then \(g(t)=e^{-2i/t}\) for \(t>0\), which has no limit at \(0\). So \(\bar h\notin I\).
+\end{itemize}
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}901-\allowbreak{}903}
+\unituses{\ref{oa:cf-first-column-closed-left-ideal}, \ref{oa:cf-oscillating-principal-ideal-adjoint-obstruction}}\end{unitnotes}
+\begin{standing}A=C[0,1] with supremum norm, J is the closed evaluation kernel at 0.\end{standing}
+\begin{lemma}[Evaluation identifies the endpoint quotient isometrically with the scalars]\label{oa:cf-evaluation-quotient-isometric-identification}
+In \(A=C([0,1])\), let \(\mathfrak m=\{g:g(0)=0\}\) and \(e_n(t)=\min(1,nt)\), a positive contractive (and increasing) approximate identity of \(\mathfrak m\). For \(f\in A\), \[
+\begin{gathered}
+\|f-fe_n\|\\
+=\sup_{t\leq1/n}|f(t)|(1-nt)\to|f(0)|\\
+=\|f+\mathfrak m\|,
+\end{gathered}
+\] as (15.1) says.
+
+\textbf{Example 15.3} (The quotient norm formula). In \(A=C([0,1])\), let \(\mathfrak m=\{g:g(0)=0\}\) and \(e_n(t)=\min(1,nt)\), a positive contractive (and increasing) approximate identity of \(\mathfrak m\). For \(f\in A\), \[
+\begin{gathered}
+\|f-fe_n\|\\
+=\sup_{t\leq1/n}|f(t)|(1-nt)\to|f(0)|\\
+=\|f+\mathfrak m\|,
+\end{gathered}
+\] as (15.1) says.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}905-\allowbreak{}905; foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}909-\allowbreak{}909}\end{unitnotes}
+\begin{standing}A=C[0,1],J=\{g:\allowbreak{}g(0)=0\},n is a positive integer.\end{standing}
+\begin{lemma}[The piecewise-linear cutoffs form the stated internal increasing approximate identity]\label{oa:cf-piecewise-linear-endpoint-approximate-identity}
+In \(A=C([0,1])\), let \(\mathfrak m=\{g:g(0)=0\}\) and \(e_n(t)=\min(1,nt)\), a positive contractive (and increasing) approximate identity of \(\mathfrak m\). For \(f\in A\), \[
+\begin{gathered}
+\|f-fe_n\|\\
+=\sup_{t\leq1/n}|f(t)|(1-nt)\to|f(0)|\\
+=\|f+\mathfrak m\|,
+\end{gathered}
+\] as (15.1) says.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}905-\allowbreak{}905}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, with its own norm. Scalar inverses are taken in the explicitly named forced unitization, which contains A as an isometric two-sided ideal. A left ideal satisfies AJ subset J; a right ideal satisfies JA subset J. An unqualified ideal is two-sided. Closed means norm closed.\end{standing}
+\begin{lemma}[The cutoff norm tends to the exact endpoint quotient norm]\label{oa:cf-endpoint-quotient-cutoff-norm-limit}
+In \(A=C([0,1])\), let \(\mathfrak m=\{g:g(0)=0\}\) and \(e_n(t)=\min(1,nt)\), a positive contractive (and increasing) approximate identity of \(\mathfrak m\). For \(f\in A\), \[
+\begin{gathered}
+\|f-fe_n\|\\
+=\sup_{t\leq1/n}|f(t)|(1-nt)\to|f(0)|\\
+=\|f+\mathfrak m\|,
+\end{gathered}
+\] as (15.1) says.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}907-\allowbreak{}911}
+\unituses{\ref{oa:cf-evaluation-quotient-isometric-identification}, \ref{oa:cf-piecewise-linear-endpoint-approximate-identity}}\end{unitnotes}
+\begin{standing}A=C[0,1] and the ideal is J=\{g:g(0)=0\}; e\_n(t)=min(1,nt).\end{standing}
+\begin{example}[The concrete endpoint model verifies the full quotient norm formula]\label{oa:cf-endpoint-quotient-norm-example}
+In \(A=C([0,1])\), let \(\mathfrak m=\{g:g(0)=0\}\) and \(e_n(t)=\min(1,nt)\), a positive contractive (and increasing) approximate identity of \(\mathfrak m\). For \(f\in A\), \[
+\begin{gathered}
+\|f-fe_n\|\\
+=\sup_{t\leq1/n}|f(t)|(1-nt)\to|f(0)|\\
+=\|f+\mathfrak m\|,
+\end{gathered}
+\] as (15.1) says.
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}905-\allowbreak{}905}
+\unituses{\ref{oa:cf-evaluation-quotient-isometric-identification}, \ref{oa:cf-piecewise-linear-endpoint-approximate-identity}, \ref{oa:cf-endpoint-quotient-cutoff-norm-limit}}\end{unitnotes}
 
 \section{Cstar order providers}
 \begin{standing}A is an arbitrary complex C-star algebra, including zero. Its forced unitization has new identity (0,1), scalar quotient q and quasi-spectrum sigma-\allowbreak{}prime\_\allowbreak{}A(x)=sigma\_\allowbreak{}forced\_\allowbreak{}A(x).\allowbreak{} For a normal x, f(x) is the unital continuous calculus in the forced algebra. A function vanishing at zero is evaluated in the original algebra through the exact map proved below. The positive cone is characterized by the proved equivalence of nonnegative quasi-spectrum and squares. Scalar bounds use the forced unitization except for the explicitly identified own-unit assertions.\end{standing}
@@ -2810,7 +3195,8 @@ For the last statement, \(\|f(a)\|=\max_{\sigma(a)}|f|\le\sup_G|f|\).
 If that interval contains zero and \(f(0)=0\), subtract each approximating polynomial's value at zero to obtain polynomials with zero constant term, still converging uniformly. Hence for \(b=b^*\in B\) and continuous \(f\) on a real interval containing its spectrum and zero, with \(f(0)=0\), spectral norm estimates give \(f(b)\in B\). This includes the nonunital case. Real \(f\) can be approximated by real polynomials.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}43-\allowbreak{}43}
-\unituses{\ref{oa:bd-zero-constant-polynomial-correction}, \ref{oa:selfadjoint-isometric-continuous-calculus}}\end{unitnotes}
+\unituses{\ref{oa:bd-zero-constant-polynomial-correction}, \ref{oa:selfadjoint-isometric-continuous-calculus}}
+\unitalso{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}419-\allowbreak{}419}\end{unitnotes}
 \begin{standing}H is an arbitrary complex Hilbert space, with inner product linear in the first variable. A is a complex star-subalgebra of B(H), with no unit or norm-closedness assumption. H0 is the closure of the linear span of A H, p its orthogonal projection, A0 the restrictions of A to H0, M=A0 double-commutant on H0, and B the operator-norm closure of A0. Operators from A0 are transported back to H by zero extension. Finite-vector neighborhoods and arbitrary directed nets are used.\end{standing}
 \begin{proposition}[Constructive polynomial approximation and nonunital continuous calculus]\label{oa:bd-bernstein-and-nonunital-calculus}
 Here is the precise elementary polynomial approximation needed. For continuous \(f\) on \([0,1]\), the Bernstein polynomials
@@ -2832,6 +3218,71 @@ If that interval contains zero and \(f(0)=0\), subtract each approximating polyn
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}30-\allowbreak{}43}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD\#\allowbreak{}13}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD\#\allowbreak{}14}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD\#\allowbreak{}15}, \ref{oa:bd-affine-complex-polynomial-approximation}, \ref{oa:bd-zero-constant-polynomial-correction}, \ref{oa:bd-nonunital-zero-preserving-continuous-calculus}}\end{unitnotes}
+
+\section{Normal positive maps}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Automatic boundedness of a positive linear map]\label{oa:automatic-boundedness-of-a-positive-linear-map}
+Suppose only that \(T\) is positive and complex linear. Positive/negative parts from BK01 show that \(T(h)\) is self-adjoint for self-adjoint \(h\). Apply \(T\) to \(-\|h\|1_M\le h\le\|h\|1_M\). Since \(T(1_M)\ge0\), this gives
+
+\[
+-\|h\|\|T1_M\|1_N\le T(h)\le\|h\|\|T1_M\|1_N,
+\qquad \|T(h)\|\le\|T1_M\|\|h\|.
+\]
+
+For \(x=h+ik\), with \(h=(x+x^*)/2\) and \(k=(x-x^*)/(2i)\), both self-adjoint parts have norm at most \(\|x\|\). Therefore
+
+\begin{equation*}
+\|T(x)\|\le2\|T1_M\|\|x\|.
+\tag{NP.0}
+\end{equation*}
+
+This bound suffices to apply the theorems below to every positive complex-linear map between these algebras. It is not asserted to be the optimal norm formula. The zero-domain case gives the zero map directly.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}27-\allowbreak{}41}
+\unituses{\ref{oa:two-and-four-positive-parts-with-explicit-norm-control}, \ref{oa:the-norm-bound-from-a-two-sided-order-interval}, \ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[A star homomorphism has a support corner and preserves positivity]\label{oa:a-star-homomorphism-has-a-support-corner-and-preserves-positivity}
+Let \(\pi:M\to N\) be a complex-linear *-homomorphism. It need not preserve the ambient identity. The element \(e=\pi(1_M)\) is a projection and
+\(\pi(x)=e\pi(x)e\).
+Positive square-root factorization proves that \(\pi\) is positive. Applying it to \(x^*x\le\|x\|^2 1_M\) gives
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}194-\allowbreak{}196}
+\unituses{\ref{oa:the-unique-positive-square-root-and-its-commutation-property}, \ref{oa:every-algebraic-square-lies-in-the-spectral-positive-cone}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Contractivity and the exact nonzero norm of a star homomorphism]\label{oa:contractivity-and-the-exact-nonzero-norm-of-a-star-homomorphism}
+Positive square-root factorization proves that \(\pi\) is positive. Applying it to \(x^*x\le\|x\|^2 1_M\) gives
+
+\[
+0\le\pi(x)^*\pi(x)=\pi(x^*x)\le\|x\|^2e.
+\]
+
+Thus \(\pi\) is contractive. It has norm one if nonzero, since then \(e\) is a nonzero projection; otherwise its norm is zero.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}196-\allowbreak{}202}
+\unituses{\ref{oa:a-star-homomorphism-has-a-support-corner-and-preserves-positivity}, \ref{oa:the-scalar-norm-bound-for-an-operator-square}, \ref{oa:positive-order-implies-norm-order-and-identifies-contractions}, \ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+
+\section{Normal weight characterization}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Resolvent order maps with their exact domains]\label{oa:resolvent-order-maps-with-their-exact-domains}
+For \(t>0\), define
+
+\[
+r_t(h)=h(1+th)^{-1}
+=\frac1t\bigl(1-(1+th)^{-1}\bigr)
+\]
+\end{lemma}
+\begin{proof}
+whenever \(h=h^*\) and \(1+th\) is strictly positive. Inverse order gives operator monotonicity of \(r_t\) on this domain. For \(h\geq0\),
+
+\[
+0\leq r_t(h)\leq h,\qquad r_t(h)\leq t^{-1}1,
+\qquad r_t(h)\uparrow h\quad(t\downarrow0).
+\]
+
+The last convergence is even in norm for a fixed bounded \(h\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}136-\allowbreak{}150}
+\unituses{\ref{oa:positive-inversion-reverses-order}, \ref{oa:normal-continuous-functional-calculus}}\end{unitnotes}
 
 \section{Operator sequence ideals}
 \begin{standing}H is a complex Hilbert space of arbitrary dimension unless a further assumption says otherwise; inner products are linear in the first variable. B(H) consists of bounded linear operators. Orthogonal projections and the usual operator norm are used. H is separable and infinite-\allowbreak{}dimensional.\allowbreak{} Diagonal operators may be placed on any orthonormal sequence and extended by zero on its complement. E is a linear subspace of c0.\end{standing}
@@ -3005,6 +3456,541 @@ One may try to describe an ideal \(J\) by the set \(\Sigma(J)=\{s(x):x\in J\}\) 
 \end{corollary}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}1611-\allowbreak{}1611}
 \unituses{\ref{oa:calkin-algebraic-ideal-sequence-correspondence}, \ref{oa:holder-minkowski-arbitrary-measures}}\end{unitnotes}
+
+\section{Order and commutativity}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{definition}[Lattice order, Riesz decomposition and interpolation]\label{oa:cf-order-lattice-riesz-definitions}
+\(A_h\) is a \emph{lattice} if every pair \(h,k\in A_h\) has a least upper bound \(h\vee k\) for \(\leq\); then \(h\wedge k=-((-h)\vee(-k))\) is a greatest lower bound. \(A_h\) has the \emph{Riesz decomposition property} (RDP) if \(0\leq x\leq y_1+y_2\) with \(y_1,y_2\geq0\) implies \(x=x_1+x_2\) with \(0\leq x_j\leq y_j\). It has the \emph{interpolation property} (RIP) if, whenever \(u_1,u_2\leq v_1,v_2\), some \(w\) has \(u_1,u_2\leq w\leq v_1,v_2\).
+\end{definition}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}620-\allowbreak{}620}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{lemma}[Finite positive orthogonal sums have the maximum summand norm]\label{oa:cf-finite-positive-orthogonal-sum-norm}
+
+\end{lemma}
+\begin{proof}
+Put \(T=\sum_kp_kyq_k\). Since \(p_kp_l=0\) for \(k\neq l\), \(T^*T=\sum_kq_ky^*p_k^2yq_k\). Since \(\|p_k\|\leq1\), \(p_k^2\leq1\) (Proposition 8.5(1)). Conjugation preserves the order (Proposition 8.5(3)), and \(y^*y\leq\|y\|^2\) (Proposition 8.5(2)); so \(y^*p_k^2y\leq y^*y\leq\|y\|^2\), and \(q_ky^*p_k^2yq_k\leq\|y\|^2q_k^2\). So \(0\leq T^*T\leq\|y\|^2Q\) with \(Q=\sum_kq_k^2\). The \(q_k^2\) are positive and \(q_k^2q_l^2=0\) for \(k\neq l\), so \(Q^m=\sum_kq_k^{2m}\). By Theorem 1.3(1), \(\|Q\|^m=\|Q^m\|\leq n\) for every power \(m\) of \(2\), and letting \(m\to\infty\) gives \(\|Q\|\leq1\). By Proposition 8.5(4), \(\|T\|^2=\|T^*T\|\leq\|y\|^2\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}637-\allowbreak{}637}
+\unituses{\ref{oa:normal-element-spectral-radius-and-unique-c-star-norm}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. The finite families p\_k,q\_k lie in Atilde\_+, have norm<=1 and satisfy p\_k p\_l=q\_k q\_l=0 for k!=l; y is any element of Atilde.\end{standing}
+\begin{lemma}[Orthogonal contraction sandwiches preserve the norm bound]\label{oa:cf-orthogonal-sandwich-sum-contraction}
+Let \(p_1,\dots,p_n\) and \(q_1,\dots,q_n\) be positive elements of \(\widetilde A\) of norm at most \(1\), with \(p_kp_l=0\) and \(q_kq_l=0\) for \(k\neq l\). Then \(\|\sum_kp_kyq_k\|\leq\|y\|\) for every \(y\in\widetilde A\).
+\end{lemma}
+\begin{proof}
+Put \(T=\sum_kp_kyq_k\). Since \(p_kp_l=0\) for \(k\neq l\), \(T^*T=\sum_kq_ky^*p_k^2yq_k\). Since \(\|p_k\|\leq1\), \(p_k^2\leq1\) (Proposition 8.5(1)). Conjugation preserves the order (Proposition 8.5(3)), and \(y^*y\leq\|y\|^2\) (Proposition 8.5(2)); so \(y^*p_k^2y\leq y^*y\leq\|y\|^2\), and \(q_ky^*p_k^2yq_k\leq\|y\|^2q_k^2\). So \(0\leq T^*T\leq\|y\|^2Q\) with \(Q=\sum_kq_k^2\). The \(q_k^2\) are positive and \(q_k^2q_l^2=0\) for \(k\neq l\), so \(Q^m=\sum_kq_k^{2m}\). By Theorem 1.3(1), \(\|Q\|^m=\|Q^m\|\leq n\) for every power \(m\) of \(2\), and letting \(m\to\infty\) gives \(\|Q\|\leq1\). By Proposition 8.5(4), \(\|T\|^2=\|T^*T\|\leq\|y\|^2\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}635-\allowbreak{}635}
+\unituses{\ref{oa:cf-finite-positive-orthogonal-sum-norm}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. For all orthogonal positive r,s in A and every z in A, rzs=0.\end{standing}
+\begin{lemma}[Orthogonal separation extends to one arbitrary unitized zero-product factor]\label{oa:cf-one-unitized-factor-zero-product-extension}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(a\in A_+\), \(c\in\widetilde A\) and \(ca=0\), then \(azc=0\) for all \(z\in A\). If \(ac=0\), then \(cza=0\) for all \(z\in A\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Let \(ca=0\) and \(z\in A\). Then \(ca^{1/2}=0\), since \(\|ca^{1/2}\|^2=\|cac^*\|=0\); so \(a^{1/2}c^*=0\). Put \(Y=a^{1/2}zc\in A\). The positive elements \(a^{1/2}\) and \(Y^*Y=c^*z^*azc\) satisfy \(a^{1/2}Y^*Y=0\). By (f), applied to them and to \(zc\in A\), \(a^{1/2}(zc)Y^*Y=YY^*Y=0\). Then \((Y^*Y)^2=Y^*(YY^*Y)=0\), so \(Y^*Y=0\) by Theorem 1.3(1), and \(Y=0\). Hence \(azc=a^{1/2}Y=0\). If \(ac=0\), apply this to \(c^*\) (note \(c^*a=(ac)^*=0\)) and take adjoints.
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}640-\allowbreak{}640}
+\unituses{\ref{oa:normal-element-spectral-radius-and-unique-c-star-norm}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{lemma}[Hat functions give an exact partition and barycentric reconstruction]\label{oa:cf-hat-functional-calculus-partition}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Let \(x\in A_+\), \(x\neq0\), \(y\in A\) and \(\delta>0\). Let \(N\) be an integer with \(N\delta\geq\|x\|\), and for \(j=0,\dots,N\) let \(\phi_j(t)=\max(0,1-|t-j\delta|/\delta)\) on \([0,N\delta]\). On \([0,N\delta]\), \(\sum_j\phi_j=1\) and \(\sum_jj\delta\,\phi_j(t)=t\), because both sides are linear between consecutive nodes \(j\delta\) and agree there. Also \(0\leq\phi_j\leq1\), \(\phi_j\phi_k=0\) when \(|j-k|\geq2\), and \(\phi_j(0)=0\) for \(j\geq1\). Put \(e_j=\phi_j(x)\in\widetilde A\), so \(e_j\in A_+\) for \(j\geq1\), \(\sum_je_j=1\) and \(\sum_jj\delta e_j=x\). For \(|j-k|\geq2\), \(e_jye_k=0\): if \(j,k\geq1\) this is (f); if \(j=0\) it is (1) with \(a=e_k\), \(c=e_0\) and \(e_ke_0=0\); if \(k=0\) it is (1) with \(a=e_j\), \(c=e_0\) and \(e_0e_j=0\). Therefore
+\end{enumerate}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}644-\allowbreak{}644}
+\unituses{\ref{oa:normal-continuous-functional-calculus}, \ref{oa:the-exact-continuous-calculus-without-an-original-identity}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. For all orthogonal positive r,s in A and z in A, rzs=0.\end{standing}
+\begin{lemma}[Four orthogonal parity sums bound the commutator by four times the mesh]\label{oa:cf-four-parity-commutator-bound}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Let \(x\in A_+\), \(x\neq0\), \(y\in A\) and \(\delta>0\). Let \(N\) be an integer with \(N\delta\geq\|x\|\), and for \(j=0,\dots,N\) let \(\phi_j(t)=\max(0,1-|t-j\delta|/\delta)\) on \([0,N\delta]\). On \([0,N\delta]\), \(\sum_j\phi_j=1\) and \(\sum_jj\delta\,\phi_j(t)=t\), because both sides are linear between consecutive nodes \(j\delta\) and agree there. Also \(0\leq\phi_j\leq1\), \(\phi_j\phi_k=0\) when \(|j-k|\geq2\), and \(\phi_j(0)=0\) for \(j\geq1\). Put \(e_j=\phi_j(x)\in\widetilde A\), so \(e_j\in A_+\) for \(j\geq1\), \(\sum_je_j=1\) and \(\sum_jj\delta e_j=x\). For \(|j-k|\geq2\), \(e_jye_k=0\): if \(j,k\geq1\) this is (f); if \(j=0\) it is (1) with \(a=e_k\), \(c=e_0\) and \(e_ke_0=0\); if \(k=0\) it is (1) with \(a=e_j\), \(c=e_0\) and \(e_0e_j=0\). Therefore
+\end{enumerate}
+
+\[
+\begin{gathered}
+xy-yx\\
+=\sum_{j,k}(j-k)\delta\,e_jye_k\\
+=\delta\sum_j\big(e_{j+1}ye_j-e_jye_{j+1}\big).
+\end{gathered}
+\]
+Split each of the two sums into the terms with \(j\) even and those with \(j\) odd. In each of the four parts, the left factors are pairwise orthogonal and so are the right factors, since their indices differ by at least \(2\). Lemma 10.3 bounds each part by \(\|y\|\). So \(\|xy-yx\|\leq4\delta\|y\|\) for every \(\delta>0\), and \(xy=yx\). Since \(A\) is spanned by \(A_+\) (Proposition 8.5(8)), \(A\) is abelian. \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}644-\allowbreak{}644; foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}647-\allowbreak{}652}
+\unituses{\ref{oa:cf-one-unitized-factor-zero-product-extension}, \ref{oa:cf-hat-functional-calculus-partition}, \ref{oa:cf-orthogonal-sandwich-sum-contraction}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. For all r,s in A\_+ with rs=0 and all z in A, rzs=0.\end{standing}
+\begin{lemma}[Orthogonal separation forces every element to commute]\label{oa:cf-orthogonal-separation-forces-commutativity}
+Assume (f).
+1. If \(a\in A_+\), \(c\in\widetilde A\) and \(ca=0\), then \(azc=0\) for all \(z\in A\). If \(ac=0\), then \(cza=0\) for all \(z\in A\).
+2. Every \(x\in A_+\) commutes with every \(y\in A\). Hence \(A\) is abelian.
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Let \(ca=0\) and \(z\in A\). Then \(ca^{1/2}=0\), since \(\|ca^{1/2}\|^2=\|cac^*\|=0\); so \(a^{1/2}c^*=0\). Put \(Y=a^{1/2}zc\in A\). The positive elements \(a^{1/2}\) and \(Y^*Y=c^*z^*azc\) satisfy \(a^{1/2}Y^*Y=0\). By (f), applied to them and to \(zc\in A\), \(a^{1/2}(zc)Y^*Y=YY^*Y=0\). Then \((Y^*Y)^2=Y^*(YY^*Y)=0\), so \(Y^*Y=0\) by Theorem 1.3(1), and \(Y=0\). Hence \(azc=a^{1/2}Y=0\). If \(ac=0\), apply this to \(c^*\) (note \(c^*a=(ac)^*=0\)) and take adjoints.
+\item
+  Let \(x\in A_+\), \(x\neq0\), \(y\in A\) and \(\delta>0\). Let \(N\) be an integer with \(N\delta\geq\|x\|\), and for \(j=0,\dots,N\) let \(\phi_j(t)=\max(0,1-|t-j\delta|/\delta)\) on \([0,N\delta]\). On \([0,N\delta]\), \(\sum_j\phi_j=1\) and \(\sum_jj\delta\,\phi_j(t)=t\), because both sides are linear between consecutive nodes \(j\delta\) and agree there. Also \(0\leq\phi_j\leq1\), \(\phi_j\phi_k=0\) when \(|j-k|\geq2\), and \(\phi_j(0)=0\) for \(j\geq1\). Put \(e_j=\phi_j(x)\in\widetilde A\), so \(e_j\in A_+\) for \(j\geq1\), \(\sum_je_j=1\) and \(\sum_jj\delta e_j=x\). For \(|j-k|\geq2\), \(e_jye_k=0\): if \(j,k\geq1\) this is (f); if \(j=0\) it is (1) with \(a=e_k\), \(c=e_0\) and \(e_ke_0=0\); if \(k=0\) it is (1) with \(a=e_j\), \(c=e_0\) and \(e_0e_j=0\). Therefore
+  \[
+  \begin{gathered}
+  xy-yx\\
+  =\sum_{j,k}(j-k)\delta\,e_jye_k\\
+  =\delta\sum_j\big(e_{j+1}ye_j-e_jye_{j+1}\big).
+  \end{gathered}
+  \]
+  Split each of the two sums into the terms with \(j\) even and those with \(j\) odd. In each of the four parts, the left factors are pairwise orthogonal and so are the right factors, since their indices differ by at least \(2\). Lemma 10.3 bounds each part by \(\|y\|\). So \(\|xy-yx\|\leq4\delta\|y\|\) for every \(\delta>0\), and \(xy=yx\). Since \(A\) is spanned by \(A_+\) (Proposition 8.5(8)), \(A\) is abelian. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}639-\allowbreak{}641}
+\unituses{\ref{oa:cf-one-unitized-factor-zero-product-extension}, \ref{oa:cf-four-parity-commutator-bound}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{lemma}[A completed square controls the two orthogonal cross terms]\label{oa:cf-completed-square-orthogonal-positivity-test}
+Put \(W=pzq+qz^*p\in A_h\). \emph{Positivity test:} if \(\alpha,\beta>0\) and \(\alpha\beta\geq\|z\|^2\), then \(\alpha p^2+\beta q^2+W\geq0\). Indeed, with \(v=\alpha^{1/2}p+\alpha^{-1/2}zq\),
+\end{lemma}
+\begin{proof}
+\[
+\begin{gathered}
+v^*v\\
+=\alpha p^2+W+\alpha^{-1}qz^*zq\\
+\leq\alpha p^2+W+\alpha^{-1}\|z\|^2q^2\\
+\leq\alpha p^2+W+\beta q^2,
+\end{gathered}
+\]
+using Proposition 8.5(2)--(3).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}656-\allowbreak{}656}
+\unituses{\ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A\_h has the interpolation property as explicitly defined in 47.\end{standing}
+\begin{lemma}[Interpolation forces the selected upper-bound interpolant to equal the modulus]\label{oa:cf-interpolant-forces-the-modulus}
+Fix \(s>0\) and choose \(\lambda>0\) with \(s(s+2\lambda)\geq\|z\|^2\). Put \(u=\lambda(p^2-q^2)\). Since \(p^2q^2=q^2p^2=0\), \(u^2=(\lambda(p^2+q^2))^2\), so \(|u|=\lambda(p^2+q^2)\) by the uniqueness of positive square roots (Proposition 8.5(10)), and \(u_+=\lambda p^2\), \(u_-=\lambda q^2\) by the uniqueness of the Jordan decomposition (Proposition 7.2(2)). Put \(n=s(p^2+q^2)+W\) and \(m=|u|+n\). By the positivity test,
+\[
+\begin{gathered}
+m-u\\
+=sp^2+(s+2\lambda)q^2+W\\
+\geq0,\\
+m+u\\
+=(s+2\lambda)p^2+sq^2+W\\
+\geq0 .
+\end{gathered}
+\]
+So \(u,-u\leq m\), and also \(u,-u\leq|u|\). By (c′) there is \(w\) with \(u,-u\leq w\leq m,|u|\). Put \(e=|u|-w\geq0\). From \(w\geq-u\), \(e\leq|u|+u=2\lambda p^2\); from \(w\geq u\), \(e\leq2\lambda q^2\). The first bound and \(p^2q^2=0\) give \(eq^2=0\) (Proposition 8.5(6)). The second, conjugated by \(e\), gives \(0\leq e^3\leq2\lambda eq^2e=0\). So \(e^3=0\), \(e=0\), \(w=|u|\), and \(n=m-w\geq0\).
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}666-\allowbreak{}677}
+\unituses{\ref{oa:cf-completed-square-orthogonal-positivity-test}, \ref{oa:jordan-parts-and-uniqueness-of-an-orthogonal-spectral-decomposition}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. The first norm identity holds for every positive n and c,d in A. The displayed final application uses the n constructed in 155.\end{standing}
+\begin{lemma}[The positive sandwich norm estimate annihilates the orthogonal fourth-power corner]\label{oa:cf-positive-sandwich-cauchy-schwarz}
+For \(n\geq0\) and \(c,d\in A\), \[
+\begin{gathered}
+\|cnd\|\\
+\leq\|n^{1/2}c^*\|\|n^{1/2}d\|\\
+=\|cnc^*\|^{1/2}\|d^*nd\|^{1/2}.
+\end{gathered}
+\] Here \(pnp=sp^4\), \(qnq=sq^4\) and \(pnq=p^2zq^2\), because \(pq=qp=0\). So \(\|p^2zq^2\|\leq s\|p\|^2\|q\|^2\). As \(s>0\) was arbitrary, \(p^2zq^2=0\). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}678-\allowbreak{}684}
+\unituses{\ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A\_h has RIP; p,q are positive elements with pq=0 and z is arbitrary in A.\end{standing}
+\begin{lemma}[Interpolation annihilates every orthogonal fourth-power corner]\label{oa:cf-interpolation-annihilates-orthogonal-corners}
+Assume (c′). Let \(p,q\in A_+\) with \(pq=0\), and \(z\in A\). Then \(p^2zq^2=0\).
+\end{lemma}
+\begin{proof}
+Put \(W=pzq+qz^*p\in A_h\). \emph{Positivity test:} if \(\alpha,\beta>0\) and \(\alpha\beta\geq\|z\|^2\), then \(\alpha p^2+\beta q^2+W\geq0\). Indeed, with \(v=\alpha^{1/2}p+\alpha^{-1/2}zq\),
+\[
+\begin{gathered}
+v^*v\\
+=\alpha p^2+W+\alpha^{-1}qz^*zq\\
+\leq\alpha p^2+W+\alpha^{-1}\|z\|^2q^2\\
+\leq\alpha p^2+W+\beta q^2,
+\end{gathered}
+\]
+using Proposition 8.5(2)--(3).
+Fix \(s>0\) and choose \(\lambda>0\) with \(s(s+2\lambda)\geq\|z\|^2\). Put \(u=\lambda(p^2-q^2)\). Since \(p^2q^2=q^2p^2=0\), \(u^2=(\lambda(p^2+q^2))^2\), so \(|u|=\lambda(p^2+q^2)\) by the uniqueness of positive square roots (Proposition 8.5(10)), and \(u_+=\lambda p^2\), \(u_-=\lambda q^2\) by the uniqueness of the Jordan decomposition (Proposition 7.2(2)). Put \(n=s(p^2+q^2)+W\) and \(m=|u|+n\). By the positivity test,
+\[
+\begin{gathered}
+m-u\\
+=sp^2+(s+2\lambda)q^2+W\\
+\geq0,\\
+m+u\\
+=(s+2\lambda)p^2+sq^2+W\\
+\geq0 .
+\end{gathered}
+\]
+So \(u,-u\leq m\), and also \(u,-u\leq|u|\). By (c′) there is \(w\) with \(u,-u\leq w\leq m,|u|\). Put \(e=|u|-w\geq0\). From \(w\geq-u\), \(e\leq|u|+u=2\lambda p^2\); from \(w\geq u\), \(e\leq2\lambda q^2\). The first bound and \(p^2q^2=0\) give \(eq^2=0\) (Proposition 8.5(6)). The second, conjugated by \(e\), gives \(0\leq e^3\leq2\lambda eq^2e=0\). So \(e^3=0\), \(e=0\), \(w=|u|\), and \(n=m-w\geq0\).
+For \(n\geq0\) and \(c,d\in A\), \[
+\begin{gathered}
+\|cnd\|\\
+\leq\|n^{1/2}c^*\|\|n^{1/2}d\|\\
+=\|cnc^*\|^{1/2}\|d^*nd\|^{1/2}.
+\end{gathered}
+\] Here \(pnp=sp^4\), \(qnq=sq^4\) and \(pnq=p^2zq^2\), because \(pq=qp=0\). So \(\|p^2zq^2\|\leq s\|p\|^2\|q\|^2\). As \(s>0\) was arbitrary, \(p^2zq^2=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}654-\allowbreak{}654}
+\unituses{\ref{oa:cf-completed-square-orthogonal-positivity-test}, \ref{oa:cf-interpolant-forces-the-modulus}, \ref{oa:cf-positive-sandwich-cauchy-schwarz}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A is abelian.\end{standing}
+\begin{lemma}[The abelian representation transports the lattice, square and product order rules]\label{oa:cf-abelian-pointwise-order-transport}
+
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  ⇒ (b): by Theorem 2.1, \(A=C_0(\Omega)\), where positivity is pointwise nonnegativity, because the quasi-spectrum of \(f\) is \(f(\Omega)\cup\{0\}\) (the Gelfand representation). The pointwise maximum \(\max(h,k)\) lies in \(C_0(\Omega;\mathbb R)\) and is the least upper bound.
+\item
+  ⇒ (d), (e): in \(C_0(\Omega)\), \(0\leq g\leq f\) gives \(g^2\leq f^2\) pointwise, and \(ab+ba=2ab\geq0\).
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}686-\allowbreak{}686; foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}692-\allowbreak{}692}
+\unituses{\ref{oa:commutative-c-star-gelfand-naimark}, \ref{oa:gelfand-representation-commutative-banach-algebras}}\end{unitnotes}
+\begin{standing}X is an ordered real vector space with order determined by a proper convex cone. Translations are order isomorphisms and negation reverses the order. These formulas apply to X=A\_h and to X=A*\_h with their stated cones. X is a lattice.\end{standing}
+\begin{lemma}[A lattice join supplies the common interpolant]\label{oa:cf-lattice-implies-order-interpolation}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  ⇒ (c′): \(w=u_1\vee u_2\) works.
+\end{enumerate}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}687-\allowbreak{}687}\end{unitnotes}
+\begin{standing}X is an ordered real vector space with order determined by a proper convex cone. Translations are order isomorphisms and negation reverses the order. These formulas apply to X=A\_h and to X=A*\_h with their stated cones. X has RIP.\end{standing}
+\begin{lemma}[An interpolant gives the two Riesz summands by exact subtraction]\label{oa:cf-interpolation-to-riesz-decomposition}
+(c′) ⇒ (c): let \(0\leq x\leq y_1+y_2\) with \(y_j\geq0\). Then \(0,\,x-y_2\leq x,\,y_1\). An interpolant \(w\) gives \(x_1=w\) and \(x_2=x-w\), with \(0\leq x_1\leq y_1\) and \(0\leq x_2\leq y_2\).
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}688-\allowbreak{}688}\end{unitnotes}
+\begin{standing}X is an ordered real vector space with order determined by a proper convex cone. Translations are order isomorphisms and negation reverses the order. These formulas apply to X=A\_h and to X=A*\_h with their stated cones. X has RDP.\end{standing}
+\begin{lemma}[Riesz decomposition gives the exact common interpolant]\label{oa:cf-riesz-decomposition-to-interpolation}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  ⇒ (c′): let \(u_1,u_2\leq v_1,v_2\). Then \(0\leq v_1-u_1\leq(v_1-u_2)+(v_2-u_1)\), because the difference is \(v_2-u_2\geq0\). The RDP gives \(v_1-u_1=a_1+a_2\) with \(0\leq a_1\leq v_1-u_2\) and \(0\leq a_2\leq v_2-u_1\). Then \(w=u_1+a_2=v_1-a_1\) satisfies \(u_1\leq w\), \(w\leq v_1\), \(u_2=v_1-(v_1-u_2)\leq w\) and \(w\leq u_1+(v_2-u_1)=v_2\).
+\end{enumerate}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}689-\allowbreak{}689}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A\_h has RIP.\end{standing}
+\begin{lemma}[Square roots transport the fourth-power corner lemma to orthogonal separation]\label{oa:cf-interpolation-to-orthogonal-separation}
+(c′) ⇒ (f): let \(a,b\in A_+\) with \(ab=0\). Then \(ba=0\), \(C^*(a,b)\) is commutative, and there \(\widehat{a^{1/2}}\widehat{b^{1/2}}=\sqrt{\hat a\hat b}=0\) (Theorem 5.3(4)); so \(p=a^{1/2}\) and \(q=b^{1/2}\) satisfy \(pq=0\). Lemma 10.5 gives \(azb=p^2zq^2=0\).
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}690-\allowbreak{}690}
+\unituses{\ref{oa:cf-interpolation-annihilates-orthogonal-corners}, \ref{oa:the-exact-continuous-calculus-without-an-original-identity}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. Squaring preserves the order of positive elements of A.\end{standing}
+\begin{lemma}[Differentiating the ordered square difference gives Jordan positivity]\label{oa:cf-square-order-to-jordan-positivity}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  ⇒ (e): let \(a,b\geq0\) and \(t>0\). Then \(a\leq a+tb\), so \(a^2\leq(a+tb)^2=a^2+t(ab+ba)+t^2b^2\), that is \(ab+ba+tb^2\geq0\). Let \(t\to0\).
+\end{enumerate}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}693-\allowbreak{}693}
+\unituses{\ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. For all positive a,y in A, ay+ya>=0.\end{standing}
+\begin{lemma}[A positive Jordan product has zero orthogonal corner]\label{oa:cf-jordan-positivity-to-orthogonal-separation}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  ⇒ (f): let \(a,b\in A_+\) with \(ab=0\), and \(y\in A_+\). Then \(w=ay+ya\geq0\) and \(bwb=bayb+byab=0\). By Proposition 8.5(5), \(wb=0\), that is \(ayb=-yab=0\). Since \(A\) is spanned by \(A_+\), \(azb=0\) for every \(z\in A\).
+\end{enumerate}
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}694-\allowbreak{}694}
+\unituses{\ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{lemma}[The supremum over positive splittings is finite and additive]\label{oa:cf-dual-join-positive-cone-additivity}
+\emph{The dual lattice.} A bounded linear functional \(\varphi\) is \emph{hermitian} if \(\varphi(x^*)=\overline{\varphi(x)}\), and \emph{positive} if \(\varphi(A_+)\subseteq[0,\infty)\). Let \(A\) be abelian and \(\varphi,\psi\in A^*_h\). For \(x\in A_+\) put
+\[
+S(x)=\sup\{\varphi(y)+\psi(x-y):\ 0\leq y\leq x\}.
+\]
+\end{lemma}
+\begin{proof}
+Since \(0\leq y\leq x\) implies \(\|y\|,\|x-y\|\leq\|x\|\) (Proposition 8.5(4)), \(-\|\psi\|\|x\|\leq\psi(x)\leq S(x)\leq(\|\varphi\|+\|\psi\|)\|x\|\). \(S\) is positively homogeneous. It is additive on \(A_+\). If \(0\leq y_j\leq x_j\), then \(y_1+y_2\) is admissible for \(x_1+x_2\), so \(S(x_1+x_2)\geq S(x_1)+S(x_2)\). Conversely, if \(0\leq y\leq x_1+x_2\), the RDP, which holds by (a) ⇒ (c), splits \(y=y_1+y_2\) with \(0\leq y_j\leq x_j\), and \(\varphi(y)+\psi(x_1+x_2-y)\) is the sum of the two admissible values for \(x_1\) and \(x_2\). So \(S(u-v)=S(u)-S(v)\) is a well-defined real-linear functional on \(A_h=A_+-A_+\), bounded by \(2(\|\varphi\|+\|\psi\|)\|h\|\) at \(h=h_+-h_-\). Its complexification \(S(x_1+ix_2)=S(x_1)+iS(x_2)\) is a bounded hermitian functional. Taking \(y=x\) and \(y=0\) shows \(S\geq\varphi\) and \(S\geq\psi\). If \(\theta\in A^*_h\) and \(\theta\geq\varphi,\psi\), then \(\varphi(y)+\psi(x-y)\leq\theta(y)+\theta(x-y)=\theta(x)\), so \(S\leq\theta\). Thus \(S=\varphi\vee\psi\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}696-\allowbreak{}700}
+\unituses{\ref{oa:cf-abelian-pointwise-order-transport}, \ref{oa:cf-lattice-implies-order-interpolation}, \ref{oa:cf-interpolation-to-riesz-decomposition}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{lemma}[The positive-cone supremum extends to the least hermitian upper bound]\label{oa:cf-dual-lattice-bounded-complexification}
+If \(A\) is abelian, the real space \(A^*_h\) of bounded hermitian functionals, ordered by \(\varphi\leq\psi\) when \(\psi-\varphi\) is positive, is a lattice.
+\end{lemma}
+\begin{proof}
+\emph{The dual lattice.} A bounded linear functional \(\varphi\) is \emph{hermitian} if \(\varphi(x^*)=\overline{\varphi(x)}\), and \emph{positive} if \(\varphi(A_+)\subseteq[0,\infty)\). Let \(A\) be abelian and \(\varphi,\psi\in A^*_h\). For \(x\in A_+\) put
+\[
+S(x)=\sup\{\varphi(y)+\psi(x-y):\ 0\leq y\leq x\}.
+\]
+Since \(0\leq y\leq x\) implies \(\|y\|,\|x-y\|\leq\|x\|\) (Proposition 8.5(4)), \(-\|\psi\|\|x\|\leq\psi(x)\leq S(x)\leq(\|\varphi\|+\|\psi\|)\|x\|\). \(S\) is positively homogeneous. It is additive on \(A_+\). If \(0\leq y_j\leq x_j\), then \(y_1+y_2\) is admissible for \(x_1+x_2\), so \(S(x_1+x_2)\geq S(x_1)+S(x_2)\). Conversely, if \(0\leq y\leq x_1+x_2\), the RDP, which holds by (a) ⇒ (c), splits \(y=y_1+y_2\) with \(0\leq y_j\leq x_j\), and \(\varphi(y)+\psi(x_1+x_2-y)\) is the sum of the two admissible values for \(x_1\) and \(x_2\). So \(S(u-v)=S(u)-S(v)\) is a well-defined real-linear functional on \(A_h=A_+-A_+\), bounded by \(2(\|\varphi\|+\|\psi\|)\|h\|\) at \(h=h_+-h_-\). Its complexification \(S(x_1+ix_2)=S(x_1)+iS(x_2)\) is a bounded hermitian functional. Taking \(y=x\) and \(y=0\) shows \(S\geq\varphi\) and \(S\geq\psi\). If \(\theta\in A^*_h\) and \(\theta\geq\varphi,\psi\), then \(\varphi(y)+\psi(x-y)\leq\theta(y)+\theta(x-y)=\theta(x)\), so \(S\leq\theta\). Thus \(S=\varphi\vee\psi\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}631-\allowbreak{}631}
+\unituses{\ref{oa:cf-dual-join-positive-cone-additivity}, \ref{oa:jordan-parts-and-uniqueness-of-an-orthogonal-spectral-decomposition}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{theorem}[Seven order properties are equivalent to commutativity, and the hermitian dual is then a lattice]\label{oa:cf-order-characterizations-of-commutativity}
+For a C*-algebra \(A\), the following are equivalent:
+- (a) \(A\) is abelian;
+- (b) \(A_h\) is a lattice;
+- (c) \(A_h\) has the RDP;
+- (c′) \(A_h\) has the RIP;
+- (d) \(0\leq b\leq a\) implies \(b^2\leq a^2\);
+- (e) \(ab+ba\geq0\) for all \(a,b\in A_+\);
+- (f) \(azb=0\) whenever \(a,b\in A_+\), \(ab=0\) and \(z\in A\).
+
+If \(A\) is abelian, the real space \(A^*_h\) of bounded hermitian functionals, ordered by \(\varphi\leq\psi\) when \(\psi-\varphi\) is positive, is a lattice.
+\end{theorem}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\tightlist
+\item
+  ⇒ (b): by Theorem 2.1, \(A=C_0(\Omega)\), where positivity is pointwise nonnegativity, because the quasi-spectrum of \(f\) is \(f(\Omega)\cup\{0\}\) (the Gelfand representation). The pointwise maximum \(\max(h,k)\) lies in \(C_0(\Omega;\mathbb R)\) and is the least upper bound.
+\item
+  ⇒ (c′): \(w=u_1\vee u_2\) works.
+  (c′) ⇒ (c): let \(0\leq x\leq y_1+y_2\) with \(y_j\geq0\). Then \(0,\,x-y_2\leq x,\,y_1\). An interpolant \(w\) gives \(x_1=w\) and \(x_2=x-w\), with \(0\leq x_1\leq y_1\) and \(0\leq x_2\leq y_2\).
+\item
+  ⇒ (c′): let \(u_1,u_2\leq v_1,v_2\). Then \(0\leq v_1-u_1\leq(v_1-u_2)+(v_2-u_1)\), because the difference is \(v_2-u_2\geq0\). The RDP gives \(v_1-u_1=a_1+a_2\) with \(0\leq a_1\leq v_1-u_2\) and \(0\leq a_2\leq v_2-u_1\). Then \(w=u_1+a_2=v_1-a_1\) satisfies \(u_1\leq w\), \(w\leq v_1\), \(u_2=v_1-(v_1-u_2)\leq w\) and \(w\leq u_1+(v_2-u_1)=v_2\).
+  (c′) ⇒ (f): let \(a,b\in A_+\) with \(ab=0\). Then \(ba=0\), \(C^*(a,b)\) is commutative, and there \(\widehat{a^{1/2}}\widehat{b^{1/2}}=\sqrt{\hat a\hat b}=0\) (Theorem 5.3(4)); so \(p=a^{1/2}\) and \(q=b^{1/2}\) satisfy \(pq=0\). Lemma 10.5 gives \(azb=p^2zq^2=0\).
+\item
+  ⇒ (a): Lemma 10.4.
+\item
+  ⇒ (d), (e): in \(C_0(\Omega)\), \(0\leq g\leq f\) gives \(g^2\leq f^2\) pointwise, and \(ab+ba=2ab\geq0\).
+\item
+  ⇒ (e): let \(a,b\geq0\) and \(t>0\). Then \(a\leq a+tb\), so \(a^2\leq(a+tb)^2=a^2+t(ab+ba)+t^2b^2\), that is \(ab+ba+tb^2\geq0\). Let \(t\to0\).
+\item
+  ⇒ (f): let \(a,b\in A_+\) with \(ab=0\), and \(y\in A_+\). Then \(w=ay+ya\geq0\) and \(bwb=bayb+byab=0\). By Proposition 8.5(5), \(wb=0\), that is \(ayb=-yab=0\). Since \(A\) is spanned by \(A_+\), \(azb=0\) for every \(z\in A\).
+\end{enumerate}
+
+\emph{The dual lattice.} A bounded linear functional \(\varphi\) is \emph{hermitian} if \(\varphi(x^*)=\overline{\varphi(x)}\), and \emph{positive} if \(\varphi(A_+)\subseteq[0,\infty)\). Let \(A\) be abelian and \(\varphi,\psi\in A^*_h\). For \(x\in A_+\) put
+\[
+S(x)=\sup\{\varphi(y)+\psi(x-y):\ 0\leq y\leq x\}.
+\]
+Since \(0\leq y\leq x\) implies \(\|y\|,\|x-y\|\leq\|x\|\) (Proposition 8.5(4)), \(-\|\psi\|\|x\|\leq\psi(x)\leq S(x)\leq(\|\varphi\|+\|\psi\|)\|x\|\). \(S\) is positively homogeneous. It is additive on \(A_+\). If \(0\leq y_j\leq x_j\), then \(y_1+y_2\) is admissible for \(x_1+x_2\), so \(S(x_1+x_2)\geq S(x_1)+S(x_2)\). Conversely, if \(0\leq y\leq x_1+x_2\), the RDP, which holds by (a) ⇒ (c), splits \(y=y_1+y_2\) with \(0\leq y_j\leq x_j\), and \(\varphi(y)+\psi(x_1+x_2-y)\) is the sum of the two admissible values for \(x_1\) and \(x_2\). So \(S(u-v)=S(u)-S(v)\) is a well-defined real-linear functional on \(A_h=A_+-A_+\), bounded by \(2(\|\varphi\|+\|\psi\|)\|h\|\) at \(h=h_+-h_-\). Its complexification \(S(x_1+ix_2)=S(x_1)+iS(x_2)\) is a bounded hermitian functional. Taking \(y=x\) and \(y=0\) shows \(S\geq\varphi\) and \(S\geq\psi\). If \(\theta\in A^*_h\) and \(\theta\geq\varphi,\psi\), then \(\varphi(y)+\psi(x-y)\leq\theta(y)+\theta(x-y)=\theta(x)\), so \(S\leq\theta\). Thus \(S=\varphi\vee\psi\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}622-\allowbreak{}631}
+\unitcredit{M. Fukamiya, Y. Misonou, Z. Takeda, \emph{On order and commutativity of B*-algebras} (1954); Theorem1,p89,first proof pp89-90; Tohoku Mathematical Journal, Second Series6(1954),89-\allowbreak{}93.\allowbreak{} Received8 June1954.}
+\unituses{\ref{oa:cf-abelian-pointwise-order-transport}, \ref{oa:cf-lattice-implies-order-interpolation}, \ref{oa:cf-interpolation-to-riesz-decomposition}, \ref{oa:cf-riesz-decomposition-to-interpolation}, \ref{oa:cf-interpolation-to-orthogonal-separation}, \ref{oa:cf-orthogonal-separation-forces-commutativity}, \ref{oa:cf-square-order-to-jordan-positivity}, \ref{oa:cf-jordan-positivity-to-orthogonal-separation}, \ref{oa:cf-dual-lattice-bounded-complexification}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A*\_h, ordered by positivity on A\_+, is a lattice; u1,u2<=v1,v2 and epsilon>0.\end{standing}
+\begin{lemma}[The dual lattice gives approximate interpolation by exact cone separation]\label{oa:cf-dual-lattice-approximate-interpolation}
+\emph{Step 1: approximate interpolation.} Let \(A^*_h\) be a lattice. The steps (b) ⇒ (c′) ⇒ (c) of the proof of Theorem 10.2 use only the order, so they show that \(A^*_h\) has the RDP. Let \(u_1,u_2\leq v_1,v_2\) in \(A_h\), and \(\varepsilon>0\). We show that some \(w\in A_h\) satisfies \(u_i-\varepsilon\leq w\leq v_j+\varepsilon\) for \(i,j=1,2\). In the real Banach space \((A_h)^4\), normed by the largest of the four norms, let \(P=(A_+)^4\), a convex cone, and let \(K\) be the set of the points \((w-u_1,\,w-u_2,\,v_1-w,\,v_2-w)\) with \(w\in A_h\). A self-adjoint element of norm less than \(\varepsilon\) is \(\geq-\varepsilon\) (Proposition 8.5(1)). So if the point of \(K\) given by \(w\) is at distance less than \(\varepsilon\) from some point of \(P\), then this \(w\) works. Suppose that no point of \(K\) is. Then the open convex set \(U\) of the points at distance less than \(\varepsilon\) from some point of \(K\) does not meet \(P\). By the separation theorem for an open convex set (Theorem 6.2 of Hahn--Banach, Baire and the basic theorems on Banach spaces, over the real numbers), there are bounded real-linear functionals \(\varphi_1,\dots,\varphi_4\) on \(A_h\) and a real \(\gamma\) with \(\sum_l\varphi_l(x_l)<\gamma\leq\sum_l\varphi_l(y_l)\) for all \(x\in U\) and \(y\in P\). Since \(P\) is a cone containing \(0\), each \(\varphi_l\) is nonnegative on \(A_+\), and \(\gamma\leq0\). At the point of \(K\) given by \(w\), the sum is
+\end{lemma}
+\begin{proof}
+\[
+\begin{gathered}
+(\varphi_1+\varphi_2-\varphi_3-\varphi_4)(w)\\
++\varphi_3(v_1)+\varphi_4(v_2)\\
+-\varphi_1(u_1)-\varphi_2(u_2),
+\end{gathered}
+\]
+and it is negative for every \(w\in A_h\). A nonzero real-linear functional takes arbitrarily large values, so \(\varphi_1+\varphi_2=\varphi_3+\varphi_4\), and \(\varphi_3(v_1)+\varphi_4(v_2)<\varphi_1(u_1)+\varphi_2(u_2)\). Extended by \(\varphi_l(x+iy)=\varphi_l(x)+i\varphi_l(y)\) for \(x,y\in A_h\), the \(\varphi_l\) are positive functionals. As \(0\leq\varphi_1\leq\varphi_3+\varphi_4\), the RDP gives \(\varphi_1=\psi_{13}+\psi_{14}\) with \(0\leq\psi_{13}\leq\varphi_3\) and \(0\leq\psi_{14}\leq\varphi_4\). Then \(\psi_{23}=\varphi_3-\psi_{13}\) and \(\psi_{24}=\varphi_4-\psi_{14}\) are positive, and their sum is \(\varphi_2\). Since each \(u_i\) lies below \(v_1\) and \(v_2\),
+\[
+\begin{gathered}
+\varphi_1(u_1)+\varphi_2(u_2)\\
+=\sum_{i=1,2}\big(\psi_{i3}(u_i)+\psi_{i4}(u_i)\big)\\
+\leq\sum_{i=1,2}\big(\psi_{i3}(v_1)+\psi_{i4}(v_2)\big)\\
+=\varphi_3(v_1)+\varphi_4(v_2),
+\end{gathered}
+\]
+a contradiction.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}704-\allowbreak{}704}
+\unituses{\ref{oa:cf-lattice-implies-order-interpolation}, \ref{oa:cf-interpolation-to-riesz-decomposition}, \ref{oa:separation-open-convex-set}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A*\_h is a lattice, p,q are positive in A with pq=0, and z is any element of A.\end{standing}
+\begin{lemma}[The explicit interpolation error vanishes before the square-test parameter]\label{oa:cf-approximate-interpolation-orthogonal-corner-limit}
+\emph{Step 2: Lemma 10.5 with an error.} Let \(p,q\in A_+\) with \(pq=0\), and \(z\in A\). Take \(s\), \(\lambda\), \(u\), \(n\) and \(m\) as in the proof of Lemma 10.5, so that \(u,-u\leq m,|u|\), \(pnp=sp^4\), \(qnq=sq^4\) and \(pnq=p^2zq^2\). Let \(\varepsilon>0\). Step 1 gives \(w\in A_h\) with \(u-\varepsilon,\,-u-\varepsilon\leq w\leq m+\varepsilon,\,|u|+\varepsilon\). Put \(e=|u|+\varepsilon-w\geq0\). Then \(n+e=m+\varepsilon-w\geq0\). Also \(e\leq|u|+u+2\varepsilon=2\lambda p^2+2\varepsilon\) and \(e\leq|u|-u+2\varepsilon=2\lambda q^2+2\varepsilon\). Conjugating (Proposition 8.5(3)) and using \(pq=qp=0\) gives \(qeq\leq2\varepsilon q^2\) and \(pep\leq2\varepsilon p^2\). The norm inequality at the end of the proof of Lemma 10.5, applied to \(n+e\) and to \(e\), and Proposition 8.5(4) give
+\end{lemma}
+\begin{proof}
+\[
+\begin{gathered}
+\|p^2zq^2\|\\
+\leq\|p(n+e)q\|+\|peq\|\\
+\leq\big(s\|p\|^4+2\varepsilon\|p\|^2\big)^{1/2}\big(s\|q\|^4+2\varepsilon\|q\|^2\big)^{1/2}\\
++2\varepsilon\|p\|\|q\|.
+\end{gathered}
+\]
+Letting \(\varepsilon\to0\) and then \(s\to0\) gives \(p^2zq^2=0\). As in the step (c′) ⇒ (f), this gives (f), and Lemma 10.4 shows that \(A\) is abelian.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}723-\allowbreak{}723}
+\unituses{\ref{oa:cf-completed-square-orthogonal-positivity-test}, \ref{oa:cf-positive-sandwich-cauchy-schwarz}, \ref{oa:cf-dual-lattice-approximate-interpolation}, \ref{oa:jordan-parts-and-uniqueness-of-an-orthogonal-spectral-decomposition}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A*\_h, with its real vector-space order from positive functionals, is a lattice.\end{standing}
+\begin{theorem}[A lattice of bounded hermitian functionals forces commutativity]\label{oa:cf-hermitian-dual-lattice-converse}
+\emph{The converse.} If \(A^*_h\) is a lattice, then \(A\) is abelian. By the Hahn--Banach theorem, the lattice property of \(A^*_h\) yields the interpolation property of \(A_h\) up to an arbitrarily small error, and the proof of Lemma 10.5 survives such an error.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: approximate interpolation.} Let \(A^*_h\) be a lattice. The steps (b) ⇒ (c′) ⇒ (c) of the proof of Theorem 10.2 use only the order, so they show that \(A^*_h\) has the RDP. Let \(u_1,u_2\leq v_1,v_2\) in \(A_h\), and \(\varepsilon>0\). We show that some \(w\in A_h\) satisfies \(u_i-\varepsilon\leq w\leq v_j+\varepsilon\) for \(i,j=1,2\). In the real Banach space \((A_h)^4\), normed by the largest of the four norms, let \(P=(A_+)^4\), a convex cone, and let \(K\) be the set of the points \((w-u_1,\,w-u_2,\,v_1-w,\,v_2-w)\) with \(w\in A_h\). A self-adjoint element of norm less than \(\varepsilon\) is \(\geq-\varepsilon\) (Proposition 8.5(1)). So if the point of \(K\) given by \(w\) is at distance less than \(\varepsilon\) from some point of \(P\), then this \(w\) works. Suppose that no point of \(K\) is. Then the open convex set \(U\) of the points at distance less than \(\varepsilon\) from some point of \(K\) does not meet \(P\). By the separation theorem for an open convex set (Theorem 6.2 of Hahn--Banach, Baire and the basic theorems on Banach spaces, over the real numbers), there are bounded real-linear functionals \(\varphi_1,\dots,\varphi_4\) on \(A_h\) and a real \(\gamma\) with \(\sum_l\varphi_l(x_l)<\gamma\leq\sum_l\varphi_l(y_l)\) for all \(x\in U\) and \(y\in P\). Since \(P\) is a cone containing \(0\), each \(\varphi_l\) is nonnegative on \(A_+\), and \(\gamma\leq0\). At the point of \(K\) given by \(w\), the sum is
+\[
+\begin{gathered}
+(\varphi_1+\varphi_2-\varphi_3-\varphi_4)(w)\\
++\varphi_3(v_1)+\varphi_4(v_2)\\
+-\varphi_1(u_1)-\varphi_2(u_2),
+\end{gathered}
+\]
+and it is negative for every \(w\in A_h\). A nonzero real-linear functional takes arbitrarily large values, so \(\varphi_1+\varphi_2=\varphi_3+\varphi_4\), and \(\varphi_3(v_1)+\varphi_4(v_2)<\varphi_1(u_1)+\varphi_2(u_2)\). Extended by \(\varphi_l(x+iy)=\varphi_l(x)+i\varphi_l(y)\) for \(x,y\in A_h\), the \(\varphi_l\) are positive functionals. As \(0\leq\varphi_1\leq\varphi_3+\varphi_4\), the RDP gives \(\varphi_1=\psi_{13}+\psi_{14}\) with \(0\leq\psi_{13}\leq\varphi_3\) and \(0\leq\psi_{14}\leq\varphi_4\). Then \(\psi_{23}=\varphi_3-\psi_{13}\) and \(\psi_{24}=\varphi_4-\psi_{14}\) are positive, and their sum is \(\varphi_2\). Since each \(u_i\) lies below \(v_1\) and \(v_2\),
+\[
+\begin{gathered}
+\varphi_1(u_1)+\varphi_2(u_2)\\
+=\sum_{i=1,2}\big(\psi_{i3}(u_i)+\psi_{i4}(u_i)\big)\\
+\leq\sum_{i=1,2}\big(\psi_{i3}(v_1)+\psi_{i4}(v_2)\big)\\
+=\varphi_3(v_1)+\varphi_4(v_2),
+\end{gathered}
+\]
+a contradiction.
+
+\emph{Step 2: Lemma 10.5 with an error.} Let \(p,q\in A_+\) with \(pq=0\), and \(z\in A\). Take \(s\), \(\lambda\), \(u\), \(n\) and \(m\) as in the proof of Lemma 10.5, so that \(u,-u\leq m,|u|\), \(pnp=sp^4\), \(qnq=sq^4\) and \(pnq=p^2zq^2\). Let \(\varepsilon>0\). Step 1 gives \(w\in A_h\) with \(u-\varepsilon,\,-u-\varepsilon\leq w\leq m+\varepsilon,\,|u|+\varepsilon\). Put \(e=|u|+\varepsilon-w\geq0\). Then \(n+e=m+\varepsilon-w\geq0\). Also \(e\leq|u|+u+2\varepsilon=2\lambda p^2+2\varepsilon\) and \(e\leq|u|-u+2\varepsilon=2\lambda q^2+2\varepsilon\). Conjugating (Proposition 8.5(3)) and using \(pq=qp=0\) gives \(qeq\leq2\varepsilon q^2\) and \(pep\leq2\varepsilon p^2\). The norm inequality at the end of the proof of Lemma 10.5, applied to \(n+e\) and to \(e\), and Proposition 8.5(4) give
+\[
+\begin{gathered}
+\|p^2zq^2\|\\
+\leq\|p(n+e)q\|+\|peq\|\\
+\leq\big(s\|p\|^4+2\varepsilon\|p\|^2\big)^{1/2}\big(s\|q\|^4+2\varepsilon\|q\|^2\big)^{1/2}\\
++2\varepsilon\|p\|\|q\|.
+\end{gathered}
+\]
+Letting \(\varepsilon\to0\) and then \(s\to0\) gives \(p^2zq^2=0\). As in the step (c′) ⇒ (f), this gives (f), and Lemma 10.4 shows that \(A\) is abelian.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}702-\allowbreak{}702}
+\unitcredit{Z. Takeda, \emph{On order and commutativity of B*-algebras} (1954); Theorem2,p91; proof p92; section3 explicitly assigned to Takeda atp89; Tohoku Mathematical Journal, Second Series6(1954),89-\allowbreak{}93.\allowbreak{} Received8 June1954.}
+\unituses{\ref{oa:cf-approximate-interpolation-orthogonal-corner-limit}, \ref{oa:the-exact-continuous-calculus-without-an-original-identity}, \ref{oa:cf-orthogonal-separation-forces-commutativity}}\end{unitnotes}
+\begin{standing}A=M2(C) on C\textasciicircum{}2 with the standard inner product; Eij maps e\_j to e\_i and kills the other coordinate.\end{standing}
+\begin{example}[Matrix units give an explicit nonzero orthogonal corner]\label{oa:cf-matrix-units-orthogonal-corner-obstruction}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{5}
+  \tightlist
+  \item
+    fails: \(E_{11}E_{22}=0\), but \(E_{11}E_{12}E_{22}=E_{12}\neq0\).
+  \end{enumerate}
+\end{itemize}
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}735-\allowbreak{}735}\end{unitnotes}
+\begin{standing}A=M2(C) with its standard operator norm.\end{standing}
+\begin{example}[Two rank-one projections have a Jordan product with a negative direction]\label{oa:cf-rank-one-jordan-product-obstruction}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{4}
+  \tightlist
+  \item
+    fails: for \(p=E_{11}\) and \(q=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}\), \(pq+qp=\frac12\begin{pmatrix}2&1\\1&0\end{pmatrix}\), whose determinant is \(-\frac14\).
+  \end{enumerate}
+\end{itemize}
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}736-\allowbreak{}736}\end{unitnotes}
+\begin{standing}A=M2(C), p1=E11,p2=E22 and q=1/\allowbreak{}2[[1,1],[1,1]].\allowbreak{}\end{standing}
+\begin{example}[The off-diagonal rank-one projection cannot have the prescribed Riesz split]\label{oa:cf-rank-one-riesz-decomposition-obstruction}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    fails: \(q\leq E_{11}+E_{22}=1\), but if \(q=q_1+q_2\) with \(0\leq q_1\leq E_{11}\) and \(0\leq q_2\leq E_{22}\), then \(q_1E_{22}=0\) and \(q_2E_{11}=0\) by Proposition 8.5(6), so \(q_1\) and \(q_2\) are diagonal, and so is \(q\), which it is not.
+  \end{enumerate}
+\end{itemize}
+\end{example}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}738-\allowbreak{}738}
+\unituses{\ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{example}[The displayed two-by-two matrices violate all the equivalent order criteria]\label{oa:cf-two-by-two-all-order-criteria-obstruction}
+In \(M_2(\mathbb C)\):
+\end{example}
+\begin{proof}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{5}
+  \tightlist
+  \item
+    fails: \(E_{11}E_{22}=0\), but \(E_{11}E_{12}E_{22}=E_{12}\neq0\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{4}
+  \tightlist
+  \item
+    fails: for \(p=E_{11}\) and \(q=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}\), \(pq+qp=\frac12\begin{pmatrix}2&1\\1&0\end{pmatrix}\), whose determinant is \(-\frac14\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{3}
+  \tightlist
+  \item
+    fails: see Example 9.3.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    fails: \(q\leq E_{11}+E_{22}=1\), but if \(q=q_1+q_2\) with \(0\leq q_1\leq E_{11}\) and \(0\leq q_2\leq E_{22}\), then \(q_1E_{22}=0\) and \(q_2E_{11}=0\) by Proposition 8.5(6), so \(q_1\) and \(q_2\) are diagonal, and so is \(q\), which it is not.
+  \end{enumerate}
+\end{itemize}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}734-\allowbreak{}738}
+\unituses{\ref{oa:cf-matrix-units-orthogonal-corner-obstruction}, \ref{oa:cf-rank-one-jordan-product-obstruction}, \ref{oa:cf-rank-one-riesz-decomposition-obstruction}, \ref{oa:cf-two-by-two-square-order-counterexample}, \ref{oa:cf-order-characterizations-of-commutativity}}\end{unitnotes}
+\begin{standing}A=M2(C) with standard matrix order; positive part is the spectral function t->max(t,0).\end{standing}
+\begin{example}[A positive rank-one perturbation decreases a positive part in one direction]\label{oa:cf-positive-part-matrix-obstruction}
+In \(M_2(\mathbb C)\), find self-adjoint \(h\leq k\) with \(h_+\not\leq k_+\). Explain why this cannot happen in an abelian C*-algebra.
+\end{example}
+\begin{proof}
+\emph{Solution.} Take \(h=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) and \(k=h+\begin{pmatrix}1&1\\1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&0\end{pmatrix}\), so \(h\leq k\). Here \(h_+=E_{11}\). The eigenvalues of \(k\) are \(1\pm\sqrt2\), so \(k_+=(1+\sqrt2)P\), where \(P\) is the projection onto the line spanned by \(v=(1,\sqrt2-1)\). If \(E_{11}\leq k_+\), then for a unit vector \(w\perp v\), \(|\langle w,e_1\rangle|^2=\langle E_{11}w,w\rangle\leq\langle k_+w,w\rangle=0\), so \(e_1\perp w\) and \(e_1\) would be a multiple of \(v\), which it is not. In an abelian algebra, \(h_+=\max(h,0)\) pointwise, which is monotone. More generally, if \(A_h\) is a lattice, then \(h\vee0=h_+\). Indeed, put \(c=h\vee0\). Since \(h_+\) is an upper bound of \(h\) and \(0\), we have \(0\leq c\leq h_+\) and \(0\leq c-h\leq h_+-h=h_-\). By Proposition 8.5(6), \(ch_-=0\) and \((c-h)h_+=0\), so \(ch_+=hh_+=h_+^2\). Then \(e=h_+-c\) satisfies \(0\leq e\leq h_+\) and \(eh_+=0\), so \(0\leq e^3\leq eh_+e=0\), and \(e=0\). In a lattice \(h\mapsto h\vee0\) is monotone, so the example is one more witness that \(M_2(\mathbb C)_h\) is not a lattice.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}740-\allowbreak{}740}
+\unituses{\ref{oa:normal-continuous-functional-calculus}, \ref{oa:jordan-parts-and-uniqueness-of-an-orthogonal-spectral-decomposition}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof. A\_h is a lattice.\end{standing}
+\begin{lemma}[A lattice join with zero equals the spectral positive part]\label{oa:cf-lattice-positive-part-identification}
+\emph{Solution.} Take \(h=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) and \(k=h+\begin{pmatrix}1&1\\1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&0\end{pmatrix}\), so \(h\leq k\). Here \(h_+=E_{11}\). The eigenvalues of \(k\) are \(1\pm\sqrt2\), so \(k_+=(1+\sqrt2)P\), where \(P\) is the projection onto the line spanned by \(v=(1,\sqrt2-1)\). If \(E_{11}\leq k_+\), then for a unit vector \(w\perp v\), \(|\langle w,e_1\rangle|^2=\langle E_{11}w,w\rangle\leq\langle k_+w,w\rangle=0\), so \(e_1\perp w\) and \(e_1\) would be a multiple of \(v\), which it is not. In an abelian algebra, \(h_+=\max(h,0)\) pointwise, which is monotone. More generally, if \(A_h\) is a lattice, then \(h\vee0=h_+\). Indeed, put \(c=h\vee0\). Since \(h_+\) is an upper bound of \(h\) and \(0\), we have \(0\leq c\leq h_+\) and \(0\leq c-h\leq h_+-h=h_-\). By Proposition 8.5(6), \(ch_-=0\) and \((c-h)h_+=0\), so \(ch_+=hh_+=h_+^2\). Then \(e=h_+-c\) satisfies \(0\leq e\leq h_+\) and \(eh_+=0\), so \(0\leq e^3\leq eh_+e=0\), and \(e=0\). In a lattice \(h\mapsto h\vee0\) is monotone, so the example is one more witness that \(M_2(\mathbb C)_h\) is not a lattice.
+\end{lemma}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}742-\allowbreak{}742}
+\unituses{\ref{oa:jordan-parts-and-uniqueness-of-an-orthogonal-spectral-decomposition}, \ref{oa:the-complete-local-order-rules-for-c-star-algebras}}\end{unitnotes}
+\begin{standing}A is a complex C-star algebra, including the zero or nonunital algebra, with its own norm and positive-cone order. A\_h is its real selfadjoint part. The forced unitization is named Atilde and contains A as an isometric two-sided ideal. Functional calculus, positive and negative parts, square roots and spectral norms use the actual providers CF3,CF7,CF25,CF28,CF32 and CF41 as cited by the individual proof.\end{standing}
+\begin{exercise}[The exact positive-part counterexample and its abelian comparison]\label{oa:cf-positive-part-order-exercise}
+In \(M_2(\mathbb C)\), find self-adjoint \(h\leq k\) with \(h_+\not\leq k_+\). Explain why this cannot happen in an abelian C*-algebra.
+\end{exercise}
+\begin{proof}
+\emph{Solution.} Take \(h=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) and \(k=h+\begin{pmatrix}1&1\\1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&0\end{pmatrix}\), so \(h\leq k\). Here \(h_+=E_{11}\). The eigenvalues of \(k\) are \(1\pm\sqrt2\), so \(k_+=(1+\sqrt2)P\), where \(P\) is the projection onto the line spanned by \(v=(1,\sqrt2-1)\). If \(E_{11}\leq k_+\), then for a unit vector \(w\perp v\), \(|\langle w,e_1\rangle|^2=\langle E_{11}w,w\rangle\leq\langle k_+w,w\rangle=0\), so \(e_1\perp w\) and \(e_1\) would be a multiple of \(v\), which it is not. In an abelian algebra, \(h_+=\max(h,0)\) pointwise, which is monotone. More generally, if \(A_h\) is a lattice, then \(h\vee0=h_+\). Indeed, put \(c=h\vee0\). Since \(h_+\) is an upper bound of \(h\) and \(0\), we have \(0\leq c\leq h_+\) and \(0\leq c-h\leq h_+-h=h_-\). By Proposition 8.5(6), \(ch_-=0\) and \((c-h)h_+=0\), so \(ch_+=hh_+=h_+^2\). Then \(e=h_+-c\) satisfies \(0\leq e\leq h_+\) and \(eh_+=0\), so \(0\leq e^3\leq eh_+e=0\), and \(e=0\). In a lattice \(h\mapsto h\vee0\) is monotone, so the example is one more witness that \(M_2(\mathbb C)_h\) is not a lattice.
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}continuous-\allowbreak{}functional-\allowbreak{}calculus-\allowbreak{}automatic-\allowbreak{}continuity-\allowbreak{}positive-\allowbreak{}cones.\allowbreak{}md:\allowbreak{}740-\allowbreak{}740}
+\unituses{\ref{oa:cf-positive-part-matrix-obstruction}, \ref{oa:cf-lattice-positive-part-identification}, \ref{oa:cf-abelian-pointwise-order-transport}}\end{unitnotes}
 
 \section{Order and projections}
 \begin{standing}B is a possibly nonunital C-star algebra. The positive contractions are ordered in its unitization; all polynomial witnesses remain in B.\end{standing}

@@ -6,6 +6,347 @@
 The reviewed fragments use trace-class duality to identify preduals and to control normal functionals on concrete operator spaces. They make the trace pairing and the relevant weak-star topology explicit. The full chapter on preduals, polar decomposition and normal maps remains unorganized.
 \end{chapterintro}
 
+\section{Concrete predual corners}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{unit}[Bounded support and the separate downstream scalar recovery route]\label{oa:bounded-support-and-the-separate-downstream-scalar-recovery-route}
+Let \(\omega\in M_*^+\). It is positive and ultraweakly continuous by CP-06, so the written bounded positive-functional support proof NP3 applies. That proof constructs finite joins of null projections by BK-06 range supports, then uses BK-04 for their arbitrary increasing-net supremum and proves that the limit is a projection. It gives the largest null projection and faithful complementary corner directly. Its inputs are bounded Hilbert calculus, concrete operator topologies and bounded monotone nets. No predual duality, universal-bidual construction, general weight support or NW converse is an input. The word normal in NP3 means ultraweak continuity.
+
+The support proof supplies a largest projection \(q\) with \(\omega(q)=0\), and says that \(\omega\) is faithful on \(pMp\), where \(p=1-q\). Here is the compression consequence with our conventions. Cauchy--Schwarz (CP.13) gives
+
+\[
+|\omega(xq)|^2\le\omega(q)\,\omega(xx^*)=0,
+\qquad x\in M.
+\]
+
+Since a positive functional preserves adjoints, \(\omega(qx)=\overline{\omega(x^*q)}=0\). Expanding \(x=(p+q)x(p+q)\) therefore proves
+
+\[
+\omega(x)=\omega(pxp),\qquad x\in M.
+\]
+
+This \(p\) is the least projection with that identity: if \(\omega(x)=\omega(exe)\) for every \(x\), then \(\omega(1-e)=0\), so \(1-e\le q\) and \(p\le e\). The zero functional has support zero. A nonzero functional can be normalized on its support corner by (CP.14), and CP-11 supplies its exact corner predual and inherited topology. No centrality of \(p\) is assumed.
+
+CP-07 also proves order normality directly. As a finite-valued normal weight, \(\omega\) has all positive elements in its finite domain and finite-domain projection \(1\). Its weight support is therefore the same \(p\). The general, possibly infinite-valued null-projection and compression results WS-04--05 remain separate. They are not inputs to the bounded support proof or to the predual construction.
+
+There is a later consequence, \textbf{conditional on the independent normal-weight characterization NW proving recovery from dominated normal positive functionals}. If a bounded positive order-normal \(\omega\) satisfies
+
+\[
+\omega(a)=\sup\{\psi(a):\psi\in M_*^+,\ \psi\le\omega\},
+\]
+
+choose \(\psi_n\le\omega\) with \(\psi_n(1)\to\omega(1)\). Equation (CP.15) gives
+\(\|\omega-\psi_n\|\to0\), so norm closure of \(M_*\) puts \(\omega\) in \(M_*^+\). If \(\omega(1)=0\), it is already zero. This is a route from the completed NW theorem to the scalar order-normal-to-ultraweak implication. It is not used to construct the predual, prove CP-08--11, or justify an input of NW.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}440-\allowbreak{}466}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[The concrete corner algebra and its restriction inverse]\label{oa:the-concrete-corner-algebra-and-its-restriction-inverse}
+Let \(p\in M\) be a projection and let \(N=pMp\) act on \(pH\). It is a concrete von Neumann algebra there. To verify closedness, extend a weak operator convergent net on \(pH\) by zero on \((1-p)H\). The extensions converge weakly on \(H\), so a net from \(pMp\) has its limit in \(M\) and still satisfies \(x=pxp\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}414-\allowbreak{}414}
+\unituses{\ref{oa:support-restriction-and-extension-by-zero-are-inverse-star-maps}, \ref{oa:the-corner-embedding-is-a-homeomorphism-for-all-six-topologies}, \ref{oa:the-exact-nondegeneracy-and-closedness-equivalences}, \ref{oa:bounded-weak-ultraweak-coefficient-tests}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[Corner compression transports the exact ultraweak tests]\label{oa:corner-compression-transports-the-exact-ultraweak-tests}
+Let \(j:N\to M\) be this inclusion, and let \(C:M\to N\) be \(C(x)=pxp\). Both are contractions and \(Cj=\operatorname{id}_N\). A vector-series functional on \(N\) extends through \(C\) using the same sequences in \(H\). Restricting a series from \(M\) through \(j\) replaces both vector sequences by their images under \(p\). Hence the ultraweak topology on \(N\) is exactly the inherited topology.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}416-\allowbreak{}416}
+\unituses{\ref{oa:the-concrete-corner-algebra-and-its-restriction-inverse}, \ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[Corner preduals have explicit isometric quotient and range maps]\label{oa:corner-preduals-have-explicit-isometric-quotient-and-range-maps}
+The maps
+
+\[
+r:M_*\to N_*,\quad r(f)=f\circ j,\qquad
+s:N_*\to M_*,\quad s(g)=g\circ C
+\]
+\end{lemma}
+\begin{proof}
+are contractions, \(rs=1\), and \(s\) is isometric: restriction gives the reverse norm inequality. They preserve positivity. Every \(g\in N_*\) has an extension of exactly its norm, and therefore
+
+\begin{equation*}
+N_*\cong M_*/\ker r
+\cong\operatorname{ran}P_*,
+\qquad P_*f(x)=f(pxp),
+\tag{CP.17}
+\end{equation*}
+
+isometrically, where \(P_*=sr\) is a contractive idempotent. The second identification uses \(s\); a quotient is not identified with a subspace without a specified map.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}418-\allowbreak{}434}
+\unituses{\ref{oa:corner-compression-transports-the-exact-ultraweak-tests}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}, \ref{oa:closed-subspace-quotients-of-banach-spaces-are-complete}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[Tensor compression realizes the corner maps]\label{oa:tensor-compression-realizes-the-corner-maps}
+At tensor level, \(p\otimes\overline p\) is contractive by (CP.2), extends to the completions, and gives the compression formulas. The construction includes \(p=0\), requires no centrality, and uses no characterization of normal maps.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}436-\allowbreak{}436}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}concrete-\allowbreak{}preduals\#\allowbreak{}18}, \ref{oa:coefficient-tests-prove-positivity-of-the-projective-tensor-norm}, \ref{oa:the-projective-norm-of-a-pure-hilbert-tensor-is-exact}, \ref{oa:the-concrete-preannihilator-is-norm-closed}, \ref{oa:corner-compression-transports-the-exact-ultraweak-tests}, \ref{oa:corner-preduals-have-explicit-isometric-quotient-and-range-maps}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[The exact corner topology and predual quotient maps]\label{oa:the-exact-corner-topology-and-predual-quotient-maps}
+Let \(p\in M\) be a projection and let \(N=pMp\) act on \(pH\). It is a concrete von Neumann algebra there. To verify closedness, extend a weak operator convergent net on \(pH\) by zero on \((1-p)H\). The extensions converge weakly on \(H\), so a net from \(pMp\) has its limit in \(M\) and still satisfies \(x=pxp\).
+
+Let \(j:N\to M\) be this inclusion, and let \(C:M\to N\) be \(C(x)=pxp\). Both are contractions and \(Cj=\operatorname{id}_N\). A vector-series functional on \(N\) extends through \(C\) using the same sequences in \(H\). Restricting a series from \(M\) through \(j\) replaces both vector sequences by their images under \(p\). Hence the ultraweak topology on \(N\) is exactly the inherited topology.
+
+The maps
+
+\[
+r:M_*\to N_*,\quad r(f)=f\circ j,\qquad
+s:N_*\to M_*,\quad s(g)=g\circ C
+\]
+
+are contractions, \(rs=1\), and \(s\) is isometric: restriction gives the reverse norm inequality. They preserve positivity. Every \(g\in N_*\) has an extension of exactly its norm, and therefore
+
+\begin{equation*}
+N_*\cong M_*/\ker r
+\cong\operatorname{ran}P_*,
+\qquad P_*f(x)=f(pxp),
+\tag{CP.17}
+\end{equation*}
+
+isometrically, where \(P_*=sr\) is a contractive idempotent. The second identification uses \(s\); a quotient is not identified with a subspace without a specified map.
+
+At tensor level, \(p\otimes\overline p\) is contractive by (CP.2), extends to the completions, and gives the compression formulas. The construction includes \(p=0\), requires no centrality, and uses no characterization of normal maps.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}414-\allowbreak{}436}
+\unituses{\ref{oa:the-concrete-corner-algebra-and-its-restriction-inverse}, \ref{oa:corner-compression-transports-the-exact-ultraweak-tests}, \ref{oa:corner-preduals-have-explicit-isometric-quotient-and-range-maps}, \ref{oa:tensor-compression-realizes-the-corner-maps}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[Bounded positive-functional support from null projection joins]\label{oa:bounded-positive-functional-support-from-null-projection-joins}
+Let \(\omega\in M_*^+\). It is positive and ultraweakly continuous by CP-06, so the written bounded positive-functional support proof NP3 applies. That proof constructs finite joins of null projections by BK-06 range supports, then uses BK-04 for their arbitrary increasing-net supremum and proves that the limit is a projection. It gives the largest null projection and faithful complementary corner directly. Its inputs are bounded Hilbert calculus, concrete operator topologies and bounded monotone nets. No predual duality, universal-bidual construction, general weight support or NW converse is an input. The word normal in NP3 means ultraweak continuity.
+
+The support proof supplies a largest projection \(q\) with \(\omega(q)=0\), and says that \(\omega\) is faithful on \(pMp\), where \(p=1-q\). Here is the compression consequence with our conventions. Cauchy--Schwarz (CP.13) gives
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}440-\allowbreak{}442}
+\unituses{\ref{oa:support-from-continuous-resolvents}, \ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:bounded-weak-ultraweak-coefficient-tests}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}, \ref{oa:normal-continuous-functional-calculus}, \ref{oa:hilbert-orthogonal-projection}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[Support compression and the least supporting projection]\label{oa:support-compression-and-the-least-supporting-projection}
+The support proof supplies a largest projection \(q\) with \(\omega(q)=0\), and says that \(\omega\) is faithful on \(pMp\), where \(p=1-q\). Here is the compression consequence with our conventions. Cauchy--Schwarz (CP.13) gives
+
+\[
+|\omega(xq)|^2\le\omega(q)\,\omega(xx^*)=0,
+\qquad x\in M.
+\]
+
+Since a positive functional preserves adjoints, \(\omega(qx)=\overline{\omega(x^*q)}=0\). Expanding \(x=(p+q)x(p+q)\) therefore proves
+
+\[
+\omega(x)=\omega(pxp),\qquad x\in M.
+\]
+
+This \(p\) is the least projection with that identity: if \(\omega(x)=\omega(exe)\) for every \(x\), then \(\omega(1-e)=0\), so \(1-e\le q\) and \(p\le e\). The zero functional has support zero. A nonzero functional can be normalized on its support corner by (CP.14), and CP-11 supplies its exact corner predual and inherited topology. No centrality of \(p\) is assumed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}442-\allowbreak{}455}
+\unituses{\ref{oa:bounded-positive-functional-support-from-null-projection-joins}, \ref{oa:hermitian-symmetry-and-cauchy-schwarz-for-positive-functionals}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
+\begin{lemma}[Faithful corner states and states with specified support]\label{oa:faithful-corner-states-and-states-with-specified-support}
+This \(p\) is the least projection with that identity: if \(\omega(x)=\omega(exe)\) for every \(x\), then \(\omega(1-e)=0\), so \(1-e\le q\) and \(p\le e\). The zero functional has support zero. A nonzero functional can be normalized on its support corner by (CP.14), and CP-11 supplies its exact corner predual and inherited topology. No centrality of \(p\) is assumed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}455-\allowbreak{}455}
+\unituses{\ref{oa:corner-preduals-have-explicit-isometric-quotient-and-range-maps}, \ref{oa:bounded-positive-functional-support-from-null-projection-joins}, \ref{oa:support-compression-and-the-least-supporting-projection}, \ref{oa:a-positive-scalar-functional-has-norm-equal-to-its-identity-value}}\end{unitnotes}
+
+\section{Concrete predual order}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Positive vector series detect operators and positivity]\label{oa:positive-vector-series-detect-operators-and-positivity}
+Write \(M_*^+\) for the positive functionals in \(M_*\). For \(\xi\in\ell^2(H)\),
+
+\[
+\omega_\xi(x)=\sum_n\langle x\xi_n,\xi_n\rangle
+\]
+\end{lemma}
+\begin{proof}
+belongs to \(M_*^+\). These functionals separate \(M_+\): if \(a\ge0\) is nonzero, some \(\xi\in H\) satisfies
+\(\langle a\xi,\xi\rangle=\|a^{1/2}\xi\|^2>0\).
+Single-vector tests also detect positivity of arbitrary operators: nonnegative real diagonal coefficients imply self-adjointness by polarization and then positivity.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}214-\allowbreak{}222}
+\unituses{\ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:the-unique-positive-square-root-and-its-commutation-property}, \ref{oa:positivity-of-a-bounded-operator-through-its-quadratic-form}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Four positive series span every predual functional]\label{oa:four-positive-series-span-every-predual-functional}
+Every \(f\in M_*\) is a linear combination of four positive members. Use (CP.11) and put
+
+\[
+\omega_k(x)=\sum_n
+ \langle x(\xi_n+i^k\eta_n),\,\xi_n+i^k\eta_n\rangle,
+ \qquad k=0,1,2,3.
+\]
+
+Each sequence is square summable. Expansion gives
+
+\begin{equation*}
+f=\frac14\sum_{k=0}^3 i^k\omega_k.
+\tag{CP.12}
+\end{equation*}
+
+The identity holds for any sesquilinear form; no self-adjointness of \(x\) is required.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}224-\allowbreak{}239}
+\unituses{\ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:positive-vector-series-detect-operators-and-positivity}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Hermitian symmetry and Cauchy–Schwarz for positive functionals]\label{oa:hermitian-symmetry-and-cauchy-schwarz-for-positive-functionals}
+For a positive linear functional \(\omega\), positive/negative parts show that it is real on self-adjoint elements and preserves adjoints. Applying positivity to
+\(\omega((x+\lambda y)^*(x+\lambda y))\) for every complex \(\lambda\) gives
+
+\begin{equation*}
+|\omega(y^*x)|^2\le\omega(x^*x)\omega(y^*y).
+\tag{CP.13}
+\end{equation*}
+
+If the second diagonal value is positive, minimize the scalar quadratic polynomial in \(\lambda\); if it is zero, varying the magnitude and argument of \(\lambda\) forces the mixed coefficient to vanish. With \(y=1\) and \(x^*x\le\|x\|^2 1\), this proves boundedness and
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}241-\allowbreak{}249}
+\unituses{\ref{oa:four-term-polarization-proves-the-hermitian-positive-form-identity}, \ref{oa:the-algebraic-cauchy-schwarz-bound-includes-zero-diagonal-values}, \ref{oa:the-unit-yields-the-hermitian-functional-and-coefficient-bound}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[A positive scalar functional has norm equal to its identity value]\label{oa:a-positive-scalar-functional-has-norm-equal-to-its-identity-value}
+If the second diagonal value is positive, minimize the scalar quadratic polynomial in \(\lambda\); if it is zero, varying the magnitude and argument of \(\lambda\) forces the mixed coefficient to vanish. With \(y=1\) and \(x^*x\le\|x\|^2 1\), this proves boundedness and
+
+\begin{equation*}
+|\omega(x)|\le\omega(1)\|x\|,\qquad
+\|\omega\|=\omega(1).
+\tag{CP.14}
+\end{equation*}
+
+The reverse norm inequality tests \(1\); the zero algebra is immediate. In particular, for \(0\le\psi\le\omega\),
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}249-\allowbreak{}257}
+\unituses{\ref{oa:hermitian-symmetry-and-cauchy-schwarz-for-positive-functionals}, \ref{oa:the-scalar-norm-bound-for-an-operator-square}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[The exact norm of a dominated positive-functional difference]\label{oa:the-exact-norm-of-a-dominated-positive-functional-difference}
+The reverse norm inequality tests \(1\); the zero algebra is immediate. In particular, for \(0\le\psi\le\omega\),
+
+\begin{equation*}
+\|\omega-\psi\|=\omega(1)-\psi(1).
+\tag{CP.15}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}257-\allowbreak{}262}
+\unituses{\ref{oa:a-positive-scalar-functional-has-norm-equal-to-its-identity-value}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[The positive operator cone is ultraweakly closed]\label{oa:the-positive-operator-cone-is-ultraweakly-closed}
+The positive cone of \(M\) is ultraweakly closed, as the intersection of the conditions
+\(\langle x\xi,\xi\rangle\in[0,\infty)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}264-\allowbreak{}265}
+\unituses{\ref{oa:positive-vector-series-detect-operators-and-positivity}, \ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Operator norm balls are ultraweakly closed]\label{oa:operator-norm-balls-are-ultraweakly-closed}
+Every closed norm ball is ultraweakly closed, since
+
+\[
+\|x\|\le R
+\quad\Longleftrightarrow\quad
+|\langle x\xi,\eta\rangle|\le R\|\xi\|\|\eta\|
+\quad(\xi,\eta\in H).
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}266-\allowbreak{}273}
+\unituses{\ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Adjoint and fixed multiplication on the concrete predual topology]\label{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}
+The adjoint is conjugate-linear and ultraweakly continuous:
+
+\[
+\sum_n\langle x^*\xi_n,\eta_n\rangle
+=\overline{\sum_n\langle x\eta_n,\xi_n\rangle}.
+\]
+
+Fixed multiplication is ultraweakly continuous by BK-03.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}275-\allowbreak{}282}
+\unituses{\ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}, \ref{oa:bounded-weak-ultraweak-coefficient-tests}, \ref{oa:hilbert-adjoints-and-numerical-radius}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Norm closure of the specified predual and its positive cone]\label{oa:norm-closure-of-the-specified-predual-and-its-positive-cone}
+Norm closure of \(M_*\) in CP-06 has a useful concrete interpretation: a norm-Cauchy sequence in the isometric quotient has a limit there; the associated functionals converge in operator norm. Any operator-norm limit in \(M^*\) must be that same predual functional. Positivity survives norm limits by evaluation on each positive element, so \(M_*^+\) is norm closed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}284-\allowbreak{}284}
+\unituses{\ref{oa:closed-subspace-quotients-of-banach-spaces-are-complete}, \ref{oa:the-concrete-preannihilator-is-norm-closed}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Ultraweak positive functionals preserve bounded increasing suprema]\label{oa:ultraweak-positive-functionals-preserve-bounded-increasing-suprema}
+Finally, every \(\omega\in M_*^+\) preserves bounded increasing positive suprema. If \(a_\alpha\uparrow a\), BK-04 supplies ultraweak convergence, whence
+\(\omega(a_\alpha)\uparrow\omega(a)\).
+This proves the ultraweak-to-order direction without a theorem about weights. The converse is not an input to this unit.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}286-\allowbreak{}288}
+\unituses{\ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}56-\allowbreak{}56}\end{unitnotes}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including H=0. Inner products are linear in the first variable. The specified Banach predual is the quotient constructed in CP5/30–35, with its exact isometric inclusion in M-star and inherited ultraweak topology. Positive complex-linear functionals need not initially be assumed bounded; the scalar norm argument proves their bound. Every bounded-topology conclusion states its common operator-norm bound.\end{standing}
+\begin{lemma}[Positive predual functionals cones and norm closure]\label{oa:positive-predual-functionals-cones-and-norm-closure}
+Write \(M_*^+\) for the positive functionals in \(M_*\). For \(\xi\in\ell^2(H)\),
+
+\[
+\omega_\xi(x)=\sum_n\langle x\xi_n,\xi_n\rangle
+\]
+\end{lemma}
+\begin{proof}
+belongs to \(M_*^+\). These functionals separate \(M_+\): if \(a\ge0\) is nonzero, some \(\xi\in H\) satisfies
+\(\langle a\xi,\xi\rangle=\|a^{1/2}\xi\|^2>0\).
+Single-vector tests also detect positivity of arbitrary operators: nonnegative real diagonal coefficients imply self-adjointness by polarization and then positivity.
+
+Every \(f\in M_*\) is a linear combination of four positive members. Use (CP.11) and put
+
+\[
+\omega_k(x)=\sum_n
+ \langle x(\xi_n+i^k\eta_n),\,\xi_n+i^k\eta_n\rangle,
+ \qquad k=0,1,2,3.
+\]
+
+Each sequence is square summable. Expansion gives
+
+\begin{equation*}
+f=\frac14\sum_{k=0}^3 i^k\omega_k.
+\tag{CP.12}
+\end{equation*}
+
+The identity holds for any sesquilinear form; no self-adjointness of \(x\) is required.
+
+For a positive linear functional \(\omega\), positive/negative parts show that it is real on self-adjoint elements and preserves adjoints. Applying positivity to
+\(\omega((x+\lambda y)^*(x+\lambda y))\) for every complex \(\lambda\) gives
+
+\begin{equation*}
+|\omega(y^*x)|^2\le\omega(x^*x)\omega(y^*y).
+\tag{CP.13}
+\end{equation*}
+
+If the second diagonal value is positive, minimize the scalar quadratic polynomial in \(\lambda\); if it is zero, varying the magnitude and argument of \(\lambda\) forces the mixed coefficient to vanish. With \(y=1\) and \(x^*x\le\|x\|^2 1\), this proves boundedness and
+
+\begin{equation*}
+|\omega(x)|\le\omega(1)\|x\|,\qquad
+\|\omega\|=\omega(1).
+\tag{CP.14}
+\end{equation*}
+
+The reverse norm inequality tests \(1\); the zero algebra is immediate. In particular, for \(0\le\psi\le\omega\),
+
+\begin{equation*}
+\|\omega-\psi\|=\omega(1)-\psi(1).
+\tag{CP.15}
+\end{equation*}
+
+The positive cone of \(M\) is ultraweakly closed, as the intersection of the conditions
+\(\langle x\xi,\xi\rangle\in[0,\infty)\).
+Every closed norm ball is ultraweakly closed, since
+
+\[
+\|x\|\le R
+\quad\Longleftrightarrow\quad
+|\langle x\xi,\eta\rangle|\le R\|\xi\|\|\eta\|
+\quad(\xi,\eta\in H).
+\]
+
+The adjoint is conjugate-linear and ultraweakly continuous:
+
+\[
+\sum_n\langle x^*\xi_n,\eta_n\rangle
+=\overline{\sum_n\langle x\eta_n,\xi_n\rangle}.
+\]
+
+Fixed multiplication is ultraweakly continuous by BK-03.
+
+Norm closure of \(M_*\) in CP-06 has a useful concrete interpretation: a norm-Cauchy sequence in the isometric quotient has a limit there; the associated functionals converge in operator norm. Any operator-norm limit in \(M^*\) must be that same predual functional. Positivity survives norm limits by evaluation on each positive element, so \(M_*^+\) is norm closed.
+
+Finally, every \(\omega\in M_*^+\) preserves bounded increasing positive suprema. If \(a_\alpha\uparrow a\), BK-04 supplies ultraweak convergence, whence
+\(\omega(a_\alpha)\uparrow\omega(a)\).
+This proves the ultraweak-to-order direction without a theorem about weights. The converse is not an input to this unit.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}214-\allowbreak{}288}
+\unituses{\ref{oa:positive-vector-series-detect-operators-and-positivity}, \ref{oa:four-positive-series-span-every-predual-functional}, \ref{oa:hermitian-symmetry-and-cauchy-schwarz-for-positive-functionals}, \ref{oa:a-positive-scalar-functional-has-norm-equal-to-its-identity-value}, \ref{oa:the-exact-norm-of-a-dominated-positive-functional-difference}, \ref{oa:the-positive-operator-cone-is-ultraweakly-closed}, \ref{oa:operator-norm-balls-are-ultraweakly-closed}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}, \ref{oa:norm-closure-of-the-specified-predual-and-its-positive-cone}, \ref{oa:ultraweak-positive-functionals-preserve-bounded-increasing-suprema}}\end{unitnotes}
+
 \section{Concrete predual providers}
 \begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in its first variable. V=H tensor conjugate(H) is the algebraic tensor product with projective norm pi; E\_H denotes its Banach completion. For concrete predual conclusions M is a weak-operator closed unital star subalgebra of B(H), acting on the specified H.\end{standing}
 \begin{lemma}[The concrete preannihilator is norm closed]\label{oa:the-concrete-preannihilator-is-norm-closed}
@@ -123,6 +464,32 @@ Indeed choose a quotient representative within \(\varepsilon/2\) of its infimum 
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1157-\allowbreak{}1166}
 \unituses{\ref{oa:telescoping-approximants-give-absolutely-summable-tensor-expansions}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}}\end{unitnotes}
 
+\section{Hilbert weight recovery}
+\begin{standing}M is a concrete unital von Neumann algebra on an arbitrary Hilbert space; the zero algebra is included. Positive normal functionals mean positive elements of the actual concrete predual. All sums of nonnegative families are suprema of finite subsums.\end{standing}
+\begin{lemma}[The bounded functional support has the exact null-vector identity]\label{oa:the-bounded-functional-support-has-the-exact-null-vector-identity}
+For a nonzero normal positive functional \(\omega\), denote by \(s(\omega)\) its support projection, using WS04--06 in the bounded case. In particular,
+
+\begin{equation*}
+\omega(x^*x)=0\quad\Longleftrightarrow\quad xs(\omega)=0.
+\tag{WH.44}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}695-\allowbreak{}699}
+\unituses{\ref{oa:bounded-positive-functional-support-from-null-projection-joins}, \ref{oa:support-compression-and-the-least-supporting-projection}}\end{unitnotes}
+
+\section{Natural cone geometry}
+\begin{standing}M is a von Neumann algebra, phi an n.s.f. weight, and its faithful nondegenerate GNS representation is identified with M. H has first-\allowbreak{}variable-\allowbreak{}linear inner product; S=J Delta\textasciicircum{}(1/2) is the actual closed involution of its full left Hilbert algebra. P is the natural cone constructed in SF3; its complex dual tests actual real nonnegative inner products. Reviewed SF51/52/59 provide closedness, convexity, self-duality and pointwise J-fixedness. The actual analytic algebra A0 and its products/\allowbreak{}nondegeneracy are MF7/MF9 inputs, bound to the actually read MF72/73/84/85 components. MF51 gives the specific full-algebra identity JMJ=M prime. The independent central identity is HAP31. Every occurrence of a support projection uses the bounded normal-functional support of CP59/60.\end{standing}
+\begin{lemma}[A vector functional has the cyclic commutant support projection]\label{oa:a-vector-functional-has-the-cyclic-commutant-support-projection}
+For \(\xi\in H\), write \(\omega_\xi(x)=\langle x\xi,\xi\rangle\). This is a bounded positive normal functional by CP. Its support \(e_\xi=s_M(\omega_\xi)\) is the projection onto \(\overline{M'\xi}\). Indeed that subspace reduces \(M'\), so its projection belongs to \(M\), and it is the smallest projection of \(M\) fixing \(\xi\). A projection \(e\) fixes \(\xi\) exactly when \(\omega_\xi(1-e)=0\). For \(\xi\in P\), \(J\xi=\xi\) consequently gives
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}303-\allowbreak{}303}
+\unituses{\ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:bounded-positive-functional-support-from-null-projection-joins}, \ref{oa:support-compression-and-the-least-supporting-projection}, \ref{oa:all-six-closures-equal-the-bicommutant-in-the-nondegenerate-case}}\end{unitnotes}
+\begin{standing}M is a von Neumann algebra, phi an n.s.f. weight, and its faithful nondegenerate GNS representation is identified with M. H has first-\allowbreak{}variable-\allowbreak{}linear inner product; S=J Delta\textasciicircum{}(1/2) is the actual closed involution of its full left Hilbert algebra. P is the natural cone constructed in SF3; its complex dual tests actual real nonnegative inner products. Reviewed SF51/52/59 provide closedness, convexity, self-duality and pointwise J-fixedness. The actual analytic algebra A0 and its products/\allowbreak{}nondegeneracy are MF7/MF9 inputs, bound to the actually read MF72/73/84/85 components. MF51 gives the specific full-algebra identity JMJ=M prime. The independent central identity is HAP31. Every occurrence of a support projection uses the bounded normal-functional support of CP59/60.\end{standing}
+\begin{lemma}[A Hermitian functional has its norm on self-adjoint contractions]\label{oa:a-hermitian-functional-has-its-norm-on-self-adjoint-contractions}
+The norm of a Hermitian functional is its supremum on self-adjoint contractions. To verify this, for an arbitrary contraction \(b\), choose a scalar of modulus one making \(\delta(b)\) real nonnegative; its real part is a self-adjoint contraction with the same functional value. For such a self-adjoint \(b\), polarization gives
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}356-\allowbreak{}356}\end{unitnotes}
+
 \section{Normal functional density examples}
 \begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. H has the indicated finite or countable orthonormal basis and h is positive injective trace class with eigenvalues lambda\_k>0 and sum lambda\_k finite.\end{standing}
 \begin{lemma}[A positive injective trace-class density defines a faithful normal finite functional]\label{oa:faithful-normal-trace-density-functional}
@@ -148,6 +515,742 @@ The map sending \(u\in L^1(\mu)\) to the functional \(f\mapsto\int fu\,d\mu\) is
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}integral-\allowbreak{}representations-\allowbreak{}of-\allowbreak{}states.\allowbreak{}md:\allowbreak{}532-\allowbreak{}532}
 \unituses{\ref{oa:lp-complete-simple-finite-measure-support}, \ref{oa:l1-dual-sigma-finite-density}, \ref{oa:absolute-norm-series-converge-unconditionally}, \ref{oa:positive-semidefinite-form-identities}}\end{unitnotes}
+
+\section{Normal positive maps}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{unit}[Normal map definitions and the exact prerequisite direction]\label{oa:normal-map-definitions-and-the-exact-prerequisite-direction}
+Let \(M\subseteq B(H)\) and \(N\subseteq B(K)\) be concrete von Neumann algebras on arbitrary complex Hilbert spaces. Use the preduals constructed in \textbf{OA-MOD-CP-06}, so
+
+\[
+M=(M_*)^*,\qquad N=(N_*)^*
+\]
+
+isometrically, with the concrete ultraweak topologies \(\sigma(M,M_*)\) and \(\sigma(N,N_*)\). Statements transfer along already established concrete von Neumann algebra isomorphisms; no abstract representation theorem is assumed here. Inner products are linear in the first variable. Zero algebras and zero maps are included.
+
+A bounded complex-linear map \(T:M\to N\) is \textbf{positive} when \(T(M_+)\subseteq N_+\). Say it is \textbf{order normal} when
+
+\begin{equation*}
+T(a)=\sup_\alpha T(a_\alpha)
+\quad\text{for every bounded increasing net }0\le a_\alpha\uparrow a.
+\tag{NP.1}
+\end{equation*}
+
+The domain net is indexed by an arbitrary nonempty directed set. Positivity makes the image increasing, and boundedness makes it norm bounded; BK-04 supplies its supremum.
+
+\textbf{Why boundedness is automatic here.} Suppose only that \(T\) is positive and complex linear. Positive/negative parts from BK01 show that \(T(h)\) is self-adjoint for self-adjoint \(h\). Apply \(T\) to \(-\|h\|1_M\le h\le\|h\|1_M\). Since \(T(1_M)\ge0\), this gives
+
+\[
+-\|h\|\|T1_M\|1_N\le T(h)\le\|h\|\|T1_M\|1_N,
+\qquad \|T(h)\|\le\|T1_M\|\|h\|.
+\]
+
+For \(x=h+ik\), with \(h=(x+x^*)/2\) and \(k=(x-x^*)/(2i)\), both self-adjoint parts have norm at most \(\|x\|\). Therefore
+
+\begin{equation*}
+\|T(x)\|\le2\|T1_M\|\|x\|.
+\tag{NP.0}
+\end{equation*}
+
+This bound suffices to apply the theorems below to every positive complex-linear map between these algebras. It is not asserted to be the optimal norm formula. The zero-domain case gives the zero map directly.
+
+The exact inputs are:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The concrete predual and its intrinsic norm and Positive functionals, closed cones and norm closure:} predual duality, identification with the ultraweakly continuous functionals, norm closure of the predual, positive spanning and positivity detection; for a positive functional \(\omega\), \(\|\omega\|=\omega(1)\).
+\item
+  \textbf{The ultraweak convergence needed by finite cutoffs and Bounded increasing positive nets have strong suprema:} concrete ultraweak topology and convergence of bounded increasing positive nets to their suprema.
+\item
+  \textbf{The full characterization:} an arbitrary order-normal weight is recovered pointwise on its positive cone as the supremum of its dominated positive ultraweakly continuous functionals.
+\item
+  \textbf{The sigma-strong seminorms are vector seminorms:} the sigma-strong seminorms \(p_\omega(x)=\omega(x^*x)^{1/2}\), and their comparison with concrete strong topology on explicitly bounded sets.
+\end{itemize}
+
+This ordering is acyclic. The actual proof of NW-11 uses the finite-domain construction \textbf{WG-003--006}, not the representation-normality theorem \textbf{WG-007}. Its route from increasing-net normality to domination recovery is NW-02, NW-08 and NW-10. The predual and topology facts used there are constructed in CP without the scalar converse below. The written convex inputs are now in CV1--CV4, and NW01 identifies their exact uses. NW11 proves the weight theorem; CP06--CP08 and BK03--BK04 supply the bounded predual and topology facts. These are written programme proofs, not external citations in place of arguments.
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}9-\allowbreak{}50}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Positivity and arbitrary-net order normality]\label{oa:positivity-and-arbitrary-net-order-normality}
+A bounded complex-linear map \(T:M\to N\) is \textbf{positive} when \(T(M_+)\subseteq N_+\). Say it is \textbf{order normal} when
+
+\begin{equation*}
+T(a)=\sup_\alpha T(a_\alpha)
+\quad\text{for every bounded increasing net }0\le a_\alpha\uparrow a.
+\tag{NP.1}
+\end{equation*}
+
+The domain net is indexed by an arbitrary nonempty directed set. Positivity makes the image increasing, and boundedness makes it norm bounded; BK-04 supplies its supremum.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}17-\allowbreak{}25}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Restriction of a bounded order-normal functional is a finite normal weight]\label{oa:restriction-of-a-bounded-order-normal-functional-is-a-finite-normal-weight}
+Conversely, suppose \(\omega\) preserves these suprema. Its restriction to \(M_+\) is a finite-valued normal weight. By NW-11,
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}58-\allowbreak{}58}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Dominated normal functionals approximate the identity value]\label{oa:dominated-normal-functionals-approximate-the-identity-value}
+Conversely, suppose \(\omega\) preserves these suprema. Its restriction to \(M_+\) is a finite-valued normal weight. By NW-11,
+
+\begin{equation*}
+\omega(a)=\sup\{\psi(a):\psi\in M_*^+,\ 
+                   \psi(b)\le\omega(b)\text{ for all }b\in M_+\}.
+\tag{NP.2}
+\end{equation*}
+
+If \(\omega(1)=0\), the positive norm formula gives \(\omega=0\). Otherwise, use (NP.2) only at \(a=1\) to choose \(\psi_n\in M_*^+\) with \(\psi_n\le\omega\) and
+
+\[
+0\le\omega(1)-\psi_n(1)<1/n.
+\]
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}58-\allowbreak{}70}
+\unituses{\ref{oa:restriction-of-a-bounded-order-normal-functional-is-a-finite-normal-weight}, \ref{oa:the-four-normal-weight-characterizations}, \ref{oa:a-positive-scalar-functional-has-norm-equal-to-its-identity-value}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[The scalar converse by exact positive-difference norm]\label{oa:the-scalar-converse-by-exact-positive-difference-norm}
+The difference is positive, so CP-07 gives
+
+\begin{equation*}
+\|\omega-\psi_n\|=\omega(1)-\psi_n(1)\longrightarrow0.
+\tag{NP.3}
+\end{equation*}
+
+By norm closure from CP-06, \(\omega\in M_*\), and it is positive by hypothesis. ∎
+
+Neither the family of dominated functionals nor the chosen sequence is asserted to be increasing. A sequence suffices here because it approximates one finite scalar supremum. This does not replace the arbitrary nets in the definition of normality.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}72-\allowbreak{}81}
+\unituses{\ref{oa:dominated-normal-functionals-approximate-the-identity-value}, \ref{oa:the-exact-norm-of-a-dominated-positive-functional-difference}, \ref{oa:norm-closure-of-the-specified-predual-and-its-positive-cone}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{theorem}[Positive scalar order normality and the concrete predual]\label{oa:positive-scalar-order-normality-and-the-concrete-predual}
+A bounded positive linear functional \(\omega:M\to\mathbb C\) preserves bounded increasing positive suprema if and only if \(\omega\in M_*^+\), equivalently if and only if it is ultraweakly continuous.
+\end{theorem}
+\begin{proof}
+If \(\omega\in M_*^+\), BK-04 gives \(a_\alpha\to a\) ultraweakly whenever \(0\le a_\alpha\uparrow a\) is bounded. Continuity and positivity give \(\omega(a_\alpha)\uparrow\omega(a)\).
+
+Conversely, suppose \(\omega\) preserves these suprema. Its restriction to \(M_+\) is a finite-valued normal weight. By NW-11,
+
+\begin{equation*}
+\omega(a)=\sup\{\psi(a):\psi\in M_*^+,\ 
+                   \psi(b)\le\omega(b)\text{ for all }b\in M_+\}.
+\tag{NP.2}
+\end{equation*}
+
+If \(\omega(1)=0\), the positive norm formula gives \(\omega=0\). Otherwise, use (NP.2) only at \(a=1\) to choose \(\psi_n\in M_*^+\) with \(\psi_n\le\omega\) and
+
+\[
+0\le\omega(1)-\psi_n(1)<1/n.
+\]
+
+The difference is positive, so CP-07 gives
+
+\begin{equation*}
+\|\omega-\psi_n\|=\omega(1)-\psi_n(1)\longrightarrow0.
+\tag{NP.3}
+\end{equation*}
+
+By norm closure from CP-06, \(\omega\in M_*\), and it is positive by hypothesis. ∎
+
+Neither the family of dominated functionals nor the chosen sequence is asserted to be increasing. A sequence suffices here because it approximates one finite scalar supremum. This does not replace the arbitrary nets in the definition of normality.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}54-\allowbreak{}54}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps\#\allowbreak{}11}, \ref{oa:restriction-of-a-bounded-order-normal-functional-is-a-finite-normal-weight}, \ref{oa:dominated-normal-functionals-approximate-the-identity-value}, \ref{oa:the-scalar-converse-by-exact-positive-difference-norm}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Construction of the preadjoint by composition]\label{oa:construction-of-the-preadjoint-by-composition}
+
+\end{lemma}
+\begin{proof}
+If \(T\) is ultraweakly continuous, \(\psi T\) is an ultraweakly continuous functional on \(M\), hence belongs to \(M_*\) by CP-06. Define \(T_*\psi=\psi T\). This is linear and
+
+\[
+\|T_*\psi\|\le\|T\|\|\psi\|.
+\]
+
+Evaluation proves that \(T_*^*=T\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}107-\allowbreak{}113}
+\unituses{\ref{oa:all-ultraweak-continuous-functionals-come-from-the-concrete-quotient}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}, \ref{oa:canonical-evaluation-identifies-the-dual-of-the-concrete-quotient}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[A preadjoint gives ultraweak continuity on arbitrary nets]\label{oa:a-preadjoint-gives-ultraweak-continuity-on-arbitrary-nets}
+Conversely, if (NP.4) holds and \(x_\alpha\to x\) ultraweakly, then
+
+\[
+\psi(Tx_\alpha)=(T_*\psi)(x_\alpha)
+ \longrightarrow(T_*\psi)(x)=\psi(Tx)
+\]
+
+for every \(\psi\in N_*\). These are exactly the tests for ultraweak convergence in \(N\). There is no norm-bound requirement on this net.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}115-\allowbreak{}122}
+\unituses{\ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Uniqueness and exact norm of the preadjoint]\label{oa:uniqueness-and-exact-norm-of-the-preadjoint}
+Two preadjoints agree on evaluation at every \(x\in M\), so they are equal. Finally, isometric duality for \(N\) gives
+
+\[
+\|Tx\|=\sup_{\psi\in N_*,\,\|\psi\|\le1}|\psi(Tx)|
+ \le\|T_*\|\|x\|.
+\]
+
+This proves \(\|T\|\le\|T_*\|\), completing the norm equality, including zero cases. ∎
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}124-\allowbreak{}131}
+\unituses{\ref{oa:construction-of-the-preadjoint-by-composition}, \ref{oa:canonical-evaluation-identifies-the-dual-of-the-concrete-quotient}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{theorem}[Ultraweak continuity and the unique bounded preadjoint]\label{oa:ultraweak-continuity-and-the-unique-bounded-preadjoint}
+A bounded complex-linear \(T:M\to N\) is ultraweakly continuous if and only if there is a bounded complex-linear map
+
+\[
+T_*:N_*\longrightarrow M_*
+\]
+
+such that
+
+\begin{equation*}
+(T_*\psi)(x)=\psi(Tx)\qquad(\psi\in N_*,\ x\in M).
+\tag{NP.4}
+\end{equation*}
+
+The map is unique, its Banach adjoint is \(T\) under the predual identifications, and
+
+\begin{equation*}
+\|T_*\|=\|T\|.
+\tag{NP.5}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+If \(T\) is ultraweakly continuous, \(\psi T\) is an ultraweakly continuous functional on \(M\), hence belongs to \(M_*\) by CP-06. Define \(T_*\psi=\psi T\). This is linear and
+
+\[
+\|T_*\psi\|\le\|T\|\|\psi\|.
+\]
+
+Evaluation proves that \(T_*^*=T\).
+
+Conversely, if (NP.4) holds and \(x_\alpha\to x\) ultraweakly, then
+
+\[
+\psi(Tx_\alpha)=(T_*\psi)(x_\alpha)
+ \longrightarrow(T_*\psi)(x)=\psi(Tx)
+\]
+
+for every \(\psi\in N_*\). These are exactly the tests for ultraweak convergence in \(N\). There is no norm-bound requirement on this net.
+
+Two preadjoints agree on evaluation at every \(x\in M\), so they are equal. Finally, isometric duality for \(N\) gives
+
+\[
+\|Tx\|=\sup_{\psi\in N_*,\,\|\psi\|\le1}|\psi(Tx)|
+ \le\|T_*\|\|x\|.
+\]
+
+This proves \(\|T\|\le\|T_*\|\), completing the norm equality, including zero cases.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}87-\allowbreak{}104}
+\unituses{\ref{oa:construction-of-the-preadjoint-by-composition}, \ref{oa:a-preadjoint-gives-ultraweak-continuity-on-arbitrary-nets}, \ref{oa:uniqueness-and-exact-norm-of-the-preadjoint}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Order-normal positive maps pull back every predual test]\label{oa:order-normal-positive-maps-pull-back-every-predual-test}
+
+\end{lemma}
+\begin{proof}
+Let \(\psi\in N_*^+\). CP-07 shows that \(\psi\) preserves bounded increasing positive suprema. If \(a_\alpha\uparrow a\), assumption 1 and this scalar fact give
+
+\[
+\psi(Ta)=\sup_\alpha\psi(Ta_\alpha).
+\]
+
+Thus \(\psi T\) is a bounded positive order-normal functional. NP-02 puts it in \(M_*^+\).
+
+Positive predual functionals span \(N_*\) by CP-07. It follows that \(\psi T\in M_*\) for every \(\psi\in N_*\). Every defining ultraweak test on the target therefore pulls back to an ultraweakly continuous test on the source. This proves continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}145-\allowbreak{}153}
+\unituses{\ref{oa:ultraweak-positive-functionals-preserve-bounded-increasing-suprema}, \ref{oa:positive-scalar-order-normality-and-the-concrete-predual}, \ref{oa:four-positive-series-span-every-predual-functional}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Ultraweak continuity and the closed cone give order normality]\label{oa:ultraweak-continuity-and-the-closed-cone-give-order-normality}
+
+\end{lemma}
+\begin{proof}
+Let \(0\le a_\alpha\uparrow a\) be bounded. BK-04 and continuity give
+\(T(a_\alpha)\to T(a)\) ultraweakly. Positivity makes \(T(a)\) an upper bound. If \(y=y^*\in N\) is another upper bound, then
+\(y-T(a_\alpha)\ge0\) for every \(\alpha\).
+The ultraweakly closed positive cone from CP-07 gives
+\(y-T(a)\ge0\). Thus \(T(a)\) is the least upper bound.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}155-\allowbreak{}159}
+\unituses{\ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:the-positive-operator-cone-is-ultraweakly-closed}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Positivity and norm of a positive map preadjoint]\label{oa:positivity-and-norm-of-a-positive-map-preadjoint}
+The equivalence of 2 and 3 and the norm assertion are NP-03. For \(\psi\in N_*^+\), composition \(\psi T\) is positive, proving positivity of \(T_*\). ∎
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}161-\allowbreak{}161}
+\unituses{\ref{oa:ultraweak-continuity-and-the-unique-bounded-preadjoint}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{theorem}[Order normality ultraweak continuity and positive preadjoints]\label{oa:order-normality-ultraweak-continuity-and-positive-preadjoints}
+For a bounded positive complex-linear \(T:M\to N\), the following are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(T\) preserves every bounded increasing positive-net supremum.
+\item
+  \(T\) is ultraweakly continuous.
+\item
+  \(T\) has the bounded preadjoint of NP-03.
+\end{enumerate}
+
+The preadjoint is positive and has the same norm as \(T\). Any of these equivalent properties is called \textbf{normality}.
+\end{theorem}
+\begin{proof}
+Let \(\psi\in N_*^+\). CP-07 shows that \(\psi\) preserves bounded increasing positive suprema. If \(a_\alpha\uparrow a\), assumption 1 and this scalar fact give
+
+\[
+\psi(Ta)=\sup_\alpha\psi(Ta_\alpha).
+\]
+
+Thus \(\psi T\) is a bounded positive order-normal functional. NP-02 puts it in \(M_*^+\).
+
+Positive predual functionals span \(N_*\) by CP-07. It follows that \(\psi T\in M_*\) for every \(\psi\in N_*\). Every defining ultraweak test on the target therefore pulls back to an ultraweakly continuous test on the source. This proves continuity.
+
+\textbf{Proof of 2 ⇒ 1.} Let \(0\le a_\alpha\uparrow a\) be bounded. BK-04 and continuity give
+\(T(a_\alpha)\to T(a)\) ultraweakly. Positivity makes \(T(a)\) an upper bound. If \(y=y^*\in N\) is another upper bound, then
+\(y-T(a_\alpha)\ge0\) for every \(\alpha\).
+The ultraweakly closed positive cone from CP-07 gives
+\(y-T(a)\ge0\). Thus \(T(a)\) is the least upper bound.
+
+The equivalence of 2 and 3 and the norm assertion are NP-03. For \(\psi\in N_*^+\), composition \(\psi T\) is positive, proving positivity of \(T_*\). ∎
+
+This proves \textbf{OA-MOD-DEP-NORMAL-MAPS}, relative to the exact prerequisites in NP-01. The order clause is about arbitrary directed nets, and does not require a unit-preserving map or a faithful normal state.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}137-\allowbreak{}143}
+\unituses{\ref{oa:order-normal-positive-maps-pull-back-every-predual-test}, \ref{oa:ultraweak-continuity-and-the-closed-cone-give-order-normality}, \ref{oa:ultraweak-continuity-and-the-unique-bounded-preadjoint}, \ref{oa:positivity-and-norm-of-a-positive-map-preadjoint}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Composition reverses the preadjoint arrows]\label{oa:composition-reverses-the-preadjoint-arrows}
+If \(T:M\to N\) and \(R:N\to P\) are normal bounded positive maps, their composite is positive and ultraweakly continuous, hence normal. Evaluation gives
+
+\begin{equation*}
+(RT)_*=T_*R_*,
+\qquad
+(\operatorname{id}_M)_*=\operatorname{id}_{M_*}.
+\tag{NP.6}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Indeed, for \(\rho\in P_*\) and \(x\in M\),
+\((T_*R_*\rho)(x)=\rho(R(Tx))\).
+Uniqueness in NP-03 proves the identity. The arrows reverse, and only
+\(\|RT\|\le\|R\|\|T\|\) is automatic.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}167-\allowbreak{}179}
+\unituses{\ref{oa:ultraweak-continuity-and-the-unique-bounded-preadjoint}, \ref{oa:order-normality-ultraweak-continuity-and-positive-preadjoints}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Positive predual maps determine the normal positive adjoint]\label{oa:positive-predual-maps-determine-the-normal-positive-adjoint}
+This is a correspondence between bounded normal positive maps of the algebras and bounded positive maps in the reverse direction on their preduals. No order-completeness structure on the predual itself is being asserted.
+\end{lemma}
+\begin{proof}
+Conversely, a bounded positive linear \(S:N_*\to M_*\), where positivity means preservation of the predual positive cones, determines a unique normal positive map \(T:M\to N\). For \(x\in M\), the functional
+\(\psi\mapsto(S\psi)(x)\) on \(N_*\) has norm at most \(\|S\|\|x\|\). Duality for \(N\) defines \(Tx\) by
+
+\[
+\psi(Tx)=(S\psi)(x).
+\]
+
+This defines a bounded linear map, and NP-03 gives ultraweak continuity, \(T_*=S\), and equality of norms. If \(x\ge0\) and \(\psi\in N_*^+\), the right side is nonnegative. Positivity detection by the predual gives \(Tx\ge0\), so NP-04 makes \(T\) normal.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}181-\allowbreak{}190}
+\unituses{\ref{oa:canonical-evaluation-identifies-the-dual-of-the-concrete-quotient}, \ref{oa:ultraweak-continuity-and-the-unique-bounded-preadjoint}, \ref{oa:positive-vector-series-detect-operators-and-positivity}, \ref{oa:order-normality-ultraweak-continuity-and-positive-preadjoints}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Composition and the reverse predual construction]\label{oa:composition-and-the-reverse-predual-construction}
+If \(T:M\to N\) and \(R:N\to P\) are normal bounded positive maps, their composite is positive and ultraweakly continuous, hence normal. Evaluation gives
+
+\begin{equation*}
+(RT)_*=T_*R_*,
+\qquad
+(\operatorname{id}_M)_*=\operatorname{id}_{M_*}.
+\tag{NP.6}
+\end{equation*}
+
+This is a correspondence between bounded normal positive maps of the algebras and bounded positive maps in the reverse direction on their preduals. No order-completeness structure on the predual itself is being asserted.
+\end{lemma}
+\begin{proof}
+Indeed, for \(\rho\in P_*\) and \(x\in M\),
+\((T_*R_*\rho)(x)=\rho(R(Tx))\).
+Uniqueness in NP-03 proves the identity. The arrows reverse, and only
+\(\|RT\|\le\|R\|\|T\|\) is automatic.
+
+Conversely, a bounded positive linear \(S:N_*\to M_*\), where positivity means preservation of the predual positive cones, determines a unique normal positive map \(T:M\to N\). For \(x\in M\), the functional
+\(\psi\mapsto(S\psi)(x)\) on \(N_*\) has norm at most \(\|S\|\|x\|\). Duality for \(N\) defines \(Tx\) by
+
+\[
+\psi(Tx)=(S\psi)(x).
+\]
+
+This defines a bounded linear map, and NP-03 gives ultraweak continuity, \(T_*=S\), and equality of norms. If \(x\ge0\) and \(\psi\in N_*^+\), the right side is nonnegative. Positivity detection by the predual gives \(Tx\ge0\), so NP-04 makes \(T\) normal.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}167-\allowbreak{}190}
+\unituses{\ref{oa:composition-reverses-the-preadjoint-arrows}, \ref{oa:positive-predual-maps-determine-the-normal-positive-adjoint}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Normality equivalences for a possibly nonunital star map]\label{oa:normality-equivalences-for-a-possibly-nonunital-star-map}
+NP-04 applies: preserving increasing positive suprema, ultraweak continuity and existence of a preadjoint are equivalent for \(\pi\). If these hold, then for every \(\psi\in N_*^+\),
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}204-\allowbreak{}204}
+\unituses{\ref{oa:a-star-homomorphism-has-a-support-corner-and-preserves-positivity}, \ref{oa:contractivity-and-the-exact-nonzero-norm-of-a-star-homomorphism}, \ref{oa:order-normality-ultraweak-continuity-and-positive-preadjoints}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[The exact positive-functional norm after a normal star pullback]\label{oa:the-exact-positive-functional-norm-after-a-normal-star-pullback}
+\[
+\|\pi_*\psi\|=\psi(e)\qquad(\psi\in N_*^+).
+\]
+
+A normal state may therefore pull back to a functional of norm less than one, or zero, when \(e\ne1_N\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}218-\allowbreak{}222}
+\unituses{\ref{oa:positivity-and-norm-of-a-positive-map-preadjoint}, \ref{oa:a-positive-scalar-functional-has-norm-equal-to-its-identity-value}, \ref{oa:a-star-homomorphism-has-a-support-corner-and-preserves-positivity}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Von Neumann algebra isomorphisms transport order topologies and preduals]\label{oa:von-neumann-algebra-isomorphisms-transport-order-topologies-and-preduals}
+This statement assumes both algebras are already von Neumann algebras. It does not prove that the image of a faithful normal representation is weak operator closed. In particular it is not a substitute for the separate normal-representation image theorem. WG-007's order-net proof for a normal weight's GNS representation may now use NP-04 for its final normality step; WG-007 is a consumer of this theorem, not an input to NP-02.
+\end{lemma}
+\begin{proof}
+\textbf{Isomorphisms of already established von Neumann algebras.} If \(\pi\) is a bijective \emph{-homomorphism, both it and its inverse are positive and contractive. They are order isomorphisms on the self-adjoint parts, so they preserve every existing positive supremum: transport any competing upper bound through the inverse. By NP-04 they are ultraweakly continuous, and by (NP.7) they are sigma-strong and sigma-strong} continuous. Their preadjoints are inverse isometries, as follows from (NP.6) and contractivity in both directions. Thus these concrete topologies and preduals agree under such an isomorphism.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}224-\allowbreak{}226}
+\unituses{\ref{oa:a-star-homomorphism-has-a-support-corner-and-preserves-positivity}, \ref{oa:contractivity-and-the-exact-nonzero-norm-of-a-star-homomorphism}, \ref{oa:order-normality-ultraweak-continuity-and-positive-preadjoints}, \ref{oa:the-exact-sigma-strong-seminorm-pullback-for-normal-star-maps}, \ref{oa:composition-reverses-the-preadjoint-arrows}, \ref{oa:ultraweak-continuity-and-the-unique-bounded-preadjoint}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[Normal star maps and their exact topology pullbacks]\label{oa:normal-star-maps-and-their-exact-topology-pullbacks}
+Let \(\pi:M\to N\) be a complex-linear *-homomorphism. It need not preserve the ambient identity. The element \(e=\pi(1_M)\) is a projection and
+\(\pi(x)=e\pi(x)e\).
+
+This statement assumes both algebras are already von Neumann algebras. It does not prove that the image of a faithful normal representation is weak operator closed. In particular it is not a substitute for the separate normal-representation image theorem. WG-007's order-net proof for a normal weight's GNS representation may now use NP-04 for its final normality step; WG-007 is a consumer of this theorem, not an input to NP-02.
+\end{lemma}
+\begin{proof}
+Positive square-root factorization proves that \(\pi\) is positive. Applying it to \(x^*x\le\|x\|^2 1_M\) gives
+
+\[
+0\le\pi(x)^*\pi(x)=\pi(x^*x)\le\|x\|^2e.
+\]
+
+Thus \(\pi\) is contractive. It has norm one if nonzero, since then \(e\) is a nonzero projection; otherwise its norm is zero.
+
+NP-04 applies: preserving increasing positive suprema, ultraweak continuity and existence of a preadjoint are equivalent for \(\pi\). If these hold, then for every \(\psi\in N_*^+\),
+
+\begin{equation*}
+p_\psi(\pi(x))^2
+=\psi(\pi(x)^*\pi(x))
+=(\pi_*\psi)(x^*x)
+=p_{\pi_*\psi}(x)^2.
+\tag{NP.7}
+\end{equation*}
+
+Since \(\pi_*\psi\in M_*^+\), this proves sigma-strong continuity on the entire algebra. Applying the same equality to \(x^*\) proves sigma-strong* continuity. No norm-bound restriction is needed for these two assertions.
+
+In concrete representations, CP-08 consequently gives strong and strong* continuity on norm-bounded sets. It does not replace the preceding assertions by unrestricted strong-operator continuity. Also,
+
+\[
+\|\pi_*\psi\|=\psi(e)\qquad(\psi\in N_*^+).
+\]
+
+A normal state may therefore pull back to a functional of norm less than one, or zero, when \(e\ne1_N\).
+
+\textbf{Isomorphisms of already established von Neumann algebras.} If \(\pi\) is a bijective \emph{-homomorphism, both it and its inverse are positive and contractive. They are order isomorphisms on the self-adjoint parts, so they preserve every existing positive supremum: transport any competing upper bound through the inverse. By NP-04 they are ultraweakly continuous, and by (NP.7) they are sigma-strong and sigma-strong} continuous. Their preadjoints are inverse isometries, as follows from (NP.6) and contractivity in both directions. Thus these concrete topologies and preduals agree under such an isomorphism.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}194-\allowbreak{}226}
+\unituses{\ref{oa:a-star-homomorphism-has-a-support-corner-and-preserves-positivity}, \ref{oa:contractivity-and-the-exact-nonzero-norm-of-a-star-homomorphism}, \ref{oa:normality-equivalences-for-a-possibly-nonunital-star-map}, \ref{oa:the-exact-sigma-strong-seminorm-pullback-for-normal-star-maps}, \ref{oa:strong-continuity-of-normal-star-maps-on-bounded-sets}, \ref{oa:the-exact-positive-functional-norm-after-a-normal-star-pullback}, \ref{oa:von-neumann-algebra-isomorphisms-transport-order-topologies-and-preduals}, \ref{oa:a-proper-corner-realizes-every-state-pullback-norm}}\end{unitnotes}
+\begin{standing}M and N are already established concrete unital von Neumann algebras on arbitrary complex Hilbert spaces. Zero algebras and zero maps are included. The specified quotient preduals and their isometric duality are CP5/30–35. Every order-normal assertion concerns arbitrary nonempty directed bounded increasing positive nets. No separability, sigma-finiteness, faithfulness or identity-\allowbreak{}preservation hypothesis is imposed. The preadjoint acts from N\_* to M\_*. It is the restriction of composition with T to those specified preduals; the construction does not identify the whole bounded dual with the predual. For the scalar order-to-ultraweak direction, the exact remaining dependency is actual NW13 at 438–443 with N/P defined at 63–83. Its implication chain has been read, but its localization and positive domination proofs have not been organized or recursively certified here.\end{standing}
+\begin{lemma}[The supremum of a positive bounded image net exists]\label{oa:the-supremum-of-a-positive-bounded-image-net-exists}
+The domain net is indexed by an arbitrary nonempty directed set. Positivity makes the image increasing, and boundedness makes it norm bounded; BK-04 supplies its supremum.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}25-\allowbreak{}25}
+\unituses{\ref{oa:bounded-monotone-net-strong-supremum}}\end{unitnotes}
+
+\section{Normal weight characterization}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Ultraweak compactness of dual balls and positive order intervals]\label{oa:ultraweak-compactness-of-dual-balls-and-positive-order-intervals}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Predual duality and supports:} \(M=(M_*)^*\) isometrically; \(M_*^+\) separates positive elements and spans \(M_*\); the positive cone and norm balls are ultraweakly closed. Every normal positive functional has a support projection \(p\), satisfies \(\omega(x)=\omega(pxp)\), and is faithful on \(pMp\) after restriction. Corners have their inherited ultraweak topology and predual. Fixed multiplication and the adjoint operation are ultraweakly continuous.
+\item
+  \textbf{The duals of the strong topologies:} the continuous linear duals of the sigma-strong and sigma-strong* topologies are \(M_*\). Thus a convex subset of \(M\) has the same closure for either of these topologies as for the ultraweak topology. The analogous real statement holds on \(M_{\mathrm{sa}}\).
+\item
+  \textbf{Convex separation and compactness:} Hahn--Banach separation for locally convex spaces; weak* compactness of dual norm balls; weak compactness of Hilbert balls; and Krein--Smulian: a convex subset of a dual Banach space is weak* closed if and only if its intersection with every closed norm ball is weak* closed.
+\end{itemize}
+
+The exact written proofs for DUAL are CP06, CP07, CP11 and the bounded support proof in NP3. The topology proofs are CP08--CP10. Only the support part of CP12 is used; its later order-normal converse depends on the theorem proved here. The convex proofs are CV1--CV4, with the full Hahn--Banach and point-separation proofs in NP1--NP2. CV2 proves Hilbert-ball compactness, CV3 proves Krein--Šmulian at arbitrary real or complex Banach-space generality, and CV4 proves the product-topology and ball-test conversions.
+
+For convex subsets of \(M_{\mathrm{sa}}\), no new predual theorem is needed to use Krein--Šmulian. The adjoint is ultraweakly continuous by CP07, so \(M_{\mathrm{sa}}\) is ultraweakly closed in \(M\). A bounded slice closed in its relative topology is therefore closed in \(M\). Apply CV3 in the complex dual \(M=(M_*)^*\), where convexity uses real coefficients. CP10 supplies the equality of convex closures on \(M_{\mathrm{sa}}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}41-\allowbreak{}47}
+\unituses{\ref{oa:canonical-evaluation-identifies-the-dual-of-the-concrete-quotient}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}, \ref{oa:the-positive-operator-cone-is-ultraweakly-closed}, \ref{oa:positive-order-implies-norm-order-and-identifies-contractions}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}bounded-\allowbreak{}topology-\allowbreak{}foundations\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Krein Smulian transported to an algebra and its self-adjoint part]\label{oa:krein-smulian-transported-to-an-algebra-and-its-self-adjoint-part}
+\leavevmode
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Convex separation and compactness:} Hahn--Banach separation for locally convex spaces; weak* compactness of dual norm balls; weak compactness of Hilbert balls; and Krein--Smulian: a convex subset of a dual Banach space is weak* closed if and only if its intersection with every closed norm ball is weak* closed.
+\end{itemize}
+
+The exact written proofs for DUAL are CP06, CP07, CP11 and the bounded support proof in NP3. The topology proofs are CP08--CP10. Only the support part of CP12 is used; its later order-normal converse depends on the theorem proved here. The convex proofs are CV1--CV4, with the full Hahn--Banach and point-separation proofs in NP1--NP2. CV2 proves Hilbert-ball compactness, CV3 proves Krein--Šmulian at arbitrary real or complex Banach-space generality, and CV4 proves the product-topology and ball-test conversions.
+
+For convex subsets of \(M_{\mathrm{sa}}\), no new predual theorem is needed to use Krein--Šmulian. The adjoint is ultraweakly continuous by CP07, so \(M_{\mathrm{sa}}\) is ultraweakly closed in \(M\). A bounded slice closed in its relative topology is therefore closed in \(M\). Apply CV3 in the complex dual \(M=(M_*)^*\), where convexity uses real coefficients. CP10 supplies the equality of convex closures on \(M_{\mathrm{sa}}\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}43-\allowbreak{}47}
+\unituses{\ref{oa:krein-smulian-theorem}, \ref{oa:canonical-evaluation-identifies-the-dual-of-the-concrete-quotient}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[The square-root domain of a hereditary convex set]\label{oa:the-square-root-domain-of-a-hereditary-convex-set}
+Let \(F\subseteq M_+\) be convex and hereditary, meaning
+
+\[
+0\leq b\leq a\in F\quad\Longrightarrow\quad b\in F.
+\]
+
+Assume \(F\cap pMp\) is ultraweakly closed for every \(p\in\mathcal P\).
+
+\textbf{Lemma.} If \(a_\alpha\in F\cap J\) is norm bounded and converges sigma-strongly to \(a\in J\), then \(a\in F\).
+\end{lemma}
+\begin{proof}
+The assertion is empty if \(F=\varnothing\), so assume \(F\neq\varnothing\). Put
+
+\[
+E=\{x\in J:x^*x\in F\}.
+\]
+
+This set is convex: for \(0\leq t\leq1\),
+
+\[
+(tx+(1-t)y)^*(tx+(1-t)y)
+\leq tx^*x+(1-t)y^*y,
+\]
+
+and then convexity and heredity of \(F\) apply. It is also invariant under left multiplication by contractions, since \((vx)^*(vx)\leq x^*x\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}280-\allowbreak{}303}
+\unituses{\ref{oa:the-sigma-finite-corner-union-is-a-two-sided-star-ideal}, \ref{oa:the-scalar-norm-bound-for-an-operator-square}, \ref{oa:congruence-preserves-the-positive-order}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Corner pieces of the square-root domain are ultraweakly closed]\label{oa:corner-pieces-of-the-square-root-domain-are-ultraweakly-closed}
+For \(q\in\mathcal P\), each bounded slice of \(E\cap qMq\) is sigma-strong* closed: it is the inverse image of the closed set \(F\cap qMq\) under \(x\mapsto x^*x\), using bounded multiplication. Convexity and compatible duals make these slices ultraweakly closed; Krein--Smulian gives ultraweak closedness of \(E\cap qMq\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}305-\allowbreak{}305}
+\unituses{\ref{oa:the-square-root-domain-of-a-hereditary-convex-set}, \ref{oa:multiplication-on-bounded-sigma-strong-star-sets}, \ref{oa:sigma-strong-continuous-functionals-factor-through-a-hilbert-test}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}, \ref{oa:corner-compression-transports-the-exact-ultraweak-tests}, \ref{oa:operator-norm-balls-are-ultraweakly-closed}, \ref{oa:convex-closures-for-the-three-predual-operator-topologies}, \ref{oa:krein-smulian-transported-to-an-algebra-and-its-self-adjoint-part}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[A corner metric closes bounded slices of the compressed root domain]\label{oa:a-corner-metric-closes-bounded-slices-of-the-compressed-root-domain}
+Fix \(p\in\mathcal P\). We claim that \(E^*p\), and therefore \(pE\), is ultraweakly closed in \(M\). Consider a sigma-strong limit point \(z\) of a bounded slice of \(E^*p\). It belongs to the same norm ball of \(Mp\). The metric in NW-03 gives a sequence \(z_n\in E^*p\) converging sigma-strongly to \(z\). Choose a countable join \(q\in\mathcal P\) containing both supports of every \(z_n\). Since \(z_n\to z\) ultraweakly, \(z=qzq\) too. Write \(z_n=e_n^*p\) with \(e_n\in E\). Then \(z_n^*=pe_n\in E\), by contraction invariance. Hence \(z_n^*\in E\cap qMq\), whose ultraweak closedness gives \(z^*\in E\). Also \(zp=z\), so \(z=(z^*)^*p\in E^*p\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}307-\allowbreak{}307}
+\unituses{\ref{oa:metric-models-for-strong-topologies-on-sigma-finite-corners}, \ref{oa:sigma-finite-projections-and-faithful-corner-state-maps}, \ref{oa:subprojections-and-countable-joins-of-sigma-finite-projections}, \ref{oa:the-sigma-finite-corner-union-is-a-two-sided-star-ideal}, \ref{oa:the-square-root-domain-of-a-hereditary-convex-set}, \ref{oa:corner-pieces-of-the-square-root-domain-are-ultraweakly-closed}, \ref{oa:sigma-strong-continuous-functionals-factor-through-a-hilbert-test}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}, \ref{oa:operator-norm-balls-are-ultraweakly-closed}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Both compressed root-domain sets are ultraweakly closed]\label{oa:both-compressed-root-domain-sets-are-ultraweakly-closed}
+Thus each bounded slice of the convex set \(E^*p\) is sigma-strongly closed. Compatible duals and Krein--Smulian prove the claim; the adjoint homeomorphism gives it for \(pE\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}309-\allowbreak{}309}
+\unituses{\ref{oa:the-square-root-domain-of-a-hereditary-convex-set}, \ref{oa:a-corner-metric-closes-bounded-slices-of-the-compressed-root-domain}, \ref{oa:convex-closures-for-the-three-predual-operator-topologies}, \ref{oa:krein-smulian-transported-to-an-algebra-and-its-self-adjoint-part}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Bounded hereditary gluing through the support of the positive limit]\label{oa:bounded-hereditary-gluing-through-the-support-of-the-positive-limit}
+Return to the given positive net. Its limit is positive. For \(p=s(a)\in\mathcal P\), bounded square-root continuity gives
+
+\[
+pa_\alpha^{1/2}\longrightarrow pa^{1/2}=a^{1/2}
+\]
+
+sigma-strongly and ultraweakly. Since \(a_\alpha^{1/2}\in E\), the net lies in \(pE\). Closedness gives \(a^{1/2}\in pE\subseteq E\), so \(a\in F\). \(\square\)
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}311-\allowbreak{}317}
+\unituses{\ref{oa:the-sigma-finite-corner-union-is-a-two-sided-star-ideal}, \ref{oa:bounded-continuous-real-calculus-preserves-sigma-strong-limits}, \ref{oa:both-compressed-root-domain-sets-are-ultraweakly-closed}, \ref{oa:the-positive-operator-cone-is-ultraweakly-closed}, \ref{oa:sigma-strong-continuous-functionals-factor-through-a-hilbert-test}, \ref{oa:the-concrete-corner-algebra-and-its-restriction-inverse}, \ref{oa:the-unique-positive-square-root-and-its-commutation-property}, \ref{oa:support-from-continuous-resolvents}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Bounded gluing for hereditary convex sets]\label{oa:bounded-gluing-for-hereditary-convex-sets}
+Let \(F\subseteq M_+\) be convex and hereditary, meaning
+
+\[
+0\leq b\leq a\in F\quad\Longrightarrow\quad b\in F.
+\]
+
+Assume \(F\cap pMp\) is ultraweakly closed for every \(p\in\mathcal P\).
+
+\textbf{Lemma.} If \(a_\alpha\in F\cap J\) is norm bounded and converges sigma-strongly to \(a\in J\), then \(a\in F\).
+\end{lemma}
+\begin{proof}
+The assertion is empty if \(F=\varnothing\), so assume \(F\neq\varnothing\). Put
+
+\[
+E=\{x\in J:x^*x\in F\}.
+\]
+
+This set is convex: for \(0\leq t\leq1\),
+
+\[
+(tx+(1-t)y)^*(tx+(1-t)y)
+\leq tx^*x+(1-t)y^*y,
+\]
+
+and then convexity and heredity of \(F\) apply. It is also invariant under left multiplication by contractions, since \((vx)^*(vx)\leq x^*x\).
+
+For \(q\in\mathcal P\), each bounded slice of \(E\cap qMq\) is sigma-strong* closed: it is the inverse image of the closed set \(F\cap qMq\) under \(x\mapsto x^*x\), using bounded multiplication. Convexity and compatible duals make these slices ultraweakly closed; Krein--Smulian gives ultraweak closedness of \(E\cap qMq\).
+
+Fix \(p\in\mathcal P\). We claim that \(E^*p\), and therefore \(pE\), is ultraweakly closed in \(M\). Consider a sigma-strong limit point \(z\) of a bounded slice of \(E^*p\). It belongs to the same norm ball of \(Mp\). The metric in NW-03 gives a sequence \(z_n\in E^*p\) converging sigma-strongly to \(z\). Choose a countable join \(q\in\mathcal P\) containing both supports of every \(z_n\). Since \(z_n\to z\) ultraweakly, \(z=qzq\) too. Write \(z_n=e_n^*p\) with \(e_n\in E\). Then \(z_n^*=pe_n\in E\), by contraction invariance. Hence \(z_n^*\in E\cap qMq\), whose ultraweak closedness gives \(z^*\in E\). Also \(zp=z\), so \(z=(z^*)^*p\in E^*p\).
+
+Thus each bounded slice of the convex set \(E^*p\) is sigma-strongly closed. Compatible duals and Krein--Smulian prove the claim; the adjoint homeomorphism gives it for \(pE\).
+
+Return to the given positive net. Its limit is positive. For \(p=s(a)\in\mathcal P\), bounded square-root continuity gives
+
+\[
+pa_\alpha^{1/2}\longrightarrow pa^{1/2}=a^{1/2}
+\]
+
+sigma-strongly and ultraweakly. Since \(a_\alpha^{1/2}\in E\), the net lies in \(pE\). Closedness gives \(a^{1/2}\in pE\subseteq E\), so \(a\in F\). \(\square\)
+
+The lemma asserts exactly the bounded convergence needed below. It does not infer a statement about unbounded nets from an argument using bounded square-root continuity.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}280-\allowbreak{}288}
+\unituses{\ref{oa:the-square-root-domain-of-a-hereditary-convex-set}, \ref{oa:corner-pieces-of-the-square-root-domain-are-ultraweakly-closed}, \ref{oa:a-corner-metric-closes-bounded-slices-of-the-compressed-root-domain}, \ref{oa:both-compressed-root-domain-sets-are-ultraweakly-closed}, \ref{oa:bounded-hereditary-gluing-through-the-support-of-the-positive-limit}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Downward convex difference of a hereditary positive set]\label{oa:downward-convex-difference-of-a-hereditary-positive-set}
+
+\end{lemma}
+\begin{proof}
+Work in the real space \(M_{\mathrm{sa}}\), and write \(D=E-M_+\). This is convex and downward closed: \(h\in D\), \(k\leq h\) imply \(k\in D\). Since \(0\in E\), it contains \(-M_+\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}374-\allowbreak{}374}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Resolvent approximation of the downward closure]\label{oa:resolvent-approximation-of-the-downward-closure}
+Let \(G\) consist of the self-adjoint \(h\) such that
+
+\[
+r_t(h)\in D
+\quad\text{for every }t>0\text{ with }1+th\text{ strictly positive}.
+\]
+\end{lemma}
+\begin{proof}
+Scalar functional calculus gives \(r_t(h)\leq h\). Hence \(D\subseteq G\). Also \(r_t(h)\to h\) in norm as \(t\downarrow0\), so
+\(G\subseteq\overline D^{\,\mathrm{uw}}\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}376-\allowbreak{}384}
+\unituses{\ref{oa:downward-convex-difference-of-a-hereditary-positive-set}, \ref{oa:resolvent-order-maps-with-their-exact-domains}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Bounded resolvent slices are sigma strongly closed]\label{oa:bounded-resolvent-slices-are-sigma-strongly-closed}
+We first show that every bounded slice of \(G\) is sigma-strongly closed. Suppose \(h_\alpha\in G\), \(\|h_\alpha\|\leq R\), and \(h_\alpha\to h\) sigma-strongly, where \(R>0\). Fix \(0<t<1/(2R)\). Choose \(e_\alpha\in E\) with \(r_t(h_\alpha)\leq e_\alpha\). The domain bounds allow a second application of \(r_t\), giving
+
+\[
+r_{2t}(h_\alpha)=r_t(r_t(h_\alpha))
+\leq r_t(e_\alpha).
+\]
+
+Here \(0\leq r_t(e_\alpha)\leq e_\alpha\), so these elements belong to \(E\), and they are bounded above by \(t^{-1}1\). Choose an ultraweakly convergent subnet, with limit \(e_t\in E\). Bounded functional-calculus continuity and closedness of the positive cone give
+\(r_{2t}(h)\leq e_t\).
+Thus \(r_{2t}(h)\in D\).
+
+Given any \(\beta>0\) for which \(1+\beta h\) is strictly positive, choose the preceding \(t\) small enough that \(2t<\beta\). The scalar function \(r_s(\lambda)\) decreases with \(s\) throughout its domain, so
+\(r_\beta(h)\leq r_{2t}(h)\in D\).
+Downward closedness gives \(r_\beta(h)\in D\). Thus \(h\in G\). A ball of radius zero is trivial.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}386-\allowbreak{}399}
+\unituses{\ref{oa:resolvent-approximation-of-the-downward-closure}, \ref{oa:resolvent-order-maps-with-their-exact-domains}, \ref{oa:ultraweak-compactness-of-dual-balls-and-positive-order-intervals}, \ref{oa:bounded-continuous-real-calculus-preserves-sigma-strong-limits}, \ref{oa:sigma-strong-continuous-functionals-factor-through-a-hilbert-test}, \ref{oa:the-positive-operator-cone-is-ultraweakly-closed}, \ref{oa:operator-norm-balls-are-ultraweakly-closed}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}, \ref{oa:downward-convex-difference-of-a-hereditary-positive-set}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[A radius enlargement identifies every resolvent slice]\label{oa:a-radius-enlargement-identifies-every-resolvent-slice}
+Next, if \(0\leq r<s\) and \(B\) denotes the self-adjoint unit ball, then
+
+\[
+G\cap rB
+=\overline{D\cap sB}^{\,\sigma\text{-strong}}\cap rB.
+\]
+
+For the forward inclusion, approximate \(h\in G\cap rB\) in norm by \(r_t(h)\in D\); for small \(t\), these approximants belong to \(sB\). Conversely, \(D\cap sB\subseteq G\cap sB\), and the latter is sigma-strongly closed by the preceding paragraph. The right side is convex. Hence each bounded slice of \(G\) is convex, and \(G\) itself is convex.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}401-\allowbreak{}408}
+\unituses{\ref{oa:resolvent-approximation-of-the-downward-closure}, \ref{oa:bounded-resolvent-slices-are-sigma-strongly-closed}, \ref{oa:downward-convex-difference-of-a-hereditary-positive-set}, \ref{oa:resolvent-order-maps-with-their-exact-domains}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[The downward closure has exactly the original positive section]\label{oa:the-downward-closure-has-exactly-the-original-positive-section}
+Compatible duals now make each bounded slice of \(G\) ultraweakly closed. Krein--Smulian makes \(G\) ultraweakly closed. Since
+\(D\subseteq G\subseteq\overline D^{\,\mathrm{uw}}\), this proves
+\(G=\overline D^{\,\mathrm{uw}}\).
+
+If \(a\in G\cap M_+\), then \(r_t(a)\in D\cap M_+\). It is positive and dominated by an element of \(E\), so heredity gives \(r_t(a)\in E\). Their norm limit \(a\) belongs to \(E\). The reverse inclusion is immediate, proving the identity.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}410-\allowbreak{}414}
+\unituses{\ref{oa:bounded-resolvent-slices-are-sigma-strongly-closed}, \ref{oa:a-radius-enlargement-identifies-every-resolvent-slice}, \ref{oa:convex-closures-for-the-three-predual-operator-topologies}, \ref{oa:krein-smulian-transported-to-an-algebra-and-its-self-adjoint-part}, \ref{oa:resolvent-approximation-of-the-downward-closure}, \ref{oa:resolvent-order-maps-with-their-exact-domains}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Positive predual separation with the explicit complexification]\label{oa:positive-predual-separation-with-the-explicit-complexification}
+
+\end{lemma}
+\begin{proof}
+If \(a\geq0\) is outside \(E\), the identity puts it outside the closed convex set \(\overline D^{\,\mathrm{uw}}\). Real Hahn--Banach separation supplies a continuous real linear functional \(f\) with
+
+\[
+f(a)>\sup_{h\in D}f(h)=:c.
+\]
+
+The number \(c\) is finite and nonnegative, since \(0\in D\). Because \(-tb\in D\) for all \(b\geq0\) and \(t\geq0\), boundedness above forces \(f(b)\geq0\). Complexifying \(f\) gives a positive normal linear functional. If \(c>0\), divide by \(c\). If \(c=0\), multiply by a positive scalar making its value at \(a\) exceed one. In either case the resulting \(\omega\) has the asserted properties.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}416-\allowbreak{}422}
+\unituses{\ref{oa:the-downward-closure-has-exactly-the-original-positive-section}, \ref{oa:downward-convex-difference-of-a-hereditary-positive-set}, \ref{oa:real-locally-convex-separation-with-a-common-positive-margin}, \ref{oa:adjoint-and-fixed-multiplication-on-the-concrete-predual-topology}, \ref{oa:all-ultraweak-continuous-functionals-come-from-the-concrete-quotient}}\end{unitnotes}
+\begin{standing}M is a unital von Neumann algebra, with its own identity and a faithful unital concrete realization when vectors are used; the zero algebra is allowed. The weight phi:M\_+ to[0,infinity] has phi(0)=0 and is additive and positively homogeneous, with 0 times infinity=0. Inner products are linear in the first variable. All normality, arbitrary-sum, sublevel-\allowbreak{}closedness and domination assertions have exactly the definitions in recovered28. Faithfulness, semifiniteness, separability and a global faithful normal state are not premises.\end{standing}
+\begin{lemma}[Positive separation through the downward convex closure]\label{oa:positive-separation-through-the-downward-convex-closure}
+If \(E\subseteq M_+\) is a nonempty ultraweakly closed hereditary convex set, then
+
+\[
+\overline{E-M_+}^{\,\mathrm{uw}}\cap M_+=E.
+\]
+
+Consequently, for each \(a\in M_+\setminus E\), there is
+\(\omega\in M_*^+\) such that
+
+\[
+\sup_{e\in E}\omega(e)\leq1<\omega(a).
+\]
+\end{lemma}
+\begin{proof}
+Work in the real space \(M_{\mathrm{sa}}\), and write \(D=E-M_+\). This is convex and downward closed: \(h\in D\), \(k\leq h\) imply \(k\in D\). Since \(0\in E\), it contains \(-M_+\).
+
+Let \(G\) consist of the self-adjoint \(h\) such that
+
+\[
+r_t(h)\in D
+\quad\text{for every }t>0\text{ with }1+th\text{ strictly positive}.
+\]
+
+Scalar functional calculus gives \(r_t(h)\leq h\). Hence \(D\subseteq G\). Also \(r_t(h)\to h\) in norm as \(t\downarrow0\), so
+\(G\subseteq\overline D^{\,\mathrm{uw}}\).
+
+We first show that every bounded slice of \(G\) is sigma-strongly closed. Suppose \(h_\alpha\in G\), \(\|h_\alpha\|\leq R\), and \(h_\alpha\to h\) sigma-strongly, where \(R>0\). Fix \(0<t<1/(2R)\). Choose \(e_\alpha\in E\) with \(r_t(h_\alpha)\leq e_\alpha\). The domain bounds allow a second application of \(r_t\), giving
+
+\[
+r_{2t}(h_\alpha)=r_t(r_t(h_\alpha))
+\leq r_t(e_\alpha).
+\]
+
+Here \(0\leq r_t(e_\alpha)\leq e_\alpha\), so these elements belong to \(E\), and they are bounded above by \(t^{-1}1\). Choose an ultraweakly convergent subnet, with limit \(e_t\in E\). Bounded functional-calculus continuity and closedness of the positive cone give
+\(r_{2t}(h)\leq e_t\).
+Thus \(r_{2t}(h)\in D\).
+
+Given any \(\beta>0\) for which \(1+\beta h\) is strictly positive, choose the preceding \(t\) small enough that \(2t<\beta\). The scalar function \(r_s(\lambda)\) decreases with \(s\) throughout its domain, so
+\(r_\beta(h)\leq r_{2t}(h)\in D\).
+Downward closedness gives \(r_\beta(h)\in D\). Thus \(h\in G\). A ball of radius zero is trivial.
+
+Next, if \(0\leq r<s\) and \(B\) denotes the self-adjoint unit ball, then
+
+\[
+G\cap rB
+=\overline{D\cap sB}^{\,\sigma\text{-strong}}\cap rB.
+\]
+
+For the forward inclusion, approximate \(h\in G\cap rB\) in norm by \(r_t(h)\in D\); for small \(t\), these approximants belong to \(sB\). Conversely, \(D\cap sB\subseteq G\cap sB\), and the latter is sigma-strongly closed by the preceding paragraph. The right side is convex. Hence each bounded slice of \(G\) is convex, and \(G\) itself is convex.
+
+Compatible duals now make each bounded slice of \(G\) ultraweakly closed. Krein--Smulian makes \(G\) ultraweakly closed. Since
+\(D\subseteq G\subseteq\overline D^{\,\mathrm{uw}}\), this proves
+\(G=\overline D^{\,\mathrm{uw}}\).
+
+If \(a\in G\cap M_+\), then \(r_t(a)\in D\cap M_+\). It is positive and dominated by an element of \(E\), so heredity gives \(r_t(a)\in E\). Their norm limit \(a\) belongs to \(E\). The reverse inclusion is immediate, proving the identity.
+
+\textbf{Proof of positive separation.} If \(a\geq0\) is outside \(E\), the identity puts it outside the closed convex set \(\overline D^{\,\mathrm{uw}}\). Real Hahn--Banach separation supplies a continuous real linear functional \(f\) with
+
+\[
+f(a)>\sup_{h\in D}f(h)=:c.
+\]
+
+The number \(c\) is finite and nonnegative, since \(0\in D\). Because \(-tb\in D\) for all \(b\geq0\) and \(t\geq0\), boundedness above forces \(f(b)\geq0\). Complexifying \(f\) gives a positive normal linear functional. If \(c>0\), divide by \(c\). If \(c=0\), multiply by a positive scalar making its value at \(a\) exceed one. In either case the resulting \(\omega\) has the asserted properties. \(\square\)
+
+Subtracting the positive cone before separating is what forces the separating functional to be positive. An arbitrary real functional separating \(a\) from \(E\) need not have that property.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}361-\allowbreak{}372}
+\unituses{\ref{oa:downward-convex-difference-of-a-hereditary-positive-set}, \ref{oa:resolvent-approximation-of-the-downward-closure}, \ref{oa:bounded-resolvent-slices-are-sigma-strongly-closed}, \ref{oa:a-radius-enlargement-identifies-every-resolvent-slice}, \ref{oa:the-downward-closure-has-exactly-the-original-positive-section}, \ref{oa:positive-predual-separation-with-the-explicit-complexification}}\end{unitnotes}
 
 \section{Operator topologies}
 \begin{standing}Hilbert spaces may have arbitrary dimension. Complex inner products are linear in the first variable. Bounded operators have full domain; the real Hilbert cuts explicitly use real scalars. Coefficient tests use two square-summable sequences in arbitrary H. The implication from WOT to ultraweak convergence assumes a uniformly operator-\allowbreak{}norm-\allowbreak{}bounded net.\end{standing}
@@ -244,6 +1347,158 @@ Let \(M\subseteq B(H)\) be a \(\sigma\)-weakly closed subspace, \(M_1=M\cap B(H)
 Restriction of the action to an invariant subset preserves continuity. Since its complement is null, restriction identifies \(L^\infty(\Gamma,m)\) normally with \(L^\infty(\Gamma_0,m_0)\); this identification intertwines each automorphism. Composing it with the compact-model normal isomorphism gives (3.6). Nonsingularity follows from that of the original compact action. Restriction of a finite Radon measure to this Borel subspace is Radon: a Borel set in \(\Gamma_0\) is Borel in \(\Gamma\), and compact subsets approximating it from inside already lie in \(\Gamma_0\). Its total mass is one. Every nonempty relative open set has the form \(U\cap\Gamma_0\) for some nonempty open \(U\subset\Gamma\); it has measure \(m(U)>0\). This proves full support. Finally (3.6) identifies invariant function classes, and hence preserves ergodicity. \(\square\)
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}154-\allowbreak{}154}\end{unitnotes}
+
+\section{Regular absorption carrier ideal}
+\begin{standing}G is a locally compact Hausdorff group with fixed left Haar measure, H=L2(G), and N=lambda(G) double-prime. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{} D=C*(G) is the full completion specified by H62, and W=D** carries the actual UB20–22 product and specified predual D*. A(G) retains its source pair definition and the proved PF146 inverse identification with N\_*. B(G) retains its full-group functional/\allowbreak{}coefficient identification PF94–96. Every comparison below gives the actual map on these original objects. The absorption argument uses the local Lusin Hilbert-valued L2 completion through its exact compact-function core map. No Hilbert separability, group countability, sigma finiteness or unimodularity is imposed. E is a nonzero Hilbert space, as in the absorption multiplicity E=ell2 tensor K with K nonzero.\end{standing}
+\begin{lemma}[The amplified coefficient has its exact countable coordinate normal functional]\label{oa:the-amplified-coefficient-has-its-exact-countable-coordinate-normal-functional}
+Put \(P'=T^*(P\otimes x)\) and \(Q'=T^*(Q\otimes y)\). By (PF.105),
+
+\begin{equation*}
+a(g)b(g)=\langle(\lambda(g)\otimes1)P',Q'\rangle .
+\tag{PF.106}
+\end{equation*}
+
+For clarity, why is the last coefficient in \(A(G)\) at arbitrary Hilbert cardinality? Choose any orthonormal basis of \(\ell^2\otimes K\). The two vectors \(P',Q'\) have coordinate families \((p_j),(q_j)\) in \(L^2(G)\) with at most countably many nonzero coordinates, and
+
+\begin{equation*}
+\Theta(S)=\sum_j\langle Sp_j,q_j\rangle,\qquad S\in M_l,
+\tag{PF.107}
+\end{equation*}
+
+converges absolutely, since \(\sum_j\|p_j\|\|q_j\|
+\le\|P'\|\|Q'\|\). Each finite partial sum is normal, and the tail tends to zero in functional norm; CP-06 makes the predual norm closed. Hence \(\Theta\in(M_l)_*\), its group coefficient is \(ab\), and
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1262-\allowbreak{}1277}
+\unituses{\ref{oa:normal-amplification-has-its-explicit-vector-functional-pullback}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}, \ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:hilbert-tensor-product-construction}, \ref{oa:ell-two-arbitrary-index-completion}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group with fixed left Haar measure, H=L2(G), and N=lambda(G) double-prime. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{} D=C*(G) is the full completion specified by H62, and W=D** carries the actual UB20–22 product and specified predual D*. A(G) retains its source pair definition and the proved PF146 inverse identification with N\_*. B(G) retains its full-group functional/\allowbreak{}coefficient identification PF94–96. Every comparison below gives the actual map on these original objects. The absorption argument uses the local Lusin Hilbert-valued L2 completion through its exact compact-function core map. No Hilbert separability, group countability, sigma finiteness or unimodularity is imposed.\end{standing}
+\begin{lemma}[The regular integrated representation has its exact bidual central carrier]\label{oa:the-regular-integrated-representation-has-its-exact-bidual-central-carrier}
+Extension of a representation by its coefficient functionals through Surjectivity uses a compact ball and the exact density theorem provide its normal extension and exact central carrier:
+
+\begin{equation*}
+\begin{gathered}
+\bar q:W\longrightarrow N,\\
+\ker\bar q=(1-z)W,\\
+V=\bar q|_{zW}:zW\xrightarrow{\;\cong\;}N,\\
+\kappa=V^{-1}.
+\end{gathered}
+\tag{PF.155}
+\end{equation*}
+
+The projection \(z\) is central; \(V\) and \(\kappa\) are normal and isometric. Thus \(\bar q\) maps the unit ball of \(W\) onto the unit ball of \(N\), with contractive lift \(\kappa(y)\). This requires no contractive lift in \(D\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}2062-\allowbreak{}2074}
+\unituses{\ref{oa:the-integrated-regular-c-star-representation-has-exactly-the-regular-bicommutant}, \ref{oa:the-universal-predual-adjoint-is-an-isometry-with-an-explicit-weak-star-inverse}, \ref{oa:explicit-transport-gives-the-bidual-its-c-star-product-and-involution}, \ref{oa:every-nondegenerate-representation-has-its-normal-isometric-central-carrier-model}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group with fixed left Haar measure, H=L2(G), and N=lambda(G) double-prime. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{} D=C*(G) is the full completion specified by H62, and W=D** carries the actual UB20–22 product and specified predual D*. A(G) retains its source pair definition and the proved PF146 inverse identification with N\_*. B(G) retains its full-group functional/\allowbreak{}coefficient identification PF94–96. Every comparison below gives the actual map on these original objects. The absorption argument uses the local Lusin Hilbert-valued L2 completion through its exact compact-function core map. No Hilbert separability, group countability, sigma finiteness or unimodularity is imposed.\end{standing}
+\begin{lemma}[Restriction through the regular representation is an isometric predual embedding]\label{oa:restriction-through-the-regular-representation-is-an-isometric-predual-embedding}
+For \(\rho\in N_*\), the composite \(\rho\bar q\) is normal on \(W\). The canonical predual of \(W\) is \(D^*\), by UB-04--05. Hence \(R\rho=\rho q\in D^*\), and
+
+\begin{equation*}
+\begin{gathered}
+\|R\rho\|_{D^*}=\|\rho\bar q\|_{W_*},\\
+\|\rho\bar q\|_{W_*}=\|\rho\|_{N_*}.
+\end{gathered}
+\tag{PF.156}
+\end{equation*}
+
+The first equality is UB-04's canonical restriction isometry. For the last, contractivity proves one inequality, and evaluation on every \(\kappa(y)\), \(\|y\|\le1\), proves the reverse.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}2076-\allowbreak{}2086}
+\unituses{\ref{oa:the-regular-integrated-representation-has-its-exact-bidual-central-carrier}, \ref{oa:every-bounded-functional-has-a-unique-equal-norm-normal-extension}, \ref{oa:the-universal-predual-adjoint-is-an-isometry-with-an-explicit-weak-star-inverse}, \ref{oa:universal-adjoint-transport-agrees-with-evaluation-of-every-algebra-element}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group with fixed left Haar measure, H=L2(G), and N=lambda(G) double-prime. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{} D=C*(G) is the full completion specified by H62, and W=D** carries the actual UB20–22 product and specified predual D*. A(G) retains its source pair definition and the proved PF146 inverse identification with N\_*. B(G) retains its full-group functional/\allowbreak{}coefficient identification PF94–96. Every comparison below gives the actual map on these original objects. The absorption argument uses the local Lusin Hilbert-valued L2 completion through its exact compact-function core map. No Hilbert separability, group countability, sigma finiteness or unimodularity is imposed.\end{standing}
+\begin{lemma}[The carrier-supported normal functionals are exactly the regular predual image]\label{oa:the-carrier-supported-normal-functionals-are-exactly-the-regular-predual-image}
+There is an exact carrier characterization. For \(\Lambda\in D^*\), let \(\widehat\Lambda\in W_*\) be its canonical normal extension. Then
+
+\begin{equation*}
+\begin{gathered}
+\Lambda\in R(N_*)\quad\Longleftrightarrow\\
+\widehat\Lambda(X)=\widehat\Lambda(zX)\\
+\text{for every }X\in W.
+\end{gathered}
+\tag{PF.158}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The forward direction uses \(\bar q((1-z)X)=0\). Conversely define
+\(\rho(y)=\widehat\Lambda(\kappa(y))\). It is normal, and
+\(\rho(\bar q(X))=\widehat\Lambda(zX)=\widehat\Lambda(X)\), since
+\(\kappa\bar q(X)=zX\). Restriction gives \(R\rho=\Lambda\). No equality of the full and reduced group C*-algebras is assumed.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}2104-\allowbreak{}2118}
+\unituses{\ref{oa:the-regular-integrated-representation-has-its-exact-bidual-central-carrier}, \ref{oa:restriction-through-the-regular-representation-is-an-isometric-predual-embedding}, \ref{oa:every-bounded-functional-has-a-unique-equal-norm-normal-extension}, \ref{oa:the-universal-predual-adjoint-is-an-isometry-with-an-explicit-weak-star-inverse}, \ref{oa:the-inverse-central-restriction-is-the-adjoint-of-the-inverse-preadjoint}}\end{unitnotes}
+
+\section{Regular coproduct fourier algebra}
+\begin{standing}M is a concrete unital von Neumann algebra on a nonzero Hilbert space K. E is a nonzero Hilbert space. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{}\end{standing}
+\begin{lemma}[Normal amplification has its explicit vector-functional pullback]\label{oa:normal-amplification-has-its-explicit-vector-functional-pullback}
+\begin{equation*}
+\Gamma:M_l\to M_l\bar\otimes M_l,\qquad
+ \Gamma(x)=W_G^*(x\otimes1)W_G
+\tag{PF.21}
+\end{equation*}
+
+is a normal injective unital *-homomorphism. The codomain follows because the span of \(\lambda(G)\) is ultraweakly dense and (PF.20) sends each generator into \(M_l\bar\otimes M_l\). On generators, \(\Gamma(\lambda(g))=\lambda(g)\otimes\lambda(g)\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}252-\allowbreak{}257}
+\unituses{\ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}, \ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group with a nonzero left Haar Radon measure. H=L2(G) uses a first-\allowbreak{}variable-\allowbreak{}linear inner product and N=lambda(G) double-prime is the nondegenerate regular von Neumann algebra. Products of Radon spaces and their L2 tensor identification use the actual Haar77 unitary. No sigma finiteness, second countability, separability or unimodularity is imposed. A(G) retains the original scalar pair definition alpha*beta vee. PF146 proves its equality with the normal coefficient image before PF147 transports the norm. Spatial von Neumann tensor products mean the ultraweak closure of the represented algebraic tensor product.\end{standing}
+\begin{lemma}[Normal tensor functionals have a representation-independent product norm bound]\label{oa:normal-tensor-functionals-have-a-representation-independent-product-norm-bound}
+The tensor functional \(\phi\otimes\psi\) is normal on \(M_l\bar\otimes M_l\). Applying it to (PF.21) gives another normal functional \(\chi=(\phi\otimes\psi)\circ\Gamma\), and on each \(g\),
+
+\begin{equation*}
+u_\chi(g)=u_\phi(g)u_\psi(g).
+\tag{PF.25}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}296-\allowbreak{}301}
+\unituses{\ref{oa:telescoping-approximants-give-absolutely-summable-tensor-expansions}, \ref{oa:square-summable-vector-tests-evaluate-projective-tensor-vectors}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}, \ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:all-six-closures-equal-the-bicommutant-in-the-nondegenerate-case}}\end{unitnotes}
+
+\section{Regular standard coefficients}
+\begin{standing}G is a locally compact Hausdorff group with left Haar measure dg. Its continuous modular homomorphism delta obeys integral F(tg)dt=delta(g)\textasciicircum{}(-\allowbreak{}1) integral F(t)dt and integral F(t\textasciicircum{}(-\allowbreak{}1))dt=integral F(t)delta(t)\textasciicircum{}(-\allowbreak{}1)dt.\allowbreak{} No second countability, sigma-compactness or unimodularity is imposed. H=L2(G,dg) has first-\allowbreak{}variable-\allowbreak{}linear inner product. K=C\_c(G) uses the displayed convolution and f sharp(t)=delta(t)\textasciicircum{}(-\allowbreak{}1) conjugate(f(t\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} M\_l=lambda(G) double-prime and M\_r=rho(G) double-prime are concrete nondegenerate von Neumann algebras. The source-defined A(G) is the set of scalar functions alpha*beta vee for alpha,beta in L2(G). The equality with the predual image is proved below through the actual regular Hilbert-algebra and weight GNS unitary. The full multiplication/\allowbreak{}coproduct theorem of originalPF8 is left unpromoted.\end{standing}
+\begin{lemma}[A normal vector series has its positive regular dominating functional]\label{oa:a-normal-vector-series-has-its-positive-regular-dominating-functional}
+For \(\phi\in(M_l)_*\), set \(u_\phi(g)=\phi(\lambda(g))\). The map \(\phi\mapsto u_\phi\) is injective by ultraweak density of the linear span of \(\lambda(G)\). To identify its range, start with a The concrete predual and its intrinsic norm series
+\(\phi(x)=\sum_n\langle x\xi_n,\eta_n\rangle\)
+with both vector sequences square summable. The positive normal functional
+\(\omega(x)=\sum_n\langle x\xi_n,\xi_n\rangle\)
+has a single vector \(\zeta\in H\) by Recovering the representation and the full algebra and Every normal positive functional has a cone vector. Thus
+
+\begin{equation*}
+\sum_n\|x\xi_n\|^2=\|x\zeta\|^2,\qquad
+ |\phi(x)|\le
+ \Bigl(\sum_n\|\eta_n\|^2\Bigr)^{1/2}\|x\zeta\|.
+\tag{PF.22}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}261-\allowbreak{}270}
+\unituses{\ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:every-projective-hilbert-tensor-has-a-balanced-summable-series}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group with left Haar measure dg. Its continuous modular homomorphism delta obeys integral F(tg)dt=delta(g)\textasciicircum{}(-\allowbreak{}1) integral F(t)dt and integral F(t\textasciicircum{}(-\allowbreak{}1))dt=integral F(t)delta(t)\textasciicircum{}(-\allowbreak{}1)dt.\allowbreak{} No second countability, sigma-compactness or unimodularity is imposed. H=L2(G,dg) has first-\allowbreak{}variable-\allowbreak{}linear inner product. K=C\_c(G) uses the displayed convolution and f sharp(t)=delta(t)\textasciicircum{}(-\allowbreak{}1) conjugate(f(t\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} M\_l=lambda(G) double-prime and M\_r=rho(G) double-prime are concrete nondegenerate von Neumann algebras. The source-defined A(G) is the set of scalar functions alpha*beta vee for alpha,beta in L2(G). The equality with the predual image is proved below through the actual regular Hilbert-algebra and weight GNS unitary. The full multiplication/\allowbreak{}coproduct theorem of originalPF8 is left unpromoted.\end{standing}
+\begin{lemma}[Every positive normal regular functional has a vector in the original L2 space]\label{oa:every-positive-normal-regular-functional-has-a-vector-in-the-original-l2-space}
+with both vector sequences square summable. The positive normal functional
+\(\omega(x)=\sum_n\langle x\xi_n,\xi_n\rangle\)
+has a single vector \(\zeta\in H\) by Recovering the representation and the full algebra and Every normal positive functional has a cone vector. Thus
+
+\begin{equation*}
+\sum_n\|x\xi_n\|^2=\|x\zeta\|^2,\qquad
+ |\phi(x)|\le
+ \Bigl(\sum_n\|\eta_n\|^2\Bigr)^{1/2}\|x\zeta\|.
+\tag{PF.22}
+\end{equation*}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}263-\allowbreak{}268}
+\unituses{\ref{oa:the-full-regular-hilbert-algebra-supplies-its-n-s-f-plancherel-weight}, \ref{oa:the-plancherel-gns-hilbert-space-is-unitarily-the-original-regular-space}, \ref{oa:every-normal-positive-functional-has-its-unique-natural-cone-vector}}\end{unitnotes}
+\begin{standing}G is a locally compact Hausdorff group with left Haar measure dg. Its continuous modular homomorphism delta obeys integral F(tg)dt=delta(g)\textasciicircum{}(-\allowbreak{}1) integral F(t)dt and integral F(t\textasciicircum{}(-\allowbreak{}1))dt=integral F(t)delta(t)\textasciicircum{}(-\allowbreak{}1)dt.\allowbreak{} No second countability, sigma-compactness or unimodularity is imposed. H=L2(G,dg) has first-\allowbreak{}variable-\allowbreak{}linear inner product. K=C\_c(G) uses the displayed convolution and f sharp(t)=delta(t)\textasciicircum{}(-\allowbreak{}1) conjugate(f(t\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} M\_l=lambda(G) double-prime and M\_r=rho(G) double-prime are concrete nondegenerate von Neumann algebras. The source-defined A(G) is the set of scalar functions alpha*beta vee for alpha,beta in L2(G). The equality with the predual image is proved below through the actual regular Hilbert-algebra and weight GNS unitary. The full multiplication/\allowbreak{}coproduct theorem of originalPF8 is left unpromoted.\end{standing}
+\begin{lemma}[The domination bound produces a single regular coefficient for every normal functional]\label{oa:the-domination-bound-produces-a-single-regular-coefficient-for-every-normal-functional}
+\begin{equation*}
+\sum_n\|x\xi_n\|^2=\|x\zeta\|^2,\qquad
+ |\phi(x)|\le
+ \Bigl(\sum_n\|\eta_n\|^2\Bigr)^{1/2}\|x\zeta\|.
+\tag{PF.22}
+\end{equation*}
+
+The bounded functional \(x\zeta\mapsto\phi(x)\) extends to \(\overline{M_l\zeta}\). Hilbert-space Riesz supplies \(\theta\in H\) with
+\(\phi(x)=\langle x\zeta,\theta\rangle\).
+Hence every normal functional is one left coefficient, even when \(H\) is nonseparable.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}268-\allowbreak{}276}
+\unituses{\ref{oa:a-normal-vector-series-has-its-positive-regular-dominating-functional}, \ref{oa:every-positive-normal-regular-functional-has-a-vector-in-the-original-l2-space}, \ref{oa:riesz-frechet-hilbert-dual}}\end{unitnotes}
 
 \section{Separable operator preduals}
 \begin{standing}K is a separable complex Hilbert space, including the zero space; inner products are linear in the first variable. The parameter space (Gamma,Sigma) is an arbitrary measurable space; all fields and equalities are pointwise, and no measure or almost-everywhere quotient is used. W(B(K)) denotes the sigma-weakly closed linear subspaces with the Effros sigma-algebra generated by M -> sup\{|psi(x)|:x in M, ||x||<=1\}, psi in B(K)\_*. A von Neumann algebra here is a unital star algebra equal to its bicommutant.\end{standing}
@@ -553,3 +1808,52 @@ When \(H\) is infinite-dimensional, \(B(H)_*\) is a proper subspace of \(B(H)^*\
 \end{remark}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}and-\allowbreak{}trace-\allowbreak{}class-\allowbreak{}operators-\allowbreak{}the-\allowbreak{}predual-\allowbreak{}of-\allowbreak{}b-\allowbreak{}h-\allowbreak{}and-\allowbreak{}the-\allowbreak{}operator-\allowbreak{}topologies.\allowbreak{}md:\allowbreak{}725-\allowbreak{}725}
 \unituses{\ref{oa:trace-predual-normal-functional-series}, \ref{oa:singular-states-are-limits-of-vector-states}, \ref{oa:continuous-duals-of-operator-topologies}}\end{unitnotes}
+
+\section{Universal bidual representations}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero algebras. j\_A:A to A** is evaluation, pi\_u is the faithful nondegenerate universal representation, and M=pi\_u(A) double commutant on its specified Hilbert space. R:M\_* to A* is the already proved onto linear isometry R(rho)=rho composed with pi\_u. A** initially has its Banach dual norm and weak-star topology. A representation pi:A to B(K) is allowed to be degenerate. K0 is closure of span pi(A)K and q its orthogonal projection. Nondegenerate assertions use K0=K; the zero Hilbert space is included. Concrete normal means ultraweakly continuous. All topological convergence uses arbitrary nets, with only explicitly proved uniform bounds.\end{standing}
+\begin{lemma}[The preadjoint of the central restriction is an isometry with closed range]\label{oa:the-preadjoint-of-the-central-restriction-is-an-isometry-with-closed-range}
+For completeness, the inverse is normal by a direct predual argument.
+Write \(C=zA^{**}\), with its inherited concrete corner predual from
+OA-MOD-CP-11, and let \(V=T|_C:C\to N\).
+Ultraweak continuity gives the bounded map
+
+\begin{equation*}
+V_*:N_*\longrightarrow C_*,\qquad V_*\rho=\rho V.
+\tag{UB.19a}
+\end{equation*}
+
+Because \(V\) maps the unit ball onto the unit ball isometrically,
+\(\|V_*\rho\|=\|\rho\|\). Its range is therefore norm closed, since
+\(N_*\) is complete.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}404-\allowbreak{}416}
+\unituses{\ref{oa:the-universal-predual-adjoint-is-an-isometry-with-an-explicit-weak-star-inverse}, \ref{oa:explicit-transport-gives-the-bidual-its-c-star-product-and-involution}, \ref{oa:the-coefficient-preadjoint-constructs-the-normal-bidual-extension}, \ref{oa:bounded-density-proves-surjectivity-on-both-operator-unit-balls}, \ref{oa:the-concrete-corner-algebra-and-its-restriction-inverse}, \ref{oa:corner-compression-transports-the-exact-ultraweak-tests}, \ref{oa:corner-preduals-have-explicit-isometric-quotient-and-range-maps}, \ref{oa:all-ultraweak-continuous-functionals-come-from-the-concrete-quotient}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero algebras. j\_A:A to A** is evaluation, pi\_u is the faithful nondegenerate universal representation, and M=pi\_u(A) double commutant on its specified Hilbert space. R:M\_* to A* is the already proved onto linear isometry R(rho)=rho composed with pi\_u. A** initially has its Banach dual norm and weak-star topology. A representation pi:A to B(K) is allowed to be degenerate. K0 is closure of span pi(A)K and q its orthogonal projection. Nondegenerate assertions use K0=K; the zero Hilbert space is included. Concrete normal means ultraweakly continuous. All topological convergence uses arbitrary nets, with only explicitly proved uniform bounds.\end{standing}
+\begin{lemma}[The central restriction preadjoint is onto by an explicit annihilator argument]\label{oa:the-central-restriction-preadjoint-is-onto-by-an-explicit-annihilator-argument}
+The annihilator of that range in \((C_*)^*=C\) is zero:
+if \(\rho(Vc)=0\) for every \(\rho\in N_*\), predual separation
+gives \(Vc=0\), and injectivity gives \(c=0\).
+If a norm-closed linear subspace of \(C_*\) were proper,
+Hahn--Banach, applied to the quotient or to a point outside that subspace,
+would supply a nonzero bounded linear functional annihilating it.
+Here is the annihilator step explicitly. If \(W\subset C_*\) is a proper norm-closed subspace, choose \(u\notin W\) and set \(d=\operatorname{dist}(u,W)>0\). The functional
+
+\[
+ f(w+\lambda u)=\lambda
+ \quad(w\in W,\ \lambda\in\mathbb C)
+\]
+
+is well-defined and satisfies \(|f(w+\lambda u)|\leq\|w+\lambda u\|/d\): for \(\lambda\ne0\), factor out \(\lambda\) and use the distance to \(W\); the zero case is immediate. NP1 extends this nonzero functional to \(C_*\), contradicting the zero-annihilator assertion. Thus \(V_*\) is onto. Its inverse is an isometry, and the Banach
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}417-\allowbreak{}430}
+\unituses{\ref{oa:the-preadjoint-of-the-central-restriction-is-an-isometry-with-closed-range}, \ref{oa:the-normal-extension-kernel-has-an-exact-complementary-central-corner}, \ref{oa:canonical-evaluation-identifies-the-dual-of-the-concrete-quotient}, \ref{oa:complex-hahn-banach-extension-np1}}\end{unitnotes}
+\begin{standing}A is an arbitrary complex C*-algebra, including nonunital and zero algebras. j\_A:A to A** is evaluation, pi\_u is the faithful nondegenerate universal representation, and M=pi\_u(A) double commutant on its specified Hilbert space. R:M\_* to A* is the already proved onto linear isometry R(rho)=rho composed with pi\_u. A** initially has its Banach dual norm and weak-star topology. A representation pi:A to B(K) is allowed to be degenerate. K0 is closure of span pi(A)K and q its orthogonal projection. Nondegenerate assertions use K0=K; the zero Hilbert space is included. Concrete normal means ultraweakly continuous. All topological convergence uses arbitrary nets, with only explicitly proved uniform bounds.\end{standing}
+\begin{lemma}[The inverse central restriction is the adjoint of the inverse preadjoint]\label{oa:the-inverse-central-restriction-is-the-adjoint-of-the-inverse-preadjoint}
+is well-defined and satisfies \(|f(w+\lambda u)|\leq\|w+\lambda u\|/d\): for \(\lambda\ne0\), factor out \(\lambda\) and use the distance to \(W\); the zero case is immediate. NP1 extends this nonzero functional to \(C_*\), contradicting the zero-annihilator assertion. Thus \(V_*\) is onto. Its inverse is an isometry, and the Banach
+adjoint of \(V_*^{-1}\), under concrete duality, is \(V^{-1}\).
+As an adjoint, that inverse is weak-star continuous. This proves global
+normality without an order-normality criterion, weight theory, or an
+unjustified norm bound on arbitrary convergent nets.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}430-\allowbreak{}434}
+\unituses{\ref{oa:the-preadjoint-of-the-central-restriction-is-an-isometry-with-closed-range}, \ref{oa:the-central-restriction-preadjoint-is-onto-by-an-explicit-annihilator-argument}, \ref{oa:bounded-density-proves-surjectivity-on-both-operator-unit-balls}, \ref{oa:canonical-evaluation-identifies-the-dual-of-the-concrete-quotient}}\end{unitnotes}
