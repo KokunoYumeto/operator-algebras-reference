@@ -27,6 +27,8 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
 [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (3043 pages) is the reference as far as the review
@@ -35,8 +37,9 @@ restatements listed under the unit that is their home. It is the review's checkp
 grows as the review goes on.
 
 **The same units as web pages:** [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/), a page
-per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, and
-search (built by `build_site.py` from the same cut; numbers as in the PDF). Every unit has a permanent tag of four
+per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, its
+check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
+[data](https://kokunoyumeto.github.io/operator-algebras-reference/data/) (every unit, use, restatement, credit and check by tag, as CSV and JSON). Every unit has a permanent tag of four
 characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), with its own address, such as
 [t/00K1/](https://kokunoyumeto.github.io/operator-algebras-reference/t/00K1/). All 6,762 tags with their labels are in
 [`tags/tags`](tags/tags). A tag is never changed or reused; a unit that leaves the reference keeps its tag, listed in
