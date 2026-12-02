@@ -1,0 +1,1971 @@
+% OA OA.6.02: Finite-dimensional approximation and nuclear embeddings. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Finite-dimensional approximation and nuclear embeddings}
+\chaptermark{Finite-dimensional approximation and nuclear}
+\label{oa:OA.6.02}
+
+\section{Trace-preserving matrix models and unitary rounding}
+\begin{standing}M has a faithful normal tracial state τ, τ\_m is the normalized matrix trace, and Hilbert norms are the corresponding trace 2-norms. The finite approximation assertions additionally assume injectivity of M. No factoriality or separability assumption.\end{standing}
+\begin{unit}[{Normal unital completely positive recording and reconstruction maps approximate finite lists in trace norm L² for injective faithfully tracial algebras}\unittag{0D6X}]\label{oa:trace-model-rounding-unit-correction}
+The trace Hilbert space is the completion for this norm, with inner product linear in the second variable. The completion, finite trace duality, matrix positivity and Hilbert adjoints are proved in Densities, pairings and completely positive maps and The finite-tracial-algebra theorem in full generality and their exact earlier inputs.
+
+We use one nontrivial injectivity input: Theorem 5.1, the explicit finite matrix construction, already included in the complete injectivity proof map. For injective \(M\), it constructs normal completely positive contractions \(A_i:M\to M_{m_i}\) and completely positive contractions \(B_i:M_{m_i}\to M\) such that
+
+\begin{equation*}
+P_i=B_iA_i\longrightarrow\operatorname{id}_M
+ \quad\hbox{pointwise ultraweakly}.
+\tag{TRU.2}
+\end{equation*}
+
+Its proof constructs the matrix maps from finite product vectors and controls their marginal by a spectral cutoff. It applies to the specified faithful trace without separability or a factor assumption; it does not use the later AFD conclusion.
+\end{unit}
+\begin{proof}
+Here are the topology and unit corrections needed to use that input. A subunital cp map \(P\) satisfies Schwarz: apply its size-two amplification to
+\(\binom{x^*}{1}(x,1)\), add \(1-P(1)\) to the lower-right corner, and sandwich by \(\binom{1}{-P(x)}\). This gives \(P(x)^*P(x)\le P(x^*x)\). Hence
+
+\begin{equation*}
+\|P_i(x)-x\|_2^2
+ \le \tau(P_i(x^*x))
+       -2\operatorname{Re}\tau(x^*P_i(x))+\tau(x^*x)
+ \longrightarrow0.
+\tag{TRU.3}
+\end{equation*}
+
+Both tests on the right are normal, so (TRU.2) applies.
+
+Put \(a_i=A_i(1)\), \(b_i=B_i(1)\), and fill the unit defects:
+
+\begin{equation*}
+\begin{aligned}
+ A_i^u(x)&=A_i(x)+\tau(x)(1-a_i),\\
+ B_i^u(y)&=B_i(y)+\tau_{m_i}(y)(1-b_i).
+ \end{aligned}
+\tag{TRU.4}
+\end{equation*}
+
+Each correction is cp: a positive scalar functional is completely positive, and its positive matrix of values tensored with a positive operator is positive. The two maps now send the unit to the unit; \(A_i^u\) is normal.
+
+Let \(c_i=1-P_i(1)\). Positivity gives
+
+\[
+ 0\le B_i(1-a_i)\le c_i,\qquad
+ 0\le1-b_i\le c_i,\qquad 0\le c_i\le1.
+\]
+
+If \(0\le d\le c_i\), then
+\(\|d\|_2^2\le\tau(d)\le\tau(c_i)\), since \(d^2\le d\).
+Expanding (TRU.4) and using contractivity of the scalar states and \(A_i^u\) yields
+
+\begin{equation*}
+\|B_i^uA_i^u(x)-P_i(x)\|_2
+ \le2\|x\|\sqrt{\tau(c_i)}\longrightarrow0.
+\tag{TRU.5}
+\end{equation*}
+
+Indeed the difference is
+\(\tau(x)B_i(1-a_i)+\tau_{m_i}(A_i^u(x))(1-b_i)\).
+The limit follows by testing (TRU.2) at the unit. Thus normal ucp recording and ucp reconstruction maps approximate any prescribed finite list in \(2\)-norm. The directed index is a net throughout.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}19-\allowbreak{}29; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}44-\allowbreak{}54; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}73-\allowbreak{}75}
+\unituses{\ref{oa:a-finite-injective-algebra-with-faithful-normal-tracial-state-admits-explicit-semidiscrete-matrix-models}}\end{unitnotes}
+\begin{standing}M has a faithful normal tracial state τ, τ\_m is the normalized matrix trace, and Hilbert norms are the corresponding trace 2-norms. The finite approximation assertions additionally assume injectivity of M. No factoriality or separability assumption.\end{standing}
+\begin{unit}[{The trace-adjoint model TS approximates a unitary within √(2η−η²) whenever one matrix contraction reconstructs it within η<1}\unittag{0D6Y}]\label{oa:trace-model-rounding-adjoint-energy}
+Let \(T:M_q\to M\) be ucp with \(\tau T=\tau_q\). Its ordinary trace adjoint \(S:M\to M_q\) is characterized by
+
+\begin{equation*}
+\tau_q(S(a)^*x)=\tau(a^*T(x)).
+\tag{TRU.12}
+\end{equation*}
+
+WAD-07 constructs this map, proves complete positivity and normality, and proves uniqueness. Here its density is \(I_q\), so \(S(1)=1\). Pairing with \(1\) gives \(\tau_qS=\tau\). Schwarz then makes both maps contractions on their trace Hilbert spaces.
+
+Define \(E=TS\). On \(L^2(M,\tau)\), equation (TRU.12) says \(S=T^*\), hence
+
+\begin{equation*}
+E=TT^*,\qquad 0\le E\le I,\qquad
+ \langle a,Ea\rangle=\|S(a)\|_{2,\tau_q}^2.
+\tag{TRU.13}
+\end{equation*}
+
+The order here is Hilbert-operator order. Separately, \(E\) is a normal ucp, trace-preserving map on \(M\) with finite-dimensional range.
+
+In particular, the additional \(+\eta\) from separately estimating \(S(u)-y\) is unnecessary.
+\end{unit}
+\begin{proof}
+There is a useful exact identity and bound:
+
+\begin{equation*}
+\begin{aligned}
+ \|a-Ea\|_2^2
+ &=\|a\|_2^2-2\|S(a)\|_{2,\tau_q}^2+\|TS(a)\|_2^2\\
+ &\le\|a\|_2^2-\|S(a)\|_{2,\tau_q}^2.
+ \end{aligned}
+\tag{TRU.14}
+\end{equation*}
+
+This follows by expanding the square and using the \(L^2\) contraction property of \(T\).
+
+Suppose \(u\) is unitary, \(y\in M_q\) is a contraction, and
+\(\|T(y)-u\|_2<\eta<1\).
+The complex pairing itself lies near one:
+
+\begin{equation*}
+\left|\tau_q(S(u)^*y)-1\right|
+ =\left|\tau(u^*(T(y)-u))\right|<\eta.
+\tag{TRU.15}
+\end{equation*}
+
+Cauchy--Schwarz and \(\|y\|_{2,\tau_q}\le1\) imply
+\(\|S(u)\|_{2,\tau_q}>1-\eta\). Substitution in (TRU.14) gives
+
+\begin{equation*}
+\|TS(u)-u\|_2<\sqrt{\,2\eta-\eta^2\,}.
+\tag{TRU.16}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}157-\allowbreak{}174; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}189-\allowbreak{}207}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI.1, Lemmas 1.14–1.16, pp.220–223} (2003)}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}state-\allowbreak{}weighted-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}compatibility\#\allowbreak{}7}}\end{unitnotes}
+\begin{unit}[{Depolarizing models can converge uniformly to identity while every fixed-algebra expectation kills all traceless matrices}\unittag{0D6Z}]\label{oa:trace-model-rounding-fixed-algebra-jump}
+An exact two-dimensional example shows the remaining issue. Let
+
+\begin{equation*}
+P(x)=\tau_2(x)I_2,\qquad
+ T_\alpha=\alpha\,\operatorname{id}+(1-\alpha)P,\qquad
+ 0<\alpha<1.
+\tag{TRU.26}
+\end{equation*}
+\end{unit}
+\begin{proof}
+The state map \(P\) is cp by the scalar matrix test used in TRU-01. Thus \(T_\alpha\) is ucp and trace-preserving. It is selfadjoint on \(L^2(M_2,\tau_2)\), since \(P\) is the orthogonal projection onto the scalar matrices. Therefore \(S_\alpha=T_\alpha\) and
+
+\begin{equation*}
+E_\alpha=T_\alpha^2
+ =\alpha^2\operatorname{id}+(1-\alpha^2)P,\qquad
+ E_\alpha^n=P+\alpha^{2n}(\operatorname{id}-P).
+\tag{TRU.27}
+\end{equation*}
+
+Its fixed algebra is \(\mathbb CI_2\), and its conditional-expectation limit is \(F_\alpha=P\).
+
+For \(u=\operatorname{diag}(1,-1)\), one has \(P(u)=0\), \(\|u\|_2=1\), and
+
+\begin{equation*}
+\|E_\alpha(u)-u\|_2=1-\alpha^2,\qquad
+ \|F_\alpha(u)-u\|_2=1.
+\tag{TRU.28}
+\end{equation*}
+
+As \(\alpha\uparrow1\), even
+\(\|E_\alpha-\operatorname{id}\|\le2(1-\alpha^2)\to0\)
+in the norm of bounded maps. Nevertheless every \(F_\alpha\) loses the entire traceless direction. At \(\alpha=1\), the fixed algebra jumps to \(M_2\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}394-\allowbreak{}424}
+\unituses{\ref{oa:trace-model-rounding-fixed-expectation}}\end{unitnotes}
+\begin{example}[{A scalar compression ucp map need not contract the normalized input matrix L² norm}\unittag{0D70}]\label{oa:trace-model-rounding-pullback-state-test}
+For a concrete diagnostic, take \(T:M_2\to M_2\), \(T(x)=x_{11}I_2\), and \(\omega=\tau_2\). For \(y=e_{11}\),
+
+\begin{equation*}
+\|T(y)\|_{2,\tau_2}=1,\qquad
+ \|y\|_{2,\tau_2}=1/\sqrt2,\qquad
+ \|y\|_{2,\varphi}=1.
+\tag{TRU.20}
+\end{equation*}
+
+Thus the input matrix trace would make the contraction step false. The pullback state gives the correct inequality and proves the rounding theorem at its full stated generality.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}256-\allowbreak{}265}
+\unituses{\ref{oa:trace-model-rounding-input-polar}}\end{unitnotes}
+\begin{example}[{The polar unitary maximizing the real trace pairing need not minimize the image distance for a nontracial target state}\unittag{0D71}]\label{oa:trace-model-rounding-pairing-not-nearest}
+On \(M_2\), put
+
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z=\operatorname{diag}(1,-1),\quad
+ u=(X+Z)/\sqrt2,\quad
+ \omega(a)=\tau_2((I+X/2)a).
+\]
+\end{example}
+\begin{proof}
+The density has eigenvalues \(1/2,3/2\), so this is a faithful state. Let \(T(a)=(a+ZaZ)/2\), the ucp map keeping only diagonal entries. The anticommutation of \(X,Z\) proves that \(u\) is unitary. Direct matrix multiplication gives
+
+\[
+ b=\operatorname{diag}\left(\frac3{2\sqrt2},-\frac1{2\sqrt2}\right),
+ \qquad v=Z.
+\]
+
+This polar unitary has \(\ell(v)=1/\sqrt2\). The competing unitary \(w=u\) has \(T(w)=Z/\sqrt2\) and \(\ell(w)=1/2\). Nevertheless
+
+\[
+ \begin{aligned}
+ \|T(v)-u\|_{2,\omega}^2=2-\sqrt2
+ &>\frac12=\|T(w)-u\|_{2,\omega}^2.
+ \end{aligned}
+\]
+
+Thus maximizing the real pairing is exactly the operation proved in (TRU.21); the stronger nearest-image assertion would be false.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}310-\allowbreak{}335}
+\unituses{\ref{oa:trace-model-rounding-dual-polar}}\end{unitnotes}
+\begin{example}[{Two separately admissible finite-model perturbations can exceed a single-stage tolerance after composition}\unittag{0D72}]\label{oa:trace-model-rounding-composite-budget}
+The source first obtains
+\(\|T_2(x_k)-u_k\|_2<2\delta\), then bounds four times that error by \(4\delta\). The preceding estimate only supplies \(8\delta\). Keeping its original two stage budgets gives the valid final bound
+\(2\delta+2\sqrt{2\delta}\).
+Our proof assigns \(\eta/2\) to each stage and uses their combined budget \(\eta\) throughout (TRU.7--11).
+\end{example}
+\begin{proof}
+The issue can be checked with actual ucp maps. On \(M_2\), take \(u=\operatorname{diag}(1,-1)\), \(P(x)=\tau_2(x)I_2\),
+
+\[
+ A=\tfrac{37}{40}\operatorname{id}+\tfrac3{40}P,\qquad
+ B=\operatorname{id},\qquad
+ B'=\tfrac{29}{30}\operatorname{id}+\tfrac1{30}P.
+\]
+
+For \(\delta=1/10\),
+\(\|BA(u)-u\|_2=3/40<\delta\) and
+\(\|B'-B\|\le2/30<\delta\).
+The new density is \(I_2\), already strictly positive and rational, but
+
+\[
+ \|B'A(u)-u\|_2=\frac{127}{1200}>\frac1{10}.
+\]
+
+Thus the two admissible stage errors do not imply that their composite error is below \(\delta\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}436-\allowbreak{}458}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding\#\allowbreak{}2}}\end{unitnotes}
+\begin{standing}M has a faithful normal tracial state τ, τ\_m is the normalized matrix trace, and Hilbert norms are the corresponding trace 2-norms. The finite approximation assertions additionally assume injectivity of M. No factoriality or separability assumption.\end{standing}
+\begin{remark}[{Unitary reconstruction gives a disk bound about one for the trace-adjoint pairing, whereas a lower modulus bound alone permits negative real part}\unittag{0D73}]\label{oa:trace-model-rounding-disk-pairing}
+The complex pairing itself lies near one:
+
+\begin{equation*}
+\left|\tau_q(S(u)^*y)-1\right|
+ =\left|\tau(u^*(T(y)-u))\right|<\eta.
+\tag{TRU.15}
+\end{equation*}
+
+\textbf{The complex pairing, page 222.} The displayed lower bound
+\(|\tau_q(S(u)y^*)|>1-\delta\)
+\end{remark}
+\begin{proof}
+does not by itself imply a lower bound on its real part. For example \(z=-1\) has \(|z|=1\) and \(\operatorname{Re}z=-1\). The preceding approximation actually gives the stronger disk estimate (TRU.15), or its complex conjugate, which supplies the required real part. This repairs the implication without changing the theorem. The Hilbert-operator identity then gives the stronger error estimate (TRU.16).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}191-\allowbreak{}197; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}460-\allowbreak{}462}
+\unituses{\ref{oa:trace-model-rounding-adjoint-energy}}\end{unitnotes}
+
+\section{Balanced couplings and matrix approximation}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
+\begin{lemma}[{Finite four-phase sampling gives squared marginal errors below six over r and all coupling energies below three n delta}\unittag{0D5Q}]\label{oa:finite-four-phase-sampling-gives-squared-marginal-errors-below-six-over-r-and-all-coupling-energies-below}
+For every integer \(r\ge1\), there are \(b_1,\ldots,b_r\in M\) such that
+
+\begin{equation*}
+\begin{aligned}
+ \left\|\sum_j b_j^*b_j-1\right\|_2^2&<6/r,\\
+ \left\|\sum_j b_jb_j^*-1\right\|_2^2&<6/r,\\
+ \sum_j\|b_ju_k-v_kb_j\|_2^2&<3n\delta .
+ \end{aligned}
+\tag{UCF.2}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Choose a finite truncation with
+
+\[
+ S=\sum_{i=1}^p a_i^*a_i\le1,\qquad
+ T=\sum_{i=1}^p a_i a_i^*\le1,\qquad
+ \tau(1-S)=\tau(1-T)<1/r.
+\]
+
+This uses normality of the trace on the positive sums. Choose each phase \(s_i\) independently and uniformly from \(\{1,-1,i,-i\}\), and put \(B=\sum_i s_i a_i\). Expectation here means an average over a finite set. A phase has zero mean in powers \(1,2,-1,-2\). Expansion therefore gives
+
+\begin{equation*}
+\begin{gathered}
+ \mathbb E(B^*B)=S,\qquad \mathbb E(BB^*)=T,\\
+ \mathbb E\|Bu_k-v_kB\|_2^2
+   =\sum_{i=1}^p\|a_iu_k-v_ka_i\|_2^2<\delta.
+ \end{gathered}
+\tag{UCF.3}
+\end{equation*}
+
+In the fourth moment the two multisets of conjugated and unconjugated indices must agree. There are two pairings, with the all-equal term counted twice. Keeping the operator order gives
+
+\begin{equation*}
+\mathbb E((B^*B)^2)
+ =S^2+\sum_i a_i^*T a_i-\sum_i(a_i^*a_i)^2 .
+\tag{UCF.4}
+\end{equation*}
+
+Consequently the centered trace variance satisfies
+
+\begin{equation*}
+\mathbb E\|B^*B-S\|_2^2
+ =\tau\!\left(\sum_i a_i^*T a_i-\sum_i(a_i^*a_i)^2\right)
+ \le\tau(S)\le1.
+\tag{UCF.5}
+\end{equation*}
+
+The same calculation with adjoints gives variance at most one around \(T\).
+
+Take \(r\) independent copies \(B_j\), and set \(S_r=r^{-1}\sum_j B_j^*B_j\). Cross terms of distinct centered copies have expectation zero, by independence and finite expansion, even though the operators need not commute. The cross term with \(S-1\) also has mean zero. Thus
+
+\begin{equation*}
+\mathbb E\|S_r-1\|_2^2
+ =r^{-1}\mathbb E\|B^*B-S\|_2^2+\|S-1\|_2^2
+ <2/r ,
+\tag{UCF.6}
+\end{equation*}
+
+because \((1-S)^2\le1-S\). The reversed sum has the same bound.
+
+For a nonnegative function \(X\) on a finite probability space,
+\(\Pr(X\ge t)\le\mathbb E X/t\): average the pointwise inequality
+\(t\,1_{\{X\ge t\}}\le X\).
+Hence the two failures at level \(6/r\) each have probability below \(1/3\), and each averaged energy failure at level \(3n\delta\) has probability below \(1/(3n)\). The probability of their union is at most the sum, strictly below one. Choose a sample outside it and put \(b_j=B_j/\sqrt r\). This proves every inequality in (UCF.2). \(\square\)
+
+Retaining the centered variance improves the source's constant \(9\) to \(6\). Four phases suffice; no Haar measure construction is needed.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}24-\allowbreak{}33}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}
+\unituses{\ref{oa:the-centered-fourth-root-phase-variance-of-the-sampled-positive-marginal-is-at-most-one}, \ref{oa:kraus-coupling-balanced-unitary-coupling-energy-is-reconstruction-error-squared-plus-the-traced-schwar}}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
+\begin{lemma}[{Singular-value clipping bounds each sample by square root r with squared marginal errors below twelve over r and no energy loss}\unittag{0D5R}]\label{oa:singular-value-clipping-bounds-each-sample-by-square-root-r-with-squared-marginal-errors-below-twelve-over-r}
+There are \(c_1,\ldots,c_r\) such that
+
+\begin{equation*}
+\begin{gathered}
+ \|c_j\|\le\sqrt r,\\
+ \left\|\sum_jc_j^*c_j-1\right\|_2^2<12/r,\qquad
+ \left\|\sum_jc_jc_j^*-1\right\|_2^2<12/r,\\
+ \sum_j\|c_ju_k-v_kc_j\|_2^2<3n\delta .
+ \end{gathered}
+\tag{UCF.8}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For \(r=1\), take \(c_1=0\). For \(r\ge2\), choose (UCF.2), write \(b_j=w_j|b_j|\), and set
+
+\begin{equation*}
+c_j=w_j\min(|b_j|,\sqrt r).
+\tag{UCF.9}
+\end{equation*}
+
+Thus \(c_j^*c_j=h(b_j^*b_j)\) and \(c_jc_j^*=h(b_jb_j^*)\), where \(h(t)=\min(t,r)\).
+
+Here are the order details controlling the loss. For \(t\ge0\),
+
+\begin{equation*}
+0\le t-h(t)\le (t-1)_+^2/(2r).
+\tag{UCF.10}
+\end{equation*}
+
+When \(t>r\), subtracting \(2r(t-r)\) from \((t-1)^2\) gives
+\((t-r-1)^2+r(r-2)\ge0\); otherwise the left side is zero.
+For positive \(X\le Y\), the scalar trace values satisfy
+
+\begin{equation*}
+\tau((X-1)_+^2)\le\tau((Y-1)_+^2).
+\tag{UCF.11}
+\end{equation*}
+
+Indeed
+
+\[
+ \tau((X-1)_+^2)
+ =\sup_{z\in M_+}\{2\tau((X-1)z)-\tau(z^2)\}.
+\]
+
+The expression is bounded above by completing the square with \((X-1)_+\), and equality holds for \(z=(X-1)_+\). The trace of the product of two positive elements is nonnegative, since it is the trace of a positive square-root sandwich. This proves monotonicity of the displayed supremum. No operator monotonicity of the squared positive-part function is asserted.
+
+Put \(A=\sum_jb_j^*b_j\), \(C=\sum_jc_j^*c_j\). Then \(0\le C\le A\), and (UCF.10)--(UCF.11) give
+
+\[
+ \tau(A-C)\le\tfrac12\|A-1\|_2^2.
+\]
+
+Also \(\tau(A^2)-\tau(C^2)=\tau((A-C)(A+C))\ge0\).
+It follows that
+
+\begin{equation*}
+\|C-1\|_2^2
+ \le\|A-1\|_2^2+2\tau(A-C)
+ \le2\|A-1\|_2^2<12/r.
+\tag{UCF.12}
+\end{equation*}
+
+Replacing every \(b_j\) by its adjoint proves the reversed bound.
+
+For the energy, use the normalized product trace on \(M_2(M)\), and set
+
+\[
+ H_j=\begin{pmatrix}0&b_j^*\\b_j&0\end{pmatrix},\quad
+ s_k=\begin{pmatrix}u_k&0\\0&v_k\end{pmatrix},\quad
+ f(t)=\max(-\sqrt r,\min(t,\sqrt r)).
+\]
+
+Functional calculus gives \(f(H_j)=\left(\begin{smallmatrix}0&c_j^*\\c_j&0\end{smallmatrix}\right)\).
+The two off-diagonal entries and the factor \(1/2\) in the trace give exactly
+
+\[
+ \|H_j-s_kH_js_k^*\|_{2,M_2(M)}^2
+   =\|b_ju_k-v_kb_j\|_2^2.
+\]
+
+The same equality holds with \(f(H_j)\) and \(c_j\). Apply (UCF.7) and
+\(f(s_kH_js_k^*)=s_kf(H_j)s_k^*\); each clipped energy is no larger than its original value. Summing proves (UCF.8).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}114-\allowbreak{}125}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}
+\unituses{\ref{oa:finite-four-phase-sampling-gives-squared-marginal-errors-below-six-over-r-and-all-coupling-energies-below}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation\#\allowbreak{}N2}, \ref{oa:the-squared-positive-part-trace-loss-is-order-monotone-by-a-positive-trace-variational-formula}}\end{unitnotes}
+\begin{standing}For the ultraproduct allow faithfully normally tracial Mₘ to vary. Fix a free ultrafilter ω on the integers; ℓ∞ is taken with the operator norm and the quotient ideal consists of bounded trace-2-null families.\end{standing}
+\begin{unit}[{Boundedly balanced exact intertwiners in the ultraproduct equate both coordinate corners and give an exact unitary conjugacy}\unittag{0D5S}]\label{oa:boundedly-balanced-exact-intertwiners-in-the-ultraproduct-equate-both-coordinate-corners-and-give-an-exact}
+Let \(U_k,V_k\in\mathcal U(Q)\), and in \(N=M_2(Q)\) use
+\(\sigma=\tau_2\otimes\tau_\omega\), where \(\tau_2(I_2)=1\).
+Put
+
+\begin{equation*}
+s_k=\begin{pmatrix}U_k&0\\0&V_k\end{pmatrix},\qquad
+ P=N\cap\{s_1,\ldots,s_n\}'.
+\tag{UCF.16}
+\end{equation*}
+
+Commuting with a unitary also implies commuting with its inverse. Thus \(P\) is a strongly closed unital *-algebra; \(\sigma|_P\) is faithful, normal and tracial. Let \(e=E_{11}\), \(f=E_{22}\), which belong to \(P\).
+
+Suppose for every \(r\ge1\) there are \(C_1,\ldots,C_r\in Q\) with
+
+\begin{equation*}
+\begin{gathered}
+ C_jU_k=V_kC_j,\\
+ \left\|\sum_j C_j^*C_j-1\right\|_2^2\le12/r,\quad
+ \left\|\sum_j C_jC_j^*-1\right\|_2^2\le12/r.
+ \end{gathered}
+\tag{UCF.17}
+\end{equation*}
+\end{unit}
+\begin{proof}
+Define \(D_j=\left(\begin{smallmatrix}0&0\\C_j&0\end{smallmatrix}\right)\in P\).
+The normalization of the matrix trace gives
+
+\begin{equation*}
+\left\|\sum_jD_j^*D_j-e\right\|_{2,\sigma}^2\le6/r,\qquad
+ \left\|\sum_jD_jD_j^*-f\right\|_{2,\sigma}^2\le6/r .
+\tag{UCF.18}
+\end{equation*}
+
+For a central projection \(z\in P\), traciality and \(zD_j=D_jz\) equate the pairings of the two middle sums. Cauchy--Schwarz, with square roots of (UCF.18), yields
+
+\begin{equation*}
+|\sigma(ze)-\sigma(zf)|
+ \le2\sqrt{6/r}\,\|z\|_{2,\sigma}.
+\tag{UCF.19}
+\end{equation*}
+
+Letting \(r\to\infty\) proves equality for every such \(z\). UCF-03 gives a partial isometry \(W_0\in P\) from \(e\) onto \(f\).
+Its support equations force
+
+\begin{equation*}
+W_0=\begin{pmatrix}0&0\\W&0\end{pmatrix},\qquad
+ W^*W=WW^*=1,\qquad WU_k=V_kW.
+\tag{UCF.20}
+\end{equation*}
+
+This is the exact unitary obtained from the family of intertwiners. The comparison takes place inside \(P\), whose center may be nontrivial even when \(Q\) is a factor.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}291-\allowbreak{}313; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}331-\allowbreak{}340}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}
+\unituses{\ref{oa:finite-projections-in-a-faithfully-tracial-algebra-are-equivalent-precisely-when-all-their-central-trace}}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ. For the ultraproduct allow faithfully normally tracial Mₘ to vary. Fix a free ultrafilter ω on the integers; ℓ∞ is taken with the operator norm and the quotient ideal consists of bounded trace-2-null families.\end{standing}
+\begin{theorem}[{The coupling-to-unitary approximation modulus is uniform over all von Neumann algebras with faithful normal tracial states}\unittag{0D5T}]\label{oa:the-coupling-to-unitary-approximation-modulus-is-uniform-over-all-von-neumann-algebras-with-faithful-normal}
+For every \(n\ge1\) and \(\varepsilon>0\), there is
+\(\delta=\delta(n,\varepsilon)>0\), independent of the algebra and its trace, with this property: whenever \(M\) has a faithful normal tracial state and two \(n\)-tuples satisfy (UCF.1), some \(w\in\mathcal U(M)\) satisfies
+
+\begin{equation*}
+\max_k\|wu_k-v_kw\|_2<\varepsilon .
+\tag{UCF.21}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+If no uniform \(\delta\) exists, for each \(m\) choose an algebra
+\((M_m,\tau_m)\) and \(1/m\)-related tuples such that every unitary \(w\in M_m\) has at least one error in (UCF.21) at least \(\varepsilon\). Form \(Q\) as in UCF-04 and let \(U_k=[u_k(m)]\), \(V_k=[v_k(m)]\).
+
+Fix \(r\). For every \(m\), UCF-02 gives \(c_1(m),\ldots,c_r(m)\), each of norm at most \(\sqrt r\). Hence these define bounded classes \(C_j\in Q\). Their individual intertwining energies are bounded by the total \(3n/m\), so \(C_jU_k=V_kC_j\). Both marginal squared errors have ultralimits at most \(12/r\). All of (UCF.17) follows.
+
+UCF-05 supplies a unitary \(W\in Q\) intertwining every pair \(U_k,V_k\). Lift it to unitaries \(w_m\) by UCF-04. For each \(k\),
+
+\[
+ \lim_\omega\|w_mu_k(m)-v_k(m)w_m\|_2=0.
+\]
+
+The intersection of the finitely many sets where these errors are below \(\varepsilon\) belongs to \(\omega\), and is therefore nonempty. Any index in it contradicts the choice of \(M_m,u_k(m),v_k(m)\). \(\square\)
+
+The proof establishes existence of a uniform modulus, not a numerical formula for it. The truncation size \(r\) is fixed while the ultralimit in \(m\) is taken; only afterwards do the central tests let \(r\to\infty\). Letting \(r\) grow with \(m\) would lose the uniform operator bound needed to define the classes.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}344-\allowbreak{}350}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}
+\unituses{\ref{oa:singular-value-clipping-bounds-each-sample-by-square-root-r-with-squared-marginal-errors-below-twelve-over-r}, \ref{oa:the-varying-algebra-tracial-ultraproduct-is-finite-von-neumann-with-faithful-normal-ultratrace-and}, \ref{oa:boundedly-balanced-exact-intertwiners-in-the-ultraproduct-equate-both-coordinate-corners-and-give-an-exact}}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ. For the application M is an injective II₁ factor with normalized trace. Local approximation concerns arbitrary finite subsets with no separable-predual assumption.\end{standing}
+\begin{unit}[{Every injective II₁ factor admits local simultaneous trace two-norm and sigma-strong-star approximation by elements of one matrix subfactor}\unittag{0D5U}]\label{oa:every-injective-ii-factor-admits-local-simultaneous-trace-two-norm-and-sigma-strong-star-approximation-by}
+Let \(M\) be an injective \(\mathrm{II}_1\) factor with normalized trace \(\tau\).
+For every finite set of its unitaries and every \(\delta>0\),
+From finite models to balanced unitary couplings constructs a unital matrix subfactor \(D\subset M\), unitaries \(v_k\in D\), and a balanced coupling of arbitrarily small energy to the given \(u_k\).
+Choose the threshold from UCF-06. The resulting unitary gives
+
+\begin{equation*}
+\|u_k-w^*v_kw\|_2<\varepsilon,\qquad
+ w^*v_kw\in w^*Dw.
+\tag{UCF.23}
+\end{equation*}
+
+For a finite set of elements, collect all these unitary summands. If \(L\) is the maximum coefficient sum, use a unitary error smaller than \(\varepsilon/(L+1)\). Replace each summand using (UCF.23). The resulting \(y_x\) lie in a common matrix algebra, have
+
+\begin{equation*}
+\|x-y_x\|_2<\varepsilon,\qquad \|y_x\|\le2\|x\|.
+\tag{UCF.24}
+\end{equation*}
+
+The operator bounds remain fixed as the error shrinks.
+
+Finally, the faithful-state metric criterion, Lemma 1.3 says that bounded trace-\(2\)-norm convergence is \(\sigma\)-strong* convergence: the trace gives the same \(2\)-norm to \(x\) and \(x^*\). Explicitly, that proof approximates each of finitely many test vectors by commutant translates of the trace vector and controls the remaining coefficient-series tail uniformly by the operator bound. Consequently (UCF.24) meets every prescribed \(\sigma\)-strong* neighborhood on the finite set.
+
+This proves local approximate finite dimensionality for every injective \(\mathrm{II}_1\) factor. A generating increasing sequence and its identification with the separable hyperfinite factor require their separate exact-containment and countability arguments; neither is part of the local conclusion just proved.
+\end{unit}
+\begin{proof}
+Thus the approximants lie in one actual matrix subalgebra.
+
+For arbitrary \(x\in M\), write \(x=a+ib\), with \(a,b\) selfadjoint and
+\(\|a\|,\|b\|\le\|x\|\). If \(a\ne0\), put \(h=a/\|a\|\). Functional calculus gives the unitary
+\(v=h+i(1-h^2)^{1/2}\), since its commuting real and imaginary parts have squares summing to one. Then \(a=\|a\|(v+v^*)/2\). Do the same for \(b\), omitting zero summands.
+Hence \(x\) is a combination of at most four unitaries with coefficient absolute sum at most \(2\|x\|\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}383-\allowbreak{}392; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}401-\allowbreak{}412}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}
+\unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}balanced-\allowbreak{}kraus-\allowbreak{}completion-\allowbreak{}and-\allowbreak{}coupling-\allowbreak{}energy\#\allowbreak{}6}, \ref{oa:the-coupling-to-unitary-approximation-modulus-is-uniform-over-all-von-neumann-algebras-with-faithful-normal}, \ref{oa:four-unitary-decomposition-approximates-arbitrary-finite-tuples-with-a-fixed-norm-bound-twice-each-input-norm}}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
+\begin{lemma}[{The centered fourth-root phase variance of the sampled positive marginal is at most one}\unittag{0D5V}]\label{oa:the-centered-fourth-root-phase-variance-of-the-sampled-positive-marginal-is-at-most-one}
+This uses normality of the trace on the positive sums. Choose each phase \(s_i\) independently and uniformly from \(\{1,-1,i,-i\}\), and put \(B=\sum_i s_i a_i\). Expectation here means an average over a finite set. A phase has zero mean in powers \(1,2,-1,-2\). Expansion therefore gives
+
+\begin{equation*}
+\begin{gathered}
+ \mathbb E(B^*B)=S,\qquad \mathbb E(BB^*)=T,\\
+ \mathbb E\|Bu_k-v_kB\|_2^2
+   =\sum_{i=1}^p\|a_iu_k-v_ka_i\|_2^2<\delta.
+ \end{gathered}
+\tag{UCF.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+In the fourth moment the two multisets of conjugated and unconjugated indices must agree. There are two pairings, with the all-equal term counted twice. Keeping the operator order gives
+
+\begin{equation*}
+\mathbb E((B^*B)^2)
+ =S^2+\sum_i a_i^*T a_i-\sum_i(a_i^*a_i)^2 .
+\tag{UCF.4}
+\end{equation*}
+
+Consequently the centered trace variance satisfies
+
+\begin{equation*}
+\mathbb E\|B^*B-S\|_2^2
+ =\tau\!\left(\sum_i a_i^*T a_i-\sum_i(a_i^*a_i)^2\right)
+ \le\tau(S)\le1.
+\tag{UCF.5}
+\end{equation*}
+
+The same calculation with adjoints gives variance at most one around \(T\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}44-\allowbreak{}72}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
+\begin{lemma}[{The squared positive-part trace loss is order-monotone by a positive trace-variational formula}\unittag{0D5W}]\label{oa:the-squared-positive-part-trace-loss-is-order-monotone-by-a-positive-trace-variational-formula}
+For positive \(X\le Y\), the scalar trace values satisfy
+
+\begin{equation*}
+\tau((X-1)_+^2)\le\tau((Y-1)_+^2).
+\tag{UCF.11}
+\end{equation*}
+
+Indeed
+
+\[
+ \tau((X-1)_+^2)
+ =\sup_{z\in M_+}\{2\tau((X-1)z)-\tau(z^2)\}.
+\]
+
+The expression is bounded above by completing the square with \((X-1)_+\), and equality holds for \(z=(X-1)_+\). The trace of the product of two positive elements is nonnegative, since it is the trace of a positive square-root sandwich. This proves monotonicity of the displayed supremum. No operator monotonicity of the squared positive-part function is asserted.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}145-\allowbreak{}159}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
+\begin{corollary}[{The balanced coupling distance and the unitary conjugacy distance define uniformly equivalent notions of convergence}\unittag{0D5X}]\label{oa:the-balanced-coupling-distance-and-the-unitary-conjugacy-distance-define-uniformly-equivalent-notions-of}
+There is a useful interpretation of the coupling pseudometric from BKC-06. Write
+
+\begin{equation*}
+\begin{aligned}
+ d(u,v)&=\inf_a\max_k E_a(u_k,v_k)^{1/2},\\
+ D(u,v)&=\inf_{w\in\mathcal U(M)}\max_k\|wu_k-v_kw\|_2.
+ \end{aligned}
+\tag{UCF.22}
+\end{equation*}
+\end{corollary}
+\begin{proof}
+A single unitary \(a_1=w\) is balanced, so \(d\le D\). Conversely, given \(\varepsilon\), if \(d<\sqrt{\delta(n,\varepsilon)}\), choose a family whose energies are all below that \(\delta\), and apply (UCF.21). Thus \(D<\varepsilon\).
+The two distances define the same notion of convergence and the same zero-distance relation, uniformly over these algebras. This does not assert exact conjugacy when the infimum is zero.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}368-\allowbreak{}379}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}
+\unituses{\ref{oa:the-coupling-to-unitary-approximation-modulus-is-uniform-over-all-von-neumann-algebras-with-faithful-normal}, \ref{oa:kraus-coupling-balanced-unitary-coupling-energy-is-reconstruction-error-squared-plus-the-traced-schwar}}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
+\begin{lemma}[{Four-unitary decomposition approximates arbitrary finite tuples with a fixed norm bound twice each input norm}\unittag{0D5Y}]\label{oa:four-unitary-decomposition-approximates-arbitrary-finite-tuples-with-a-fixed-norm-bound-twice-each-input-norm}
+For arbitrary \(x\in M\), write \(x=a+ib\), with \(a,b\) selfadjoint and
+\end{lemma}
+\begin{proof}
+\(\|a\|,\|b\|\le\|x\|\). If \(a\ne0\), put \(h=a/\|a\|\). Functional calculus gives the unitary
+\(v=h+i(1-h^2)^{1/2}\), since its commuting real and imaginary parts have squares summing to one. Then \(a=\|a\|(v+v^*)/2\). Do the same for \(b\), omitting zero summands.
+Hence \(x\) is a combination of at most four unitaries with coefficient absolute sum at most \(2\|x\|\).
+
+For a finite set of elements, collect all these unitary summands. If \(L\) is the maximum coefficient sum, use a unitary error smaller than \(\varepsilon/(L+1)\). Replace each summand using (UCF.23). The resulting \(y_x\) lie in a common matrix algebra, have
+
+\begin{equation*}
+\|x-y_x\|_2<\varepsilon,\qquad \|y_x\|\le2\|x\|.
+\tag{UCF.24}
+\end{equation*}
+
+The operator bounds remain fixed as the error shrinks.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}395-\allowbreak{}409}
+\unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
+\begin{example}[{Real signs change the fourth moment already for two equal scalar coupling terms}\unittag{0D5Z}]\label{oa:real-signs-change-the-fourth-moment-already-for-two-equal-scalar-coupling-terms}
+For a finite check of the phase calculation, take \(a_1=e_{11}\), \(a_2=e_{22}\) in \(M_2\). Then \(B=\operatorname{diag}(s_1,s_2)\), so \(B^*B=I\) for every choice of the four phases. The variance in (UCF.5) is exactly zero; (UCF.4) gives \(I+I-I=I\). Replacing the four phases by real signs is not justified by that calculation: for scalars \(a_1=a_2=1/\sqrt2\), the fourth moment is \(2\) with independent real signs and \(3/2\) with the four phases. The additional real-sign pairing changes the formula.
+
+Clipping's scalar estimate is sharp at \(r=2,t=3\): both sides of (UCF.10) equal one. Its Hilbert-space estimate concerns trace \(2\)-norm; no operator-norm Lipschitz theorem for arbitrary scalar Lipschitz functions has been used.
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}420-\allowbreak{}422}
+\unituses{\ref{oa:the-centered-fourth-root-phase-variance-of-the-sampled-positive-marginal-is-at-most-one}}\end{unitnotes}
+
+\section{Unital finite matrix approximations}
+\begin{standing}For unital correction, Sᵢ:M→Mₘ is normal unital completely positive and Tᵢ:Mₘ→M is completely positive contractive. The composites Φᵢ=TᵢSᵢ converge point-ultraweakly to the identity on the full directed net.\end{standing}
+\begin{proposition}[{Adding the state-valued outgoing defect gives normal ucp matrix approximants with quantitative strong-star errors}\unittag{0D76}]\label{oa:ha-state-unitalizes-outgoing-map}
+Choose any state \(\omega_i\) on each \(M_{m_i}\), and put
+\begin{equation*}
+\widehat T_i(y)=T_i(y)+\omega_i(y)D_i,
+ \qquad \widehat\Phi_i=\widehat T_iS_i.
+\tag{HAU6}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+For a positive matrix \([y_{ab}]\) over \(M_{m_i}\), the scalar matrix \([\omega_i(y_{ab})]\) is positive: test it on a scalar column and apply positivity of \(\omega_i\). Tensoring its positive square-root factorization with \(D_i^{1/2}\) proves positivity of \([\omega_i(y_{ab})D_i]\). This proves complete positivity of the correction at every size. Adding it to \(T_i\) preserves complete positivity, and \(\widehat T_i(1)=T_i(1)+D_i=1\). The map is normal because its domain is finite dimensional. The unital case of (HAU3) gives contractivity of \(S_i\) and \(\widehat T_i\). Thus \(\widehat\Phi_i\) is normal and unital completely positive.
+
+The correction has an error bound uniform over the choice of matrix state. Since \(D_i^2\le D_i\) and \(|\omega_i(S_i(x))|\le\|x\|\),
+\begin{equation*}
+\begin{aligned}
+ p_\psi(\widehat\Phi_i(x)-\Phi_i(x))^2
+ &=|\omega_i(S_i(x))|^2\psi(D_i^2)\\
+ &\le\|x\|^2d_{i,\psi}.
+ \end{aligned}
+\tag{HAU7}
+\end{equation*}
+Together with the seminorm triangle inequality and (HAU5), this gives
+\begin{equation*}
+\begin{aligned}
+ p_\psi(\widehat\Phi_i(x)-x)
+ &\le\sqrt{e_{i,\psi}(x)}+\|x\|\sqrt{d_{i,\psi}},\\
+ p_\psi((\widehat\Phi_i(x)-x)^*)
+ &\le\sqrt{e_{i,\psi}(x^*)}+\|x\|\sqrt{d_{i,\psi}}.
+ \end{aligned}
+\tag{HAU8}
+\end{equation*}
+Both right-hand sides tend to zero. For any finite list of operators and normal positive functionals, directedness supplies one index after which all the displayed bounds meet a prescribed tolerance. This supplies normal unital matrix approximations in the exact topology needed by step 2. Exact trace preservation is subsequently constructed there; the unitality correction alone makes no such assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}HA.\allowbreak{}md:\allowbreak{}290-\allowbreak{}295; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}HA.\allowbreak{}md:\allowbreak{}298-\allowbreak{}317}
+\unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}HA\#\allowbreak{}N9}}\end{unitnotes}
+
+\section{Finite-dimensional unitary averaging}
+\begin{lemma}[{Each finite-dimensional unital operator star algebra is spanned by a finite group of unitaries}\unittag{0D6K}]\label{oa:each-finite-dimensional-unital-operator-star-algebra-is-spanned-by-a-finite-group-of-unitaries}
+There is now a finite group Q of unitaries spanning F. In a block use the clock diag(1,ζ,\ldots,ζ\^{}(d−1)) and cyclic shift, ζ=e\^{}(2πi/d). Their finite group consists of the matrices ζ\textsuperscript{rC}sS\^{}t, with r,s,t taken modulo d, because the clock and shift commute up to a d-th root of unity. The d² clock-shift matrices are a basis: distinct shifts have disjoint matrix diagonals; for a fixed shift the d clock phases are independent by the finite geometric-sum identity ∑\_(k=0)\textsuperscript{(d−1)ζ}(kq)=0 for q not divisible by d.~Embed each block's group by the identity on other blocks. Add the central sign which is +1 on that block and −1 on all other blocks; (1+s)/2 isolates it. The generated group is finite, since the block groups and these signs commute across different blocks and each has finitely many elements. Its linear span therefore contains every matrix unit of F. The case of one scalar block uses Q=\{1\}.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}TRP.\allowbreak{}md:\allowbreak{}341-\allowbreak{}341}
+\unituses{\ref{oa:finite-dimensional-von-neumann-algebras-decompose-into-concrete-full-matrix-blocks}}\end{unitnotes}
+
+\section{Finite-dimensional completely positive factorizations}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{proposition}[{Finite-set cpc matrix approximations are equivalent to a pointwise norm approximating net}\unittag{0D69}]\label{oa:finite-set-cpc-matrix-approximations-are-equivalent-to-a-pointwise-norm-approximating-net}
+The finite-set definition is equivalent to the existence of a net of cpc factorizations \(\theta_i=\beta_i\alpha_i\) through matrix algebras such that \(\|\theta_i(a)-\theta(a)\|\to0\) for every \(a\in A\).
+\end{proposition}
+\begin{proof}
+Direct the pairs \((F,\varepsilon)\), with \(F\) finite, by increasing \(F\) and decreasing \(\varepsilon\). Choose one approximation for each pair. Once the index contains a given \(a\) and has tolerance less than a given positive number, all later indices meet that requirement. This gives pointwise norm convergence.
+
+Conversely, for each \(a\) in a finite \(F\), convergence gives an index beyond which its error is less than \(\varepsilon\). A common upper bound of these finitely many indices works for all of \(F\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}25-\allowbreak{}25}
+\unituses{\ref{oa:finite-dimensional-completely-positive-approximations-of-a-contraction-and-the-identity}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{proposition}[{A separable domain permits sequential cpc matrix approximation}\unittag{0D6A}]\label{oa:a-separable-domain-permits-sequential-cpc-matrix-approximation}
+If \(A\) is separable, a net in Proposition 1.1 can be replaced by a sequence.
+\end{proposition}
+\begin{proof}
+Choose a norm-dense sequence \(a_1,a_2,\ldots\) in \(A\). At stage \(k\), approximate \(a_1,\ldots,a_k\) within \(1/k\). For \(a\in A\), choose \(a_j\) close to \(a\). Contractivity gives
+\[
+\|\theta_k(a)-\theta(a)\|
+\le 2\|a-a_j\|+\|\theta_k(a_j)-\theta(a_j)\|.
+\]
+First let \(k\to\infty\) and then let \(a_j\to a\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}31-\allowbreak{}31}
+\unituses{\ref{oa:finite-set-cpc-matrix-approximations-are-equivalent-to-a-pointwise-norm-approximating-net}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{example}[{Finite-dimensional compressions approximate compact operators in norm on every Hilbert space}\unittag{0D6B}]\label{oa:finite-dimensional-compressions-approximate-compact-operators-in-norm-on-every-hilbert-space}
+Let \(H\) be any Hilbert space. For a finite-dimensional subspace \(K\), compression and inclusion give cpc maps
+\[
+\mathcal K(H)\longrightarrow B(K)\longrightarrow\mathcal K(H),
+\qquad T\longmapsto P_KTP_K.
+\]
+\end{example}
+\begin{proof}
+These approximate the identity in norm as \(K\) increases. For a finite-rank \(T\), a \(K\) containing the ranges of \(T\) and \(T^*\) makes the compression exact. For a compact \(T\), approximate by a finite-rank operator and use contractivity. This proves the completely positive approximation property without assuming \(H\) separable.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}162-\allowbreak{}167}
+\unituses{\ref{oa:finite-dimensional-completely-positive-approximations-of-a-contraction-and-the-identity}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{theorem}[{Directed norm closures of finite-dimensional subalgebras have matrix cpc approximations}\unittag{0D6C}]\label{oa:directed-norm-closures-of-finite-dimensional-subalgebras-have-matrix-cpc-approximations}
+Suppose that \(A\) is the norm closure of an upward-directed family of finite-dimensional C*-subalgebras. Then \(A\) has the completely positive approximation property.
+\end{theorem}
+\begin{proof}
+Given finite \(F\subset A\) and \(\varepsilon>0\), choose one finite-dimensional subalgebra \(D\) and, for each \(a\in F\), an element \(d_a\in D\) with \(\|a-d_a\|<\varepsilon/2\). Use Corollary 2.4 for a cpc retraction \(E:A\to D\). Inclusion \(j:D\to A\) gives
+\[
+\|jE(a)-a\|\le\|E(a-d_a)\|+\|d_a-a\|<\varepsilon.
+\]
+Replace \(D\) by a full matrix algebra as explained in Section 1.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}169-\allowbreak{}169}
+\unituses{\ref{oa:finite-dimensional-c-subalgebras-admit-cpc-retractions-from-the-ambient-algebra}, \ref{oa:full-matrix-algebras-and-finite-dimensional-c-algebras-give-the-same-cpc-approximation-property}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{theorem}[{Every C₀(X) has finite-sample cpc approximations for locally compact Hausdorff X}\unittag{0D6D}]\label{oa:every-c0-x-has-finite-sample-cpc-approximations-for-locally-compact-hausdorff-x}
+For every locally compact Hausdorff space \(X\), \(C_0(X)\) has the completely positive approximation property.
+\end{theorem}
+\begin{proof}
+If the finite test list is empty or every selected function is zero, use the zero maps through \(M_1\). Otherwise write the list as \(f_1,\ldots,f_m\), choose \(0<\delta<\varepsilon\), and put
+\[
+z(x)=(f_1(x),\ldots,f_m(x)),\qquad
+K=\{x:\|z(x)\|_\infty\ge\delta/2\}.
+\]
+Each nonzero level set of a \(C_0(X)\) function is compact, so \(K\), a finite union of such level sets, is compact. If \(K\) is empty, every selected function has norm at most \(\delta/2\), and the zero maps already work. Otherwise its image under \(z\) is compact. Choose finitely many \(x_j\in K\) so that, for every \(x\in K\), some \(j\) has \(\|z(x)-z(x_j)\|_\infty<\delta/8\). Define
+\[
+\begin{aligned}
+w_0(x)&=\max\{0,\delta-\|z(x)\|_\infty\},\\
+w_j(x)&=\max\{0,\delta/4-\|z(x)-z(x_j)\|_\infty\},\\
+W(x)&=w_0(x)+\sum_jw_j(x),\qquad g_j(x)=w_j(x)/W(x),
+\end{aligned}
+\]
+and also set \(g_0=w_0/W\). On \(K\), at least one \(w_j\) is greater than \(\delta/8\); off \(K\), \(w_0>\delta/2\). Thus \(W>0\) everywhere. All the weights are continuous, nonnegative, and satisfy \(g_0+\sum_jg_j=1\).
+
+For \(j\ge1\), positivity of \(w_j(x)\) implies
+\(\|z(x)\|_\infty>\|z(x_j)\|_\infty-\delta/4\ge\delta/4\).
+Therefore the support of \(g_j\) is contained in the compact level set \(\{x:\|z(x)\|_\infty\ge\delta/4\}\); hence \(g_j\in C_c(X)_+\). The weight \(g_0\) represents the omitted zero sample and need not have compact support. Define
+\[
+\alpha(f)=(f(x_j))_{j=1}^r,\qquad
+\beta((a_j)_{j=1}^r)=\sum_{j=1}^ra_jg_j.
+\]
+Evaluation \(\alpha:C_0(X)\to\mathbb C^r\) is a contractive *-homomorphism. At every matrix size and every point of \(X\), \(\beta\) sends a positive matrix to a nonnegative sum of positive scalar matrices. Thus \(\beta\) is completely positive, and \(\|\beta\|=\|\sum_jg_j\|\le1\).
+
+If \(g_j(x)>0\) for \(j\ge1\), then \(|f_i(x_j)-f_i(x)|<\delta/4\). If \(g_0(x)>0\), then \(|f_i(x)|<\delta\). Consequently
+\[
+|\beta\alpha(f_i)(x)-f_i(x)|
+\le\sum_{j=1}^rg_j(x)|f_i(x_j)-f_i(x)|+g_0(x)|f_i(x)|
+\le\delta<\varepsilon.
+\]
+This is uniform on all of \(X\). Include \(\mathbb C^r\) diagonally in \(M_r\) and use the diagonal compression from Section 1 to obtain the required matrix factorization. All compact sets and samples came from the given finite list; no countability assumption or partition-of-unity theorem is used.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}179-\allowbreak{}179}
+\unituses{\ref{oa:full-matrix-algebras-and-finite-dimensional-c-algebras-give-the-same-cpc-approximation-property}, \ref{oa:the-norm-of-a-completely-positive-map-on-an-operator-system-equals-the-norm-of-its-value-at-one}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{proposition}[{Every cpc map from a domain with the approximation property has finite matrix models}\unittag{0D6E}]\label{oa:every-cpc-map-from-a-domain-with-the-approximation-property-has-finite-matrix-models}
+If \(A\) has the completely positive approximation property and \(\theta:A\to D\) is cpc, then \(\theta\) has finite-dimensional completely positive approximations.
+\end{proposition}
+\begin{proof}
+Compose the reconstruction map for an approximation of \(\operatorname{id}_A\) with \(\theta\). Contractivity of \(\theta\) does not increase the error.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}309-\allowbreak{}309}
+\unituses{\ref{oa:finite-dimensional-completely-positive-approximations-of-a-contraction-and-the-identity}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{proposition}[{A cpc retract of an algebra with matrix cpc approximations has the same property}\unittag{0D6F}]\label{oa:a-cpc-retract-of-an-algebra-with-matrix-cpc-approximations-has-the-same-property}
+If \(D\) has the completely positive approximation property and there are cpc maps \(s:A\to D\), \(r:D\to A\) with \(rs=\operatorname{id}_A\), then \(A\) has the same property.
+\end{proposition}
+\begin{proof}
+Compose approximations of \(\operatorname{id}_D\) on the finite set \(s(F)\) with \(s\) and \(r\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}313-\allowbreak{}313}
+\unituses{\ref{oa:finite-dimensional-completely-positive-approximations-of-a-contraction-and-the-identity}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{proposition}[{The completely positive approximation property passes to closed ideals and projection corners}\unittag{0D6G}]\label{oa:the-completely-positive-approximation-property-passes-to-closed-ideals-and-projection-corners}
+If \(A\) has the completely positive approximation property, so do every closed ideal \(I\subset A\) and every corner \(pAp\), where \(p\in A\) is a projection.
+\end{proposition}
+\begin{proof}
+For an ideal, let \(F\subset I\) be finite. Choose a positive contraction \(e\in I\) with \(\|eae-a\|<\varepsilon/2\) for \(a\in F\), using an approximate identity of \(I\). Choose a cpc factorization \(\beta\alpha\) on \(A\) with error less than \(\varepsilon/2\) on \(F\). Restrict \(\alpha\) to \(I\), and replace \(\beta(x)\) by \(e\beta(x)e\). The new reconstruction map has range in \(I\), is cpc, and has total error less than \(\varepsilon\).
+
+For a corner, use the inclusion \(pAp\to A\) and the cpc retraction \(a\mapsto pap\) in Proposition 5.2.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}317-\allowbreak{}317}
+\unituses{\ref{oa:a-cpc-retract-of-an-algebra-with-matrix-cpc-approximations-has-the-same-property}, \ref{oa:infinite-tensor-products-every-closed-two-sided-ideal-has-a-positive-contractive-two-sided-approximate-iden}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{proposition}[{Directed dense unions preserve finite-dimensional cpc approximation}\unittag{0D6H}]\label{oa:directed-dense-unions-preserve-finite-dimensional-cpc-approximation}
+Suppose \(A\) is the closure of an upward-directed family of C*-subalgebras \(A_\lambda\), each having the completely positive approximation property. Then \(A\) has the property.
+\end{proposition}
+\begin{proof}
+Approximate a finite set \(F\subset A\) by elements \(b_a\) of a common \(A_\lambda\). Choose cpc maps \(\alpha_0:A_\lambda\to M_n\), \(\beta_0:M_n\to A_\lambda\) approximating all \(b_a\).
+
+The map \(\alpha_0\) extends to a cpc map \(\alpha:A\to M_n\). To see this when the algebras are nonunital, take a Stinespring dilation of \(\alpha_0\) and extend its representation to the unitization. This gives a completely positive extension to \(A_\lambda+\mathbb C1\) with value at \(1\) at most \(1_n\). Apply Theorem 2.3 in the unitization of \(A\), and restrict back to \(A\). Its norm is at most one. If \(A_\lambda\) already contains the ambient unit, apply Theorem 2.3 directly.
+
+Let \(\beta\) be \(\beta_0\) followed by inclusion in \(A\). Then
+\[
+\|\beta\alpha(a)-a\|
+\le 2\|a-b_a\|+\|\beta_0\alpha_0(b_a)-b_a\|.
+\]
+Choose both errors small enough.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}323-\allowbreak{}323}
+\unituses{\ref{oa:a-matrix-valued-cpc-map-extends-contractively-from-a-possibly-nonunital-c-subalgebra}}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{definition}[{Finite-dimensional completely positive approximations of a contraction and the identity}\unittag{0D6I}]\label{oa:finite-dimensional-completely-positive-approximations-of-a-contraction-and-the-identity}
+Write \(M_n=M_n(\mathbb C)\). A \textbf{completely positive contraction}, abbreviated cpc, is a completely positive linear map of norm at most one. A unital completely positive map is abbreviated ucp. For C*-algebras \(A,D\), a cpc map \(\theta:A\to D\) has \textbf{finite-dimensional completely positive approximations} if, for every finite set \(F\subset A\) and every \(\varepsilon>0\), there are cpc maps
+\[
+A\xrightarrow{\alpha}M_n\xrightarrow{\beta}D
+\quad\text{such that}\quad
+\|\beta\alpha(a)-\theta(a)\|<\varepsilon\quad(a\in F).
+\]
+For \(\theta=\operatorname{id}_A\), this is the completely positive approximation property.
+\end{definition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}15-\allowbreak{}21}\end{unitnotes}
+\begin{standing}A and D are C*-algebras, possibly nonunital or nonseparable. A finite model for a cpc map θ:A→D consists of cpc maps through a full matrix algebra with pointwise norm errors on a finite set.\end{standing}
+\begin{lemma}[{Full matrix algebras and finite-dimensional C*-algebras give the same cpc approximation property}\unittag{0D6J}]\label{oa:full-matrix-algebras-and-finite-dimensional-c-algebras-give-the-same-cpc-approximation-property}
+Finite-dimensional C*-algebras can replace the middle matrix algebra without changing the property. Indeed, write
+\(F=\bigoplus_{j=1}^rM_{n_j}\), place \(F\) as diagonal blocks in \(M_N\), where \(N=\sum_jn_j\), and let
+\[
+P(x)=\bigoplus_jp_jxp_j.
+\]
+The inclusion and \(P\) are cpc, and \(P\) fixes \(F\). They turn a factorization through \(F\) into one through \(M_N\). Conversely a full matrix algebra is already finite-dimensional.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}finite-\allowbreak{}models.\allowbreak{}md:\allowbreak{}42-\allowbreak{}47}
+\unituses{\ref{oa:finite-dimensional-von-neumann-algebras-decompose-into-concrete-full-matrix-blocks}}\end{unitnotes}
+
+\section{Weighted adjoints and rational matrix models}
+\begin{standing}M has a faithful normal tracial state τ. The matrix trace is τₘ=Tr/m. Inner products are linear in the second argument and the symmetrized error norm squares to (φ(x*x)+φ(xx*))/2. No factoriality or separability assumption is imposed.\end{standing}
+\begin{theorem}[{A faithful matrix-source ucp map has a unique state-reversing symmetric adjoint and is a contraction in the weighted Hilbert norm}\unittag{0D77}]\label{oa:tracial-matrix-record-weighted-reversal}
+Suppose \(T:M_m\to M\) is unital, completely positive and faithful on positive elements. Put \(\varphi=\tau T\), and write \(\varphi(y)=\tau_m(hy)\). Then \(h>0\) is invertible, \(\tau_m(h)=1\), and
+\begin{equation*}
+S(x)=h^{-1/2}T^\sharp(x)h^{-1/2}
+\tag{4}
+\end{equation*}
+is the unique ucp map satisfying
+\begin{equation*}
+\tau_m(h^{1/2}S(x)h^{1/2}y)=\tau(xT(y)).
+\tag{5}
+\end{equation*}
+It is normal and \(\varphi S=\tau\). Moreover
+\begin{equation*}
+\|T(y)\|_2^2\le
+\tau_m(h^{1/2}y^*h^{1/2}y).
+\tag{6}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The state \(\tau T\) is faithful: if \(y\ge0\) and \(\tau(T(y))=0\), faithfulness of the trace gives \(T(y)=0\), and faithfulness of \(T\) then gives \(y=0\). Its matrix density is consequently invertible. Normalization follows from \(T(1)=1\).
+
+By (2), \(T^\sharp(1)=h\). The sandwich in (4) is therefore normal, completely positive and unital. Substitution proves (5). Conversely (5) determines \(h^{1/2}S(x)h^{1/2}\), and hence \(S(x)\), by the nondegenerate matrix trace pairing. Putting \(y=1\) in that identity proves \(\varphi S=\tau\).
+
+For the improved estimate, equip \(M_m\) with
+\begin{equation*}
+\langle a,b\rangle_h=
+\tau_m(h^{1/2}a^*h^{1/2}b).
+\tag{7}
+\end{equation*}
+This is the Hilbert--Schmidt inner product of \(h^{1/4}a h^{1/4}\) and \(h^{1/4}b h^{1/4}\). The invertible change of variables makes it positive definite. Consider \(T\) as an operator from this finite-dimensional Hilbert space into \(L^2(M,\tau)\). In (5), replace \(y\) by \(y^*\) and use traciality. The result is
+\[
+\langle T(y),x\rangle_\tau=\langle y,S(x)\rangle_h.
+\]
+Thus the Hilbert adjoint of \(T\), restricted to bounded \(x\), is \(S\). Each coordinate is an \(L^2\)-continuous pairing with a fixed \(T(e_{ij})\); these coordinates extend \(S\) to all of \(L^2(M,\tau)\).
+
+The composite \(TS\) is unital, completely positive and trace-preserving. Schwarz gives
+\[
+\|TS(x)\|_2^2\le\tau(TS(x^*x))=\|x\|_2^2.
+\]
+Density of bounded elements extends this contraction to the trace Hilbert space. There it equals \(TT^*\), so \(\|T\|^2=\|TT^*\|\le1\). Applied to \(y\), this is exactly (6). Cyclicity gives the equivalent right-hand expression \(\tau_m(h^{1/2}yh^{1/2}y^*)\). No factor or countability condition entered the argument.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}rational-\allowbreak{}matrix-\allowbreak{}models.\allowbreak{}md:\allowbreak{}322-\allowbreak{}337}
+\unitcredit{Uffe Haagerup, \emph{A new proof of the equivalence of injectivity and hyperfiniteness for factors on a separable Hilbert space, Journal of Functional Analysis 62, 160–201} (1985); Xiaoyan Zhou and Junsheng Fang, \emph{A note on relative amenability of finite von Neumann algebras, Journal of Operator Theory 81:1, Lemma 3.5, pp. 120–122} (2019)}
+\unituses{\ref{oa:tracial-matrix-record-matrix-density}, \ref{oa:tracial-matrix-record-cp-rules}, \ref{oa:tracial-matrix-record-trace-completion}, \ref{oa:tracial-matrix-record-normal-trace-adjoint}, \ref{oa:tracial-matrix-record-weighted-scalar-product}, \ref{oa:tracial-matrix-record-finite-source-adjoint}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}state-\allowbreak{}weighted-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}compatibility.\allowbreak{}md:\allowbreak{}311-\allowbreak{}324; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}state-\allowbreak{}weighted-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}compatibility.\allowbreak{}md:\allowbreak{}327-\allowbreak{}341}\end{unitnotes}
+\begin{standing}M has a faithful normal tracial state τ. The matrix trace is τₘ=Tr/m. Inner products are linear in the second argument and the symmetrized error norm squares to (φ(x*x)+φ(xx*))/2. No factoriality or separability assumption is imposed. φ(y)=τₘ(hy) on Mₘ, with h positive invertible and τₘ(h)=1. For the rational model the eigenvalues of h are rational.\end{standing}
+\begin{theorem}[{A faithful rational-spectrum matrix state has a two-way trace model with symmetrized recovery error bounded by the square-root commutator}\unittag{0D78}]\label{oa:tracial-matrix-record-rational-record}
+Suppose \(h>0\), \(\tau_m(h)=1\), and its eigenvalues are rational. There exist ucp maps
+\[
+M_m\xrightarrow{R}M_q\xrightarrow{L}M_m
+\]
+such that
+\begin{equation*}
+\tau_qR=\varphi,\qquad \varphi L=\tau_q,\qquad
+\|LR(x)-x\|_\varphi^\#\le\|h^{1/2}x-xh^{1/2}\|_{2,\tau_m}.
+\tag{8}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Diagonalize \(h\), and write its eigenvalues as
+\begin{equation*}
+\lambda_i=mp_i/q,\quad p_i\in\mathbb N,\quad q=\sum_i p_i.
+\tag{9}
+\end{equation*}
+Use a record space \(K=\bigoplus_i\mathbb C^{p_i}\), with orthonormal vectors \(\xi_{i,s}\), \(1\le s\le p_i\). Let \(p=\max_i p_i\). For \(1\le r\le p\), define operators \(A_r:K\to\mathbb C^m\) and \(B_r:\mathbb C^m\to K\) by
+\[
+\begin{aligned}
+A_r\xi_{i,s}&=\begin{cases}e_i,&s=r,\\0,&s\ne r,\end{cases}\\
+B_r e_i&=\begin{cases}p_i^{-1/2}\xi_{i,r},&r\le p_i,\\0,&r>p_i.\end{cases}
+\end{aligned}
+\]
+Set \(R(x)=\sum_r A_r^*xA_r\) and \(L(Y)=\sum_r B_r^*YB_r\). These finite Kraus sums are completely positive. Each vector \(\xi_{i,s}\) occurs once in \(\sum_r A_r^*A_r\), and each \(e_i\) occurs \(p_i\) times with weight \(1/p_i\) in \(\sum_r B_r^*B_r\). Both sums are the respective identity operators, proving unitality directly.
+
+The diagonal of \(R(x)\) repeats \(x_{ii}\) exactly \(p_i\) times. Hence \(\tau_qR(x)=q^{-1}\sum_i p_i x_{ii}=\varphi(x)\). The diagonal of \(L(Y)\) averages the entries in the \(i\)-th record block. Weighting that average by \(p_i/q\) gives every record diagonal entry weight \(1/q\), so \(\varphi L(Y)=\tau_q(Y)\).
+
+This record also has the corner realization used in the exercises. Put \(P_i\) equal to the projection onto the first \(p_i\) vectors of \(\mathbb C^p\), and identify \(K\) with the range of \(F=\sum_i e_{ii}\otimes P_i\). Then
+\begin{equation*}
+R(x)=F(x\otimes1_p)F.
+\tag{10}
+\end{equation*}
+Let \(f_{ij}=R(e_{ij})\). Its only nonzero block pairs \(\xi_{j,r}\) with \(\xi_{i,r}\) for \(r\le\min(p_i,p_j)\). The Kraus formula for \(L\) therefore gives
+\begin{equation*}
+\begin{gathered}
+L(Y)_{ij}=\frac{\operatorname{Tr}_q(Yf_{ij}^*)}{\sqrt{p_ip_j}},\\
+LR(e_{ij})=c_{ij}e_{ij},\qquad
+c_{ij}=\frac{\min(p_i,p_j)}{\sqrt{p_ip_j}}.
+\end{gathered}
+\tag{11}
+\end{equation*}
+Here \(\operatorname{Tr}_q\) is unnormalized. The same coordinate formula verifies the weighted pairing (5), so this explicit \(L\) agrees with the unique weighted adjoint. Its complete positivity and the state identities have already been proved without invoking that theorem.
+
+The symmetrized state norm of a matrix is
+\begin{equation*}
+\|a\|_\varphi^{\#\,2}=\frac1{2q}\sum_{i,j}(p_i+p_j)|a_{ij}|^2.
+\tag{12}
+\end{equation*}
+For \(p_i\le p_j\), the coefficient error satisfies
+\[
+\begin{aligned}
+(p_i+p_j)(1-c_{ij})^2
+&=\frac{p_i+p_j}{p_j}(\sqrt{p_j}-\sqrt{p_i})^2\\
+&\le2(\sqrt{p_j}-\sqrt{p_i})^2.
+\end{aligned}
+\]
+Exchange \(i,j\) for the other ordering. Substitution into (12) gives
+\begin{equation*}
+\begin{aligned}
+\|LR(x)-x\|_\varphi^{\#\,2}
+&\le\frac1q\sum_{i,j}(\sqrt{p_i}-\sqrt{p_j})^2|x_{ij}|^2\\
+&=\|[h^{1/2},x]\|_{2,\tau_m}^2.
+\end{aligned}
+\tag{13}
+\end{equation*}
+This proves (8) for diagonal \(h\). If \(h=u d u^*\), use \(R_d\operatorname{Ad}(u^*)\) and \(\operatorname{Ad}(u)L_d\). They preserve the required states, and unitary conjugation preserves both norms in (8), proving the full rational-spectrum assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}rational-\allowbreak{}matrix-\allowbreak{}models.\allowbreak{}md:\allowbreak{}377-\allowbreak{}386}
+\unitcredit{Uffe Haagerup, \emph{A new proof of the equivalence of injectivity and hyperfiniteness for factors on a separable Hilbert space, Journal of Functional Analysis 62, 160–201} (1985); Xiaoyan Zhou and Junsheng Fang, \emph{A note on relative amenability of finite von Neumann algebras, Journal of Operator Theory 81:1, Lemma 3.6, pp. 122–125} (2019)}
+\unituses{\ref{oa:tracial-matrix-record-matrix-density}, \ref{oa:tracial-matrix-record-cp-rules}, \ref{oa:tracial-matrix-record-integer-slot-overlap}}\end{unitnotes}
+\begin{standing}M has a faithful normal tracial state τ. The matrix trace is τₘ=Tr/m. Inner products are linear in the second argument and the symmetrized error norm squares to (φ(x*x)+φ(xx*))/2. No factoriality or separability assumption is imposed.\end{standing}
+\begin{example}[{A faithful three-slot two-level channel preserves both states while attenuating off-diagonal elements and failing one-sided normalization}\unittag{0D79}]\label{oa:tracial-matrix-record-three-slots}
+Let \(\varphi(x)=\tfrac13x_{11}+\tfrac23x_{22}\) on \(M_2\). Its density relative to \(\tau_2\) is \(h=\operatorname{diag}(2/3,4/3)\). Give the second coordinate two slots and the first coordinate one slot in a three-dimensional record:
+\[
+R\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=\begin{pmatrix}a&b&0\\c&d&0\\0&0&d\end{pmatrix}.
+\]
+\[
+L(Y)=\begin{pmatrix}
+Y_{11}&Y_{12}/\sqrt2\\
+Y_{21}/\sqrt2&(Y_{22}+Y_{33})/2
+\end{pmatrix}.
+\]
+\end{example}
+\begin{proof}
+These formulas define ucp maps \(R:M_2\to M_3\) and \(L:M_3\to M_2\). To check this before any general adjoint theorem, write \(R(x)=W_1^*xW_1+W_2^*xW_2\), where
+\[
+W_1=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix},
+\qquad W_2=\begin{pmatrix}0&0&0\\0&0&1\end{pmatrix}.
+\]
+Similarly \(L(Y)=K_1^*YK_1+K_2^*YK_2\), where
+\[
+K_1=\begin{pmatrix}1&0\\0&1/\sqrt2\\0&0\end{pmatrix},
+\qquad K_2=\begin{pmatrix}0&0\\0&0\\0&1/\sqrt2\end{pmatrix}.
+\]
+Each sandwich is completely positive at every matrix level. The sums \(\sum W_i^*W_i=1_3\) and \(\sum K_i^*K_i=1_2\) prove unitality. On diagonal entries the formulas give
+\[
+\tau_3R=\varphi,\qquad \varphi L=\tau_3.
+\]
+Thus both directions preserve their specified states, and the composite preserves \(\varphi\). Nevertheless
+\[
+LR\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=\begin{pmatrix}a&b/\sqrt2\\c/\sqrt2&d\end{pmatrix}.
+\]
+Diagonal observations are recovered exactly. An off-diagonal observation is reduced by \(1/\sqrt2\). State preservation sees the diagonal probabilities but does not force recovery of the other entries. The next two diagnostics quantify this loss.
+
+\emph{Solution.} The state weights are the density eigenvalues divided by \(m\), hence \(1/3,2/3\). Choose \(p_1=1,p_2=2,q=3\); then \(mp_i/q\) are the two eigenvalues. The explicit matrices above give \(LR(e_{12})=e_{12}/\sqrt2\), while both diagonal matrix units are fixed. The different coordinate multiplicities damp this off-diagonal entry.
+
+\textbf{Exercise 6.} Verify both sides of the commutator error bound for the matrix unit in Exercise 5.
+
+\emph{Solution.} Put \(d=1-1/\sqrt2\). The error is \(-d e_{12}\), so its symmetrized state norm squared is
+\[
+\frac{d^2}{2}\bigl(\varphi(e_{22})+\varphi(e_{11})\bigr)
+=\frac{(1-1/\sqrt2)^2}{2}.
+\]
+The commutator is \((\sqrt{2/3}-\sqrt{4/3})e_{12}\). Its normalized Hilbert--Schmidt square is \((\sqrt2-1)^2/3\). The error square is \((\sqrt2-1)^2/4\), giving the ratio \(3/4\). Thus the bound holds strictly in this example. These are direct calculations of the two norms; the general theorem has not been used.
+
+In the preceding laboratory,
+\[
+R^\sharp(Y)=\frac23
+\begin{pmatrix}Y_{11}&Y_{12}\\Y_{21}&Y_{22}+Y_{33}\end{pmatrix}.
+\]
+\[
+R^\sharp(1_3)=h.
+\]
+Multiplying only on the left by \(h^{-1}\) would make the value at the identity correct but would destroy positivity. For example, the positive matrix with a \(2\)-by-\(2\) all-ones upper block and zero third row and column would map to
+\[
+\begin{pmatrix}1&1\\1/2&1/2\end{pmatrix},
+\]
+which is not self-adjoint. Sandwiching with \(h^{-1/2}\) instead gives exactly the ucp map \(L\) written above. We now justify that normalization for an arbitrary faithfully tracial algebra.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}rational-\allowbreak{}matrix-\allowbreak{}models.\allowbreak{}md:\allowbreak{}171-\allowbreak{}201; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}rational-\allowbreak{}matrix-\allowbreak{}models.\allowbreak{}md:\allowbreak{}243-\allowbreak{}255}
+\unituses{\ref{oa:tracial-matrix-record-matrix-density}, \ref{oa:tracial-matrix-record-cp-rules}}\end{unitnotes}
+\begin{standing}M has a faithful normal tracial state τ. The matrix trace is τₘ=Tr/m. Inner products are linear in the second argument and the symmetrized error norm squares to (φ(x*x)+φ(xx*))/2. No factoriality or separability assumption is imposed. φ(y)=τₘ(hy) on Mₘ, with h positive invertible and τₘ(h)=1. For the rational model the eigenvalues of h are rational.\end{standing}
+\begin{construction}[{The integer-slot compression has normalized-trace reverse given by block overlaps and its composite is a Gram Schur multiplier}\unittag{0D7A}]\label{oa:tracial-matrix-record-integer-slot-overlap}
+Diagonalize \(h\), and write its eigenvalues as
+\begin{equation*}
+\lambda_i=mp_i/q,\quad p_i\in\mathbb N,\quad q=\sum_i p_i.
+\tag{9}
+\end{equation*}
+Use a record space \(K=\bigoplus_i\mathbb C^{p_i}\), with orthonormal vectors \(\xi_{i,s}\), \(1\le s\le p_i\). Let \(p=\max_i p_i\). For \(1\le r\le p\), define operators \(A_r:K\to\mathbb C^m\) and \(B_r:\mathbb C^m\to K\) by
+\[
+\begin{aligned}
+A_r\xi_{i,s}&=\begin{cases}e_i,&s=r,\\0,&s\ne r,\end{cases}\\
+B_r e_i&=\begin{cases}p_i^{-1/2}\xi_{i,r},&r\le p_i,\\0,&r>p_i.\end{cases}
+\end{aligned}
+\]
+Set \(R(x)=\sum_r A_r^*xA_r\) and \(L(Y)=\sum_r B_r^*YB_r\). These finite Kraus sums are completely positive. Each vector \(\xi_{i,s}\) occurs once in \(\sum_r A_r^*A_r\), and each \(e_i\) occurs \(p_i\) times with weight \(1/p_i\) in \(\sum_r B_r^*B_r\). Both sums are the respective identity operators, proving unitality directly.
+
+The diagonal of \(R(x)\) repeats \(x_{ii}\) exactly \(p_i\) times. Hence \(\tau_qR(x)=q^{-1}\sum_i p_i x_{ii}=\varphi(x)\). The diagonal of \(L(Y)\) averages the entries in the \(i\)-th record block. Weighting that average by \(p_i/q\) gives every record diagonal entry weight \(1/q\), so \(\varphi L(Y)=\tau_q(Y)\).
+
+This record also has the corner realization used in the exercises. Put \(P_i\) equal to the projection onto the first \(p_i\) vectors of \(\mathbb C^p\), and identify \(K\) with the range of \(F=\sum_i e_{ii}\otimes P_i\). Then
+\begin{equation*}
+R(x)=F(x\otimes1_p)F.
+\tag{10}
+\end{equation*}
+Let \(f_{ij}=R(e_{ij})\). Its only nonzero block pairs \(\xi_{j,r}\) with \(\xi_{i,r}\) for \(r\le\min(p_i,p_j)\). The Kraus formula for \(L\) therefore gives
+\begin{equation*}
+\begin{gathered}
+L(Y)_{ij}=\frac{\operatorname{Tr}_q(Yf_{ij}^*)}{\sqrt{p_ip_j}},\\
+LR(e_{ij})=c_{ij}e_{ij},\qquad
+c_{ij}=\frac{\min(p_i,p_j)}{\sqrt{p_ip_j}}.
+\end{gathered}
+\tag{11}
+\end{equation*}
+Here \(\operatorname{Tr}_q\) is unnormalized. The same coordinate formula verifies the weighted pairing (5), so this explicit \(L\) agrees with the unique weighted adjoint. Its complete positivity and the state identities have already been proved without invoking that theorem.
+
+If \(x\) commutes with \(h\), this construction recovers \(x\) exactly. When the density is scalar, all \(p_i\)'s may be chosen equal, and \(LR=\mathrm{id}\).
+\end{construction}
+\begin{proof}
+\textbf{Exercise 7.} Prove directly that the coefficient matrix \([c_{ij}]\) is positive.
+
+\emph{Solution.} In \(\mathbb C^p\) set \(\eta_i=p_i^{-1/2}\sum_{r=1}^{p_i}e_r\). Their Gram matrix has entries \(\langle\eta_i,\eta_j\rangle=\min(p_i,p_j)/\sqrt{p_ip_j}=c_{ij}\). Every Gram matrix is positive, and its diagonal is one. Thus the Schur multiplier in (11) is also directly seen to be ucp, by its diagonal-coordinate Kraus decomposition from these vectors.
+
+\textbf{Exercise 9.} Determine the matrices fixed by \(LR\).
+
+\emph{Solution.} Formula (11) shows \(c_{ij}=1\) exactly when \(p_i=p_j\). Every entry between distinct eigenvalues is multiplied by a number strictly below one. Hence the fixed matrices are precisely the blocks within equal-eigenvalue spaces, which are exactly the matrices commuting with \(h\). This also follows in one direction from the zero commutator in (8).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}rational-\allowbreak{}matrix-\allowbreak{}models.\allowbreak{}md:\allowbreak{}388-\allowbreak{}418; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}adjoints-\allowbreak{}and-\allowbreak{}rational-\allowbreak{}matrix-\allowbreak{}models.\allowbreak{}md:\allowbreak{}444-\allowbreak{}444}
+\unitcredit{Uffe Haagerup, \emph{A new proof of the equivalence of injectivity and hyperfiniteness for factors on a separable Hilbert space, Journal of Functional Analysis 62, 160–201} (1985); Xiaoyan Zhou and Junsheng Fang, \emph{A note on relative amenability of finite von Neumann algebras, Journal of Operator Theory 81:1, Lemma 3.6, pp. 122–125} (2019)}
+\unituses{\ref{oa:tracial-matrix-record-matrix-density}, \ref{oa:tracial-matrix-record-cp-rules}, \ref{oa:tracial-matrix-record-gram-schur}}\end{unitnotes}
+
+\section{Dyadic matrix approximation and exact containment}
+\begin{standing}M is a von Neumann algebra. For a normal state φ, ‖x‖φ\#\allowbreak{}²=(φ(x*x)+φ(xx*))/\allowbreak{}2 and ξφ is its normal GNS cyclic vector. Local AFD means approximability of each finite set in each σ-strong* neighborhood by elements of one finite-dimensional star-subalgebra. When finite matrix coordinates are used, D is a unital full matrix subfactor M\_d with units eᵢⱼ, p=e₁₁ and C=D′∩M. Proper infiniteness refers to the identity of M, without a countability assumption unless specified.\end{standing}
+\begin{lemma}[{Dyadic matrix subfactors of arbitrarily large order locally approximate finite sets in properly infinite AFD algebras}\unittag{0D64}]\label{oa:dyadic-matrix-subfactors-of-arbitrarily-large-order-locally-approximate-finite-sets-in-properly-infinite-a}
+If a properly infinite algebra is locally AFD, every finite set can be approximated in any sigma-strong* neighborhood by a unital matrix subfactor \(M_{2^k}\). Its size can be required to exceed any fixed bound.
+\end{lemma}
+\begin{proof}
+First approximate by a finite-dimensional unital algebra \(D\), adjoining \(1\) if necessary. Write its matrix systems as \(e_{ij}^{(a)}\), with block sizes \(d_a\), and put \(t=\sum_a d_a\). Lemma 1.2 gives an isometry \(u\) close enough to one that \(uzu^*\) is close to \(z\) for each of the finitely many chosen \(z\in D\), with small defect \(q=1-uu^*\sim1\).
+
+Choose \(2^k>t\). Partition \(q\) into \(2^k\) projections equivalent to one. For the first \(t\) projections choose block matrix systems \(g_{ij}^{(a)}\) with the same sizes as \(D\). Then
+\begin{equation*}
+f_{ij}^{(a)}=ue_{ij}^{(a)}u^*+g_{ij}^{(a)}
+\tag{6}
+\end{equation*}
+are orthogonal block matrix systems. For \(z=\sum\lambda_{ij}^{(a)}e_{ij}^{(a)}\), put \(\rho(z)=\sum\lambda_{ij}^{(a)}g_{ij}^{(a)}\). This \emph{-homomorphism has norm at most one, range supported on \(q\), and
+\begin{equation*}
+\rho(z)^*\rho(z),\ \rho(z)\rho(z)^*\le\|z\|^2q.
+\tag{7}
+\end{equation*}
+Thus \(\rho(z)\) tends to zero in every specified strong} test as \(q\) does. The new approximant \(uzu^*+\rho(z)\) is close to \(z\).
+
+Every diagonal projection in (6) is equivalent to one, since it dominates the corresponding \(g_{ii}^{(a)}\sim1\). Include the unused defect projections too. There are \(2^k\) mutually equivalent diagonals summing to one. They extend to a full matrix system respecting all the prescribed block connections: choose a reference diagonal, connect it to the first diagonal of each block, and use that block's existing matrix units to connect to its other diagonals. If these connecting partial isometries are \(v_j\), the operators \(v_iv_j^*\) are the desired system. Its span contains every new approximant. Choosing the original error and the two new errors sufficiently small proves the lemma.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}properly-\allowbreak{}infinite-\allowbreak{}injective-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}dyadic-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}155-\allowbreak{}155}
+\unitcredit{George A. Elliott and E. J. Woods, \emph{The equivalence of various definitions for a properly infinite von Neumann algebra to be approximately finite dimensional, Theorem 3, pp. 176–178, finite-stage replacement} (1976)}
+\unituses{\ref{oa:isometries-approaching-the-identity-sigma-strong-star-with-vanishing-defects-equivalent-to-the-identity}, \ref{oa:filling-finite-matrix-blocks-in-a-small-properly-infinite-defect-retains-the-block-connections}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}PC\#\allowbreak{}3}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}strong-\allowbreak{}approximation-\allowbreak{}and-\allowbreak{}matrix-\allowbreak{}compressions.\allowbreak{}md:\allowbreak{}124-\allowbreak{}124}\end{unitnotes}
+\begin{standing}M is a von Neumann algebra. For a normal state φ, ‖x‖φ\#\allowbreak{}²=(φ(x*x)+φ(xx*))/\allowbreak{}2 and ξφ is its normal GNS cyclic vector. Local AFD means approximability of each finite set in each σ-strong* neighborhood by elements of one finite-dimensional star-subalgebra. When finite matrix coordinates are used, D is a unital full matrix subfactor M\_d with units eᵢⱼ, p=e₁₁ and C=D′∩M. Proper infiniteness refers to the identity of M, without a countability assumption unless specified.\end{standing}
+\begin{theorem}[{Local AFD is equivalent to an increasing sequence of all dyadic matrix sizes in separable-predual properly infinite algebras}\unittag{0D65}]\label{oa:local-afd-is-equivalent-to-an-increasing-sequence-of-all-dyadic-matrix-sizes-in-separable-predual-properly}
+For properly infinite \(M\) with separable predual, local AFD is equivalent to generation by an increasing sequence \(A_k\cong M_{2^k}\).
+\end{theorem}
+\begin{proof}
+An increasing generating sequence gives local approximation by bounded density on its support corner. Conversely choose a faithful normal state \(\varphi\) and a sigma-strong* dense sequence \((x_j)\) in the unit ball.
+
+Here are explicit countability arguments. Choose a countable norm-dense family of positive normal states and take their convex sum with strictly positive summable coefficients. Positive normal functionals separate the positive cone, so this sum is faithful as well as normal. The unit ball is compact metrizable for the weak* topology, by the separable-predual dual-ball theorem. Take a countable weak* dense subset. Its rational convex combinations remain a countable set of contractions. In the faithful normal GNS representation, the map taking \(x\) to the pair \(x\xi_\varphi,x^*\xi_\varphi\) is real-linear and weakly continuous on the unit ball: testing either coordinate gives normal vector coefficients. The weak closure of a convex subset of a real Hilbert space equals its norm closure, by the Hilbert separation proof. Thus those rational convex combinations are dense for the faithful-state seminorm (1). The cyclic-commutant argument following Lemma 2.1 identifies that topology with sigma-strong* convergence on bounded sets. Enumerating this countable family gives the required \((x_j)\); no assertion about the boundedness of later reconstructed approximants is used.
+
+Suppose a unital dyadic subfactor \(A\cong M_d\) has already been chosen, with units \(e_{ij}\). Matrix coordinates identify
+\begin{equation*}
+M\cong M_d\bar\otimes e_{11}Me_{11},\qquad
+C=A'\cap M\cong e_{11}Me_{11}.
+\tag{8}
+\end{equation*}
+The projection \(e_{11}\) is properly infinite. A finite nonzero central cut of it would make the corresponding sum of its \(d\) equivalent cuts finite, contrary to proper infiniteness of \(M\). A properly infinite projection absorbs finitely many equivalent copies of itself; consequently \(e_{11}\sim1\). Thus \(C\cong M\), so \(C\) is properly infinite and locally AFD.
+
+Write the next finitely many \(x_j\)'s as \(\sum_{r,s}b_{rs}^{(j)}e_{rs}\), with \(b_{rs}^{(j)}\in C\). Multiplication by any fixed operator is continuous for sigma-strong*: its seminorms are bounded by finitely many seminorms obtained from normal positive functionals. Lemma 3.1 in \(C\) therefore gives a dyadic \(B\subset C\) and coefficients in \(B\) whose reconstructed sums approximate the \(x_j\)'s within \(1/n\) in (1). The algebra \(A\vee B\cong A\otimes B\) is a larger dyadic factor containing \(A\) exactly. This constructs increasing \(N_n\), with approximants to the first \(n\) elements and errors tending to zero.
+
+Let \(P=(\bigcup_nN_n)''\). Lemma 2.1 puts every \(x_j\) in \(P\), without imposing bounds on the reconstructed sums. Density and closedness give \(P=M\). Between successive dyadic matrix sizes insert the missing \(M_2\) tensor levels of their finite-dimensional relative commutants, and insert the initial levels inside \(N_1\). This gives all the sizes \(2^k\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}properly-\allowbreak{}infinite-\allowbreak{}injective-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}dyadic-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}191-\allowbreak{}191}
+\unitcredit{George A. Elliott and E. J. Woods, \emph{The equivalence of various definitions for a properly infinite von Neumann algebra to be approximately finite dimensional, Theorem 3, pp. 176–178} (1976)}
+\unituses{\ref{oa:dyadic-matrix-subfactors-of-arbitrarily-large-order-locally-approximate-finite-sets-in-properly-infinite-a}, \ref{oa:faithful-state-strong-star-seminorm-convergence-of-possibly-unbounded-approximants-implies-membership-in-a}, \ref{oa:finite-full-matrix-coordinates-and-the-corner-realization-of-the-matrix-relative-commutant}, \ref{oa:the-relative-commutant-of-a-unital-matrix-subfactor-in-a-properly-infinite-algebra-is-isomorphic-to-the-am}, \ref{oa:on-bounded-sets-a-separating-state-vector-detects-sigma-strong-and-its-two-sided-seminorm-detects-sigma-st}, \ref{oa:a-separable-predual-admits-a-faithful-normal-state-and-countable-strong-star-dense-unit-ball-tests}, \ref{oa:local-dyadic-approximation-in-the-matrix-commutant-gives-exact-retention-of-an-old-dyadic-subfactor}, \ref{oa:bd-support-corner-and-self-adjoint-density}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}strong-\allowbreak{}approximation-\allowbreak{}and-\allowbreak{}matrix-\allowbreak{}compressions.\allowbreak{}md:\allowbreak{}151-\allowbreak{}151}\end{unitnotes}
+\begin{standing}M is a von Neumann algebra. For a normal state φ, ‖x‖φ\#\allowbreak{}²=(φ(x*x)+φ(xx*))/\allowbreak{}2 and ξφ is its normal GNS cyclic vector. Local AFD means approximability of each finite set in each σ-strong* neighborhood by elements of one finite-dimensional star-subalgebra.\end{standing}
+\begin{lemma}[{A strong unitary approximation to a compression isometry controls conjugated contractions in a normal-state strong-star seminorm}\unittag{0D66}]\label{oa:a-strong-unitary-approximation-to-a-compression-isometry-controls-conjugated-contractions-in-a-normal-stat}
+It suffices to approximate finitely many unitaries \(U_j\): every operator is a linear combination of four unitaries, by writing each self-adjoint contraction as the real part of \(a+i(1-a^2)^{1/2}\). Fix a normal state \(\varphi\) and a small \(\theta>0\). Finitely many normal-functional tests can be dominated by a scalar multiple of one such state, so this handles any requested neighborhood. Choose a unital factorization with
+\(\|T S(U_j)-U_j\|_\varphi^\#<\theta\). Embed its matrix algebra unitally as \(D\subset M\), and use Lemma 4.1 to write \(T(z)=v^*zv\), with \(v^*v=1\). Set \(z_j=S(U_j)\); these are contractions.
+
+With inner products linear in the second variable,
+\begin{equation*}
+\operatorname{Re}\langle vU_j\xi_\varphi,z_jv\xi_\varphi\rangle>1-\sqrt2\theta.
+\tag{11}
+\end{equation*}
+Indeed its difference from \(1\) is bounded by \(\|(v^*z_jv-U_j)\xi_\varphi\|\). The same estimate holds for \(U_j^*,z_j^*\). Lemma 1.1 gives unitaries converging strongly to \(v\), on both \(\xi_\varphi\) and \(U_j\xi_\varphi,U_j^*\xi_\varphi\). Choose one \(w\) such that both real parts remain greater than \(1-(\sqrt2+1)\theta\). Since the compared vectors have norms at most one,
+\begin{equation*}
+\|w^*z_jw-U_j\|_\varphi^\#
+<\bigl(2(\sqrt2+1)\theta\bigr)^{1/2}.
+\tag{12}
+\end{equation*}
+Taking \(\theta\) sufficiently small gives the desired approximation inside the finite-dimensional subfactor \(w^*Dw\). No faithful state or separability was needed for this local conclusion. Theorem 3.2, proved below in the dyadic assembly argument, supplies the conclusion when the predual is separable. \(\square\)
+\end{lemma}
+\begin{proof}
+\textbf{Exercise 10.} Derive (12) from the two real-part bounds following (11).
+
+\emph{Solution.} Put \(c=(\sqrt2+1)\theta\). The vectors \(wU_j\xi\) have norm one and \(z_jw\xi\) have norm at most one. Their squared difference is at most \(2-2(1-c)=2c\). The same bound holds with both operators adjointed. Conjugating by \(w^*\) gives the two vector errors defining (1); their squared average is at most \(2c\). Taking square roots gives (12).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}properly-\allowbreak{}infinite-\allowbreak{}injective-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}dyadic-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}124-\allowbreak{}138}
+\unituses{\ref{oa:internal-kraus-sums-for-maps-from-matrix-subfactors-and-their-one-operator-implementation-in-properly-infi}, \ref{oa:in-every-von-neumann-algebra-the-sigma-strong-closure-of-its-unitaries-consists-of-its-isometries}, \ref{oa:the-gns-representation-of-a-normal-state-is-normal-and-becomes-faithful-with-separating-cyclic-vector-for}}\end{unitnotes}
+\begin{standing}When finite matrix coordinates are used, D is a unital full matrix subfactor M\_d with units eᵢⱼ, p=e₁₁ and C=D′∩M. Proper infiniteness refers to the identity of M, without a countability assumption unless specified.\end{standing}
+\begin{construction}[{Filling finite matrix blocks in a small properly infinite defect retains the block connections}\unittag{0D67}]\label{oa:filling-finite-matrix-blocks-in-a-small-properly-infinite-defect-retains-the-block-connections}
+First approximate by a finite-dimensional unital algebra \(D\), adjoining \(1\) if necessary. Write its matrix systems as \(e_{ij}^{(a)}\), with block sizes \(d_a\), and put \(t=\sum_a d_a\). Lemma 1.2 gives an isometry \(u\) close enough to one that \(uzu^*\) is close to \(z\) for each of the finitely many chosen \(z\in D\), with small defect \(q=1-uu^*\sim1\).
+\end{construction}
+\begin{proof}
+Choose \(2^k>t\). Partition \(q\) into \(2^k\) projections equivalent to one. For the first \(t\) projections choose block matrix systems \(g_{ij}^{(a)}\) with the same sizes as \(D\). Then
+\begin{equation*}
+f_{ij}^{(a)}=ue_{ij}^{(a)}u^*+g_{ij}^{(a)}
+\tag{6}
+\end{equation*}
+are orthogonal block matrix systems. For \(z=\sum\lambda_{ij}^{(a)}e_{ij}^{(a)}\), put \(\rho(z)=\sum\lambda_{ij}^{(a)}g_{ij}^{(a)}\). This \emph{-homomorphism has norm at most one, range supported on \(q\), and
+\begin{equation*}
+\rho(z)^*\rho(z),\ \rho(z)\rho(z)^*\le\|z\|^2q.
+\tag{7}
+\end{equation*}
+Thus \(\rho(z)\) tends to zero in every specified strong} test as \(q\) does. The new approximant \(uzu^*+\rho(z)\) is close to \(z\).
+
+Every diagonal projection in (6) is equivalent to one, since it dominates the corresponding \(g_{ii}^{(a)}\sim1\). Include the unused defect projections too. There are \(2^k\) mutually equivalent diagonals summing to one. They extend to a full matrix system respecting all the prescribed block connections: choose a reference diagonal, connect it to the first diagonal of each block, and use that block's existing matrix units to connect to its other diagonals. If these connecting partial isometries are \(v_j\), the operators \(v_iv_j^*\) are the desired system. Its span contains every new approximant. Choosing the original error and the two new errors sufficiently small proves the lemma. \(\square\)
+
+\textbf{Exercise 6.} Verify (7), including its adjoint version, without assuming a trace.
+
+\emph{Solution.} The homomorphism \(\rho\) is contractive and supported on \(q\). Thus \(\rho(z)^*\rho(z)\) is positive, supported on \(q\), and has norm at most \(\|z\|^2\), giving the first inequality. Apply the same argument to \(z^*\). Consequently (1) is at most \(\|z\|\varphi(q)^{1/2}\) for every normal state, whether tracial or not.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}properly-\allowbreak{}infinite-\allowbreak{}injective-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}dyadic-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}157-\allowbreak{}171}
+\unituses{\ref{oa:isometries-approaching-the-identity-sigma-strong-star-with-vanishing-defects-equivalent-to-the-identity}}\end{unitnotes}
+\begin{standing}When finite matrix coordinates are used, D is a unital full matrix subfactor M\_d with units eᵢⱼ, p=e₁₁ and C=D′∩M. Proper infiniteness refers to the identity of M, without a countability assumption unless specified.\end{standing}
+\begin{lemma}[{Local dyadic approximation in the matrix commutant gives exact retention of an old dyadic subfactor}\unittag{0D68}]\label{oa:local-dyadic-approximation-in-the-matrix-commutant-gives-exact-retention-of-an-old-dyadic-subfactor}
+Suppose a unital dyadic subfactor \(A\cong M_d\) has already been chosen, with units \(e_{ij}\). Matrix coordinates identify
+\begin{equation*}
+M\cong M_d\bar\otimes e_{11}Me_{11},\qquad
+C=A'\cap M\cong e_{11}Me_{11}.
+\tag{8}
+\end{equation*}
+The projection \(e_{11}\) is properly infinite. A finite nonzero central cut of it would make the corresponding sum of its \(d\) equivalent cuts finite, contrary to proper infiniteness of \(M\). A properly infinite projection absorbs finitely many equivalent copies of itself; consequently \(e_{11}\sim1\). Thus \(C\cong M\), so \(C\) is properly infinite and locally AFD.
+
+Write the next finitely many \(x_j\)'s as \(\sum_{r,s}b_{rs}^{(j)}e_{rs}\), with \(b_{rs}^{(j)}\in C\). Multiplication by any fixed operator is continuous for sigma-strong*: its seminorms are bounded by finitely many seminorms obtained from normal positive functionals. Lemma 3.1 in \(C\) therefore gives a dyadic \(B\subset C\) and coefficients in \(B\) whose reconstructed sums approximate the \(x_j\)'s within \(1/n\) in (1). The algebra \(A\vee B\cong A\otimes B\) is a larger dyadic factor containing \(A\) exactly. This constructs increasing \(N_n\), with approximants to the first \(n\) elements and errors tending to zero.
+\end{lemma}
+\begin{proof}
+\textbf{Exercise 7.} Explain why the relative-commutant step in Theorem 3.2 gives exact containment of the old factor.
+
+\emph{Solution.} The new matrix factor \(B\) lies in \(A'\cap M\), so it commutes with \(A\). Matrix coordinates (8) identify their generated algebra with \(M_d\otimes B\), a full matrix algebra with the shared identity. The inclusion of \(A\) is its first tensor leg, so every old matrix unit is retained exactly; only the other leg is being approximated.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}properly-\allowbreak{}infinite-\allowbreak{}injective-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}dyadic-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}197-\allowbreak{}205}
+\unituses{\ref{oa:dyadic-matrix-subfactors-of-arbitrarily-large-order-locally-approximate-finite-sets-in-properly-infinite-a}, \ref{oa:finite-full-matrix-coordinates-and-the-corner-realization-of-the-matrix-relative-commutant}, \ref{oa:the-relative-commutant-of-a-unital-matrix-subfactor-in-a-properly-infinite-algebra-is-isomorphic-to-the-am}}\end{unitnotes}
+
+\section{Balanced Kraus families and finite matrix models}
+\begin{standing}M is a finite von Neumann algebra with a faithful normal normalized trace τ and 2-norm τ(x*x)¹ᐟ². Positive series converge strongly via their bounded increasing partial sums. For nonfactor defect matching T is the canonical normal faithful center-valued trace.\end{standing}
+\begin{proposition}[{Balanced Kraus sums express intertwining energy as twice the real trace-pairing deficit}\unittag{0D60}]\label{oa:balancing-kraus-families-and-unitary-couplings-balanced-kraus-sums-express-intertwining-energy-as-twice-the}
+Call two \(n\)-tuples of unitaries \((u_k)\), \((v_k)\) in a faithfully tracial finite algebra \textbf{\(\delta\)-related} if a countable family satisfies
+\begin{equation*}
+\sum_i a_i^*a_i=\sum_i a_i a_i^*=1,
+\qquad
+\sum_i\|a_i u_k-v_k a_i\|_2^2<\delta\quad(1\le k\le n).
+\tag{15}
+\end{equation*}
+
+\textbf{Proposition 4.1.} For a family with the two balanced sums, put \(\Psi(x)=\sum_i a_i^*xa_i\). Then
+\begin{equation*}
+\sum_i\|a_i u-v a_i\|_2^2
+=2-2\operatorname{Re}\tau(u^*\Psi(v))
+\le2\|u-\Psi(v)\|_2
+\tag{16}
+\end{equation*}
+for any two unitaries \(u,v\).
+\end{proposition}
+\begin{proof}
+Expand the squared norms of finite partial sums. The two positive terms tend to \(1\) each, because \(\sum a_i^*a_i=1\), and the cross term converges to the displayed trace pairing. Strong convergence of the cp series and normality of \(\tau\) justify that limit. Since \(\tau(u^*u)=1\), the middle expression equals \(2\operatorname{Re}\tau(u^*(u-\Psi(v)))\). Cauchy--Schwarz gives its upper bound in (16).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}balancing-\allowbreak{}kraus-\allowbreak{}families-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}couplings.\allowbreak{}md:\allowbreak{}15-\allowbreak{}30}
+\unituses{\ref{oa:balancing-kraus-families-and-unitary-couplings-balanced-kraus-energy-defines-related-finite-unitary-tuples-and}, \ref{oa:balancing-kraus-families-and-unitary-couplings-a-bounded-kraus-square-sum-yields-a-normal-completely-positive}}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with a faithful normal normalized trace τ and 2-norm τ(x*x)¹ᐟ². Positive series converge strongly via their bounded increasing partial sums. For nonfactor defect matching T is the canonical normal faithful center-valued trace. The matrix reconstruction is in a II₁ factor with D⊂M a unital full matrix algebra. The model corollary also assumes injectivity. No separable-predual condition is used.\end{standing}
+\begin{corollary}[{Finite unitary tuples of an injective II₁ factor are δ-related to unitaries of a full matrix subfactor}\unittag{0D61}]\label{oa:balancing-kraus-families-and-unitary-couplings-finite-unitary-tuples-of-an-injective-ii-factor-are-related-to}
+In an injective \(\mathrm{II}_1\) factor, every finite tuple \((u_k)\) is \(\delta\)-related to a tuple of unitaries in some unital matrix subfactor, for every \(\delta>0\).
+\end{corollary}
+\begin{proof}
+The balanced reconstruction theorem used here is proved in the next section. Trace-preserving finite models gives a trace-preserving ucp reconstruction from \(M_m\) with unitary input models. Projection cuts and comparison embed \(M_m\) unitally as a subfactor \(D\subset M\), preserving its normalized trace. Choose its reconstruction errors below \(\delta/4\). Apply Theorem 3.1 with operator-norm map error below \(\delta/4\). On each unitary model the two errors add to less than \(\delta/2\) in \(2\)-norm. Equation (16) proves (15).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}balancing-\allowbreak{}kraus-\allowbreak{}families-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}couplings.\allowbreak{}md:\allowbreak{}34-\allowbreak{}34}
+\unitcredit{Uffe Haagerup, \emph{A new proof of the equivalence of injectivity and hyperfiniteness for factors on a separable Hilbert space, JFA 62, 160–201, Lemma 5.1 and Proposition 5.2} (1985)}
+\unituses{\ref{oa:balancing-kraus-families-and-unitary-couplings-balanced-kraus-sums-express-intertwining-energy-as-twice-the}, \ref{oa:balancing-kraus-families-and-unitary-couplings-trace-preserving-ucp-maps-on-a-matrix-subfactor-admit-uniformly}, \ref{oa:trace-preserving-finite-models-finite-unitary-lists-have-unitary-matrix-approximants-under-a-trace-preserving}, \ref{oa:central-afd-dimension-cut}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}PC\#\allowbreak{}3}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}balanced-\allowbreak{}kraus-\allowbreak{}completion-\allowbreak{}and-\allowbreak{}coupling-\allowbreak{}energy.\allowbreak{}md:\allowbreak{}398-\allowbreak{}409; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}balanced-\allowbreak{}kraus-\allowbreak{}completion-\allowbreak{}and-\allowbreak{}coupling-\allowbreak{}energy.\allowbreak{}md:\allowbreak{}414-\allowbreak{}414}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with a faithful normal normalized trace τ and 2-norm τ(x*x)¹ᐟ². Positive series converge strongly via their bounded increasing partial sums. For nonfactor defect matching T is the canonical normal faithful center-valued trace. The matrix reconstruction is in a II₁ factor with D⊂M a unital full matrix algebra. The model corollary also assumes injectivity. No separable-predual condition is used.\end{standing}
+\begin{theorem}[{Trace-preserving ucp maps on a matrix subfactor admit uniformly close globally balanced internal Kraus maps}\unittag{0D62}]\label{oa:balancing-kraus-families-and-unitary-couplings-trace-preserving-ucp-maps-on-a-matrix-subfactor-admit-uniformly}
+Let \(M\) be a \(\mathrm{II}_1\) factor, let \(D\subset M\) be a unital copy of \(M_m\), and let \(T:D\to M\) be ucp with \(\tau T=\tau|_D\). For every \(\varepsilon>0\), there is a finite or countable family \((a_i)\subset M\) such that
+\begin{equation*}
+\sum_i a_i^*a_i=\sum_i a_i a_i^*=1,
+\qquad
+\left\|T(x)-\sum_i a_i^*xa_i\right\|\le\varepsilon\|x\|
+\quad(x\in D).
+\tag{8}
+\end{equation*}
+The sums of positive operators converge strongly. The family defines a normal trace-preserving ucp map on all of \(M\).
+\end{theorem}
+\begin{proof}
+The proof uses simultaneous norm averaging in Lemma 2.1 and positive-defect matching in Lemma 1.1, both established below. The internal Kraus lemma gives \(m^2\) operators \(b_i\in M\) such that
+\begin{equation*}
+T(x)=\sum_i b_i^*xb_i\quad(x\in D),\qquad
+\sum_i b_i^*b_i=1.
+\tag{9}
+\end{equation*}
+Put \(c=\sum_i b_i b_i^*\). The trace-preserving expectation \(E_D\) satisfies, for every \(x\in D\),
+\begin{equation*}
+\tau(xE_D(c))=\tau(xc)=\tau(T(x))=\tau(x).
+\tag{10}
+\end{equation*}
+Nondegeneracy of the trace pairing on \(D\) gives \(E_D(c)=1\).
+
+Matrix coordinates identify \(M\) with \(D\bar\otimes Q\), where \(Q=D'\cap M\) is a \(\mathrm{II}_1\) factor. The product normalized trace is the ambient trace. Indeed the corner-coordinate construction identifies \(Q\) with \(e_{11}Me_{11}\); the corner-center identity makes this a factor. It cannot be a finite matrix algebra, since the same coordinates would then make \(M\) a finite matrix algebra. The trace of each off-diagonal matrix entry is zero, and the diagonal entries have equal trace, giving the product trace formula. Write \(c=\sum_{i,j}e_{ij}c_{ij}\), with \(c_{ij}\in Q\). Equation (10) says \(\tau(c_{ij})=\delta_{ij}\). Lemma 2.1 gives one averaging map on \(Q\) bringing every coefficient within \(\alpha\) of its scalar trace. Its unitaries \(w_\ell\) commute with \(D\). Replacing the family in (9) by
+\begin{equation*}
+\widetilde b_{i\ell}=\sqrt{\alpha_\ell}\,w_\ell b_i
+\tag{11}
+\end{equation*}
+leaves \(T|_D\) unchanged and leaves the first positive sum equal to \(1\). Its second sum \(c'\) satisfies
+\begin{equation*}
+\|c'-1\|\le\sum_{i,j}\|P(c_{ij})-\delta_{ij}1\|<m^2\alpha.
+\tag{12}
+\end{equation*}
+Choose \(0<\eta<\min(1,\varepsilon/2)\) and then \(m^2\alpha<\eta\). Relabel the finite family as \(b_1,\ldots,b_p\) and put \(a_i=\sqrt{1-\eta}\,b_i\) for \(i\le p\). Its two sums are
+\begin{equation*}
+\sum_{i\le p}a_i^*a_i=(1-\eta)1,
+\qquad \sum_{i\le p}a_i a_i^*=(1-\eta)c'\le(1-\eta)(1+\eta)1\le1.
+\tag{13}
+\end{equation*}
+The positive residuals
+\begin{equation*}
+h=\eta1,\qquad k=1-(1-\eta)c'
+\tag{14}
+\end{equation*}
+have equal scalar traces. In a factor this is equality of center-valued traces. Lemma 1.1 fills them with operators \(a_{p+1},a_{p+2},\ldots\).
+
+Let \(B(x)=\sum_{i>p}a_i^*xa_i\). For \(x\ge0\), its partial sums increase and are bounded by \(\|x\|h\), so they converge strongly. Linear combinations of positive elements define the map for every \(x\); the same argument at each matrix level gives complete positivity. Increasing positive nets can be interchanged with these positive sums in each normal positive functional, proving normality. Its norm is \(\|B(1)\|=\eta\). On \(D\), the completed map is \((1-\eta)T+B\), so its distance from \(T\) is at most \(2\eta<\varepsilon\).
+
+The completed map on \(M\) is ucp by its first sum. For \(x\ge0\), normality and traciality give
+\(\tau(\sum_i a_i^*xa_i)=\tau(x^{1/2}(\sum_i a_i a_i^*)x^{1/2})=\tau(x)\). Thus it preserves trace by its second sum. This proves every assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}balancing-\allowbreak{}kraus-\allowbreak{}families-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}couplings.\allowbreak{}md:\allowbreak{}42-\allowbreak{}50}
+\unitcredit{Uffe Haagerup, \emph{A new proof of the equivalence of injectivity and hyperfiniteness for factors on a separable Hilbert space, JFA 62, 160–201, Lemma 5.1 and Proposition 5.2} (1985)}
+\unituses{\ref{oa:balancing-kraus-families-and-unitary-couplings-one-finite-convex-average-of-inner-conjugations-sends-any}, \ref{oa:balancing-kraus-families-and-unitary-couplings-positive-elements-with-equal-center-valued-trace-are-matched-by}, \ref{oa:balancing-kraus-families-and-unitary-couplings-the-relative-commutant-of-a-unital-matrix-algebra-in-a-ii}, \ref{oa:balancing-kraus-families-and-unitary-couplings-a-bounded-kraus-square-sum-yields-a-normal-completely-positive}, \ref{oa:internal-kraus-sums-for-maps-from-matrix-subfactors-and-their-one-operator-implementation-in-properly-infi}, \texttt{ext:\allowbreak{}TL3, normal trace-\allowbreak{}preserving conditional expectation onto a unital subalgebra}}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with a faithful normal normalized trace τ and 2-norm τ(x*x)¹ᐟ². Positive series converge strongly via their bounded increasing partial sums. For nonfactor defect matching T is the canonical normal faithful center-valued trace.\end{standing}
+\begin{definition}[{Balanced Kraus energy defines δ-related finite unitary tuples and is symmetric}\unittag{0D63}]\label{oa:balancing-kraus-families-and-unitary-couplings-balanced-kraus-energy-defines-related-finite-unitary-tuples-and}
+Call two \(n\)-tuples of unitaries \((u_k)\), \((v_k)\) in a faithfully tracial finite algebra \textbf{\(\delta\)-related} if a countable family satisfies
+\begin{equation*}
+\sum_i a_i^*a_i=\sum_i a_i a_i^*=1,
+\qquad
+\sum_i\|a_i u_k-v_k a_i\|_2^2<\delta\quad(1\le k\le n).
+\tag{15}
+\end{equation*}
+
+\textbf{Exercise 10.} Show that the relation in (15) is symmetric.
+\end{definition}
+\begin{proof}
+\emph{Solution.} Replace each \(a_i\) by \(a_i^*\). The two balanced sums exchange roles. The adjoint of \(a_i u_k-v_k a_i\) is \(u_k^*a_i^*-a_i^*v_k^*\). Multiplying this on the left by \(u_k\) and on the right by \(v_k\) gives \(a_i^*v_k-u_k a_i^*\). Unitary multiplication and adjoints preserve the tracial \(2\)-norm, so every coupling energy is unchanged.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}balancing-\allowbreak{}kraus-\allowbreak{}families-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}couplings.\allowbreak{}md:\allowbreak{}15-\allowbreak{}19; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}balancing-\allowbreak{}kraus-\allowbreak{}families-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}couplings.\allowbreak{}md:\allowbreak{}248-\allowbreak{}248}\end{unitnotes}
+
+\section{Trace-space models and internal scalar coefficient corners}
+\begin{standing}M has faithful normal tracial state τ, H=L²(M,τ) with inner product linear in the second variable, and M acts on H by left multiplication. Tr and the Hilbert–Schmidt norm on B(H) count Hilbert-space dimensions. In the scalar pinching section M is a separable-predual II₁ factor.\end{standing}
+\begin{lemma}[{Near-covering orthogonal corners have small total deviation of compressed coefficients from their global trace means}\unittag{0D74}]\label{oa:near-covering-orthogonal-corners-have-small-total-deviation-of-compressed-coefficients-from-their-global-t}
+Let \(x_1,\ldots,x_m\in M\) be orthonormal in \(L^2\), let finite \(F\subset\mathcal U(M)\) contain \(1\), and let \(0<b<1\). There are nonzero mutually orthogonal projections \(f_1,\ldots,f_l\) such that
+\begin{equation*}
+\begin{aligned}
+\sum_{v\in F}\sum_{i,j=1}^m
+\|f_k x_i^*v x_jf_k-\tau(x_i^*v x_j)f_k\|_2^2
+&\le b^2\tau(f_k),\\
+\sum_{k=1}^l\tau(f_k)&>1-b^2.
+\end{aligned}
+\tag{11}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+If the indexed family is empty, take \(f_1=1\). Otherwise put \(Q=|F|m^2\), and let \(C\) be the finite set of distinct operators among the coefficients \(x_i^*v x_j\). Apply the scalar pinching theorem with \(N=M\), the set \(C\), and tolerance \(b^2/\sqrt Q\). This gives a finite partition \((p_k)\) of \(1\); remove any zero atoms. Every coefficient in the indexed family has squared pinching error less than \(b^4/Q\), so
+\[
+\sum_{v\in F}\sum_{i,j=1}^m
+\left\|\sum_k p_k x_i^*v x_jp_k-\tau(x_i^*v x_j)1\right\|_2^2<b^4.
+\]
+This tolerance accounts for repetitions in the indexed family.
+
+For each atom put
+\[
+a_k=\sum_{v\in F}\sum_{i,j=1}^m
+\|p_k x_i^*v x_jp_k-\tau(x_i^*v x_j)p_k\|_2^2.
+\]
+Errors supported on different diagonal corners are orthogonal in \(L^2\), hence \(\sum_k a_k<b^4\). Retain precisely the atoms with \(a_k\le b^2\tau(p_k)\). If any atoms are discarded, then
+\[
+b^2\sum_{\mathrm{bad}\ k}\tau(p_k)
+<\sum_{\mathrm{bad}\ k}a_k<b^4;
+\]
+if none are discarded their total trace is zero. In either case the retained trace is greater than \(1-b^2>0\), and the retained atoms prove (11). For \(v=1\), orthonormality gives \(\tau(x_i^*x_j)=\delta_{ij}\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}invariant-\allowbreak{}states-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}rank-\allowbreak{}projections.\allowbreak{}md:\allowbreak{}19-\allowbreak{}28}
+\unituses{\ref{oa:semiregular-masa-finite-list-pinching}, \ref{oa:a-weighted-total-squared-corner-error-bound-retains-a-near-covering-family-with-pointwise-relative-trace-c}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}small-\allowbreak{}corner-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}injectivity.\allowbreak{}md:\allowbreak{}112-\allowbreak{}126}\end{unitnotes}
+\begin{standing}M has faithful normal tracial state τ, H=L²(M,τ) with inner product linear in the second variable, and M acts on H by left multiplication. Tr and the Hilbert–Schmidt norm on B(H) count Hilbert-space dimensions. In the scalar pinching section M is a separable-predual II₁ factor.\end{standing}
+\begin{lemma}[{A weighted total squared corner-error bound retains a near-covering family with pointwise relative trace control}\unittag{0D75}]\label{oa:a-weighted-total-squared-corner-error-bound-retains-a-near-covering-family-with-pointwise-relative-trace-c}
+For each atom put
+\[
+a_k=\sum_{v\in F}\sum_{i,j=1}^m
+\|p_k x_i^*v x_jp_k-\tau(x_i^*v x_j)p_k\|_2^2.
+\]
+Errors supported on different diagonal corners are orthogonal in \(L^2\), hence \(\sum_k a_k<b^4\). Retain precisely the atoms with \(a_k\le b^2\tau(p_k)\). If any atoms are discarded, then
+\[
+b^2\sum_{\mathrm{bad}\ k}\tau(p_k)
+<\sum_{\mathrm{bad}\ k}a_k<b^4;
+\]
+if none are discarded their total trace is zero. In either case the retained trace is greater than \(1-b^2>0\), and the retained atoms prove (11). For \(v=1\), orthonormality gives \(\tau(x_i^*x_j)=\delta_{ij}\). \(\square\)
+\end{lemma}
+\begin{proof}
+\textbf{Exercise 8.} Bound the discarded trace in Lemma 3.1.
+
+\emph{Solution.} Summing the bad atoms' strict inequalities gives \(b^2\sum_{\mathrm{bad}}\tau(p_k)<b^4\). Divide by \(b^2\). The retained trace is greater than \(1-b^2\), so at least one atom remains.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}invariant-\allowbreak{}states-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}rank-\allowbreak{}projections.\allowbreak{}md:\allowbreak{}37-\allowbreak{}47}\end{unitnotes}
+
+\section{Small matrix corners and simultaneous Gram normalization}
+\begin{standing}M is a finite von Neumann algebra with faithful normal tracial state τ; ‖x‖₂²=τ(x*x) uses the ambient trace, including in corners. f is a nonzero projection. For joint repairs m≥1, ‖xᵢ‖≤B and B≥1. For the almost-covering conclusion M is a separable-predual II₁ factor; x₁,…,xₘ∈M are orthonormal for τ, and F⊂U(M) is finite and contains the identity. Aᵢⱼ(v)=τ(xᵢ*vxⱼ).\end{standing}
+\begin{corollary}[{A pinched orthonormal family in a separable II₁ factor admits exact matrix systems with orthogonal initial projections almost covering the trace and controlled compressed coefficients}\unittag{0D6Q}]\label{oa:gram-repair-almost-cover}
+In a separable \(\mathrm{II}_1\) factor, let \(x_1,\ldots,x_m\) be \(L^2\)-orthonormal and finite \(F\subset\mathcal U(M)\) contain \(1\). Fix \(B\ge\max(1,\|x_1\|,\ldots,\|x_m\|)\). For sufficiently small \(b>0\), there are nonzero mutually orthogonal initial projections \(e_k\) and partial isometries \(w_i(k)\) such that
+\begin{equation*}
+\begin{aligned}
+w_i(k)^*w_j(k)&=\delta_{ij}e_k,\\
+\|x_i e_k-w_i(k)\|_2&\le D_m(b)\sqrt{\tau(e_k)},\\
+\|w_i(k)^*v w_j(k)-A_{ij}(v)e_k\|_2
+&\le d_m(b)\sqrt{\tau(e_k)},\\
+A_{ij}(v)&=\tau(x_i^*v x_j),\\
+\sum_k\tau(e_k)&>\frac{1-b^2}{1+D_m(b)^2}.
+\end{aligned}
+\tag{19}
+\end{equation*}
+Put \(E_{ij}(k)=w_i(k)w_j(k)^*\) and \(s_k=\sum_i E_{ii}(k)\). Then
+\begin{equation*}
+\left\|s_k v s_k-\sum_{i,j}A_{ij}(v)E_{ij}(k)\right\|_2
+\le\sqrt m\,d_m(b)\sqrt{\tau(s_k)}.
+\tag{20}
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The Gram theorem used here is proved in the next section. Select the \(f_k\)'s of the preceding lesson and apply Theorem 2.1 to each one. Every individual squared error is bounded by their nonnegative sum, so (10) and (12) hold. Since \(e_k\le f_k\), the \(e_k\)'s are orthogonal. The trace bound follows by summing \(\tau(f_k)\le(1+D_m(b)^2)\tau(e_k)\).
+
+In the matrix coordinates \(w_i(k)\), the squared norm on the left of (20) is the sum of the \(m^2\) squared coefficient errors in (19). Its bound is \(m^2d_m(b)^2\tau(e_k)\). As \(\tau(s_k)=m\tau(e_k)\), taking square roots gives (20). \(\square\)
+
+The range projections \(s_k\) need not be mutually orthogonal. Their initial projections \(e_k\) are; that is the orthogonality used in the next selection argument. Also \(A(v)\) is a contraction: it is the compression of the unitary \(L_v\) to the span of the orthonormal \(x_i\)'s.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}13-\allowbreak{}30}
+\unitcredit{Sorin Popa, \emph{A short proof of “injectivity implies hyperfiniteness” for finite von Neumann algebras, Journal of Operator Theory 16, 261–272} (1986)}
+\unituses{\ref{oa:gram-repair-gram}, \ref{oa:gram-repair-corner-coordinates}, \ref{oa:near-covering-orthogonal-corners-have-small-total-deviation-of-compressed-coefficients-from-their-global-t}, \texttt{ext:\allowbreak{}Claire Anantharaman and Sorin Popa, An Introduction to II₁ Factors, author draft, Lemmas 11.\allowbreak{}1.\allowbreak{}12–11.\allowbreak{}1.\allowbreak{}16 and Remark 11.\allowbreak{}1.\allowbreak{}13, pp.\allowbreak{} 180–181}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}small-\allowbreak{}corner-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}injectivity.\allowbreak{}md:\allowbreak{}270-\allowbreak{}286; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}small-\allowbreak{}corner-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}injectivity.\allowbreak{}md:\allowbreak{}295-\allowbreak{}306}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with faithful normal tracial state τ; ‖x‖₂²=τ(x*x) uses the ambient trace, including in corners. f is a nonzero projection. For joint repairs m≥1, ‖xᵢ‖≤B and B≥1.\end{standing}
+\begin{theorem}[{A uniformly nearly orthonormal corner Gram family has a common large subprojection with exact orthogonal isometries and quantitative transfer of prescribed contraction coefficients}\unittag{0D6R}]\label{oa:gram-repair-gram}
+Fix \(m\ge1\) and \(B\ge1\). For sufficiently small \(b>0\) there is \(D_m(b)\to0\) as \(b\downarrow0\) with the following property. If \(f\ne0\), \(\|x_i\|\le B\), and
+\begin{equation*}
+\|f x_i^*x_j f-\delta_{ij}f\|_2\le b\sqrt{\tau(f)}
+\qquad(1\le i,j\le m),
+\tag{10}
+\end{equation*}
+there are \(e\le f\) and partial isometries \(w_1,\ldots,w_m\) such that
+\begin{equation*}
+w_i^*w_j=\delta_{ij}e,\qquad
+\tau(f-e)\le D_m(b)^2\tau(e),\qquad
+\|x_i e-w_i\|_2\le D_m(b)\sqrt{\tau(e)}.
+\tag{11}
+\end{equation*}
+If also \(\|v\|\le1\) and
+\begin{equation*}
+\|f x_i^*v x_j f-\lambda_{ij}f\|_2\le b\sqrt{\tau(f)},
+\tag{12}
+\end{equation*}
+then
+\begin{equation*}
+\|w_i^*v w_j-\lambda_{ij}e\|_2
+\le d_m(b)\sqrt{\tau(e)},\qquad
+d_m(b)=(1+B)D_m(b)+b\sqrt{1+D_m(b)^2}.
+\tag{13}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Fix
+\begin{equation*}
+0<b<\frac{1}{4m^2},
+\qquad
+D_m(b)^2=\frac{m^2b}{1-m^2b}.
+\tag{QG1}
+\end{equation*}
+This admissible modulus tends to zero for every fixed \(m\). We construct all \(m\) partial isometries together.
+
+Work first in the corner \(fMf\), whose identity is \(f\). For \(1\le i,j\le m\), set
+\[
+A_{ij}=f x_i^*x_j f-\delta_{ij}f,
+\qquad
+T=\sum_{i,j=1}^m A_{ij}^*A_{ij}\in(fMf)_+.
+\]
+Hypothesis (10) gives
+\begin{equation*}
+\tau(T)=\sum_{i,j=1}^m\|A_{ij}\|_2^2
+\le m^2b^2\tau(f).
+\tag{QG2}
+\end{equation*}
+Use one spectral projection of this positive operator:
+\[
+e=1_{[0,b]}^{\,fMf}(T).
+\]
+The superscript specifies functional calculus with identity \(f\), so \(e\le f\), including the kernel of \(T\) inside this corner. Spectral integration on \(f-e\) gives
+\[
+b\,\tau(f-e)\le\tau(T)\le m^2b^2\tau(f).
+\]
+Consequently
+\begin{equation*}
+\tau(e)\ge(1-m^2b)\tau(f)>0,
+\qquad
+\tau(f-e)\le\frac{m^2b}{1-m^2b}\tau(e),
+\qquad
+\tau(f)\le\frac{\tau(e)}{1-m^2b}.
+\tag{QG3}
+\end{equation*}
+In particular the selected projection is nonzero. Since each \(A_{ij}^*A_{ij}\le T\), compression gives
+\[
+(A_{ij}e)^*(A_{ij}e)
+=eA_{ij}^*A_{ij}e
+\le eTe\le b e.
+\]
+Thus \(\|A_{ij}e\|\le\sqrt b\), and also \(\|eA_{ij}e\|\le\sqrt b\).
+
+Let \(\mathbf1_e=\operatorname{diag}(e,\ldots,e)\), and consider the row and its Gram matrix
+\[
+X=(x_1e,\ldots,x_me),
+\qquad
+G=X^*X=[e x_i^*x_j e]_{i,j=1}^m
+\in M_m(eMe).
+\]
+Every entry of \(G-\mathbf1_e\) has norm at most \(\sqrt b\). Hence
+\begin{equation*}
+\|G-\mathbf1_e\|\le m\sqrt b<\tfrac12.
+\tag{QG4}
+\end{equation*}
+For completeness, if \(\xi=(\xi_j)\) is in a Hilbert-space representation of \((eMe)^m\), then each row of \((G-\mathbf1_e)\xi\) has norm at most \(\sqrt b\sum_j\|\xi_j\|\). Squaring, summing the \(m\) rows, and applying scalar Cauchy--Schwarz proves this matrix-norm bound. It uses no commutation of the Gram entries.
+
+The positive matrix \(G\) is therefore invertible in \(M_m(eMe)\). Bounded continuous functional calculus defines \(G^{-1/2}\) there. Put
+\begin{equation*}
+W=XG^{-1/2}=(w_1,\ldots,w_m).
+\tag{QG5}
+\end{equation*}
+Each entry is an element of \(Me\), and direct matrix multiplication gives
+\begin{equation*}
+W^*W=G^{-1/2}GG^{-1/2}=\mathbf1_e,
+\qquad
+w_i^*w_j=\delta_{ij}e.
+\tag{QG6}
+\end{equation*}
+In particular each \(w_i\) is a partial isometry with initial projection \(e\). Their range projections are mutually orthogonal, and \(w_iw_j^*\) satisfy the matrix-unit relations.
+
+We next prove the full trace error estimate. On \(M_m(eMe)\), use the unnormalized finite trace
+\[
+\operatorname{Tr}_m([z_{ij}])=\sum_{i=1}^m\tau(z_{ii}).
+\]
+Since \(X=WG^{1/2}\) and \(W^*W=\mathbf1_e\),
+\begin{equation*}
+\begin{aligned}
+\sum_{i=1}^m\|w_i-x_i e\|_2^2
+&=\operatorname{Tr}_m\bigl((W-X)^*(W-X)\bigr)\\
+&=\operatorname{Tr}_m\bigl((\mathbf1_e-G^{1/2})^2\bigr)\\
+&\le\operatorname{Tr}_m\bigl((\mathbf1_e-G)^2\bigr)\\
+&=\sum_{i,j=1}^m\|eA_{ij}e\|_2^2\\
+&\le\sum_{i,j=1}^m\|A_{ij}\|_2^2
+\le m^2b^2\tau(f).
+\end{aligned}
+\tag{QG7}
+\end{equation*}
+The scalar inequality \(|1-\sqrt t|\le|1-t|\) for \(t\ge0\), applied by functional calculus to \(G\), proves the middle inequality. The next identity is the entrywise trace expansion of the square of the self-adjoint matrix \(G-\mathbf1_e\); all products lie in the finite matrix algebra. Trace multiplication bounds prove the compression inequality.
+
+Every nonnegative individual squared error is bounded by the sum in (QG7). With (QG3) and \(b<1\), this yields
+\begin{equation*}
+\|w_i-x_i e\|_2^2
+\le\frac{m^2b^2}{1-m^2b}\tau(e)
+\le D_m(b)^2\tau(e).
+\tag{QG8}
+\end{equation*}
+Together with the trace loss in (QG3) and the relations (QG6), this proves every assertion in (11).
+
+Finally suppose (12) holds and \(\|v\|\le1\). Expand
+\[
+\begin{aligned}
+w_i^*v w_j-\lambda_{ij}e
+={}&(w_i^*-e x_i^*)v w_j\\
+&+e x_i^*v(w_j-x_j e)\\
+&+e(x_i^*v x_j-\lambda_{ij}f)e .
+\end{aligned}
+\]
+Here \(\|w_j\|=1\), \(\|x_i\|\le B\), and the last term has \(L^2\) norm at most \(b\sqrt{\tau(f)}\). Equations (QG3) and (QG8) therefore give
+\begin{equation*}
+\|w_i^*v w_j-\lambda_{ij}e\|_2
+\le\left((1+B)D_m(b)
+       +b\sqrt{1+D_m(b)^2}\right)\sqrt{\tau(e)}.
+\tag{QG9}
+\end{equation*}
+Indeed \(1+D_m(b)^2=(1-m^2b)^{-1}\). This is exactly (13). All constructions occur in an arbitrary finite von Neumann algebra with the stated faithful normal trace. Neither a factor nor a separable-predual assumption was used. \(\square\)
+
+\textbf{Second proof, by successive polar repairs.} Replace \(x_i\) by \(x_i f\); the hypotheses are unchanged and so are the final \(x_i e\)'s. For \(m=1\), Lemma 1.1 permits \(D_1(b)^2=b/(1-b)\). Suppose \(k-1\) vectors have been repaired with error \(D=D_{k-1}(b)\) and initial projection \(f'\le f\). Then
+\begin{equation*}
+\tau(f)\le(1+D^2)\tau(f'),\qquad
+\|f'x_k^*x_k f'-f'\|_2\le b\sqrt{1+D^2}\sqrt{\tau(f')}.
+\tag{14}
+\end{equation*}
+For an old partial isometry \(w_j\),
+\begin{equation*}
+\|w_j^*x_k f'\|_2
+\le\bigl(BD+b\sqrt{1+D^2}\bigr)\sqrt{\tau(f')}.
+\tag{15}
+\end{equation*}
+Expand \(w_j^*=(w_j^*-f'x_j^*)+f'x_j^*\), using the old error and the off-diagonal condition (10). Apply Lemma 1.2 with
+\begin{equation*}
+\beta=BD+b\sqrt{1+D^2},\qquad
+\alpha=\bigl(2(k-1)B+1\bigr)\beta.
+\tag{16}
+\end{equation*}
+For small \(b\), \(\alpha<1/4\). Its new initial projection \(e\le f'\) satisfies \(\tau(f')\le\tau(e)/(1-\alpha)\). Retain the old operators as \(w_j e\). Projection differences are orthogonal, so
+\begin{equation*}
+\tau(f-e)\le\frac{D^2+\alpha}{1-\alpha}\tau(e).
+\tag{17}
+\end{equation*}
+Old errors have squared bound \(D^2\tau(e)/(1-\alpha)\), and the new error has bound \(\alpha\tau(e)\). Thus the recursive choice
+\begin{equation*}
+D_k(b)^2=\frac{D_{k-1}(b)^2+\alpha}{1-\alpha}
+\tag{18}
+\end{equation*}
+proves (11). For fixed \(m,B\), induction shows every term tends to zero; all finitely many smallness conditions can therefore be met.
+
+For (13), insert \(x_i e,x_j e\) between the repaired operators. The two replacement errors are bounded by \(D_m(b)\sqrt{\tau(e)}\) and \(B D_m(b)\sqrt{\tau(e)}\). The compressed coefficient error is at most \(b\sqrt{\tau(f)}\), which is at most \(b\sqrt{1+D_m(b)^2}\sqrt{\tau(e)}\). Their sum proves (13).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}46-\allowbreak{}70}
+\unitcredit{Sorin Popa, \emph{A short proof of “injectivity implies hyperfiniteness” for finite von Neumann algebras, Journal of Operator Theory 16, 261–272} (1986)}
+\unituses{\ref{oa:gram-repair-common-spectral-cut}, \ref{oa:gram-repair-inverse-root-error}, \ref{oa:gram-repair-orthogonal-extension}, \ref{oa:gram-repair-single-column}, \ref{oa:invariant-state-trace-hilbert-inputs-products-of-two-tracial-l-operators-belong-to-l-with-sharp-h-lder-bound}, \ref{oa:positive-kernels-and-strict-lower-bounds}, \texttt{ext:\allowbreak{}Claire Anantharaman and Sorin Popa, An Introduction to II₁ Factors, author draft, Lemmas 11.\allowbreak{}1.\allowbreak{}12–11.\allowbreak{}1.\allowbreak{}16 and Remark 11.\allowbreak{}1.\allowbreak{}13, pp.\allowbreak{} 180–181}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}small-\allowbreak{}corner-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}injectivity.\allowbreak{}md:\allowbreak{}208-\allowbreak{}226}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with faithful normal tracial state τ; ‖x‖₂²=τ(x*x) uses the ambient trace, including in corners. f is a nonzero projection. For joint repairs m≥1, ‖xᵢ‖≤B and B≥1.\end{standing}
+\begin{lemma}[{A new almost-normalized column approximately orthogonal to a fixed corner frame can be repaired into its range complement after a controlled common support cut}\unittag{0D6S}]\label{oa:gram-repair-orthogonal-extension}
+Suppose \(u_1,\ldots,u_l\) are partial isometries with \(u_i^*u_j=\delta_{ij}f\), \(f\ne0\), and \(y\in M\), \(\|y\|\le B\). Assume
+\begin{equation*}
+\|f y^*y f-f\|_2\le\beta\sqrt{\tau(f)},\qquad
+\|u_j^*y f\|_2\le\beta\sqrt{\tau(f)}.
+\tag{6}
+\end{equation*}
+Put \(C=2lB+1\), and suppose \(0\le\beta<1/(4C)\). There are \(e\le f\) and \(u\) with
+\begin{equation*}
+\begin{aligned}
+u^*u&=e,&u_j^*u&=0,\\
+\|ye-u\|_2^2&\le C\beta\tau(e),&
+\tau(f-e)&\le\frac{C\beta}{1-C\beta}\tau(e).
+\end{aligned}
+\tag{7}
+\end{equation*}
+The old partial isometries \(u_j e\), together with \(u\), give an \((l+1)\)-matrix system.
+\end{lemma}
+\begin{proof}
+The scalar polar-repair lemma used here is proved below. The ranges \(u_j u_j^*\) are orthogonal. Let \(P=\sum_j u_j u_j^*\) and \(x=(1-P)yf\). Then \(\|x\|\le B\),
+\begin{equation*}
+\|x-yf\|_2\le l\beta\sqrt{\tau(f)},\qquad
+\|x^*x-f\|_2\le(2lB+1)\beta\sqrt{\tau(f)}.
+\tag{8}
+\end{equation*}
+For the second inequality expand the difference from \(f y^*y f\) and use the two operator norm bounds. Apply Lemma 1.1 with \(\alpha=C\beta<1/4\). Its polar range lies in \(1-P\), so \(u_j^*u=0\).
+
+To bound \(ye-u\), its components \(Pye\) and \(xe-u\) have orthogonal ranges. Equations (5)--(6) give
+\begin{equation*}
+\|ye-u\|_2^2\le l\beta^2\tau(f)+\alpha^2\tau(f).
+\tag{9}
+\end{equation*}
+If \(\beta>0\), compression of the first condition in (6) and Cauchy--Schwarz imply \(\|y\|^2\ge1-\beta>3/4\). Thus \(B>\sqrt3/2\), and \(C^2\ge l\). Consequently the right side in (9) is at most
+\[
+2\alpha^2\tau(f)\le\frac{2\alpha^2}{1-\alpha}\tau(e)
+\le\alpha\tau(e).
+\]
+For \(\beta=0\), \(yf\) already has orthogonal range and initial projection \(f\). The trace defect follows from Lemma 1.1. Setting \(w_j=u_j e\) and \(w_{l+1}=u\) gives \(w_i^*w_j=\delta_{ij}e\); their products \(w_iw_j^*\) satisfy all matrix-unit identities.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}228-\allowbreak{}243}
+\unituses{\ref{oa:gram-repair-single-column}, \ref{oa:invariant-state-trace-hilbert-inputs-products-of-two-tracial-l-operators-belong-to-l-with-sharp-h-lder-bound}, \texttt{ext:\allowbreak{}Claire Anantharaman and Sorin Popa, An Introduction to II₁ Factors, author draft, Lemmas 11.\allowbreak{}1.\allowbreak{}12–11.\allowbreak{}1.\allowbreak{}16 and Remark 11.\allowbreak{}1.\allowbreak{}13, pp.\allowbreak{} 180–181}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}small-\allowbreak{}corner-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}injectivity.\allowbreak{}md:\allowbreak{}170-\allowbreak{}186}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with faithful normal tracial state τ; ‖x‖₂²=τ(x*x) uses the ambient trace, including in corners. f is a nonzero projection. For joint repairs m≥1, ‖xᵢ‖≤B and B≥1.\end{standing}
+\begin{lemma}[{A small corner self-Gram defect admits a partial isometry on a large spectral subprojection with two trace error bounds}\unittag{0D6T}]\label{oa:gram-repair-single-column}
+Let \(f\ne0\) be a projection, \(x\in M\), and \(0\le\alpha<1/4\). If
+\begin{equation*}
+\|f x^*x f-f\|_2\le\alpha\sqrt{\tau(f)},
+\tag{1}
+\end{equation*}
+there are \(e\le f\) and a partial isometry \(u\) such that
+\begin{equation*}
+\begin{aligned}
+u^*u&=e,& uu^*&\le s_\ell(xf),\\
+\|xe-u\|_2^2&\le\alpha\tau(e),&
+\tau(f-e)&\le\frac{\alpha}{1-\alpha}\tau(e),\\
+\tau(f)&\le\frac{\tau(e)}{1-\alpha}.
+\end{aligned}
+\tag{2}
+\end{equation*}
+In addition \(\|xe-u\|_2^2\le\alpha^2\tau(f)\).
+\end{lemma}
+\begin{proof}
+Put \(y=xf=v h\) in polar form inside the right support \(f\), and take
+\begin{equation*}
+e=1_{[1-\sqrt\alpha,\,1+\sqrt\alpha]}(h)
+\tag{3}
+\end{equation*}
+when \(\alpha>0\). Off this interval, \(|h^2-f|\ge\sqrt\alpha(2-\sqrt\alpha)\). Spectral integration of (1) gives
+\begin{equation*}
+\tau(f-e)\le\frac{\alpha}{(2-\sqrt\alpha)^2}\tau(f)
+\le\alpha\tau(f).
+\tag{4}
+\end{equation*}
+Thus \(\tau(e)\ge(1-\alpha)\tau(f)>0\). The projection \(e\) is below the support of \(h\), so \(u=ve\) has the stated supports. On \(e\), \(|h-f|\le\sqrt\alpha\), proving the first error bound in (2). Also the scalar inequality \(|t-1|\le|t^2-1|\) for \(t\ge0\) gives
+\begin{equation*}
+\|xe-u\|_2^2=\tau((h-f)^2e)\le\|h^2-f\|_2^2
+\le\alpha^2\tau(f).
+\tag{5}
+\end{equation*}
+Rearrange (4) to obtain the two trace bounds. If \(\alpha=0\), then \(y^*y=f\); take \(e=f\), \(u=y\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}267-\allowbreak{}282}
+\unituses{\ref{oa:bounded-polar-strong-star-regularization}, \ref{oa:spectral-reduction-direct-sums}, \ref{oa:invariant-state-trace-hilbert-inputs-products-of-two-tracial-l-operators-belong-to-l-with-sharp-h-lder-bound}, \texttt{ext:\allowbreak{}Claire Anantharaman and Sorin Popa, An Introduction to II₁ Factors, author draft, Lemmas 11.\allowbreak{}1.\allowbreak{}12–11.\allowbreak{}1.\allowbreak{}16 and Remark 11.\allowbreak{}1.\allowbreak{}13, pp.\allowbreak{} 180–181}}
+\unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}small-\allowbreak{}corner-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}injectivity.\allowbreak{}md:\allowbreak{}141-\allowbreak{}159}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with faithful normal tracial state τ; ‖x‖₂²=τ(x*x) uses the ambient trace, including in corners. f is a nonzero projection. For joint repairs m≥1, ‖xᵢ‖≤B and B≥1.\end{standing}
+\begin{construction}[{One spectral projection controls all compressed Gram entries in operator norm, with relative trace loss m²b/(1−m²b)}\unittag{0D6U}]\label{oa:gram-repair-common-spectral-cut}
+Work first in the corner \(fMf\), whose identity is \(f\). For \(1\le i,j\le m\), set
+\[
+A_{ij}=f x_i^*x_j f-\delta_{ij}f,
+\qquad
+T=\sum_{i,j=1}^m A_{ij}^*A_{ij}\in(fMf)_+.
+\]
+
+Use one spectral projection of this positive operator:
+\[
+e=1_{[0,b]}^{\,fMf}(T).
+\]
+The superscript specifies functional calculus with identity \(f\), so \(e\le f\), including the kernel of \(T\) inside this corner. Spectral integration on \(f-e\) gives
+\[
+b\,\tau(f-e)\le\tau(T)\le m^2b^2\tau(f).
+\]
+Consequently
+\begin{equation*}
+\tau(e)\ge(1-m^2b)\tau(f)>0,
+\qquad
+\tau(f-e)\le\frac{m^2b}{1-m^2b}\tau(e),
+\qquad
+\tau(f)\le\frac{\tau(e)}{1-m^2b}.
+\tag{QG3}
+\end{equation*}
+In particular the selected projection is nonzero. Since each \(A_{ij}^*A_{ij}\le T\), compression gives
+\[
+(A_{ij}e)^*(A_{ij}e)
+=eA_{ij}^*A_{ij}e
+\le eTe\le b e.
+\]
+Thus \(\|A_{ij}e\|\le\sqrt b\), and also \(\|eA_{ij}e\|\le\sqrt b\).
+
+Every entry of \(G-\mathbf1_e\) has norm at most \(\sqrt b\). Hence
+\begin{equation*}
+\|G-\mathbf1_e\|\le m\sqrt b<\tfrac12.
+\tag{QG4}
+\end{equation*}
+For completeness, if \(\xi=(\xi_j)\) is in a Hilbert-space representation of \((eMe)^m\), then each row of \((G-\mathbf1_e)\xi\) has norm at most \(\sqrt b\sum_j\|\xi_j\|\). Squaring, summing the \(m\) rows, and applying scalar Cauchy--Schwarz proves this matrix-norm bound. It uses no commutation of the Gram entries.
+\end{construction}
+\begin{proof}
+Hypothesis (10) gives
+\begin{equation*}
+\tau(T)=\sum_{i,j=1}^m\|A_{ij}\|_2^2
+\le m^2b^2\tau(f).
+\tag{QG2}
+\end{equation*}
+
+Let \(\mathbf1_e=\operatorname{diag}(e,\ldots,e)\), and consider the row and its Gram matrix
+\[
+X=(x_1e,\ldots,x_me),
+\qquad
+G=X^*X=[e x_i^*x_j e]_{i,j=1}^m
+\in M_m(eMe).
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}81-\allowbreak{}85; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}93-\allowbreak{}116; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}125-\allowbreak{}130}
+\unituses{\ref{oa:spectral-reduction-direct-sums}, \ref{oa:invariant-state-trace-hilbert-inputs-products-of-two-tracial-l-operators-belong-to-l-with-sharp-h-lder-bound}}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with faithful normal tracial state τ; ‖x‖₂²=τ(x*x) uses the ambient trace, including in corners. f is a nonzero projection. For joint repairs m≥1, ‖xᵢ‖≤B and B≥1.\end{standing}
+\begin{lemma}[{Normalizing the compressed Gram row by G⁻¹ᐟ² gives a partial-isometry row and bounds the sum of squared column errors by m²b²τ(f)}\unittag{0D6V}]\label{oa:gram-repair-inverse-root-error}
+The positive matrix \(G\) is therefore invertible in \(M_m(eMe)\). Bounded continuous functional calculus defines \(G^{-1/2}\) there. Put
+\begin{equation*}
+W=XG^{-1/2}=(w_1,\ldots,w_m).
+\tag{QG5}
+\end{equation*}
+Each entry is an element of \(Me\), and direct matrix multiplication gives
+\begin{equation*}
+W^*W=G^{-1/2}GG^{-1/2}=\mathbf1_e,
+\qquad
+w_i^*w_j=\delta_{ij}e.
+\tag{QG6}
+\end{equation*}
+In particular each \(w_i\) is a partial isometry with initial projection \(e\). Their range projections are mutually orthogonal, and \(w_iw_j^*\) satisfy the matrix-unit relations.
+
+Since \(X=WG^{1/2}\) and \(W^*W=\mathbf1_e\),
+\begin{equation*}
+\begin{aligned}
+\sum_{i=1}^m\|w_i-x_i e\|_2^2
+&=\operatorname{Tr}_m\bigl((W-X)^*(W-X)\bigr)\\
+&=\operatorname{Tr}_m\bigl((\mathbf1_e-G^{1/2})^2\bigr)\\
+&\le\operatorname{Tr}_m\bigl((\mathbf1_e-G)^2\bigr)\\
+&=\sum_{i,j=1}^m\|eA_{ij}e\|_2^2\\
+&\le\sum_{i,j=1}^m\|A_{ij}\|_2^2
+\le m^2b^2\tau(f).
+\end{aligned}
+\tag{QG7}
+\end{equation*}
+The scalar inequality \(|1-\sqrt t|\le|1-t|\) for \(t\ge0\), applied by functional calculus to \(G\), proves the middle inequality. The next identity is the entrywise trace expansion of the square of the self-adjoint matrix \(G-\mathbf1_e\); all products lie in the finite matrix algebra. Trace multiplication bounds prove the compression inequality.
+\end{lemma}
+\begin{proof}
+We next prove the full trace error estimate. On \(M_m(eMe)\), use the unnormalized finite trace
+\[
+\operatorname{Tr}_m([z_{ij}])=\sum_{i=1}^m\tau(z_{ii}).
+\]
+
+Every nonnegative individual squared error is bounded by the sum in (QG7). With (QG3) and \(b<1\), this yields
+\begin{equation*}
+\|w_i-x_i e\|_2^2
+\le\frac{m^2b^2}{1-m^2b}\tau(e)
+\le D_m(b)^2\tau(e).
+\tag{QG8}
+\end{equation*}
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}132-\allowbreak{}144; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}150-\allowbreak{}163}
+\unituses{\ref{oa:gram-repair-common-spectral-cut}, \ref{oa:positive-kernels-and-strict-lower-bounds}, \ref{oa:invariant-state-trace-hilbert-inputs-products-of-two-tracial-l-operators-belong-to-l-with-sharp-h-lder-bound}}\end{unitnotes}
+\begin{standing}M is a finite von Neumann algebra with faithful normal tracial state τ; ‖x‖₂²=τ(x*x) uses the ambient trace, including in corners. f is a nonzero projection. For joint repairs m≥1, ‖xᵢ‖≤B and B≥1.\end{standing}
+\begin{lemma}[{A reconstructed corner matrix has squared ambient 2-norm equal to the sum of the squared corner-entry 2-norms}\unittag{0D6W}]\label{oa:gram-repair-corner-coordinates}
+In the matrix coordinates \(w_i(k)\), the squared norm on the left of (20) is the sum of the \(m^2\) squared coefficient errors in (19). Its bound is \(m^2d_m(b)^2\tau(e_k)\). As \(\tau(s_k)=m\tau(e_k)\), taking square roots gives (20). \(\square\)
+
+\textbf{Exercise 8.} Prove the matrix-coordinate squared norm identity used in (20).
+
+\emph{Solution.} For \(z_{ij}\in eMe\), expand \(z=\sum_{i,j}w_i z_{ij}w_j^*\). In \(\tau(z^*z)\), the relations \(w_i^*w_k=\delta_{ik}e\), followed by cyclicity and \(w_j^*w_l=\delta_{jl}e\), remove all cross terms. What remains is \(\sum_{i,j}\tau(z_{ij}^*z_{ij})\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}34-\allowbreak{}34; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}repairing-\allowbreak{}small-\allowbreak{}matrix-\allowbreak{}corners.\allowbreak{}md:\allowbreak{}315-\allowbreak{}317}
+\unituses{\ref{oa:invariant-state-trace-hilbert-inputs-products-of-two-tracial-l-operators-belong-to-l-with-sharp-h-lder-bound}}\end{unitnotes}
+
+\section{Gram repair on a central matrix piece}
+\begin{lemma}[{For a fixed matrix size m and 0<ε<1, a rational b below ε²/(512m⁶) ensures the Gram modulus obeys 4m²D\_m(b)<ε/4}\unittag{0D6L}]\label{oa:central-disintegration-and-measurable-matrix-assembly-gram-budget-uniform-in-candidates}
+Use the modulus supplied by the complete simultaneous Gram-normalization proof. For the fixed \(0<\varepsilon<1\) and every integer \(m\ge1\), choose a positive rational number with
+\begin{equation*}
+0<b(m)<\frac{\varepsilon^2}{512m^6},
+\qquad
+D_m(b)^2=\frac{m^2b}{1-m^2b}.
+\tag{DG1}
+\end{equation*}
+Such a rational exists between zero and this positive real bound. The choice implies \(m^2b(m)<1/512\), and therefore \(b(m)<1/(4m^2)\), as required by simultaneous normalization. In particular \(1/(1-m^2b(m))<2\), so
+\begin{equation*}
+D_m(b(m))^2
+<2m^2b(m)
+<\frac{\varepsilon^2}{256m^4},
+\qquad
+4m^2D_m(b(m))<\varepsilon/4.
+\tag{DG2}
+\end{equation*}
+Thus (10) holds with a specific dimension-dependent budget. For each size \(m\), this one rational tolerance is fixed before the candidate tuples and their measurable qualification sets are formed.
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}central-\allowbreak{}disintegration-\allowbreak{}and-\allowbreak{}measurable-\allowbreak{}matrix-\allowbreak{}assembly.\allowbreak{}md:\allowbreak{}25-\allowbreak{}41}
+\unituses{\ref{oa:gram-repair-gram}}\end{unitnotes}
+\begin{standing}M is finite with separable predual, faithful normal tracial state τ, center Z and normalized faithful normal center-valued trace T, with τ=(τ restricted to Z)∘T. Hilbert fibers are separable and inner products are linear in the second argument.\end{standing}
+\begin{construction}[{Countable first-qualifying selection and normalized Gram repair assemble measurable fiber models into an actual matrix algebra plus residual scalar on each central piece}\unittag{0D6M}]\label{oa:central-disintegration-and-measurable-matrix-assembly-first-qualifying-measurable-central-piece}
+Enumerate all tuples consisting of \(m\), one \(f_j\), \(m\) contractions \(x_i\) from the list \((b_j)\), and \(r\) contraction matrices \(C_l\in M_m\) with Gaussian-rational entries. These matrices form a norm dense subset of the matrix unit ball: approximate first a slight scalar contraction of the desired matrix by rational entries.
+
+For a candidate tuple put
+\[
+v_l=\sum_{i,j}(C_l)_{ij}x_ifx_j^*.
+\]
+A tuple qualifies at \(y\) when
+\begin{equation*}
+\begin{aligned}
+&\tau_y(f)\ge1/(2m),\\
+&\|f x_i^*x_j f-\delta_{ij}f\|_{2,y}\\
+&\qquad\le b(m)\sqrt{\tau_y(f)},\\
+&\|a_l(y)-v_l(y)\|_{2,y}<\kappa .
+\end{aligned}
+\tag{11}
+\end{equation*}
+All these tests are measurable: the fields and their products are measurable, and the trace is a pairing with the measurable unit vector \(\xi_y\). We use consistent representatives for this countable list of fields and the fixed finite list \((a_l)\).
+
+Every good fiber has a qualifying tuple. Choose a full matrix model from Lemma 2.1 giving error \(<\kappa/2\). Its column operators \(v_i=e_{i1}\) and first projection \(p=e_{11}\) satisfy \(v_i^*v_j=\delta_{ij}p\), \(\tau_y(p)=1/m\). Its norm contractive approximants have contraction coefficient matrices. Approximate these matrices by rational contraction matrices, \(v_i\) by \(b_j(y)\), and \(p\) by \(f_j(y)\). The bounded product inequality \(\|uv-u'v'\|_2\le\|u-u'\|_2+\|v-v'\|_2\), for contractions, makes all errors in (11) as small as required. The trace lower bound persists, and the Gram bound has a strictly positive available tolerance.
+
+Select the first qualifying tuple. Its level sets \(E_t\) form a countable measurable partition up to a null set; put \(z_t=1_{E_t}\in Z\). Discard null pieces. On \(z_tM\), use the normalized trace \(\tau_t=\tau/\tau(z_t)\). Integrating the squared Gram inequalities in (11) gives the global Gram hypothesis with \(f=z_tf_j\) and \(x_i=z_tb_{s_i}\). Gram repair gives \(e\le f\) and \(w_i^*w_j=\delta_{ij}e\), with
+
+Put \(s_t=\sum_iw_iw_i^*\). The finite algebra
+\begin{equation*}
+D_t=\operatorname{span}\{w_iw_j^*\}\oplus\mathbb C(z_t-s_t)
+\tag{15}
+\end{equation*}
+is unital in \(z_tM\); omit its second summand if it is zero. The approximant in (14) belongs to \(D_t\) and has norm at most one, since its matrix block is \(C_l\) and its residual scalar is zero.
+\end{construction}
+\begin{proof}
+\begin{equation*}
+\tau_t(f-e)\le D_m^2\tau_t(e),\qquad
+\|x_i e-w_i\|_{2,t}\le D_m\sqrt{\tau_t(e)}.
+\tag{12}
+\end{equation*}
+In particular \(e\ne0\). Since \(\|x_i\|\le1\),
+\begin{equation*}
+\|x_i f-w_i\|_{2,t}\le2D_m\sqrt{\tau_t(e)},\qquad
+\|x_i f x_j^*-w_iw_j^*\|_{2,t}\le4D_m\sqrt{\tau_t(e)}.
+\tag{13}
+\end{equation*}
+For the second inequality write \(x_i f x_j^*=(x_i f)(x_j f)^*\) and insert \(w_i,w_j\). Each matrix entry has absolute value at most one. Equations (10)--(13) therefore give
+\begin{equation*}
+\left\|z_ta_l-\sum_{i,j}(C_l)_{ij}w_iw_j^*\right\|_{2,t}
+<\kappa+4m^2D_m<\varepsilon/2.
+\tag{14}
+\end{equation*}
+Here the first error in (11) integrates to at most \(\kappa\); the second is strictly below \(\varepsilon/4\).
+
+\textbf{Exercise 8.} Describe the first-qualifying selection sets explicitly.
+
+\emph{Solution.} If \(B_t\) is the measurable set where tuple \(t\) satisfies (11), put \(E_t=B_t\setminus\bigcup_{s<t}B_s\). These sets are measurable and disjoint. Their union is the union of the \(B_t\), which contains every good fiber. Thus its complement is null.
+
+\textbf{Exercise 9.} Why does the integrated Gram estimate have the correct trace scale?
+
+\emph{Solution.} Squaring and integrating its pointwise bound gives \(\tau_t((fx_i^*x_jf-\delta_{ij}f)^*(fx_i^*x_jf-\delta_{ij}f))\le b(m)^2\tau_t(f)\). Taking square roots gives precisely the hypothesis of Gram repair in the normalized trace \(\tau_t\).
+
+\textbf{Exercise 10.} Derive the first bound in (13).
+
+\emph{Solution.} Write \(x_if-w_i=x_i(f-e)+(x_ie-w_i)\). The first term has norm at most \(\sqrt{\tau_t(f-e)}\le D_m\sqrt{\tau_t(e)}\); the second has the same bound by (12). Their sum gives \(2D_m\sqrt{\tau_t(e)}\).
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}central-\allowbreak{}disintegration-\allowbreak{}and-\allowbreak{}measurable-\allowbreak{}matrix-\allowbreak{}assembly.\allowbreak{}md:\allowbreak{}43-\allowbreak{}63; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}central-\allowbreak{}disintegration-\allowbreak{}and-\allowbreak{}measurable-\allowbreak{}matrix-\allowbreak{}assembly.\allowbreak{}md:\allowbreak{}83-\allowbreak{}88}
+\unituses{\ref{oa:central-disintegration-and-measurable-matrix-assembly-countable-dense-fiber-contractions-projections}, \ref{oa:central-disintegration-and-measurable-matrix-assembly-gram-budget-uniform-in-candidates}, \ref{oa:central-disintegration-and-measurable-matrix-assembly-injective-finite-central-fibers}, \ref{oa:gram-repair-gram}}\end{unitnotes}
+
+\section{Hypertraces, finite approximations and the uniqueness theorem}
+\begin{standing}Unless a result names another representation or class, N is a II₁ factor with separable predual and normalized faithful trace τ. Its standard space is H=L²(N,τ) with inner products linear in the first variable, trace vector \ensuremath{\hat{1}} and conjugation J. Norms with subscript 2 on N use τ. R is the tracial weak closure of the dyadic tower Aₖ=M₂\textasciicircum{}\{⊗k\} with its unital embeddings. A faithful normal concrete representation may act on an arbitrary Hilbert space K. Tr and HS on B(K) denote the ordinary operator trace and Hilbert–Schmidt norm.\end{standing}
+\begin{lemma}[{Følner projections give simultaneous matrix-unitary trace models of all words below a prescribed length}\unittag{0D6N}]\label{oa:ii-one-uniqueness-unitary-matrix-moments}
+Let \(N\subset B(K)\) be a II₁ factor satisfying the Følner condition on \(K\). Let
+\(u_1,\dots,u_n\in\mathcal U(N)\), \(k\ge1\) and \(\varepsilon>0\). There are \(m\ge1\) and unitaries
+\(v_1,\dots,v_n\in M_m\) such that
+\[
+|\tau(u(w))-\mathrm{tr}_m(v(w))|\le\varepsilon\qquad\text{for every }w\in\mathbb F_n\text{ of length less than }k,
+\]
+where \(\mathrm{tr}_m\) is the normalized trace of \(M_m\).
+\end{lemma}
+\begin{proof}
+Put \(\delta=\varepsilon/(2k)\). By (1.3) there is a nonzero finite-rank projection \(e\) with
+\(\|[u_i,e]\|_{\mathrm{HS}}\le\delta\|e\|_{\mathrm{HS}}\) for \(i\le n\) and \(|\tau(u(w))-\operatorname{Tr}(eu(w)e)/
+\operatorname{Tr}(e)|\le\delta\) for the finitely many \(w\) of length less than \(k\). Let \(m=\operatorname{Tr}(e)\) and
+\(Q=eB(K)e\cong M_m\), with normalized trace \(\mathrm{tr}\) and norm \(\|y\|_{2,Q}=\mathrm{tr}(y^*y)^{1/2}=
+\|y\|_{\mathrm{HS}}/\|e\|_{\mathrm{HS}}\).
+
+\emph{Unitaries.} Let \(T_i=eu_ie\in Q\), and let \(v_i\) be a unitary of \(Q\) with \(T_i=v_i|T_i|\) (B1). Then
+\(e-T_i^*T_i=eu_i^*(1-e)u_ie=|(1-e)u_ie|^2\) and \((1-e)u_ie=(1-e)(u_ie-eu_i)\), so
+\(\mathrm{tr}(e-|T_i|^2)=\|(1-e)u_ie\|_{\mathrm{HS}}^2/m\le\delta^2\). As \(0\le|T_i|\le e\),
+\(\mathrm{tr}((e-|T_i|)^2)\le\mathrm{tr}((e-|T_i|)(e+|T_i|))\le\delta^2\), so
+\[
+\|T_i-v_i\|_{2,Q}=\|v_i(|T_i|-e)\|_{2,Q}\le\delta,\qquad\|T_i^*-v_i^*\|_{2,Q}=\|T_i-v_i\|_{2,Q}\le\delta .
+\]
+
+\emph{Words.} Let \(w\) have length \(L<k\), with letters \(x_1,\dots,x_L\in\{u_i^{\pm1}\}\), and let \(y_l\in\{v_i^{\pm1}\}\)
+be the corresponding letters. For \(x\in\{u_i^{\pm1}\}\), \(\|[x,e]\|_{\mathrm{HS}}\le\delta\|e\|_{\mathrm{HS}}\) (for
+\(x=u_i^*\), \([u_i^*,e]=-u_i^*[u_i,e]u_i^*\)). Using \(ex_1x_2\cdots x_Le=(ex_1e)(ex_2\cdots x_Le)+ex_1(1-e)x_2\cdots x_Le\)
+and \(\|ex_1(1-e)\|_{\mathrm{HS}}=\|e[x_1,e](1-e)\|_{\mathrm{HS}}\le\delta\|e\|_{\mathrm{HS}}\), induction gives
+\(\|eu(w)e-(ex_1e)\cdots(ex_Le)\|_{2,Q}\le(L-1)\delta\). Telescoping with \(\|ex_le\|\le1\) and \(\|ex_le-y_l\|_{2,Q}\le\delta\)
+gives \(\|(ex_1e)\cdots(ex_Le)-v(w)\|_{2,Q}\le L\delta\). Hence
+\[
+|\mathrm{tr}(v(w))-\tau(u(w))|\le\|v(w)-eu(w)e\|_{2,Q}+\Big|\frac{\operatorname{Tr}(eu(w)e)}{\operatorname{Tr}(e)}-\tau(u(w))\Big|
+\le(2L-1)\delta+\delta\le2k\delta=\varepsilon .
+\]
+Identifying \(Q\) with \(M_m\) finishes the proof.
+\end{proof}
+\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}986-\allowbreak{}992}
+\unitcredit{Alain Connes, \emph{On the classification of von Neumann algebras and their automorphisms, IHÉS P/76/132, Part II} (1976)}
+\unituses{\ref{oa:ii-one-uniqueness-folner-condition}, \ref{oa:ii-one-uniqueness-word-evaluation}, \texttt{injective-\allowbreak{}factors/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor\#\allowbreak{}N2}}\end{unitnotes}
+
+\section{Nuclearity of projectionless limits}
+\begin{standing}In the folding construction G=C\_c(ℚ₂,ℤ), θ is the additive Haar integral normalized on ℤ₂, the strict cone uses θ>0 and u=1\_\{ℤ₂\}. Translation s and doubling a act by g(x−1) and g(x/2).\end{standing}
+\begin{proposition}[{Blackadar's folding limits with prescribed ordered K₀ and trace simplices are nuclear}\unittag{0D6O}]\label{oa:kt-opk-23-folded-algebra-nuclearity}
+All the algebras constructed in Theorems 5.8--5.9 are nuclear.
+\end{proposition}
+\begin{proof}
+We first give finite-dimensional completely positive approximations for \(\Gamma\). A unital finite-dimensional subalgebra \(F\subset B\) admits a unital completely positive retraction \(E:B\to F\). In each block choose a state \(\varphi_k\) of the \(e^k_{11}\)-corner and set its matrix entries to
+\(\varphi_k(e^k_{1i}be^k_{j1})\).
+Compression followed by a state is completely positive: positivity of every matrix amplification follows by evaluating its quadratic forms and then the positive functional. The matrix-unit identities give \(E(1)=1\) and \(E|_F=1_F\). Such states exist, for example from the AF corner trace construction. Thus if finitely many \(b\)'s are near \(F\), then
+\(\|E(b)-b\|\leq2\operatorname{dist}(b,F)\).
+
+Cover the circle by finitely many arcs trivializing the bundle of AF fibres, and choose a scalar partition of unity \(h_i\) subordinate to sufficiently small arcs. For a prescribed finite set of sections, their fibre values in each trivialization are uniformly close to their values at one chosen point \(t_i\). Choose a finite AF stage \(F_i\) approximating those chosen values and a retraction \(E_i\) as above. Evaluation followed by \(E_i\) gives a unital completely positive map
+\(\vartheta:\Gamma\to\bigoplus_i F_i\).
+Conversely, transport an element of \(F_i\) as a constant local fibre section, multiply by \(h_i\), extend by zero, and sum over \(i\). This gives a unital completely positive map \(\eta:\bigoplus_iF_i\to\Gamma\): every matrix amplification is positive fibrewise, and the units sum to one. The local transport respects the gluing by \(\sigma\). Uniform continuity and the retraction estimate show that \(\eta\vartheta\) approximates identity on the prescribed finite set arbitrarily well.
+
+For completeness, these factorizations give equality of the two C*-tensor norms. Completely positive contractions tensored with identity are contractions for both minimum and maximum tensor norms. The minimum estimate is the spatial Stinespring compression. For the maximum estimate one uses the same dilation with a commuting second representation: on the Stinespring pre-Hilbert space, let the second algebra act on the Hilbert-vector factor. It is bounded because its operators commute with every entry of the positive matrix defining the inner product; the inequality \(c^*c\leq\|c\|^21\) gives the norm bound. It commutes with left multiplication by the first algebra, and the Stinespring isometry intertwines its action. Compressing that commuting representation gives the asserted maximum estimate. For a nonunital second algebra, the same construction uses its unitization and then restricts to the ideal.
+
+Let \(C\) be any C*-algebra and \(z=\sum_j f_j\otimes c_j\). Coefficient convergence implies
+\((\eta\vartheta\otimes1)(z)\to z\)
+in the maximum norm, since its error is at most
+\(\sum_j\|\eta\vartheta(f_j)-f_j\|\|c_j\|\).
+Finite matrix algebras have equal maximum and minimum norms, by the matrix-unit representation argument of Proposition 6.4 in Lesson 22. The two contraction estimates therefore give
+
+\begin{equation*}
+\begin{gathered}
+\|(\eta\vartheta\otimes1)(z)\|_{\max}\\
+\leq\|(\vartheta\otimes1)(z)\|_{\min}\\
+\leq\|z\|_{\min}.
+\end{gathered}
+\tag{5.21}
+\end{equation*}
+
+Passing to the limit, and using the reverse canonical norm inequality, proves that \(\Gamma\) is nuclear.
+
+Finally the stage inclusions into \(A\) are faithful. For a tensor with its finitely many coefficients in one stage, its maximum norm in \(A\otimes_{\max}C\) is at most its maximum stage norm, whereas its minimum norm equals its minimum stage norm by faithful spatial inclusion. Nuclearity of that stage sandwiches the two ambient norms between equal numbers. Approximate the coefficients of an arbitrary algebraic tensor at a common stage; the elementary cross-norm bound makes this approximation valid in both norms. Hence both norms agree for every \(C\), also for the general construction of Theorem 5.9. This is nuclearity of the limit.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}23.\allowbreak{}md:\allowbreak{}1017-\allowbreak{}1017}
+\unitcredit{Bruce Blackadar, \emph{A simple unital projectionless C*-algebra, J. Operator Theory 5, 63–71, §§2–4} (1981)}
+\unituses{\ref{oa:kt-opk-23-dyadic-af-folding-data}, \ref{oa:kt-opk-23-blackadar-fold}, \ref{oa:kt-opk-23-prescribed-extreme-traces}, \ref{oa:kt-opk-23-finite-matrix-state-retraction}}\end{unitnotes}
+\begin{lemma}[{Any finite-dimensional unital C*-subalgebra of a unital C*-algebra admits a ucp retraction that approximates each b within twice its distance to the subalgebra}\unittag{0D6P}]\label{oa:kt-opk-23-finite-matrix-state-retraction}
+
+\end{lemma}
+\begin{proof}
+We first give finite-dimensional completely positive approximations for \(\Gamma\). A unital finite-dimensional subalgebra \(F\subset B\) admits a unital completely positive retraction \(E:B\to F\). In each block choose a state \(\varphi_k\) of the \(e^k_{11}\)-corner and set its matrix entries to
+\(\varphi_k(e^k_{1i}be^k_{j1})\).
+Compression followed by a state is completely positive: positivity of every matrix amplification follows by evaluating its quadratic forms and then the positive functional. The matrix-unit identities give \(E(1)=1\) and \(E|_F=1_F\). Such states exist, for example from the AF corner trace construction. Thus if finitely many \(b\)'s are near \(F\), then
+\(\|E(b)-b\|\leq2\operatorname{dist}(b,F)\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}23.\allowbreak{}md:\allowbreak{}1019-\allowbreak{}1022}
+\unitcredit{Bruce Blackadar, \emph{A simple unital projectionless C*-algebra, J. Operator Theory 5, 63–71, §§2–4} (1981)}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}23.\allowbreak{}md:\allowbreak{}1021-\allowbreak{}1024}\end{unitnotes}

@@ -8,13 +8,13 @@ The reviewed portion develops bernstein polynomial approximation; forced unitiza
 
 \section{Bernstein polynomial approximation}
 \begin{standing}[a,b] is a compact real interval and f is continuous complex-valued on it; the real-valued case is retained.\end{standing}
-\begin{lemma}[Affine composition and real-imaginary splitting give interval polynomial approximation\unittag{03H0}]\label{oa:bd-affine-complex-polynomial-approximation}
+\begin{lemma}[{Affine composition and real-imaginary splitting give interval polynomial approximation}\unittag{03H0}]\label{oa:bd-affine-complex-polynomial-approximation}
 This follows by bounding the mass of \(|k/n-t|>\delta\) by the second moment divided by \(\delta^2\). First use uniform continuity to choose \(\delta\), then let \(n\) grow. Affine rescaling proves the result on any compact interval.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}41-\allowbreak{}41}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD\#\allowbreak{}15}}\end{unitnotes}
 \begin{standing}J is a compact real interval containing 0, and f belongs to C(J) with f(0)=0.\end{standing}
-\begin{lemma}[Subtracting the value at zero preserves convergence with an explicit error bound\unittag{03H1}]\label{oa:bd-zero-constant-polynomial-correction}
+\begin{lemma}[{Subtracting the value at zero preserves convergence with an explicit error bound}\unittag{03H1}]\label{oa:bd-zero-constant-polynomial-correction}
 If that interval contains zero and \(f(0)=0\), subtract each approximating polynomial's value at zero to obtain polynomials with zero constant term, still converging uniformly. Hence for \(b=b^*\in B\) and continuous \(f\) on a real interval containing its spectrum and zero, with \(f(0)=0\), spectral norm estimates give \(f(b)\in B\). This includes the nonunital case. Real \(f\) can be approximated by real polynomials.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}BD.\allowbreak{}md:\allowbreak{}43-\allowbreak{}43}
@@ -22,7 +22,7 @@ If that interval contains zero and \(f(0)=0\), subtract each approximating polyn
 
 \section{Forced unitization providers}
 \begin{standing}g is continuous on [0,1], n>=1, eta,delta>0 satisfy the stated uniform-continuity bound, and the interval J=[a,b] has a<=b.\end{standing}
-\begin{lemma}[The direct Bernstein error estimate and interval approximation\unittag{03H2}]\label{oa:the-direct-bernstein-error-estimate-and-interval-approximation}
+\begin{lemma}[{The direct Bernstein error estimate and interval approximation}\unittag{03H2}]\label{oa:the-direct-bernstein-error-estimate-and-interval-approximation}
 Take a compact real interval \(J\) containing the spectrum and a continuous \(f:J\to\mathbb C\). Polynomial approximation on \(J\) can be seen directly from Bernstein polynomials. After rescaling to \([0,1]\), for real continuous \(g\) put
 
 \[
@@ -42,3 +42,186 @@ Send \(n\) to infinity and then \(\eta\) to zero; approximate the real and imagi
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}forced-\allowbreak{}unitization.\allowbreak{}md:\allowbreak{}155-\allowbreak{}169}
 \unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}cstar-\allowbreak{}forced-\allowbreak{}unitization\#\allowbreak{}23}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}cstar-\allowbreak{}forced-\allowbreak{}unitization\#\allowbreak{}24}}\end{unitnotes}
+
+\section{Finite approximation of matrix-valued functions}
+\begin{standing}Ω is locally compact Hausdorff. C₀(Ω,M\_k) has the supremum matrix norm with k≥1. Matrices of functions are identified with matrix-valued functions.\end{standing}
+\begin{lemma}[{Weighted samples uniformly approximate a matrix function vanishing at infinity}\unittag{07V6}]\label{oa:cp-weighted-samples-uniformly-approximate-a-matrix-function-vanishing-at-infinity}
+Let \(F:\Omega\to M_N(\mathbb C)\) be continuous and vanish at infinity, and let \(\varepsilon>0\). There are points \(\omega_1,\dots,\omega_L\) and functions \(g_1,\dots,g_L\) as in Lemma 5.2 with
+\[
+\sup_{\omega\in\Omega}\Bigl\|F(\omega)-\sum_lg_l(\omega)F(\omega_l)\Bigr\|\le2\varepsilon .
+\]
+\end{lemma}
+\begin{proof}
+The set \(C=\{\omega:\|F(\omega)\|\ge\varepsilon\}\) is compact; if it is empty, take \(L=0\). For \(p\in C\), the set \(U_p=\{\omega:\|F(\omega)-F(p)\|<\varepsilon\}\) is an open neighbourhood of \(p\). Choose \(p_1,\dots,p_L\) with \(C\subseteq\bigcup_lU_{p_l}\), take \(g_l\) from Lemma 5.2, and put \(\omega_l=p_l\). For every \(\omega\),
+\[
+\begin{gathered}
+F(\omega)-\sum_lg_l(\omega)F(\omega_l) \\
+=\Bigl(1-\sum_lg_l(\omega)\Bigr)F(\omega) \\
++\sum_lg_l(\omega)\bigl(F(\omega)-F(\omega_l)\bigr).
+\end{gathered}
+\]
+The first term vanishes on \(C\) and has norm less than \(\varepsilon\) off \(C\). In the second, \(g_l(\omega)\ne0\) forces \(\omega\in U_{p_l}\), so its norm is at most \(\sum_lg_l(\omega)\varepsilon\le\varepsilon\).
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}maps.\allowbreak{}md:\allowbreak{}292-\allowbreak{}295}
+\unituses{\ref{oa:cp-a-finite-open-cover-of-a-compact-subset-admits-a-compactly-supported-subpartition}}\end{unitnotes}
+
+\section{Single generators of function algebras}
+\begin{standing}Compact and locally compact spaces are Hausdorff; a Stonean space is compact extremally disconnected. Rare means nowhere dense, meager a countable union of rare sets. For compact spaces Radon measures are finite positive regular Borel measures; measurable and null sets include the completion. On arbitrary locally compact Radon spaces the measure model uses local equality.\end{standing}
+\begin{lemma}[{Real single generators of C(K) and the explicit ternary generator from separating clopens}\unittag{07VB}]\label{oa:abelian-measure-models-single-generator-compact-real}
+Let \(\Gamma\) be a compact space.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(C(\Gamma)\) is generated as a C*-algebra by a single self-adjoint element if and only if \(\Gamma\) is homeomorphic to a compact subset of \(\mathbb R\).
+\item
+  Suppose a sequence \((E_n)\) of clopen sets separates the points of \(\Gamma\): for \(\gamma\ne\gamma'\) some \(E_n\) contains exactly one of them. Then \(a=\sum_n3^{-n}(2\cdot1_{E_n}-1)\) generates \(C(\Gamma)\) as a C*-algebra.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If \(\Gamma=\varnothing\), then \(C(\Gamma)=0\), generated by its zero self-adjoint element, and \(\Gamma\) is the empty compact subset of \(\mathbb R\); (2) also gives the zero generator. Assume now that \(\Gamma\ne\varnothing\). (1) Let \(a\) generate \(C(\Gamma)\). The C*-algebra generated by \(a\) consists of uniform limits of polynomials in \(a\) without constant term, so its members are constant on the level sets of \(a\). It is all of \(C(\Gamma)\), which separates the points of \(\Gamma\) by Urysohn's lemma. So the real function \(a\) is injective, and a continuous injection of a compact space into \(\mathbb R\) is a homeomorphism onto its image. Conversely, let \(h:\Gamma\to\mathbb R\) be a homeomorphism onto its image, and put \(a=h-\min h+1\). The C*-algebra generated by \(a\) separates points and vanishes nowhere, so it is \(C(\Gamma)\) by the Stone--Weierstrass theorem.
+
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  The series converges uniformly, so \(a\) is continuous and real. Let \(\gamma\ne\gamma'\), and let \(n\) be the first index for which \(E_n\) contains exactly one of them. The terms before \(n\) agree at \(\gamma\) and \(\gamma'\), so
+  \[
+  \begin{gathered}
+  |a(\gamma)-a(\gamma')|\\
+  \ge2\cdot3^{-n}-\sum_{k>n}2\cdot3^{-k}\\
+  =3^{-n}>0 .
+  \end{gathered}
+  \]
+  So \(a\) is injective, and \(|a|\ge\frac13-\sum_{k\ge2}3^{-k}=\frac16\) everywhere. The proof of (1) applies to \(a\) directly. \(\square\)
+\end{enumerate}
+\end{proof}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}operator-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}642-\allowbreak{}645}
+\unituses{\texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}function-\allowbreak{}algebras\#\allowbreak{}8}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}function-\allowbreak{}algebras\#\allowbreak{}19}}\end{unitnotes}
+
+\section{Separated compactly supported approximation}
+\begin{standing}Topology uses Hausdorff locally compact spaces where stated, with arbitrary compact sets and finite covers. Hilbert spaces are arbitrary and no countability assumptions are made.\end{standing}
+\begin{theorem}[{Finite sums of separated compactly supported continuous functions approximate continuous product functions with a common compact support bound}\unittag{07VA}]\label{oa:finite-sums-of-separated-compactly-supported-continuous-functions-approximate-continuous-product-functions}
+On compact \(K\times L\), the span of products \(u(x)v(y)\), with factors continuous on the respective compact sets, is uniformly dense by CF Section 5: it is a unital self-adjoint algebra separating pairs of points. For functions on LCH spaces one can use factors in \(C_c\), and retain common compact support. Indeed, choose fixed compact cutoffs equal to one on a given compact rectangle and larger compact support rectangles. On the larger rectangle their \(C_c\) restrictions, together with constants, separate points by (H0.1); CF Section 5 applies. Multiply the approximants by the fixed two cutoffs. The error remains uniformly small everywhere, because the target is zero off the smaller support and both approximant and target are supported in the larger rectangle. The same finite partition of a compact image proves compact-support approximation of Banach-valued functions by finite scalar functions times fixed vectors. These constructions use finite covers, not a countable exhaustion.
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}TOPOLOGY.\allowbreak{}md:\allowbreak{}36-\allowbreak{}36}
+\unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}TOPOLOGY\#\allowbreak{}2}, \ref{oa:finite-products-of-compact-spaces-are-compact-by-a-finite-cover-of-each-fibre-strip}, \ref{oa:calculus-foundations-stone-weierstrass}, \ref{oa:sw-finite-compact-tensor-density-without-hausdorffness}}
+\unitalso{KT-\allowbreak{}KK/\allowbreak{}supporting/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}compact-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}25-\allowbreak{}25; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW/\allowbreak{}repaired-\allowbreak{}20261004/\allowbreak{}compact-\allowbreak{}topology-\allowbreak{}and-\allowbreak{}hilbert-\allowbreak{}tensors.\allowbreak{}md:\allowbreak{}36-\allowbreak{}36}\end{unitnotes}
+
+\section{Algebraic derivations, norm-continuous flows and full fixed corners}
+\begin{lemma}[{Explicit real Bernstein polynomials approximate absolute value on [−R,R] with error at most R/√n}\unittag{07V5}]\label{oa:dfd-explicit-real-bernstein-polynomials-approximate-absolute-value-on-r-r-with-error-at-mos}
+For every \(R>0\), real polynomials approximate \(s\mapsto|s|\) uniformly on \([-R,R]\), with error at most \(R/\sqrt n\) for the polynomial constructed below.
+\end{lemma}
+\begin{proof}
+For \(0\le t\le1\) put
+
+\[w_k(t)=\binom nk t^k(1-t)^{n-k},\qquad 0\le k\le n.\]
+
+They are nonnegative and sum to one by the binomial formula. The identities \(k\binom nk=n\binom{n-1}{k-1}\) and \(k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}\), with out-of-range terms taken as zero, give
+
+\[\sum_k k w_k=nt,\qquad
+\sum_k k(k-1)w_k=n(n-1)t^2,\qquad
+\sum_k (k/n-t)^2w_k=\frac{t(1-t)}n.\]
+
+For \(n=1\), the middle identity reads zero on both sides and the remaining formulas still hold. Finite weighted Cauchy--Schwarz gives
+\(\sum_k w_k|k/n-t|\le(\sum_k w_k(k/n-t)^2)^{1/2}\).
+This inequality follows directly by expanding the nonnegative sum \(\sum_k w_k(a_k-c)^2\) and minimizing in \(c\), or by ordinary finite-sum Cauchy--Schwarz with factors \(\sqrt{w_k}\) and \(\sqrt{w_k}|k/n-t|\).
+
+The polynomial
+
+\[B_n(t)=\sum_{k=0}^n |2Rk/n-R|w_k(t)\]
+
+satisfies, using \(||u|-|v||\le|u-v|\),
+
+\[|B_n(t)-|2Rt-R||
+\le2R\sum_k w_k|k/n-t|
+\le2R\sqrt{\frac{t(1-t)}n}\le\frac R{\sqrt n}.\]
+
+Set \(P_n(s)=B_n((s+R)/(2R))\). This is a real polynomial in \(s\) and has the claimed bound. If \(R=0\), the zero polynomial is sufficient.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L34.\allowbreak{}md:\allowbreak{}498-\allowbreak{}498}
+\unituses{\ref{oa:hilbert-tools-and-concrete-positivity-section}}\end{unitnotes}
+
+\section{Real lattice approximation on a compact space}
+\begin{lemma}[{A unital closed real lattice of continuous functions separating points of a compact Hausdorff space contains all continuous real functions}\unittag{07V9}]\label{oa:finite-cp-models-tensor-and-unitization-inputs-lattice-two-point-interpolation-density}
+Here is the entire surjectivity step. Let \(\mathcal R=\Gamma(C_{\rm sa})\), a closed real linear space of real continuous functions. It contains the constants and separates points. It also contains \(|f|\) for every \(f\in\mathcal R\), by continuous calculus of a self-adjoint preimage; hence it contains the pointwise minima and maxima of every finite family.
+
+Given \(g\in C(K,\mathbb R)\) and \(\varepsilon>0\), for any \(x,y\in K\) there is \(f_{xy}\in\mathcal R\) with \(f_{xy}(x)=g(x)\) and \(f_{xy}(y)=g(y)\). For distinct points rescale a separating real function and add a constant; for identical points use a constant. For fixed \(x\), the open sets \(f_{xy}>g-\varepsilon\), as \(y\) varies, cover \(K\). Take a finite subcover and let \(f_x\) be the maximum of its functions. Then \(f_x>g-\varepsilon\) on \(K\), while \(f_x(x)=g(x)\). The open sets \(f_x<g+\varepsilon\), as \(x\) varies, also cover \(K\). Take a finite subcover and let \(f\) be the minimum of its \(f_x\)'s. At every point,
+
+\[
+g-\varepsilon<f<g+\varepsilon.
+\]
+
+Thus \(\mathcal R\) is uniformly dense in the real continuous functions; closedness makes it all of them. Splitting real and imaginary parts proves \(\Gamma(C)=C(K)\). The empty-space issue does not arise for this nonzero unital \(C\), whose state/character construction already made \(K\ne\varnothing\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}finite-\allowbreak{}cp-\allowbreak{}models-\allowbreak{}tensor-\allowbreak{}and-\allowbreak{}unitization-\allowbreak{}inputs.\allowbreak{}md:\allowbreak{}220-\allowbreak{}228}\end{unitnotes}
+
+\section{Topological K-theory, Chern characters, projective bundles and graded boundary signs}
+\begin{standing}Complex K-theory of Hausdorff spaces. For locally compact X, compact supports use C₀(X); the relative ideal for closed Y is C₀(X\textbackslash\{\}Y).\end{standing}
+\begin{lemma}[{Closed restriction of vanishing functions has the zero-extension ideal as kernel}\unittag{07VC}]\label{oa:closed-restriction-of-vanishing-functions-has-the-zero-extension-ideal-as-kernel}
+For a locally compact \(X\) and closed \(Y\), restriction gives an exact sequence
+
+\begin{equation*}
+\begin{aligned}
+0&\longrightarrow C_0(X\setminus Y)\xrightarrow{j}C_0(X)\\
+&\xrightarrow{r}C_0(Y)\longrightarrow0.
+\end{aligned}
+\tag{1.3}
+\end{equation*}
+
+The map \(j\) extends functions by zero.
+\end{lemma}
+\begin{proof}
+Write \(X^+\) for the one-point compactification, adding a disjoint point if \(X\) is compact. The subspace \(Y\cup\{\infty\}\) is closed in \(X^+\). A function in \(C_0(Y)\), set equal to zero at infinity, is continuous there.
+
+We recall the extension argument to avoid imposing normality on \(X\). A compact Hausdorff space is normal: separate each pair of points in two disjoint closed sets by disjoint open neighborhoods, and use compactness twice to obtain neighborhoods of the whole sets with disjoint closures. Normality gives a function separating two closed sets: choose open sets indexed by dyadic rationals with \(\overline{U_a}\subset U_b\) for \(a<b\), and take the infimum of the indices of the sets containing a point. The nested-closure condition proves continuity of this function and its prescribed values zero and one.
+
+For a real function \(f\) on a closed subset, \(|f|\leq M\), apply this separation to the sets where \(f\leq-M/3\) and \(f\geq M/3\). It gives a function \(h\) on the compact ambient space with \(|h|\leq M/3\) and \(|f-h|\leq2M/3\) on the closed subset. Repeat for the residual. The successive extensions have norms at most \(M(2/3)^k/3\); their uniformly convergent sum extends \(f\). Apply this separately to real and imaginary parts on \(Y\cup\{\infty\}\). The resulting extension has value zero at infinity and belongs to \(C_0(X)\). Thus \(r\) is onto.
+
+Its kernel consists of functions vanishing on \(Y\). Such a function restricts to an element of \(C_0(X\setminus Y)\): each set where its absolute value is at least \(\varepsilon>0\) is compact and disjoint from \(Y\). Conversely these compact level sets show that zero extension is continuous across \(Y\) and vanishes at infinity. They prove the kernel assertion and injectivity of \(j\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}12.\allowbreak{}md:\allowbreak{}32-\allowbreak{}42}
+\unituses{\ref{oa:continuous-scalar-functions-on-a-closed-subset-of-compact-hausdorff-space-have-an-extension}}\end{unitnotes}
+\begin{standing}Complex K-theory of Hausdorff spaces. For locally compact X, compact supports use C₀(X); the relative ideal for closed Y is C₀(X\textbackslash\{\}Y).\end{standing}
+\begin{lemma}[{Continuous scalar functions on a closed subset of compact Hausdorff space have an extension}\unittag{07VD}]\label{oa:continuous-scalar-functions-on-a-closed-subset-of-compact-hausdorff-space-have-an-extension}
+We recall the extension argument to avoid imposing normality on \(X\). A compact Hausdorff space is normal: separate each pair of points in two disjoint closed sets by disjoint open neighborhoods, and use compactness twice to obtain neighborhoods of the whole sets with disjoint closures. Normality gives a function separating two closed sets: choose open sets indexed by dyadic rationals with \(\overline{U_a}\subset U_b\) for \(a<b\), and take the infimum of the indices of the sets containing a point. The nested-closure condition proves continuity of this function and its prescribed values zero and one.
+
+For a real function \(f\) on a closed subset, \(|f|\leq M\), apply this separation to the sets where \(f\leq-M/3\) and \(f\geq M/3\). It gives a function \(h\) on the compact ambient space with \(|h|\leq M/3\) and \(|f-h|\leq2M/3\) on the closed subset. Repeat for the residual. The successive extensions have norms at most \(M(2/3)^k/3\); their uniformly convergent sum extends \(f\). Apply this separately to real and imaginary parts on \(Y\cup\{\infty\}\). The resulting extension has value zero at infinity and belongs to \(C_0(X)\). Thus \(r\) is onto.
+\end{lemma}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}12.\allowbreak{}md:\allowbreak{}46-\allowbreak{}48}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}12.\allowbreak{}md:\allowbreak{}47-\allowbreak{}49}\end{unitnotes}
+\begin{standing}Complex K-theory of Hausdorff spaces. For locally compact X, compact supports use C₀(X); the relative ideal for closed Y is C₀(X\textbackslash\{\}Y).\end{standing}
+\begin{lemma}[{Compact subsets of a locally compact Hausdorff space have compact cutoffs}\unittag{07VE}]\label{oa:compact-subsets-of-a-locally-compact-hausdorff-space-have-compact-cutoffs}
+The same normality construction gives the compact cutoffs used later in the course. If \(F\subset X\) is compact, local compactness gives finitely many open neighborhoods covering \(F\) whose closures in \(X\) are compact; let \(U\) be their union. Separate the disjoint closed sets \(F\) and \(X^+\setminus U\) in the compact space \(X^+\) by the dyadic construction above. Its function \(h\) satisfies \(0\leq h\leq1\), is one on \(F\), and is zero off \(U\). Its support is contained in the compact closure of \(U\) in \(X\), so \(h\in C_c(X)\). No normality of the noncompact space is assumed.
+\end{lemma}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}12.\allowbreak{}md:\allowbreak{}52-\allowbreak{}52}
+\unituses{\ref{oa:continuous-scalar-functions-on-a-closed-subset-of-compact-hausdorff-space-have-an-extension}}
+\unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}12.\allowbreak{}md:\allowbreak{}53-\allowbreak{}53}\end{unitnotes}
+
+\section{Foundations for compact-group averaging}
+\begin{standing}X and Y are compact Hausdorff spaces with finite positive Radon measures where specified. Hilbert and Banach spaces may be nonseparable. Zorn's principle is available.\end{standing}
+\begin{theorem}[{Real and complex Stone–Weierstrass approximation on compact spaces}\unittag{07V7}]\label{oa:real-and-complex-stone-weierstrass-approximation-on-compact-spaces}
+Let \(A\subset C(X,\mathbb R)\) be a unital algebra separating the points of a compact Hausdorff space. Its uniform closure \(\overline A\) is still an algebra: uniformly convergent sequences are uniformly bounded, so products converge uniformly. Polynomial approximation of \(|t|\) on \([-\|h\|_\infty,\|h\|_\infty]\) shows that \(|h|\in\overline A\) whenever \(h\in\overline A\). Hence maxima and minima of two elements belong to \(\overline A\), by \(\max(h,k)=(h+k+|h-k|)/2\) and the corresponding minus sign for the minimum.
+
+Fix \(f\in C(X,\mathbb R)\) and \(\varepsilon>0\). For each \(x,y\in X\), separation and affine rescaling give \(h_{xy}\in A\) with values \(f(x),f(y)\) at those two points; use a constant if \(x=y\). For fixed \(x\), the sets on which \(h_{xy}>f-\varepsilon\) cover \(X\). A finite subcover and their maximum give \(h_x\in\overline A\), with \(h_x>f-\varepsilon\) everywhere and \(h_x(x)=f(x)\). The sets on which \(h_x<f+\varepsilon\) also cover \(X\). Their finite subcover and the minimum of the corresponding \(h_x\)'s give \(h\in\overline A\) with \(f-\varepsilon<h<f+\varepsilon\). Thus \(\overline A=C(X,\mathbb R)\). For a conjugation-closed complex algebra, real and imaginary parts belong to it and its real-valued part separates points; applying the real conclusion to both parts proves the complex Stone--Weierstrass theorem.
+\end{theorem}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}supporting/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}compact-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}21-\allowbreak{}23}
+\unituses{\ref{oa:bernstein-polynomials-approximate-continuous-functions-uniformly}}\end{unitnotes}
+\begin{standing}X and Y are compact Hausdorff spaces with finite positive Radon measures where specified. Hilbert and Banach spaces may be nonseparable. Zorn's principle is available.\end{standing}
+\begin{lemma}[{Bernstein polynomials approximate continuous functions uniformly}\unittag{07V8}]\label{oa:bernstein-polynomials-approximate-continuous-functions-uniformly}
+For a continuous real function \(f\) on \([0,1]\), its Bernstein polynomial is
+\[
+B_nf(t)=\sum_{k=0}^n f(k/n)\binom nk t^k(1-t)^{n-k}.
+\]
+\end{lemma}
+\begin{proof}
+The binomial weights sum to one. Differentiating \((a+b)^n\) once and twice and setting \(a=t,b=1-t\) gives their mean \(t\) and variance \(t(1-t)/n\). Consequently the sum of the weights with \(|k/n-t|\geq\delta\) is at most \(1/(4n\delta^2)\). Uniform continuity gives
+\[
+\|B_nf-f\|_\infty\leq\varepsilon+
+ 2\|f\|_\infty/(4n\delta^2)
+\]
+after choosing \(\delta\) so that the oscillation within \(\delta\) is below \(\varepsilon\). Thus polynomials approximate every continuous function uniformly, including the absolute-value function on a bounded real interval after affine rescaling. Uniform continuity here follows directly from compactness: choose for each point a neighbourhood on which the oscillation is small, take a finite subcover, and use the Lebesgue-number argument on the compact interval. Its proof is to assume no such number exists, choose intervals of lengths tending to zero that violate it, and extract a convergent sequence of their centres; an open member containing the limit gives the contradiction.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}supporting/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}compact-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}10-\allowbreak{}19}\end{unitnotes}

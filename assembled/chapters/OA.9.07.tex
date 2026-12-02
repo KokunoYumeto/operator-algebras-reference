@@ -1,0 +1,1808 @@
+% OA OA.9.07: Extensions, Ext and Brown-Douglas-Fillmore theory. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{Extensions, Ext and Brown-Douglas-Fillmore theory}
+\chaptermark{Extensions}
+\label{oa:OA.9.07}
+
+\section{Stabilized dilation and semisplit extensions}
+\begin{standing}For the stabilized extension application A is separable and B is nonzero and σ-unital; H\_B is the standard module, D=K(H\_B), and Q=M(D)/D.\end{standing}
+\begin{theorem}[{A CP contraction into standard-module adjointables is the top-left corner of a faithful representation on two standard modules; nondegeneracy can be preserved}\unittag{0GZK}]\label{oa:completely-positive-maps-and-the-ksgns-construction-faithful-two-corner-dilation}
+Let \(A\) be separable and \(B\ne0\) be \(\sigma\)-unital. Every completely positive contraction \(\phi:A\to\mathcal L(H_B)\) is the upper-left corner of a faithful *-homomorphism
+\begin{equation*}
+\rho:A\longrightarrow M_2(\mathcal L(H_B)).
+\tag{8.3}
+\end{equation*}
+If \(\phi\) is nondegenerate, \(\rho\) may be chosen nondegenerate. For unital \(A\), a unital \(\phi\) therefore admits a unital \(\rho\).
+\end{theorem}
+\begin{proof}
+The zero domain is immediate; assume \(A\ne0\). Apply Theorem 1.1 to the unital extension in Lemma 8.1. It gives \(F\), \(\pi^\dagger\) and an adjointable isometry \(V:H_B\to F\). Restrict the representation to \(A\); no nondegeneracy of this restriction is claimed.
+
+The module \(F\) is countably generated. Indeed, take a countable norm-dense subset \((a_i)\) of \(A^\dagger\) and countable module generators \((x_j)\) of \(H_B\), which exist because \(B\) is \(\sigma\)-unital. The tensors \([a_i\otimes x_j]\) generate: approximate the algebra factor in norm and the module factor by finite sums \(x_jb_j\), using (2.6). Therefore the complemented submodule \(F_0=(1-VV^*)F\) is countably generated too, by projecting those generators.
+
+Choose a faithful representation of \(A\) on a separable Hilbert space {[}\emph{Representations and positive functionals}, Proposition 7.8{]}. Restricting to its essential subspace preserves faithfulness and makes it nondegenerate. Countable amplification makes this space isomorphic to \(\ell^2\). Exterior tensoring with \(B\) gives a faithful nondegenerate representation \(\sigma:A\to\mathcal L(H_B)\). Faithfulness also follows directly: if \(\sigma(a)\) vanished, its action on \(\xi\otimes b\), for a nonzero \(b\in B\), would force the original Hilbert-space operator on every \(\xi\) to vanish.
+
+Now use \(\pi\oplus\sigma\) on \(F\oplus H_B\). The decomposition
+\begin{equation*}
+F\oplus H_B
+=VH_B\oplus(F_0\oplus H_B)
+\cong H_B\oplus H_B
+\tag{8.4}
+\end{equation*}
+uses the isometry \(V\) in the first summand and \emph{Kasparov's stabilization theorem}, Theorem 3.1, in the second. Transporting the representation through this unitary gives a faithful (8.3). Its upper-left compression is \(V^*\pi(a)V=\phi(a)\).
+
+If \(\phi\) is nondegenerate, instead start with its strict minimal dilation for \(A\) itself. Its representation is nondegenerate, its \(V\) is an isometry, and the same countable-generation argument applies. The direct sum with \(\sigma\), and then unitary transport, preserve nondegeneracy. For unital \(A\), a nondegenerate representation sends its identity to the identity, proving the last assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{hilbert-\allowbreak{}c-\allowbreak{}star-\allowbreak{}modules-\allowbreak{}and-\allowbreak{}morita-\allowbreak{}equivalence/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}maps-\allowbreak{}and-\allowbreak{}the-\allowbreak{}ksgns-\allowbreak{}construction.\allowbreak{}md:\allowbreak{}380-\allowbreak{}385}
+\unitcredit{Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, Corollary II.7.5.3} (2006); Gennadi G. Kasparov, \emph{Hilbert C*-modules: theorems of Stinespring and Voiculescu, Journal of Operator Theory 4, 133–150} (1980)}
+\unituses{\ref{oa:completely-positive-maps-and-the-ksgns-construction-strict-ksgns}, \ref{oa:completely-positive-maps-and-the-ksgns-construction-forced-unitization-ucp}, \ref{oa:completely-positive-maps-and-the-ksgns-construction-countable-dilation-complement}, \ref{oa:kasparovs-stabilization-theorem-kasparov-stabilization}, \ref{oa:kasparovs-stabilization-theorem-countably-generated-standard-module}, \ref{oa:tensor-products-and-c-star-correspondences-localization-at-any-faithful-coefficient-representation-is}, \texttt{ext:\allowbreak{}Representations and positive functionals, Theorem 7.\allowbreak{}2 and Proposition 7.\allowbreak{}8, faithful representation and separable realization}}\end{unitnotes}
+\begin{standing}For the stabilized extension application A is separable and B is nonzero and σ-unital; H\_B is the standard module, D=K(H\_B), and Q=M(D)/D.\end{standing}
+\begin{proposition}[{A contractively CP-lifted Busby map has a complementary quotient corner whose direct sum has a homomorphic lift; conversely such a split sum gives CP lifts of both corners}\unittag{0GZL}]\label{oa:completely-positive-maps-and-the-ksgns-construction-complementary-busby-map}
+Let \(B\ne0\) be \(\sigma\)-unital, put \(D=\mathcal K(H_B)\), and let \(Q=M(D)/D\), with quotient map \(p\). The standard-module compact algebra is \(B\otimes\mathcal K\), so this is the stabilized corona. A *-homomorphism \(\tau:A\to Q\), called a Busby map, specifies an extension; it is \textbf{semisplit} here if it has a completely positive contractive lift \(\phi:A\to M(D)=\mathcal L(H_B)\). A homomorphic lift specifies a split extension.
+\end{proposition}
+\begin{proof}
+Assume \(A\) is separable. Theorem 8.2 dilates the lift to \(\rho:A\to M_2(M(D))\). Set \(\beta=p^{(2)}\rho\), and write \(e=\operatorname{diag}(1,0)\). Its upper-left corner is \(\tau\). For \(a\in A\),
+\begin{equation*}
+\begin{aligned}
+((1-e)\beta(a)e)^*((1-e)\beta(a)e)
+&=e\beta(a^*a)e\\
+&\quad-e\beta(a)^*e\beta(a)e=0.
+\end{aligned}
+\tag{9.1}
+\end{equation*}
+The last equality is precisely multiplicativity of \(\tau\). Therefore the lower-left corner vanishes; apply the same argument to \(a^*\) to get a zero upper-right corner. It follows that
+\begin{equation*}
+\beta(a)=\begin{pmatrix}\tau(a)&0\\0&\tau_-(a)\end{pmatrix},
+\tag{9.2}
+\end{equation*}
+where \(\tau_-\) is also a *-homomorphism. The direct sum of these two Busby maps has the homomorphic lift \(\rho\). Thus their sum is split, and \(\tau_-\) gives an inverse for \(\tau\) in the stabilized extension semigroup modulo split extensions.
+
+Conversely, when a direct sum has a homomorphic lift, compression of that lift gives a completely positive contractive lift of each summand. Passing between this representative-level statement and invertibility of stable equivalence classes is the prerequisite \emph{Ext groups, absorption and Brown--Douglas--Fillmore theory}, Section 1 and Theorem 2.3, in \emph{Kasparov's KK-theory}: for separable \(A\), a Busby map into the stabilized corona represents an invertible class in \(\operatorname{Ext}(A,B)\) if and only if it admits such a lift. Section 1 defines stable strong equivalence, and Theorem 2.3 proves the class-level converse by conjugating a split lift and compressing to the original corner. Its arbitrary-coefficient statement applies, in particular, for the sigma-unital coefficient algebra \(B\) and separable \(A\) used in this section and the corona of \(B\otimes\mathbb K\). Blackadar, Theorem 15.7.1, credits the result. Its Stinespring input is the construction proved in Sections 1--4 here, which does not use Ext or this application; the proof dependence is therefore at the result level and is not circular. Class equality is not literal equality of chosen Busby maps.
+\end{proof}
+\begin{unitnotes}\unitsource{hilbert-\allowbreak{}c-\allowbreak{}star-\allowbreak{}modules-\allowbreak{}and-\allowbreak{}morita-\allowbreak{}equivalence/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}maps-\allowbreak{}and-\allowbreak{}the-\allowbreak{}ksgns-\allowbreak{}construction.\allowbreak{}md:\allowbreak{}408-\allowbreak{}426}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, 2nd ed., Theorem 15.7.1} (1998)}
+\unituses{\ref{oa:completely-positive-maps-and-the-ksgns-construction-faithful-two-corner-dilation}, \ref{oa:multiplier-and-adjointable-identifications-for-standard-modules}}\end{unitnotes}
+\begin{standing}For the stabilized extension application A is separable and B is nonzero and σ-unital; H\_B is the standard module, D=K(H\_B), and Q=M(D)/D.\end{standing}
+\begin{lemma}[{For unital domain and unital Busby map a CP contractive lift can be made unital, giving a unital complementary Busby map}\unittag{0GZM}]\label{oa:completely-positive-maps-and-the-ksgns-construction-unitalize-busby-lift}
+For a unital \(A\) and unital \(\tau\), a contractive lift need not itself be unital. It can be repaired. Choose a state \(\omega\) of \(A\) and set
+\begin{equation*}
+\psi(a)=\phi(a)+\omega(a)(1-\phi(1)).
+\tag{9.3}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The added map is completely positive since \(1-\phi(1)\geq0\), and its quotient is zero because \(p(\phi(1))=1_Q\). Thus \(\psi\) is a unital completely positive lift of \(\tau\). Theorem 8.2 gives a unital representation dilating \(\psi\), so the lower-right map in (9.2) is unital as well. This is the required unital variant of the inverse construction. Unitality of the domain alone cannot make a dilation unital while preserving an arbitrary nonunital upper-left map.
+\end{proof}
+\begin{unitnotes}\unitsource{hilbert-\allowbreak{}c-\allowbreak{}star-\allowbreak{}modules-\allowbreak{}and-\allowbreak{}morita-\allowbreak{}equivalence/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}maps-\allowbreak{}and-\allowbreak{}the-\allowbreak{}ksgns-\allowbreak{}construction.\allowbreak{}md:\allowbreak{}428-\allowbreak{}433}
+\unituses{\ref{oa:completely-positive-maps-and-the-ksgns-construction-faithful-two-corner-dilation}, \ref{oa:completely-positive-maps-and-the-ksgns-construction-complementary-busby-map}}\end{unitnotes}
+
+\section{Fredholm normalization of the index boundary}
+\begin{theorem}[{For Fredholm operators on any infinite-dimensional H the Calkin boundary is kernel dimension minus cokernel dimension, including finite matrix amplifications}\unittag{0GYR}]\label{oa:kt-opk-07-fredholm-calkin-sign}
+For an infinite-dimensional Hilbert space \(H\), the extension
+
+\[
+0\longrightarrow\mathcal K(H)\longrightarrow B(H)
+\xrightarrow{\pi}Q(H)\longrightarrow0
+\]
+
+has connecting map
+
+\begin{equation*}
+\partial[\pi(T)]
+=\dim\ker T-\dim\ker T^*
+=\operatorname{Ind}(T)
+\tag{6.1}
+\end{equation*}
+
+under the rank normalization \(K_0(\mathcal K(H))\cong\mathbb Z\), for every Fredholm \(T\), and for finite matrices by acting on \(H^n\). Thus \(\partial=-\kappa_*\) in the notation of the preceding lesson.
+\end{theorem}
+\begin{proof}
+\href{https://kokunoyumeto.github.io/open-math-courses-public/courses/OA-FOUND-REMAINDER/reader/fredholm-operators-and-stable-index.html\#1-invertibility-modulo-compact-operators}{The Fredholm prerequisite, Theorem 1.1 and Corollary 1.2, gives closed range and finite-dimensional defects.} In the polar decomposition \(T=v|T|\), the projections \(1-v^*v\) and \(1-vv^*\) are precisely the kernel and cokernel projections, so they are finite rank. In the quotient, \(\pi(v)\) is unitary and \(\pi(|T|)\) is positive invertible, by its Corollary 1.2. The positive logarithm joins \(\pi(|T|)\) to 1, so \([\pi(T)]=[\pi(v)]\). Proposition 5.1 applies to \(v\). Lesson 4, Example 5.2, identifies a finite-rank projection's class with its rank, giving (6.1). The proof uses no separability assumption. Changing the Fredholm lift by a compact operator leaves the index unchanged by \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/OA-FOUND-REMAINDER/reader/fredholm-operators-and-stable-index.html\#3-what-is-continuous-and-what-can-jump}{the prerequisite's Corollary 3.3}, in agreement with the lift independence already proved for \(\partial\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}246-\allowbreak{}262}
+\unituses{\ref{oa:kt-opk-07-partial-isometry-index}, \ref{oa:compacts-on-any-nonzero-hilbert-space-have-rank-monoid-n0-and-k0-z}, \ref{oa:atkinson-characterization-by-closed-range-and-finite-defects-with-an-inverse-off-the-defect-spaces}, \ref{oa:positive-and-partial-isometric-polar-factors-of-a-fredholm-operator-retain-fredholmness-with-exact-index}, \ref{oa:compact-perturbations-preserve-fredholmness-and-the-signed-fredholm-index}, \ref{oa:kt-opk-06-calkin-k-on-any-infinite-dimensional-hilbert-space-is-via-cokernel-minus-kernel-fi}}\end{unitnotes}
+\begin{example}[{The unilateral shift maps to −1 under the Calkin index isomorphism; the quotient map from K₁(B(H)) consequently fails to be onto}\unittag{0GYS}]\label{oa:kt-opk-07-shift-calkin-boundary}
+On \(\ell^2(\mathbb N_0)\), let \(S\varepsilon_j=\varepsilon_{j+1}\). Then \(S^*S=1\) and \(SS^*=1-p_0\), where \(p_0\) is rank one. Therefore
+
+\begin{equation*}
+\partial[\pi(S)]=-[p_0]=-1.
+\tag{6.2}
+\end{equation*}
+
+Lesson 6, Theorems 5.1 and 5.4, prove \(K_1(B(H))=0\) and \(K_1(Q(H))\cong\mathbb Z\). Thus the quotient map on \(K_1\) is not surjective. In fact (6.1) and the preceding lesson's Calkin computation make this connecting map an isomorphism, with the sign in (6.2).
+\end{example}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}266-\allowbreak{}273}
+\unituses{\ref{oa:kt-opk-07-fredholm-calkin-sign}, \ref{oa:kt-opk-06-calkin-k-on-any-infinite-dimensional-hilbert-space-is-via-cokernel-minus-kernel-fi}, \ref{oa:kt-opk-06-every-von-neumann-algebra-has-vanishing-k-in-arbitrary-hilbert-dimension}}
+\unitalso{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}266-\allowbreak{}273; NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}268-\allowbreak{}275}\end{unitnotes}
+
+\section{Boundary signs for disc and Toeplitz extensions}
+\begin{standing}E is a short exact sequence of complex C*-algebras with closed ideal J in A and quotient B. K-theory uses external unitizations, the positive Bott loop β and forward doubled-path suspension θ.\end{standing}
+\begin{example}[{The Toeplitz extension has zero K₀ ideal inclusion, quotient unit isomorphism, and index minus winding of the determinant}\unittag{0GYM}]\label{oa:kt-opk-11-toeplitz-cycle}
+Let \(S\) be the unilateral shift and \(p_0=1-SS^*\). Lesson 9, Theorem 2.3 gives
+
+\begin{equation*}
+0\to\mathcal K\to\mathcal T
+\xrightarrow{\sigma}C(\mathbb T)\to0.
+\tag{3.3}
+\end{equation*}
+
+\begin{equation*}
+\delta_E[z]=-[p_0],\qquad
+\delta_E[u]=-\operatorname{wind}(\det u)
+\tag{3.4}
+\end{equation*}
+\end{example}
+\begin{proof}
+The groups in each column, listed as \((K_0,K_1)\), are \((\mathbb Z,0),(\mathbb Z,0),(\mathbb Z,\mathbb Z)\). The ideal inclusion on \(K_0\) is zero: \(SS^*\) is equivalent to \(1\), so \([p_0]=[1]-[SS^*]=0\) in \(K_0(\mathcal T)\). The quotient map on \(K_0\) is identity on the unit generators. The exponential is zero because its target \(K_1(\mathcal K)\) is zero. Both inclusion and quotient maps on \(K_1\) have zero source. Finally
+
+under \(K_0(\mathcal K)=\mathbb Z[p_0]\). The first equality is the defect formula for the lift \(S\); the second is Lesson 9's matrix Toeplitz index theorem (Theorem 3.1). This lists all six maps and verifies every kernel and image.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}11.\allowbreak{}md:\allowbreak{}209-\allowbreak{}223}
+\unitcredit{Heath Emerson, \emph{An Introduction to C*-Algebras and Noncommutative Geometry, §§8.4–8.6} (2024)}
+\unituses{\ref{oa:kt-opk-11-natural-six-term}, \ref{oa:toeplitz-circle-extension}, \ref{oa:toeplitz-circle-index-winding}, \ref{oa:kt-opk-07-partial-isometry-index}}\end{unitnotes}
+\begin{standing}E is a short exact sequence of complex C*-algebras with closed ideal J in A and quotient B. K-theory uses external unitizations, the positive Bott loop β and forward doubled-path suspension θ.\end{standing}
+\begin{example}[{For disc restriction the coordinate boundary is the positive plane Bott generator, while K₀ restriction preserves rank and ideal inclusion vanishes}\unittag{0GYN}]\label{oa:kt-opk-11-disc-oriented-boundary}
+Write \(\overline{\mathbb D}\) for the closed disc and \(\mathbb D\) for its interior. Restriction to the boundary gives
+
+\begin{equation*}
+0\to C_0(\mathbb D)\to C(\overline{\mathbb D})
+\to C(\mathbb T)\to0.
+\tag{3.5}
+\end{equation*}
+
+\begin{equation*}
+\delta_E[z]=[q_{\mathbb D}]-[P_0],
+\quad P_0=\operatorname{diag}(1,0),
+\tag{3.6}
+\end{equation*}
+
+where
+
+\begin{equation*}
+q_{\mathbb D}(w)=
+\begin{pmatrix}
+|w|^2&w\sqrt{1-|w|^2}\\
+\bar w\sqrt{1-|w|^2}&1-|w|^2
+\end{pmatrix}.
+\tag{3.7}
+\end{equation*}
+\end{example}
+\begin{proof}
+The three pairs of groups are \((\mathbb Z,0),(\mathbb Z,0),(\mathbb Z,\mathbb Z)\). Here Bott periodicity computes the ideal, contractibility computes the middle, and Lessons 3 and 6 compute the circle. The ideal inclusion on \(K_0\) is zero: composing it with evaluation at a boundary point is zero, while that evaluation is a K-isomorphism on the contractible closed disc. The quotient map on \(K_0\) is the rank isomorphism. The exponential and the two other \(K_1\)-maps are zero.
+
+The coordinate \(z\) on the boundary lifts to \(a(w)=w\) on the closed disc. Put \(b(w)=\sqrt{1-|w|^2}\). The continuous matrix
+
+\[
+F(w)=\begin{pmatrix}w&-b(w)\\b(w)&\bar w\end{pmatrix}
+\]
+
+is unitary: its column norms are one and their inner product is zero. On the boundary it is \(\operatorname{diag}(z,\bar z)\). Thus it is a doubled lift in Lesson 7's index construction. In the external-unitization picture give it the additional scalar component \(I_2\), using Lesson 4's unital identification. Conjugating \(P_0\) by this lift gives
+
+It is the rank-one projection onto the unit vector \((w,\sqrt{1-|w|^2})\), and equals \(P_0\) on the boundary. Under the orientation-preserving homeomorphism
+\(\rho(\zeta)=\zeta/\sqrt{1+|\zeta|^2}\) from the plane to \(\mathbb D\), its pullback is
+
+\begin{equation*}
+\frac1{1+|\zeta|^2}
+\begin{pmatrix}|\zeta|^2&\zeta\\\bar\zeta&1\end{pmatrix}.
+\tag{3.8}
+\end{equation*}
+
+Exchanging the two vector coordinates conjugates (3.8) to the projection of Lesson 10, (6.3), and sends \(P_0\) to \(\operatorname{diag}(0,1)\). Constant unitary conjugation preserves K-classes. Thus (3.6) is the positive plane Bott generator \(\mathfrak b\), with exactly the orientation of Lesson 10. In these generators the disc index map is \(n\mapsto n\), whereas the Toeplitz index map is \(n\mapsto-n\). The distinction follows from their explicit lifts.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}11.\allowbreak{}md:\allowbreak{}227-\allowbreak{}235; KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}11.\allowbreak{}md:\allowbreak{}246-\allowbreak{}259; KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}11.\allowbreak{}md:\allowbreak{}271-\allowbreak{}271}
+\unitcredit{Heath Emerson, \emph{An Introduction to C*-Algebras and Noncommutative Geometry, §§8.4–8.6} (2024)}
+\unituses{\ref{oa:kt-opk-11-natural-six-term}, \ref{oa:kt-opk-07-boundary-welldefined-natural}, \ref{oa:kt-opk-10-bott-periodicity-identifies-k-a-with-k-sa-and-the-reduced-toeplitz-boundary-sends}, \texttt{KT-\allowbreak{}OPK/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}10\#\allowbreak{}15}, \ref{oa:kt-opk-06-determinant-winding-identifies-k-c-s-with-and-sends-z-to-1}, \ref{oa:kt-opk-03-circle-bundle-rank}}\end{unitnotes}
+
+\section{Fredholm obstructions, multiplier and corona algebras, Busby reconstruction and lifting}
+\begin{standing}The unilateral shift S on ℓ²(ℕ₀) has defect p₀ and its Fredholm index is defined as kernel dimension minus cokernel dimension.\end{standing}
+\begin{proposition}[{Hardy compression is a unital completely positive contractive section of the Toeplitz symbol map}\unittag{0GYT}]\label{oa:hardy-compression-is-a-unital-completely-positive-contractive-section-of-the-toeplitz-symbol-map}
+Identify \(H\) with the Hardy subspace of \(L^2(S^1)\), let \(P\) be its orthogonal projection, and let \(M_f\) be multiplication by \(f\). Then
+
+\[
+f\longmapsto T_f=PM_f|_H
+\]
+
+is a unital completely positive contractive section of \(\sigma\).
+\end{proposition}
+\begin{proof}
+Compression of a homomorphism is completely positive: for a positive matrix \([f_{ij}]\), the matrix \([M_{f_{ij}}]\) is positive on \(L^2(S^1)^n\), and its compression to \(H^n\) remains positive. Compression is contractive. Trigonometric polynomials give operators in \(C^*(S)\), since \(T_z=S\) and \(T_{\bar z}=S^*\). Uniform approximation gives \(T_f\in\mathcal T\) for every continuous \(f\). The symbol of a trigonometric polynomial is that polynomial, so continuity gives \(\sigma(T_f)=f\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}95-\allowbreak{}101}
+\unituses{\ref{oa:the-toeplitz-symbol-extension-is-exact-and-admits-no-homomorphic-section-even-if-that-section-may-be-nonun}, \ref{oa:compression-of-a-represented-homomorphism-is-completely-positive-and-contractive}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{theorem}[{A corona homomorphism reconstructs the extension fixing both ends by its compatible multiplier-quotient pairs}\unittag{0GYU}]\label{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}
+For any homomorphism \(\tau:A\to Q(B)\), the algebra
+
+\[
+E_\tau=\{(m,a)\in M(B)\oplus A:q_B(m)=\tau(a)\}
+\]
+
+gives an extension of \(A\) by \(B\), with ideal map \(b\mapsto(b,0)\) and quotient map \((m,a)\mapsto a\). Its Busby invariant is \(\tau\). Conversely, every extension with Busby invariant \(\tau\) is isomorphic to this extension by
+
+\[
+\Phi:E\longrightarrow E_\tau,\qquad
+\Phi(e)=(\mu(e),p(e)).
+\]
+
+The isomorphism fixes the given ideal and quotient.
+\end{theorem}
+\begin{proof}
+The operations on \(M(B)\oplus A\) preserve the compatibility equation because both maps in that equation are homomorphisms. Its solution set is closed, so it is a C*-subalgebra. Given \(a\in A\), surjectivity of \(q_B\) supplies \(m\) with \(q_B(m)=\tau(a)\); thus the second projection maps onto \(A\). Its kernel consists precisely of the pairs \((b,0)\) with \(b\in B\). These are the ideal, and multiplication of \((m,a)\) on the ideal has centralizers given by \(m\). Lemma 2.0 identifies the multiplier map as the first projection. Passing this map to the quotient gives exactly \(\tau\).
+
+Now start with an arbitrary extension. The maps \(\mu\) and \(p\) are homomorphisms and satisfy \(q_B\mu=\tau p\), so \(\Phi\) is a homomorphism into this pullback. If \(\Phi(e)=0\), then \(p(e)=0\), hence \(e\in B\); but \(\mu|_B\) is the faithful embedding of Lemma 2.0, so \(e=0\). To prove surjectivity, take a compatible pair \((m,a)\) and choose \(e\in E\) with \(p(e)=a\). Compatibility says
+
+\[
+q_B(m-\mu(e))=\tau(a)-\tau(p(e))=0.
+\]
+
+Thus \(m-\mu(e)\) is an element \(b\in B\). Regard \(b\) also as an element of the ideal of \(E\). Then
+
+\[
+\Phi(e+b)=(\mu(e)+b,p(e))=(m,a).
+\]
+
+The injective homomorphism \(\Phi\) is isometric by the earlier homomorphism theorem, and it is onto; it is therefore a C*-algebra isomorphism. It sends the ideal element \(b\) to \((b,0)\) and leaves the quotient element unchanged. In particular the argument covers extensions whose ideal is not essential: only the pair of maps needs to be injective.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}262-\allowbreak{}275}
+\unitcredit{R. C. Busby, \emph{Double centralizers and extensions of C*-algebras} (1968)}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}4}, \ref{oa:busby-invariant-as-the-well-defined-induced-quotient-to-corona-homomorphism}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{theorem}[{An extension is essential exactly when its multiplier action, equivalently its Busby map, is injective}\unittag{0GYV}]\label{oa:an-extension-is-essential-exactly-when-its-multiplier-action-equivalently-its-busby-map-is-injective}
+The following conditions are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(B\) is an essential ideal in \(E\): every nonzero closed two-sided ideal of \(E\) meets \(B\) nontrivially.
+\item
+  The multiplier map \(\mu:E\to M(B)\) is injective.
+\item
+  The Busby invariant \(\tau:A\to Q(B)\) is injective.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The kernel of \(\mu\) is the annihilator
+
+\[
+B^\perp=\{e\in E:eB=Be=0\}.
+\]
+
+This is a closed ideal with zero intersection with \(B\). Conversely, if an ideal \(I\subset E\) has \(I\cap B=0\), then \(IB\) and \(BI\) lie in the intersection, so \(I\subset B^\perp\). Thus essentiality is equivalent to \(\ker\mu=0\).
+
+If \(\mu\) is injective and \(\tau(a)=0\), choose \(e\) lifting \(a\). Then \(\mu(e)=b\) for some \(b\in B\), so \(\mu(e-b)=0\), whence \(e=b\) and \(a=0\). Conversely, if \(\tau\) is injective and \(\mu(e)=0\), then \(\tau(p(e))=0\), so \(e\in B\), and \(e=\mu(e)=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}320-\allowbreak{}324}
+\unitcredit{R. C. Busby, \emph{Double centralizers and extensions of C*-algebras} (1968)}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}4}, \ref{oa:busby-invariant-as-the-well-defined-induced-quotient-to-corona-homomorphism}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{theorem}[{Homomorphic and completely positive contractive sections are equivalent to corresponding lifts of the Busby invariant}\unittag{0GYW}]\label{oa:homomorphic-and-completely-positive-contractive-sections-are-equivalent-to-corresponding-lifts-of-the-busb}
+An extension is split exactly when its Busby invariant has a homomorphic lift \(L:A\to M(B)\). It is semisplit exactly when its Busby invariant has a completely positive contractive lift \(L:A\to M(B)\).
+\end{theorem}
+\begin{proof}
+First suppose \(s:A\to E\) is a section. The composite \(L=\mu s\) lifts \(\tau\), because \(q_B\mu s=\tau ps=\tau\). For a homomorphic section it is a homomorphism. For a completely positive contractive section, amplify \(\mu\) to each matrix size: it is a homomorphism, so it takes positive matrices to positive matrices. Consequently \(\mu s\) is completely positive. The contractivity of \(\mu\), proved for C*-homomorphisms in the earlier programme lesson, gives \(\|\mu s\|\leq1\).
+
+Conversely let \(L\) be a lift of the stated kind. Define
+
+\[
+\widetilde s(a)=(L(a),a).
+\]
+
+The equation \(q_BL=\tau\) places its range in \(E_\tau\), and the second projection composed with \(\widetilde s\) is the identity. If \(L\) is a homomorphism, coordinatewise operations make \(\widetilde s\) a homomorphism. If \(L\) is a completely positive contraction, then for every positive \([a_{ij}]\in M_n(A)\) both \([L(a_{ij})]\) and \([a_{ij}]\) are positive. Hence their pair is positive in the direct sum. Positivity in a C*-subalgebra is inherited from the ambient algebra: the positive square root is a uniform limit of polynomials in the positive element and belongs to the subalgebra, by continuous functional calculus. This observation applies at every matrix size and proves complete positivity into \(E_\tau\). Its norm is
+
+\[
+\|\widetilde s(a)\|=\max\{\|L(a)\|,\|a\|\}=\|a\|.
+\]
+
+It is therefore contractive. Composing with the inverse of \(\Phi\) from Theorem 2.1 yields the required section of the original extension. That inverse is an isometric homomorphism and thus preserves complete positivity. Neither direction requires a unit or a countable approximate identity.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}344-\allowbreak{}344}
+\unitcredit{R. C. Busby, \emph{Double centralizers and extensions of C*-algebras} (1968)}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}4}, \ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}, \ref{oa:split-and-semisplit-c-extensions-and-completely-positive-contractions}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{example}[{Two infinite complementary summands define split essential extensions of ℂ²; equal fixed-end classes mean compact projection difference}\unittag{0GYX}]\label{oa:two-infinite-complementary-summands-define-split-essential-extensions-of-c2-equal-fixed-end-classes-mean-c}
+The preceding classification becomes particularly transparent when the quotient has two independent scalar coordinates. Let \(P\in\mathcal B(H)\) be a projection with both \(PH\) and \((1-P)H\) infinite dimensional. Define
+\[
+\begin{aligned}
+\tau_P:\mathbb C^2&\longrightarrow\mathcal Q(H),\\
+\tau_P(\lambda,\mu)&=\lambda q(P)+\mu(1-q(P)).
+\end{aligned}
+\]
+
+\textbf{Example 4.1. Two scalar regions joined by compact errors.} The extension with invariant \(\tau_P\) has middle algebra
+\[
+E_P=\mathcal K(H)+\mathbb CP+\mathbb C(1-P).
+\]
+It is essential and split. For two such projections \(P,Q\), the extensions are isomorphic fixing both ends exactly when \(P-Q\) is compact. A unitary \(U\) with \(Q=UPU^*\) instead gives a strong unitary equivalence whose ideal map is \(\operatorname{Ad}(U)\).
+\end{example}
+\begin{proof}
+\textbf{Verification.} Neither \(q(P)\) nor \(1-q(P)\) is zero: an infinite-dimensional projection is not compact. They are nonzero orthogonal projections, so \(\tau_P\) is injective. Its pullback consists of an operator \(T\) and a unique pair \((\lambda,\mu)\) such that
+\[
+T-\lambda P-\mu(1-P)\in\mathcal K(H).
+\]
+Thus projection onto \(T\) identifies the pullback with the displayed algebra. Theorem 2.2 proves essentiality. The map \((\lambda,\mu)\mapsto\lambda P+\mu(1-P)\) is a homomorphic section, proving splitting directly. Relative to \(PH\oplus(1-P)H\), the diagonal blocks are scalar modulo compacts and the off-diagonal blocks are compact. This describes the actual operators, as well as their invariant.
+
+The fixed-ends criterion is \(\tau_P=\tau_Q\). Evaluating it on \((1,0)\) gives precisely \(q(P)=q(Q)\), or \(P-Q\in\mathcal K(H)\); the same condition suffices on every pair. If \(Q=UPU^*\), conjugation gives \(\tau_Q=\operatorname{Ad}(q(U))\tau_P\), and its restriction to the ideal is the conjugation already computed. For example, removing one finite-rank subprojection from \(P\) changes its scalar section but leaves its invariant and fixed-ends extension unchanged. Rotating infinitely many two-dimensional blocks can change the invariant while preserving strong unitary equivalence; Exercise 6.5 makes that distinction explicit.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}373-\allowbreak{}385}
+\unituses{\ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}, \ref{oa:an-extension-is-essential-exactly-when-its-multiplier-action-equivalently-its-busby-map-is-injective}, \ref{oa:busby-invariants-coincide-precisely-for-isomorphisms-of-extensions-fixing-both-end-algebras-pointwise}, \ref{oa:strong-and-weak-unitary-equivalence-of-busby-invariants-and-their-effect-on-end-maps}}\end{unitnotes}
+\begin{standing}The unilateral shift S on ℓ²(ℕ₀) has defect p₀ and its Fredholm index is defined as kernel dimension minus cokernel dimension.\end{standing}
+\begin{lemma}[{The essential spectrum of the unilateral shift is the entire unit circle}\unittag{0GYY}]\label{oa:the-essential-spectrum-of-the-unilateral-shift-is-the-entire-unit-circle}
+The spectrum of \(q(S)\) is the whole circle. To see the only nontrivial inclusion, fix \(|\lambda|=1\) and set
+\end{lemma}
+\begin{proof}
+\[
+\xi_N=N^{-1/2}\sum_{j=N}^{2N-1}\lambda^{-j}e_j.
+\]
+
+These vectors have norm one, converge weakly to zero, and satisfy \(\|(S-\lambda)\xi_N\|=\sqrt{2/N}\). If \(q(S)-\lambda\) were invertible, there would be a bounded \(R\) and a compact \(k\) with \(R(S-\lambda)=1+k\). Applying this identity to \(\xi_N\) gives a contradiction. A compact operator takes a bounded weakly null sequence to a norm-null sequence.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}25-\allowbreak{}25}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}N1}}\end{unitnotes}
+\begin{standing}The unilateral shift S on ℓ²(ℕ₀) has defect p₀ and its Fredholm index is defined as kernel dimension minus cokernel dimension.\end{standing}
+\begin{proposition}[{The Toeplitz symbol extension is exact and admits no homomorphic section even if that section may be nonunital}\unittag{0GYZ}]\label{oa:the-toeplitz-symbol-extension-is-exact-and-admits-no-homomorphic-section-even-if-that-section-may-be-nonun}
+Consequently continuous functional calculus gives an isomorphism \(C(S^1)\to C^*(q(S))\), sending the coordinate function \(z\) to \(q(S)\). Thus
+
+\[
+0\longrightarrow\mathcal K\longrightarrow\mathcal T
+\overset{\sigma}{\longrightarrow}C(S^1)\longrightarrow0,
+\qquad \sigma(S)=z,
+\]
+
+is exact. A homomorphic section would send \(z\) to a unitary \(U\in\mathcal T\) with \(U-S\) compact. But \(\operatorname{index}S=-1\) and \(\operatorname{index}U=0\), contradicting compact-perturbation invariance of the Fredholm index. This remains a contradiction if the section is not required to preserve units: its value on \(1\) is a projection \(P\) with \(1-P\) finite rank, and its value on \(z\) is unitary on \(PH\) and zero on \((1-P)H\), hence still Fredholm of index zero.
+\end{proposition}
+\begin{proof}
+The equations
+
+\[
+S^*S=1,\qquad SS^*=1-p_0
+\]
+
+show that \(q(S)\) is unitary. Here \(p_0\) is the rank-one projection onto \(\mathbb C e_0\). Moreover, \(S^i p_0(S^*)^j\) are matrix units, so \(\mathcal K\subset\mathcal T\).
+
+The spectrum of \(q(S)\) is the whole circle. To see the only nontrivial inclusion, fix \(|\lambda|=1\) and set
+
+\[
+\xi_N=N^{-1/2}\sum_{j=N}^{2N-1}\lambda^{-j}e_j.
+\]
+
+These vectors have norm one, converge weakly to zero, and satisfy \(\|(S-\lambda)\xi_N\|=\sqrt{2/N}\). If \(q(S)-\lambda\) were invertible, there would be a bounded \(R\) and a compact \(k\) with \(R(S-\lambda)=1+k\). Applying this identity to \(\xi_N\) gives a contradiction. A compact operator takes a bounded weakly null sequence to a norm-null sequence.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}79-\allowbreak{}87}
+\unituses{\ref{oa:invertibility-modulo-compacts-characterizes-fredholm-operators-with-locally-constant-index-unchanged-by-co}, \texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}N1}, \ref{oa:the-essential-spectrum-of-the-unilateral-shift-is-the-entire-unit-circle}, \ref{oa:toeplitz-circle-extension}, \ref{oa:toeplitz-circle-nonsplitting}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{definition}[{Split and semisplit C*-extensions and completely positive contractions}\unittag{0GZ0}]\label{oa:split-and-semisplit-c-extensions-and-completely-positive-contractions}
+A \textbf{split extension} admits a homomorphism \(s:A\to E\) with \(ps=\operatorname{id}_A\). We do not require \(s\) to be unital. A \textbf{semisplit extension} admits a completely positive contraction with the same section property. A linear map \(L\) is completely positive if every matrix amplification \(L^{(n)}\) preserves positive elements; it is contractive if \(\|L\|\leq1\).
+\end{definition}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}91-\allowbreak{}91}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{lemma}[{Compression of a represented *-homomorphism is completely positive and contractive}\unittag{0GZ1}]\label{oa:compression-of-a-represented-homomorphism-is-completely-positive-and-contractive}
+
+\end{lemma}
+\begin{proof}
+Compression of a homomorphism is completely positive: for a positive matrix \([f_{ij}]\), the matrix \([M_{f_{ij}}]\) is positive on \(L^2(S^1)^n\), and its compression to \(H^n\) remains positive. Compression is contractive. Trigonometric polynomials give operators in \(C^*(S)\), since \(T_z=S\) and \(T_{\bar z}=S^*\). Uniform approximation gives \(T_f\in\mathcal T\) for every continuous \(f\). The symbol of a trigonometric polynomial is that polynomial, so continuity gives \(\sigma(T_f)=f\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}103-\allowbreak{}103}\end{unitnotes}
+\begin{standing}The unilateral shift S on ℓ²(ℕ₀) has defect p₀ and its Fredholm index is defined as kernel dimension minus cokernel dimension.\end{standing}
+\begin{example}[{The Toeplitz compression section fails multiplicativity; transpose can be positive without complete positivity}\unittag{0GZ2}]\label{oa:the-toeplitz-compression-section-fails-multiplicativity-transpose-can-be-positive-without-complete-positiv}
+The matrix test for complete positivity shows why scalar positivity is insufficient: transpose is positive but fails at the two-by-two amplification. Compression, by contrast, preserves positivity at every matrix level.
+\end{example}
+\begin{proof}
+The section is not multiplicative: \(T_zT_{\bar z}=1-p_0\), whereas \(T_{z\bar z}=1\). Semisplitting retains positivity while allowing the compact multiplicative error.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}105-\allowbreak{}107}
+\unituses{\ref{oa:hardy-compression-is-a-unital-completely-positive-contractive-section-of-the-toeplitz-symbol-map}, \texttt{ext:\allowbreak{}John M.\allowbreak{} Erdman, Functional Analysis and Operator Algebras:\allowbreak{} An Introduction (2015), Example 005824}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{definition}[{C*-extension of A by B as a short exact sequence with specified end maps}\unittag{0GZ3}]\label{oa:c-extension-of-a-by-b-as-a-short-exact-sequence-with-specified-end-maps}
+An \textbf{extension of \(A\) by \(B\)} is a short exact sequence
+
+\[
+0\longrightarrow B\overset{j}{\longrightarrow}E
+\overset{p}{\longrightarrow}A\longrightarrow0.
+\]
+
+Exactness identifies \(B\), through \(j\), with \(\ker p\), a closed two-sided ideal of \(E\); the following construction describes all possible actions on that ideal.
+\end{definition}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}117-\allowbreak{}124}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{definition}[{Busby invariant as the well-defined induced quotient-to-corona homomorphism}\unittag{0GZ4}]\label{oa:busby-invariant-as-the-well-defined-induced-quotient-to-corona-homomorphism}
+Let \(Q(B)=M(B)/B\), with quotient homomorphism \(q_B\). The extension map of Lemma 2.0 satisfies \(\mu(b)=b\) on its ideal. Consequently \(q_B\mu\) is zero there and defines a unique homomorphism
+
+\[
+\tau:A\longrightarrow Q(B),
+\qquad
+\tau(p(e))=q_B(\mu(e)).
+\]
+
+This is the \textbf{Busby invariant}. Choosing a different lift of the same \(a\) adds an element of \(B\) to \(e\), which adds that same element to \(\mu(e)\); its corona class is unchanged. The definition therefore requires no chosen section.
+\end{definition}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}244-\allowbreak{}252}
+\unitcredit{R. C. Busby, \emph{Double centralizers and extensions of C*-algebras} (1968)}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{corollary}[{Busby invariants coincide precisely for isomorphisms of extensions fixing both end algebras pointwise}\unittag{0GZ5}]\label{oa:busby-invariants-coincide-precisely-for-isomorphisms-of-extensions-fixing-both-end-algebras-pointwise}
+An \textbf{isomorphism fixing the ends} is an isomorphism \(\gamma:E_1\to E_2\) with \(\gamma j_1=j_2\) and \(p_2\gamma=p_1\). Theorem 2.1 implies that such an isomorphism exists exactly when \(\tau_1=\tau_2\). Indeed it must intertwine the multiplier actions on the fixed ideal, and hence their Busby invariants; conversely both extensions identify with the same pullback.
+\end{corollary}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}297-\allowbreak{}297}
+\unitcredit{R. C. Busby, \emph{Double centralizers and extensions of C*-algebras} (1968)}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}4}, \ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{definition}[{Strong and weak unitary equivalence of Busby invariants and their effect on end maps}\unittag{0GZ6}]\label{oa:strong-and-weak-unitary-equivalence-of-busby-invariants-and-their-effect-on-end-maps}
+The Busby invariants are \textbf{strongly unitarily equivalent} if
+
+\[
+\tau_2(a)=q_B(U)\tau_1(a)q_B(U)^*,
+\qquad U\in\mathcal U(M(B)).
+\]
+\end{definition}
+\begin{proof}
+The resulting pullback isomorphism is
+
+\[
+(m,a)\longmapsto(UmU^*,a).
+\]
+
+It induces the identity on \(A\), but induces \(b\mapsto UbU^*\) on \(B\). This distinction matters: strong unitary equivalence does not assert an isomorphism fixing the ideal pointwise.
+
+They are \textbf{weakly unitarily equivalent} if the same formula holds with a unitary \(v\in Q(B)\), without requiring \(v=q_B(U)\). Strong unitary equivalence implies weak unitary equivalence. Weak unitary equivalence preserves injectivity of \(\tau\), and it preserves unitality when \(A\) is unital. It does not provide the displayed isomorphism of pullbacks: \(m\mapsto vmv^*\) is not even a map on \(M(B)\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}299-\allowbreak{}314}
+\unituses{\ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}}\end{unitnotes}
+\begin{standing}The unilateral shift S on ℓ²(ℕ₀) has defect p₀ and its Fredholm index is defined as kernel dimension minus cokernel dimension.\end{standing}
+\begin{example}[{A unitary in the Calkin algebra can have no unitary lift}\unittag{0GZ7}]\label{oa:a-unitary-in-the-calkin-algebra-can-have-no-unitary-lift}
+The lifting obstruction is concrete for \(B=\mathcal K\). The unitary \(q(S)\) has no unitary lift, since every operator lifting it has Fredholm index \(-1\). Thus a corona unitary is a strictly weaker datum than a multiplier unitary. Stabilized equivalence, which also allows adding split extensions, will be introduced in the next lesson.
+\end{example}
+\begin{proof}
+is exact. A homomorphic section would send \(z\) to a unitary \(U\in\mathcal T\) with \(U-S\) compact. But \(\operatorname{index}S=-1\) and \(\operatorname{index}U=0\), contradicting compact-perturbation invariance of the Fredholm index. This remains a contradiction if the section is not required to preserve units: its value on \(1\) is a projection \(P\) with \(1-P\) finite rank, and its value on \(z\) is unitary on \(PH\) and zero on \((1-P)H\), hence still Fredholm of index zero.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}316-\allowbreak{}316}
+\unituses{\ref{oa:invertibility-modulo-compacts-characterizes-fredholm-operators-with-locally-constant-index-unchanged-by-co}, \ref{oa:the-essential-spectrum-of-the-unilateral-shift-is-the-entire-unit-circle}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{corollary}[{Restricting the quotient map identifies B’s annihilator in E with the Busby kernel}\unittag{0GZ8}]\label{oa:restricting-the-quotient-map-identifies-b-s-annihilator-in-e-with-the-busby-kernel}
+More precisely, restriction of \(p\) identifies \(B^\perp\) with \(\ker\tau\). It is injective because \(B^\perp\cap B=0\). For \(a\in\ker\tau\), the argument just used produces a lift \(e-b\in B^\perp\). The failure of essentiality is therefore visible as an actual ideal in the quotient.
+\end{corollary}
+\begin{proof}
+This is a closed ideal with zero intersection with \(B\). Conversely, if an ideal \(I\subset E\) has \(I\cap B=0\), then \(IB\) and \(BI\) lie in the intersection, so \(I\subset B^\perp\). Thus essentiality is equivalent to \(\ker\mu=0\).
+
+If \(\mu\) is injective and \(\tau(a)=0\), choose \(e\) lifting \(a\). Then \(\mu(e)=b\) for some \(b\in B\), so \(\mu(e-b)=0\), whence \(e=b\) and \(a=0\). Conversely, if \(\tau\) is injective and \(\mu(e)=0\), then \(\tau(p(e))=0\), so \(e\in B\), and \(e=\mu(e)=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}336-\allowbreak{}336}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}4}, \ref{oa:an-extension-is-essential-exactly-when-its-multiplier-action-equivalently-its-busby-map-is-injective}}\end{unitnotes}
+\begin{standing}The unilateral shift S on ℓ²(ℕ₀) has defect p₀ and its Fredholm index is defined as kernel dimension minus cokernel dimension.\end{standing}
+\begin{example}[{The unitized compacts form an essential split scalar extension with nonzero Busby invariant}\unittag{0GZ9}]\label{oa:the-unitized-compacts-form-an-essential-split-scalar-extension-with-nonzero-busby-invariant}
+A split extension need not be the direct sum \(B\oplus A\). Its section can act nontrivially on \(B\). For example, scalar multiplication defines an essential split extension
+
+\[
+0\longrightarrow\mathcal K\longrightarrow\mathcal K+\mathbb C1
+\longrightarrow\mathbb C\longrightarrow0.
+\]
+
+Its Busby invariant sends \(1\) to \(1_{\mathcal Q}\), whereas the direct-sum extension has zero Busby invariant.
+\end{example}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}362-\allowbreak{}369}
+\unituses{\ref{oa:an-extension-is-essential-exactly-when-its-multiplier-action-equivalently-its-busby-map-is-injective}, \ref{oa:homomorphic-and-completely-positive-contractive-sections-are-equivalent-to-corresponding-lifts-of-the-busb}, \ref{oa:the-multiplier-algebra-of-the-compact-operators-on-any-hilbert-space-is-the-bounded-operators}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{corollary}[{A zero Busby invariant gives the direct sum, and every extension by a unital ideal splits as this fixed-ends sum}\unittag{0GZA}]\label{oa:a-zero-busby-invariant-gives-the-direct-sum-and-every-extension-by-a-unital-ideal-splits-as-this-fixed-end}
+For \(\tau=0\), compatibility says \(m\in B\), so \(E_0=B\oplus A\). If \(A\ne0\), the ideal \(B\) is not essential: the second summand annihilates it. This example also explains why one cannot prove Theorem 2.1 merely by claiming that \(\mu\) is injective.
+
+If \(B\) is unital, then \(M(B)=B\) and \(Q(B)=0\). Hence every extension by a unital ideal is isomorphic, fixing the ends, to the direct-sum extension. The ideal's unit separates the two summands.
+\end{corollary}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}402-\allowbreak{}404}
+\unituses{\ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}, \ref{oa:a-unital-c-algebra-equals-its-own-multiplier-algebra}}\end{unitnotes}
+\begin{standing}An extension has arbitrary complex C*-ideal B and quotient A, with no unit, separability, or σ-unitality assumption. Its quotient map is p and q\_B:M(B)→Q(B) is the corona map.\end{standing}
+\begin{example}[{The cone extension by the suspension is essential and semisplit; the scalar cone has no homomorphic section}\unittag{0GZB}]\label{oa:the-cone-extension-by-the-suspension-is-essential-and-semisplit-the-scalar-cone-has-no-homomorphic-section}
+Put \(CA=C_0([0,1),A)\) and \(SA=C_0((0,1),A)\). Evaluation at zero gives
+
+\[
+0\longrightarrow SA\longrightarrow CA
+\overset{\operatorname{ev}_0}{\longrightarrow}A\longrightarrow0.
+\]
+\end{example}
+\begin{proof}
+An element \(f\in CA\) acts on \(SA\) by pointwise multiplication. The Busby invariant of \(a\) is the multiplier class of \(t\mapsto h(t)a\), for any continuous scalar \(h\) with \(h(0)=1\) and \(h(1)=0\). Different choices differ by an element of \(SA\). Taking \(0\leq h\leq1\) gives a completely positive contractive section \(a\mapsto ha\). The invariant is injective: if the multiplier \(ha\) belongs to \(SA\), its limit at zero is both \(a\) and zero.
+
+For \(A=\mathbb C\), this extension is not split. A section would send \(1\) to a projection in \(C_0([0,1))\) having value one at zero. A continuous function into \(\{0,1\}\) on the connected interval is constant, and the only constant vanishing at one is zero. This is a commutative semisplit, nonsplit, essential extension.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}408-\allowbreak{}417}
+\unituses{\ref{oa:an-extension-is-essential-exactly-when-its-multiplier-action-equivalently-its-busby-map-is-injective}, \ref{oa:homomorphic-and-completely-positive-contractive-sections-are-equivalent-to-corresponding-lifts-of-the-busb}}\end{unitnotes}
+\begin{standing}The unilateral shift S on ℓ²(ℕ₀) has defect p₀ and its Fredholm index is defined as kernel dimension minus cokernel dimension.\end{standing}
+\begin{example}[{An essentially normal operator generates an essential extension of continuous functions on its essential spectrum}\unittag{0GZC}]\label{oa:an-essentially-normal-operator-generates-an-essential-extension-of-continuous-functions-on-its-essential-s}
+Let \(T\in\mathcal B(H)\) satisfy \([T,T^*]\in\mathcal K\). Then \(q(T)\) is normal. Put \(X=\operatorname{spec}(q(T))\), a compact subset of \(\mathbb C\). Functional calculus gives the injective homomorphism
+
+\[
+\tau_T:C(X)\longrightarrow\mathcal Q(H),\qquad
+\tau_T(f)=f(q(T)).
+\]
+
+The associated extension is essential. Its middle algebra is \(C^*(1,T,\mathcal K)\): its quotient is exactly \(C^*(1,q(T))\cong C(X)\). Explicitly the pullback isomorphism sends \(e\) to \((e,f)\), where \(q(e)=f(q(T))\). The quotient function \(f\) is unique because \(\tau_T\) is injective.
+\end{example}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01.\allowbreak{}md:\allowbreak{}421-\allowbreak{}428}
+\unituses{\ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}, \ref{oa:an-extension-is-essential-exactly-when-its-multiplier-action-equivalently-its-busby-map-is-injective}}\end{unitnotes}
+
+\section{Stable extensions, absorption and planar index classification}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands.\end{standing}
+\begin{proposition}[{Addition by orthogonal multiplier isometries is well defined, associative and commutative on strong Busby classes and preserves split maps}\unittag{0GZN}]\label{oa:extension-absorption-strong-addition}
+Addition is independent of the chosen isometries up to strong unitary equivalence. It is associative and commutative on strong equivalence classes. Split extensions are closed under addition.
+\end{proposition}
+\begin{proof}
+Choose isometries \(s_1,s_2\in M\) satisfying
+
+\[
+s_i^*s_j=\delta_{ij}1,\qquad s_1s_1^*+s_2s_2^*=1.
+\]
+
+They exist without a countability assumption on \(B\): on \(\ell^2(\mathbb N_0)\), send the \(n\)-th basis vector to the \(2n\)-th or the \(2n+1\)-st basis vector, and tensor the resulting operators with the multiplier identity of \(B\). These operators act adjointably on the standard module \(H_B=\ell^2(\mathbb N_0,B)\), whose compact algebra is \(B\otimes\mathcal K\). The identification \(\mathcal L(H_B)=M(B\otimes\mathcal K)\) is proved in \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/KT-CP/prerequisites/hilbert-c-star-modules-and-morita-equivalence/compact-operators-multipliers-and-the-strict-topology.html}{\emph{Compact operators, multipliers and the strict topology}, Theorem 4.1 and Exercise 3}. Those results allow arbitrary coefficient algebras.
+
+For Busby maps \(\tau_1,\tau_2:A\to Q\), define
+
+\[
+(\tau_1\oplus\tau_2)(a)
+=q(s_1)\tau_1(a)q(s_1)^*+q(s_2)\tau_2(a)q(s_2)^*.
+\]
+
+Orthogonality makes this a homomorphism. For instance, the cross terms in the product of the expressions for \(a\) and \(b\) vanish, while the diagonal terms give \(\tau_i(ab)\).
+
+\textbf{Proof.} If \(t_1,t_2\) are another pair, set
+
+\[
+U=t_1s_1^*+t_2s_2^*.
+\]
+
+Then \(U^*U=UU^*=1\) and \(Us_i=t_i\). Conjugation by \(q(U)\) identifies the two sums. If \(\tau_i'=\operatorname{Ad}(q(U_i))\tau_i\), the multiplier unitary
+
+\[
+W=s_1U_1s_1^*+s_2U_2s_2^*
+\]
+
+conjugates the sum of the \(\tau_i\) to the sum of the \(\tau_i'\). Thus addition is also independent of the strong representatives.
+
+The multiplier unitary \(s_1s_2^*+s_2s_1^*\) exchanges the two summands. For associativity, the two parenthesizations use the three-isometry families
+
+\[
+(s_1s_1,s_1s_2,s_2),\qquad(s_1,s_2s_1,s_2s_2).
+\]
+
+Within each family, the range projections are orthogonal and sum to one. The sum \(\sum_{i=1}^3t_i r_i^*\) is consequently a unitary intertwining the two families. It conjugates the two parenthesized Busby maps.
+
+Finally, if \(L_i:A\to M\) are homomorphic lifts, then \(a\mapsto s_1L_1(a)s_1^*+s_2L_2(a)s_2^*\) is a homomorphic lift of the sum.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}32-\allowbreak{}32}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}01\#\allowbreak{}4}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands.\end{standing}
+\begin{proposition}[{Stable strong equivalence by split additions gives an abelian Ext monoid in which all split extensions are the identity}\unittag{0GZO}]\label{oa:extension-absorption-stable-zero}
+Two maps are \textbf{stably strongly equivalent} if there are split Busby maps \(\sigma_1,\sigma_2\) such that
+
+\[
+\tau_1\oplus\sigma_1\sim_s\tau_2\oplus\sigma_2.
+\]
+
+We define \(\operatorname{Ext}(A,B)\) to be the quotient by this relation. We also write \(\operatorname{Ext}(A)=\operatorname{Ext}(A,\mathbb C)\).
+
+\par\noindent\textbf{Proposition 1.2. The stabilized semigroup has zero}\par 
+
+Stable strong equivalence is an equivalence relation compatible with addition. Its quotient is an abelian monoid. All split maps represent its zero element, and the class of \(\tau\oplus0\) equals the class of \(\tau\).
+\end{proposition}
+\begin{proof}
+Reflexivity follows by adding a zero map to both sides. Symmetry is immediate. For transitivity, add the split summands in the two given equivalences and use associativity and commutativity. For example, if \(x+t_1=y+t_2\) and \(y+t_3=z+t_4\) in \(\mathscr E(A,B)\), then
+
+\[
+x+(t_1+t_3)=z+(t_4+t_2).
+\]
+
+The new summands are split. Adding another extension to a stable equivalence preserves it; hence addition descends.
+
+For a split class \(t\), commutativity gives \(t+0=0+t\), so \(t\) and \(0\) become equivalent. For any \(x\), associativity gives
+
+\[
+(x+0)+0=x+(0+0).
+\]
+
+Since both \(0\) and \(0+0\) are split, \(x+0\) and \(x\) become equivalent. The common class of split extensions is therefore an identity. \(\square\)
+
+The distinction between strong equivalence and stable strong equivalence prevents a common mistake: a unital Busby map need not be strongly equivalent to its sum with the zero map. Their images of \(1\) have different support projections. They do represent the same element of \(\operatorname{Ext}\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}60-\allowbreak{}70}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\ref{oa:extension-absorption-strong-addition}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands.\end{standing}
+\begin{proposition}[{Stable weak and strong unitary equivalence give the same ordinary Ext monoid}\unittag{0GZP}]\label{oa:extension-absorption-weak-strong}
+Using weak unitary equivalence instead of strong unitary equivalence gives the same ordinary \(\operatorname{Ext}(A,B)\).
+\end{proposition}
+\begin{proof}
+Suppose \(\tau_2=\operatorname{Ad}(v)\tau_1\) for a unitary \(v\in Q\). The unitary \(\operatorname{diag}(v,v^*)\in M_2(Q)\) lifts to a multiplier unitary. To prove this lifting assertion, the path
+
+\[
+\operatorname{diag}(v,1)R_t\operatorname{diag}(1,v^*)R_t^*,
+\qquad
+R_t=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix},
+\quad0\leq t\leq\pi/2,
+\]
+
+runs from \(\operatorname{diag}(v,v^*)\) to \(1\). Every unitary connected to \(1\) in a quotient lifts to a unitary: partition a path from \(1\) into finitely many increments sufficiently close to \(1\) to have a continuous self-adjoint logarithm. Lift each logarithm self-adjointly and multiply its exponential by the previous lift. This gives exactly the endpoint unitary, with no limiting approximation needed.
+
+Conjugation by the resulting lift takes \(\operatorname{diag}(\tau_1,0)\) to \(\operatorname{diag}(\tau_2,0)\). Thus adding the split zero extension changes a weak equivalence into a strong one. Apply this to the weak equivalence witnessing any stable relation, and use Proposition 1.2 to discard the extra zero maps. The converse is immediate. \(\square\)
+
+The proof uses zero summands. It does not assert the analogous equality for a stabilization relation that requires every added extension to have a unital lift.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}92-\allowbreak{}92}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\ref{oa:extension-absorption-stable-zero}, \ref{oa:kt-opk-06-the-whitehead-rotation-joins-diag-uv-1-to-diag-u-v-with-scalar-part-one}}\end{unitnotes}
+\begin{standing}A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{lemma}[{Every cpc lift from a separable algebra into standard-module adjointables is a homomorphic two-by-two corner over arbitrary B}\unittag{0GZQ}]\label{oa:extension-absorption-corner-dilation}
+Let \(A\) be separable and \(B\) arbitrary. Every completely positive contraction \(L:A\to M(B\otimes\mathcal K)\) is the upper-left corner of a homomorphism
+
+\[
+\Phi:A\longrightarrow M_2(M(B\otimes\mathcal K)).
+\]
+\end{lemma}
+\begin{proof}
+Adjoin a unit to \(A\), even if it already has one, and extend \(L\) by
+
+\[
+\widehat L(a+\lambda1)=L(a)+\lambda1.
+\]
+
+This is a unital completely positive map. In a faithful Hilbert-space representation of the target, \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/foundations-of-von-neumann-algebras/completely-positive-maps.html}{\emph{Completely positive maps}, Theorem 6.1} writes \(L(a)=V^*\pi(a)V\), with \(V^*V\leq1\). Extending \(\pi\) to a unital representation of the adjoined-unit algebra gives
+
+\[
+\widehat L(x)=V^*\widehat\pi(x)V
++\lambda(x)(1-V^*V),
+\]
+
+where \(\lambda:A^+\to\mathbb C\) is the scalar quotient. Both summands are completely positive, which proves the assertion at every matrix level.
+
+Apply Lemma 2.0a to \(\widehat L:A^+\to\mathcal L(H_B)\). Unitality makes this map strict and gives \(V^*V=1\). The minimality and adjointability required below have just been proved for arbitrary coefficient algebra and arbitrary Hilbert module. The tensor construction can also be compared with {[}Blackadar, free revised \emph{Operator Algebras}, II.7.5.2{]} and the dilation exercise in {[}Blackadar, free corrected \emph{K-Theory}, 13.7.2{]}. The operator-range stabilization in Lemma 2.1 is what removes a \(\sigma\)-unitality restriction from the corner argument here.
+
+The projection \(VV^*\) splits \(E=VH_B\oplus F\). Choose a dense sequence \(a_j\) in the unit ball of \(A^+\). The adjointable maps
+
+\[
+R_j=(1-VV^*)\pi(a_j)V:H_B\longrightarrow F
+\]
+
+have dense joint span by minimality. Lemma 2.1 gives \(F\oplus H_B\cong H_B\). Consequently
+
+\[
+E\oplus H_B
+=VH_B\oplus(F\oplus H_B)
+\cong H_B\oplus H_B,
+\]
+
+with \(V\oplus0\) identified with the inclusion of the first summand. Transport \(\pi|_A\oplus0\) through this unitary. Its upper-left corner is \(V^*\pi(a)V=L(a)\). This is \(\Phi\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}314-\allowbreak{}318}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02\#\allowbreak{}4}, \ref{oa:extension-absorption-range-stabilization}, \ref{oa:completely-positive-maps-and-the-ksgns-construction-forced-unitization-ucp}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands. A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{theorem}[{For separable A and arbitrary B, invertible Ext(A,B) classes are exactly the cpc-liftable extensions}\unittag{0GZR}]\label{oa:extension-absorption-semisplit-inverse}
+If \(A\) is separable, an extension of \(A\) by \(B\otimes\mathcal K\) represents an invertible element of \(\operatorname{Ext}(A,B)\) if and only if its Busby map has a completely positive contractive lift. The coefficient algebra \(B\) may be arbitrary.
+\end{theorem}
+\begin{proof}
+Suppose first that \(\tau=qL\), where \(L\) is a completely positive contraction. Use Lemma 2.2 and write the homomorphic dilation as \([\Phi_{ij}]\). From multiplicativity,
+
+\[
+\Phi_{11}(a^*a)-\Phi_{11}(a)^*\Phi_{11}(a)
+=\Phi_{21}(a)^*\Phi_{21}(a).
+\]
+
+The image of the left side in \(Q\) is zero, because \(q\Phi_{11}=\tau\) is a homomorphism. Hence \(q\Phi_{21}(a)=0\), and \(\Phi_{21}(a)\in J\). Applying this to \(a^*\) also gives \(\Phi_{12}(a)\in J\). The lower-right multiplicative equation therefore implies that
+
+\[
+\tau'(a)=q(\Phi_{22}(a))
+\]
+
+is a homomorphism. The quotient of \(\Phi\) is exactly \(\operatorname{diag}(\tau,\tau')\). Identifying \(M_2(M)\) with \(M\) by the fixed isometries shows that \(\tau\oplus\tau'\) is split. Thus \([\tau']=-[\tau]\).
+
+Conversely, suppose \([\tau]+[\rho]=0\). By the definition of the stabilization relation, there are split maps \(\sigma_1,\sigma_2\) such that \(\tau\oplus\rho\oplus\sigma_1\) is strongly equivalent to \(0\oplus\sigma_2\). The latter has a homomorphic lift. Conjugate that lift by the implementing multiplier unitary, and compress it to the corner carrying \(\tau\). Compression of a homomorphism by an isometry is completely positive and contractive, and its quotient is \(\tau\). The extension is semisplit by the lifting criterion of the preceding lesson. \(\square\)
+
+This argument also explains the word ``inverse.'' The inverse is the complementary corner of an honest representation. The off-diagonal entries vanish modulo the ideal because the multiplicative defect of the first corner vanishes there. No inverse homomorphism \(A\to Q\) is obtained by putting a minus sign in front of \(\tau\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}355-\allowbreak{}355}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\ref{oa:extension-absorption-stable-zero}, \ref{oa:extension-absorption-corner-dilation}, \ref{oa:homomorphic-and-completely-positive-contractive-sections-are-equivalent-to-corresponding-lifts-of-the-busb}}
+\unitalso{hilbert-\allowbreak{}c-\allowbreak{}star-\allowbreak{}modules-\allowbreak{}and-\allowbreak{}morita-\allowbreak{}equivalence/\allowbreak{}src/\allowbreak{}completely-\allowbreak{}positive-\allowbreak{}maps-\allowbreak{}and-\allowbreak{}the-\allowbreak{}ksgns-\allowbreak{}construction.\allowbreak{}md:\allowbreak{}426-\allowbreak{}426}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands. A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{corollary}[{Every stable extension class of separable nuclear A by B⊗K is invertible for arbitrary B}\unittag{0GZS}]\label{oa:extension-absorption-nuclear-ext-group}
+For separable nuclear \(A\) and arbitrary \(B\), \(\operatorname{Ext}(A,B)\) is an abelian group.
+\end{corollary}
+\begin{proof}
+Every Busby map \(A\to M(B\otimes\mathcal K)/(B\otimes\mathcal K)\) is a completely positive contraction. The lifting theorem gives its completely positive contractive lift to the multiplier algebra. Theorem 2.3 gives an inverse for every class. Proposition 1.2 already supplies the commutative addition and its identity. \(\square\)
+
+The hypothesis concerns \(A\). It does not say that the multiplier or corona algebra is nuclear. Nor does it assert a homomorphic lift: the Toeplitz extension is still nonsplit, although its class has an inverse.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}835-\allowbreak{}835}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\ref{oa:extension-absorption-stable-zero}, \ref{oa:extension-absorption-semisplit-inverse}, \ref{oa:extension-absorption-nuclear-lifting}}\end{unitnotes}
+\begin{standing}For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{lemma}[{A Calkin projection lifts to a projection and compressing a circle extension to that lifted support computes the extended unitary index}\unittag{0GZT}]\label{oa:extension-absorption-lift-support}
+Every projection in \(\mathcal Q(H)\) lifts to a projection in \(\mathcal B(H)\). If \(p=\tau(1)\) and \(P\) is such a lift, the compression to \(PH\) of any lift of \(\tau(z)\) is essentially unitary. Its index is \(I(\tau)\).
+\end{lemma}
+\begin{proof}
+Lift \(p\) to a self-adjoint operator \(a\). Its essential spectrum is contained in \(\{0,1\}\). In any compact subinterval of \((0,1)\), the spectrum of \(a\) consists of finitely many isolated eigenvalues of finite multiplicity. This follows directly from the spectral theorem: if infinitely many orthogonal spectral vectors had spectral values in such a subinterval, \(a(a-1)\), which is compact, could not take them to a norm-null sequence. Choose \(c\in(1/3,2/3)\) outside the spectrum. The spectral projection \(P=1_{(c,\infty)}(a)\) is a continuous function of \(a\), because of the gap at \(c\), and \(q(P)=p\).
+
+If \(W\) lifts \(\tau(z)\), then \(PWP|_{PH}\) satisfies \(W_P^*W_P-1_{PH},W_PW_P^*-1_{PH}\in\mathcal K(PH)\). Its sum with \(1_{(1-P)H}\) lifts \(v\), so its index is \(I(\tau)\). If \(PH\) is finite dimensional, the index is zero and \(p=0\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}853-\allowbreak{}853}
+\unituses{\ref{oa:invertibility-modulo-compacts-characterizes-fredholm-operators-with-locally-constant-index-unchanged-by-co}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands. For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{theorem}[{Ordinary Ext of the circle is ℤ by the Fredholm index of the support-completed coordinate, with Toeplitz class −1}\unittag{0GZU}]\label{oa:extension-absorption-circle-ext}
+The map \(I:\operatorname{Ext}(C(S^1))\to\mathbb Z\) is an isomorphism. With index equal to kernel dimension minus cokernel dimension, the Toeplitz extension represents the integer \(-1\).
+\end{theorem}
+\begin{proof}
+For an extension \(\tau:C(S^1)\to\mathcal Q(H)\), put \(p=\tau(1)\). The element
+
+\[
+v=\tau(z)+(1-p)
+\]
+
+is a unitary in the Calkin algebra, even if \(\tau\) is nonunital. Choose any operator \(V\) lifting \(v\), and define \(I(\tau)=\operatorname{index}V\). This is independent of the lift because compact perturbations preserve index. Those Fredholm facts are proved in Lemmas 1.1--1.2 of the extension lesson.
+
+\textbf{Proof.} The index is unchanged by strong unitary equivalence. It adds under orthogonal sums. A split map contributes zero: if \(L\) is a homomorphic lift, then \(L(z)+1-L(1)\) is a unitary lifting \(v\). Hence \(I\) descends to the stabilized monoid and is additive there.
+
+We give an explicit reduction of an essentially unitary operator. Let \(T\) act on \(PH\). Its kernel and cokernel are finite dimensional. In the polar decomposition \(T=V|T|\), the initial space of \(V\) is \((\ker T)^\perp\), its final space is \((\ker T^*)^\perp\), and \(T-V\) is compact: \(|T|-1\) is compact by functional calculus, apart from the finite-dimensional kernel. By a finite-rank addition to \(V\), pair off \(\min(\dim\ker T,\dim\ker T^*)\) kernel and cokernel vectors. The resulting operator is unitary if the index is zero, an isometry with defect \(-\operatorname{index}T\) if the index is negative, or a coisometry with kernel dimension \(\operatorname{index}T\) if it is positive.
+
+For an isometry \(W\), put \(D=\ker W^*\). The subspaces \(W^jD\), \(j\geq0\), are orthogonal. Their closed span is reducing; the restriction of \(W\) to it is the unilateral shift with multiplicity \(\dim D\). On its orthogonal complement, \(W\) is unitary. Indeed a vector in that complement is orthogonal to \(D\), hence lies in \(\operatorname{ran}W\), and its preimage under \(W^*\) stays in the complement. This proves the required Wold decomposition. Applying it to \(W^*\) treats coisometries.
+
+Functional calculus of the unitary summand gives a split circle extension. The shift summands give copies of the Toeplitz extension; the coisometric summands give its adjoint version. Zero on \((1-P)H\) is also split. If finite-dimensional summands occur, their Busby maps are zero and do not affect the class. After adding a zero extension on an extra infinite-dimensional space, all the infinite summands can be identified with the fixed separable \(H\), by unitary maps, without changing the stable class. Thus every extension is stably strongly equivalent to the appropriate number of shift or adjoint-shift extensions.
+
+Finally the shift and its adjoint represent opposite classes. On \(H\oplus H\), with \(p_0\) the projection onto the first shift basis vector,
+
+\[
+\begin{pmatrix}S&p_0\\0&S^*\end{pmatrix}
+\]
+
+is unitary: multiply the two matrices, using \(S^*p_0=p_0S=0\) and \(SS^*+p_0=1\). It is a finite-rank perturbation of \(S\oplus S^*\), so functional calculus provides a homomorphic lift of their sum. This proves both surjectivity and injectivity of \(I\). Since \(S\) has zero-dimensional kernel and one-dimensional cokernel, its index is \(-1\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}861-\allowbreak{}861}
+\unituses{\ref{oa:extension-absorption-stable-zero}, \ref{oa:extension-absorption-lift-support}, \ref{oa:toeplitz-circle-index-winding}}\end{unitnotes}
+\begin{lemma}[{Bergman multiplication on a bounded planar domain is essentially normal with self-commutator norm ≤4 area/π and index −1 inside}\unittag{0GZV}]\label{oa:extension-absorption-bergman-hole}
+On \(A^2(U)\), let \(Zf(z)=zf(z)\). Then \(Z\) is essentially normal, with
+
+\[
+\|[Z^*,Z]\|\leq\frac{4a(U)}\pi.
+\]
+
+For \(\lambda\in U\), \(Z-\lambda\) is Fredholm of index \(-1\). For \(\lambda\notin\overline U\), it is invertible, with inverse norm at most \(1/\operatorname{dist}(\lambda,U)\). In particular its essential spectrum is contained in \(\partial U\).
+\end{lemma}
+\begin{proof}
+Let \(A^2(U)\) be the Bergman space of square-integrable holomorphic functions on \(U\), and let \(P:L^2(U)\to A^2(U)\) be its orthogonal projection. This is a closed subspace. For example, the mean-value inequality bounds point evaluations uniformly on compact subsets by the \(L^2\) norm; an \(L^2\)-Cauchy sequence of holomorphic functions therefore converges uniformly on compact subsets to a holomorphic function with the same \(L^2\) limit. The mean-value inequality itself follows by expanding on a disk in a Taylor series and integrating the squares of its orthogonal monomials.
+
+\textbf{Proof.} Multiplication by \(z\) is bounded because \(U\) is bounded, and \(A^2(U)\) is invariant under it. Its adjoint is \(P M_{\bar z}|_{A^2(U)}\). Put
+
+\[
+H_{\bar z}=(1-P)M_{\bar z}|_{A^2(U)}.
+\]
+
+The functions \(\bar z f\) and \(Cf\) both have distributional \(\bar\partial\) equal to \(f\), so their difference is holomorphic on \(U\). To justify the last implication, convolve an \(L^2_{\mathrm{loc}}\) solution of \(\bar\partial g=0\) with smooth approximate identities on smaller open sets. The convolutions are smooth and satisfy the Cauchy--Riemann equation, hence are holomorphic; the mean-value bound then identifies their local \(L^2\) limit with a holomorphic function. Thus
+
+\[
+H_{\bar z}=(1-P)C|_{A^2(U)}.
+\]
+
+It is compact by Lemma 5.1. Direct multiplication gives
+
+\[
+Z^*Z-ZZ^*=H_{\bar z}^*H_{\bar z}.
+\]
+
+Indeed both \(Z^*Z\) and \(P M_{|z|^2}|_{A^2(U)}\) are the same operator, while the missing middle projection in the latter yields \(H_{\bar z}^*H_{\bar z}\). Compactness and the stated norm bound follow.
+
+If \(\lambda\in U\), multiplication by \(z-\lambda\) is injective and its range is the kernel of the bounded evaluation map \(f\mapsto f(\lambda)\). To verify the range assertion with its analytic details, choose a disk of radius \(r\) about \(\lambda\) contained in \(U\). When \(f(\lambda)=0\), \(g=f/(z-\lambda)\) is holomorphic. Outside the disk of radius \(r/2\), \(|g|\leq2|f|/r\). Inside that disk, write \(f(\lambda+w)=\sum_{n\geq1}a_nw^n\). Orthogonality of monomials gives
+
+\[
+\int_{|w|<r/2}|g(\lambda+w)|^2\,dA(w)
+=\pi\sum_{n\geq1}\frac{|a_n|^2(r/2)^{2n}}n
+\leq\frac1{2r^2}\int_{|w|<r}|f(\lambda+w)|^2\,dA(w).
+\]
+
+The inequality follows from \((n+1)4^{-n}/n\leq1/2\). Consequently \(\|g\|_2^2\leq(9/(2r^2))\|f\|_2^2\). Thus \(g\in A^2(U)\) and division on the kernel of evaluation is bounded. The range is closed and has codimension one, since the constant function belongs to \(A^2(U)\) and evaluates to one. The index is \(-1\).
+
+Outside \(\overline U\), multiplication by \(1/(z-\lambda)\) is a bounded holomorphic inverse with the displayed bound. These two facts show that every point off \(\partial U\) is outside the essential spectrum. We do not need, and do not assert, equality with the whole boundary for an arbitrary domain.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}927-\allowbreak{}933}
+\unituses{\ref{oa:extension-absorption-cauchy-transform}}\end{unitnotes}
+\begin{standing}For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{theorem}[{Every integer sequence on the bounded complementary components of a compact planar set occurs as the index function of an essential extension}\unittag{0GZW}]\label{oa:extension-absorption-all-index-sequences}
+\par\noindent\textbf{Theorem 5.3. Every integer sequence occurs}\par 
+
+The index homomorphism
+
+\[
+\operatorname{Ext}(C(X))\longrightarrow\prod_j\mathbb Z,
+\qquad [\tau]\longmapsto(I_{\lambda_j}(\tau))_j,
+\quad \lambda_j\in U_j,
+\]
+
+is surjective.
+\end{theorem}
+\begin{proof}
+Let \(X\) be a nonempty compact subset of \(\mathbb C\), and write \(U_j\) for the bounded connected components of \(\mathbb C\setminus X\). There are at most countably many, since each contains a point with rational coordinates. A bounded component is contained in every sufficiently large disk containing \(X\), and its boundary lies in \(X\).
+
+For \(\lambda\notin X\), let
+
+\[
+u_\lambda(z)=\frac{z-\lambda}{|z-\lambda|},\qquad z\in X.
+\]
+
+For a Busby map \(\tau:C(X)\to\mathcal Q(H)\), with \(p=\tau(1)\), define
+
+\[
+I_\lambda(\tau)=\operatorname{index}\bigl(\text{any lift of }\tau(u_\lambda)+1-p\bigr).
+\]
+
+This definition also covers nonunital extensions. Compact-perturbation invariance, invariance under unitary conjugation, and direct-sum additivity prove, exactly as for the circle, that \(I_\lambda\) is a homomorphism on \(\operatorname{Ext}(C(X))\). A split extension has a unitary lift of the displayed element and contributes zero. Varying \(\lambda\) in a component gives a norm-continuous path of invertibles, hence a constant index. For \(\lambda\) outside a disk containing \(X\), \(u_\lambda\) is homotopic to a constant, so the index is zero on the unbounded component.
+
+We now prove surjectivity onto \textbf{the entire direct product} \(\prod_j\mathbb Z\), rather than only the finitely supported sequences. The estimate in the construction is what makes this distinction possible.
+
+\textbf{Proof.} Let \((k_j)_j\) be any integer sequence. For \(k_j<0\), take \(|k_j|\) copies of the multiplication operator \(Z_j\) on \(A^2(U_j)\). For \(k_j>0\), put \(U_j^{\mathrm{ref}}=\{\bar z:z\in U_j\}\) and use \(k_j\) copies of the adjoint of multiplication by \(z\) on \(A^2(U_j^{\mathrm{ref}})\). The latter operator has index \(+1\) at points of \(U_j\): taking adjoints changes the sign and conjugates the spectral parameter. When \(k_j=0\), include no such summand.
+
+All the domains lie in one fixed disk, so the direct sum \(T_0\) of these operators is bounded. Their commutators are compact. Since the components are disjoint and their total area is finite, \(a(U_j)\to0\) along any infinite enumeration. Lemma 5.2 shows that the norms of the commutator blocks tend to zero. Repeating a block finitely many times, even with unbounded multiplicities as \(j\) varies, preserves this property: for any positive threshold there are only finitely many components above it, and each has finite multiplicity. The direct sum commutator is compact, because truncating to those finitely many blocks approximates it in norm by compact operators.
+
+Choose a diagonal normal operator \(D\) with diagonal entries a dense sequence in \(X\), each repeated infinitely often, and put \(T=T_0\oplus D\). Its essential spectrum is \(X\). Indeed, for \(\lambda\notin X\), all blocks except possibly the one belonging to the component containing \(\lambda\) have bounded inverses with the common bound \(1/\operatorname{dist}(\lambda,X)\). A segment from \(\lambda\) to another component must meet \(X\), which proves this distance bound. The finitely many blocks in the component containing \(\lambda\) are Fredholm; \(D-\lambda\) is invertible with the same bound. Thus \(T-\lambda\) is Fredholm, of index \(k_j\) in \(U_j\) and zero in the unbounded component.
+
+For \(\lambda\in X\), select distinct diagonal positions whose entries tend to \(\lambda\). Their basis vectors are weakly null unit vectors on which \((D-\lambda)\) tends to zero. They also give such vectors for \(T-\lambda\), so a bounded inverse modulo compacts is impossible. Hence \(\lambda\) belongs to the essential spectrum.
+
+Functional calculus of the normal Calkin image now gives the unital essential Busby map \(\tau_T:C(X)\to\mathcal Q(H)\). For \(\lambda\notin X\), a lift of \(\tau_T(u_\lambda)\) has the same index as \(T-\lambda\): take a positive lift of \(|q(T)-\lambda|^{-1}\), and clamp its spectrum from below at a positive number smaller than the minimum of the quotient spectrum. The result is a positive invertible lift \(h\). The product \((T-\lambda)h\) lifts the unitary polar part and has the same index as \(T-\lambda\), since \(h\) is invertible. Thus the prescribed indices are exactly \(k_j\). \(\square\)
+
+The small quantity here is the area, not the diameter. A bounded complementary component can be long and thin. Controlling only its diameter would fail to justify a direct sum over arbitrary planar compact sets.
+
+\begin{figure}
+\centering
+\pandocbounded{\emph{(a figure of the lesson: planar-holes.png)}}
+\caption{The compact set X is a closed disk with three open holes: a larger disk, a long thin ellipse, and a smaller disk.}
+\end{figure}
+
+\emph{Figure 1. An exact example for Theorem 5.3: remove from the closed disk of radius \(2\) the open disk centered at \((-1,0)\) of radius \(9/20\), the open ellipse centered at \((9/10,0)\) with semiaxes \(4/5\) and \(3/50\), and the open disk centered at \((3/5,1)\) of radius \(3/20\). The long thin hole has a smaller area than the larger disk.}
+
+The quantitative bounds of Lemma 5.2 in this example are:
+
+{\def\LTcaptype{none} % do not increment counter
+\par\noindent\adjustbox{max width=\linewidth}{\begin{tabular}{@{}llll@{}}
+\toprule\noalign{}
+Hole & Area & Bound \(4a(U_j)/\pi\) & Chosen index \\
+\midrule\noalign{}
+
+\bottomrule\noalign{}
+
+\(U_1\) & \(81\pi/400\) & \(81/100\) & \(-2\) \\
+\(U_2\) & \(6\pi/125\) & \(24/125\) & \(3\) \\
+\(U_3\) & \(9\pi/400\) & \(9/100\) & \(0\) \\
+\end{tabular}}\par
+}
+
+For the chosen sequence, take two Bergman shifts on \(U_1\), three adjoint shifts on the reflection of \(U_2\), and no hole summand for \(U_3\). Add a diagonal normal operator with essential spectrum \(X\). This last summand supplies essential spectrum on all of \(X\), while the indices come from the hole summands.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}967-\allowbreak{}977}
+\unituses{\ref{oa:extension-absorption-bergman-hole}, \ref{oa:extension-absorption-lift-support}}\end{unitnotes}
+\begin{lemma}[{A σ-unital ideal has a strict square partition with summably small commutators on dense tests and a ucp localization equal modulo the ideal}\unittag{0GZX}]\label{oa:extension-absorption-compact-partition}
+Let \(J\) be a \(\sigma\)-unital C*-algebra, and let \(S\subset M(J)\) be a separable set. There are positive contractions \(r_j\in J\) with \(\sum_j r_j^2=1\) strictly, such that \(\sum_j\|[r_j,a]\|<\infty\) for a dense set of \(a\in S\). Given a finite subset of \(S\) and \(\varepsilon>0\), this sum can be made smaller than \(\varepsilon\) on that subset. The map
+
+\[
+\Lambda(a)=\sum_jr_jar_j
+\]
+
+is completely positive and unital on \(M(J)\), and \(\Lambda(a)-a\in J\) for every \(a\in S\). It is within \(\varepsilon\) of \(a\) on the prescribed finite set.
+\end{lemma}
+\begin{proof}
+Choose a positive contraction \(h\in J\) such that suitable continuous cutoffs \(e_m=f_m(h)\) form an approximate identity. Here one may take \(h=\sum_n2^{-n}b_n\), where \((b_n)\) is a positive contractive countable approximate identity. The inequality \(b_n\leq2^nh\) implies
+
+\[
+\|b_n^{1/2}(1-h(h+\delta)^{-1})\|^2
+\leq 2^n\delta/4.
+\]
+
+It follows first for \(b_nx\), then for every \(x\in J\), that \(h(h+\delta)^{-1}x\to x\), on both sides. Cutoffs that vanish near zero, equal one above a decreasing threshold, and increase to one on \((0,1]\) have the same approximate-identity property. Choose the thresholds so that sufficiently later cutoffs are identically one on the support of each earlier cutoff.
+
+Let \(E=C^*(J,S,1)\subset M(J)\). For each \(a\in E\), the commutators \([e_m,a]\) tend weakly to zero in \(J\). To check all the functionals involved, extend a functional on \(J\) to \(E\) by Hahn--Banach. Express it as a linear combination of positive functionals and use their GNS representations. In any representation, \(e_m\) tends strongly to the projection onto \(\overline{JH}\). This subspace is reducing for \(E\), because \(J\) is an ideal, so its projection commutes with \(E\). Every positive functional is a vector functional in its GNS representation. Its values on the commutators therefore tend to zero, and so do those of the original functional.
+
+For finitely many \(a_i\), apply Hahn--Banach to the convex hull of a tail of the tuples \(([e_m,a_i])_i\). Zero is in its norm closure; otherwise a separating functional would contradict weak convergence to zero. Thus a finite convex combination of arbitrarily late \(e_m\)'s has arbitrarily small commutators with all these \(a_i\).
+
+Build \(u_n\in J\) by these convex combinations. Require \(u_nu_{n-1}=u_{n-1}\), which is possible by using cutoffs beyond the support of all terms in \(u_{n-1}\), and require the minimum cutoff index to tend to infinity. Then \(0\leq u_{n-1}\leq u_n\leq1\), and \((u_n)\) is an approximate identity. Put \(u_0=0\) and \(r_n=(u_n-u_{n-1})^{1/2}\).
+
+The commutators of the square roots can be made summable. Explicitly, uniformly approximate \(t^{1/2}\) on \([0,1]\) by a polynomial \(p\). For \(\|a\|\leq1\),
+
+\[
+\|[c^{1/2},a]\|
+\leq2\|t^{1/2}-p(t)\|_\infty
++C_p\|[c,a]\|,\qquad0\leq c\leq1,
+\]
+
+where \(C_p\) is the sum of the absolute coefficients weighted by their degrees. Take increasing finite sets \(F_n\), containing the initially prescribed set, with dense union in the normalized operators under consideration. Choose the commutators of \(u_n\) on \(F_{n+1}\) small enough for both the \(n\)-th and \((n+1)\)-st square-root tolerances. The preceding estimate then gives
+
+\[
+\|[r_n,a]\|<\varepsilon2^{-n}
+\quad(a\in F_n).
+\]
+
+For any \(a\) in their union the tail is summable; on the initially prescribed set the whole sum is less than \(\varepsilon\). Also \(\sum_{n\leq N}r_n^2=u_N\to1\) strictly.
+
+The column \(x\mapsto(r_nx)_n\) is an adjointable isometry from \(J\), or from the standard Hilbert module when \(J\) is its compact algebra, into the countable direct sum. Compression of the diagonal representation \(a\mapsto\operatorname{diag}(a,a,\ldots)\) gives the unital completely positive map \(\Lambda\). The finite sums converge strictly, by norm convergence of the column tails on every vector and the same argument for adjoints. Finally,
+
+\[
+\Lambda(a)-a=\sum_nr_n[a,r_n].
+\]
+
+For the dense set this is a norm-convergent series of elements of \(J\), with the asserted finite-set bound. Contractivity of \(\Lambda\) extends the ideal-membership assertion to every \(a\in S\). \(\square\)
+
+For \(J=\mathcal K(L)\), the cutoffs of \(h\) are finite rank. Hence every \(r_n\) in the preceding construction is finite rank. Write \(L_n=\operatorname{ran}r_n\), and let \(p_n\) project onto \(L_n\). The isometry \(R:L\to\bigoplus L_n\), \(R\xi=(r_n\xi)_n\), satisfies
+
+\[
+\Lambda(a)=R^*\left(\bigoplus_np_na|_{L_n}\right)R.
+\]
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1073-\allowbreak{}1079}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\ref{oa:extension-absorption-combined-cutoff}}\end{unitnotes}
+\begin{lemma}[{A separable unital representation killing a concrete compact ideal embeds by an isometry modulo compact intertwining errors, arbitrarily small on finite tests}\unittag{0GZY}]\label{oa:extension-absorption-compact-intertwiner}
+Let \(D\subset\mathcal B(H)\) be separable and unital, and let \(\rho:D\to\mathcal B(L)\) be a unital representation on a separable Hilbert space, vanishing on \(D\cap\mathcal K(H)\). Given a finite set and \(\varepsilon>0\), there is an isometry \(V:L\to H\) such that
+
+\[
+aV-V\rho(a)\in\mathcal K(L,H)\quad(a\in D),
+\]
+
+and these errors have norm smaller than \(\varepsilon\) on the finite set.
+\end{lemma}
+\begin{proof}
+First consider a unital completely positive map \(\varphi:D\to\mathcal B(L)\) that kills the same compact ideal. Apply Lemma 6.3 to \(\varphi(D)\), using its generated separable algebra, to make \(\Lambda\varphi(a)-\varphi(a)\) compact for all \(a\), and small on a chosen finite set. The displayed factorization of \(\Lambda\) writes it as an isometric compression of the block map
+
+\[
+\gamma(a)=\bigoplus_n\gamma_n(a),\qquad
+\gamma_n(a)=p_n\varphi(a)|_{L_n}.
+\]
+
+Each \(\gamma_n\) is a unital finite-matrix completely positive map and kills the compact ideal in \(D\).
+
+Choose increasing finite sets \(F_n\subset D\), closed under adjoints, containing \(1\) and the initial finite set, with dense union in the unit ball. Lemma 6.2 supplies isometries \(W_n:L_n\to H\) whose compressions approximate \(\gamma_n\) to tolerance \(\delta2^{-n}\) on \(F_n\). Inductively require their ranges to be orthogonal to
+
+\[
+\operatorname{span}\{aW_iL_i:a\in F_n, i<n\}.
+\]
+
+This is finite dimensional. In particular their ranges are mutually orthogonal. Thus \(W=\bigoplus W_n:\bigoplus L_n\to H\) is an isometry.
+
+For \(a\in F_m\), every off-diagonal block \(W_j^*aW_i\) vanishes whenever \(j>i\) and \(j\geq m\); adjoint-closure gives the transposed assertion. The remaining off-diagonal blocks involve only finitely many finite-dimensional spaces. On the diagonal, the tail errors tend to zero. Therefore \(W^*aW-\gamma(a)\) is compact. For the initial finite set all off-diagonal blocks vanish and the error norm is at most \(\delta\). Density and boundedness extend compactness to all \(a\in D\).
+
+Set \(V=WR\). Then \(V\) is an isometry, and \(V^*aV-\varphi(a)\) is compact for all \(a\) and as small as desired on any chosen finite set.
+
+Now take \(\varphi=\rho\). With \(e(a)=V^*aV-\rho(a)\), direct expansion gives
+
+\[
+(aV-V\rho(a))^*(aV-V\rho(a))
+=e(a^*a)-e(a^*)\rho(a)-\rho(a^*)e(a).
+\]
+
+The right side is compact. An operator whose square modulus is compact is compact: cut off the spectral subspaces of that square above a positive threshold and let the threshold decrease to zero. More explicitly, if \(\|e(a)\|,\|e(a^*)\|,\|e(a^*a)\|<\eta\), then
+
+\[
+\|aV-V\rho(a)\|^2\leq(1+2\|a\|)\eta.
+\]
+
+Enlarge the finite approximation set by \(a^*,a^*a\), and choose \(\eta<\varepsilon^2/(1+2\max_{a\in F}\|a\|)\). This proves the required norm estimate as well as compactness.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1129-\allowbreak{}1135}
+\unituses{\ref{oa:extension-absorption-matrix-compression}, \ref{oa:extension-absorption-compact-partition}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands. For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{theorem}[{Voiculescu absorption removes every split summand of an essential nonunital scalar extension and every unital split summand in the unital case}\unittag{0GZZ}]\label{oa:extension-absorption-voiculescu}
+Every essential nonunital extension of a separable \(A\) by \(\mathcal K\) is absorbing. For separable unital \(A\), every essential unital extension is unital-absorbing.
+\end{theorem}
+\begin{proof}
+We first turn Lemma 6.4 into unitary absorption. Write \(\rho^\infty\) for a countably infinite sum of a representation \(\rho\) as in that lemma. Choose an isometry \(V:L^\infty\to H\) with compact intertwining errors. Put \(P=VV^*\), \(H_0=(1-P)H\), and \(\psi(a)=(1-P)a|_{H_0}\). The map
+
+\[
+J:H_0\oplus L^\infty\longrightarrow H,\qquad
+J(x,\eta)=x+V\eta
+\]
+
+is unitary. Its error in intertwining \(a\) with \(\psi(a)\oplus\rho^\infty(a)\) is compact: on \(L^\infty\) it is \(aV-V\rho^\infty(a)\), and on \(H_0\) it is \(Pa|_{H_0}\), whose adjoint is controlled by the error for \(a^*\). Thus conjugation by \(J\) identifies these two operator-valued maps modulo compacts.
+
+Let \(S:L^\infty\oplus L\to L^\infty\) be the reindexing unitary, so \(S(\rho^\infty(a)\oplus\rho(a))S^*=\rho^\infty(a)\). Then
+
+\[
+U=J(1_{H_0}\oplus S)(J^*\oplus1_L):H\oplus L\longrightarrow H
+\]
+
+is an actual unitary. Substituting the preceding compact intertwining equation for \(J\) on the two sides gives
+\(U(a\oplus\rho(a))U^*-a\in\mathcal K(H)\).
+This uses a single isometry with compact errors for the infinite representation, rather than an uncontrolled sum of compact errors from separate isometries. On a fixed finite set, apply Lemma 6.4 also to adjoints, with error less than \(\delta\). Each of the two columns of the error for \(J\) then has norm less than \(\delta\), and the final error for \(U\) has norm at most \(4\delta\). Taking \(\delta<\varepsilon/4\) proves the finite-set approximation assertion.
+
+For the unital assertion, realize the essential extension as a concrete algebra \(E\subset\mathcal B(H)\) containing \(\mathcal K(H)\). The multiplier projection is injective by the first lesson, and \(E/\mathcal K(H)=A\). The algebra \(E\) is separable: lift a countable generating set of \(A\) and add countably many matrix units for \(\mathcal K(H)\). A unital split lift \(\sigma:A\to\mathcal B(L)\) gives the unital representation \(\rho=\sigma\circ p\) of \(E\), killing its compact ideal. The preceding unitary therefore conjugates the Busby map of \(\tau\oplus\sigma\) to that of \(\tau\).
+
+For a nonunital essential extension, adjoin the ambient identity to \(E\). Its quotient is the adjoined-unit algebra \(A^+\). Indeed \(1\notin\tau(A)\): if \(A\) is nonunital, injectivity of \(\tau\) would otherwise produce a unit in \(A\); if \(A\) is unital, the stipulated nonunitality gives \(\tau(1_A)\ne1\), and \(\tau(A)\) has that proper support. Hence the extension of \(A^+\) remains essential and is unital. Every split lift \(\sigma:A\to\mathcal B(L)\), including a degenerate one, extends to the unital lift \(\sigma^+(a+\lambda)=\sigma(a)+\lambda1\). Apply the unital assertion and restrict to \(A\). This gives absorption of every split extension. \(\square\)
+
+An absorbing extension may therefore be described without adding an unspecified split summand in its equivalence relation. If two absorbing extensions have the same stable class, their stable equivalence and the absorption of its split summands give a strong equivalence between the original extensions. Conversely strong equivalence always gives the same stable class.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1175-\allowbreak{}1175}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\ref{oa:extension-absorption-compact-intertwiner}, \ref{oa:an-extension-is-essential-exactly-when-its-multiplier-action-equivalently-its-busby-map-is-injective}}\end{unitnotes}
+\begin{standing}A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{lemma}[{A compactly sandwiched representation into standard-module compacts has local cpc matrix factorizations if either coefficient or source is nuclear}\unittag{0H00}]\label{oa:extension-absorption-sandwiched-factorization}
+Let \(C\) be unital and separable, \(B\) be \(\sigma\)-unital, \(\sigma:C\to\mathcal L(H_B)\) be a unital representation, and \(r\in\mathcal K(H_B)\) be a positive contraction. If either \(C\) or \(B\) is nuclear, the map
+
+\[
+\varphi_r(a)=r\sigma(a)r:C\longrightarrow\mathcal K(H_B)
+\]
+
+is approximated in point norm by completely positive contractions through matrix algebras.
+\end{lemma}
+\begin{proof}
+If \(C\) is nuclear, compose its finite-matrix approximations with \(\varphi_r\). If \(B\) is nuclear, the algebra \(\mathcal K(H_B)=B\otimes\mathcal K\) has the same approximation property. To check this last assertion, first compress a finite set to a large finite coordinate corner \(M_m(B)\); the compression and the inclusion of that corner are completely positive contractions. Apply a finite-matrix approximation of \(B\) simultaneously to its finitely many entries. Its \(m\)-fold amplification and the corner inclusion give an approximation of the original finite set through \(M_m(M_n(\mathbb C))\). Matrix amplification is contractive for these completely positive contractions. This proves the assertion for \(B\otimes\mathcal K\). Compose its approximations with \(\varphi_r\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1210-\allowbreak{}1216}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02\#\allowbreak{}9}}\end{unitnotes}
+\begin{standing}A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{lemma}[{Finite-matrix cpc maps into standard-module compacts are approximated by compact contractive finite-coordinate compressions}\unittag{0H01}]\label{oa:extension-absorption-finite-coordinates}
+Let \(\beta:M_n(\mathbb C)\to\mathcal K(H_B)\) be a completely positive contraction. On any finite set of matrices it can be approximated by a map
+
+\[
+b\longmapsto V^*(b\otimes1_r\otimes1_{M(B)})V,
+\qquad V:H_B\longrightarrow\mathbb C^{nr}\otimes B,
+\]
+
+where \(r\) is finite and \(V\) is compact, adjointable and contractive.
+\end{lemma}
+\begin{proof}
+Let \(P_m\) be the projection onto the first \(m\) standard coordinates of \(H_B\). The definition of module compacts gives \(P_m kP_m\to k\) in norm for every \(k\in\mathcal K(H_B)\). Thus \(\beta_m(b)=P_m\beta(b)P_m\), regarded as a map into \(M_m(B)\), approximates \(\beta\) on the finite set. This is still a completely positive contraction.
+
+The Choi matrix \(C=[\beta_m(e_{ij})]_{i,j=1}^n\in M_n(M_m(B))\) is positive. Indeed \([e_{ij}]\) is positive in \(M_n(M_n(\mathbb C))\), being the product of the column \((e_{i1})_i\) and its adjoint, and complete positivity preserves this matrix positivity. Write \(C=R^*R\), with \(R=C^{1/2}\). For each \(i\), let \(R_i:B^m\to B^{nm}\) be the \(i\)-th block column of \(R\). Then \(R_i^*R_j=C_{ij}\).
+
+Set \(r=nm\), let \(p_m:H_B\to B^m\) be coordinate restriction, and define
+
+\[
+Vx=\sum_{i=1}^ne_i\otimes R_ip_mx.
+\]
+
+Its entries belong to \(B\), so it is a compact adjointable map between these standard modules. Multiplication gives
+
+\[
+V^*(b\otimes1_r\otimes1)V
+=p_m^*\beta_m(b)p_m=P_m\beta(b)P_m.
+\]
+
+Taking \(b=1\) gives \(V^*V=P_m\beta(1)P_m\leq1\), so \(V\) is contractive. This proves the approximation statement.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1222-\allowbreak{}1229}
+\unituses{\texttt{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02\#\allowbreak{}N8}}\end{unitnotes}
+\begin{standing}A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{lemma}[{A faithful essential tensor representation admits compact-error isometric intertwiners for all unital standard-module representations if either algebra is nuclear}\unittag{0H02}]\label{oa:extension-absorption-tensor-intertwiner}
+Let \(\pi:C\to\mathcal B(H)\) be a unital representation of a separable unital algebra with \(\pi(C)\cap\mathcal K(H)=0\) and with \(\pi\) faithful. Let \(B\) be \(\sigma\)-unital, and let \(\Pi=\pi\otimes1_{M(B)}\) act on \(H\otimes B\cong H_B\). If either \(C\) or \(B\) is nuclear, every unital representation \(\sigma:C\to\mathcal L(H_B)\) admits an isometry \(W:H_B\to H_B\) such that
+
+\[
+\Pi(a)W-W\sigma(a)\in\mathcal K(H_B)
+\]
+
+for all \(a\in C\). These errors can be arbitrarily small on any finite set.
+\end{lemma}
+\begin{proof}
+Apply Lemma 6.3 to \(J=\mathcal K(H_B)\) and \(\sigma(C)\), obtaining compact positive \(r_j\) with \(\sum r_j^2=1\) strictly and a localization \(\Lambda\sigma\) close to \(\sigma\) modulo compacts. Choose increasing adjoint-closed finite sets \(F_j\subset C\), containing \(1\) and the prescribed finite set, with dense union in the unit ball. Choose a positive summable sequence \(\delta_j\), whose sum is as small as needed.
+
+By Lemma 7.1, factor the map \(a\mapsto r_j\sigma(a)r_j\), within \(\delta_j/3\) on \(F_j\), as
+
+\[
+C\overset{\gamma_j}{\longrightarrow}M_{n_j}(\mathbb C)
+\overset{\beta_j}{\longrightarrow}\mathcal K(H_B),
+\]
+
+with both maps completely positive and contractive. Lemma 7.2 gives a finite \(r_j'\) and a compact contraction \(V_j:H_B\to\mathbb C^{n_jr_j'}\otimes B\) such that \(V_j^*(b\otimes1_{r_j'}\otimes1)V_j\) approximates \(\beta_j(b)\) within \(\delta_j/3\) on \(\gamma_j(F_j)\). Write \(\widetilde\gamma_j(a)=\gamma_j(a)\otimes1_{r_j'}\).
+
+Apply Lemma 6.2 to \(\widetilde\gamma_j\circ\pi^{-1}\) on \(\pi(C)\). Its compact-vanishing condition is automatic, since \(\pi(C)\cap\mathcal K(H)=0\). Obtain a finite-dimensional-range contraction \(T_j:\mathbb C^{n_jr_j'}\to H\) whose compressions approximate \(\widetilde\gamma_j\) within \(\delta_j/3\) on \(F_j\). Arrange its range, inductively, to be orthogonal to
+
+\[
+\operatorname{span}\{\pi(a)\operatorname{ran}T_i:
+a\in F_j, i<j\}.
+\]
+
+Set \(Y_j=(T_j\otimes1_{M(B)})V_j:H_B\to H\otimes B\). These are compact maps into mutually orthogonal Hilbert-coordinate submodules of the original target module, and
+
+\[
+\|Y_j^*\Pi(a)Y_j-r_j\sigma(a)r_j\|<\delta_j
+\quad(a\in F_j).
+\]
+
+In particular, with \(a=1\), the series
+
+\[
+h=\sum_jY_j^*Y_j
+=1+\sum_j(Y_j^*Y_j-r_j^2)
+\]
+
+converges strictly, and \(h-1\) is a compact norm-convergent sum of norm at most \(\sum\delta_j\). Choose that sum smaller than \(1/2\); then \(h\) is positive and invertible.
+
+The series \(Y=\sum_jY_j\) defines an adjointable map. Here are the convergence checks. For \(x\in H_B\), orthogonality gives
+
+\[
+\left\|\sum_{j>N}Y_jx\right\|^2
+=\left\|\left\langle x,\left(\sum_{j>N}Y_j^*Y_j\right)x\right\rangle\right\|\longrightarrow0,
+\]
+
+by strict convergence of the positive sums. If \(p_j\) projects onto the finite-dimensional Hilbert-space range of \(T_j\), the \(p_j\)'s are orthogonal, and \(\sum p_j\otimes1\) converges strongly on every module vector. The finite partial-sum operators have uniformly bounded norm, since their squared moduli are partial sums of the positive series defining \(h\). Also \(Y_j^*=Y_j^*(p_j\otimes1)\). Hence, for \(M>N\),
+
+\[
+\left\|\sum_{j=N+1}^M Y_j^*y\right\|
+\leq\sqrt{\|h\|}\,
+\left\|\sum_{j=N+1}^M(p_j\otimes1)y\right\|\longrightarrow0.
+\]
+
+This proves convergence for the adjoint, giving \(Y^*y=\sum_jY_j^*y\). We have \(Y^*Y=h\).
+
+For \(a\in F_m\), all off-diagonal terms \(Y_j^*\Pi(a)Y_i\) with a larger index at least \(m\) vanish. The remaining ones form a finite sum of compact maps. The diagonal difference from \(\sum_j r_j\sigma(a)r_j\) is a compact norm-convergent series: its tail norms are bounded by the summable \(\delta_j\), and its finitely many earlier terms are compact. Hence
+
+\[
+Y^*\Pi(a)Y-\sigma(a)\in\mathcal K(H_B).
+\]
+
+On the initial finite set there are no off-diagonal terms, and the norm error is at most \(\sum\delta_j\) plus the localization error. Density gives compactness for every \(a\in C\).
+
+Normalize by putting \(W=Yh^{-1/2}\). Then \(W^*W=1\), and \(W-Y\) is compact because \(h^{-1/2}-1\) is compact by functional calculus. Its norm can be made arbitrarily small by reducing \(\sum\delta_j\). The compression errors \(e(a)=W^*\Pi(a)W-\sigma(a)\) are therefore compact and as small as desired on a finite set. The identity from Lemma 6.4, with \(\Pi(a)\) replacing \(a\), gives
+
+\[
+(\Pi(a)W-W\sigma(a))^*(\Pi(a)W-W\sigma(a))
+=e(a^*a)-e(a^*)\sigma(a)-\sigma(a^*)e(a).
+\]
+
+The map on the left is an endomorphism of the standard module. The C*-identity in \(\mathcal L(H_B)/\mathcal K(H_B)\) therefore implies that it is compact when its square modulus is compact. Enlarge the initial finite set by \(a^*,a^*a\), and reduce the tolerances to obtain the asserted norm estimates.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1252-\allowbreak{}1258}
+\unituses{\ref{oa:extension-absorption-matrix-compression}, \ref{oa:extension-absorption-compact-partition}, \ref{oa:extension-absorption-compact-intertwiner}, \ref{oa:extension-absorption-sandwiched-factorization}, \ref{oa:extension-absorption-finite-coordinates}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands. A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{theorem}[{Kasparov’s essential split Hilbert-space tensor extension absorbs split maps for separable A and σ-unital B when either is nuclear}\unittag{0H03}]\label{oa:extension-absorption-kasparov-absorption}
+Let \(A\) be separable and \(B\) be \(\sigma\)-unital, and suppose either \(A\) or \(B\) is nuclear. Let \(\pi:A\to\mathcal B(H)\) be a homomorphic lift of an essential nonunital extension by \(\mathcal K(H)\). Then the split extension of \(A\) by \(B\otimes\mathcal K\) with lift
+
+\[
+\Pi(a)=\pi(a)\otimes1_{M(B)}
+\]
+
+is absorbing. If \(A\) is unital and the initial lift is unital and essential modulo compacts, the tensor extension is unital-absorbing.
+\end{theorem}
+\begin{proof}
+In the unital case, apply Lemma 7.3 to any unital split lift \(\sigma:A\to\mathcal L(H_B)\), with its countably infinite direct sum. Repeat the unitary construction in Theorem 6.5: the range projection of the isometry \(W\) is adjointable, so \(H_B=\operatorname{ran}W\oplus\operatorname{ran}(1-WW^*)\). The map from the latter submodule plus the infinite sum of the domain to \(H_B\) is unitary. Its errors are compact by the intertwining equations. Reindexing the infinite copies absorbs one more copy of \(\sigma\), and composing the two unitaries gives
+
+\[
+U(\Pi(a)\oplus\sigma(a))U^*-\Pi(a)
+\in\mathcal K(H_B).
+\]
+
+This is exactly strong equivalence of the Busby maps.
+
+In the nonunital case, pass to \(C=A^+\), with \(\pi^+(a+\lambda)=\pi(a)+\lambda1\). This representation is faithful and has no nonzero compact operator in its image: its Calkin map is injective by the nonunital essentiality argument in Theorem 6.5. Extend an arbitrary split lift \(\sigma\) to its unital \(\sigma^+\). If \(A\) is nuclear, its unitization is nuclear; if \(B\) is nuclear, the coefficient condition is unchanged. Apply the unital argument and restrict to \(A\). \(\square\)
+
+The theorem does not assert that every essential extension by \(B\otimes\mathcal K\) absorbs split extensions. Its conclusion concerns the tensor extension built from a faithful essential Hilbert-space lift. This distinction is needed when using it to choose a zero representative for \(\operatorname{Ext}(A,B)\).
+
+Such zero representatives always exist under the theorem's hypotheses. Choose a faithful representation of separable \(A\) on a separable Hilbert space and repeat it infinitely. Every nonzero represented element then has a nonzero action of fixed size on infinitely many orthogonal vectors, so no nonzero image is compact. For the nonunital absorbing version, append an infinite zero summand if necessary. This gives the essential nonunital split lift required in Theorem 7.4; for unital absorption use the unital infinite amplification. Both tensor extensions are split and hence represent zero in their respective stabilized semigroups.
+
+More generally, if \(\sigma_0\) is an absorbing split extension, then \(\tau\oplus\sigma_0\) is absorbing for every \(\tau\), by associativity and absorption in the second summand. It has the same stable class as \(\tau\). The map from strong classes of absorbing extensions to the stabilized semigroup is consequently bijective: surjectivity follows from this construction, and injectivity follows by absorbing the split summands in a stable equivalence. The same argument works in the unital variant with unital split summands.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1330-\allowbreak{}1336}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, corrected second edition, §§13.6–13.7, 15.6–15.8 and 15.12} (1998)}
+\unituses{\ref{oa:extension-absorption-nuclear-lifting}, \ref{oa:extension-absorption-voiculescu}, \ref{oa:extension-absorption-tensor-intertwiner}}\end{unitnotes}
+\begin{standing}For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{lemma}[{Compact planar X has free rank-function K₀ and K₁ freely generated by winding unitaries of its bounded complementary components}\unittag{0H04}]\label{oa:extension-absorption-planar-k}
+\par\noindent\textbf{Lemma 8.1. The K-theory of a compact planar set}\par 
+
+For a compact \(X\subset\mathbb C\),
+
+\[
+K_0(C(X))\cong C(X,\mathbb Z),\qquad
+K_1(C(X))\cong\bigoplus_j\mathbb Z,
+\]
+
+where \(j\) runs over the bounded components of the complement. The second group has basis the classes of \(u_{\lambda_j}(z)=(z-\lambda_j)/|z-\lambda_j|\). The first group is a free abelian group.
+\end{lemma}
+\begin{proof}
+Choose nested finite polygonal neighborhoods \(N_n\) of \(X\), with \(X\subset\operatorname{int}N_n\), \(N_{n+1}\subset\operatorname{int}N_n\), and \(\bigcap_nN_n=X\). One construction uses the union of the closed squares of a sufficiently fine grid that meet \(X\), together with all their neighboring squares. Choose the next mesh small enough that this union lies inside the preceding interior. Every component meets \(X\), and the distance of \(N_n\) from \(X\) tends to zero.
+
+Each \(N_n\) is a finite planar polyhedron that retracts onto a finite graph. Triangulate its squares. As long as triangles remain, their union has an exposed edge bordering the unbounded complementary region; an edge at an extreme point of the finite union supplies one. Collapse its incident triangle across that free edge, leaving the other two edges fixed. This is a deformation retraction of the triangle together with the rest of the complex onto the complex with the triangle and its free edge removed. Repeating finitely many times leaves a graph. Components made only of edges and vertices are already graphs.
+
+For a finite graph, \(K_0\) is the group of integer ranks on its components and \(K_1\) has one generator for each independent circuit. Here are the K-theoretic inputs to this calculation: homotopy invariance, the calculation \(K_0(C)=\mathbb Z\), \(K_1(C)=0\), the circle calculation in operator K-theory, and Mayer--Vietoris. They are proved in the programme's published operator K-theory lessons \emph{Suspension, higher K-groups and the long exact sequence}, \emph{Toeplitz operators and the index theorem on the circle}, and \emph{The six-term exact sequence and the exponential map}, Theorem 4.1. Iterating the two-circle calculation in \emph{Topological K-theory of spaces, pairs and vector bundles}, Exercise 12.3, gives a wedge of any finite number of circles. Contracting a spanning tree gives the graph calculation.
+
+In a finite planar graph, the oriented boundaries of bounded faces form a basis of the integral cycle group. Here are the integral relation checks. A cycle is an integer flow on the oriented edges, with zero total incoming minus outgoing coefficient at every vertex. It is a sum of closed edge walks: follow a nonzero oriented edge until a vertex repeats, subtract the resulting circuit with the least coefficient on its edges, and repeat. The winding of these finitely many polygonal walks defines an integer on each complementary face, zero on the unbounded face. Across an oriented edge, its jump is exactly the coefficient of that edge in the cycle, as is seen by a small transverse passage past that edge in the argument integral. Consequently the cycle is the sum of these face winding numbers times the oriented face boundaries. For independence, a sum of face boundaries with zero edge coefficients has equal coefficients on every pair of adjacent faces. The dual adjacency graph is connected: a generic polygonal path to infinity crosses finitely many edges and avoids all vertices. Thus all coefficients equal the coefficient zero of the unbounded face. Filling the triangulated faces inside \(N_n\) removes their boundary circuits. Exactly the complementary bounded regions remain. The winding numbers about a point in each remaining region therefore identify \(K_1(C(N_n))\) with the free group on these regions. The scalar unitaries \(u_\lambda\) have winding one about the region containing \(\lambda\) and zero about the other regions, so they give that basis.
+
+Restriction gives
+
+\[
+K_i(C(X))=\varinjlim_n K_i(C(N_n)).
+\]
+
+This is the continuity theorem in the published lesson \emph{Matrix stability, stability and continuity of \(K_0\)}, together with its suspension version for \(K_1\). Its hypotheses hold here: the direct limit of the restriction system is \(C(X)\). The norms of restrictions decrease to the norm on \(X\), since the neighborhoods are nested compact sets with intersection \(X\). To check density explicitly, for \(f\in C(X)\) choose a finite cover by disks with centers \(x_i\in X\) and radius \(\delta/2\), where oscillations of \(f\) at distances smaller than \(\delta\) are less than a given tolerance. Put \(w_i(z)=(\delta-|z-x_i|)_+\). On a sufficiently small \(N_n\), the sum of these weights is positive, and
+
+\[
+g(z)=\frac{\sum_iw_i(z)f(x_i)}{\sum_iw_i(z)}
+\]
+
+is continuous. On \(X\) it approximates \(f\) within the chosen tolerance, since every nonzero weight has \(|z-x_i|<\delta\). This proves density without assuming that a function on \(X\) has already been extended to a neighborhood.
+
+The limit of the rank groups is \(C(X,\mathbb Z)\). A continuous integer-valued function on compact \(X\) has finitely many clopen level sets. They have pairwise positive distances, so a sufficiently fine neighborhood separates them and the function extends by constant ranks on its components. Conversely ranks that agree on \(X\) agree on every sufficiently small neighborhood: each of its components meets \(X\). Thus the direct-limit rank map is an isomorphism.
+
+For the \(K_1\) limit, a bounded complementary region of \(N_n\) lies in one component of \(\mathbb C\setminus X\). Its \(u_\lambda\) maps to the generator of that component if the component is bounded, and eventually to zero if it is unbounded. The latter assertion follows by choosing a path in \(\mathbb C\setminus X\) from \(\lambda\) to the exterior of a disk containing all neighborhoods. Its compact part has positive distance from \(X\), so a sufficiently small neighborhood misses it.
+
+Every bounded component of \(\mathbb C\setminus X\) appears: choose a point in it, which is eventually outside \(N_n\). Points in the same component give the same generator in the limit, because a compact path joining them is eventually disjoint from \(N_n\). Points in different components never become joined in a neighborhood complement, since that complement is contained in \(\mathbb C\setminus X\). These statements also prove injectivity on a finite linear combination of generators: all the finitely many path identifications needed for its cancellations occur at one sufficiently late stage. The limit is therefore the displayed direct sum, with the asserted basis.
+
+Finally \(C(X,\mathbb Z)\) is free, not just torsion-free. There are countably many clopen subsets of compact metric \(X\): each is a finite union of members of a countable base, by compactness. Enumerate them and let \(\mathcal P_n\) be the finite partitions obtained by successive refinement. Then
+
+\[
+C(X,\mathbb Z)=\varinjlim_n\mathbb Z^{\mathcal P_n}.
+\]
+
+Refining one part into \(k\) nonempty parts sends its basis vector to the sum of the \(k\) new basis vectors. That sum, together with all but one of those new basis vectors, is an integral basis, so the inclusion has a free complement. Successively choose these complements. The direct limit is the direct sum of the initial finite free group and the successive finite free complements, hence is free abelian.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1374-\allowbreak{}1383}
+\unituses{\ref{oa:kzero-limit-continuity}, \ref{oa:kt-opk-06-k-commutes-with-sequential-inductive-limits-including-the-stated-local-banach-limi}, \ref{oa:the-natural-periodic-exact-sequence-of-a-locally-compact-pair}}\end{unitnotes}
+\begin{standing}For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{theorem}[{The planar BDF index map on ordinary Ext is an isomorphism onto the full product of complementary-component integers}\unittag{0H05}]\label{oa:extension-absorption-bdf-planar}
+\par\noindent\textbf{Theorem 8.2. Planar Brown--Douglas--Fillmore classification}\par 
+
+For nonempty compact \(X\subset\mathbb C\), the map in Theorem 5.3 is an isomorphism
+
+\[
+\operatorname{Ext}(C(X))\cong\prod_j\mathbb Z.
+\]
+\end{theorem}
+\begin{proof}
+\textbf{Conditional deduction; the proof obligation is still open.} The algebra \(C(X)\) is separable and satisfies (3.0): approximate a finite set of functions by evaluation at finitely many points, followed by a nonnegative partition of unity subordinate to a cover on which those functions have small oscillation. Evaluation is a homomorphism into \(\mathbb C^n\); the reverse map is completely positive at every matrix level because each value is a nonnegative weighted sum of positive scalar matrices. Both maps are unital and contractive. Diagonal inclusion into \(M_n\) and diagonal compression turn this into (3.0). Thus all extension classes are invertible by Corollary 3.1. If the missing extension-picture theorem is supplied, it gives
+
+\[
+\operatorname{Ext}(C(X))=KK^1(C(X),\mathbb C).
+\]
+
+The odd universal coefficient sequence becomes
+
+\[
+0\longrightarrow
+\operatorname{Ext}^1_{\mathbb Z}(K_0(C(X)),\mathbb Z)
+\longrightarrow KK^1(C(X),\mathbb C)
+\longrightarrow\operatorname{Hom}(K_1(C(X)),\mathbb Z)
+\longrightarrow0.
+\]
+
+The left group is zero because \(K_0(C(X))\) is free: every extension of a free abelian group splits by choosing lifts of its basis elements. Lemma 8.1 identifies the right group with the full product \(\prod_j\mathbb Z\).
+
+The resulting isomorphism would be precisely the index map. On a basis unitary \(u_{\lambda_j}\), the asserted extension-picture and index-pairing compatibility identifies the action of the extension class with the index of its compressed lift, namely \(I_{\lambda_j}\). These missing theorems would therefore imply injectivity. Surjectivity was proved independently in Theorem 5.3. This records the remaining gap rather than proving injectivity.
+
+The freeness argument matters. Merely saying that a group is torsion-free does not imply that its \(\operatorname{Ext}^1\) with \(\mathbb Z\) vanishes. It is the explicit free decomposition of the rank functions that closes the kernel calculation.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1421-\allowbreak{}1427}
+\unituses{\ref{oa:extension-absorption-nuclear-ext-group}, \ref{oa:extension-absorption-all-index-sequences}, \ref{oa:extension-absorption-planar-k}, \ref{oa:kt-kk-07-for-separable-source-the-odd-compact-equivalence-compression-is-injective-and-nucl}, \ref{oa:kk-composition-scalar-and-ext}, \ref{oa:kk-composition-odd-product-index}, \ref{oa:kk-exact-uct-exact}, \ref{oa:kk-exact-commutative-bootstrap}}\end{unitnotes}
+\begin{standing}For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{corollary}[{Equal essential spectra and off-spectrum indices classify essentially normal operators modulo unitary conjugacy and compact error}\unittag{0H06}]\label{oa:extension-absorption-essentially-normal}
+\par\noindent\textbf{Corollary 8.3. Classification of essentially normal operators}\par 
+
+Let \(T_1,T_2\) be essentially normal operators on an infinite-dimensional separable Hilbert space, with the same essential spectrum \(X\). They are unitarily equivalent modulo compacts if and only if their Fredholm indices agree at every point of \(\mathbb C\setminus X\).
+
+An essentially normal \(T\) is a compact perturbation of a normal operator if and only if all these indices vanish. If the complement of \(X\) is connected, every such \(T\) is a compact perturbation of a diagonal normal operator.
+\end{corollary}
+\begin{proof}
+\textbf{Conditional deduction from the unresolved Theorem 8.2.} Their functional-calculus Busby maps are essential and unital. If Theorem 8.2 has been proved, equal indices give equal stable extension classes. We check that stabilization can then be removed even though its split summands might initially be nonunital. Choose an evaluation character \(\chi:C(X)\to\mathbb C\). In a stable equivalence between unital maps, replace a split lift \(L_i\) by
+
+\[
+\widehat L_i(f)=L_i(f)+\chi(f)(1-L_i(1)).
+\]
+
+This is a unital homomorphism: the two summands have orthogonal support. If the original sum has support projection \(p_i\) in the Calkin algebra, the new sum is the original map plus \(\chi(f)(1-p_i)\). The same multiplier unitary that conjugates the original sums conjugates their support projections, and hence also these new unital sums. We have obtained a stable equivalence using unital split summands. Theorem 6.5 absorbs those summands in each original extension. Consequently the original Busby maps are strongly equivalent.
+
+Apply that equality to the coordinate function \(z\). It says \(UT_1U^*-T_2\) is compact. The converse follows from unitary and compact-perturbation invariance of the Fredholm index.
+
+For the normal-perturbation assertion, choose a diagonal operator \(D\) whose entries are dense in \(X\), with infinite repetitions, as in Theorem 5.3. Its Busby map is essential, unital and split, hence represents zero. If \(T\)'s indices vanish, the preceding argument gives \(UTU^*-D\) compact. Conversely a normal Fredholm operator has equal kernel and cokernel dimensions, because \(\ker(N-\lambda)=\ker(N^*-\bar\lambda)\); compact perturbations preserve index. If the complement is connected, the only component is unbounded and its index is zero. The diagonal conclusion then follows from the same \(D\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1451-\allowbreak{}1455}
+\unituses{\ref{oa:extension-absorption-all-index-sequences}, \ref{oa:extension-absorption-voiculescu}, \ref{oa:extension-absorption-bdf-planar}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands. A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{corollary}[{For the unital strong Ext semigroup stabilized only by unital splits, invertibility is equivalent to cpc lifting}\unittag{0H07}]\label{oa:extension-absorption-unital-semigroup}
+\par\noindent\textbf{The unital extension semigroup}\par 
+
+For separable nonzero unital \(A\), write \(\operatorname{Ext}_s^u(A,B)\) for the quotient of the unital Busby maps by strong equivalence and addition of maps with unital homomorphic lifts. Such lifts exist: take a unital representation on a separable Hilbert space, amplify it infinitely, and tensor with \(1_{M(B)}\). The class of any of these split maps is the identity, by the same associativity argument as in Proposition 1.2.
+
+The invertibility criterion is unchanged: a unital Busby map is invertible in this semigroup exactly when it has a completely positive contractive lift. Here is the unitality check that supplements Theorem 2.3. Given such a lift \(L\), choose a state \(\omega\) of \(A\), and set
+\end{corollary}
+\begin{proof}
+\[
+L'(a)=L(a)+\omega(a)(1-L(1)).
+\]
+
+The correction is completely positive and has values in \(J\), since \(L(1)\leq1\) and \(qL(1)=1\). Thus \(L'\) is a unital completely positive lift. Apply KSGNS directly to this unital map. In the stabilization step of Lemma 2.2, add a unital representation on the extra \(H_B\) instead of the zero representation. The transported dilation \(\Phi\) is then unital. Its complementary quotient corner is also unital, and \(\tau\oplus\tau'\) has the unital lift \(\Phi\), giving an inverse in \(\operatorname{Ext}_s^u\).
+
+Conversely an inverse gives a stable equality with unital split summands. Compress a unital homomorphic lift of the split side, after the implementing conjugation. Its first corner is a unital completely positive lift of \(\tau\), as in Theorem 2.3. In particular, separable nuclear \(A\) also has an abelian group \(\operatorname{Ext}_s^u(A,B)\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}376-\allowbreak{}380}
+\unituses{\ref{oa:extension-absorption-corner-dilation}, \ref{oa:extension-absorption-semisplit-inverse}}\end{unitnotes}
+\begin{standing}J=B⊗K is stable, M=M(J), Q=M/J. Busby maps take A into Q; strong equivalence uses multiplier unitaries and ordinary stabilization allows any homomorphically split summands. A is separable whenever stated; B is arbitrary unless σ-unitality is explicitly required. Module inner products are linear in the second variable and H\_B is the standard module.\end{standing}
+\begin{corollary}[{Absorbing extensions are classified up to strong equivalence by stable Ext whenever an absorbing split representative exists}\unittag{0H08}]\label{oa:extension-absorption-absorbing-representatives}
+Such zero representatives always exist under the theorem's hypotheses. Choose a faithful representation of separable \(A\) on a separable Hilbert space and repeat it infinitely. Every nonzero represented element then has a nonzero action of fixed size on infinitely many orthogonal vectors, so no nonzero image is compact. For the nonunital absorbing version, append an infinite zero summand if necessary. This gives the essential nonunital split lift required in Theorem 7.4; for unital absorption use the unital infinite amplification. Both tensor extensions are split and hence represent zero in their respective stabilized semigroups.
+
+More generally, if \(\sigma_0\) is an absorbing split extension, then \(\tau\oplus\sigma_0\) is absorbing for every \(\tau\), by associativity and absorption in the second summand. It has the same stable class as \(\tau\). The map from strong classes of absorbing extensions to the stabilized semigroup is consequently bijective: surjectivity follows from this construction, and injectivity follows by absorbing the split summands in a stable equivalence. The same argument works in the unital variant with unital split summands.
+\end{corollary}
+\begin{proof}
+An absorbing extension may therefore be described without adding an unspecified split summand in its equivalence relation. If two absorbing extensions have the same stable class, their stable equivalence and the absorption of its split summands give a strong equivalence between the original extensions. Conversely strong equivalence always gives the same stable class.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1351-\allowbreak{}1353}
+\unituses{\ref{oa:extension-absorption-stable-zero}, \ref{oa:extension-absorption-voiculescu}, \ref{oa:extension-absorption-kasparov-absorption}}\end{unitnotes}
+\begin{theorem}[{For compact metric X the ordinary extension group has the natural UCT sequence with Ext¹ of K₀ and Hom of K₁, split noncanonically}\unittag{0H09}]\label{oa:extension-absorption-compact-metric-uct}
+\par\noindent\textbf{The general compact metric case}\par 
+\end{theorem}
+\begin{proof}
+The construction in Section 5 supplied every integer sequence. Injectivity involves more than local Fredholm theory. The extension picture of odd KK and the universal coefficient theorem remain unproved inputs. Their full statements and exact uses are given below. The planar classification and the general compact-metric exact sequence therefore remain conditional. Completing that obligation requires actual proofs of the extension-class correspondence, its compatibility with the index pairing, and the universal coefficient theorem, or a complete direct BDF argument replacing them.
+
+The missing extension-picture theorem would identify, for separable \(A\), the invertible extension classes with \(KK^1(A,\mathbb C)\). Its specified map sends a dilation \((\rho,P)\) of a semisplit extension to the odd Fredholm module \((H,\rho,2P-1)\), with the usual extra summands allowed. Under the asserted identification, its homomorphism on \(K_1(A)\) evaluates a unitary by the Fredholm index of its compression to \(PH\). The index pairing between K-theory and K-homology, Theorem 4.1, proves the compression's agreement with the extension boundary. That compression calculation does not prove the full class correspondence, its equivalence relations, or its agreement with the Kasparov product; those remain missing.
+
+The universal coefficient theorem says that, for a separable bootstrap algebra \(A\) and separable \(B\), there is an exact sequence
+
+\[
+0\longrightarrow
+\operatorname{Ext}^1_{\mathbb Z}(K_*(A),K_*(B))_{*+1}
+\longrightarrow KK^*(A,B)
+\overset{\gamma}{\longrightarrow}
+\operatorname{Hom}_{\mathbb Z}(K_*(A),K_*(B))_*
+\longrightarrow0.
+\]
+
+The subscripts specify the grading: \(\gamma\) has degree zero, while the extension term shifts degree by one. The asserted map \(\gamma\) is the action on operator K-theory through the Kasparov product. The asserted sequence splits as a sequence of abelian groups, with no natural choice of splitting. Membership of all separable commutative C*-algebras in the bootstrap class and that splitting assertion are also part of the missing theorem's scope. None of these assertions is being treated as an available earlier proof.
+
+For any compact metric \(X\), not necessarily planar, the same extension-picture and universal coefficient theorems give the natural exact sequence
+
+\[
+0\longrightarrow
+\operatorname{Ext}^1_{\mathbb Z}(K_0(C(X)),\mathbb Z)
+\longrightarrow\operatorname{Ext}(C(X))
+\longrightarrow\operatorname{Hom}(K_1(C(X)),\mathbb Z)
+\longrightarrow0.
+\]
+
+The asserted last arrow pairs extensions with unitary K-theory classes by their Fredholm index. Its proposed proof is the odd specialization of the missing universal coefficient theorem, with \(B=\mathbb C\), and the missing extension-picture identification. The asserted sequence is natural in \(X\) and splits as abelian groups, with no natural choice of splitting. These are preserved statements requiring proof, not conclusions established in this lesson. Without the planar freeness result its left-hand term need not vanish.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1469-\allowbreak{}1481}
+\unituses{\ref{oa:kt-kk-07-for-separable-source-the-odd-compact-equivalence-compression-is-injective-and-nucl}, \ref{oa:kk-composition-scalar-and-ext}, \ref{oa:kk-composition-odd-product-index}, \ref{oa:kk-exact-uct-exact}, \ref{oa:kk-exact-commutative-bootstrap}, \ref{oa:kk-exact-nonnatural-splitting}}\end{unitnotes}
+\begin{standing}For scalar extensions the ideal acts on an infinite-\allowbreak{}dimensional separable complex Hilbert space. X is nonempty compact planar and Uⱼ range over its bounded complementary components. The Fredholm index is kernel minus cokernel.\end{standing}
+\begin{example}[{Scaled shifts and a repeated normal diagonal realize every hole index with the entire closed annulus as essential spectrum}\unittag{0H0A}]\label{oa:extension-absorption-annulus-realization}
+Let \(X=\{z:r\leq|z|\leq R\}\), with \(0<r<R\). Compute \(\operatorname{Ext}(C(X))\) and give essentially normal representatives for every class, with essential spectrum exactly \(X\). Explain why a scaled shift by itself is insufficient for the last requirement.
+\end{example}
+\begin{proof}
+\textbf{Solution 9.4.} The complement has one bounded component, the disk \(|z|<r\). The classification claim \(\operatorname{Ext}(C(X))\cong\mathbb Z\), with coordinate \(\operatorname{index}(T-\lambda)\) for \(|\lambda|<r\), follows conditionally from Theorem 8.2; its injectivity is subject to the proof gap stated there. The following representatives and index calculations are unconditional. Choose a diagonal normal \(D\) with essential spectrum \(X\). For \(k<0\), take
+
+\[
+T_k=(rS)^{\oplus|k|}\oplus D;
+\]
+
+for \(k>0\), take \(T_k=(rS^*)^{\oplus k}\oplus D\); and for \(k=0\), take \(T_0=D\). They are essentially normal. Their essential spectra are the union of the circle \(|z|=r\) with \(X\), hence exactly \(X\). Their indices in the hole are respectively \(k\), and the index outside \(|z|>R\) is zero. A scaled shift alone has essential spectrum only the boundary circle, so it does not represent an essential extension of the whole annulus without the normal summand.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}1491-\allowbreak{}1491}
+\unituses{\ref{oa:extension-absorption-circle-ext}, \ref{oa:extension-absorption-all-index-sequences}, \ref{oa:extension-absorption-bdf-planar}}\end{unitnotes}
+
+\section{Fredholm modules and their index tests}
+\begin{standing}A is separable and complex; the Hilbert spaces are separable, representations may be degenerate, and parity and compactness are taken in the Hilbert-space sense. Cycle equivalence is generated by operator homotopies, unitary equivalence and adjoining or discarding degenerate cycles.\end{standing}
+\begin{proposition}[{The positive spectral compression of an exact odd involution gives a semisplit compact-operator extension}\unittag{0GYO}]\label{oa:kt-kk-03-the-positive-spectral-compression-of-an-exact-odd-involution-gives-a-semisplit-com}
+Let \((H,\pi,F)\) be an odd module with \(F=F^*\), \(F^2=1\), and put \(P=(1+F)/2\). The formula
+\begin{equation*}
+\tau(a)=q_{PH}\big(P\pi(a)|_{PH}\big)
+\tag{6.1}
+\end{equation*}
+defines a Busby map into \(\mathcal Q(PH)\) with a completely positive contractive lift. Its pullback is a semisplit extension of \(A\) by \(\mathcal K(PH)\).
+\end{proposition}
+\begin{proof}
+The inclusion \(V:PH\hookrightarrow H\) is an isometry and the proposed lift is \(L(a)=V^*\pi(a)V\). For a positive matrix \([a_{ij}]\), its representation on \(H^n\) is positive, and compression by \(V^{(n)}\) gives \([L(a_{ij})]\geq0\); hence \(L\) is completely positive. Contractivity of \(\pi\) and \(V\) proves contractivity of \(L\), and taking adjoints gives \(L(a^*)=L(a)^*\). Its multiplication error is exactly
+\begin{equation*}
+L(ab)-L(a)L(b)
+=P\pi(a)(1-P)\pi(b)|_{PH}.
+\tag{6.2}
+\end{equation*}
+On \(PH\), \((1-P)\pi(b)P=(1-P)[\pi(b),P]\), a compact operator between the two spectral ranges. Thus this error vanishes in the Calkin quotient and \(q_{PH}L\) preserves multiplication as well as adjoints. For its pullback algebra, \(a\mapsto(L(a),a)\) lies in the pullback, is a completely positive contraction at every matrix level, and is a section of the quotient. The Busby pullback theorem proved in the first extension lesson therefore gives precisely a semisplit extension by \(\mathcal K(PH)\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}03.\allowbreak{}md:\allowbreak{}528-\allowbreak{}533}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§17.1–17.5, 17.11} (1998)}
+\unituses{\ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}}\end{unitnotes}
+\begin{standing}A is separable and complex; the Hilbert spaces are separable, representations may be degenerate, and parity and compactness are taken in the Hilbert-space sense. Cycle equivalence is generated by operator homotopies, unitary equivalence and adjoining or discarding degenerate cycles.\end{standing}
+\begin{proposition}[{Every semisplit extension by compacts over a separable algebra is the positive compression of an exact odd Fredholm cycle}\unittag{0GYP}]\label{oa:kt-kk-03-every-semisplit-extension-by-compacts-over-a-separable-algebra-is-the-positive-com}
+Every semisplit extension of separable \(A\) by \(\mathcal K(H)\) is obtained by the compression construction from an odd module with an exact self-adjoint involution.
+\end{proposition}
+\begin{proof}
+Write \(\tau\) for the given Busby map. If \(H\) is finite dimensional, \(\mathcal Q(H)=0\) and \(\tau=0\). Its zero lift is the compression of the zero representation on \(H\oplus H\), with \(P=\operatorname{diag}(1,0)\) and \(F=2P-1\). This is a degenerate cycle. The first lesson's Busby correspondence identifies its pullback with the given extension, so this case is included rather than excluded by a fixed infinite-dimensional convention.
+
+For infinite-dimensional separable \(H\), semisplitting provides a completely positive contractive lift \(L:A\to\mathcal B(H)\). The previous lesson, Lemma 2.2, proves the corner dilation from the strict KSGNS construction and operator-range stabilization. For \(B=\mathbb C\) it produces a homomorphism
+\[
+\rho:A\longrightarrow\mathcal B(H\oplus H),\qquad
+\rho(a)=\begin{pmatrix}L(a)&\rho_{12}(a)\\
+                                  \rho_{21}(a)&\rho_{22}(a)\end{pmatrix}.
+\]
+Multiplication of its first diagonal corner at \(a^*a\) gives
+\[
+\rho_{21}(a)^*\rho_{21}(a)=L(a^*a)-L(a)^*L(a).
+\]
+The quotient of the right side is zero since \(qL=\tau\) is multiplicative. The C*-identity in the quotient forces \(q\rho_{21}(a)=0\), hence compactness. Applying this to \(a^*\) and using \(\rho_{12}(a)=\rho_{21}(a^*)^*\) proves compactness of the other off-diagonal corner.
+
+Now \(P=\operatorname{diag}(1,0)\) and \(F=2P-1\) have zero adjoint and square defects, and
+\[
+[F,\rho(a)]=\begin{pmatrix}0&2\rho_{12}(a)\\ -2\rho_{21}(a)&0\end{pmatrix}
+\]
+is compact. This is the required exact odd cycle. Compressing its representation to \(PH=H\) gives \(L\), hence its compression Busby map is exactly \(\tau\). The Busby correspondence once more identifies the extensions. No essentiality, nuclearity or unit was used; separability is the hypothesis needed by that corner-stabilization step.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}03.\allowbreak{}md:\allowbreak{}547-\allowbreak{}547}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§17.1–17.5, 17.11} (1998)}
+\unituses{\ref{oa:kt-kk-03-the-positive-spectral-compression-of-an-exact-odd-involution-gives-a-semisplit-com}, \ref{oa:a-corona-homomorphism-reconstructs-the-extension-fixing-both-ends-by-its-compatible-multiplier-quotient-pa}, \ref{oa:extension-absorption-corner-dilation}}\end{unitnotes}
+\begin{standing}A is separable and complex; the Hilbert spaces are separable, representations may be degenerate, and parity and compactness are taken in the Hilbert-space sense. Cycle equivalence is generated by operator homotopies, unitary equivalence and adjoining or discarding degenerate cycles.\end{standing}
+\begin{lemma}[{Opposite spectral compressions of an odd module give complementary extension representatives whose sum is split}\unittag{0GYQ}]\label{oa:kt-kk-03-opposite-spectral-compressions-of-an-odd-module-give-complementary-extension-repre}
+For the Hardy module, (6.1) is precisely the Toeplitz Busby map. The same construction also explains the inverse extension: switch to the negative spectral subspace, replacing \(F\) by \(-F\). The two compressed corners together are the quotient of the full representation, a split extension.
+\end{lemma}
+\begin{proof}
+The inclusion \(V:PH\hookrightarrow H\) is an isometry and the proposed lift is \(L(a)=V^*\pi(a)V\). For a positive matrix \([a_{ij}]\), its representation on \(H^n\) is positive, and compression by \(V^{(n)}\) gives \([L(a_{ij})]\geq0\); hence \(L\) is completely positive. Contractivity of \(\pi\) and \(V\) proves contractivity of \(L\), and taking adjoints gives \(L(a^*)=L(a)^*\). Its multiplication error is exactly
+\begin{equation*}
+L(ab)-L(a)L(b)
+=P\pi(a)(1-P)\pi(b)|_{PH}.
+\tag{6.2}
+\end{equation*}
+On \(PH\), \((1-P)\pi(b)P=(1-P)[\pi(b),P]\), a compact operator between the two spectral ranges. Thus this error vanishes in the Calkin quotient and \(q_{PH}L\) preserves multiplication as well as adjoints. For its pullback algebra, \(a\mapsto(L(a),a)\) lies in the pullback, is a completely positive contraction at every matrix level, and is a section of the quotient. The Busby pullback theorem proved in the first extension lesson therefore gives precisely a semisplit extension by \(\mathcal K(PH)\).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}03.\allowbreak{}md:\allowbreak{}569-\allowbreak{}569}
+\unituses{\ref{oa:kt-kk-03-the-positive-spectral-compression-of-an-exact-odd-involution-gives-a-semisplit-com}}\end{unitnotes}
+
+\section{Fredholm, quasihomomorphism and extension pictures of KK}
+\begin{standing}In the scalar and extension pictures B is trivially graded and σ-unital, H\_B=ℓ²⊗B, J=K(H\_B), M=L(H\_B), Q=M/J. The extension picture uses trivially graded A. Countably generated graded Hilbert modules are used for Kasparov cycles.\end{standing}
+\begin{lemma}[{Extensions of the scalar suspension by the stable compact ideal are classified by the corona unitary class}\unittag{0GZD}]\label{oa:kt-kk-07-extensions-of-the-scalar-suspension-by-the-stable-compact-ideal-are-classified-by}
+A Busby homomorphism \(\tau:S\to Q\) is uniquely determined by the unitary
+\[
+v_\tau=1+\tau(u-1).
+\]
+Conversely, every unitary \(v\in Q\) determines the Busby homomorphism
+\(\tau_v(g)=g(v)\), for \(g\in C(\mathbb T)\) with \(g(1)=0\). These correspondences give an isomorphism
+\begin{equation*}
+\operatorname{Ext}(S,B)\xrightarrow{\ [\tau]\mapsto[v_\tau]\ }K_1(Q).
+\tag{3.5a}
+\end{equation*}
+Every class on the left is invertible. Finite matrices are allowed in the correspondence, then folded into the standard module.
+\end{lemma}
+\begin{proof}
+The unitization of \(S\) is \(C(\mathbb T)\). Extend any \(\tau\) by \(\tau^+(g+\lambda1)=\tau(g)+\lambda1\). The image of its coordinate unitary is \(v_\tau\); continuous functional calculus proves both assertions on representatives. In particular, a multiplier-unitary lift \(V\) of \(v\) gives a homomorphic lift \(g\mapsto g(V)\) of \(\tau_v\). A homomorphic lift of \(\tau_v\) conversely gives the multiplier-unitary lift \(1+\widetilde\tau_v(u-1)\).
+
+We use the stable strong-equivalence definition of Ext in \emph{Ext groups, absorption and Brown--Douglas--Fillmore theory}, Section 1, Propositions 1.1--1.2. A strong equivalence conjugates \(v\) by the image of a multiplier unitary, which preserves its stable \(K_1\)-class by the rotation argument of Lemma 2.0. A split Busby map has a multiplier-unitary lift, so its class is zero by that lemma. Direct sum of Busby maps gives block sum of their unitaries. Folding preserves the class by Lemma 2.0's isometric-corner calculation. Thus (3.5a) is a well-defined additive map, and every stable unitary class is represented by some \(\tau_v\).
+
+The doubled unitary \(\operatorname{diag}(v,v^*)\) has a multiplier-unitary lift, by the elementary doubled-lift construction in Lemma 2.0a. Hence \(\tau_v\oplus\tau_{v^*}\) splits. The class of \(\tau_{v^*}\) is therefore an explicit inverse to that of \(\tau_v\), and all of Ext here is a group.
+
+Suppose \([v_0]=[v_1]\) in \(K_1(Q)\). Then
+\([\operatorname{diag}(v_0,v_1^*)]=0\). By the stable-path definition of \(K_1\), finite identity padding makes this doubled unitary belong to the unitary identity component of a finite matrix algebra over \(Q\). It has an exact unitary lift: subdivide a path from one into ratios \(z\) with \(\|z-1\|<1\), write each ratio as \(\exp(ih)\) by the continuous self-adjoint logarithm near one, lift \(h\) self-adjointly, and multiply the exponentials of those lifts. This is the unitary-lifting argument already proved in Lemma 2.0a.
+
+Functional calculus of that lift makes \(\tau_{v_0}\oplus\tau_{v_1^*}\), with its added zero Busby corners, split. Zero corners are split and do not change an Ext-class, by the cited Proposition 1.2. Consequently
+\[
+[\tau_{v_0}]+[\tau_{v_1^*}]=0
+=[\tau_{v_1}]+[\tau_{v_1^*}].
+\]
+Cancellation of the explicit inverse gives \([\tau_{v_0}]=[\tau_{v_1}]\). This proves injectivity and (3.5a).
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}498-\allowbreak{}508}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§8–9, 12, 17–18} (1998)}
+\unituses{\ref{oa:kt-kk-07-the-adjointable-multiplier-algebra-of-the-standard-hilbert-module-has-zero-ordinar}, \ref{oa:kt-kk-07-the-finite-doubled-unitary-lift-gives-k-of-the-stable-corona-isomorphic-to-k-of-th}, \ref{oa:kt-kk-07-a-quotient-unitary-paired-with-its-adjoint-always-has-a-finite-doubled-unitary-lif}, \ref{oa:kt-kk-07-a-quotient-unitary-path-component-of-one-lifts-to-the-upstairs-unitary-path-compon}, \ref{oa:extension-absorption-strong-addition}, \ref{oa:extension-absorption-stable-zero}}\end{unitnotes}
+\begin{standing}In the scalar and extension pictures B is trivially graded and σ-unital, H\_B=ℓ²⊗B, J=K(H\_B), M=L(H\_B), Q=M/J. The extension picture uses trivially graded A. Countably generated graded Hilbert modules are used for Kasparov cycles.\end{standing}
+\begin{proposition}[{Compression maps odd compact-equivalence classes onto the invertible extension semigroup}\unittag{0GZE}]\label{oa:kt-kk-07-compression-maps-odd-compact-equivalence-classes-onto-the-invertible-extension-sem}
+In Proposition 3.1 normalize \(T\) to an actual involution and put
+\begin{equation*}
+P=(T+1)/2.
+\tag{5.1}
+\end{equation*}
+Then \(P\) is an actual projection and \([P,\psi(a)]\) is compact. Add a zero-representation degenerate module and stabilize to the standard module. The compression
+\begin{equation*}
+\tau_{\psi,P}(a)=q(P\psi(a)P)
+\tag{5.2}
+\end{equation*}
+is taken on this whole ambient module. It is meaningful even when \(PH_B\) is not itself isomorphic to \(H_B\).
+
+\textbf{Proposition 5.1 (compression is an invertible extension).} Formula (5.2) is a Busby homomorphism. It respects unitary equivalence, locally compact perturbations of \(P\), and addition of degenerate triples, after passage to \(\operatorname{Ext}(A,B)\). Its class is invertible, with inverse given by \(1-P\). Consequently it induces a surjective map
+\begin{equation*}
+KK_c^1(A,B)\longrightarrow\operatorname{Ext}(A,B)^{-1}.
+\tag{5.3}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+Put \(L(a)=P\psi(a)P\). The multiplicative defect is
+\begin{equation*}
+L(a)L(b)-L(ab)
+=-P\psi(a)(1-P)\psi(b)P,
+\tag{5.4}
+\end{equation*}
+which is compact because \((1-P)\psi(b)P=(1-P)[\psi(b),P]\). The adjoint relation is exact. Therefore \(qL\) is a homomorphism. Since \(L\) is a compression of a representation it is completely positive and contractive, also exhibiting a semisplitting.
+
+Conjugation by a module unitary conjugates (5.2) by a multiplier unitary. If \((P-P')\psi(a)\) is compact, the adjoint condition gives compactness of \(\psi(a)(P-P')\) as well, and expansion of the two compressions shows equality in the quotient. If \(P\) commutes with \(\psi(A)\) exactly, then \(P\psi(\,\cdot\,)P\) is already a homomorphism into the multiplier algebra, so the extension splits. These are exactly the generating operations defining the map out of \(KK_{\mathrm{cp}}^1\).
+
+Write \(Q_P=1-P\), using a subscript to distinguish this projection from the Calkin algebra. The self-adjoint unitary
+\begin{equation*}
+R=\begin{pmatrix}P&Q_P\\Q_P&P\end{pmatrix}
+\tag{5.5}
+\end{equation*}
+conjugates
+\(\operatorname{diag}(P\psi(a)P,Q_P\psi(a)Q_P)\)
+to
+\(\operatorname{diag}(P\psi(a)P+Q_P\psi(a)Q_P,0)\).
+The first diagonal entry differs compactly from \(\psi(a)\). Hence the sum of the two compressed Busby maps is strongly equivalent to a split map. This proves the asserted inverse. The target is thus a group; equality after adding the same cycle can be cancelled there, so the map descends to \(KK_c^1\).
+
+To prove surjectivity without a separability assumption on \(A\), let \(\tau\) have an inverse \(\rho\) in \(\operatorname{Ext}(A,B)\). By the definition of that quotient, there are split maps \(\sigma_0,\sigma_1\) such that
+\(\tau\oplus\rho\oplus\sigma_0\) is strongly equivalent to \(\sigma_1\), allowing zero split summands. Choose a homomorphism lift of \(\sigma_1\). Transporting it by the multiplier unitary implementing the strong equivalence gives a representation \(\psi\) on a finite sum of standard modules whose quotient is block diagonal with entries \(\tau,\rho,\sigma_0\). Let \(P\) be its first block projection. The off-diagonal entries of \(\psi(a)\) are compact, so \([P,\psi(a)]\) is compact. The first compression gives \(\tau\), with zero on the other blocks. Removing those zero split summands in Ext and folding the standard modules proves surjectivity.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}732-\allowbreak{}746}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§8–9, 12, 17–18} (1998)}
+\unituses{\ref{oa:kt-kk-07-ordinary-ungraded-odd-fredholm-triples-give-precisely-the-clifford-one-coefficient}, \ref{oa:extension-absorption-strong-addition}, \ref{oa:extension-absorption-stable-zero}}\end{unitnotes}
+\begin{standing}In the scalar and extension pictures B is trivially graded and σ-unital, H\_B=ℓ²⊗B, J=K(H\_B), M=L(H\_B), Q=M/J. The extension picture uses trivially graded A. Countably generated graded Hilbert modules are used for Kasparov cycles. For the comparison of pictures A is separable and B is σ-unital where specified. Homotopies of Kasparov cycles use modules over C([0,1],B); operator homotopies keep the represented module fixed. Graded objects and commutators use their graded signs.\end{standing}
+\begin{theorem}[{For separable source the odd compact-equivalence compression is injective, and nuclearity makes every extension invertible}\unittag{0GZF}]\label{oa:kt-kk-07-for-separable-source-the-odd-compact-equivalence-compression-is-injective-and-nucl}
+If \(A\) is separable and \(B\) is \(\sigma\)-unital, both trivially graded, (5.3) is an isomorphism. If \(A\) is also nuclear, its target is all of \(\operatorname{Ext}(A,B)\). More generally, for arbitrary trivially graded \(A\), two odd pairs defining the same Ext-class are operator homotopic after degenerate additions.
+\end{theorem}
+\begin{proof}
+Surjectivity for arbitrary source is the direct split-stabilization construction of Proposition 5.1. For the nuclear conclusion, \emph{Ext groups, absorption and Brown--Douglas--Fillmore theory}, Corollary 3.1 proves that every extension has an inverse when the source is separable and nuclear. We prove the precise injectivity implication by an explicit operator path.
+
+First put an odd pair in a standard two-block form with \(P=\operatorname{diag}(1,0)\). Add zero-representation degenerate modules to both its projection range and complement, and use ordinary stabilization on each range. The two become standard modules; the compression on the first standard module is strongly stably equivalent to the original ambient Busby map, since the other block has zero Busby map.
+
+Suppose the two Ext-classes agree. By its defining relation, after adding split maps their compressed Busby maps are conjugate by a multiplier unitary. A split map is represented by a degenerate odd pair with \(P=1\). Add those degenerate pairs, and add zero-representation pairs if needed to retain standard projection ranges and complements. Implement the multiplier unitary on the first range of one pair and use the identity on its complementary range. After this module-unitary change the two completely positive compression lifts
+\begin{equation*}
+L_i(a)=V_i^*\psi_i(a)V_i\in\mathcal L(H_B),\qquad i=0,1,
+\tag{5.6}
+\end{equation*}
+have the same quotient. Here \(V_i:H_B\to E_i\) is the isometry onto \(P_iE_i\), and \(E_i\) is a sum of standard modules. Thus \(L_0(a)-L_1(a)\) is compact for every \(a\).
+
+On \(E_0\oplus E_1\) keep the representation
+\(\Psi=\psi_0\oplus\psi_1\) fixed. Define
+\begin{equation*}
+V_sx=(\cos s\,V_0x,\ \sin s\,V_1x),\qquad
+P_s=V_sV_s^*,\qquad 0\leq s\leq\pi/2.
+\tag{5.7}
+\end{equation*}
+These are norm-continuous isometries and projections. Put
+\(L_s(a)=\cos^2s\,L_0(a)+\sin^2s\,L_1(a)\).
+The original compact commutators imply
+\(\psi_i(a)V_i-V_iL_i(a)\in\mathcal K(H_B,E_i)\).
+Since each \(L_i(a)-L_s(a)\) is compact as well,
+\begin{equation*}
+\Psi(a)V_s-V_sL_s(a)\in\mathcal K(H_B,E_0\oplus E_1).
+\tag{5.8}
+\end{equation*}
+Multiplying by \(V_s^*\), and using the adjoint statement for \(a^*\), proves \([P_s,\Psi(a)]\) compact. Consequently
+\((E_0\oplus E_1,\Psi,2P_s-1)\)
+is an operator homotopy of odd cycles.
+
+At its first endpoint the second original representation has projection zero, hence gives a degenerate summand. At its last endpoint the first representation has projection zero and is degenerate. The remaining summands are exactly the two original pairs, with the split additions made above. This proves their stable operator-homotopy equivalence for arbitrary \(A\).
+
+For separable \(A\), Theorem 9.4 identifies that equivalence with compact homology. Thus equality of the images in (5.3) implies equality of the \(c\)-classes. The map is injective, hence an isomorphism.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}776-\allowbreak{}776}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§8–9, 12, 17–18} (1998)}
+\unituses{\ref{oa:kt-kk-07-compression-maps-odd-compact-equivalence-classes-onto-the-invertible-extension-sem}, \ref{oa:kt-kk-07-for-separable-source-and-unital-coefficients-compact-homology-and-operator-homotop}, \ref{oa:extension-absorption-nuclear-ext-group}}\end{unitnotes}
+\begin{theorem}[{A unital nonseparable source has a split compression with nonzero compact-homology class and a compact-equivalence semigroup without inverses}\unittag{0GZG}]\label{oa:kt-kk-07-a-unital-nonseparable-source-has-a-split-compression-with-nonzero-compact-homology}
+Let \(\mathfrak A\) be (B.B.1), let \(B=\mathbb C\), let \(\psi:\mathfrak A\hookrightarrow\mathcal B(L)\) be inclusion, and put
+\begin{equation*}
+P=\begin{pmatrix}1_H&0\\0&0\end{pmatrix},\quad
+F=2P-1_L=\begin{pmatrix}1_H&0\\0&-1_H\end{pmatrix},\quad
+x=(L,\psi,F),\quad y=(L,\psi,-F).
+\tag{B.D.1}
+\end{equation*}
+Then
+\begin{equation*}
+\kappa_c([x]+[y])=0,
+\qquad [x]+[y]\ne0\text{ in }KK_c^1(\mathfrak A,\mathbb C).
+\tag{B.D.2}
+\end{equation*}
+In particular (B.A.1) is not injective in general, even for a unital source and scalar coefficients. The compact-homology semigroup in this example is not a group.
+\end{theorem}
+\begin{proof}
+The module \(L\) is separable and countably generated over \(\mathbb C\). The operators in (B.D.1) are exact self-adjoint involutions. For \(a=\left(\begin{smallmatrix}a_{00}&k\\l&a_{11}\end{smallmatrix}\right)\in\mathfrak A\),
+\begin{equation*}
+[F,a]=\begin{pmatrix}0&2k\\-2l&0\end{pmatrix}\in\mathcal K(L).
+\tag{B.D.3}
+\end{equation*}
+Thus both triples are permitted odd cycles. On their compression ranges, their Busby maps are \(a\mapsto q_H(a_{00})\) and \(a\mapsto q_H(a_{11})\). Each original ambient compression additionally has a zero Busby summand, which is split and is discarded in Ext. On the sum of the two ranges their sum is
+\begin{equation*}
+a\longmapsto q_L\!\begin{pmatrix}a_{00}&0\\0&a_{11}\end{pmatrix}
+=q_L(a).
+\tag{B.D.4}
+\end{equation*}
+The defining representation \(\psi\) is a homomorphic lift, so (B.D.4) is split. The two compressed classes are consequently inverses in Ext, and their sum has zero image under (B.A.1).
+
+For \(x\oplus y\), identify \(L\oplus L\) with \(L\otimes\mathbb C^2\). Its residual involutions and their difference are
+\begin{equation*}
+S_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+S_1=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\qquad
+S_0-S_1=\begin{pmatrix}2&0\\0&-2\end{pmatrix}.
+\tag{B.D.5}
+\end{equation*}
+Proposition B.C.3 gives \(\mu(x\oplus y)=1\), while the zero class has invariant zero. This proves the second assertion in (B.D.2). In fact \(\mu(x)=1\), and the invariant is nonnegative and additive on \(KK_c^1\). Thus \(x\) has no additive inverse there, proving the final assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}1657-\allowbreak{}1670}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§8–9, 12, 17–18} (1998)}
+\unituses{\ref{oa:kt-kk-07-compression-maps-odd-compact-equivalence-classes-onto-the-invertible-extension-sem}, \ref{oa:kt-kk-07-odd-cycles-over-the-two-block-algebra-have-unique-residual-multiplicity-involution}, \ref{oa:kt-kk-07-the-multiplicity-of-eigenvalue-two-of-the-residual-difference-is-an-additive-compa}}\end{unitnotes}
+\begin{standing}In the scalar and extension pictures B is trivially graded and σ-unital, H\_B=ℓ²⊗B, J=K(H\_B), M=L(H\_B), Q=M/J. The extension picture uses trivially graded A. Countably generated graded Hilbert modules are used for Kasparov cycles.\end{standing}
+\begin{theorem}[{For arbitrary trivially graded source, operator homotopy classifies invertible extensions, while compact equivalence always maps onto them}\unittag{0GZH}]\label{oa:kt-kk-07-for-arbitrary-trivially-graded-source-operator-homotopy-classifies-invertible-exte}
+Let \(A,B\) be trivially graded complex C*-algebras, with \(B\) sigma-unital. All cycle modules are countably generated. We use exactly the relations of Lesson07, Section1: compact perturbation changes the operator on one fixed represented module; degenerate summands and module-unitary equivalence are also allowed; compact homology additionally cancels a common, possibly nondegenerate, cycle. These conventions matter even for unital sources and scalar coefficients.
+
+Compression gives a surjection
+\begin{equation*}
+\kappa_c:KK_c^1(A,B)\longrightarrow\operatorname{Ext}(A,B)^{-1}
+\tag{B.A.1}
+\end{equation*}
+for every such \(A,B\). It need not be injective when \(A\) is nonseparable. The exact arbitrary-source isomorphism is instead
+\begin{equation*}
+\kappa_{\mathrm{oh}}:KK_{\mathrm{oh}}^1(A,B)
+\xrightarrow{\cong}\operatorname{Ext}(A,B)^{-1}.
+\tag{B.A.2}
+\end{equation*}
+For separable \(A\), the proved compact-homology comparison in Lesson07, Theorem9.4 identifies \(KK_c\) with \(KK_{\mathrm{oh}}\), and therefore makes (B.A.1) an isomorphism too. Sections B.B--B.D prove the obstruction to removing that hypothesis; Section B.E proves (B.A.2) directly; Section B.F gives the corresponding full exercise solution.
+
+\textbf{Theorem B.E.1.} For arbitrary trivially graded \(A\) and sigma-unital trivially graded \(B\), compression is a surjection (B.A.1) and induces the isomorphism (B.A.2). For separable \(A\), (B.A.1) is an isomorphism. If \(A\) is separable and nuclear, the target is all of \(\operatorname{Ext}(A,B)\).
+\end{theorem}
+\begin{proof}
+We give the arbitrary-source argument first. For a normalized pair \((\psi,P)\), the compression defect is
+\begin{equation*}
+(P\psi(a)P)(P\psi(b)P)-P\psi(ab)P
+=-P\psi(a)(1-P)\psi(b)P\in\mathcal K(E).
+\tag{B.E.1}
+\end{equation*}
+It is *-preserving, so (B.A.4) is a homomorphism. Module-unitary equivalence gives multiplier-unitary conjugacy after standardization. If \((P-P')\psi(a)\) is compact for every \(a\), its adjoint version is compact on the other side, and expansion makes the two compressions equal in the quotient. For a compact perturbation before normalization, the two operators have the same image in the pseudolocal algebra modulo its locally compact ideal, as proved in Lesson06, Proposition3.1 and Theorem3.2. Self-adjoint contraction normalization and the doubled functional-calculus formula preserve that equality; the normalized projections therefore have precisely the compact difference just checked. A degenerate pair has \(P\) commuting exactly with \(\psi(A)\), so its compression lifts homomorphically and is split.
+
+Put \(Q=1-P\). The self-adjoint unitary
+\begin{equation*}
+R=\begin{pmatrix}P&Q\\Q&P\end{pmatrix}
+\tag{B.E.2}
+\end{equation*}
+conjugates the sum of the two complementary compressions to the compression with first block \(P\psi(a)P+Q\psi(a)Q\) and second block zero. The first block differs compactly from \(\psi(a)\). Their Busby sum is therefore strongly equivalent to \(q\psi\oplus0\), a split map. This proves invertibility of every image. Since the invertible part of Ext is a group, equality after a common cycle addition cancels in the target. Compression thus gives (B.A.1).
+
+Conversely let \(\tau\) be an invertible Ext-class and choose an inverse \(\rho\). The exact stable-strong relation defining Ext, proved in Lesson02, Propositions1.1--1.2, gives split maps \(\sigma_0,\sigma_1\) with
+\begin{equation*}
+\tau\oplus\rho\oplus\sigma_0\sim_s\sigma_1.
+\tag{B.E.3}
+\end{equation*}
+Choose a homomorphic lift of \(\sigma_1\) and transport it by the witnessing multiplier unitary. On a finite sum of standard modules the resulting representation \(\psi\) has block diagonal quotient \(\operatorname{diag}(\tau,\rho,\sigma_0)\). The projection \(P\) onto its first block has compact commutator with \(\psi(a)\) for every \(a\). The pair \((\psi,2P-1)\) is an odd cycle whose compression is \(\tau\) with zero split blocks. Folding the finite sum proves surjectivity. This construction uses a homomorphic lift already supplied by the inverse relation; it does not dilate an uncountable-source Stinespring module.
+
+Next compression respects operator homotopies for arbitrary \(A\). Given a norm-continuous operator path on fixed \((E,\psi)\), apply self-adjoint contraction normalization pointwise and the doubling (3.2) of Lesson07. Continuous functional calculus is norm-continuous on this uniformly bounded path, by uniform polynomial approximation. We obtain a norm-continuous path of actual involutions on the fixed representation \(\Psi=\psi\oplus0\), with endpoint changes consisting only of the allowed compact perturbations and degenerate additions. Its projections \(P_t\) lie in the unital C*-algebra
+\begin{equation*}
+\mathcal D_\Psi=\{v\in\mathcal L(E\oplus E):[v,\Psi(a)]\in\mathcal K(E\oplus E) (a\in A)\}.
+\tag{B.E.4}
+\end{equation*}
+Closure, adjoints and multiplication follow from the compact ideal and the commutator product rule.
+
+For \(\|P_t-P_s\|<1\), the invertible element
+\begin{equation*}
+c_{t,s}=P_tP_s+(1-P_t)(1-P_s),\qquad
+c_{t,s}-1=(P_t-P_s)(2P_s-1),
+\tag{B.E.5}
+\end{equation*}
+belongs to \(\mathcal D_\Psi\) and intertwines \(P_s,P_t\). Its polar unitary \(u_{t,s}=c_{t,s}(c_{t,s}^*c_{t,s})^{-1/2}\) does too: \(c_{t,s}^*c_{t,s}\) commutes with \(P_s\). A finite subdivision and multiplication of the previous endpoint unitaries give a path \(U_t\in\mathcal D_\Psi\) with \(U_0=1\) and \(U_tP_0U_t^*=P_t\). Its quotient commutes with \(q\Psi(A)\). Consequently
+\begin{equation*}
+q(P_t\Psi(a)P_t)=q(U_t)q(P_0\Psi(a)P_0)q(U_t)^*.
+\tag{B.E.6}
+\end{equation*}
+After adding a zero standard module, these are precisely strongly equivalent Busby maps. Thus compression is constant under operator homotopy and defines \(\kappa_{\mathrm{oh}}\).
+
+For injectivity of this map, put two pairs in standard two-block form with projection \(\operatorname{diag}(1,0)\), by adding zero-representation standard modules to their projection ranges and complements and stabilizing each. If their Ext-classes agree, add the split maps in the defining stable-strong equivalence as degenerate pairs with projection \(1\). The multiplier unitary implementing that equivalence acts on the first range of one pair and as identity on its complement. After this change, let \(V_i:H_B\to E_i\) be the range isometries and write
+\begin{equation*}
+L_i(a)=V_i^*\psi_i(a)V_i,\qquad
+L_0(a)-L_1(a)\in\mathcal K(H_B).
+\tag{B.E.7}
+\end{equation*}
+Keep \(\Psi=\psi_0\oplus\psi_1\) fixed and put
+\begin{equation*}
+V_s=\binom{\cos s\,V_0}{\sin s\,V_1},\quad
+P_s=V_sV_s^*,\quad
+L_s=\cos^2s\,L_0+\sin^2s\,L_1,
+\qquad0\le s\le\pi/2.
+\tag{B.E.8}
+\end{equation*}
+The original compact commutators give \(\psi_i(a)V_i-V_iL_i(a)\) compact. Equation (B.E.7) then gives \(\Psi(a)V_s-V_sL_s(a)\) compact. Multiplication by \(V_s^*\), and the adjoint equation for \(a^*\), prove \([P_s,\Psi(a)]\) compact. The operators \(2P_s-1\) form a norm-continuous operator homotopy. At its two endpoints, the unused representation summand has projection zero and is degenerate. The other summand is the corresponding original pair with its split additions. Thus equal Ext-classes give equal \(KK_{\mathrm{oh}}^1\)-classes for arbitrary \(A\), proving (B.A.2).
+
+When \(A\) is separable, Lesson07, Theorem9.4 gives \(KK_c\cong KK_{\mathrm{oh}}\). Its full preceding proofs are Proposition9.2, Lemma9.3 and AppendixA.5: operator null-homotopies become cobordisms by the proved ideal homotopy extension for the separable source \(A\widehat\otimes\mathcal T\). Applying this established theorem to the path (B.E.8) makes (B.A.1) injective. No extension theorem is used in that compact-homology proof. Finally Lesson02, Corollary3.1 proves, by its complete positive lifting and countable dilation arguments, that every extension is invertible for separable nuclear \(A\). This gives the last statement. \(\square\)
+
+\textbf{Solution to Exercise10.4.} For arbitrary trivially graded \(A\) and sigma-unital trivially graded \(B\), the two constructions are inverse for operator homotopy. They are inverse for compact homology when \(A\) is separable. The unrestricted compact-homology request is false under the stated definitions, as Theorem B.D.1 proves.
+
+Starting from an odd cycle, use Proposition3.1 to obtain an exact involution \(2P-1\) and standardize its module. Define the extension by (B.A.4). Its multiplicative defect is (B.E.1); its adjoint relation is exact. Equation (B.E.2) makes the complementary compression an inverse extension. Unitary equivalence conjugates the Busby map by a multiplier unitary, compact perturbation leaves it equal in the quotient, and a degenerate addition is split. The invertible target permits common-cycle cancellation. These facts establish the map on the full compact-homology relation without separability.
+
+Starting from an invertible extension, choose the inverse and split stabilization (B.E.3), transport a homomorphic lift of the split right-hand side by its witnessing unitary, and use its first block projection \(P\). Its quotient is block diagonal, so \([P,\psi(a)]\) is compact and \(2P-1\) is an odd cycle. Compression returns the chosen Busby map with only zero split summands. Thus the extension-to-cycle-to-extension composition is identity. All its modules are finite sums of countably generated standard modules.
+
+Different inverse, splitting, lift or standard-module choices yield pairs with the same Ext-class. Add the split pairs witnessing that equality; standardize both projection ranges and complements; implement their quotient-compression equivalence on the first range. Their lifts satisfy (B.E.7). The fixed-representation path (B.E.8) identifies their operator-homotopy classes, proving independence of every choice. Starting with an original odd pair and performing both constructions also gives the same Ext-class; the identical argument proves that the resulting operator-homotopy class is the original one. This proves both inverse identities in (B.A.2).
+
+For separable \(A\), apply the already proved Theorem9.4 to that exact fixed-representation path. It gives independence and both inverse identities in \(KK_c^1\), rather than merely in \(KK_{\mathrm{oh}}^1\). For a nonseparable source there is no corresponding inference. Specifically, \(x\oplus y\) in (B.D.1) compresses to the zero Ext-class. The reverse construction of this zero class may choose zero split maps, producing a degenerate cycle, while \(\mu(x\oplus y)=1\) and every degenerate cycle has \(\mu=0\). Therefore cycle-to-extension-to-cycle fails to return the compact-homology class, and no inverse map with the requested compact-homology identities can exist in that generality.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}1504-\allowbreak{}1517; KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}1710-\allowbreak{}1710}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§8–9, 12, 17–18} (1998)}
+\unituses{\ref{oa:kt-kk-07-ordinary-ungraded-odd-fredholm-triples-give-precisely-the-clifford-one-coefficient}, \ref{oa:kt-kk-07-compression-maps-odd-compact-equivalence-classes-onto-the-invertible-extension-sem}, \ref{oa:kt-kk-07-for-separable-source-the-odd-compact-equivalence-compression-is-injective-and-nucl}, \ref{oa:kt-kk-07-for-separable-source-and-unital-coefficients-compact-homology-and-operator-homotop}, \ref{oa:extension-absorption-nuclear-ext-group}}\end{unitnotes}
+\begin{standing}In the scalar and extension pictures B is trivially graded and σ-unital, H\_B=ℓ²⊗B, J=K(H\_B), M=L(H\_B), Q=M/J. The extension picture uses trivially graded A. Countably generated graded Hilbert modules are used for Kasparov cycles.\end{standing}
+\begin{example}[{Hardy compression gives the Toeplitz extension and its circle-coordinate index is minus one}\unittag{0GZI}]\label{oa:kt-kk-07-hardy-compression-gives-the-toeplitz-extension-and-its-circle-coordinate-index-is}
+For the circle let \(\psi\) be multiplication on \(L^2(S^1)\) and let \(P\) project onto the nonnegative Fourier modes. Its commutator with every continuous function is compact, as proved in the Fredholm-module lesson. Compression gives the Toeplitz Busby map
+\begin{equation*}
+f\longmapsto q(PM_fP).
+\tag{6.1}
+\end{equation*}
+Thus the circle's odd cycle is sent by (5.3) to the Toeplitz extension. The complementary negative-mode compression gives its inverse. The compression of the coordinate \(z\) is the unilateral shift on \(PL^2(S^1)\), whose index is \(-1\); this fixes the sign of the index pairing of the odd class.
+\end{example}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}819-\allowbreak{}824}
+\unituses{\ref{oa:kt-kk-07-the-toeplitz-symbol-and-its-basepoint-kernel-remain-exact-for-all-spatial-coeffici}, \ref{oa:kt-kk-07-the-odd-suspension-index-is-the-fredholm-index-of-the-compressed-coordinate-and-th}, \ref{oa:kt-kk-07-compression-maps-odd-compact-equivalence-classes-onto-the-invertible-extension-sem}}\end{unitnotes}
+\begin{standing}In the scalar and extension pictures B is trivially graded and σ-unital, H\_B=ℓ²⊗B, J=K(H\_B), M=L(H\_B), Q=M/J. The extension picture uses trivially graded A. Countably generated graded Hilbert modules are used for Kasparov cycles.\end{standing}
+\begin{proposition}[{Correction to the unrestricted compact-equivalence assertion for odd extensions}\unittag{0GZJ}]\label{oa:kt-kk-07-correction-to-the-unrestricted-compact-equivalence-assertion-for-odd-extensions}
+The freely readable \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{Blackadar author edition, Sections17.2 and17.6} supplies the literal compact-perturbation and common-cycle definitions and the compression formulation. Its Proposition17.6.5 states the unrestricted compact-homology isomorphism. Under those same definitions and countably generated modules, Theorem B.D.1 disproves that unrestricted statement. The separable version remains valid. The source's brief equivalence-relation assertion is not a proof of arbitrary-source injectivity.
+\end{proposition}
+\begin{proof}
+\textbf{Theorem B.D.1 (counterexample to arbitrary-source injectivity).} Let \(\mathfrak A\) be (B.B.1), let \(B=\mathbb C\), let \(\psi:\mathfrak A\hookrightarrow\mathcal B(L)\) be inclusion, and put
+\begin{equation*}
+P=\begin{pmatrix}1_H&0\\0&0\end{pmatrix},\quad
+F=2P-1_L=\begin{pmatrix}1_H&0\\0&-1_H\end{pmatrix},\quad
+x=(L,\psi,F),\quad y=(L,\psi,-F).
+\tag{B.D.1}
+\end{equation*}
+Then
+\begin{equation*}
+\kappa_c([x]+[y])=0,
+\qquad [x]+[y]\ne0\text{ in }KK_c^1(\mathfrak A,\mathbb C).
+\tag{B.D.2}
+\end{equation*}
+In particular (B.A.1) is not injective in general, even for a unital source and scalar coefficients. The compact-homology semigroup in this example is not a group.
+
+\textbf{Proof.} The module \(L\) is separable and countably generated over \(\mathbb C\). The operators in (B.D.1) are exact self-adjoint involutions. For \(a=\left(\begin{smallmatrix}a_{00}&k\\l&a_{11}\end{smallmatrix}\right)\in\mathfrak A\),
+\begin{equation*}
+[F,a]=\begin{pmatrix}0&2k\\-2l&0\end{pmatrix}\in\mathcal K(L).
+\tag{B.D.3}
+\end{equation*}
+Thus both triples are permitted odd cycles. On their compression ranges, their Busby maps are \(a\mapsto q_H(a_{00})\) and \(a\mapsto q_H(a_{11})\). Each original ambient compression additionally has a zero Busby summand, which is split and is discarded in Ext. On the sum of the two ranges their sum is
+\begin{equation*}
+a\longmapsto q_L\!\begin{pmatrix}a_{00}&0\\0&a_{11}\end{pmatrix}
+=q_L(a).
+\tag{B.D.4}
+\end{equation*}
+The defining representation \(\psi\) is a homomorphic lift, so (B.D.4) is split. The two compressed classes are consequently inverses in Ext, and their sum has zero image under (B.A.1).
+
+For \(x\oplus y\), identify \(L\oplus L\) with \(L\otimes\mathbb C^2\). Its residual involutions and their difference are
+\begin{equation*}
+S_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+S_1=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\qquad
+S_0-S_1=\begin{pmatrix}2&0\\0&-2\end{pmatrix}.
+\tag{B.D.5}
+\end{equation*}
+Proposition B.C.3 gives \(\mu(x\oplus y)=1\), while the zero class has invariant zero. This proves the second assertion in (B.D.2). In fact \(\mu(x)=1\), and the invariant is nonnegative and additive on \(KK_c^1\). Thus \(x\) has no additive inverse there, proving the final assertion. \(\square\)
+
+\textbf{Proof.} We give the arbitrary-source argument first. For a normalized pair \((\psi,P)\), the compression defect is
+\begin{equation*}
+(P\psi(a)P)(P\psi(b)P)-P\psi(ab)P
+=-P\psi(a)(1-P)\psi(b)P\in\mathcal K(E).
+\tag{B.E.1}
+\end{equation*}
+It is *-preserving, so (B.A.4) is a homomorphism. Module-unitary equivalence gives multiplier-unitary conjugacy after standardization. If \((P-P')\psi(a)\) is compact for every \(a\), its adjoint version is compact on the other side, and expansion makes the two compressions equal in the quotient. For a compact perturbation before normalization, the two operators have the same image in the pseudolocal algebra modulo its locally compact ideal, as proved in Lesson06, Proposition3.1 and Theorem3.2. Self-adjoint contraction normalization and the doubled functional-calculus formula preserve that equality; the normalized projections therefore have precisely the compact difference just checked. A degenerate pair has \(P\) commuting exactly with \(\psi(A)\), so its compression lifts homomorphically and is split.
+
+Put \(Q=1-P\). The self-adjoint unitary
+\begin{equation*}
+R=\begin{pmatrix}P&Q\\Q&P\end{pmatrix}
+\tag{B.E.2}
+\end{equation*}
+conjugates the sum of the two complementary compressions to the compression with first block \(P\psi(a)P+Q\psi(a)Q\) and second block zero. The first block differs compactly from \(\psi(a)\). Their Busby sum is therefore strongly equivalent to \(q\psi\oplus0\), a split map. This proves invertibility of every image. Since the invertible part of Ext is a group, equality after a common cycle addition cancels in the target. Compression thus gives (B.A.1).
+
+Conversely let \(\tau\) be an invertible Ext-class and choose an inverse \(\rho\). The exact stable-strong relation defining Ext, proved in Lesson02, Propositions1.1--1.2, gives split maps \(\sigma_0,\sigma_1\) with
+\begin{equation*}
+\tau\oplus\rho\oplus\sigma_0\sim_s\sigma_1.
+\tag{B.E.3}
+\end{equation*}
+Choose a homomorphic lift of \(\sigma_1\) and transport it by the witnessing multiplier unitary. On a finite sum of standard modules the resulting representation \(\psi\) has block diagonal quotient \(\operatorname{diag}(\tau,\rho,\sigma_0)\). The projection \(P\) onto its first block has compact commutator with \(\psi(a)\) for every \(a\). The pair \((\psi,2P-1)\) is an odd cycle whose compression is \(\tau\) with zero split blocks. Folding the finite sum proves surjectivity. This construction uses a homomorphic lift already supplied by the inverse relation; it does not dilate an uncountable-source Stinespring module.
+
+Next compression respects operator homotopies for arbitrary \(A\). Given a norm-continuous operator path on fixed \((E,\psi)\), apply self-adjoint contraction normalization pointwise and the doubling (3.2) of Lesson07. Continuous functional calculus is norm-continuous on this uniformly bounded path, by uniform polynomial approximation. We obtain a norm-continuous path of actual involutions on the fixed representation \(\Psi=\psi\oplus0\), with endpoint changes consisting only of the allowed compact perturbations and degenerate additions. Its projections \(P_t\) lie in the unital C*-algebra
+\begin{equation*}
+\mathcal D_\Psi=\{v\in\mathcal L(E\oplus E):[v,\Psi(a)]\in\mathcal K(E\oplus E) (a\in A)\}.
+\tag{B.E.4}
+\end{equation*}
+Closure, adjoints and multiplication follow from the compact ideal and the commutator product rule.
+
+For \(\|P_t-P_s\|<1\), the invertible element
+\begin{equation*}
+c_{t,s}=P_tP_s+(1-P_t)(1-P_s),\qquad
+c_{t,s}-1=(P_t-P_s)(2P_s-1),
+\tag{B.E.5}
+\end{equation*}
+belongs to \(\mathcal D_\Psi\) and intertwines \(P_s,P_t\). Its polar unitary \(u_{t,s}=c_{t,s}(c_{t,s}^*c_{t,s})^{-1/2}\) does too: \(c_{t,s}^*c_{t,s}\) commutes with \(P_s\). A finite subdivision and multiplication of the previous endpoint unitaries give a path \(U_t\in\mathcal D_\Psi\) with \(U_0=1\) and \(U_tP_0U_t^*=P_t\). Its quotient commutes with \(q\Psi(A)\). Consequently
+\begin{equation*}
+q(P_t\Psi(a)P_t)=q(U_t)q(P_0\Psi(a)P_0)q(U_t)^*.
+\tag{B.E.6}
+\end{equation*}
+After adding a zero standard module, these are precisely strongly equivalent Busby maps. Thus compression is constant under operator homotopy and defines \(\kappa_{\mathrm{oh}}\).
+
+For injectivity of this map, put two pairs in standard two-block form with projection \(\operatorname{diag}(1,0)\), by adding zero-representation standard modules to their projection ranges and complements and stabilizing each. If their Ext-classes agree, add the split maps in the defining stable-strong equivalence as degenerate pairs with projection \(1\). The multiplier unitary implementing that equivalence acts on the first range of one pair and as identity on its complement. After this change, let \(V_i:H_B\to E_i\) be the range isometries and write
+\begin{equation*}
+L_i(a)=V_i^*\psi_i(a)V_i,\qquad
+L_0(a)-L_1(a)\in\mathcal K(H_B).
+\tag{B.E.7}
+\end{equation*}
+Keep \(\Psi=\psi_0\oplus\psi_1\) fixed and put
+\begin{equation*}
+V_s=\binom{\cos s\,V_0}{\sin s\,V_1},\quad
+P_s=V_sV_s^*,\quad
+L_s=\cos^2s\,L_0+\sin^2s\,L_1,
+\qquad0\le s\le\pi/2.
+\tag{B.E.8}
+\end{equation*}
+The original compact commutators give \(\psi_i(a)V_i-V_iL_i(a)\) compact. Equation (B.E.7) then gives \(\Psi(a)V_s-V_sL_s(a)\) compact. Multiplication by \(V_s^*\), and the adjoint equation for \(a^*\), prove \([P_s,\Psi(a)]\) compact. The operators \(2P_s-1\) form a norm-continuous operator homotopy. At its two endpoints, the unused representation summand has projection zero and is degenerate. The other summand is the corresponding original pair with its split additions. Thus equal Ext-classes give equal \(KK_{\mathrm{oh}}^1\)-classes for arbitrary \(A\), proving (B.A.2).
+
+When \(A\) is separable, Lesson07, Theorem9.4 gives \(KK_c\cong KK_{\mathrm{oh}}\). Its full preceding proofs are Proposition9.2, Lemma9.3 and AppendixA.5: operator null-homotopies become cobordisms by the proved ideal homotopy extension for the separable source \(A\widehat\otimes\mathcal T\). Applying this established theorem to the path (B.E.8) makes (B.A.1) injective. No extension theorem is used in that compact-homology proof. Finally Lesson02, Corollary3.1 proves, by its complete positive lifting and countable dilation arguments, that every extension is invertible for separable nuclear \(A\). This gives the last statement.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}1788-\allowbreak{}1788}
+\unitcredit{Bruce Blackadar, \emph{K-Theory for Operator Algebras, second edition, §§8–9, 12, 17–18} (1998)}
+\unituses{\ref{oa:kt-kk-07-for-separable-source-the-odd-compact-equivalence-compression-is-injective-and-nucl}, \ref{oa:kt-kk-07-a-unital-nonseparable-source-has-a-split-compression-with-nonzero-compact-homology}, \ref{oa:kt-kk-07-for-arbitrary-trivially-graded-source-operator-homotopy-classifies-invertible-exte}}\end{unitnotes}

@@ -29,19 +29,22 @@ results it rests on, and the original authors credited. Free to use, under CC0 1
 
 
 
+
+
 ## The assembled chapters (working state)
 
-[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (3043 pages) is the reference as far as the review
-has reached: 39 chapters with 6762 units, 3717 of them with their proofs, and 870
-restatements listed under the unit that is their home. It is the review's checkpoint 29 (29 November 2026), and it
-grows as the review goes on.
+[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (17091 pages) is the reference as far as the review
+has reached: 84 chapters with 25485 units, 18018 of them with their proofs, and 3992
+restatements listed under the unit that is their home. It is the review's final return of 29 November 2026 with the reading pass over every lesson of the reference (1074 lesson files) taken in
+(READING_REFERENCES, from its checkpoint ?, 2 December 2026): the pass decided every record the review had left, as 10,328 new units and 3,277
+restatements under their homes; the lessons' 0 exercises were placed by script after the units before them.
 
 **The same units as web pages:** [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/), a page
 per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, its
 check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
 [data](https://kokunoyumeto.github.io/operator-algebras-reference/data/) (every unit, use, restatement, credit and check by tag, as CSV and JSON). Every unit has a permanent tag of four
 characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), with its own address, such as
-[t/00K1/](https://kokunoyumeto.github.io/operator-algebras-reference/t/00K1/). All 6,762 tags with their labels are in
+[t/00K1/](https://kokunoyumeto.github.io/operator-algebras-reference/t/00K1/). All 25,485 tags with their labels are in
 [`tags/tags`](tags/tags). A tag is never changed or reused; a unit that leaves the reference keeps its tag, listed in
 [`tags/obsolete`](tags/obsolete). In the PDF the head of each unit ends with its tag, which links to the unit's web page.
 
@@ -57,11 +60,12 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   units of this build), the lesson lines it comes from, and its restatements in other lessons.
 - **The review** is in [`review/`](review/): the units with their cuts, kinds, chapters, standing assumptions, proof
   states and credits; the dependency edges; the chapter outlines; the gaps against the standard material; the check
-  events; the ledger and report. It is done by GPT-6 Astra in ChatGPT Pro mode, reading the lessons; it has not yet
-  reached every lesson, and the proof checks of its later passes are still to come. The units have their permanent tags
+  events; the ledger and report. The review and the reading pass are done by GPT-6 Astra in ChatGPT Pro mode, reading
+  the lessons; the reading pass has read every lesson of the reference (1074 lesson files), with 179 faults recorded (`review/READING_FAULTS.tsv`), its
+  check events among the others, and its report in `review/READING_REPORT.md`. The units have their permanent tags
   since 30 November 2026.
 - **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
-  from the review's tables; the PDF builds with pdfLaTeX with no errors and no undefined references, and has 2 overfull boxes beyond 2pt (the widest 2pt), listed in the build log, still to be fixed in the build. Formulas written for
+  from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the PDF builds with pdfLaTeX with no errors and no undefined references, and has 2 overfull boxes beyond 2pt (the widest 2pt), listed in the build log, still to be fixed in the build. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.

@@ -1,0 +1,2138 @@
+% OA OA.10.03: The local index formula. Assembled from the reviewed units of the run's checkpoint by build_reference.py; the text of each unit is the lesson's own (CC0).
+\chapter{The local index formula}
+\chaptermark{The local index formula}
+\label{oa:OA.10.03}
+
+\section{Heat cocycles, residue characters and local index pairings}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only.\end{standing}
+\begin{theorem}[{Positive circle compression has index minus winding and minus the normalized local residue}\unittag{0I0T}]\label{oa:the-local-index-formula-positive-circle-compression-has-index-minus-winding-and-minus-the-normal-3}
+For a smooth function \(u:\mathbb R/2\pi\mathbb Z\to S^1\),
+
+\begin{equation*}
+\operatorname{Index}(PM_uP)
+=-\frac1{2\pi i}\int_0^{2\pi}u^{-1}(x)u'(x)\,dx
+=-\operatorname*{Res}_{z=0}
+\operatorname{Tr}\bigl(M_u^{-1}[D,M_u]|D|^{-1-2z}\bigr).
+\tag{2.2}
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The integral divided by \(2\pi i\) is an integer \(m\). To see both the integrality and the relevant homotopy, choose a real argument at \(x=0\) and integrate the real function \(-iu^{-1}u'\). Its exponential is \(u\), by differentiation. The argument increases by \(2\pi m\) over one period. Subtracting \(mx\) produces a smooth periodic real function \(f\), with
+
+\[
+u(x)=e^{imx}e^{if(x)}.
+\]
+
+The path \(u_t=e^{imx}e^{itf(x)}\), \(0\leq t\leq1\), is smooth and unitary. Its multiplication operators form a norm-continuous path because
+
+\(\|M_{u_t}-M_{u_s}\|\leq |t-s|\|f\|_\infty\).
+
+Each compression is Fredholm by Proposition 1.2. Norm stability of the Fredholm index therefore reduces its value to (2.1).
+
+For the residue, \([D,M_u]=-iM_{u'}\). The diagonal matrix entry of multiplication by any smooth \(g\) in the Fourier basis is its mean \(\widehat g(0)\). Therefore, initially in the trace-class half-plane,
+
+\begin{equation*}
+\operatorname{Tr}\bigl(M_u^{-1}[D,M_u]|D|^{-1-2z}\bigr)
+=\left(\frac1{2\pi}\int_0^{2\pi}-iu^{-1}u'\,dx\right)
+\left(\zeta(1+2z,\eta)+\zeta(1+2z,1-\eta)\right).
+\tag{2.3}
+\end{equation*}
+
+The previous lesson proves that each Hurwitz zeta function has residue one at argument one. Substituting \(1+2z\) divides each residue by two. The second factor in (2.3) consequently has residue one at zero, and the first factor is \(m\). This proves the second equality in (2.2).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}109-\allowbreak{}123}
+\unituses{\ref{oa:the-local-index-formula-positive-spectral-compression-of-a-domain-preserving-unitary-is-fredholm-2}, \ref{oa:triple-spectrum-n7-the-shifted-circle-dirac-triple-has-simple-differential-dimension-spectrum}}\end{unitnotes}
+\begin{standing}Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{lemma}[{Mellin finite parts preserve the cohomology class under a continued transgression}\unittag{0I0U}]\label{oa:the-local-index-formula-mellin-finite-parts-preserve-the-cohomology-class-under-a-continued-tran-4}
+Let \(E^\bullet\) be a complex of complete locally convex spaces, with continuous differential \(d:E^j\to E^{j+1}\) and \(d^2=0\). The application will use cochains and \(d=b+B\). For the next lemma, the cochain spaces and their topology are fixed in advance. Integration and analytic continuation are required in those spaces, rather than only after evaluating on a single cycle.
+
+Suppose \(c(t)\in E^j\), \(0<t\leq1\), is continuously differentiable, and \(K(t)\in E^{j-1}\) is continuous, with
+
+\begin{equation*}
+dc(t)=0,\qquad c'(t)=dK(t).
+\tag{4.1}
+\end{equation*}
+
+Assume their seminorms grow at most like a fixed negative power of \(t\), allowing additional finite powers of \(|\log t|\). Thus, for sufficiently large \(\operatorname{Re}z\), the integrals
+
+\begin{equation*}
+C(z)=\int_0^1t^{z-1}c(t)\,dt,\qquad
+J(z)=\int_0^1t^zK(t)\,dt
+\tag{4.2}
+\end{equation*}
+
+exist. Assume these integrals continue meromorphically to a neighborhood of zero, with finite pole order there and Laurent coefficients in the indicated cochain spaces. These are hypotheses of the lemma. Scalar meromorphy of unrelated coefficient functions does not, by itself, establish them.
+
+\textbf{Lemma 4.1 (Mellin finite part and transgression).} If \(g\) is holomorphic near zero, then
+
+\begin{equation*}
+\Phi_g=\operatorname*{Res}_{z=0}g(z)C(z)
+=g(0)c(1)-d\,\operatorname{FP}_{z=0}\bigl(g(z)J(z)\bigr).
+\tag{4.3}
+\end{equation*}
+
+Here \(\operatorname{FP}\) means the coefficient of \(z^0\). In particular, \(d\Phi_g=0\). If \(g(0)=1\), then \(\Phi_g\) and \(c(1)\) represent the same cohomology class.
+\end{lemma}
+\begin{proof}
+In an initial half-plane, the growth bounds imply \(t^zc(t)\to0\) as \(t\downarrow0\). Integration by parts and (4.1) give
+
+\begin{equation*}
+c(1)-zC(z)
+=\int_0^1t^zc'(t)\,dt=dJ(z).
+\tag{4.4}
+\end{equation*}
+
+The equality continues meromorphically because both sides do. Multiply it by \(g(z)\) and take its constant Laurent coefficient. The constant coefficient of \(zg(z)C(z)\) is the residue of \(g(z)C(z)\); the constant coefficient of \(g(z)c(1)\) is \(g(0)c(1)\). Continuity of \(d\) allows it to be applied to each Laurent coefficient of \(J\). This yields (4.3). Applying \(d\), and using \(dc(1)=0\) and \(d^2=0\), proves closedness. The displayed difference is an actual coboundary in the stipulated complex.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}191-\allowbreak{}215; NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}217-\allowbreak{}229}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only.\end{standing}
+\begin{lemma}[{Cumulative simplex monomials integrate to the reciprocal product of shifted partial degrees}\unittag{0I0V}]\label{oa:the-local-index-formula-cumulative-simplex-monomials-integrate-to-the-reciprocal-product-of-shif-5}
+For \(k_j\geq0\),
+
+\begin{equation*}
+\int_{\substack{v_j\geq0\\v_0+\cdots+v_n=1}}
+v_0^{k_1}(v_0+v_1)^{k_2}\cdots
+(v_0+\cdots+v_{n-1})^{k_n}\,dv
+=\beta_k^{-1}.
+\tag{5.2}
+\end{equation*}
+
+We use \(dv=dv_0\cdots dv_{n-1}\), with \(v_n=1-\sum_{j<n}v_j\).
+\end{lemma}
+\begin{proof}
+Set \(x_j=v_0+\cdots+v_{j-1}\), \(1\leq j\leq n\). The transformation is triangular with determinant one, and its image is \(0\leq x_1\leq\cdots\leq x_n\leq1\). Integrating \(x_1\) first gives \(x_2^{k_1+1}/(k_1+1)\). The next integration gives the additional denominator \(k_1+k_2+2\). Continuing, the last integration gives \(|k|+n\). Their product is \(\beta_k\).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}297-\allowbreak{}313}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{proposition}[{Odd gamma conversion yields rational finite coefficients from the half-integer rising factorial}\unittag{0I0W}]\label{oa:the-local-index-formula-odd-gamma-conversion-yields-rational-finite-coefficients-from-the-half-i-6}
+Let
+
+\begin{equation*}
+m=|k|+\frac{n-1}{2},\qquad
+P_m(z)=\prod_{\ell=0}^{m-1}\left(z+\ell+\frac12\right)
+=\sum_{q=0}^m p_{m,q}z^q,
+\quad P_0=1.
+\tag{5.6}
+\end{equation*}
+
+Multiplying the meromorphic expression in (5.5) by
+
+\(g_{\mathrm{odd}}(z)=\Gamma(1/2)/\Gamma(1/2+z)\)
+
+converts it to
+
+\begin{equation*}
+\Phi'_n(a^0,\ldots,a^n)
+=\sqrt{2\pi i}
+\sum_{\substack{k:\,n+|k|\leq p\\0\leq q\leq m}}
+A_{n,k}\,p_{m,q}\,\tau_q(T_{n,k}).
+\tag{5.7}
+\end{equation*}
+
+All \(A_{n,k}p_{m,q}\) are rational. If the unrenormalized family is obtained as \(\operatorname{Res}C(z)\) from a cochain homotopy satisfying Lemma 4.1, the renormalized family represents the same class.
+\end{proposition}
+\begin{proof}
+The gamma recurrence, applied \(m\) times, gives
+
+\begin{equation*}
+\frac{\Gamma(m+1/2+z)}{\Gamma(1/2+z)}=P_m(z).
+\tag{5.8}
+\end{equation*}
+
+Hence \(g_{\mathrm{odd}}(z)\Gamma(|k|+n/2+z)=\sqrt\pi P_m(z)\). Taking its residue against \(h_T\) gives exactly
+
+\(\sqrt\pi\sum_{q=0}^mp_{m,q}\tau_q(T)\),
+
+by direct coefficient multiplication. Every half-integer in \(P_m\) is rational, proving rationality. The gamma function is holomorphic and nonzero at \(1/2\), so \(g_{\mathrm{odd}}\) is holomorphic near zero and \(g_{\mathrm{odd}}(0)=1\). Lemma 4.1 proves the conditional class statement.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}373-\allowbreak{}409}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-mellin-finite-parts-preserve-the-cohomology-class-under-a-continued-tran-4}, \ref{oa:the-local-index-formula-cumulative-simplex-monomials-integrate-to-the-reciprocal-product-of-shif-5}, \ref{oa:the-local-index-formula-taylor-coefficients-of-a-regular-multiplier-pair-with-higher-laurent-res-n3}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{proposition}[{Even gamma conversion gives integral rising-factorial coefficients and a degree-zero finite part}\unittag{0I0X}]\label{oa:the-local-index-formula-even-gamma-conversion-gives-integral-rising-factorial-coefficients-and-a-7}
+For even \(n\geq2\), set \(\ell=|k|+n/2\) and
+
+\begin{equation*}
+Q_{\ell-1}(z)=\prod_{j=1}^{\ell-1}(z+j)
+=\sum_{q=0}^{\ell-1}e_{\ell-1,q}z^q,
+\quad Q_0=1.
+\tag{5.11}
+\end{equation*}
+
+Replacing the gamma factor by
+
+\(g_{\mathrm{even}}(z)\Gamma(\ell+z)\), where
+
+\(g_{\mathrm{even}}(z)=1/\Gamma(1+z)\), yields
+
+\begin{equation*}
+\Phi'_n(a^0,\ldots,a^n)
+=\sum_{\substack{k:\,n+|k|\leq p\\0\leq q\leq\ell-1}}
+A_{n,k}e_{\ell-1,q}\tau_q^\gamma(T_{n,k}).
+\tag{5.12}
+\end{equation*}
+
+In degree zero, the same conversion turns
+
+\(\operatorname{Res}_{z=0}\Gamma(z)h_a^\gamma(z)\)
+
+into the constant coefficient of \(h_a^\gamma\):
+
+\begin{equation*}
+\Phi'_0(a)=\operatorname{FP}_{z=0}h_a^\gamma(z)
+=\tau_{-1}^\gamma(a).
+\tag{5.13}
+\end{equation*}
+
+Again, the converted family preserves the class whenever the cochain homotopy hypotheses of Lemma 4.1 hold.
+\end{proposition}
+\begin{proof}
+The gamma recurrence gives
+
+\(\Gamma(\ell+z)/\Gamma(1+z)=Q_{\ell-1}(z)\).
+
+Multiply this polynomial by the Laurent expansion of \(h_T^\gamma\) to obtain (5.12). For degree zero,
+
+\(\Gamma(z)/\Gamma(1+z)=1/z\); the residue of \(h_a^\gamma(z)/z\) is its constant coefficient, even when \(h_a^\gamma\) itself has poles. Finally \(g_{\mathrm{even}}(0)=1\), so Lemma 4.1 applies to the cohomological assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}465-\allowbreak{}513}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-mellin-finite-parts-preserve-the-cohomology-class-under-a-continued-tran-4}, \ref{oa:the-local-index-formula-cumulative-simplex-monomials-integrate-to-the-reciprocal-product-of-shif-5}, \ref{oa:the-local-index-formula-taylor-coefficients-of-a-regular-multiplier-pair-with-higher-laurent-res-n3}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{The normalized even and odd simplex heat cochains satisfy the mixed cocycle identities}\unittag{0I0Y}]\label{oa:the-local-index-formula-the-normalized-even-and-odd-simplex-heat-cochains-satisfy-the-mixed-cocy-10}
+Let \(d_{\mathcal D}a=[\mathcal D,a]\), and set
+
+\begin{equation*}
+H_n(u)(a^0,\ldots,a^n)
+=\kappa u^{n/2}
+\langle a^0,d_{\mathcal D}a^1,\ldots,d_{\mathcal D}a^n\rangle_u,
+\quad
+\kappa=
+\begin{cases}1&\text{even},\\ \sqrt{2i}&\text{odd}.\end{cases}
+\tag{6.9}
+\end{equation*}
+
+The complex square root in the odd normalization has its principal value.
+
+Keep even \(n\) in the even case and odd \(n\) in the odd case. Then
+
+\begin{equation*}
+bH_{n-1}(u)+BH_{n+1}(u)=0.
+\tag{6.10}
+\end{equation*}
+
+Each component is normalized.
+\end{theorem}
+\begin{proof}
+Absorb the powers of \(u^{1/2}\) into \(\Omega=u^{1/2}\mathcal D\), so its differential is \(d_\Omega\) and its square is \(uD^2\). Three bracket identities give the calculation.
+
+First, cyclic rotation has the sign obtained by moving one homogeneous factor past all the others; this follows from the graded trace and a rotation of the simplex coordinates. Second,
+
+\begin{equation*}
+\sum_{j=0}^n
+\langle A_0,\ldots,A_j,1,A_{j+1},\ldots,A_n\rangle
+=\langle A_0,\ldots,A_n\rangle.
+\tag{6.11}
+\end{equation*}
+
+Inserting \(1\) splits one heat interval. Integrating over its split gives its original length \(v_j\); summing those lengths gives one.
+
+Third, a bracket containing \([\Omega^2,a]\) is the difference of its two collapsed neighboring intervals. To check this, hold their total length \(w\) fixed and differentiate
+
+\[
+e^{-s\Omega^2}a e^{-(w-s)\Omega^2}
+\]
+
+with respect to \(s\). Its derivative is minus the same expression with \([\Omega^2,a]\) in place of \(a\). The integrated endpoints put \(a\) next to its left neighbor and next to its right neighbor. At the cyclic endpoint use the first identity.
+
+Expand \(bH_{n-1}\) by (6.1) and \(d_\Omega(ab)=d_\Omega(a)b+a\,d_\Omega(b)\). The adjacent product terms cancel except their differences across a heat interval. The third identity gives the exact remaining expression, after suppressing \(\kappa\):
+
+\begin{equation*}
+bH_{n-1}
+=\sum_{j=1}^n(-1)^{j-1}
+\langle a^0,d_\Omega a^1,\ldots,
+[\Omega^2,a^j],\ldots,d_\Omega a^n\rangle.
+\tag{6.12}
+\end{equation*}
+
+The graded trace of the graded commutator with \(\Omega\) vanishes. Since \(\Omega\) commutes with its heat factors, applying this assertion to the bracket gives
+
+\begin{equation*}
+0=\langle d_\Omega a^0,d_\Omega a^1,\ldots,d_\Omega a^n\rangle
++\sum_{j=1}^n(-1)^{j-1}
+\langle a^0,\ldots,[\Omega^2,a^j],\ldots,d_\Omega a^n\rangle.
+\tag{6.13}
+\end{equation*}
+
+Here the identity
+
+\([\Omega,d_\Omega a]_{\mathrm{graded}}=[\Omega^2,a]\)
+
+accounts for the middle entries.
+
+Finally, \(BH_{n+1}\) is the sum of the cyclic rotations of
+
+\(\langle1,d_\Omega a^0,\ldots,d_\Omega a^n\rangle\).
+
+Rotating \(j\) odd differential entries contributes
+
+\((-1)^{j(n+1-j)}\). Multiplying by \((-1)^{nj}\) from (6.1) gives sign \(+1\), since \(j(1-j)\) is even. Thus it is exactly the sum of all insertions of \(1\) in the differential bracket. Equation (6.11) identifies it with the first term of (6.13). Together with (6.12), this proves (6.10).
+
+All uses of the unbounded \(\Omega\) can first be made on its common smooth domain with positive heat intervals. The spectral graph-scale bounds from the second lesson control each differentiated factor. Spectral cutoffs give finite-matrix approximations, and their products and commutators converge in the heat trace norm by (6.8) and the order estimates in Lemma 7.1 below. The boundary brackets obey the same estimates, so the identities extend to the simplex boundary. A differential of \(1\) is zero, proving normalization.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}723-\allowbreak{}755}
+\unitcredit{Arthur Jaffe, Andrzej Lesniewski and Konrad Osterwalder, \emph{Quantum K-theory I. The Chern character, Communications in Mathematical Physics 118, 1–14} (1988)}
+\unituses{\ref{oa:the-local-index-formula-cumulative-simplex-monomials-integrate-to-the-reciprocal-product-of-shif-5}, \ref{oa:the-local-index-formula-the-normalized-hochschild-and-connes-differentials-square-to-zero-and-an-8}, \ref{oa:the-local-index-formula-odd-clifford-supertrace-converts-the-odd-operator-character-to-a-graded-n4}, \ref{oa:the-local-index-formula-simplex-heat-brackets-have-a-trace-norm-bound-uniform-up-to-the-simplex-n5}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}N14}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only.\end{standing}
+\begin{lemma}[{Differentiated heat Taylor expansion has a uniform order-controlled remainder on the simplex}\unittag{0I0Z}]\label{oa:the-local-index-formula-differentiated-heat-taylor-expansion-has-a-uniform-order-controlled-rema-11}
+For fixed \(n\geq1\), each integer \(N\geq1\) gives
+
+\begin{equation*}
+\begin{aligned}
+H_n(u)
+={}&\kappa\sum_{|k|<N}
+A_{n,k}\,u^{n/2+|k|}
+\operatorname{Str}\bigl(
+a^0\nabla^{k_1}(d_{\mathcal D}a^1)\cdots
+\nabla^{k_n}(d_{\mathcal D}a^n)e^{-uD^2}\bigr)\\
+&+R_{n,N}(u),
+\qquad
+|R_{n,N}(u)|\leq C u^{(n+N-p)/2}.
+\end{aligned}
+\tag{7.2}
+\end{equation*}
+
+The bound is uniform on bounded sets for finitely many of the regularity seminorms. Parameter derivatives may also be taken under the Mellin remainder integral in any half-plane where this bound is integrable.
+\end{lemma}
+\begin{proof}
+For a smooth order-zero coefficient \(B\), the exact heat commutation formula is
+
+\begin{equation*}
+\begin{aligned}
+e^{-sD^2}B
+={}&\sum_{k=0}^{N-1}\frac{(-s)^k}{k!}
+\nabla^k(B)e^{-sD^2}\\
+&+\frac{(-1)^N}{(N-1)!}
+\int_0^s(s-v)^{N-1}
+e^{-vD^2}\nabla^N(B)e^{-(s-v)D^2}\,dv.
+\end{aligned}
+\tag{7.3}
+\end{equation*}
+
+Differentiate the heat-conjugated product on the smooth domain and integrate its Taylor remainder to prove this identity. Equivalently, in a spectral basis its matrix entry is the ordinary Taylor formula for
+
+\(e^{-s(\lambda^2-\mu^2)}\), multiplied by \(e^{-s\mu^2}\). The graph-scale bounds extend the equality to the spaces on which its terms act.
+
+Commute the heat factors in (6.7) successively to the right. The heat interval crossing \(d_{\mathcal D}a^j\) has total length \(u(v_0+\cdots+v_{j-1})\). Therefore its Taylor term gives
+
+\[
+\frac{(-u)^{k_j}}{k_j!}
+(v_0+\cdots+v_{j-1})^{k_j}.
+\]
+
+The simplex integral is (5.2); its product of coefficients is precisely \(A_{n,k}\).
+
+We justify the error uniformly including the simplex boundary. A product of coefficients of orders \(h_i\geq0\), separated by heat intervals whose total length is \(u\), has trace norm at most
+
+\begin{equation*}
+C u^{-(p+\sum h_i)/2}.
+\tag{7.4}
+\end{equation*}
+
+There is an interval of length at least \(u/L\), where \(L\) is the number of intervals. Split the original product at that heat factor as \(T_L e^{-uvD^2}T_R\). The two remaining products have orders \(h_L,h_R\) summing to \(\sum h_i\), uniformly in the other interval lengths: each heat operator has norm at most one on every spectral Sobolev space, and each coefficient has the stated graph-space bound. Thus \(T_L|D|^{-h_L}\) and \(|D|^{-h_R}T_R\) are bounded, and the original product factors as
+
+\[
+(T_L|D|^{-h_L})\,
+|D|^{h_L+h_R}e^{-uvD^2}\,
+(|D|^{-h_R}T_R).
+\]
+
+Equation (7.1) bounds the trace norm of its middle factor. This proves (7.4) without dividing by a possibly zero interval length, and proves trace-class membership before any cyclic interchange.
+
+For a remainder of total Taylor length \(K\), the integration in (7.3) and the finite Taylor factors contribute \(u^K\). The coefficients have total order at most \(K\), because \(\nabla^k(B)\) has order at most \(k\). Multiplication by the prefactor \(u^{n/2}\) and (7.4) therefore give
+
+\(Cu^{(n+K-p)/2}\).
+
+Expand each crossing to length \(N\), keep total length below \(N\), and bound every remaining finite term and integral remainder this way. Each has \(K\geq N\), proving (7.2).
+
+Only finitely many graph-space seminorms occur in this construction, giving the asserted uniformity. In a Mellin derivative the factor \((\log u)^r\) is integrable whenever the real exponent has a strict margin. This proves the last assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}853-\allowbreak{}883}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-cumulative-simplex-monomials-integrate-to-the-reciprocal-product-of-shif-5}, \ref{oa:the-local-index-formula-the-normalized-even-and-odd-simplex-heat-cochains-satisfy-the-mixed-cocy-10}, \ref{oa:the-local-index-formula-only-multi-indices-with-n-plus-total-commutator-degree-at-most-p-can-con-n1}, \ref{oa:triple-spectrum-8-complex-conjugation-by-to-a-power-admits-a-binomial-expansion-with-controll}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}N14}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{Odd and even residue formulas are finite normalized cyclic cocycles, including at higher poles}\unittag{0I10}]\label{oa:the-local-index-formula-odd-and-even-residue-formulas-are-finite-normalized-cyclic-cocycles-incl-12}
+Under these hypotheses, the odd formula (5.5) is an actual finite normalized \((b,B)\)-cocycle. Multiplication by \(g_{\mathrm{odd}}\) gives the actual cocycle (5.7). In the even case, the components (5.12) together with (5.13) are an actual finite normalized \((b,B)\)-cocycle. These conclusions assert closedness; the Chern-character class requires the additional comparison discussed in Section 8.
+\end{theorem}
+\begin{proof}
+Initially for sufficiently large \(\operatorname{Re}z\), define each component
+
+\begin{equation*}
+C_n(z)=\int_0^\infty u^{z-1}H_n(u)\,du.
+\tag{7.5}
+\end{equation*}
+
+The small-\(u\) integral converges by (6.8) and (7.1); the large-\(u\) integral converges because \(D\) has a positive spectral gap. The cocycle identity of Theorem 6.3 passes through the integral:
+
+\begin{equation*}
+bC_{n-1}(z)+BC_{n+1}(z)=0.
+\tag{7.6}
+\end{equation*}
+
+For any fixed \(n\) choose \(N\) so that \(n+N>p\). Lemma 7.1 makes the small-\(u\) remainder integral holomorphic near zero. Its parameter derivatives are controlled there. The finite expansion and the scalar spectral Mellin formula show that, modulo a holomorphic cochain,
+
+\begin{equation*}
+C_n(z)=\kappa\sum_{|k|<N}A_{n,k}
+\Gamma\left(\frac n2+|k|+z\right)
+\operatorname{Str}\bigl(T_{n,k}|D|^{-2z}\bigr).
+\tag{7.7}
+\end{equation*}
+
+For this equation, the Clifford factors are retained in \(T_{n,k}\) in the odd case. The supertrace then reduces to the ordinary trace when \(n\) is odd. To verify the formula, first integrate a term over \(0<u<\infty\) in its trace-class half-plane. Scalar integration against each positive eigenvalue gives the indicated gamma factor. Subtracting its integral over \(u\geq1\) changes it by an entire function. Thus (7.7) is exactly the continuation of (7.5), with a holomorphic remainder near zero.
+
+The coefficient functions continue meromorphically by the arbitrary-order zeta theorem in the second lesson. Therefore (7.6) continues as an identity of meromorphic cochains. Taking the residue at zero gives closedness. Taking instead \(\operatorname{Res}_{z=0}g(z)C_n(z)\), with one fixed holomorphic scalar \(g\) in every degree, also gives closedness.
+
+If \(n>p\), the unexpanded small-\(u\) estimate \(H_n(u)=O(u^{(n-p)/2})\) already makes \(C_n\) holomorphic at zero. Its residue, also after multiplication by \(g\), is zero. Within the remaining degrees, the terms with \(n+|k|>p\) are holomorphic by Section 3. Hence the resulting collection is finite and satisfies (7.6) even at its highest degree.
+
+In the even degree zero,
+
+\begin{equation*}
+C_0(z)=\Gamma(z)\operatorname{Tr}(\gamma a^0|D|^{-2z}).
+\tag{7.8}
+\end{equation*}
+
+The conversion \(g_{\mathrm{even}}(z)=1/\Gamma(1+z)\) turns it into \(h_{a^0}^\gamma(z)/z\), so its residue is the constant Laurent coefficient in (5.13). All other coefficients are exactly the conversions in Propositions 5.2--5.3. Their normalized character follows directly from (6.9).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}957-\allowbreak{}957}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-odd-gamma-conversion-yields-rational-finite-coefficients-from-the-half-i-6}, \ref{oa:the-local-index-formula-even-gamma-conversion-gives-integral-rising-factorial-coefficients-and-a-7}, \ref{oa:the-local-index-formula-the-normalized-even-and-odd-simplex-heat-cochains-satisfy-the-mixed-cocy-10}, \ref{oa:the-local-index-formula-differentiated-heat-taylor-expansion-has-a-uniform-order-controlled-rema-11}, \ref{oa:the-local-index-formula-only-multi-indices-with-n-plus-total-commutator-degree-at-most-p-can-con-n1}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{corollary}[{Harmonic completion changes the even degree-zero residue by the finite-dimensional graded trace}\unittag{0I11}]\label{oa:the-local-index-formula-harmonic-completion-changes-the-even-degree-zero-residue-by-the-finite-d-13}
+Suppose \(D\) has compact resolvent but may have a kernel. Put \(P_0=\operatorname{proj}_{\ker D}\) and
+
+\begin{equation*}
+\Lambda=(D^2+P_0)^{1/2}=|D|+P_0.
+\tag{7.9}
+\end{equation*}
+
+Use this \(\Lambda\) in every inverse power and coefficient zeta function, with the same regularity and finite-pole hypotheses. The cocycle conclusion of Theorem 7.2 still holds. In the even case its degree-zero component is
+
+\begin{equation*}
+\Phi'_0(a)=\operatorname{FP}_{z=0}
+\operatorname{Tr}(\gamma a\Lambda^{-2z}).
+\tag{7.10}
+\end{equation*}
+
+Thus the harmonic contribution is included. If the inverse is instead made zero on the kernel, one must add \(\operatorname{Tr}(\gamma aP_0)\) to that degree-zero value.
+\end{corollary}
+\begin{proof}
+The heat cocycle of Theorem 6.3 continues to use \(D\) and \(e^{-uD^2}\); no inverse or spectral gap enters its identities at a positive \(u\). Define its Mellin cochains over \(0<u<1\), which suffices for residues near zero.
+
+Replace the heat factors in this calculation by \(e^{-u\Lambda^2}\). Their difference is exactly
+
+\begin{equation*}
+e^{-uvD^2}-e^{-uv\Lambda^2}
+=(1-e^{-uv})P_0.
+\tag{7.11}
+\end{equation*}
+
+A telescoping product expansion therefore makes the trace difference of the brackets \(O(u)\), uniformly on the simplex: the inserted projection has finite rank and norm at most \(u\), while all other coefficients and heat factors are bounded. After the prefactor \(u^{n/2}\), the difference is \(O(u^{n/2+1})\). Its Mellin integral is holomorphic near zero. Although the brackets formed from \(\Lambda^2\) alone need not be heat cocycles for \(D\), their Mellin residues coincide with those of the genuine heat cocycle.
+
+Expand the new brackets by Lemma 7.1 with derivation
+
+\([\Lambda^2,\cdot]=\nabla+[P_0,\cdot]\).
+
+Every correction involving the last commutator is finite rank and smoothing in all spectral Sobolev scales. Indeed a regular coefficient and its adjoint preserve all those scales; the finite-dimensional kernel is in their intersection. The vectors in \(aP_0\), \(a^*P_0\), and their differential iterates are consequently smooth in that scale. This proves the same assertion for every correction after repeated commutation and multiplication.
+
+For positive \(n\), such smoothing coefficient terms give entire zeta functions. Their gamma factors \(\Gamma(n/2+|k|+z)\) are holomorphic at zero, so their residues vanish, also after either gamma conversion. Hence the remaining positive-degree terms are exactly the formulas using \(\nabla=[D^2,\cdot]\) and the completed \(\Lambda\).
+
+In degree zero the Mellin formula for the replaced heat operator is
+
+\(\Gamma(z)\operatorname{Tr}(\gamma a\Lambda^{-2z})\), up to its entire tail from \(u\geq1\). Its gamma conversion gives (7.10). Completing or removing the kernel changes the coefficient zeta function by the entire constant \(\operatorname{Tr}(\gamma aP_0)\), proving the final statement. Taking residues of the original heat cocycle proves closedness throughout.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1013-\allowbreak{}1035}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-the-normalized-even-and-odd-simplex-heat-cochains-satisfy-the-mixed-cocy-10}, \ref{oa:the-local-index-formula-differentiated-heat-taylor-expansion-has-a-uniform-order-controlled-rema-11}, \ref{oa:the-local-index-formula-odd-and-even-residue-formulas-are-finite-normalized-cyclic-cocycles-incl-12}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{lemma}[{Heat-scale differentiation gives a Hochschild–Connes insertion transgression with endpoint bounds}\unittag{0I12}]\label{oa:the-local-index-formula-heat-scale-differentiation-gives-a-hochschildconnes-insertion-transgress-14}
+These cochains satisfy
+
+\begin{equation*}
+\frac d{dt}H_n(t)=-b\Psi_{n-1}(t)-B\Psi_{n+1}(t).
+\tag{8.2}
+\end{equation*}
+
+For \(0<t\leq1\), their values obey
+
+\begin{equation*}
+|\Psi_n(t)|\leq C_n t^{n-p-1};
+\tag{8.3}
+\end{equation*}
+
+for \(t\geq1\) they decrease exponentially, up to a fixed polynomial, for each fixed degree.
+\end{lemma}
+\begin{proof}
+Differentiating a heat factor uses the exact Duhamel formula
+
+\begin{equation*}
+\frac d{dt}e^{-v\Omega_t^2}
+=-\int_0^v e^{-s\Omega_t^2}
+(\Omega_t\dot\Omega_t+\dot\Omega_t\Omega_t)
+e^{-(v-s)\Omega_t^2}\,ds.
+\tag{8.4}
+\end{equation*}
+
+Differentiating a differential factor gives
+
+\([\,\dot\Omega_t,a^j\,]\).
+
+These are all the terms in the derivative.
+
+Expand \(b\Psi_{n-1}\) with the Leibniz rule and the neighboring-interval calculation of (6.12). The product mergers next to the inserted \(\dot\Omega_t\) leave precisely minus the derivative terms \([\dot\Omega_t,a^j]\). The other mergers give brackets with \([\Omega_t^2,a^j]\) and the same alternating insertion signs.
+
+To evaluate \(B\Psi_{n+1}\), rotate the differential arguments as in the proof of (6.13), preserving the position of \(\dot\Omega_t\). Apply the graded commutator with \(\Omega_t\) to each rotated bracket. The terms differentiating the differential arguments are the brackets with \([\Omega_t^2,a^j]\) just obtained; their signs are opposite. The terms hitting the insertion are
+
+\(\Omega_t\dot\Omega_t+\dot\Omega_t\Omega_t\).
+
+After the insertion-of-\(1\) identity (6.11), they split every original heat interval once and exhaust the integrals in (8.4). Thus the sum \(b\Psi_{n-1}+B\Psi_{n+1}\) is exactly minus the derivative. This proves (8.2), with both types of derivative and every insertion position included. At degree zero it reads \(H'_0=-B\Psi_1\), which also follows directly from (8.4).
+
+There are \(n\) bounded differential factors, each contributing \(t\), and one insertion of order one. Bound a bracket containing that insertion by (7.4), with total order one and heat length \(t^2\). Its bound is \(Ct^{-p-1}\). This proves (8.3). At infinity split off a fixed positive fraction of the largest heat interval; the spectral gap supplies exponential decay and controls the insertion. These estimates also justify the differentiations and spectral-cutoff limits in (8.2).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1087-\allowbreak{}1107}
+\unitcredit{Arthur Jaffe, Andrzej Lesniewski and Konrad Osterwalder, \emph{Quantum K-theory I. The Chern character, Communications in Mathematical Physics 118, 1–14} (1988)}
+\unituses{\ref{oa:the-local-index-formula-the-normalized-hochschild-and-connes-differentials-square-to-zero-and-an-8}, \ref{oa:the-local-index-formula-the-normalized-even-and-odd-simplex-heat-cochains-satisfy-the-mixed-cocy-10}, \ref{oa:the-local-index-formula-differentiated-heat-taylor-expansion-has-a-uniform-order-controlled-rema-11}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}N14}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{proposition}[{A corrected top component gives a finite heat cocycle with an explicit convergent homotopy}\unittag{0I13}]\label{oa:the-local-index-formula-a-corrected-top-component-gives-a-finite-heat-cocycle-with-an-explicit-c-15}
+Choose an integer \(N\) of the heat parity, with \(N>p\). Define a finite cochain \(\chi^{(N)}(t)\) by
+
+\begin{equation*}
+\begin{aligned}
+\chi_n^{(N)}(t)&=H_n(t),&&n<N,\\
+\chi_N^{(N)}(t)&=H_N(t)+B\int_0^t\Psi_{N+1}(s)\,ds,\\
+\chi_n^{(N)}(t)&=0,&&n>N.
+\end{aligned}
+\tag{8.5}
+\end{equation*}
+
+The integral converges by (8.3).
+
+\textbf{Proposition 8.2 (a finite heat cocycle).} The cochain in (8.5) is closed. For \(0<t_0<t_1\),
+
+\begin{equation*}
+\chi^{(N)}(t_1)-\chi^{(N)}(t_0)
+=-(b+B)\int_{t_0}^{t_1}\Psi_{\leq N-1}(s)\,ds.
+\tag{8.6}
+\end{equation*}
+
+Its large-\(t\) limit is the closed cochain concentrated in degree \(N\),
+
+\begin{equation*}
+\chi_N^{(N)}(\infty)=B\int_0^\infty\Psi_{N+1}(s)\,ds.
+\tag{8.7}
+\end{equation*}
+
+It represents the same finite cyclic class as (8.5).
+\end{proposition}
+\begin{proof}
+Below the top degree, closedness follows from (6.10); the correction is annihilated by \(B^2\). At the top,
+
+\[
+\begin{aligned}
+b\chi_N^{(N)}(t)
+&=-BH_{N+2}(t)-B\,b\int_0^t\Psi_{N+1}(s)\,ds.
+\end{aligned}
+\]
+
+Integrate (8.2) in degree \(N+2\). Since
+
+\(H_{N+2}(s)=O(s^{N+2-p})\to0\) at zero, it gives
+
+\[
+b\int_0^t\Psi_{N+1}(s)\,ds
+=-H_{N+2}(t)-B\int_0^t\Psi_{N+3}(s)\,ds.
+\]
+
+Both integrals converge; substituting leaves zero. This proves closedness at every degree. Differentiating (8.5) cancels the \(B\Psi_{N+1}\) term at the top and gives
+
+\((\chi^{(N)})'=-(b+B)\Psi_{\leq N-1}\).
+
+Integrating proves (8.6). Exponential decay at infinity gives (8.7), and also makes the finite primitive in (8.6) converge as \(t_1\to\infty\). Thus the limit represents the same class.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1141-\allowbreak{}1159; NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1161-\allowbreak{}1183}
+\unitcredit{Arthur Jaffe, Andrzej Lesniewski and Konrad Osterwalder, \emph{Quantum K-theory I. The Chern character, Communications in Mathematical Physics 118, 1–14} (1988)}
+\unituses{\ref{oa:the-local-index-formula-the-normalized-hochschild-and-connes-differentials-square-to-zero-and-an-8}, \ref{oa:the-local-index-formula-the-normalized-even-and-odd-simplex-heat-cochains-satisfy-the-mixed-cocy-10}, \ref{oa:the-local-index-formula-heat-scale-differentiation-gives-a-hochschildconnes-insertion-transgress-14}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{proposition}[{Meromorphic continuation of the concrete insertion Mellin transform gives a cochain primitive}\unittag{0I14}]\label{oa:the-local-index-formula-meromorphic-continuation-of-the-concrete-insertion-mellin-transform-give-16}
+Define
+
+\begin{equation*}
+J^{(N)}(z)=-\int_0^1t^{2z}
+\Psi_{\leq N-1}(t)\,dt
+\tag{8.8}
+\end{equation*}
+
+in its initial half-plane. Suppose it has meromorphic continuation near zero with Laurent coefficients in the chosen cochain space. Then the residue cocycle of Theorem 7.2, or its gamma conversion with \(g(0)=1\), represents the class of \(\chi^{(N)}(1)\). More precisely,
+
+\begin{equation*}
+\Phi_g=\chi^{(N)}(1)
+-(b+B)\operatorname{FP}_{z=0}
+\bigl(g(z)J^{(N)}(z)\bigr).
+\tag{8.9}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+In Lemma 4.1 take
+
+\[
+c(u)=\chi^{(N)}(\sqrt u),\qquad
+K(u)=-\frac1{2\sqrt u}\Psi_{\leq N-1}(\sqrt u).
+\]
+
+Proposition 8.2 supplies \(c'= (b+B)K\). The estimates of Lemma 8.1 give the polynomial bounds needed to define both Mellin integrals. The change of variable \(u=t^2\) makes the primitive integral exactly (8.8).
+
+The top correction in \(c(u)\) is
+
+\(B\int_0^{\sqrt u}\Psi_{N+1}(s)\,ds\).
+
+It is \(O(u^{(N+1-p)/2})\) by (8.3), with strictly positive exponent. Its Mellin integral is consequently holomorphic near zero. All other components are the original heat components. In the invertible case the tail of their Mellin integral from \(u\geq1\) is entire. Thus the residue of the Mellin integral of \(c\), also after multiplication by \(g\), is exactly the residue cocycle in Theorem 7.2. Lemma 4.1 now gives (8.9).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1219-\allowbreak{}1243}
+\unituses{\ref{oa:the-local-index-formula-mellin-finite-parts-preserve-the-cohomology-class-under-a-continued-tran-4}, \ref{oa:the-local-index-formula-odd-and-even-residue-formulas-are-finite-normalized-cyclic-cocycles-incl-12}, \ref{oa:the-local-index-formula-heat-scale-differentiation-gives-a-hochschildconnes-insertion-transgress-14}, \ref{oa:the-local-index-formula-a-corrected-top-component-gives-a-finite-heat-cocycle-with-an-explicit-c-15}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{The algebraic residue and finite heat characters agree without continuation of the insertion primitive}\unittag{0I15}]\label{oa:the-local-index-formula-the-algebraic-residue-and-finite-heat-characters-agree-without-continuat-17}
+Suppose the coefficient functions in Theorem 7.2 have single-valued meromorphic continuation to a half-plane containing zero. In algebraic cyclic cohomology the residue cocycle, and each of the two gamma conversions, is cohomologous to the finite heat character \(\chi^{(N)}(1)\). This holds without a meromorphy assumption on the insertion primitive.
+\end{theorem}
+\begin{proof}
+For each insertion degree put
+
+\begin{equation*}
+\Theta_m(z)=\int_0^\infty t^{2z}\Psi_m(t)\,dt.
+\tag{8.10}
+\end{equation*}
+
+These are holomorphic in a common strict half-plane \(\operatorname{Re}z>p/2\), by (8.3) and the spectral gap. Integrate (8.2) by parts there. The two boundary terms vanish, and (7.5), with \(u=t^2\), gives
+
+\begin{equation*}
+b\Theta_{n-1}(z)+B\Theta_{n+1}(z)=zC_n(z).
+\tag{8.11}
+\end{equation*}
+
+For the finite truncation \(\Theta_{\leq N-1}\), this says
+
+\begin{equation*}
+(b+B)\frac{\Theta_{\leq N-1}(z)}{z}
+=C_{\leq N}(z)-\frac{B\Theta_{N+1}(z)}{z},
+\tag{8.12}
+\end{equation*}
+
+where the last term appears only in degree \(N\). The high insertion \(\Theta_{N+1}\) is holomorphic on a half-plane containing zero: its small-\(t\) exponent is \(N-p\), so \(t^{2z}\Psi_{N+1}\) is integrable whenever \(2\operatorname{Re}z+N-p>-1\). At zero,
+
+\[
+B\Theta_{N+1}(0)=\chi_N^{(N)}(\infty)
+\]
+
+by (8.7).
+
+Let \(W\) be the vector space of holomorphic functions in the initial half-plane. Let \(W_0\subset W\) consist of functions having single-valued meromorphic continuation to some larger half-plane containing zero. Their residues at zero define a linear functional \(\ell_0\) on \(W_0\). It is well defined: any two such continuations agree on their common half-plane by uniqueness, and hence have the same germ at zero. Choose a vector-space basis of \(W_0\), extend it to a basis of \(W\), and extend \(\ell_0\) linearly, for example by assigning zero to the extra basis vectors. Denote the resulting functional by \(\ell\).
+
+For \(g=1,g_{\mathrm{odd}}\), or \(g_{\mathrm{even}}\), define the finite normalized cochain
+
+\begin{equation*}
+\sigma_m(a^0,\ldots,a^m)
+=\ell\left(
+g(z)\frac{\Theta_m(z)(a^0,\ldots,a^m)}{z}
+\right),\qquad m\leq N-1.
+\tag{8.13}
+\end{equation*}
+
+These three functions \(g\) are entire, so the input belongs to \(W\). Linearity of \(\ell\) makes \(\sigma_m\) multilinear. Applying it to (8.12) gives
+
+\begin{equation*}
+(b+B)\sigma=\Phi_g-\chi^{(N)}(\infty).
+\tag{8.14}
+\end{equation*}
+
+Indeed the right-side functions belong to \(W_0\), where \(\ell\) is the usual residue; the top insertion is holomorphic and \(g(0)=1\). Proposition 8.2 makes \(\chi^{(N)}(\infty)\) cohomologous to \(\chi^{(N)}(1)\), proving the theorem.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1265-\allowbreak{}1265}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-mellin-finite-parts-preserve-the-cohomology-class-under-a-continued-tran-4}, \ref{oa:the-local-index-formula-odd-and-even-residue-formulas-are-finite-normalized-cyclic-cocycles-incl-12}, \ref{oa:the-local-index-formula-heat-scale-differentiation-gives-a-hochschildconnes-insertion-transgress-14}, \ref{oa:the-local-index-formula-a-corrected-top-component-gives-a-finite-heat-cocycle-with-an-explicit-c-15}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{lemma}[{Cyclic homotopy differentiates the bounded-phase heat character with a primitive continuous at the endpoint}\unittag{0I16}]\label{oa:the-local-index-formula-cyclic-homotopy-differentiates-the-bounded-phase-heat-character-with-a-p-18}
+Fix \(N>p\) of the heat parity. For a differentiable family \(\mathcal D_s\), set \(q_j=[\mathcal D_s,a^j]\), \(V=\partial_s\mathcal D_s\), and
+
+\begin{equation*}
+\begin{aligned}
+C_{s,u}(a^0,\ldots,a^N)&=\mathscr D_{s,u}(q_0,\ldots,q_N),\\
+\Phi_{s,u}(a^0,\ldots,a^N)&=
+\mathscr D_{s,u}(a^0V,q_1,\ldots,q_N),\\
+T_{s,u}(a^0,\ldots,a^N)&=
+\sum_{r=0}^N(-1)^{Nr}
+\langle V,q_r,\ldots,q_N,q_0,\ldots,q_{r-1}\rangle_{s,u}.
+\end{aligned}
+\tag{9.4}
+\end{equation*}
+
+Whenever the differentiated brackets are justified,
+
+\begin{equation*}
+bB\Phi_{s,u}
+=\partial_s C_{s,u}
+-2u\,\partial_uT_{s,u}-(N+2)T_{s,u}.
+\tag{9.5}
+\end{equation*}
+
+For the family (9.3), all the following integrals converge, and
+
+\begin{equation*}
+L_{N-1}(s)=\frac{\kappa}{2}\,
+B\int_0^\infty u^{N/2}\Phi_{s,u}\,du,\qquad
+\partial_sQ_N(D_s)=bL_{N-1}(s).
+\tag{9.6}
+\end{equation*}
+
+The cochain \(L_{N-1}(s)\) is cyclic, normalized, and continuous in \(s\) up to \(s=1\).
+\end{lemma}
+\begin{proof}
+Two consequences of the heat calculation make the signs explicit. If an even entry \(a\) is moved across an interval of a double bracket, then
+
+\begin{equation*}
+\begin{aligned}
+&\mathscr D_u(\ldots,X_{j-1}a,X_{j+1},\ldots)
+-\mathscr D_u(\ldots,X_{j-1},aX_{j+1},\ldots)\\
+&\quad=u\mathscr D_u(\ldots,X_{j-1},[\mathcal D^2,a],X_{j+1},\ldots)
+-(-1)^{|X_0|+\cdots+|X_{j-1}|}
+\langle\ldots,X_{j-1},[\mathcal D,a],X_{j+1},\ldots\rangle_u.
+\end{aligned}
+\tag{9.7}
+\end{equation*}
+
+The first term follows by differentiating \(e^{-uv\mathcal D^2}a e^{-u(w-v)\mathcal D^2}\) and integrating \(v\). Insertions of \(\mathcal D\) away from \(a\) obey this same collapse. The two insertions adjoining \(a\) differ by \([\mathcal D,a]\); their prefix sign is exactly the sign displayed. This accounts for the second term, including the cyclic interval.
+
+Also, with graded commutators and \(\alpha_j=|X_0|+\cdots+|X_{j-1}|\),
+
+\begin{equation*}
+\sum_{j=0}^m(-1)^{\alpha_j}
+\mathscr D_u(X_0,\ldots,[\mathcal D,X_j]_{\mathrm{graded}},\ldots,X_m)
+=-2\partial_u\langle X_0,\ldots,X_m\rangle_u.
+\tag{9.8}
+\end{equation*}
+
+Apply the graded trace of \([\mathcal D,\cdot]\) to each summand in (9.1). Terms hitting an original \(X_j\) give the left side. Terms hitting the insertion use
+
+\([\mathcal D,\mathcal D]_{\mathrm{graded}}=2\mathcal D^2\).
+
+An insertion of \(\mathcal D^2\) splits a heat interval and integrates to its length times the corresponding differentiated heat factor. Summing the lengths gives minus twice the \(u\)-derivative, proving (9.8).
+
+Here is the full product-merger calculation needed for (9.5). Read indices modulo \(N+1\), and put \(A'=\mathcal D_sV+V\mathcal D_s\). Define
+
+\[
+\begin{aligned}
+U_{s,u}&=\sum_{r=0}^N(-1)^{Nr}
+\mathscr D_{s,u}(A',q_r,\ldots,q_{r-1}),\\
+M_{s,u}&=\sum_{r=0}^N(-1)^{Nr}
+\mathscr D_{s,u}([V,a^r],q_{r+1},\ldots,q_{r-1}).
+\end{aligned}
+\]
+
+Expansion of \(Bb\Phi\) gives
+
+\begin{equation*}
+\begin{aligned}
+Bb\Phi_{s,u}
+={}&\sum_{r=0}^N(-1)^{Nr}
+\bigg[
+u\sum_{i=0}^N(-1)^i
+\mathscr D_{s,u}\bigl(V,q_r,\ldots,
+[\mathcal D_s^2,a^{r+i}],\ldots,q_{r-1}\bigr)\\
+&\hspace{28mm}+(N+1)
+\langle V,q_r,\ldots,q_{r-1}\rangle_{s,u}
+-\mathscr D_{s,u}([V,a^r],q_{r+1},\ldots,q_{r-1})
+\bigg].
+\end{aligned}
+\tag{9.9}
+\end{equation*}
+
+To see every term in this expansion, apply \(B\) by prepending \(1\) and rotating the \(N+1\) original arguments, with weight \((-1)^{Nr}\). In \(b\Phi\), expand each merged differential by the Leibniz rule. Pair its right multiplication with the next term's left multiplication. Equation (9.7) turns each of the \(N+1\) interval differences into the double commutator term and one ordinary bracket. The former has sign \((-1)^i\); the latter has sign \(+1\), giving \(N+1\) copies. At the ends of a rotated list, the two products of \(V\) with \(a^r\) leave \(-[V,a^r]\). All other end products cancel with those in the next rotation. These are precisely the three terms in the square brackets of (9.9).
+
+Apply (9.8) to the list \((V,q_r,\ldots,q_{r-1})\).
+
+Its first commutator is \(A'\), and
+
+\([\mathcal D_s,q_j]_{\mathrm{graded}}=[\mathcal D_s^2,a^j]\).
+
+Thus (9.9) becomes
+
+\begin{equation*}
+Bb\Phi_{s,u}=uU_{s,u}+2u\partial_uT_{s,u}
++(N+1)T_{s,u}-M_{s,u}.
+\tag{9.10}
+\end{equation*}
+
+Finally cyclic rotation in (9.1) gives
+
+\[
+C_{s,u}=\sum_{r=0}^N(-1)^{Nr}
+\langle\mathcal D_s,q_r,\ldots,q_{r-1}\rangle_{s,u}.
+\]
+
+Differentiating the inserted operator gives \(T\); differentiating the differential entries gives \(M\). Duhamel differentiation of every heat interval gives \(-uU\). Consequently
+
+\(\partial_s C=T+M-uU\).
+
+Combine this with (9.10) and \(bB=-Bb\) to obtain (9.5). The factors \((-1)^{Nr}\) retain the odd cyclic signs throughout.
+
+\textbf{Proof of convergence and the endpoint assertion.} The complex-power expansion from the second lesson gives, uniformly for \(0\leq s\leq1\),
+
+\begin{equation*}
+[\mathcal D_s,a]\in\mathrm{OP}^{-s},\qquad
+\mathcal D_s\in\mathrm{OP}^{1-s},\qquad
+V_s\in\mathrm{OP}^{1-s+\varepsilon},
+\tag{9.11}
+\end{equation*}
+
+for every \(\varepsilon>0\). For the first inclusion write
+
+\([D_s,a]=[D,a]\Lambda^{-s}+D[\Lambda^{-s},a]\).
+
+The commutator of the power has order \(-s-1\). Differentiating in \(s\) adds \(\log\Lambda\), bounded relative to \(\Lambda^\varepsilon\); the same finite expansion controls the differentiated remainders.
+
+The largest-interval argument of (7.4) bounds a product of total order \(h(s)\) by a constant times
+
+\(\operatorname{Tr}(\Lambda^{h(s)}e^{-cu\Lambda^{2(1-s)}})\),
+
+where \(c>0\) depends only on the number of factors. Products of negative order are allowed: distribute the weights on the two sides of the largest heat interval, using the graph-scale bounds. Integrating the scalar heat factor gives the exact estimate
+
+\begin{equation*}
+\int_0^\infty u^{N/2}
+\operatorname{Tr}(\Lambda^{h(s)}e^{-cu\Lambda^{2(1-s)}})\,du
+=\Gamma(N/2+1)c^{-N/2-1}
+\operatorname{Tr}\Lambda^{h(s)-(N+2)(1-s)}.
+\tag{9.12}
+\end{equation*}
+
+For \(C\) the total order is \(1-s(N+2)\), and the final exponent is \(-N-1\). For \(\Phi\) it is \(2-s(N+2)+\varepsilon\), and the final exponent is \(-N+\varepsilon\). Choose
+
+\(0<\varepsilon<N-p\).
+
+Both final powers are trace class. The estimates are uniform even at \(s=1\), where the heat is scalar.
+
+Differentiating \(C\) adds a logarithm. In a heat derivative it adds \(A'\), of order \(2(1-s)+\varepsilon\), and one power of \(u\). These two changes cancel in (9.12), leaving exponent \(-N-1+\varepsilon\). The same calculation controls \(u\partial_u T\). Reserve a further small positive order margin below \(-p\). For a spectral cutoff, move half of this margin to either side of each changed coefficient. The weighted coefficient errors then tend to zero in norm: finite spectral sections converge strongly, and the extra negative powers of \(\Lambda\) are compact; their omitted tails have norm bounded by a positive negative power of the cutoff eigenvalue. Apply (9.12) with the remaining trace-class power. This gives uniform convergence in the integrated trace norms, rather than merely a uniform integral bound. Logarithm-weighted versions give differentiation and continuity at the endpoint. Thus the assertions hold for the actual operators.
+
+Integration by parts in \(u\) removes the last two terms in (9.5), since
+
+\[
+-2\int_0^\infty u^{N/2+1}\partial_uT\,du
+=(N+2)\int_0^\infty u^{N/2}T\,du.
+\]
+
+The boundary values are zero. For completeness, the estimates just proved make both \(u^{N/2}T\) and \(u^{N/2+1}T'\) integrable. Hence \(u^{N/2+1}T\) has limits at zero and infinity. A nonzero limit at either end would contradict integrability of \(u^{N/2}T\). Equation (9.6) follows.
+
+The operator \(B\) produces a cyclic cochain: rotating its \(N\) arguments simply reindexes its sum with the cyclic sign \((-1)^{N-1}\). Normalization of \(\Phi\) implies normalization of \(B\Phi\). The trace estimates give continuity in \(s\) of its integral. This finishes the proof.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1397-\allowbreak{}1449}
+\unitcredit{Nigel Higson, \emph{The residue index theorem of Connes and Moscovici, Clay Mathematics Proceedings 6, 71–126} (2006)}
+\unituses{\ref{oa:the-local-index-formula-the-normalized-hochschild-and-connes-differentials-square-to-zero-and-an-8}, \ref{oa:the-local-index-formula-the-normalized-even-and-odd-simplex-heat-cochains-satisfy-the-mixed-cocy-10}, \ref{oa:the-local-index-formula-differentiated-heat-taylor-expansion-has-a-uniform-order-controlled-rema-11}, \ref{oa:the-local-index-formula-heat-scale-differentiation-gives-a-hochschildconnes-insertion-transgress-14}, \ref{oa:the-local-index-formula-a-corrected-top-component-gives-a-finite-heat-cocycle-with-an-explicit-c-15}, \ref{oa:triple-spectrum-8-complex-conjugation-by-to-a-power-admits-a-binomial-expansion-with-controll}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}N14}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{The invertible residue cocycle represents the bounded Fredholm phase character in algebraic cyclic cohomology}\unittag{0I17}]\label{oa:the-local-index-formula-the-invertible-residue-cocycle-represents-the-bounded-fredholm-phase-cha-19}
+Under the hypotheses of Theorem 8.4, for invertible \(D\), the residue cocycle and its gamma conversions have the algebraic cyclic class represented by the single cyclic cochain
+
+\begin{equation*}
+\operatorname{Ch}_{F,N}(a^0,\ldots,a^N)
+=\frac{\kappa\Gamma(N/2+1)}{N!}
+\operatorname{Str}\bigl(a^0[\mathcal F,a^1]\cdots[\mathcal F,a^N]\bigr),
+\qquad N>p.
+\tag{9.13}
+\end{equation*}
+
+In the odd case the supertrace in this formula reduces to ordinary trace. The homotopy from the finite heat character to (9.13) has a continuous cyclic primitive.
+\end{theorem}
+\begin{proof}
+Integrate (9.6) in \(s\). Since \(L\) is cyclic and normalized, \(BL=0\), so \(bL=(b+B)L\). Thus
+
+\begin{equation*}
+Q_N(F)-Q_N(D)=(b+B)\int_0^1L_{N-1}(s)\,ds.
+\tag{9.14}
+\end{equation*}
+
+At \(s=1\), \(\mathcal F^2=1\) and every differential anticommutes with \(\mathcal F\). Moving each insertion in (9.1) to the front cancels its prefix sign. All \(N+1\) terms are the same; the simplex volume is \(1/(N+1)!\). Formula (9.2) becomes
+
+\[
+Q_N(F)=\frac{\kappa\Gamma(N/2+1)}{2N!}
+\operatorname{Str}\bigl(\mathcal F[\mathcal F,a^0]\cdots[\mathcal F,a^N]\bigr).
+\]
+
+All products being cycled are trace class, by \(N>p\). Using
+
+\(\mathcal F[\mathcal F,a^0]=a^0-\mathcal F a^0\mathcal F\),
+
+and then graded cyclicity and the \(N\) anticommutations, shows that this trace is twice the trace in (9.13). Hence \(Q_N(F)=\operatorname{Ch}_{F,N}\).
+
+This also verifies the properties of the bounded character directly. Cyclic rotation in the double bracket gives the cochain sign \((-1)^N\). The Leibniz expansion of \(b\) in (9.13) cancels its interior products; the two remaining end products cancel by trace cyclicity, since algebra elements are even. Thus \(b\operatorname{Ch}_{F,N}=0\). It is normalized, and cyclicity moves any first argument \(1\) to an internal slot, so \(B\operatorname{Ch}_{F,N}=0\). Combining (9.14), Proposition 8.2 and Theorem 8.4 proves the stated class equality. The first step is algebraic unless the stronger continuation condition of Proposition 8.3 holds.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1643-\allowbreak{}1659}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-odd-and-even-residue-formulas-are-finite-normalized-cyclic-cocycles-incl-12}, \ref{oa:the-local-index-formula-a-corrected-top-component-gives-a-finite-heat-cocycle-with-an-explicit-c-15}, \ref{oa:the-local-index-formula-the-algebraic-residue-and-finite-heat-characters-agree-without-continuat-17}, \ref{oa:the-local-index-formula-cyclic-homotopy-differentiates-the-bounded-phase-heat-character-with-a-p-18}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{The completed even residue character includes the harmonic summand for a noninvertible Dirac operator}\unittag{0I18}]\label{oa:the-local-index-formula-the-completed-even-residue-character-includes-the-harmonic-summand-for-a-21}
+Let \(D\) be even, possibly noninvertible, and retain the completed residue cocycle of Corollary 7.3. Its class is the even Fredholm Chern character, including its harmonic contribution.
+\end{theorem}
+\begin{proof}
+Use \(H\oplus H\), with
+
+\begin{equation*}
+\begin{aligned}
+\widetilde\gamma&=\begin{pmatrix}\gamma&0\\0&-\gamma\end{pmatrix},\\
+\widetilde D&=\begin{pmatrix}D&P_0\\P_0&-D\end{pmatrix}.
+\end{aligned}
+\tag{9.17}
+\end{equation*}
+
+Then \(\widetilde D\) is selfadjoint and odd,
+
+\(\widetilde D^2=\operatorname{diag}(D^2+P_0,D^2+P_0)\),
+
+and is invertible. Its graph scale is the doubled completed scale.
+
+Represent the external unitization \(A^+=A\oplus\mathbb C\) by
+
+\begin{equation*}
+\rho(a,\lambda)=
+\begin{pmatrix}a+\lambda1&0\\0&\lambda1\end{pmatrix}.
+\tag{9.18}
+\end{equation*}
+
+The product on \(A^+\) is
+
+\((a,\lambda)(b,\mu)=(ab+\lambda b+\mu a,\lambda\mu)\);
+
+its unit is \((0,1)\). The map
+
+\((a,\lambda)\mapsto(a+\lambda1,\lambda)\)
+
+identifies it with \(A\times\mathbb C\), with projections \(\pi,\varepsilon\) as in Lemma 9.3.
+
+The commutator with (9.18) has upper diagonal entry \([D,a]\), lower diagonal entry zero, and off-diagonal entries \(-aP_0,P_0a\). These off-diagonal terms are smoothing. All regularity, summability and continuation hypotheses for \(\widetilde D\) follow from the completed ones for \(D\): the new traces are old coefficient traces or entire smoothing traces. Theorem 9.2 therefore applies to this unital triple.
+
+For every positive even degree, a residue term involving an off-diagonal smoothing factor has zero residue. The remaining term has all differential factors in the upper diagonal block. Its first coefficient is \(\pi(a^0,\lambda_0)=a^0+\lambda_01\). Thus the doubled residue cochain in positive degrees is exactly \(\pi^*\Phi_{\mathrm{even}}\), for either gamma convention.
+
+At degree zero its completed coefficient trace is
+
+\begin{equation*}
+\operatorname{Tr}\bigl(\gamma(a+\lambda1)\Lambda^{-2z}\bigr)
+-\lambda\operatorname{Tr}(\gamma\Lambda^{-2z}).
+\tag{9.19}
+\end{equation*}
+
+Every nonzero spectral pair of the odd \(D\) has equal positive and negative graded multiplicities, so in the trace convergence half-plane
+
+\[
+\operatorname{Tr}(\gamma\Lambda^{-2z})
+=\dim\ker D^+-\dim\ker D^-=\operatorname{Index}D^+.
+\]
+
+It continues as this constant. Its gamma residue and its converted finite part are both the same index. Consequently the entire doubled cochain is
+
+\begin{equation*}
+\widetilde\Phi
+=\pi^*\Phi_{\mathrm{even}}
+-(\operatorname{Index}D^+)\,\varepsilon,
+\tag{9.20}
+\end{equation*}
+
+where the last term is a degree-zero scalar trace.
+
+By Theorem 9.2 this class equals the bounded character of
+
+\(\widetilde F=\widetilde D|\widetilde D|^{-1}\)
+
+with representation (9.18). The even Chern character for a noninvertible \(D\) is precisely the \(A\) component of this invertible doubled character. Lemma 9.3 extracts that component from (9.20), giving \([\Phi_{\mathrm{even}}]\). In particular the scalar correction is not permission to discard \(P_0\) from (9.19): it separates the additional summand, while the original harmonic term remains in \(\Phi_{\mathrm{even}}\).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1829-\allowbreak{}1829}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-harmonic-completion-changes-the-even-degree-zero-residue-by-the-finite-d-13}, \ref{oa:the-local-index-formula-the-invertible-residue-cocycle-represents-the-bounded-fredholm-phase-cha-19}, \ref{oa:the-local-index-formula-finite-periodic-algebraic-cyclic-cohomology-splits-over-an-algebra-times-20}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{proposition}[{The residue character and finite polynomial gamma conversions extend to isolated essential singularities}\unittag{0I19}]\label{oa:the-local-index-formula-the-residue-character-and-finite-polynomial-gamma-conversions-extend-to-22}
+Suppose the actual coefficient zeta functions have single-valued holomorphic continuation outside a locally finite discrete singular set, allowing isolated essential singularities. Retain regularity and finite summability. The actual heat residues of Theorem 7.2 and Corollary 7.3 still define cocycles and represent the Fredholm character of Theorems 9.2 and 9.4. The unrenormalized Laurent-coefficient formula is then an absolutely convergent series over the Laurent order. The gamma-converted formula has only finitely many Laurent orders, exactly as in Section 5, and the converted even degree-zero component is still the constant Laurent coefficient.
+\end{proposition}
+\begin{proof}
+In each degree the finite heat Taylor expansion and holomorphic remainder of Lemma 7.1 continue the actual Mellin cochain across the isolated singularities. They require continuation of the retained coefficient traces, rather than a finite bound on their pole orders. Its cocycle identity holds first in the trace convergence region and then by uniqueness on the complement of the discrete singular set. Taking the usual residue around zero preserves that identity, whether the singularity is a pole or essential.
+
+Let \(h(z)=\sum_{j\in\mathbb Z}h_jz^j\) be such a coefficient trace, and let \(G(z)=\sum_{r\geq0}g_rz^r\) be a gamma factor holomorphic near zero. On a sufficiently small circle of radius \(\rho\), Laurent's coefficient estimate gives
+
+\[
+|h_{-r-1}|\leq \max_{|z|=\rho}|h(z)|\,\rho^{r+1}.
+\]
+
+Choose \(\rho<R\), where \(G\) is holomorphic on a larger closed disk of radius \(R\). Cauchy's estimate gives \(|g_r|\leq C R^{-r}\). Thus
+
+\[
+\operatorname*{Res}_{z=0}G(z)h(z)
+=\sum_{r\geq0}g_rh_{-r-1}
+\]
+
+converges absolutely, by a geometric bound. It is exactly the unrenormalized sum of gamma Taylor coefficients times \(\tau_r\). At even degree zero use \(G(z)=\Gamma(1+z)\) and \(\Gamma(z)=G(z)/z\); the same argument gives the absolutely convergent sum with \(\tau_{r-1}\), including the constant coefficient at \(r=0\). In the converted positive degrees \(G\) is the finite polynomial of Section 5, so only its finitely many coefficients remain. In converted degree zero it is \(1/z\), selecting only the constant coefficient of \(h\).
+
+The algebraic class argument of Theorem 8.4 also works for these continuations. In its vector space \(W_0\), allow single-valued holomorphic continuation to a larger half-plane with a locally finite discrete set removed. Their residues at zero define a linear functional: the intersection of any two such domains is connected after removing their discrete sets, so continuation uniqueness gives the same germ. A finite sum has a common such domain, hence \(W_0\) remains a vector subspace. Extend its residue functional to \(W\) exactly as before. The high insertion is holomorphic near zero, and (8.12) is unchanged. Therefore (8.14) identifies the residue class with the finite heat class. Lemma 9.1 and the harmonic doubling use order and trace estimates alone, and complete its identification with the Fredholm character.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1925-\allowbreak{}1925}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-odd-gamma-conversion-yields-rational-finite-coefficients-from-the-half-i-6}, \ref{oa:the-local-index-formula-even-gamma-conversion-gives-integral-rising-factorial-coefficients-and-a-7}, \ref{oa:the-local-index-formula-odd-and-even-residue-formulas-are-finite-normalized-cyclic-cocycles-incl-12}, \ref{oa:the-local-index-formula-the-algebraic-residue-and-finite-heat-characters-agree-without-continuat-17}, \ref{oa:the-local-index-formula-the-invertible-residue-cocycle-represents-the-bounded-fredholm-phase-cha-19}, \ref{oa:the-local-index-formula-the-completed-even-residue-character-includes-the-harmonic-summand-for-a-21}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{The odd local residue cocycle pairs with the unitary cycle to give the signed positive-compression index}\unittag{0I1A}]\label{oa:the-local-index-formula-the-odd-local-residue-cocycle-pairs-with-the-unitary-cycle-to-give-the-s-24}
+Let \(U\in M_r(A)\) be unitary. Use the matrix-amplified trace and let \(P=(1+F)/2\), with the odd phase chosen as above if a kernel is present. If \(\Phi_{\mathrm{odd}}\) denotes the gamma-converted odd residue cocycle, then
+
+\begin{equation*}
+\operatorname{Index}(PUP)
+=-\frac1{\sqrt{2\pi i}}
+\sum_{j\geq0}(-1)^j j!\,
+(\Phi_{\mathrm{odd}})_{2j+1}
+(U^{-1},U,\ldots,U^{-1},U).
+\tag{10.3}
+\end{equation*}
+
+The sum is finite. Equivalently, the same expression without the leading minus sign evaluates the cycle for \(U^{-1}\).
+\end{theorem}
+\begin{proof}
+A coboundary pairs to zero with (6.4), because its successive \(b\) and \(B\) contributions cancel. The cochain is finite, so there is no interchange of infinite sums. By Theorem 9.2 it suffices to evaluate the single bounded character of degree \(N=2j+1>p\).
+
+Put \(Q=U^{-1}PU\) and \(C=U^{-1}[F,U]=2(Q-P)\).
+
+The identity
+
+\([F,U^{-1}]=-U^{-1}[F,U]U^{-1}\)
+
+reduces its alternating product to
+
+\begin{equation*}
+U^{-1}[F,U][F,U^{-1}]\cdots[F,U]
+=(-1)^j C^{2j+1}.
+\tag{10.4}
+\end{equation*}
+
+Repeatedly pairing a factor \([F,U^{-1}]\) with its adjacent \(U\) proves (10.4) without reordering any factors. Also
+
+\begin{equation*}
+\frac{\kappa}{\sqrt{2\pi i}}\,
+\frac{\Gamma(j+3/2)}{(2j+1)!}\,(-1)^j j!
+=\frac{(-1)^j}{2^{2j+1}},
+\tag{10.5}
+\end{equation*}
+
+by the half-integer gamma formula and the principal square roots. Hence the value of the cycle divided by \(\sqrt{2\pi i}\) is
+
+\(\operatorname{Tr}(Q-P)^{2j+1}\).
+
+Regularity gives \([F,U]\in\mathrm{OP}^{-1}\), so its \(N\)-fold products are trace class for \(N>p\). Lemma 10.1 applies. The unitary \(U^{-1}:PH\to QH\) identifies \(PUP\) with \(QP\), since
+
+\(U^{-1}PUP=QP\) on \(PH\). Thus
+
+\(\operatorname{Tr}(Q-P)^N=-\operatorname{Index}(PUP)\),
+
+proving (10.3). Finally \(PU^{-1}P\) is the adjoint of \(PUP\), whose index is opposite.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1987-\allowbreak{}2005}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-positive-spectral-compression-of-a-domain-preserving-unitary-is-fredholm-2}, \ref{oa:the-local-index-formula-alternating-unitary-and-shifted-idempotent-tensors-give-normalized-chern-9}, \ref{oa:the-local-index-formula-the-invertible-residue-cocycle-represents-the-bounded-fredholm-phase-cha-19}, \ref{oa:the-local-index-formula-the-residue-character-and-finite-polynomial-gamma-conversions-extend-to-22}, \ref{oa:the-local-index-formula-the-index-of-a-pair-of-projections-equals-the-trace-of-a-trace-class-odd-23}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}26}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{The even residue Chern cycle computes the compressed phase index for arbitrary bounded idempotents}\unittag{0I1B}]\label{oa:the-local-index-formula-the-even-residue-chern-cycle-computes-the-compressed-phase-index-for-arb-25}
+Let \(D\) be even and invertible, and let \(e\in M_r(A)\) be an idempotent commuting with the grading. If \(\Phi_{\mathrm{even}}\) is the gamma-converted even residue cocycle, then
+
+\begin{equation*}
+\begin{aligned}
+\operatorname{Index}(eF^+e:eH^+\to eH^-)
+={}&(\Phi_{\mathrm{even}})_0(e)\\
+&+\sum_{j\geq1}\frac{(-1)^j(2j)!}{j!}
+(\Phi_{\mathrm{even}})_{2j}
+(e-\tfrac12,e,\ldots,e).
+\end{aligned}
+\tag{10.6}
+\end{equation*}
+
+Here \(F^+:H^+\to H^-\) is the off-diagonal component of \(F\). The formula holds for arbitrary bounded idempotents in the algebra, as well as orthogonal projections.
+\end{theorem}
+\begin{proof}
+Choose even \(N=2j>p\), \(j\geq1\). The bounded character coefficient is \(j!/(2j)!\). Pairing it with (6.5) therefore gives
+
+\begin{equation*}
+(-1)^j\operatorname{Str}\bigl((e-\tfrac12)[F,e]^{2j}\bigr).
+\tag{10.7}
+\end{equation*}
+
+Put \(q=FeF\) and \(A=e-q\). The identities
+
+\([F,e]=FA\), \(FAF=-A\), give
+
+\([F,e]^{2j}=(-1)^j A^{2j}\).
+
+Conjugation by the odd unitary \(F\) reverses the supertrace and exchanges \(e\) and \(q\), while preserving \(A^{2j}\). Consequently (10.7) equals
+
+\begin{equation*}
+\operatorname{Str}((e-\tfrac12)A^{2j})
+=\tfrac12\operatorname{Str}(A^{2j+1}).
+\tag{10.8}
+\end{equation*}
+
+On \(H^+\), \(q^+=F^-e^-F^+\). The unitary \(F^-:H^-\to H^+\) identifies \(e^-F^+e^+\) with \(q^+e^+:e^+H^+\to q^+H^+\). Lemma 10.1 makes its index
+
+\(\operatorname{Tr}_{H^+}(e^+-q^+)^{2j+1}\).
+
+Conjugation by \(F^+\) sends the difference on \(H^+\) to the negative of the difference on \(H^-\). Thus the supertrace in (10.8) is twice this index. This proves the character pairing. Theorem 9.2 and the cycle identity (6.5) transfer it to (10.6).
+
+\textbf{Reduction of an idempotent to a projection.} The range of a bounded idempotent is closed. Relative to its orthogonal range decomposition,
+
+\begin{equation*}
+e=\begin{pmatrix}1&X\\0&0\end{pmatrix},\qquad
+p=ee^*\bigl(1-(e-e^*)^2\bigr)^{-1}
+=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\tag{10.9}
+\end{equation*}
+
+The inverse exists because \(1-(e-e^*)^2\geq1\).
+
+Moreover \(ep=p,pe=e\). The path \(e_t=(1-t)e+tp\) is therefore an idempotent with the same range, and it commutes with the grading.
+
+Let \(p_{\mathrm{sum}}\) denote the summability bound used to choose \(N\), distinct from the projection \(p\) in (10.9). Choose \(q_0\) with \(p_{\mathrm{sum}}<q_0<N\). The commutators of \(F\) with \(e,e^*\) belong to the Schatten class \(\mathcal S^{q_0}\). Formula (10.9), the product rule, and
+
+\([F,R^{-1}]=-R^{-1}[F,R]R^{-1}\)
+
+give the same conclusion for \(p\), \(e_t\), and \(\dot e_t\). Every \(N\)-fold product of such commutators is trace class by Schatten Hölder. No continuation hypothesis on the larger algebra containing the inverse in (10.9) is needed.
+
+The compressed maps \(e_tF^+e_t\) act between the fixed ranges \(pH^+\) and \(pH^-\), are norm continuous, and have parametrix \(e_tF^-e_t\) modulo compact commutators. Their indices are constant. Their character values are also constant; the following trace calculation proves this without an appeal to a homotopy of Chern chains. Put
+
+\(A_t=e_t-Fe_tF\) and \(K_t=A_t^{2j}\).
+
+The identity \(e_tK_t=K_te_t\) follows first for \(A_t^2\) by multiplication of the two idempotents and then for its powers. Differentiating (10.8), with trace-class cyclicity, gives
+
+\[
+\frac d{dt}\,\tfrac12\operatorname{Str}(A_t^{2j+1})
+=\frac{2j+1}{2}\operatorname{Str}
+\bigl((\dot e_t-F\dot e_tF)K_t\bigr)
+=(2j+1)\operatorname{Str}(\dot e_tK_t).
+\]
+
+Here \(FK_tF=K_t\) accounts for the last equality. Differentiating \(e_t^2=e_t\) gives
+
+\(e_t\dot e_te_t=(1-e_t)\dot e_t(1-e_t)=0\).
+
+Since \(K_t\) commutes with \(e_t\), the trace-class operator \(\dot e_tK_t\) has zero diagonal blocks relative to this bounded idempotent. Its supertrace is zero: split its trace with \(e_t+(1-e_t)=1\) and cycle these even bounded factors. Thus the character value at \(e\) equals that at \(p\), already proved to be the same index. This establishes (10.6) for every idempotent.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}2053-\allowbreak{}2075}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-alternating-unitary-and-shifted-idempotent-tensors-give-normalized-chern-9}, \ref{oa:the-local-index-formula-the-invertible-residue-cocycle-represents-the-bounded-fredholm-phase-cha-19}, \ref{oa:the-local-index-formula-the-residue-character-and-finite-polynomial-gamma-conversions-extend-to-22}, \ref{oa:the-local-index-formula-the-index-of-a-pair-of-projections-equals-the-trace-of-a-trace-class-odd-23}, \ref{oa:the-local-index-formula-a-bounded-idempotent-deforms-to-the-orthogonal-projection-onto-the-same-n7}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}26}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{The complete even residue formula computes the unbounded index on the compressed graph domain}\unittag{0I1C}]\label{oa:the-local-index-formula-the-complete-even-residue-formula-computes-the-unbounded-index-on-the-co-26}
+For an even triple, whether or not \(D\) is invertible, the right side of (10.6), with the harmonic completion of Corollary 7.3, equals
+
+\begin{equation*}
+\operatorname{Index}(eD^+e:e\operatorname{Dom}D^+\to eH^-).
+\tag{10.10}
+\end{equation*}
+
+The range spaces carry their Hilbert norms, and the domain carries the graph norm.
+\end{theorem}
+\begin{proof}
+In the doubled triple of Theorem 9.4, the idempotent \((e,0)\) is represented by \(\widetilde e=\operatorname{diag}(e,0)\). Applying Theorem 10.3 to that invertible triple gives the index of
+
+\(\widetilde e\widetilde F^+\widetilde e\).
+
+Its residue evaluation is exactly the right side of (10.6). In positive degrees the projection \(\pi\) sends the first Chern-cycle entry \((e,0)-(0,1)/2\) to \(e-1/2\), and all other entries to \(e\). The scalar correction in (9.20) is evaluated only at degree zero, where \(\varepsilon(e,0)=0\).
+
+The upper diagonal block of \(\widetilde F\) is
+
+\(F_0=D(D^2+P_0)^{-1/2}\), zero on the kernel. The ranges of \(\widetilde e\) in the two doubled grading spaces are just \(eH^+\) and \(eH^-\) in the first copy. Hence this bounded index is that of \(eF_0^+e\).
+
+We compare this with (10.10), first when \(e=e^*\). Define
+
+\begin{equation*}
+D_e=eDe+(1-e)D(1-e)=D+[e,[D,e]].
+\tag{10.11}
+\end{equation*}
+
+The last commutator is bounded and selfadjoint. Thus \(D_e\) is selfadjoint on \(\operatorname{Dom}D\), is odd, commutes with \(e\), and has compact resolvent. The latter follows from the resolvent identity for a bounded perturbation of an operator with compact resolvent. Its restriction to \(eH\) is the selfadjoint operator \(eDe\).
+
+Put \(f(x)=x(1+x^2)^{-1/2}\). The operator \(F_0-f(D)\) is compact by scalar spectral calculus: their eigenvalue difference tends to zero at both ends of the spectrum and is zero on the kernel. Also \(f(D_e)-f(D)\) is compact. To prove this second assertion with norm control, use
+
+\[
+f(D)=\frac2\pi\int_0^\infty
+D(D^2+1+t^2)^{-1}\,dt
+\]
+
+in the strong sense. Express each integrand as half the sum of the two resolvents at \(\pm i\sqrt{1+t^2}\). Their differences for \(D_e,D\) are compact by the resolvent identity, with norm bounded by
+
+\(\|D_e-D\|/(1+t^2)\).
+
+The difference integral therefore converges in norm to a compact operator. Strong convergence of the individual integrals identifies it with \(f(D_e)-f(D)\).
+
+It follows that \(eF_0e\) and \(e f(D_e)e\) differ compactly. On \(eH\) the latter is the bounded transform of \(eDe\). That restriction has compact resolvent, hence only finitely many zero eigenvalues and a gap away from zero. Its bounded transform is Fredholm, with exactly the same kernel in each grading as \(eDe\). Its index is consequently (10.10). Compact perturbation stability proves the assertion for a projection.
+
+For an arbitrary idempotent use the path \(e_t\) from (10.9). Its range is fixed, and \(p\) preserves \(\operatorname{Dom}D\). To justify this last domain fact, apply the product commutator rule to \(1-(e-e^*)^2\). Its positive bounded inverse preserves the domain: expand that inverse in a norm-convergent Neumann series after scaling; the commutator series converges as well, since the differentiated powers have bound \(Cr^{j-1}j\), with \(r<1\). Closedness of \(D\) then gives the domain identity for the inverse and for \(p\).
+
+The domain of each compression is the fixed space
+
+\(pH^+\cap\operatorname{Dom}D\).
+
+On that space,
+
+\begin{equation*}
+e_tD^+e_t-pD^+p
+=(e_t-p)(1-p)D^+p
+=(e_t-p)(1-p)[D^+,p]p,
+\tag{10.12}
+\end{equation*}
+
+which is bounded and norm continuous in \(t\). The graph inclusion for \(pD^+p\) is compact, because \(D_p\) has compact resolvent. Thus (10.12) is compact as a map from the fixed graph domain to \(pH^-\). All these unbounded compressions are Fredholm, with the same index as the projection compression. The bounded compressions \(e_tF_0^+e_t\) likewise have constant index: the doubled phase gives their parametrices modulo compact commutators, and they form a norm-continuous family on fixed ranges. Both indices therefore equal their values at \(p\), already proved equal. This proves (10.10) for every idempotent.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}2159-\allowbreak{}2169}
+\unitcredit{Alain Connes and Henri Moscovici, \emph{The local index formula in noncommutative geometry, GAFA 5, 174–243} (1995)}
+\unituses{\ref{oa:the-local-index-formula-harmonic-completion-changes-the-even-degree-zero-residue-by-the-finite-d-13}, \ref{oa:the-local-index-formula-the-completed-even-residue-character-includes-the-harmonic-summand-for-a-21}, \ref{oa:the-local-index-formula-the-even-residue-chern-cycle-computes-the-compressed-phase-index-for-arb-25}, \ref{oa:the-local-index-formula-a-bounded-idempotent-deforms-to-the-orthogonal-projection-onto-the-same-n7}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}25}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{theorem}[{Finite iterated commutators and continuation for one unitary suffice for its odd local index formula}\unittag{0I1D}]\label{oa:the-local-index-formula-finite-iterated-commutators-and-continuation-for-one-unitary-suffice-for-27}
+Let \(D\) be selfadjoint, invertible, with compact resolvent, and let \(U\) be unitary with a bounded commutator \([D,U]\) on its preserved domain. Define the summability threshold
+
+\[
+p=\inf\{q>0:\operatorname{Tr}|D|^{-q}<\infty\}.
+\]
+
+Suppose \(p<\infty\). Choose \(q>p\) for which the trace is finite and
+
+\(q<\lfloor p\rfloor+1\), and choose an odd integer \(N>q\).
+
+The finitely many functions we use are
+
+\begin{equation*}
+Z_{k,n}(z)=\operatorname{Tr}\left(
+U^{-1}[D,U]^{(k_1)}[D,U^{-1}]^{(k_2)}
+\cdots[D,U]^{(k_n)}
+|D|^{-n-2|k|-2z}\right).
+\tag{11.1}
+\end{equation*}
+
+Use odd \(n\) and \(n+|k|\leq p\). Initially these functions are defined in a right half-plane. Here \(X^{(j)}=[D^2,\cdot]^j(X)\); their graph domains are part of the commutator assumptions, as in the second lesson.
+
+\textbf{Theorem 11.1 (finite regularity).} Suppose \(U,[D,U]\) belong to \(\operatorname{Dom}\delta^m\) for \(0\leq m\leq M\), where
+
+\begin{equation*}
+M=8(N+2),\qquad \delta=[|D|,\cdot].
+\tag{11.2}
+\end{equation*}
+
+Suppose the functions (11.1) have single-valued meromorphic continuation from their convergence region to a half-plane containing zero, with finite-order poles there. Then
+
+\begin{equation*}
+\begin{aligned}
+\operatorname{Index}(PUP)
+={}&-\sum_{\substack{n\geq1\ \mathrm{odd}\\n\leq p}}
+(-1)^{(n-1)/2}\left(\frac{n-1}{2}\right)!
+\mathcal R_n(U),\\
+\mathcal R_n(U)
+={}&\sum_{|k|\leq p-n}A_{n,k}
+\sum_{\ell=0}^{m}c_{m,\ell}\,
+\operatorname*{Res}_{z=0}z^\ell Z_{k,n}(z),\\
+m={}&|k|+(n-1)/2,\qquad c_{m,\ell}=[z^\ell]P_m(z).
+\end{aligned}
+\tag{11.3}
+\end{equation*}
+
+The constants \(A_{n,k}\) and the half-integer polynomial \(P_m\) are those in (5.1) and (5.7). The bound (11.2) is sufficient; it makes no claim to be minimal. No meromorphy of other algebra coefficients is assumed.
+\end{theorem}
+\begin{proof}
+Work in the algebra of Laurent polynomials in \(U\). The formulas for \(U^{-1}\),
+
+\[
+[D,U^{-1}]=-U^{-1}[D,U]U^{-1},\qquad
+\delta(U^{-1})=-U^{-1}\delta(U)U^{-1},
+\]
+
+and their differentiated product rules give the same finite regularity for every polynomial coefficient used. Only degrees at most \(N+3\) of the heat identities are needed.
+
+We first check that these identities require only the stated number of commutators. Put \(d=\lfloor p\rfloor+1\), so \(q<d\leq N\).
+
+In each odd degree \(n\leq p\), use Taylor depth \(d-n\) in (7.2). Its remainder is
+
+\(O(u^{(d-q)/2})\), with a positive exponent.
+
+The retained multi-indices satisfy \(n+|k|\leq d-1\), exactly \(n+|k|\leq p\).
+
+For \(n>p\), the degree is an integer at least \(d>q\); its heat Mellin integral is already holomorphic near zero.
+
+For this finite-regularity argument, perform the heat expansion with the remaining \textbf{total} Taylor-order budget \(R=d-n\). After a monomial prefix of total order \(K<R\), expand the next crossing only through order \(R-K-1\) and retain its exact Duhamel remainder of order \(R-K\). If a remainder occurs, leave the later coefficients and heat factors unexpanded. Thus each retained monomial has total order below \(R\), and each remainder has total coefficient order \(R\), with the later unexpanded differential factors still of order zero. This gives the same retained coefficients as (7.2), but avoids generating discarded products whose total order exceeds \(R\). The graph estimates below therefore need total positive order at most \(N\), not a separate depth \(N\) at every crossing.
+
+Here is a bound for the finite graph estimates in this construction. On the spectral core,
+
+\begin{equation*}
+\nabla^j(B)=\sum_{r=0}^j\binom jr2^{j-r}
+\delta^{j+r}(B)\Lambda^{j-r}.
+\tag{11.4}
+\end{equation*}
+
+This follows by raising the commuting operations
+
+\(\nabla=2\delta(\cdot)\Lambda+\delta^2\) to the \(j\)-th power. Thus a Taylor coefficient or remainder with \(j\leq d-n\leq N\) uses at most \(2N\) commutators before graph conjugation. Its total positive order is at most \(N\), by the total-order construction above. In the largest-interval estimate, the absolute prefix orders and the weights moved across each coefficient are bounded by \(2N+4\), allowing for an inserted \(D\), a differentiated heat factor, and interpolation between adjacent integers. Conjugating a coefficient through such a weight uses at most \(2N+5\) additional commutators by the finite version of (2.3) in the second lesson. The same bound applies to the phase calculation: it has at most \(N+2\) differential factors, each of order between \(-1\) and \(0\). Before a heat derivative there are at most two insertions of order at most \(1\); differentiating the heat in the character instead gives its original order-one insertion and an order-two factor \(\mathcal D_sV_s+V_s\mathcal D_s\). A logarithm costs an arbitrarily small positive order, which we choose below one and within the trace-class margin. These orders fit the same \(2N+4\) bound, also when \(N=1\). A first complex-power commutator remainder, expressed through \(\nabla=2\delta(\cdot)\Lambda+\delta^2\), uses at most two further \(\delta\)-commutators. A conservative combined count is therefore \(2N+(2N+5)+2=4N+7<8(N+2)\). Finite products use the Leibniz rule, rather than multiplying these counts by their number of factors. This proves that the heat expansions, spectral-cutoff limits, insertion identities and phase integral of Sections 6--9 are valid under (11.2), without an infinite regularity assumption.
+
+The heat Mellin evaluation in degree \(n\leq p\) now has the finite continuation, with a remainder \(\mathcal E_n\) holomorphic near zero,
+
+\begin{equation*}
+C_n(z)(c_n(U))
+=\kappa(-1)^{(n-1)/2}\left(\frac{n-1}{2}\right)!
+\sum_{n+|k|\leq p}
+A_{n,k}\Gamma(n/2+|k|+z)Z_{k,n}(z)
++\mathcal E_n(z).
+\tag{11.5}
+\end{equation*}
+
+The tail from heat length at least one is entire by the spectral gap. The positive remainder exponent just proved gives the other holomorphic term. Thus (11.5) uses exactly the continuations assumed in the theorem.
+
+There is a scalar way to compare its residue with the character which avoids continuation of any insertion cochain. Evaluate (8.12) on the finitely many components \(c_n(U)\), \(n\leq N\), in the original common convergence half-plane. The left side is zero. Indeed each insertion component is evaluated on
+
+\(bc_{m+1}+Bc_{m-1}=0\), including \(bc_1=0\) at the bottom. Therefore
+
+\begin{equation*}
+\sum_{\substack{n\leq N\\ n\ \mathrm{odd}}}C_n(z)(c_n(U))
+=\frac1z\,B\Theta_{N+1}(z)(c_N(U)).
+\tag{11.6}
+\end{equation*}
+
+The high insertion on the right is holomorphic near zero by the strict summability margin \(N>q\). Multiply by
+
+\(g_{\mathrm{odd}}(z)=\Gamma(1/2)/\Gamma(1/2+z)\)
+
+and take residues. Equations (11.5)--(11.6) show that the resulting scalar is exactly \(Q_N(D)(c_N(U))\). Lemma 9.1 identifies this character value with \(Q_N(F)(c_N(U))\): its cyclic coboundary pairs to zero, since its primitive is a \(B\)-image and \(bc_N=-Bc_{N-2}\). The proof of Theorem 10.2 makes this value, divided by \(\sqrt{2\pi i}\), minus the index. Expanding the gamma quotient by (5.7) gives (11.3).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}2239-\allowbreak{}2267; NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}2269-\allowbreak{}2309}
+\unituses{\ref{oa:the-local-index-formula-alternating-unitary-and-shifted-idempotent-tensors-give-normalized-chern-9}, \ref{oa:the-local-index-formula-differentiated-heat-taylor-expansion-has-a-uniform-order-controlled-rema-11}, \ref{oa:the-local-index-formula-cyclic-homotopy-differentiates-the-bounded-phase-heat-character-with-a-p-18}, \ref{oa:the-local-index-formula-the-odd-local-residue-cocycle-pairs-with-the-unitary-cycle-to-give-the-s-24}, \ref{oa:the-local-index-formula-only-multi-indices-with-n-plus-total-commutator-degree-at-most-p-can-con-n1}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}26}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{corollary}[{A nonzero odd index forces a pole in at least one of the finite unitary coefficient traces}\unittag{0I1E}]\label{oa:the-local-index-formula-a-nonzero-odd-index-forces-a-pole-in-at-least-one-of-the-finite-unitary-28}
+Under the hypotheses of Theorem 11.1, a nonzero index implies that at least one of the functions (11.1) has a nonremovable pole at zero.
+\end{corollary}
+\begin{proof}
+If each is holomorphic there, every residue in (11.3) vanishes. The index would then be zero. Conversely, a pole need not produce a nonzero index: its coefficient can be absent from the finite polynomial or cancel with another term.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}2407-\allowbreak{}2407}
+\unituses{\ref{oa:the-local-index-formula-finite-iterated-commutators-and-continuation-for-one-unitary-suffice-for-27}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only.\end{standing}
+\begin{lemma}[{Only multi-indices with n plus total commutator degree at most p can contribute positive-degree residues}\unittag{0I1F}]\label{oa:the-local-index-formula-only-multi-indices-with-n-plus-total-commutator-degree-at-most-p-can-con-n1}
+For a regular triple with summability bound \(p\), let \(n\geq1\), \(k=(k_1,\ldots,k_n)\in\mathbb N^n\), and write
+
+\begin{equation*}
+T_{n,k}=a^0\nabla^{k_1}(da^1)\cdots\nabla^{k_n}(da^n)
+|D|^{-n-2|k|},\qquad |k|=\sum_j k_j.
+\tag{3.1}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+By the preceding lesson, every factor \(\nabla^{k_j}(da^j)\) has order at most \(k_j\). Thus \(T_{n,k}\) has order at most
+
+\begin{equation*}
+|k|-n-2|k|=-n-|k|.
+\tag{3.2}
+\end{equation*}
+
+If \(n+|k|>p\), the function
+
+\(\operatorname{Tr}(T_{n,k}|D|^{-2z})\) is holomorphic on a neighborhood of zero: its order remains strictly below \(-p\) there. Every higher residue \(\tau_q(T_{n,k})\), \(q\geq0\), consequently vanishes. This proves the finite bound \(n+|k|\leq p\) on potentially contributing terms, independent of any cocycle assertion.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}159-\allowbreak{}183}
+\unituses{\ref{oa:triple-spectrum-7-two-sided-iterated-commutator-domains-characterize-smooth-regular-coefficie}, \ref{oa:triple-spectrum-13-pseudodifferential-coefficients-inherit-shifted-dimension-singularities-and}}\end{unitnotes}
+\begin{standing}Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{lemma}[{Mellin transforms of heat powers and logarithms select the constant heat term at residue zero}\unittag{0I1G}]\label{oa:the-local-index-formula-mellin-transforms-of-heat-powers-and-logarithms-select-the-constant-heat-n2}
+\begin{equation*}
+c(t)=\sum_{\alpha,\ell}c_{\alpha,\ell}
+t^\alpha(\log t)^\ell+O(t^\epsilon),
+\qquad \epsilon>0,
+\tag{4.5}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+with a finite sum. Exponents with positive real part may be absorbed into the remainder after reducing \(\epsilon\); exponents on the imaginary axis are retained. The Mellin integral of a summand is
+
+\begin{equation*}
+\int_0^1t^{z+\alpha-1}(\log t)^\ell\,dt
+=\frac{(-1)^\ell\ell!}{(z+\alpha)^{\ell+1}},
+\tag{4.6}
+\end{equation*}
+
+initially where \(\operatorname{Re}(z+\alpha)>0\), then meromorphically. The remainder contributes a function holomorphic for \(\operatorname{Re}z>-\epsilon\). Thus
+
+\(\operatorname*{Res}_{z=0}C(z)=c_{0,0}\).
+
+Terms with \(\alpha\neq0\) have no pole at zero. Terms with \(\alpha=0,\ell>0\) have a higher pole and no residue by themselves; multiplication by \(g\) can make them contribute.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}247-\allowbreak{}275}
+\unituses{\ref{oa:the-local-index-formula-mellin-finite-parts-preserve-the-cohomology-class-under-a-continued-tran-4}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only.\end{standing}
+\begin{lemma}[{Taylor coefficients of a regular multiplier pair with higher Laurent residues without an extra factorial}\unittag{0I1H}]\label{oa:the-local-index-formula-taylor-coefficients-of-a-regular-multiplier-pair-with-higher-laurent-res-n3}
+Here \(\Lambda=|D|\) in the invertible case. If \(h_T\) has pole order at most \(r\), its principal part is
+
+\(\sum_{q=0}^{r-1}\tau_q(T)z^{-q-1}\).
+\end{lemma}
+\begin{proof}
+For a holomorphic function \(f\), ordinary multiplication of Laurent and Taylor series gives
+
+\begin{equation*}
+\operatorname*{Res}_{z=0}f(z)h_T(z)
+=\sum_{q=0}^{r-1}\frac{f^{(q)}(0)}{q!}\tau_q(T).
+\tag{5.4}
+\end{equation*}
+
+This formula contains a Taylor factorial. Once \(f\) has been written as a polynomial \(\sum f_qz^q\), its Taylor coefficient is already \(f_q\), and no additional division by \(q!\) is made.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}331-\allowbreak{}347}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{construction}[{Odd Clifford supertrace converts the odd operator character to a graded heat calculation}\unittag{0I1I}]\label{oa:the-local-index-formula-odd-clifford-supertrace-converts-the-odd-operator-character-to-a-graded-n4}
+We next construct cochains from a regular spectral triple with trace-class heat operators. In the even case use the supertrace
+
+\(\operatorname{Str}(T)=\operatorname{Tr}(\gamma T)\).
+
+In the odd case adjoin a formal odd symbol \(\epsilon\), \(\epsilon^2=1\), put
+
+\(\mathcal D=D\epsilon\), and define
+
+\begin{equation*}
+\operatorname{Str}_\epsilon(T\epsilon)=\operatorname{Tr}(T),
+\qquad \operatorname{Str}_\epsilon(T)=0.
+\tag{6.6}
+\end{equation*}
+\end{construction}
+\begin{proof}
+The original operators have degree zero in this extension. This functional is a graded trace on trace-class products: if the product is odd exactly one of two homogeneous factors is odd, so ordinary trace cyclicity gives the required sign \(+1\); if the product is even both sides vanish. In the even case put \(\mathcal D=D\). In both cases \(\mathcal D^2=D^2\), and the algebra elements are even.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}669-\allowbreak{}687}
+\unitcredit{Arthur Jaffe, Andrzej Lesniewski and Konrad Osterwalder, \emph{Quantum K-theory I. The Chern character, Communications in Mathematical Physics 118, 1–14} (1988)}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only.\end{standing}
+\begin{lemma}[{Simplex heat brackets have a trace-norm bound uniform up to the simplex faces}\unittag{0I1J}]\label{oa:the-local-index-formula-simplex-heat-brackets-have-a-trace-norm-bound-uniform-up-to-the-simplex-n5}
+\begin{equation*}
+\langle A_0,\ldots,A_n\rangle_u
+=\int_{\Delta_n}\operatorname{Str}
+\bigl(A_0e^{-uv_0D^2}A_1e^{-uv_1D^2}
+\cdots A_ne^{-uv_nD^2}\bigr)\,dv,
+\tag{6.7}
+\end{equation*}
+\end{lemma}
+\begin{proof}
+where \(\Delta_n=\{v_j\geq0:\sum v_j=1\}\), with the measure in Lemma 5.1. The odd case uses \(\operatorname{Str}_\epsilon\).
+
+For bounded \(A_j\), the integral is well defined. Schatten Hölder gives
+
+\begin{equation*}
+\left|\langle A_0,\ldots,A_n\rangle_u\right|
+\leq\frac1{n!}\operatorname{Tr}(e^{-uD^2})
+\prod_{j=0}^n\|A_j\|.
+\tag{6.8}
+\end{equation*}
+
+Indeed \(\|e^{-uv_jD^2}\|_{1/v_j}=\operatorname{Tr}(e^{-uD^2})^{v_j}\) when \(v_j>0\); a zero \(v_j\) contributes the identity with norm one. The simplex has volume \(1/n!\). The trace estimate holds for both supertraces.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}691-\allowbreak{}721}
+\unitcredit{Arthur Jaffe, Andrzej Lesniewski and Konrad Osterwalder, \emph{Quantum K-theory I. The Chern character, Communications in Mathematical Physics 118, 1–14} (1988)}
+\unituses{\ref{oa:the-local-index-formula-cumulative-simplex-monomials-integrate-to-the-reciprocal-product-of-shif-5}, \texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}N14}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection. For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only. Use normalized finite periodic cochains with d=b+B, the Chern cycles of (6.4)–(6.5), and the odd Clifford graded trace of (6.6). Positive spectral compression uses kernel minus cokernel. For the separate finite-regularity theorem p is the infimum summability threshold and N is odd and strictly above the chosen summability exponent q.\end{standing}
+\begin{corollary}[{An odd finite-dimensional kernel may be shifted without changing the positive-degree residue character}\unittag{0I1K}]\label{oa:the-local-index-formula-an-odd-finite-dimensional-kernel-may-be-shifted-without-changing-the-pos-n6}
+The passage \(D\mapsto D|D|^{-s}\) and cyclic insertions are standard tools in the residue theorem; see {[}Higson 2006{]}. The calculation above keeps the odd rotation signs and the trace estimate at the bounded endpoint explicit.
+
+For an odd, noninvertible \(D\), put \(D'=D+P_0\), where \(P_0\) projects onto its kernel. This is an invertible selfadjoint smoothing perturbation. Its positive-degree residue terms equal those for \(D\): every changed commutator contains a smoothing factor, and the spectral powers differ only on \(P_0\). Such terms have entire traces and no positive-degree residue. Regularity is retained because \(aP_0\), \(P_0a\) and their iterated graph commutators are smoothing. Theorem 9.2 therefore applies to the original odd residue cocycle, with
+
+\(F=\operatorname{sign}D'\).
+
+The even case cannot use this perturbation while preserving the grading: its kernel may have unequal positive and negative dimensions. Its harmonic degree-zero term must be retained in the class comparison.
+\end{corollary}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}1689-\allowbreak{}1695}
+\unituses{\ref{oa:the-local-index-formula-harmonic-completion-changes-the-even-degree-zero-residue-by-the-finite-d-13}, \ref{oa:the-local-index-formula-the-invertible-residue-cocycle-represents-the-bounded-fredholm-phase-cha-19}}\end{unitnotes}
+\begin{standing}The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent D, and [D,a] extends boundedly. Initially D is invertible, F=sgn D and P=(1+F)/2 is its positive projection.\end{standing}
+\begin{lemma}[{A bounded idempotent deforms to the orthogonal projection onto the same range with controlled commutators}\unittag{0I1L}]\label{oa:the-local-index-formula-a-bounded-idempotent-deforms-to-the-orthogonal-projection-onto-the-same-n7}
+The range of a bounded idempotent is closed. Relative to its orthogonal range decomposition,
+
+\begin{equation*}
+e=\begin{pmatrix}1&X\\0&0\end{pmatrix},\qquad
+p=ee^*\bigl(1-(e-e^*)^2\bigr)^{-1}
+=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\tag{10.9}
+\end{equation*}
+
+The inverse exists because \(1-(e-e^*)^2\geq1\).
+
+Moreover \(ep=p,pe=e\). The path \(e_t=(1-t)e+tp\) is therefore an idempotent with the same range, and it commutes with the grading.
+\end{lemma}
+\begin{proof}
+Let \(p_{\mathrm{sum}}\) denote the summability bound used to choose \(N\), distinct from the projection \(p\) in (10.9). Choose \(q_0\) with \(p_{\mathrm{sum}}<q_0<N\). The commutators of \(F\) with \(e,e^*\) belong to the Schatten class \(\mathcal S^{q_0}\). Formula (10.9), the product rule, and
+
+\([F,R^{-1}]=-R^{-1}[F,R]R^{-1}\)
+
+give the same conclusion for \(p\), \(e_t\), and \(\dot e_t\). Every \(N\)-fold product of such commutators is trace class by Schatten Hölder. No continuation hypothesis on the larger algebra containing the inverse in (10.9) is needed.
+
+The compressed maps \(e_tF^+e_t\) act between the fixed ranges \(pH^+\) and \(pH^-\), are norm continuous, and have parametrix \(e_tF^-e_t\) modulo compact commutators. Their indices are constant. Their character values are also constant; the following trace calculation proves this without an appeal to a homotopy of Chern chains. Put
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}2111-\allowbreak{}2127}
+\unituses{\texttt{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}singular-\allowbreak{}values-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dixmier-\allowbreak{}trace\#\allowbreak{}26}}\end{unitnotes}
+\begin{standing}For heat and residue formulas the triple is regular and p-summable in the stated sense. Δ=D², ∇=[Δ,·], Λ=|D|, and the zeta trace uses Λ⁻²ᶻ. In the even case γ supplies the grading; when zero modes occur Λ=|D|+P₀. The meromorphic or isolated-\allowbreak{}singularity assumptions concern the indicated differential coefficients only.\end{standing}
+\begin{corollary}[{Replacing spectral exponent 2z by s rescales the higher local index residue by powers of two}\unittag{0I1M}]\label{oa:the-local-index-formula-replacing-spectral-exponent-2z-by-s-rescales-the-higher-local-index-resi-n8}
+If the coefficient function is instead written with exponent \(-n-2|k|-s\), denote it by \(\zeta_{k,n}(s)\). Then \(Z_{k,n}(z)=\zeta_{k,n}(2z)\), and
+
+\begin{equation*}
+\operatorname*{Res}_{z=0}z^\ell Z_{k,n}(z)
+=2^{-\ell-1}\operatorname*{Res}_{s=0}s^\ell\zeta_{k,n}(s).
+\tag{11.7}
+\end{equation*}
+
+Thus the coefficient of the latter residue in (11.3) includes \(2^{-\ell-1}\). This is the same spectral-variable factor already checked on the circle in Exercise 3.
+\end{corollary}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}the-\allowbreak{}local-\allowbreak{}index-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}2391-\allowbreak{}2403}
+\unituses{\ref{oa:the-local-index-formula-finite-iterated-commutators-and-continuation-for-one-unitary-suffice-for-27}}\end{unitnotes}
+
+\section{Adapted symbol calculus and geometric index formulas}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{proposition}[{The full coefficient dimension spectrum of a closed spin Dirac operator lies in the descending integer progression}\unittag{0I0L}]\label{oa:adapted-index-the-full-coefficient-dimension-spectrum-of-a-closed-spin-dirac-operator-lies-in-the-d}
+The Dirac triple is regular and weakly \(d\)-summable. The dimension spectrum for its order-zero coefficient algebra is simple and is contained in
+
+\begin{equation*}
+\{d-j:j=0,1,2,\ldots\}.
+\tag{14.1}
+\end{equation*}
+
+This assertion includes negative integers. The actual spectrum need not be contained in the finite set of positive integers at most \(d\).
+\end{proposition}
+\begin{proof}
+If \(d=0\), the manifold is a finite set: the Hilbert space is finite dimensional, all coefficient zeta functions are entire, and regularity and summability are immediate. In the following symbol and singular-value argument assume \(d>0\). Use the weight-one parametrix construction in Theorem 10.4 above. The Dirac principal symbol is invertible away from zero and has square \(|\xi|^2I\). Its order-one parametrix gives \(\|u\|_{H^1}\leq C(\|Du\|_2+\|u\|_2)\); smooth approximation gives the closure domain \(H^1\). An adjoint-domain vector satisfies \(Du\in L^2\) distributionally, hence belongs to \(H^1\) by that parametrix. Formal symmetry then proves selfadjointness. Finite chart Fourier truncations prove compactness of \(H^1\hookrightarrow L^2\), so the resolvent is compact. This is the proof of Corollary 10.5 with order one instead of order two.
+
+For the positive order-two operator \(D^2+P_{\ker D}=\Lambda^2\), use the parameter-inverse construction of Theorem 11.1 above with every weight one and degree two in place of four. Its leading inverse is \((|\xi|^2+t)^{-1}\); Taylor composition, asymptotic summation and the actual resolvent remainder are unchanged, with joint radius \((\langle\xi\rangle^2+t)^{1/2}\). The convergent Mellin integral first constructs powers with exponent in \((-1,0)\), and multiplication by integer powers supplies all exponents with the proved remainder estimates. It follows that \(\Lambda^z\) is classical of order \(z\) with scalar principal symbol \(|\xi|^z\). The finite-rank kernel correction is smoothing and does not change that symbol. Since \([D,f]\) is a smooth multiplication operator, it is bounded and preserves smooth sections.
+
+Commuting a classical order-zero operator with \(\Lambda\) leaves order zero: the order-one leading product terms cancel because the principal symbol of \(\Lambda\) is scalar. Iteration therefore puts \(f,[D,f]\) and every required \(\delta\)-commutator in the bounded order-zero class, with their graph-domain identities. This proves regularity. The compact-manifold singular-value estimate for an operator of order \(-1\), also obtained in the ordinary case of Theorem 5.3 in this lesson, gives
+
+\(\mu_j(\Lambda^{-1})=O((j+1)^{-1/d})\).
+
+For any coefficient \(b\), the product \(b\Lambda^{-z}\) is a holomorphic classical family of order \(-z\). In a localized symbol integral, the radial integral of its degree \(-z-j\) term has denominator \(z+j-d\). Its angular and spatial integral is holomorphic in \(z\). Truncate below trace-class order on a chosen compact \(z\)-set; the remainder trace is holomorphic there. Thus there are only simple possible poles at \(d-j\), as asserted. This is the ordinary version of the joint-family continuation proof in Proposition 9.3 of The local index formula of this lesson. There is no argument in that proof discarding the negative \(d-j\).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}1615-\allowbreak{}1625}
+\unitcredit{Raphaël Ponge, \emph{A new short proof of the local index formula and some of its applications} (2003)}
+\unituses{\ref{oa:adapted-index-compact-base-adapted-symbols-map-weighted-sobolev-spaces-by-their-order}, \ref{oa:adapted-index-critical-negative-adapted-order-gives-singular-values-bounded-by-one-over-the-index}, \ref{oa:adapted-index-an-actual-classical-spectral-power-family-gives-meromorphic-coefficient-zeta-function}, \ref{oa:adapted-index-spectral-powers-of-q-squared-plus-identity-form-a-holomorphic-adapted-classical-famil}, \ref{oa:adapted-index-adding-the-harmonic-projection-to-q-squared-gives-the-same-classical-complex-power-pr}}\end{unitnotes}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{example}[{A flat two-torus Dirac coefficient has a genuine negative pole with residue pi over sixteen}\unittag{0I0M}]\label{oa:adapted-index-a-flat-two-torus-dirac-coefficient-has-a-genuine-negative-pole-with-residue-pi-over-s}
+On
+
+\(M=(\mathbb R/2\pi\mathbb Z)^2\), use the periodic spin structure and
+
+\begin{equation*}
+D=-i\sigma_1\partial_{x_1}-i\sigma_2\partial_{x_2},
+\qquad \gamma=\sigma_3,
+\tag{14.2}
+\end{equation*}
+
+where the Pauli matrices are Hermitian, satisfy \(\sigma_j^2=1\), and anticommute in distinct directions. Each nonzero Fourier mode \(k\in\mathbb Z^2\) has \(|D|=|k|I_2\). Complete its two-dimensional kernel as above. Let \(U=e^{ix_1}\), and put
+
+\[
+b=U^{-1}\delta(U).
+\]
+
+This belongs already to the smaller coefficient algebra generated by functions and their \(\delta\)-commutators. On all sufficiently large Fourier modes it is the scalar multiplier
+
+\begin{equation*}
+b(k)=|k+(1,0)|-|k|.
+\tag{14.3}
+\end{equation*}
+\end{example}
+\begin{proof}
+The kernel completion changes only finitely many terms and hence contributes an entire function to \(\operatorname{Tr}(b\Lambda^{-z})\).
+
+Write \(r=|\xi|\) and \(c=\xi_1/r\). Expansion of
+
+\(r(1+2c/r+1/r^2)^{1/2}-r\) gives
+
+\begin{equation*}
+b(\xi)\sim
+c+\frac{1-c^2}{2r}
++\frac{c^3-c}{2r^2}
++\frac{-1+6c^2-5c^4}{8r^3}+\cdots.
+\tag{14.4}
+\end{equation*}
+
+Every differentiated remainder has the corresponding lower classical order: the square root is analytic in \(1/r\) uniformly on the circle for \(r\) sufficiently large, and differentiation preserves these symbol estimates.
+
+At \(z=-1\), the degree \(-3\) coefficient of \(b\), multiplied by \(|\xi|^{-z}\), has the critical degree \(-2\). The local radial-integral proof of Proposition 14.1 gives
+
+\begin{equation*}
+\begin{aligned}
+\operatorname*{Res}_{z=-1}\operatorname{Tr}(b\Lambda^{-z})
+&=2\int_0^{2\pi}
+\frac{-1+6\cos^2\theta-5\cos^4\theta}{8}\,d\theta\\
+&=\frac{\pi}{16}\ne0.
+\end{aligned}
+\tag{14.5}
+\end{equation*}
+
+The factor two is the spinor rank. The factor \((2\pi)^{-2}\) from quantization cancels the torus volume \((2\pi)^2\). The elementary angular integrals are
+
+\(\int\cos^2\theta\,d\theta=\pi\) and
+
+\(\int\cos^4\theta\,d\theta=3\pi/4\).
+
+Thus \(-1\) is an actual simple pole in the Dirac dimension spectrum, not merely an allowed symbol degree.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}1639-\allowbreak{}1665; NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}1693-\allowbreak{}1709}
+\unitcredit{Raphaël Ponge, \emph{A new short proof of the local index formula and some of its applications} (2003)}
+\unituses{\ref{oa:adapted-index-an-actual-classical-spectral-power-family-gives-meromorphic-coefficient-zeta-function}, \ref{oa:adapted-index-the-full-coefficient-dimension-spectrum-of-a-closed-spin-dirac-operator-lies-in-the-d}}\end{unitnotes}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{lemma}[{A causal parabolic symbol inverse computes the full differentiated on-diagonal heat expansion}\unittag{0I0N}]\label{oa:adapted-index-a-causal-parabolic-symbol-inverse-computes-the-full-differentiated-on-diagonal-heat-e}
+Let \(L\) be a nonnegative selfadjoint Laplace-type operator on a finite bundle over a closed \(d\)-manifold. Its principal symbol is \(|\xi|_g^2I\).
+
+In a coordinate trivialization, write its differential symbol as
+
+\(p=p_2+p_1+p_0\), and use \(D_x=(1/i)\partial_x\).
+
+Define symbols of parabolic degrees \(-2-j\) recursively by
+
+\begin{equation*}
+\begin{aligned}
+q_{-2}&=(p_2+i\tau)^{-1},\\
+q_{-2-j}
+&=-(p_2+i\tau)^{-1}
+\sum_{\substack{l+|\alpha|+r=j\\0\leq l\leq2,\ 0\leq r<j}}
+\frac1{\alpha!}
+(\partial_\xi^\alpha p_{2-l})
+(D_x^\alpha q_{-2-r}).
+\end{aligned}
+\tag{14.8}
+\end{equation*}
+
+The dilation is \((\xi,\tau)\mapsto(\lambda\xi,\lambda^2\tau)\).
+
+Each term has a unique distributional extension whose inverse Fourier transform vanishes at negative time. The diagonal heat kernel has, with every spatial derivative, the expansion
+
+\begin{equation*}
+K_L(x,x,t)\sim
+\sum_{j\geq0}\check q_{-2-j}(x,0,t),
+\qquad t\downarrow0.
+\tag{14.9}
+\end{equation*}
+
+Here \(\check q\) includes the \((2\pi)^{-d-1}\) Fourier normalization.
+
+Terms of odd parabolic degree vanish on the spatial diagonal. Multiplying the formal heat inverse on the left by any differential operator gives the analogous differentiated expansion.
+\end{lemma}
+\begin{proof}
+The recursion follows by setting
+
+\((p+i\tau)\#q=1\) degree by degree. Because \(p\) is a differential symbol, its left composition formula has only the terms \(|\alpha|\leq2\); thus it is exact before truncation. The omitted leading term at degree \(j\) is
+
+\((p_2+i\tau)q_{-2-j}\), giving (14.8).
+
+Differentiating its denominator shows that each summand is a polynomial in \(\xi\), with smooth matrix coefficients, divided by an integer power of \(p_2+i\tau\).
+
+These rational expressions have a concrete causal inverse. For integer \(a\geq1\),
+
+\begin{equation*}
+(p_2+i\tau)^{-a}
+=\frac1{(a-1)!}\int_0^\infty
+s^{a-1}e^{-sp_2}e^{-is\tau}\,ds.
+\tag{14.10}
+\end{equation*}
+
+Fourier inversion in \(\tau\) therefore gives
+
+\(1_{\{t>0\}}t^{a-1}e^{-tp_2}/(a-1)!\).
+
+Polynomial factors in \(\xi\) become derivatives of a positive-definite Gaussian in the spatial difference. This defines tempered distributions even when the rational function is not locally integrable at \((0,0)\).
+
+Two extensions could differ only by a distribution supported at that frequency point. Its inverse Fourier transform is a polynomial in space and time, and a polynomial vanishing for \(t<0\) is zero. This proves uniqueness.
+
+A term of parabolic degree \(k\) obeys
+
+\begin{equation*}
+\check q_k(x,0,t)
+=t^{-(d+k+2)/2}\check q_k(x,0,1).
+\tag{14.11}
+\end{equation*}
+
+The same Gaussian formulas give, on compact coordinate subsets, derivative bounds by a power of \(t\) times
+
+\(\exp(-c|x-y|^2/t)\); each spatial difference derivative costs at most \(t^{-1/2}\). Parameter derivatives in \(x\) give polynomial Gaussian factors with the same type of bound.
+
+The recursion also gives
+
+\(q_k(x,-\xi,\tau)=(-1)^kq_k(x,\xi,\tau)\).
+
+Thus an odd \(k\) has zero inverse Fourier value at spatial difference zero, for \(t>0\).
+
+For clarity, the remainder in (14.9) concerns the actual heat kernel.
+
+Truncate at \(j=J\), use coordinate cutoffs equal to one near the diagonal, and sum over a finite bundle cover. The resulting causal kernel \(Q_J(t)\) has initial value the identity: the \(j=0\) Gaussian has this limit, while every higher term has zero initial value as a distribution, by (14.10) and its degree.
+
+Its heat-equation defect
+
+\[
+R_J(t)=(\partial_t+L)Q_J(t)
+\]
+
+is a finite sum of inverse rational symbols of degrees at most \(-J-1\), together with cutoff terms off the diagonal.
+
+For any fixed integers \(a,b,K\), choosing \(J\) sufficiently large makes
+
+\begin{equation*}
+\|R_J(t)\|_{H^{-a}\to H^b}=O(t^K).
+\tag{14.12}
+\end{equation*}
+
+Indeed, Gaussian scaling bounds every prescribed kernel derivative; the finite cover and integration in the second variable give (14.12). Cutoff derivatives away from the diagonal are \(O(t^K)\) for every \(K\), by their Gaussian factor.
+
+The elliptic Sobolev estimates and domain construction in Sections 10--11 of this lesson, in the ordinary-weight case, identify the required Sobolev norms with powers of \(1+L\). Spectral calculus makes \(e^{-sL}\) uniformly bounded on each such space for \(0\leq s\leq1\).
+
+Duhamel's formula now gives
+
+\begin{equation*}
+e^{-tL}-Q_J(t)
+=-\int_0^t e^{-(t-s)L}R_J(s)\,ds.
+\tag{14.13}
+\end{equation*}
+
+It holds first on smooth sections by differentiation and the initial value, and then between the stated Sobolev spaces. The right side is \(O(t^{K+1})\) between those spaces. Taking \(a,b\) large and applying Sobolev embedding gives any desired number of kernel derivatives. Increasing \(J\) proves the full expansion.
+
+Left application of a differential operator costs finitely many of these derivatives, so the same proof covers the last assertion. No merely formal inverse or unspecified smoothing remainder is used.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}1787-\allowbreak{}1839}
+\unitcredit{Raphaël Ponge, \emph{A new short proof of the local index formula and some of its applications} (2003)}
+\unituses{\ref{oa:adapted-index-weighted-ellipticity-yields-a-two-sided-global-parametrix-and-sobolev-regularity-on-a}, \ref{oa:adapted-index-the-mixed-signature-operator-has-self-adjoint-domain-h-in-the-adapted-scale-and-compa}}\end{unitnotes}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{lemma}[{Clifford filtration gives the spin curvature oscillator and diagonal trace bounds for inserted differential operators}\unittag{0I0O}]\label{oa:adapted-index-clifford-filtration-gives-the-spin-curvature-oscillator-and-diagonal-trace-bounds-for}
+Use normal coordinates at a point and parallel orthonormal frames along radial geodesics. Assign degrees
+
+\begin{equation*}
+\deg\partial_{x_i}=1,\quad
+\deg c(e^i)=1,\quad
+\deg x_i=-1,\quad
+\deg\partial_t=2.
+\tag{14.14}
+\end{equation*}
+
+For the Dirac operator on \(S\otimes E\), the associated leading model of \(D_E^2\) is
+
+\begin{equation*}
+H_{\mathcal R}+F^E(0),\qquad
+H_{\mathcal R}
+=-\sum_i\left(\partial_i-\frac14\mathcal R_{ij}(0)x_j\right)^2.
+\tag{14.15}
+\end{equation*}
+
+Clifford multiplication in the leading model is exterior multiplication.
+
+The leading heat inverse has filtration degree \(-2\).
+
+For an inserted differential operator \(P\) of filtration degree at most \(G\), whose Clifford parity is \(d\bmod2\), its trace has the following bounds:
+
+\begin{equation*}
+\begin{cases}
+\operatorname{Tr}_*(Pe^{-tD_E^2})
+=t^{-G/2}L_P+O(t^{1-G/2}),&G\equiv d\pmod2,\\
+\operatorname{Tr}_*(Pe^{-tD_E^2})
+=O(t^{(1-G)/2}),&G\not\equiv d\pmod2.
+\end{cases}
+\tag{14.16}
+\end{equation*}
+
+In the first line \(L_P\) is obtained by applying the leading model of \(P\) to the model heat kernel, extracting exterior degree \(d\), and taking its Clifford trace. A vanishing leading model permits using the degree \(G-1\) bound instead.
+
+The even spinor trace and oscillator are the spin specialization of Measured foliation index, Lemmas 6.24--6.25: take a trivial spin-c determinant line and one closed leaf. Its curvature matrix is \(\Omega=-\mathcal R\), so its connection model with \(+\Omega x/4\) is precisely (14.15). Its chirality equals our \(\gamma\), and its normalized twisting form \(\operatorname{Tr}\exp(iF^E/(2\pi))\) equals ours. We use this local algebraic model. The argument below also treats odd spinors and proves the differentiated insertion and diagonal-parity estimates needed for the residues.
+\end{lemma}
+\begin{proof}
+For exterior forms, the leading part of \(c(\alpha)c(\beta)\) is
+
+\(\alpha\wedge\beta\); contractions reduce Clifford degree by two.
+
+When symbols are composed, a derivative in \(\xi\) lowers degree by one and its paired derivative in \(x\) raises it by one. Thus leading models compose as polynomial-coefficient differential operators with exterior coefficients; every Taylor or contraction error has strictly smaller filtration degree.
+
+Here is the curvature computation, including its factor of two.
+
+For a connection in radial gauge, \(x_iA_i(x)=0\), differentiation and the curvature identity give
+
+\begin{equation*}
+A_i(x)=\int_0^1 s\,x_jF_{ji}(sx)\,ds
+=-\frac12x_jF_{ij}(0)+O(|x|^2).
+\tag{14.17}
+\end{equation*}
+
+The spin curvature is
+
+\(\frac14\sum_{k,l}R_{ij\,kl}c(e^k)c(e^l)\).
+
+The curvature pair symmetry identifies
+
+\(\frac12\sum_{k,l}R_{ij\,kl}e^k\wedge e^l\)
+
+with \(\mathcal R_{ij}\) in (14.6).
+
+Hence the degree-one part of the spin covariant derivative is
+
+\(\partial_i-\mathcal R_{ij}x_j/4\).
+
+The bundle \(E\)'s connection terms have lower degree; its curvature contributes the constant two-form \(F^E(0)\) to the degree-two model.
+
+To verify the squared operator, expand \(D_E^2\) in an orthonormal frame. The symmetric part of \(c(e^i)c(e^j)\nabla_i\nabla_j\) is the connection Laplacian. The antisymmetric part is
+
+\(\frac12c(e^i)c(e^j)F^{S\otimes E}_{ij}\).
+
+Its spin term contracts the Riemann tensor: the four-form component vanishes by the first Bianchi identity, the two-form component vanishes by symmetry of the Ricci tensor, and the scalar component is \(\operatorname{scal}/4\).
+
+The other term is \(\frac12c(e^i)c(e^j)F^E_{ij}\).
+
+Consequently
+
+\begin{equation*}
+D_E^2
+=-g^{ij}(\nabla_i\nabla_j-\Gamma_{ij}^k\nabla_k)
++\frac{\operatorname{scal}}4+c(F^E).
+\tag{14.18}
+\end{equation*}
+
+Since \(g^{ij}=\delta^{ij}+O(|x|^2)\) and
+
+\(\Gamma_{ij}^k=O(|x|)\), all corrections to the connection Laplacian's Euclidean leading model have smaller degree. The scalar curvature also has degree zero. This gives (14.15).
+
+Apply (14.8) with this filtration. Its formal inverse has degree at most \(-2\): invert the scalar Euclidean heat symbol first, and expand in the remaining Taylor and exterior terms. Every factor respects this bound, and any product containing sufficiently many positive exterior degrees vanishes. Terms with a smaller degree cannot raise it under composition.
+
+Taking the degree-zero part of
+
+\((D_E^2+\partial_t)Q=1\) shows that the leading inverse is exactly
+
+\((H_{\mathcal R}+F^E(0)+\partial_t)^{-1}\).
+
+One may also obtain this identity from the finite exterior Neumann inverse; it supplies uniqueness of the leading inverse.
+
+We spell out why the filtration gives the trace estimates, including the improvement from parity.
+
+For a heat-inverse symbol term of ordinary parabolic degree \(k\), exterior degree \(h\), and Taylor monomial \(x^\alpha\), the filtration degree is \(k+h-|\alpha|\).
+
+At the center only \(\alpha=0\) survives.
+
+If the inverse with insertion \(P\) has degree at most \(G-2\), its exterior degree \(h\) coefficient there therefore has \(k\leq G-2-h\).
+
+By (14.11) this term contributes
+
+\(t^{-(d+k+2)/2}\).
+
+Only even \(k\) can contribute on the diagonal. If \(G-h\) is even, the largest possible \(k\) is \(G-2-h\), and the next surviving \(k\) is smaller by two. If \(G-h\) is odd, the largest possible even \(k\) is \(G-3-h\).
+
+The even supertrace vanishes on Clifford monomials of degree less than \(d\).
+
+For odd \(d\), the ordinary spin trace on the odd Clifford part also vanishes below degree \(d\). To see both statements, conjugate a proper monomial by a suitable Clifford generator; its relevant trace changes sign. On the volume monomial the values are
+
+\begin{equation*}
+\operatorname{Str}c(e^1)\cdots c(e^{2m})=(-2i)^m,
+\qquad
+\operatorname{Tr}c(e^1)\cdots c(e^{2m+1})=(-i)^{m+1}2^m.
+\tag{14.19}
+\end{equation*}
+
+These follow directly from the chosen grading or odd volume relation and the spinor rank \(2^m\).
+
+In odd dimension the formal computation can be made in the full Clifford algebra and then represented on spinors; its odd parity is what excludes the scalar trace component.
+
+Set \(h=d\) in the preceding degree bounds. They give precisely (14.16). Lemma 14.3 supplies the differentiated remainders and allows integration over the closed manifold.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}1939-\allowbreak{}1997}
+\unitcredit{Raphaël Ponge, \emph{A new short proof of the local index formula and some of its applications} (2003)}
+\unituses{\ref{oa:adapted-index-a-causal-parabolic-symbol-inverse-computes-the-full-differentiated-on-diagonal-heat-e}, \ref{oa:measured-index-separate-order-zero-factors-with-joint-frequency-weights-have-continuous-joint-symbol}, \ref{oa:measured-index-analytic-circle-product-multiplies-the-measured-index-by-minus-one}}\end{unitnotes}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{theorem}[{Only the uniterated Dirac commutators contribute to geometric residues}\unittag{0I0P}]\label{oa:adapted-index-only-the-uniterated-dirac-commutators-contribute-to-geometric-residues}
+Let \(D\) be the untwisted spin Dirac operator. For \(n\geq1\) of the same parity as \(d\), put
+
+\begin{equation*}
+\begin{aligned}
+P_{n,k}
+&=f_0\,\nabla^{k_1}([D,f_1])\cdots
+\nabla^{k_n}([D,f_n]),\\
+I_n^{\rm raw}
+&=\int_M f_0\,df_1\wedge\cdots\wedge df_n
+\wedge\widehat A_{\rm raw}(\mathcal R)_{d-n},
+\qquad \nabla(T)=[D^2,T].
+\end{aligned}
+\tag{14.21}
+\end{equation*}
+
+Components of negative degree are zero.
+
+Then every \(k\neq0\) has zero residue:
+
+\begin{equation*}
+\operatorname*{Res}_{z=0}
+\operatorname{Tr}_*(P_{n,k}\Lambda^{-n-2|k|-2z})=0.
+\tag{14.22}
+\end{equation*}
+
+For \(k=0\) the residue is
+
+\begin{equation*}
+\frac{I_n^{\rm raw}}{\Gamma(n/2)}
+\begin{cases}
+(2\pi i)^{-m},&d=2m,\\
+\sqrt\pi\,(2\pi i)^{-m-1},&d=2m+1.
+\end{cases}
+\tag{14.23}
+\end{equation*}
+
+In particular, the gamma denominator and the spectral variable in this formula are specified.
+\end{theorem}
+\begin{proof}
+The operator \([D,f]\) is \(c(df)\), of filtration degree one, with leading model the constant form \(df(0)\).
+
+An iterated commutator has degree at most \(1+2k\). For \(k\geq1\), its putative leading model is
+
+\[
+\operatorname{ad}_{H_{\mathcal R}}^{\,k}(df(0))=0.
+\]
+
+Indeed \(H_{\mathcal R}\) is an even exterior operator with constant curvature coefficients, and differentiation does not change the constant \(df(0)\).
+
+Thus if \(|k|>0\), \(P_{n,k}\) has degree at most \(n+2|k|-1\).
+
+Its parity is \(n\bmod2=d\bmod2\). The second line of (14.16), with \(G=n+2|k|-1\), gives
+
+\begin{equation*}
+\operatorname{Tr}_*(P_{n,k}e^{-tD^2})
+=O(t^{\,1-n/2-|k|}).
+\tag{14.24}
+\end{equation*}
+
+The full extra power of \(t\) uses both the lost filtration degree and the diagonal parity; losing only a half power would be an incomplete count.
+
+For \(k=0\), the leading model of \(P_{n,0}\) is multiplication by
+
+\(f_0(0)df_1(0)\wedge\cdots\wedge df_n(0)\).
+
+At \(x=0\), (14.20) is
+
+\((4\pi t)^{-d/2}\widehat A_{\rm raw}(t\mathcal R)\).
+
+Extraction of degree \(d\) after multiplication by the degree-\(n\) form supplies \(t^{(d-n)/2}\).
+
+Together with (14.19), this gives
+
+\begin{equation*}
+\operatorname{Tr}_*(P_{n,0}e^{-tD^2})
+=t^{-n/2}L_n+O(t^{1-n/2}),
+\tag{14.25}
+\end{equation*}
+
+where
+
+\[
+L_n=I_n^{\rm raw}
+\begin{cases}
+(-2i)^m(4\pi)^{-m}=(2\pi i)^{-m},&d=2m,\\
+(-i)^{m+1}2^m(4\pi)^{-m-1/2}
+=\sqrt\pi(2\pi i)^{-m-1},&d=2m+1.
+\end{cases}
+\]
+
+If \(n>d\), the leading model has zero degree-\(d\) part; the same formulas give zero.
+
+Every harmonic spinor is smooth by elliptic regularity. Replacing \(D^2\) by
+
+\(\Lambda^2=D^2+P_0\) changes the inserted heat trace by
+
+\((e^{-t}-1)\operatorname{Tr}_*(P_{n,k}P_0)=O(t)\).
+
+For large real \(z\), spectral calculus therefore gives
+
+\begin{equation*}
+\operatorname{Tr}_*(P_{n,k}\Lambda^{-n-2|k|-2z})
+=\frac1{\Gamma(z+n/2+|k|)}
+\int_0^\infty
+t^{z+n/2+|k|-1}
+\operatorname{Tr}_*(P_{n,k}e^{-t\Lambda^2})\,dt.
+\tag{14.26}
+\end{equation*}
+
+It can be justified in the initial trace half-plane by the smoothing bounds or by an eigenbasis, and then continued by splitting the integral at one.
+
+The large-time integral is entire near zero since \(\Lambda^2\geq cI>0\).
+
+For \(k\neq0\), (14.24) makes the small-time integral holomorphic for \(\operatorname{Re}z>-1\). For \(k=0\), (14.25) gives \(L_n/z\) plus a holomorphic remainder. The reciprocal gamma factor is regular at \(n/2>0\).
+
+This proves (14.22)--(14.23). The factor \(1/z\), with no additional two, is a consequence of using \(\Lambda^{-2z}\) in (14.26).
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}2173-\allowbreak{}2233}
+\unitcredit{Raphaël Ponge, \emph{A new short proof of the local index formula and some of its applications} (2003)}
+\unituses{\ref{oa:adapted-index-a-causal-parabolic-symbol-inverse-computes-the-full-differentiated-on-diagonal-heat-e}, \ref{oa:adapted-index-clifford-filtration-gives-the-spin-curvature-oscillator-and-diagonal-trace-bounds-for}}\end{unitnotes}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{theorem}[{The scalar spin Dirac residue cocycle is integration against the normalized A-hat components}\unittag{0I0Q}]\label{oa:adapted-index-the-scalar-spin-dirac-residue-cocycle-is-integration-against-the-normalized-a-hat-com}
+For the converted cocycle of Section 5 of The local index formula on scalar smooth functions, the even components are
+
+\begin{equation*}
+\Phi'_n(f_0,\ldots,f_n)
+=\frac1{n!(2\pi i)^{n/2}}
+\int_M f_0\,df_1\wedge\cdots\wedge df_n
+\wedge\widehat A(M)_{d-n},
+\quad n=0,2,\ldots,2m.
+\tag{14.27}
+\end{equation*}
+
+The odd components are
+
+\begin{equation*}
+\Phi'_n(f_0,\ldots,f_n)
+=\frac{\sqrt{2\pi i}}{n!(2\pi i)^{(n+1)/2}}
+\int_M f_0\,df_1\wedge\cdots\wedge df_n
+\wedge\widehat A(M)_{d-n},
+\tag{14.28}
+\end{equation*}
+
+Here \(n=1,3,\ldots,2m+1\). All higher components vanish.
+\end{theorem}
+\begin{proof}
+Theorem 14.5 leaves only \(k=0\), for which
+
+\(A_{n,0}=1/n!\).
+
+The coefficient zeta function has only a simple possible pole at zero; hence every higher Laurent residue is zero.
+
+The gamma value in the raw cocycle cancels the denominator \(\Gamma(n/2)\) of (14.23).
+
+The conversion factors have value one at zero, so they preserve this simple residue.
+
+The remaining prefactor is \(L_n/n!\) in the even case and
+
+\(\sqrt{2i}L_n/n!\) in the odd case.
+
+The raw form of degree \(d-n\) differs from its normalized form by
+
+\((2\pi i)^{(d-n)/2}\). This proves the stated positive-degree constants.
+
+For even degree zero, (14.16) and (14.20) give
+
+\[
+\operatorname{Tr}(\gamma f_0e^{-t\Lambda^2})
+=\int_M f_0\,\widehat A(M)_d+O(t).
+\]
+
+The Mellin transform now contains \(1/\Gamma(z)\).
+
+Its simple zero at zero cancels the \(1/z\) from this constant heat coefficient. Thus the completed degree-zero zeta function is holomorphic there and its value, hence its finite part, is that integral. This proves (14.27) also for \(n=0\), including the kernel completion.
+
+The degree convention gives the vanishing of the other components.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}2339-\allowbreak{}2375}
+\unitcredit{Raphaël Ponge, \emph{A new short proof of the local index formula and some of its applications} (2003)}
+\unituses{\ref{oa:adapted-index-the-full-coefficient-dimension-spectrum-of-a-closed-spin-dirac-operator-lies-in-the-d}, \ref{oa:adapted-index-clifford-filtration-gives-the-spin-curvature-oscillator-and-diagonal-trace-bounds-for}, \ref{oa:adapted-index-only-the-uniterated-dirac-commutators-contribute-to-geometric-residues}, \ref{oa:the-local-index-formula-odd-gamma-conversion-yields-rational-finite-coefficients-from-the-half-i-6}, \ref{oa:the-local-index-formula-even-gamma-conversion-gives-integral-rising-factorial-coefficients-and-a-7}, \ref{oa:the-local-index-formula-harmonic-completion-changes-the-even-degree-zero-residue-by-the-finite-d-13}}\end{unitnotes}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{theorem}[{Spin Dirac pairings give the even twisted A-hat integral and the signed odd unitary form integral}\unittag{0I0R}]\label{oa:adapted-index-spin-dirac-pairings-give-the-even-twisted-a-hat-integral-and-the-signed-odd-unitary-f}
+For a smooth Hermitian bundle \(E\) on a closed even-dimensional spin manifold, the Dirac operator coupled to any unitary connection satisfies
+
+\begin{equation*}
+\operatorname{Index}D_E^+
+=\int_M\widehat A(M)\wedge\operatorname{Ch}(E).
+\tag{14.29}
+\end{equation*}
+
+For a smooth unitary matrix function \(U\) on a closed odd-dimensional spin manifold, with the positive spectral projection \(P\), put \(A=U^{-1}dU\). Then
+
+\begin{equation*}
+\operatorname{Index}(PUP)
+=-\sum_{j=0}^{m}
+\frac{j!}{(2j+1)!(2\pi i)^{j+1}}
+\int_M\widehat A(M)_{d-2j-1}
+\wedge\operatorname{Tr}(A^{2j+1}).
+\tag{14.30}
+\end{equation*}
+
+Products in this formula are exterior products with matrix multiplication.
+\end{theorem}
+\begin{proof}
+First take a smooth orthogonal projection \(e\) in a trivial finite bundle. Its image has the Grassmann connection \(e\,d\), with curvature
+
+\(F^E=e(de)^2\) on the image bundle. Compression of the untwisted Dirac operator is exactly the Dirac operator for this connection, since
+
+\(e\,c\circ\nabla(e\psi)=c\circ(e\nabla)(e\psi)\).
+
+Theorem 10.4 of The local index formula and (14.27) evaluate its index as the integral of
+
+\begin{equation*}
+\widehat A(M)\wedge
+\sum_{j\geq0}\frac{(-1)^j}{j!(2\pi i)^j}
+\operatorname{Tr}\bigl(e(de)^{2j}\bigr).
+\tag{14.31}
+\end{equation*}
+
+For \(j\geq1\), the half shift in the even Chern cycle does not change this expression:
+
+\(\operatorname{Tr}((de)^{2j})=0\).
+
+Moving the first degree-one factor through the other \(2j-1\) factors in the matrix trace multiplies it by \(-1\); thus this trace equals its own negative.
+
+Differentiating \(e^2=e\) shows that \(de\) is off diagonal relative to the image and its complement, so \((de)^2\) commutes with \(e\). Consequently
+
+\(\operatorname{Tr}(e(de)^{2j})=\operatorname{Tr}_E((F^E)^j)\).
+
+The \(j=0\) term is the rank, and (14.31) is precisely the Chern form in (14.29).
+
+Every smooth Hermitian bundle over a compact manifold occurs as such an image. One construction uses a finite trivializing cover, local orthonormal frames, and smooth functions \(\rho_\alpha\) subordinate to it with
+
+\(\sum\rho_\alpha^2=1\).
+
+The map sending a vector to all its local coordinates multiplied by
+
+\(\rho_\alpha\) embeds each fiber isometrically into one fixed finite-dimensional space. Its smooth orthogonal image projection is \(e\).
+
+An arbitrary unitary connection differs from the induced connection by a smooth endomorphism-valued one-form. The two coupled Dirac operators therefore differ by a bounded zero-order operator. Their common Sobolev domain has compact inclusion in \(L^2\); the difference is compact as a map from that domain to \(L^2\). Fredholm stability preserves the index.
+
+The corresponding Chern forms have the same integrals in (14.29).
+
+For a connection path with derivative \(a\), differentiating curvature gives
+
+\(\dot F=\nabla a\); cyclic trace and the Bianchi identity \(\nabla F=0\) give
+
+\begin{equation*}
+\frac d{dt}\operatorname{Tr}e^{-F_t/(2\pi i)}
+=-\frac1{2\pi i}\,
+d\,\operatorname{Tr}\left(a\,e^{-F_t/(2\pi i)}\right).
+\tag{14.32}
+\end{equation*}
+
+The tangent-curvature form \(\widehat A(M)\) is closed for the same reason: it is a power series in traces of even curvature powers.
+
+Stokes' theorem on the closed manifold makes the integrated derivative zero.
+
+This proves (14.29) for every stated connection.
+
+It also explains the use of closed forms, rather than merely asserting connection independence.
+
+For the odd formula, insert (14.28) into the pairing (10.3) in The local index formula. In matrix exterior notation,
+
+\begin{equation*}
+U^{-1}dU\,dU^{-1}dU\cdots dU^{-1}dU
+=(-1)^j A^{2j+1}.
+\tag{14.33}
+\end{equation*}
+
+This follows from \(dU^{-1}=-U^{-1}(dU)U^{-1}\), one factor at a time.
+
+The sign \((-1)^j\) cancels that of the odd Chern-cycle coefficient
+
+\((-1)^jj!\). The factor \(\sqrt{2\pi i}\) cancels the pairing normalization. The leading minus in Theorem 10.2 of The local index formula remains, giving (14.30).
+
+For \(d=1\), the formula is
+
+\(-\frac1{2\pi i}\int U^{-1}dU\), exactly the compression index in Section 2 of The local index formula.
+
+This checks the orientation on a concrete geometric operator.
+
+If \(D\) has a kernel, the proof uses \(D+P_0\), assigning that finite-dimensional space to the positive phase. Using instead the strictly positive projection changes the compression by adjoining a finite-dimensional square block and finite-rank off-diagonal blocks. The square block has index zero and the off-diagonal blocks do not change the index. Thus (14.30) also holds for the strictly positive projection.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}2413-\allowbreak{}2445}
+\unitcredit{Raphaël Ponge, \emph{A new short proof of the local index formula and some of its applications} (2003)}
+\unituses{\ref{oa:adapted-index-the-scalar-spin-dirac-residue-cocycle-is-integration-against-the-normalized-a-hat-com}, \ref{oa:the-local-index-formula-the-odd-local-residue-cocycle-pairs-with-the-unitary-cycle-to-give-the-s-24}, \ref{oa:the-local-index-formula-the-complete-even-residue-formula-computes-the-unbounded-index-on-the-co-26}}\end{unitnotes}
+\begin{standing}For the geometric index formulas take the ordinary spin Dirac operator on a closed oriented Riemannian manifold, using the given Clifford, chirality and curvature normalizations. Complete its modulus by the projection onto the kernel.\end{standing}
+\begin{corollary}[{The odd one-dimensional compression index is minus the determinant winding number}\unittag{0I0S}]\label{oa:adapted-index-the-odd-one-dimensional-compression-index-is-minus-the-determinant-winding-number}
+For \(d=1\), the formula is
+
+\(-\frac1{2\pi i}\int U^{-1}dU\), exactly the compression index in Section 2 of The local index formula.
+\end{corollary}
+\begin{proof}
+This follows from \(dU^{-1}=-U^{-1}(dU)U^{-1}\), one factor at a time.
+
+The sign \((-1)^j\) cancels that of the odd Chern-cycle coefficient
+
+\((-1)^jj!\). The factor \(\sqrt{2\pi i}\) cancels the pairing normalization. The leading minus in Theorem 10.2 of The local index formula remains, giving (14.30).
+
+This checks the orientation on a concrete geometric operator.
+\end{proof}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}LOCAL-\allowbreak{}INDEX/\allowbreak{}src/\allowbreak{}hypoelliptic-\allowbreak{}calculus-\allowbreak{}and-\allowbreak{}the-\allowbreak{}transverse-\allowbreak{}geometry-\allowbreak{}of-\allowbreak{}diffeomorphisms.\allowbreak{}md:\allowbreak{}2535-\allowbreak{}2537}
+\unituses{\ref{oa:adapted-index-spin-dirac-pairings-give-the-even-twisted-a-hat-integral-and-the-signed-odd-unitary-f}}\end{unitnotes}
