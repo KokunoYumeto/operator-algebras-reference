@@ -234,3 +234,79 @@ Next hourly review2026-12-06T02:00:33.737742+00:00; checkpoint22 remains due2026
 2026-12-06T01:11:59.061556+00:00 — Reviews041–042 accepted28 originals: tailB–G24known keeps and one exact merge130→109, followed by43–45 three known keeps. Two further gaps are closed, including the explicit125support-closure step. Current2405/25485 originals(2339keep/38merge/28drop),2346known keeps allplaced,285closed/0open gaps,411works;OA106276/1451,3/84complete,0/59exposition-learned pairs. Five validator diagnostics are exclusively missing-original counts. The Banach–Alaoglu title is corrected without changing its statement/proof. Personal whole-reading and exact source-scope limits are recorded in each manifest. Checkpoint22 and the02:00:33UTC hourly deadline remain unchanged. Telegram listing contains001/002 only.
 
 2026-12-06T01:12:49.624020+00:00 — Checkpoint22 validated: originals2405/25485, 3/84 chapters complete, kept2346 all placed, origins{'known': 2346}, gaps closed285/open0. Correction001 complete through116; new-original decisions resumed. D024 authorizes immediate Drive delivery. All12–21 archives and notes verified on Drive; no lost authored work identified. Delivery of22 is recorded separately. Work continues.
+
+## 2026-12-06 16:01 UTC — continuation from checkpoint 22
+
+Restored the package and checkpoint once. The supplied validator reproduced 3/84 complete chapters, 2,405/25,485 decisions and 2,346/2,346 placements, 0/59 exposition/learned pairs, and five incomplete-chapter diagnostics. All four file sizes and SHA-256 digests agree with the project Drive manifest. The three purchased volumes were fetched once into the separate source directory. The telegram directory contained only 001 and 002. The correction ledger records 1,525 former ours and three former refines reclassified. The current pass applies those rules and the readable-proof instruction to all new rows. Checkpoint 23 is due 16:46:56 UTC, and the resumed hourly review is due 16:49:40 UTC.
+
+2026-12-06 16:22 UTC. Read incoming telegram 003 at the start of the new user message. It confirms the three purchased Takesaki volumes are the first comparison for every unit. The new chat addendum also requires checking every current-session decision retrospectively. The directly attached books archive matches the already retrieved archive and manifest (123,764,460 bytes, SHA-256 f4be17631272b6727e46085b5fd8fd84006443b9274c0517fb87fa95d23c4dda). Used the existing extraction. Each actual reader is now recording the comparison against their decisions and identifying credit changes.
+
+## 2026-12-06 16:46:56 UTC — Checkpoint 23
+
+2,712 of 25,485 originals decided (2,626 kept, 53 merged, 33 dropped). 3/84 present chapters complete. All 2,633 retained units placed once, including 7 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 307 additional original decisions since checkpoint 22. 297 gaps closed globally, 0 open. 446 registered works. 5 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T16:49:40Z.
+
+## 2026-12-06T16:49:40.201202+00:00 — scheduled hourly progress review
+
+3/84 present chapters complete, 2,722/25,485 originals decided, 2,643/2,643 retained rows placed, 0/59 integrated chapters with exposition and learned sections. No original chapter or exposition/learned pair completed during this look. The remaining source-by-source proof and attribution checks in OA.1.06 prevented completion. It moves to the end of the active queue. Main work advances to OA.1.07. Already active supporting readers preserve their checked work.
+
+## 6 December 2026 — withdrawn source attribution S37
+
+The purchased Takesaki I p. 384 explicitly assumes surjectivity in A.16. Earlier checkpoint reports, notes and review events that describe this assumption as omitted are superseded. Four affected OA.1.05 source comparisons and the literature registry have been corrected. S22 concerns two demonstrated defects in the proof: independent minima and a reversed cylinder bound. The selector statements remain valid on their stated domains.
+
+## 2026-12-06 17:32:21 UTC — Checkpoint 24
+
+3,036 of 25,485 originals decided (2,945 kept, 56 merged, 35 dropped). 3/84 present chapters complete. All 2,952 retained units placed once, including 7 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 324 additional original decisions since checkpoint 23. 305 gaps closed globally, 0 open. 494 registered works. 5 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T17:49:40+00:00.
+
+The full Fremlin counterexample appeared beneath an unnumbered subsection following S60 in checkpoint 24, so its outgoing S60 entry picked up the preceding Effros text. The numbered source ledger now contains the actual Fremlin result and the next outgoing comparison includes it. The original and its independently checked correction have been entered as separate linked statements.
+
+## 2026-12-06T17:49:45.831588+00:00 — scheduled hourly progress review
+
+3/84 present chapters complete, 3,171/25,485 originals decided, 3,086/3,086 retained rows placed, 0/59 integrated chapters with exposition and learned sections. No original chapter or exposition/learned pair completed during this look. The remaining source-by-source proof and attribution checks in OA.1.07 prevented completion. It moves to the end of the active queue. Main work advances to OA.1.03. Already active supporting readers preserve their checked work.
+
+## 2026-12-06 18:16:56 UTC — Checkpoint 25
+
+3,348 of 25,485 originals decided (3,254 kept, 57 merged, 37 dropped). 3/84 present chapters complete. All 3,262 retained units placed once, including 8 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 312 additional original decisions since checkpoint 24. 311 gaps closed globally, 0 open. 553 registered works. 5 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T18:49:40+00:00.
+
+## 2026-12-06T18:50:35.001433+00:00 — scheduled hourly progress review
+
+3/84 present chapters complete, 3,553/25,485 originals decided, 3,464/3,464 retained rows placed, 0/59 integrated chapters with exposition and learned sections. No original chapter or exposition/learned pair completed during this look. The remaining source-by-source proof and attribution checks in OA.1.03 prevented completion. It moves to the end of the active queue. Main work advances to OA.1.05. Already active supporting readers preserve their checked work.
+
+## 2026-12-06 19:01:56 UTC — Checkpoint 26
+
+3,616 of 25,485 originals decided (3,517 kept, 61 merged, 38 dropped). 3/84 present chapters complete. All 3,526 retained units placed once, including 9 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 268 additional original decisions since checkpoint 25. 314 gaps closed globally, 0 open. 608 registered works. 6 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T19:49:40+00:00.
+
+## Withdrawal of the earlier Effros formula note
+
+6 December 2026. The checkpoint 24 note incorrectly reported a missing minus sign in Effros (1965), §2 formula (3), p. 1155. Both the preceding inequality and the displayed lower endpoint contain −‖x+u‖−f(u). A fresh rendering of the publisher’s original page confirms the sign. The coordinating reader and the field reader inspected that rendering. For the zero subspace and a unit vector the printed endpoints are indeed −1 and 1. The earlier claim is withdrawn. [Publisher scan, pp. 1155–1157](https://msp.org/pjm/1965/15-4/pjm-v15-n4-p07-s.pdf). The literature register and the original comparison receipt were corrected.
+
+## Workspace recovery on 6 December 2026
+
+The workspace became unreachable at about 19:27 UTC. Periodic recovery attempts returned HTTP 502, including the checkpoint attempt at 19:46:56 UTC. Source readers continued comparisons while the workspace was offline. At 19:47:47 UTC the earlier review files were accessible again through manifest 322. Decisions prepared during the interruption were transcribed and the cumulative files were revalidated before packaging the delayed checkpoint. The next 45-minute interval runs from the actual freeze.
+
+## 2026-12-06T19:49:51.323517+00:00 — scheduled hourly progress review
+
+3/84 present chapters complete, 3,797/25,485 originals decided, 3,704/3,704 retained rows placed, 0/59 integrated chapters with exposition and learned sections. No original chapter or exposition/learned pair completed during this look. The remaining source-by-source proof and attribution checks in OA.1.05 prevented completion. It moves to the end of the active queue. Main work advances to OA.1.06. Already active supporting readers preserve their checked work.
+
+## 2026-12-06 19:49:55 UTC — Checkpoint 27
+
+3,797 of 25,485 originals decided (3,694 kept, 64 merged, 39 dropped). 3/84 present chapters complete. All 3,704 retained units placed once, including 10 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 181 additional original decisions since checkpoint 26. 315 gaps closed globally, 0 open. 646 registered works. 6 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T20:49:40+00:00.
+
+## 2026-12-06 20:34:55 UTC — Checkpoint 28
+
+4,042 of 25,485 originals decided (3,933 kept, 70 merged, 39 dropped). 3/84 present chapters complete. All 3,945 retained units placed once, including 12 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 245 additional original decisions since checkpoint 27. 333 gaps closed globally, 0 open. 696 registered works. 6 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T20:49:40+00:00.
+
+## 2026-12-06T20:49:40.209645+00:00 — scheduled hourly progress review
+
+3/84 present chapters complete, 4,114/25,485 originals decided, 4,014/4,014 retained rows placed, 0/59 integrated chapters with exposition and learned sections. No original chapter or exposition/learned pair completed during this look. The remaining source-by-source proof and attribution checks in OA.1.06 prevented completion. It moves to the end of the active queue. Main work advances to OA.1.07. Already active supporting readers preserve their checked work.
+
+## 2026-12-06 21:19:55 UTC — Checkpoint 29
+
+4,218 of 25,485 originals decided (4,103 kept, 76 merged, 39 dropped). 3/84 present chapters complete. All 4,115 retained units placed once, including 12 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 176 additional original decisions since checkpoint 28. 339 gaps closed globally, 0 open. 764 registered works. 6 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T21:49:40+00:00.
+
+## 2026-12-06T21:49:40.202450+00:00 — scheduled hourly progress review
+
+3/84 present chapters complete, 4,313/25,485 originals decided, 4,205/4,205 retained rows placed, 0/59 integrated chapters with exposition and learned sections. No original chapter or exposition/learned pair completed during this look. The remaining source-by-source proof and attribution checks in OA.1.07 prevented completion. It moves to the end of the active queue. Main work advances to OA.1.03. Already active supporting readers preserve their checked work.
+
+## 2026-12-06 22:04:55 UTC — Checkpoint 30
+
+4,383 of 25,485 originals decided (4,258 kept, 84 merged, 41 dropped). 3/84 present chapters complete. All 4,272 retained units placed once, including 14 additional refinements. 0/59 integrated chapters have both exposition and learned sections. 165 additional original decisions since checkpoint 29. 339 gaps closed globally, 0 open. 823 registered works. 6 expected missing-original diagnostics. Messages through 003 incorporated. Next hourly look 2026-12-06T22:49:40+00:00.

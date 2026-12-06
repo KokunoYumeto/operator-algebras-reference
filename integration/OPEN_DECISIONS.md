@@ -120,3 +120,31 @@ No new original chapter or integrated exposition/learned pair became complete du
 ## D027 — An adelic section after Haar and quotient measure
 
 2026-12-06T00:43:16Z: The actual adelic originals OA10624–42 concern restricted products, lattice counting and approximation. C3.1 previously had no section for this material. Add C3.1.S6, Adelic groups and approximation, immediately after C3.1.S2 (Modular functions and quotient measures) and before C3.1.S3 (Convolution algebras). This keeps its Haar foundations earlier and its arithmetic examples together. Root24–29 are ordered24,25,26,27,29,28, with the full closed bound following its focused prerequisites. Middle30–42 follow in their logical order. The original range43–52 concerns amenability and53–59 convolution; those remain in their appropriate existing sections. No later unit is assigned to the new section merely because its original index follows an adelic unit. Section creation accompanies approved integration; protected candidate placements do not count as official retained rows.
+
+## D028 — Fourier duality in the group Hilbert algebra
+
+The characterization of translations by the group-like tensor equation starts with arbitrary operators on the Haar Hilbert space. Its domain conclusion already places them in the group von Neumann algebra. The intermediate results construct the Fourier module action using this Hilbert algebra. Place OA.1.06.138–145 and then 137 in C5.1.S2. Put the finite shear before the compact core that uses it. Eymard's normalization of evaluation at a translation is reconciled with the package's choice of inverse at his (3.16). A bound for a Fourier module map need not be presented as new when Eymard's theorem already gives its exact norm.
+
+## D029 — Resumption timing and delivery
+
+Use active wall time beginning with restoration at 16:01:56 UTC. The hours when the earlier environment was inactive contribute no work. The current direct prompt permits Drive writes only when they are known to avoid review. Use the durable ChatGPT destination for checkpoint ZIPs. Retrieve telegrams by their verified Drive folder. No attachment was missing. The externally timestamped prompt filename has the same 20,913 bytes and SHA-256 as the Drive manifest entry PROMPT.md.
+
+## D030. Takesaki comparisons after the direct attachment and telegram 003
+
+The newly attached archive matches the purchased archive already read. Maintain a dated comparison for each current-session original, including merges, drops and amended survivors. A second volume repeating a result may be recorded with its locator. Give an earlier work its exact credit when it states the same theorem. When a volume supplies the calculation on a coset, in one representation, or in a special measure convention, identify that scope and cite the additional source for the whole claim. The revised subgroup, smoothing and quotient arguments retain their original conclusions; see source corrections S40–S42.
+
+## 6 December 2026 — withdrawn source attribution S37
+
+The purchased Takesaki I p. 384 explicitly assumes surjectivity in A.16. Earlier checkpoint reports, notes and review events that describe this assumption as omitted are superseded. Four affected OA.1.05 source comparisons and the literature registry have been corrected. S22 concerns two demonstrated defects in the proof: independent minima and a reversed cylinder bound. The selector statements remain valid on their stated domains.
+
+## Five restored OA.1.03 results, 6 December 2026
+
+Rows 112, 160, 161, 171 and 172 were initially read as source summaries. Reviewing their conjunctions identified explicit mathematical claims, including four distinct form models, an operator-norm proof, a bounded spectral calculus, and two combined character theorems. Each has been retained and linked to its component proofs. D009 applies only when the unit’s own focused content or purely navigational purpose can be established. A genuine joint proposition with no equivalent survivor is retained.
+
+## Dated application of D009 to product and regularity lemmas
+
+An identical multiclause statement can accompany two distinct one-clause titles and their respective distinct proofs, plus a third title with the combined proof. The title, proof and logical dependencies together identify each one-clause assertion. Preserve the joint unit and its two separately recoverable results with links. The common paragraph and identical standing assumptions alone do not settle the decision. Reviewed OA.1.05 #185–187 and OA.1.07 #305–307 on 6 December.
+
+## Withdrawal of the earlier Effros formula note
+
+6 December 2026. The checkpoint 24 note incorrectly reported a missing minus sign in Effros (1965), §2 formula (3), p. 1155. Both the preceding inequality and the displayed lower endpoint contain −‖x+u‖−f(u). A fresh rendering of the publisher’s original page confirms the sign. The coordinating reader and the field reader inspected that rendering. For the zero subspace and a unit vector the printed endpoints are indeed −1 and 1. The earlier claim is withdrawn. [Publisher scan, pp. 1155–1157](https://msp.org/pjm/1965/15-4/pjm-v15-n4-p07-s.pdf). The literature register and the original comparison receipt were corrected.

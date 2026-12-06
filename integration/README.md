@@ -6,11 +6,11 @@ proof completed where it had a gap and shortened where a step is a published the
 at the place (work, theorem, page). The first source is Takesaki's *Theory of Operator Algebras* I, II and III. Where a row restates or corrects a unit of `../assembled/`, the row
 is the newer text.
 
-**State at checkpoint 22 (6 December 2026, 01:13 UTC):** 2,405 of the 25,485 units decided (2,339 kept, 38 merged into the same result elsewhere, 28 dropped as not results); 3 of the 84 chapters complete (OA.1.01, OA.1.02, OA.1.04); every kept unit is credited to the literature that states it (origin `known`); 285 gaps in the earlier proofs closed and none open. The pass continues; this folder is replaced by the newer state as checkpoints arrive.
+**State at checkpoint 30 (6 December 2026, 22:04 UTC):** 4,383 of the 25,485 units decided (4,258 kept, 84 merged into the same result elsewhere, 41 dropped as not results), with 14 refinement rows beside the units they refine; 3 of the 84 chapters complete; of the 4,272 kept rows, 4,254 are credited to the literature that states them (origin `known`), 9 refine a published statement and 9 were not found stated in the literature searched (origin `ours`); 339 gaps in the earlier proofs closed and none open; hypotheses removed from 6 units because a theorem proves them. The pass continues; this folder is replaced by the newer state as checkpoints arrive.
 
-**Who did what.** The pass is run by GPT-6 Astra (OpenAI), ChatGPT Pro mode (its numerical effort setting is not exposed), from a
+**Who did what.** The pass is run by GPT-6 Astra (OpenAI), ChatGPT Pro mode, from a
 prompt written by Claude Opus 5.5 (Anthropic) at effort max. The run checks its own rows (`tools/check_rows.py`, `CHECK_EVENTS.tsv`
-names each check with its type). Claude Opus 5.5 at effort max read the newest rows of this checkpoint before publishing it. No human
+names each check with its type). Claude Opus 5.5 at effort max read this checkpoint's note and a sample of its newest rows before publishing it. No human
 has checked any of it.
 
 **Files.**
@@ -19,5 +19,5 @@ has checked any of it.
 - `STRUCTURE.json`: the integrated outline (parts, chapters, sections, the units placed in them);
 - `LITERATURE.tsv`: the works cited; `CHECK_EVENTS.tsv`: every check, with who, when and of which type;
 - `LEDGER.md`, `PROGRESS_LEDGER.md`: counts and progress; `OPEN_DECISIONS.md`: the decisions the run took and why;
-- `INTEGRATE_OPERATOR_ALGEBRAS_report.md` and `INTEGRATE_OPERATOR_ALGEBRAS_checkpoint_22_out.md`: the run's report and its note for this checkpoint;
+- `INTEGRATE_OPERATOR_ALGEBRAS_report.md` and `INTEGRATE_OPERATOR_ALGEBRAS_checkpoint_30_out.md`: the run's report and its note for this checkpoint;
 - `tools/check_rows.py`: the checker, run from a folder that also holds the reference's units.

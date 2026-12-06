@@ -1,66 +1,384 @@
 INCOMPLETE
 
-# Operator-algebra integration — checkpoint22
+# Operator algebras integration
 
-Validated snapshot: 2026-12-06T01:12:49.624020+00:00.
+Validated 2026-12-06 22:04:55 UTC. 4,383 of 25,485 originals decided (4,258 kept, 84 merged, 41 dropped). 3/84 present chapters complete. All 4,272 retained units placed once, including 14 additional refinements. 0/59 integrated chapters have both exposition and learned sections.
 
-## Current validated counts
+## Mathematical findings
 
-# Ledger
+In the comparison with Takesaki I, IV.§7, scalar measurability on a separable primal space does not imply norm measurability of a dual-valued field. Binary digits in the dual of ℓ¹ give a field with mutually separated values. S83 and S86 give examples and the corrected scalar-pairing proof. The numbered source notes document the surrounding spectral, measure and operator checks. OA.1.03 original 450, provisionally classified as a refinement at checkpoint 25, now has known origin. Its local Lipschitz estimate for holomorphic functional calculus follows from Takesaki I, I.§§1–2 by the resolvent identity, uniform resolvent bounds on a compact contour and contour integration. The separate historical source correction remains in the ledger.
 
-- present chapters complete: 3 of 84
-- units decided: 2405 of 25485 (keep 2339, merge 38, drop 28)
-- additional refinement rows: 7 (excluded from original-unit denominator; included in kept placements and origins)
-- origin of kept units: known 2346, refines 0, ours 0
-- gaps closed 285, open 0; units with hypotheses removed 3
-- works in LITERATURE.tsv: 411
-- STRUCTURE.json: 59 chapters, 0 with exposition and what was learned; kept units placed 2346 of 2346
-- errors: 5
-- present chapters not started: OA.1.09, OA.2.01, OA.2.02, OA.2.03, OA.2.04, OA.2.05, OA.2.06, OA.2.07, OA.2.08, OA.3.01, OA.3.02, OA.3.03, OA.3.04, OA.3.05, OA.3.06, OA.3.07, OA.3.08, OA.4.01, OA.4.02, OA.4.03, OA.4.04, OA.4.05, OA.4.06, OA.4.07, OA.4.08, OA.4.09, OA.4.10, OA.4.11, OA.5.01, OA.5.02 ...
+The compact stabilizer test in OA.1.05 original 576 is false under its extracted measure-free assumptions. On the Euclidean plane, the compact family of all line reflections fixes every point somewhere in the family. Under a full-support Gaussian the open test set is empty. The corrected row proves openness and covariance for every compact parameter set, conullity when almost every stabilizer is trivial and the identity is excluded, and density under full support. Takesaki III, XIII.§1, Exercises 4 and 6 give the example and the measured spectral setting.
 
-## Continuation findings and decisions
+A continuously differentiable step supplies a counterexample to OA.1.05 original 613. On [0,1] set H(t)=3t²−2t³ and continue by zero on the left and one on the right. Its derivative is compactly supported and integrates to one. The corrected row states the tail difference H(+∞)−H(−∞), with zero exactly when the tails agree. The valid fundamental theorem, substitution and dominated parameter-differentiation statements are retained. Both downstream calculus arguments cite that corrected statement.
 
-Original decisions: **2,405/25,485**, comprising **2,339 keep, 38 merge and 28 drop**. **3/84** original chapters are complete: OA.1.01, OA.1.02 and newly completed **OA.1.04 (559/559)**. There are **7 additional refinement rows** and **2,346 retained rows**, all placed. The integrated outline has **59 chapters and zero completed exposition/learned pairs**. Main progression **OA.1.06** has **276/1451** original decisions. The task remains incomplete in Movement2.
+A fresh inspection of the publisher’s page withdrew S59. Effros’s lower endpoint in §2, formula (3), p. 1155, contains the correct negative norm. The published sign and the Borel extension theorem both stand. Borel’s 1895 concluding Note, Lebesgue’s 1902 thesis and Carathéodory’s 1914 Chapter I now supply historical references for the real interval and outer-measure constructions. In Carathéodory’s proof, positive-distance additivity is introduced at §12 for Borel measurability. The outer-measure splitting theorem earlier in that chapter does not require that axiom.
 
-Correction001 remains complete through review116: all1,525 inherited ours and3 inherited refines were individually rechecked. Current retained origins are **2,346 known, zero refines and zero ours**. There are **285 closed gaps and 0 open gaps**. All5 validator diagnostics are missing-original counts, with no other errors. The exact accepted changes and coordinating reviews since checkpoint21 follow below.
+For the graph of a real subspace of ℂ², the calculation verifies the conjugate flip and the reciprocal unitary phases for every positive graph parameter. Two plotted coordinate planes show the signs at parameter 2. The 2025 notes by Neeb and the November 2026 preprint by Correa da Silva, Lechner and Longo supply the graph models. The spectral-section review matched the individual assertions of OA.1.03 originals 17 and 32 to their ten listed component scopes. Two exact providers also required new decisions in OA.3.01.
 
-Telegram002 remains active and recorded underD021. Proofs retain complete reasoning, exact citations at omitted steps, a short idea for long arguments, and explanation of the subtle steps. D009 preserves distinct atomic results and complete composite statements; exact merges require equality of the actual hypotheses, statement and mathematical content. No title supplies a theorem absent from the body.
+The compact abelian nonsynthesis argument now includes an explicit check on the two-point group. Malliavin’s 1959 imaginary-part phase is zero there, so the proposed constant coefficient equals one. The supplied original uses the real part and gives coefficients cos v and i sin v at order two. This also fixes the bounded-exponent case in the construction of a closed nonsynthesis level set. See S65 and the entries on the three algebraic types of infinite dual groups.
 
-D024 authorizes and requires immediate GoogleDrive delivery. Checkpoints12–21 and all ten outgoing notes are already uploaded to My Drive, with remote SHA256/MD5/size verification. This checkpoint and its note are uploaded immediately after archive validation; delivery receipts are recorded separately. No new executor outage or authored-work loss was detected in this interval. The previous recovered interruption remains documented; surviving work was preserved.
+The project’s real coercive equation corrects the symmetry step in Rieffel and Van Daele’s Lemma 5.6. The two-by-two Hilbert–Schmidt example in S70 satisfies the historical hypotheses. The lower bounds for the compressed scalar operator and its real adjoint recover existence, uniqueness and the optimal estimate. The full Hilbert-algebra resolvent sends right-algebra vectors into the left algebra by Takesaki II, VI.§1, Lemma 1.17. This gives direct graph-norm approximations simultaneously for both half powers.
 
-Incoming messages: Complete one-page listing at01:11UTC contains001/002 only; no continuation token. The latest hourly review at01:00:33UTC recorded128 decisions since the previous review and the completion ofOA104. That completed chapter is movement under the prompt, so OA106 remains active. Deferred queue:OA107,OA103,OA105. Exact allocations and acceptance frontiers are inRUN_STATUS.json.
+In the two-volume appendix on strong resolvent convergence, the coordinate μ=(λ₀−x)⁻¹ requires x=λ₀−1/μ. S73 checks the misprinted sign on both pages. The regular spectral-measure construction keeps the arbitrary orthogonal sum and handles its scalar Radon measures by summable tails. The chapter’s unitary group and rotation examples give the orientation of each spectral variable explicitly.
 
-This archive includes every current approved row, the protected author/peer drafts and their audit records, and both authored figure sets (six files). Completed but unaccepted circle76–93 and advanced137–145 peer packages remain protected drafts; they are not included in decision counts. OA10545 and root-reserved36–40 remain pending. First continues94–105, middle46–59, and tail the undecided originals146–185. All reading credits stay with the actual reader.
+The measure comparison in S66 gives a jointly Borel, positive Radon–Nikodym representative on the real line whose exceptional points invalidate the substitution in Takesaki II, Exercise VII.3, p. 87. Choosing a strict version after an independent Haar-class construction recovers the pointwise ratio. Earlier Haar uses were checked for this dependency. S60 now carries the correct heading and text for the earlier packing counterexample. Checkpoint 24 included the mathematical correction in its source ledger, but its outgoing source list repeated the preceding item instead. The corrected positive-inner-radius hypothesis is recorded with the 26-ball test.
 
-The archive filter now recognizes unchanged canonical-input objects structurally, including differently named companion/provider/merge-target caches. Such caches remain in the workspace but are omitted from this ZIP; authored results and review manifests remain. The exclusion register records paths, hashes and IDs without reproducing original units. Earlier immutable checkpoints are not rewritten. No purchased book, source extraction, unchanged original-unit cache or earlier checkpoint archive is included in this checkpoint.
+The Fourier-ideal rows distinguish algebraic ideals from their norm closures. On the real line, compactly supported Fourier transforms give a dense proper ideal. A Gaussian is outside it at every scale. On a compact group the proof instead gives an explicit dense span of the allowed characters, with no countability assumption on the dual. In the sphere example, Schwartz’s normal derivative separates two closed ideals with the same hull. The cutoff proof controls every member of the minimal closed ideal. The source comparisons cite Godement (1947), Schwartz (1948) and Folland, first edition, §4.5. The closure repairs to Takesaki II, XI.§1, Lemma 1.3, p. 314, are recorded in S49.
 
-Next active-session checkpoint: **06 December 2026 02:57 Berlin time (01:57UTC)**. Next hourly review: **06 December 2026 03:00 Berlin time (02:00UTC)**. Work continues immediately after delivery.
+Five OA.1.03 units initially classified as summaries were restored after rereading their joint claims. The respective component results do not subsume the four worked form models, the Hilbert-space representation and calculus package, the Bernstein calculus prerequisites, or the two character theorems in their stated full scopes. The historical checks are preserved for each ID.
 
-## Findings and repairs since checkpoint21
+The direct-integral arguments identify the measurable field, the dimension strata and the corresponding Hilbert-space sums separately. A countable family of test sections must be total on each fibre. This permits a nonseparable integrated Hilbert space. For decomposable operators continuous functional calculus on the spectrum requires normality. A single nonnormal two-dimensional fibre already tests the missing condition. In the operator-theory material, the exact distance argument for maximal modular one-sided ideals uses a right unit modulo a left ideal. The commutative formulation in Takesaki I, Chapter I, §3, and the one-sided argument in Dales are credited at their separate scopes.
 
-Reviews032–042 add125 original decisions. OA.1.04 is now complete,559/559; it is the third complete present chapter. Review034 only supplied missing dates in author check histories from their already dated outcome strings, preserving the original strings and all mathematics. No inherited attribution correction remains outstanding.
+The local Haar argument distinguishes two measures that agree on compact test functions. For the outer-regular Borel Haar measure on ℝ×ℝ with discrete second coordinate, the transversal through zero has infinite measure and every compact subset of it has measure zero. This forces the distinction between global and local null sets in the representation of the full dual of L¹. Folland, first edition, §2.3, Proposition 2.22 and pp. 43–46, gives the test. Takesaki I, III.§1, Theorem 1.2, gives the multiplication-algebra result on a cyclic piece. Pasting it across open σ-compact cosets determines the commutant on the whole L² space.
 
-The new OA104 decisions preserve both complete proofs of the exponential assertion in218 and all domains, endpoint cases and hypotheses in the elementary-operator block. The new OA10551–54 decisions include the explicit Borel-null-envelope argument required for the measurable-version construction. The OA106 decisions include principal/associated bundles, compact free-group actions, adelic lattice counting with the exact constant and closed endpoint, strong approximation and CRT, locally compact groups, subgroup averaging and amenability. The complete arbitrary-cardinality arguments and the conditional Borel-selector hypothesis are retained. In136 the partition formula is explicitly conditional on a partition; the separate arbitrary-cutoff argument includes the required normalization.
+Takesaki I, I.§9, Exercise 4(b)–(d), p. 45, supplies the coefficient formula and covariance for integrated representations. Translating a shrinking probability kernel recovers the original unitary strongly. Takesaki II, VII.§3, Proposition 3.19(ii), (40), pp. 78–79, gives the integrated representation directly. This one estimate also gives equality of commutants and equality of the two closed orbit spans. The reference links these distinct conclusions. The earlier group examples trace to von Neumann (1929), §4(C–D), p. 80, and §5, p. 82. The exact subgroup, quotient and extension implications were compared with Takesaki III, XIII.§4, Example 4.4, p. 63.
 
-Eleven further gaps are recorded closed, with their exact statement IDs and corrections in the approved reviews and current rows. No open gap is concealed. The root independently checked the support-closure step in125 and recorded it as a closed gap. Review042 retains all mathematics of43–45 unchanged and only repairs the unrelated existing Banach–Alaoglu row's literal `=` title to its descriptive mathematical title. Exact source-scope records distinguish full printed proofs from exercise statements and hints, and actual page-image readings from extracted-text readings.
+Source comparisons with external publications are documented with tests in the source errata. Signed quotient averages can have smaller support than the projected support of their inputs (Bruhat, Chapter 7, §3.3, pp. 63–64). The right-hand smoothing assertion in Folland, second edition, Proposition 2.43, requires right Haar integrability of the kernel. Takesaki III uses the reflected kernel at XIII.§4 (3), p. 60. For the subgroup section in the same chapter, Example 4.4(iii), p. 63, the correct identity is φ(hs)=hφ(s). In XIII.§1, Exercise 5(b), p. 12, the separating open set contains the orbit fragment Kω. The preceding page explicitly assumes quasi-invariance. In Floater’s 2017 translation of Bernstein, p. 2, the good-event upper bound expands with a positive tail contribution; a constant function tests both the sign and the need for weak inequalities.
 
-### Source corrections with explicit tests
+The source note formerly numbered S37 was withdrawn on 6 December 2026. Takesaki I, Appendix A.16, p. 384, expressly assumes a surjective Borel map. Four current rows received corrected comparisons. The distinct prefix-choice and cylinder inequalities in A.16 are addressed under S22. See the current source ledger for the corrected proofs, counterexamples and source readers.
 
-**S38 — Takesaki, volumeII, chapterVI, section2, Lemma2.3, page23.** In the final conjugated pairing, the band-vector argument must be minus the conjugated parameter, `eta(-bar(omega))`, rather than the printed `eta(-i omega)`. With `eta(zeta)=H^(i zeta) eta`, conjugating the pairing yields the vector `H^(-i bar(omega)) eta`. The scalar test `H=e I`, `xi=eta=1`, `alpha=1`, `omega=-i/2` gives the required value `e^(1/2)`; the printed final expression gives `e^(i/2)`. The actual page image was checked by the named readers. The retained OA104123 independent proof is valid and remains unchanged.
+The section on Borel spaces now distinguishes a rectangle test that works in separable metrizable targets from the obstruction for a discrete space of cardinality greater than the continuum. See Folland, Real Analysis, §7.4, Exercise 29, and Takesaki I, Appendix A.9. The completion argument uses Kallenberg, Lemma 1.25, to produce a single Borel null envelope for the exceptional set. The placement preserves both the abstract measure statements and their operator-algebra applications.
 
-**S39 — Blackadar, Real Analysis,2026 text, XIII.10.1.8, page1540.** The metric comparison is `rho_k <= 2^k rho < 2^k epsilon <= epsilon_k`; the first inequality need not be strict. A two-point first factor at distance1, with all other factors singletons, has `rho_1=1=2 rho`. In the following rectangle estimate, restricting the first `m` coordinates leaves a tail beginning at `m+1`, not the printed `n+1`. The named readers checked the actual page and the two-point test. The retained117 independent proof is valid and remains unchanged.
+## Attribution, organization and remaining work
 
-No further source error beyondS39 was found in this interval. ExistingS26 was rechecked at its precise place without being counted as a new error. Source corrections are recorded in `analysis/session12_source_errata.md`; assertions from the original units are accounted for individually in the change table and coordinating-review register below.
+4,254 known, 9 refinements of published theorems and 9 claimed as ours among current retained rows. The 14 supplemental rows are linked to earlier refutations and are credited using the same origin rules. The ledger counts 339 closed proof gaps, 0 open proof gaps and 6 rows with hypotheses removed. 823 distinct works are registered. All 4,397 canonical decisions and supplemental rows have at least one named check event. The file contains 6,869 events including preserved earlier checks.
 
-### Archive contents and continuing work
+The integrated sections place the Haar conventions before convolution, and the modular normalization before the weighted right endpoint. The Fourier and group-representation sections preserve their different domains. For closed measures, normalizations, parameterizations and examples, a separately quantified consequence keeps a separate row. An identical occurrence points to a survivor that contains everything it contributes.
 
-A packaging audit found20 differently named companion/provider/merge-target JSON caches containing unchanged canonical input units. Earlier filters caught filenames containing `originals` but missed these names. Checkpoint22 now detects the canonical input-object structure and excludes such files, retaining only path/hash/ID provenance in its exclusion register. The workspace caches remain available to the readers, and authored decisions survive in their separate frozen files and official rows. Earlier immutable checkpoint archives have not been rewritten. No authored-work loss was detected.
+Messages 001–003 are incorporated. Correction 001 was completed on the inherited 1,525 ours and 3 refines. Per-reader comparison records cover 165 of 165 newly decided originals in this interval and identify who read each passage. Telegram 002 governs proof exposition. The addendum and 003 identify the purchased Takesaki I–III as the first sources. Their directly attached archive matches the one already consulted. Exact check events and any changed citations appear under the original IDs. See the per-reader comparison tables and the approved review manifests through 504.
 
-Telegram002 remains in force and its receipt is recorded in the ledger. D024 records the user's authorization and requirement to post every completed checkpoint and outgoing note to Google Drive immediately. The01:00UTC hourly review retainedOA106 because completingOA104 constitutes movement under the task's definition. Reviewed but unaccepted circle76–93 and advanced137–145 drafts are included for preservation and do not count as decisions. No request for an additional source or file is presently blocking an open mathematical item; full individual reading and review of the remaining originals continue.
+| Started chapter still incomplete | Decided | Originals | Remaining |
+|---|---:|---:|---:|
+| OA.1.03 | 1,031 | 1,114 | 83 |
+| OA.1.05 | 700 | 1,086 | 386 |
+| OA.1.06 | 634 | 1,451 | 817 |
+| OA.1.07 | 705 | 829 | 124 |
+| OA.1.08 | 26 | 660 | 634 |
+| OA.3.01 | 2 | 638 | 636 |
 
-## Work still required
+The completed original chapters are OA.1.01, OA.1.02, OA.1.04. 75 original chapters have no decision yet. The validator reports 6 missing-original diagnostics for started chapters. Work remains on 21,102 original units and on 59 exposition/learned pairs. Movement 2 precedes writing the integrated chapter openings and conclusions. This continuation has completed 0 present chapters in 6.050 active hours (0.00 present chapters per hour). Individual-unit checks are recorded separately from chapter completion.
 
-Finish all remaining original decisions in the recorded queue, preserving complete arguments and exact literature checks. Movement3 begins only after all84 present chapters are decided and supplies all59 exposition and learned sections. No completion condition has been waived.
+## Refuted originals and their corrected statements
+
+### OA.1.02 original 310 · Counterexample: the exact-norm-measurable Schur-kernel class is not linear
+
+Original ID `cp-positive-quantization-nonseparable-kernel`.
+
+Work on X=Y=(0,1) with complete Lebesgue measure, H₁=ℂ and H₂=ℓ²(Y). Choose a non-Lebesgue-measurable A⊂(0,1/2). Its complement in Y has continuum cardinality because it contains(1/2,1). By choice partition that complement into two-element sets; let φ:Y→Y fix each point of A and interchange the two elements of each complementary pair. Thus φ is a bijection and fixes exactly A; no measurability of φ is asserted. Set K(x,y)1=e_y and L(x,y)1=e_{φ(y)}. Every fixed h∈ℓ²(Y) has countable support, by the finite-threshold argument. Therefore y↦〈e_y,h〉 and y↦〈e_{φ(y)},h〉 vanish outside countable sets, the second because φ is a bijection. Both kernels are weakly operator measurable; both exact norms are identically1, so both marginal bounds are1. But ||(K+L)(x,y)||=2 for y∈A and √2 for y∉A, since different coordinate vectors are orthogonal. This norm is not measurable as a function of y. It is not product measurable either: a product-measurable function has measurable sections; for the completed product this holds for almost every x, whereas every section here is the same nonmeasurable function. Thus the asserted class is not closed under addition. This pinpoints the false vector-space/quotient assertion, rather than rejecting the separately valid zero-operator example. The measurable majorant2 still controls K+L, which motivates the linked repair.
+
+Let (X,μ),(Y,ν) be σ-finite measure spaces and H₁,H₂ arbitrary complex Hilbert spaces. Let 𝒦_maj consist of weakly operator-measurable kernels K:X×Y→B(H₁,H₂) for which there exists a nonnegative product-measurable majorant m=m_K with m(x,y)≥||K(x,y)|| and finite essential row bound A_m and column bound B_m. The majorant may depend on K; no single majorant or uniform pair of constants is fixed for the class. Then 𝒦_maj is a vector space. Each K defines a unique canonical bounded map T_K:L²(Y;H₁)→L²(X;H₂) through its absolutely integrable scalar pairings, with ||T_K||≤√(A_mB_m) for every admissible majorant. The null space 𝒩={K:b_K(f,g)=0 for all Bochner L² f,g} is the kernel of this linear map, and [K]↦T_K injects 𝒦_maj/𝒩 linearly into bounded operators. The formula ||[K]||=||T_K|| is a norm on that quotient. Every exact-norm-measurable Schur kernel belongs to this class with m=||K|| and retains its original marginal bound. No completeness or surjectivity is asserted. On X=Y=(0,1), K(x,y)z=ze_y into ℓ²((0,1)) is a nonzero norm-one kernel in 𝒩, with both original marginals1, and its input1 has no Bochner integral.
+
+### OA.1.03 original 293 · Counterexample: an antilinear involution can have the inherited graph topology
+
+Original ID `hilbert-approximation-graph-provider-52`.
+
+Conjugation on C is an everywhere-defined continuous antilinear involution, so it is closed and densely defined. Its graph norm is (|z|²+|conjugate(z)|²)¹ᐟ²=√2|z|. Multiplication of a norm by a positive constant leaves its topology unchanged. This satisfies every standing hypothesis and refutes the asserted universal strictness. The full provider `hilbert-approximation-graph-provider-2` specifies the inherited topology on D(S) but does not assume S unbounded, so that neighbouring assertion does not remove this counterexample.
+
+Let S be a closed densely defined antilinear involution on a complex Hilbert space H. On D(S), set ||ξ||_S=(||ξ||²+||Sξ||²)¹ᐟ². The identity (D(S),||·||_S)→(D(S),||·||) is continuous. Its inverse is continuous if and only if ||Sξ||≤C||ξ|| on D(S) for some finite C. In that case D(S)=H and S is bounded. Consequently the graph topology is strictly finer precisely when S is unbounded; for bounded S the two topologies agree.
+
+### OA.1.03 original 777 · Distinct Sobolev weights prevent an unrestricted conjugacy of the source and course H¹ scalar products
+
+Original ID `divergence-solvability-rescaling-2-identifies-the-two-fourier-conventions-and-compares-the-positive-and-n`.
+
+On ℝ take a function u whose source Fourier transform is the indicator of [1,2]. It belongs to H¹ for both norms by bounded frequency support. On the pair (u,u), the source scalar product is ∫₁²(1+θ²)dθ=1+7/3; the course scalar product is ∫₁²(1+4π²θ²)dθ=1+28π²/3. These real and unequal numbers cannot be conjugates. This witnesses the unqualified H¹ reading; a statement about merely changing the slot of a specified fixed product has no such defect.
+
+Write F₀ for phase −ix·ξ with inverse normalization (2π)⁻ⁿ and F₁ for phase −2πix·θ. Then F₁u(θ)=F₀u(2πθ) and dξ=(2π)ⁿdθ. For the source weight 1+|θ|² and the course weak-derivative norm, ‖u‖H¹,src≤‖u‖H¹,course≤2π‖u‖H¹,src. Their dual norms satisfy ‖f‖H⁻¹,course≤‖f‖H⁻¹,src≤2π‖f‖H⁻¹,course. Reversing the linear slot conjugates values of one fixed scalar product. Across these different H¹ weights the discrepancy is the explicit gradient pairing given below.
+
+### OA.1.03 original 992 · The Gaussian de Rham comparison is valid, but strict plurisubharmonicity alone does not give same-weight ∂̄ solvability
+
+Original ID `bott-reduction-the-gaussian-weighted-de-rham-form-of-the-bott-energy-identity`.
+
+On ℂ take φ=(3/2)log(1+|z|²); φ_z z̄=(3/2)(1+|z|²)⁻²>0. The constant coefficient f=1 of d z̄ has finite weighted squared norm proportional to ∫₀^∞r(1+r²)⁻³ᐟ²dr. Suppose u were a solution in this weighted space. Rotate u and project to the angular mode −1 by averaging e^(it)u(e^(it)z) over a full turn. The projection is contractive for the radial weight. The distributional chain rule gives ∂̄ of each rotated integrand equal to one, so the projected function is another solution. It has the form b(r)e^(−iθ), and ∂̄=e^(iθ)(∂r+i r⁻¹∂θ)/2 on the punctured plane yields (rb)′=2r. Thus b=r+C/r, with C=0 by local L² at zero. Its squared weighted norm has radial integral ∫₀^∞r³(1+r²)⁻³ᐟ²dr=∞. This contradiction refutes the unqualified clause. The valid Gaussian part follows by conjugation and [the oscillator commutator](#bott-reduction-the-exterior-oscillator-square-and-annihilation-relations). The precise complex data condition and proof are in [the corrected statement](#bott-reduction-the-gaussian-weighted-de-rham-form-of-the-bott-energy-identity-refined).
+
+Multiplication U by exp(|x|²/2) is unitary from ordinary L² forms to the Gaussian space with density exp(−|x|²). It sends the conjugated differential dₓ to d and δₓ to the Gaussian-weighted adjoint of d. The Hessian of |x|² contributes 2q on forms of degree q. On ℂⁿ let φ∈C² be strictly plurisubharmonic, λ(z)>0 the least eigenvalue of (φ_zⱼ z̄ₖ), and f a ∂̄-closed (0,1)-form in L²(e⁻φ). If ∫|f|²e⁻φ/λ is finite, there exists u with ∂̄u=f and ∫|u|²e⁻φ≤∫|f|²e⁻φ/λ.
+
+### OA.1.03 original 998 · A product-symbol obstruction is valid, but the claimed necessity for individual symbols fails
+
+Original ID `bott-reduction-product-metric-bounds-alone-do-not-survive-bott-truncation`.
+
+At a frequency with δ|ξ|>2, along a base ray with s=δ|x| the truncated symbol is κ(φ(s)/δ). Let r₀ be the first zero of φ and sδ its first crossing of 2δ, for 0<δ<1/2. Then sδ→r₀ by monotonicity and positivity before r₀. The endpoint values are one and zero. By the mean value theorem some radial derivative with respect to |x| has magnitude at least δ/(r₀−sδ). At this point ⟨x⟩≥1/δ, so the first weighted seminorm diverges. The original a has bounded product seminorms since its positive frequency derivatives are supported in a bounded annulus. In one dimension choose φ=1 up to r=1, zero from r=2, and on 1<r<2 use F/(F+H), F=exp(−1/(2−r)), H=exp(−1/(r−1)); extend radially. It is smooth, nonincreasing, admissible, and for all j≥0 and 0<t<1 one has |φ⁽ʲ⁾|≤Cⱼ,ₜ φ¹⁻ᵗ. This follows at the outer endpoint because all derivatives of F are F times polynomials in (2−r)⁻¹ and the denominator stays positive. Elsewhere φ is locally bounded below wherever needed. Put b=⟨x⟩⁻¹ᐟ²κ(|ξ|). At a fixed ξ with κ′(|ξ|)≠0, its first frequency derivative decays only as ⟨x⟩⁻¹ᐟ². Nevertheless every bδ product seminorm is bounded. For Ψ=ψ(δξ)ξ one has |Ψ|≤C/δ and ⟨ξ⟩ᵏ|Ψ⁽ᵏ⁾|≤Cₖ(1+|Ψ|), by scaling on δ|ξ|≤2 and constancy on each exterior ray. Where δ|x|≤1 the x cutoff is constant, and positive derivatives of κ force |Ψ|≤2. For δ|x|≥2 the result is zero. In the intervening region weight each x derivative by ⟨x⟩ and each ξ derivative by ⟨ξ⟩. Each differentiated argument φ(δx)Ψ costs at most C φ¹⁻ᵗ(1+|Ψ|) there. In a nonconstant κ chain-rule term 1≤|φΨ|≤2, so this costs at most C(1+|Ψ|)ᵗ≤Cδ⁻ᵗ. Up to any total order L≥1 there are at most L factors. The prefactor and its own weighted derivatives cost only C⟨x⟩⁻¹ᐟ²≤Cδ¹ᐟ². Fix 0<t<1/(2L) to absorb every loss. Terms with undifferentiated κ are bounded directly, and δ=0 is the original product symbol. The surviving implication and its limits are recorded in [the corrected result](#bott-reduction-product-metric-bounds-alone-do-not-survive-bott-truncation-refined).
+
+Take smooth radial nonincreasing cutoffs φ,ψ equal to one for r≤1, with φ=0 and ψ=1/r for r≥2. For 0≤δ≤1 set Θδ(x,ξ)=φ(δx)ψ(δξ)ξ, aδ(x,ξ)=a(x,Θδ). Write R=√(1+|x|²+|ξ|²). The product class S(1,G) requires bounds Cαβ⟨x⟩⁻|β|⟨ξ⟩⁻|α| for ∂ₓ^β∂ξ^α. For any such cutoffs choose smooth κ equal to zero on (−∞,1] and one on [2,∞). Then a=κ(|ξ|) belongs to the product class while its family aδ is unbounded there. The mixed assumption of the preceding lemma suffices for uniformity. In dimension one, for the admissible flat cutoff specified below, the family for b=⟨x⟩⁻¹ᐟ²κ(|ξ|) is uniformly in S(1,G) although b fails that assumption.
+
+### OA.1.04 original 405 · Refutation of the claimed necessity of a separate uniform group bound
+
+Original ID `weak-strip-boundary-scope-navigation`.
+
+The [kernel-representability implication](#weak-strip-boundary-scope-navigation-refined) proves that the remaining hypotheses already imply \(\sup_t\|U_t\|<\infty\): an unbounded scalar orbit would give a continuous integrable kernel with a divergent nonnegative orbit integral, and two applications of uniform boundedness then give the operator bound. The automatic strip-bound theorem therefore still applies when the separately listed uniform-bound hypothesis is deleted. This disproves the claimed necessity under the literal remaining assumptions.
+
+Moreover, the purported witness \(U_t=e^t\) fails the kernel condition, as shown by \(k(t)=e^{-|t|/2}\) in [the explicit exponential-example refutation](#unbounded-group-unbounded-strip-example). The valid boundary-continuity assertions and the correct two-hypothesis scope of that example are preserved in [the refined statement](#weak-strip-boundary-scope-navigation-refined).
+
+Let \(X\) be a complex Banach space, let \(F\subseteq X^*\) be a norm-closed norming linear subspace, and put \(\tau=\sigma(X,F)\). Here norming means
+\[
+\|x\|=\sup_{f\in F,\ \|f\|\le1}|f(x)|.
+\]
+Let \((U_t)_{t\in\mathbb R}\) be a group of bounded linear operators with \(U_0=I\). Assume that \(f\circ U_t\in F\), that every scalar orbit \(t\mapsto f(U_tx)\) is continuous, and that every continuous \(k\in L^1(\mathbb R)\) defines a represented integral \(U_kx\in X\), characterized by
+\[
+f(U_kx)=\int_{\mathbb R}k(t)f(U_tx)\,dt\qquad(f\in F).
+\]
+For real \(a\), write \(S(a)=\{z:\min(0,a)\le\operatorname{Im}z\le\max(0,a)\}\). A strip continuation of \(x\) is a map \(\Phi_x:S(a)\to X\) that is \(\tau\)-continuous, has holomorphic scalar tests \(f\circ\Phi_x\) in the interior, and satisfies \(\Phi_x(t)=U_tx\) on the real axis. Neither boundedness nor norm continuity is part of this definition.
+
+The represented-integral hypothesis implies \(M=\sup_t\|U_t\|<\infty\). Consequently every strip continuation is automatically bounded and norm holomorphic in the interior. If \(F=X^*\) and the real group is strongly continuous, then it is norm continuous on the closed strip as well. In this strong case, requiring a bounded norm-continuous, norm-holomorphic strip continuation gives exactly the same class of vectors as the weak definition.
+
+The corresponding improvement of boundary continuity fails for a weak-star group. On \(X=\ell^\infty(\mathbb N)=(\ell^1(\mathbb N))^*\), with the canonical predual and bilinear pairing, set
+\[
+(U_tx)_n=e^{int}x_n,\qquad
+\Phi(z)=(e^{inz})_{n\ge1}\quad(0\le\operatorname{Im}z\le1).
+\]
+This group satisfies all the displayed hypotheses, and \(\Phi\) is the bounded weak-star strip continuation of \((1,1,\ldots)\). It is not norm continuous at the real boundary. The scalar exponential group supplies an unbounded strip continuation only after both the uniform bound and full continuous-L1-kernel representability are omitted, as in [the corrected exponential example](#unbounded-group-unbounded-strip-example-refined).
+
+### OA.1.04 original 406 · Refutation of the claimed exponential example with all other kernel assumptions retained
+
+Original ID `unbounded-group-unbounded-strip-example`.
+
+Take \(x=1\), the scalar functional \(f(z)=z\), and \(k(t)=e^{-|t|/2}\). This kernel is continuous and belongs to \(L^1(\mathbb R)\), with integral \(4\). On the positive half-line,
+\[
+k(t)f(U_t x)=e^{-t/2}e^t=e^{t/2}.
+\]
+Its integral is infinite. Thus no complex number can represent the asserted scalar orbit integral, and the full kernel hypothesis fails. The valid group and strip calculations are retained with the corrected scope in [the linked refinement](#unbounded-group-unbounded-strip-example-refined).
+
+On \(X=\mathbb C\), let \(U_t x=e^t x\). This is a strongly continuous group of bounded linear operators, with \(\|U_t\|=e^t\), hence it is not uniformly bounded. For every real \(a\), the orbit of \(1\) has the norm-continuous holomorphic continuation \(\Phi(z)=e^z\) on the closed horizontal strip \(S(a)\), and
+\[
+|\Phi(s+iu)|=e^s
+\]
+is unbounded there. The example omits both uniform boundedness and full represented integration for every continuous \(L^1\) kernel. All the remaining norming-dual-pair and scalar-orbit continuity conditions hold with \(F=X^*=\mathbb C\).
+
+### OA.1.04 original 425 · Refutation of the universal noncomplex-graph assertion
+
+Original ID `conjugate-linear-adjoint-conventions`.
+
+Take H=ℂ, K=ℂ and T=0 with D(T)=H. It is conjugate-linear, but Γ(T)=ℂ⊕{0} is a complex linear subspace. This refutes the literal exceptionless sentence. The other definitions and adjoint assertions are retained, with complete proofs, in conjugate-linear-adjoint-conventions-refined. No false noncomplexity assertion is used by subsequent real-graph proofs.
+
+All Hilbert spaces are complex with inner products linear in the first variable. Let D(T)⊂H be a complex subspace. A map T:D(T)→K is conjugate-linear if T(λξ+η)=\bar λTξ+Tη. Its graph Γ(T)⊂H⊕K is real linear; it is complex linear exactly when T=0. Real orthogonality uses \(\operatorname{Re}(\langle u,u'\rangle+\langle v,v'\rangle)\). Closedness, closability and closure are graph notions.
+An antiunitary J:H→H is an everywhere-defined conjugate-linear bijective isometry, equivalently \(\langle J\xi,J\eta\rangle=\langle\eta,\xi\rangle\).
+For densely defined linear T, the adjoint convention is \(\langle T\xi,\eta\rangle=\langle\xi,T^*\eta\rangle\). For densely defined conjugate-linear T, D(T*) consists of η for which \(\xi\mapsto\langle\eta,T\xi\rangle\) is bounded on D(T), and its unique representing vector satisfies
+\[
+\langle\xi,T^*\eta\rangle=\langle\eta,T\xi\rangle,\qquad
+\langle T\xi,\eta\rangle=\langle T^*\eta,\xi\rangle.
+\]
+This T* is conjugate-linear. For every antiunitary J, D(J*)=H and J*=J^{-1}.
+
+### OA.1.04 original 443 · Refutation of an unclosed polar-phase product identity
+
+Original ID `reflected-weighted-conjugation-closed-involution`.
+
+Here Δ^{-1/2}=M_{e^u}. If f∈D(M_{e^u}), then M_{e^u}f∈D(S), because \(e^{-u}e^uf=f\in L^2\). Thus the product domain is exactly D(M_{e^u}); on it the product sends f(s) to \(\overline{f(-s)}\). Let \(f(u)=e^{-u}1_{[0,\infty)}(u)\). Then f∈L² but e^uf=1_[0,∞) is not square integrable. The everywhere-defined antiunitary J acts on f, while SΔ^{-1/2} does not. This refutes only the literal full-domain equality. The same bounded reflection-conjugation restricted to a dense domain has closure J, as proved in the linked refined example.
+
+On H=L²(ℝ,du) define
+\[
+(Sf)(s)=e^s\overline{f(-s)},\qquad
+D(S)=\{f\in H:e^{-u}f(u)\in H\}.
+\]
+Then S is closed, densely defined, conjugate-linear and involutive on D(S). Its adjoint is
+\[
+(Fk)(u)=e^{-u}\overline{k(-u)},\qquad
+D(F)=\{k\in H:e^uk(u)\in H\}.
+\]
+The positive self-adjoint Δ=FS is the maximal multiplier e^{-2u}, its square root is the maximal multiplier e^{-u}, and its polar phase is the everywhere-defined antiunitary involution \(Jk(s)=\overline{k(-s)}\). Precisely,
+\[
+S=J\Delta^{1/2},\qquad
+S\Delta^{-1/2}=J|_{D(M_{e^u})},\qquad
+\overline{S\Delta^{-1/2}}=J.
+\]
+As full operators JΔJ=Δ^{-1}=M_{e^{2u}}; both Δ and Δ^{-1} are unbounded. The unitary group Δ^{it} is multiplication by e^{-2itu}, and its imaginary generator U_ia=Δ^{-a} is the maximal multiplier e^{2au}. Its entire vectors are exactly the f for which \(e^{c|u|}f\in L^2\) for every real c. Gaussians provide examples, and the whole entire-vector space is a graph core for S.
+
+### OA.1.04 original 542 · Compactwise bounds do not ensure subtraction continuity on an unrestricted parameter space
+
+Original ID `independence-and-parameter-regularity-of-upper-analytic-subtraction-with-boundary-only-continuity`.
+
+The idea is to use a parameter space whose compact subsets are all finite. Compactwise bounds then impose no local bound near its one nonisolated point. Holomorphic functions can concentrate far out on the real axis while tending to zero on every fixed compact set; the fixed integrable subtraction remainder detects those concentrations.
+
+**The parameter space.**
+
+Let
+
+\[
+ S=\{\infty\}\cup(\mathbb N\times\mathbb N),
+ \qquad \mathbb N=\{1,2,\ldots\}.
+\]
+
+Every grid point is isolated. A set U containing infinity is open if, for all but finitely many row indices m, the set of n with (m,n) not in U is finite. Thus a neighborhood may omit finitely many whole rows and finitely many points in each remaining row. These sets define a topology: finite intersections retain the stated property, and a union containing infinity contains one such neighborhood. It is Hausdorff, since a neighborhood of infinity may omit any specified grid point.
+
+Every compact subset of S is finite. An infinite subset not containing infinity is discrete and has the singleton cover with no finite subcover. If a subset K contains infinity and infinitely many points of one row, choose a neighborhood U of infinity omitting that entire row. The open cover consisting of U and the singleton sets of K outside U has no finite subcover. If K meets every row only finitely but is still infinite, it meets infinitely many rows. Choose one point from each nonempty row, deterministically the point with least column index. Its complement U is an open neighborhood of infinity, because only one point is omitted in each row. The same cover by U and the omitted singleton sets has no finite subcover. These alternatives exhaust all infinite K.
+
+For each positive integer N, the set
+
+\[
+ U_N=\{\infty\}\cup\{(m,n):n\ge N\}
+\]
+
+is a neighborhood of infinity. Conversely, every neighborhood of infinity contains a tail of at least one row and hence contains points with arbitrarily large column indices.
+
+**The subtraction remainder and analytic family.**
+
+Put
+
+\[
+ T_n=2^{n+4},\qquad
+ \phi(u)=\max(1-16|u|,0),\qquad
+ A=\int_{\mathbb R}\phi(u)\,du=\frac1{16}.
+\]
+
+Define the continuous function
+
+\[
+ q(t)=\sum_{k=1}^{\infty}T_k^{-2}\phi(t-T_k).
+\]
+
+The supports are disjoint and locally finite, so this is a well-defined continuous function. On the k-th support, |t-T_k| is at most 1/16, hence t and T_k are comparable with constants independent of k. Thus q(t)=O(|t|^{-2}) on the positive tail; it is identically zero on the negative tail. Moreover
+
+\[
+ \int_{\mathbb R}|q(t)|\,dt
+ =A\sum_{k=1}^{\infty}T_k^{-2}<\infty.
+\]
+
+Consequently Q=0 is an admissible upper subtraction, with any positive radius. For every bounded continuous function h on the real axis, the subtraction functional for qh is simply the absolutely convergent ordinary integral
+
+\[
+ \mathcal I_+(qh)=\int_{\mathbb R}q(t)h(t)\,dt.
+\]
+
+For Im zeta at least zero, define
+
+\[
+ f_n(\zeta)=\frac{T_n^2}{(\zeta-T_n+i)^4}.
+\]
+
+Its only pole is T_n-i, below the real axis. It is therefore holomorphic in the upper half-plane and continuous on its closure. Since the imaginary part of its denominator is at least one, it is bounded there by T_n squared. On a fixed compact subset of the closed upper half-plane, for all sufficiently large n the denominator has modulus at least T_n/2. Hence
+
+\[
+ \sup_{\zeta\in K}|f_n(\zeta)|
+ \le 16T_n^{-2}\longrightarrow0.
+\]
+
+Now set
+
+\[
+ F(\zeta,\infty)=0,\qquad
+ F(\zeta,(m,n))=f_n(\zeta).
+\]
+
+At isolated parameter points joint continuity follows from continuity of f_n. At (zeta_0,infinity), choose a compact neighborhood of zeta_0 relative to the closed upper half-plane. The last uniform bound, together with U_N, proves joint continuity at that point. Each section is upper-holomorphic. Every compact parameter set is finite, so F is bounded on the entire closed upper half-plane uniformly over each compact parameter set. These are precisely the disputed compactwise hypotheses.
+
+**Failure of continuity.**
+
+Let
+
+\[
+ J=\int_{\mathbb R}\frac{\phi(u)}{(u+i)^4}\,du.
+\]
+
+The integrand at -u is the conjugate of the integrand at u, so J is real. On the support |u| at most 1/16,
+
+\[
+ \operatorname{Re}(u+i)^{-4}
+ =\frac{1-6u^2+u^4}{(1+u^2)^4}
+ \ge\frac{1-6/256}{(1+1/256)^4}>\frac12.
+\]
+
+Thus J is greater than A/2=1/32.
+
+Set I_n to be the integral of q f_n. Absolute convergence permits its decomposition over the disjoint bump supports:
+
+\[
+ I_n=
+ \sum_{k=1}^{\infty}\frac{T_n^2}{T_k^2}
+ \int_{\mathbb R}
+ \frac{\phi(u)}{(T_k-T_n+u+i)^4}\,du.
+\]
+
+The term k=n is exactly J. For k<n, one has T_k at most T_n/2. On the support of phi,
+
+\[
+ |T_k-T_n+u+i|
+ \ge T_n/2-1/16\ge T_n/3.
+\]
+
+The sum of these earlier terms is therefore bounded in modulus by
+
+\[
+ 81A\,T_n^{-2}\sum_{k<n}T_k^{-2}
+ \longrightarrow0.
+\]
+
+For k>n, one has T_k at least 2T_n and the corresponding denominator has modulus at least T_k/3. The remaining terms are bounded in modulus by
+
+\[
+ 81A\,T_n^2\sum_{k>n}T_k^{-6}
+ =\frac{81A}{63}\,T_n^{-4}
+ \longrightarrow0.
+\]
+
+It follows that I_n tends to J, which is strictly positive.
+
+At the parameter infinity, the subtraction functional is zero. Every neighborhood of infinity contains points (m,n) with arbitrarily large n, at which the functional has value I_n tending to J. For example, such a neighborhood always contains a value of modulus greater than J/2. Hence
+
+\[
+ s\longmapsto\mathcal I_+(qF(\cdot,s))
+\]
+
+is not continuous at infinity, although F has every disputed compactwise property.
+
+This is the classical failure of compact tests for continuity outside compactly generated spaces; compare Blackadar (2026), XIII.11.11.1 and XIII.11.11.7–10, pp.1584–1586. The particular grid topology, analytic fourth-power family and bump remainder above supply the complete witness rather than being attributed as printed formulas in that source. The [corrected subtraction theorem](#independence-and-parameter-regularity-of-upper-analytic-subtraction-with-boundary-only-continuity-refined) retains all contour and residue conclusions and proves both valid parameter versions.
+
+Let \(q:\mathbb R\to\mathbb C\) be continuous. An admissible upper subtraction is a function \(Q\), holomorphic on \(\{\operatorname{Im}\zeta>0,\ |\zeta|>R\}\) for some \(R>0\), continuous on its closure and polynomially bounded there, such that \(q(t)-Q(t)=O(|t|^{-2})\) on both real tails. Define
+\[
+ \mathcal I_+(q)=\int_{|t|>R}(q(t)-Q(t))\,dt
+      +\int_{-R}^Rq(t)\,dt
+      -\int_\pi^0Q(Re^{i\theta})Ri e^{i\theta}\,d\theta.       \tag{CX25}
+\]
+All three integrals exist. Their sum is independent of the admissible radius and the admissible subtraction.
+
+If \(q\) is rational with no real pole and its upper-half-plane poles are \(a_j\) of orders \(m_j\), then
+\[
+ \mathcal I_+(q)=2\pi i\sum_{\operatorname{Im}a_j>0}
+       \frac{g_j^{(m_j-1)}(a_j)}{(m_j-1)!},\qquad
+ g_j(\zeta)=(\zeta-a_j)^{m_j}q(\zeta),
+\]
+including an arbitrary polynomial part. In particular \(\mathcal I_+(t/(t^2+1))=i\pi\), although the symmetric real principal value is zero.
+
+For the parameter version, let \(S\) be a topological space and let \(F(\zeta,s)\) be jointly continuous on the closed upper half-plane times \(S\), and holomorphic in \(\zeta\) on the open half-plane. Suppose that for each \(s_0\in S\) there are a neighbourhood \(V\) of \(s_0\) and a finite \(M\) such that \(|F(\zeta,s)|\le M\) throughout the closed upper half-plane for every \(s\in V\). This includes a single global bound. Then \(QF(\cdot,s)\) is an admissible subtraction for \(qF(\cdot,s)\), and the resulting \(\mathcal I_+\) is continuous on \(S\).
+
+There is also a compact-parameter version: if \(S\) is metrizable, it suffices to have a uniform bound throughout the half-plane for \(s\) in each compact subset of \(S\). This includes subspaces of finite real or complex parameter spaces and all their included endpoints. Under compact-parameter bounds on an arbitrary topological \(S\), continuity holds on each compact parameter subspace; global continuity requires the preceding local bound or an additional hypothesis on the topology, such as metrizability.
+
+For complex parameters in an open domain, the integral is holomorphic when the actual integrand is holomorphic in those parameters and the same compact-parameter bounds hold, with all mixed derivatives justified by dominated holomorphic integration. Real derivatives pass through the three fixed pieces when their full differentiated integrands have the corresponding common integrable envelopes.
+
+### OA.1.05 original 152 · The powered condition alone does not imply the claimed packing bound
+
+Original ID `besicovitch-unrestricted-packing-source`.
+
+Set ε=25. Take the first 25 centers to be (k/25,0), k=1,…,25, each of radius 1/26. The last ball is the closed unit ball at 0. Distinct centers are separated by at least 1/25>1/26. The last radius equals 26 times each preceding radius, so every ordered radius inequality holds, including those between the equal earlier radii. All earlier centers lie in the final closed ball. Hence all 26 balls, counting the final one, meet it. Meanwhile 1−25−25²=−649 and 26·649²>30², so the powered inequality holds exactly as required. The quantity (1−ε−ε²)/2 is negative. The volume-counting line in Fremlin §472A(c) therefore cannot be applied. Near zero a positive admissible quantity is available by continuity.
+
+For ordered Euclidean centers x₀,…,xₙ and positive radii δ₀,…,δₙ assume ‖xᵢ−xⱼ‖>δᵢ and δⱼ≤(1+ε)δᵢ whenever i<j. If r≥1, ε>0, s=1−ε−ε²>0, and (5ʳ+1)sʳ>(5+ε)ʳ, at most 5ʳ indices i≤n satisfy ‖xᵢ−xₙ‖≤δᵢ+δₙ.
+
+### OA.1.05 original 576 · The measure-free assertion about compact stabilizer tests fails
+
+Original ID `openness-and-covariance-of-compact-stabilizer-tests`.
+
+Let the two-element group act trivially on the one-point probability space and let K consist of the nonidentity element. The test set is empty, so it has measure zero and its closure is empty. Even for a free action the test is empty if K contains the identity. The surrounding lesson invokes additional assumptions for its measure conclusion. The topological assertion and that conditional conclusion are proved in the corrected statement. Takesaki also gives a nontrivial example. For O(2) acting on the Euclidean plane take K to be the matrices of determinant −1. Every vector lies on a line whose reflection fixes it, so the test set is empty. The standard centered Gaussian is an invariant full-support probability. This directly specializes Exercise 4(b).
+
+Let G act continuously on a Hausdorff space X. For compact K⊂G set X(K)={x∈X : kx≠x for every k∈K}. Then X(K) is open and hX(K)=X(hKh⁻¹) for every h∈G. If K avoids the identity and almost every point has trivial stabilizer, X(K) is conull. If also the measure has full support, it is dense. These conclusions apply to the faithful-state free compact model of Takesaki III.
+
+### OA.1.05 original 613 · Compact support of a derivative does not make its integral vanish
+
+Original ID `scalar-valid-fundamental-calculus-and-parameter-identities`.
+
+Set H=0 on (−∞,0], H(t)=3t²−2t³ on [0,1], and H=1 on [1,∞). The values and first derivatives match at both endpoints. The derivative is 6t(1−t) on [0,1] and zero elsewhere, so its integral equals one. The corrected component gives all valid identities and states the correct sufficient condition of compact support of H itself.
+
+A continuous function on [a,b] has equal Riemann and Lebesgue integrals. For H∈C¹([a,b]), ∫H′=H(b)−H(a). For C¹ φ and continuous h on an interval containing its image, ∫ₐᵇ h(φ(t))φ′(t)dt=∫_{φ(a)}^{φ(b)}h(s)ds with oriented endpoints. For H∈C_c¹(ℝ), ∫ℝ H′=0. If F(t,·) is measurable and integrable near t₀, its difference quotients converge almost everywhere to a measurable D and are bounded almost everywhere by a common g∈L¹, then (d/dt)∫F(t,x)dμ at t₀ equals ∫D dμ.
+
+### OA.1.06 original 457 · Prime factorization, the prime divisor rule and the scope of the strong triangle inequality
+
+Original ID `integer-prime-factorization-and-divisor-rule`.
+
+At the real place take x=y=1. Then |x+y|∞=2>1=max(|x|∞,|y|∞). The common-denominator argument in the supplied paragraph proves only the prime-adic inequalities. The linked correction proves all valid arithmetic conclusions.
+
+Every positive integer has a unique prime factorization up to order; a prime dividing uv divides u or v. The signed rational factorization gives the normalized product formula. The finite-place absolute values are multiplicative and ultrametric; the ordinary real absolute value is multiplicative.
+
+## Earlier mathematical findings
+
+The following dated material documents the earlier pass. Its interval counts and frontier descriptions are historical. The counts above are current.
 
 ## Historical findings from checkpoint11
 
