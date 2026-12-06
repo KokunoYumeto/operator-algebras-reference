@@ -71,6 +71,10 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
 - The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
 
+## The integration pass (in progress)
+
+A second pass decides every unit, restates it in the terms of the literature, completes its proof and credits it to the works that state it. State at checkpoint 22 (6 December 2026, 01:13 UTC): 2,405 of the 25,485 units decided (2,339 kept, 38 merged into the same result elsewhere, 28 dropped as not results); 3 of the 84 chapters complete (OA.1.01, OA.1.02, OA.1.04); every kept unit is credited to the literature that states it (origin `known`); 285 gaps in the earlier proofs closed and none open. Records and rows: [`integration/`](integration/README.md).
+
 ## Why
 
 This mathematics matters, but much of it lives in dense research literature that few readers can reach or find their
