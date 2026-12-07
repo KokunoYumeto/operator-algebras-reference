@@ -1,37 +1,53 @@
-# Operator Algebras: a reference in the manner of the Stacks project
+<!-- This README is written by hand since 7 December 2026; make_public_ref.py --update leaves it alone. -->
+# Operator algebras: an integrated reference
 
-Every result of the standard material on operator algebras, from Banach and Hilbert spaces and spectral theory through von Neumann algebras, modular theory, weights and flows, approximation and classification, subfactors, ergodic theory, K-theory and KK-theory to noncommutative geometry, in one place, as a reference of its own: each result a unit with its
-statement and its proof, a label and later a permanent tag, its place in a fixed order of parts and chapters, the
-results it rests on, and the original authors credited. Free to use, under CC0 1.0.
+**Read it here: [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/)**
 
+The standard mathematics of operator algebras, in one place: Banach and Hilbert spaces and spectral theory, C\*-algebras and their
+representations, von Neumann algebras, modular theory and weights, crossed products and dynamics, approximation and the classification
+of factors, subfactors and index, K-theory and KK-theory, noncommutative geometry. 25,485 results, each with its statement and its proof,
+the results it uses and the results that use it, the published work it comes from at the exact place, and the checks it has had. Free to
+use, under CC0 1.0.
 
+- **On the web:** a page for every section of the 84 chapters. Every result has a permanent tag and its own address, in the manner of
+  the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
+  reference shows the statement it points to; the search covers the whole text.
+- **As a PDF:** [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf), 17,091 pages. It is the state of 2 December 2026, in the
+  lessons' own text; the web pages carry the integrated text described below, and an updated PDF will follow.
+- **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
 
+## Why it exists
 
+Much of this mathematics is hard to get at. It sits in expensive books (Takesaki's three volumes are the standard ones) and in papers
+spread over decades of journals, many of them behind paywalls, and few free references give the results with complete proofs. We wanted a
+place where anyone can look up a result, read a complete proof, see exactly where in the literature it comes from, and follow what it
+depends on and what depends on it. Every result is credited to the mathematicians whose work it is, at the place where they state or
+prove it; what the reference adds of its own is marked as such.
 
+## What it is made of, and who made it
 
+The reference is AI-produced. Its text began as our open mathematics courses (CC0 lessons, in
+[open-math-courses-public](https://github.com/KokunoYumeto/open-math-courses-public)), cut into one unit per result and organized in the
+format of the Stacks project. An integration pass (GPT-6 Astra (OpenAI), ChatGPT Pro mode, 4 to 7 December 2026) then decided every one
+of the 25,485 units against the literature:
 
+- 24,440 kept, 923 merged into a result that states the same, 122 set aside as not results;
+- 23,003 of the retained results credited to published work at their exact locators, 774 recorded as refinements of a published
+  statement, and 711 for which its search found no equivalent statement in the human literature, which are marked as ours;
+- 48 corrected statements, kept beside the units they correct, and 388 gaps closed in the earlier proofs;
+- a reading of Kirchberg's monograph on the classification of purely infinite C\*-algebras, published in 2025 after his death, with
+  1,808 of its passages placed in the reference.
 
+Corrections of printed statements in the literature, each with its counterexample and with what does hold, are on the site with the
+units they concern ([what is new, unit by unit](https://kokunoyumeto.github.io/operator-algebras-reference/integration/index.html)).
+Claude Opus 5.5 (Anthropic) at effort max assembled the site, the tags and the records.
 
+## What comes next
 
+A series of volumes written from this reference, each result placed in the human literature first and its open sources linked, for
+[Hexagon](https://hexagonmath.org).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## The assembled chapters (working state)
+## The PDF and the data, in detail (state of 2 December 2026)
 
 [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (17091 pages) is the reference as far as the review
 has reached: 84 chapters with 25485 units, 18018 of them with their proofs, and 3992
@@ -71,18 +87,6 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
 - The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
 
-## The integration pass (in progress)
-
-A second pass decides every unit, restates it in the terms of the literature, completes its proof and credits it to the works that state it. State at checkpoint 30 (6 December 2026, 22:04 UTC): 4,383 of the 25,485 units decided (4,258 kept, 84 merged into the same result elsewhere, 41 dropped as not results), with 14 refinement rows beside the units they refine; 3 of the 84 chapters complete; of the 4,272 kept rows, 4,254 are credited to the literature that states them (origin `known`), 9 refine a published statement and 9 were not found stated in the literature searched (origin `ours`); 339 gaps in the earlier proofs closed and none open; hypotheses removed from 6 units because a theorem proves them. Records and rows: [`integration/`](integration/README.md).
-
-## Why
-
-This mathematics matters, but much of it lives in dense research literature that few readers can reach or find their
-way through. Our open mathematics courses contain most of it, spread over 1264 CC0 lesson files written as teaching
-texts: the same theorem proved in several courses, results resting on earlier lessons, sources cited in passing. This
-repository cuts that text at each result and organizes it into a reference, in public, while the work goes on: one home
-per result, every dependency traceable, every result credited and its proof checked.
-
 ## How it is built
 
 1. **Source material:** the CC0 lessons as published in [open-math-courses-public](https://github.com/KokunoYumeto/open-math-courses-public)
@@ -107,15 +111,9 @@ The format is in [FORMAT.md](FORMAT.md). The companion reference: [Linear PDE an
 cited from the [Stacks project](https://stacks.math.columbia.edu) and our
 [AI-integrated Stacks edition](https://github.com/KokunoYumeto/unofficial-stacks-project-ai-drafts), never copied.
 
-## State (27 November 2026)
-
-The skeleton (10 parts, 84 chapters) and the map are here, and the judgment pass is running. The
-chapters will appear in `chapters/` part by part, and the site after them.
-
 ## Licence
 
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
 Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026.
-
