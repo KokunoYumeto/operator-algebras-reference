@@ -2282,45 +2282,59 @@ Thus the product, positivity, self-adjointness and domain have all been proved f
 \unituses{\ref{oa:bounded-modular-polar-provider-13}, \ref{oa:bounded-modular-polar-provider-20}, \ref{oa:bounded-modular-polar-provider-25}}\end{unitnotes}
 \begin{standing}H is an arbitrary complex Hilbert space with inner product linear in its first variable. K is a closed standard real subspace, E=(iK) real-\allowbreak{}orthogonal-\allowbreak{}complement, and P,Q are the real orthogonal projections onto K,iK. The programme operators R=P+Q and B=P-Q act on H; R is complex-linear and B conjugate-linear. R and 2I-R are positive, injective, and have dense ranges. The established bounded real-subspace construction gives T=sqrt(R(2I-R)), B=JT=TJ, J antiunitary and involutive, JK=E and JRJ=2I-R. The original densely defined closed conjugate-linear involution S has the actual graph S(k+i ell)=k-i ell on K+iK, as proved in MC5. Every operator equality includes domains. The bounded operator D=sqrt(2I-R) below is distinguished from the notation D(V) for an unbounded-operator domain.\end{standing}
 \begin{lemma}[{Limits of the defining pairings close an adjoint graph}\unittag{04KZ}]\label{oa:bounded-modular-polar-provider-27}
-Adjoints are closed: if both coordinates of an adjoint graph converge, passage to the limit in each defining pairing preserves the adjoint condition. Hence every self-adjoint operator used below is closed.
+On complex Hilbert spaces the adjoint of any densely defined complex-linear or conjugate-linear \(T:D(T)\subseteq H\to K\) is closed. In particular every self-adjoint operator is closed.
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}170-\allowbreak{}170}
+\begin{proof}
+Use inner products linear in the first argument. If \(y_n\in D(T^*)\), \(y_n\to y\) and \(T^*y_n\to z\), take any \(x\in D(T)\). In the complex-linear case pass to the limit in \(\langle Tx,y_n\rangle=\langle x,T^*y_n\rangle\) to get \(\langle Tx,y\rangle=\langle x,z\rangle\). In the conjugate-linear case the identity is \(\langle Tx,y_n\rangle=\langle T^*y_n,x\rangle\), hence \(\langle Tx,y\rangle=\langle z,x\rangle\). Either test gives membership in the appropriate maximal adjoint domain and the same value \(T^*y=z\), unique by density. The Hilbert product is metric, so the graph is closed. For a self-adjoint operator this is its own graph.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, I.7.2.1–3,6 and I.7.3.3–5, pp. 30–33}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}170-\allowbreak{}170}
 \unituses{\ref{oa:antilinear-adjoint-is-closed}, \ref{oa:linear-graph-orthogonal-complement-and-closability}}\end{unitnotes}
 \begin{standing}Gamma is an arbitrary positive self-adjoint operator on H, with its densely defined complex-linear domain.\end{standing}
 \begin{lemma}[{A positive self-adjoint operator has an onto unit-shift}\unittag{04L0}]\label{oa:bounded-modular-polar-provider-28}
-Let \(\Gamma\) be any positive self-adjoint operator with \(\Gamma^2=\Delta\), including equality of domains. The operator \(I+\Gamma\) is one-to-one, onto, and has inverse \(b\) with \(\|b\|\leq1\). Indeed
-\begin{equation*}
-\|(I+\Gamma)x\|\|x\|\geq
-\langle(I+\Gamma)x,x\rangle\geq\|x\|^2.
-\tag{MP5.1}
-\end{equation*}
-Its range is closed: convergence of \((I+\Gamma)x_n\) makes \(x_n\) Cauchy by this bound, and then \(\Gamma x_n\) converges; closedness of \(\Gamma\) finishes the argument. Its range is dense, because a vector orthogonal to that range is in \(D(\Gamma^*)\) with \(\Gamma^*y=-y\), impossible for a positive operator unless \(y=0\). The projection theorem therefore makes the range all of \(H\).
+For any positive self-adjoint operator \(\Gamma\) on a complex Hilbert space, \(I+\Gamma:D(\Gamma)\to H\) is bijective and its inverse has norm at most one. This applies in particular when \(\Gamma^2=\Delta\) with equality of domains.
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}174-\allowbreak{}180}
+\begin{proof}
+For all \(x\in D(\Gamma)\),
+\[
+ \|(I+\Gamma)x\|\|x\|\ge\langle(I+\Gamma)x,x\rangle\ge\|x\|^2 .\tag{MP5.1}
+\]
+For nonzero \(x\) division gives a lower norm bound; the same bound holds for zero. Thus the map is injective and its inverse is contractive on the range. If \((I+\Gamma)x_n\to y\), the lower bound makes \(x_n\) Cauchy. Write \(x=\lim_nx_n\); then \(\Gamma x_n\to y-x\), and closedness gives \(x\in D(\Gamma)\) and \((I+\Gamma)x=y\). The range is closed. A vector \(v\) orthogonal to it satisfies \(\langle\Gamma x,v\rangle=-\langle x,v\rangle\) throughout the domain. Hence \(v\in D(\Gamma^*)=D(\Gamma)\) and \(\Gamma v=-v\). Positivity implies \(\|v\|^2=0\), proving the range dense and therefore all of \(H\). Alternatively, the spectral multiplier \((1+t)^{-1}\) on the positive half-line is bounded by one and takes every vector into \(D(\Gamma)\) since \(t/(1+t)\le1\). The multiplier products give the inverse on both actual domains.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, I.7.2.1–3,6 and I.7.3.3–5, pp. 30–33; Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, I.7.4.4–9, pp. 35–37, especially I.7.4.6(vi) and I.7.4.8–9}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}174-\allowbreak{}180}
 \unituses{\ref{oa:bounded-modular-polar-provider-27}, \ref{oa:complex-projection-from-real-projection}}\end{unitnotes}
 \begin{standing}Gamma is positive self-adjoint and b=(I+Gamma)\textasciicircum{}(-1) is the everywhere-defined inverse from MP28.\end{standing}
 \begin{lemma}[{The unit-shift inverse is a positive self-adjoint contraction}\unittag{04L1}]\label{oa:bounded-modular-polar-provider-29}
-The inverse \(b=(I+\Gamma)^{-1}\) is a positive self-adjoint contraction. Symmetry follows by writing each test vector as \((I+\Gamma)x\); positivity follows from
-\(\langle b(I+\Gamma)x,(I+\Gamma)x\rangle=\|x\|^2+\langle x,\Gamma x\rangle\).
-Bounded symmetry on all of \(H\) is self-adjointness, by the bounded-adjoint definition.
-
-Moreover \(\Gamma b=I-b\) and
+Let \(\Gamma\) be positive self-adjoint and \(b=(I+\Gamma)^{-1}\). Then \(b\) is a bounded positive self-adjoint contraction, \(bH=D(\Gamma)\), and \(\Gamma b=I-b\) on all of \(H\).
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}182-\allowbreak{}186}
+\begin{proof}
+The preceding unit-shift estimate gives a contraction on the whole space with range the actual domain of \(\Gamma\). Write arbitrary vectors \(u=(I+\Gamma)x\), \(v=(I+\Gamma)y\). Symmetry of \(\Gamma\) gives
+\[
+ \langle bu,v\rangle=\langle x,y\rangle+\langle x,\Gamma y\rangle
+ =\langle (I+\Gamma)x,y\rangle=\langle u,bv\rangle .
+\]
+It also gives \(\langle bu,u\rangle=\|x\|^2+\langle x,\Gamma x\rangle\ge0\). Since \(b\) is bounded and everywhere defined, symmetry makes its (everywhere-defined) adjoint equal to \(b\). Finally \((I+\Gamma)bu=u\) gives \(\Gamma bu=u-bu\) for every \(u\in H\). Equivalently the scalar spectral function \((1+t)^{-1}\) is real, nonnegative and at most one, and \(t/(1+t)=1-(1+t)^{-1}\).
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, I.7.2.1–3,6 and I.7.3.3–5, pp. 30–33; Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, I.7.4.4–9, pp. 35–37, especially I.7.4.6(vi) and I.7.4.8–9}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}182-\allowbreak{}186}
 \unituses{\ref{oa:bounded-modular-polar-provider-28}, \ref{oa:rectangular-adjoints-and-cstar-norm}}\end{unitnotes}
 \begin{standing}Gamma,b satisfy MP29.\end{standing}
 \begin{lemma}[{The resolvent computes the whole square domain of Gamma}\unittag{04L2}]\label{oa:bounded-modular-polar-provider-30}
-Moreover \(\Gamma b=I-b\) and
-\begin{equation*}
-D(\Gamma^2)=\operatorname{ran}b^2,\qquad
-\Gamma^2b^2=(I-b)^2.
-\tag{MP5.2}
-\end{equation*}
+For a positive self-adjoint \(\Gamma\) with \(b=(I+\Gamma)^{-1}\), one has \(\Gamma b=I-b\) on \(H\) and
+\[
+ D(\Gamma^2)=\operatorname{ran} b^2,\qquad \Gamma^2b^2=(I-b)^2\quad\text{on }H.\tag{MP5.2}
+\]
 \end{lemma}
 \begin{proof}
-For the domain assertion, write \(x=bu\). The condition \((I-b)u\in\operatorname{ran}b\) implies \(u=bu+(I-b)u\in\operatorname{ran}b\); the converse and the action follow from \(\Gamma b=I-b\).
+Since \(D(\Gamma)=bH\), write \(x=bu\). Then \(\Gamma x=(I-b)u\); this belongs to \(bH\) exactly when \(u\in bH\). Indeed \(bu\) already belongs to that subspace, and \(u=bu+(I-b)u\). Thus \(x\in D(\Gamma^2)\) exactly when \(x=b^2v\) for some \(v\). Alternatively, a square-domain vector satisfies \((I+\Gamma)x\in D(\Gamma)\); applying the shift twice yields \(x=b^2(I+\Gamma)^2x\), while \(\Gamma b^2v=(I-b)bv=b(I-b)v\) belongs to \(bH\). On all such images the last identity gives \(\Gamma^2 b^2v=\Gamma b(I-b)v=(I-b)^2v\). This proves the action as well as both domain implications.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}186-\allowbreak{}192}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, I.7.2.1–3,6 and I.7.3.3–5, pp. 30–33; Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, I.7.4.4–9, pp. 35–37, especially I.7.4.6(vi) and I.7.4.8–9}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}186-\allowbreak{}192}
 \unituses{\ref{oa:bounded-modular-polar-provider-29}}\end{unitnotes}
 \begin{standing}Gamma is positive self-adjoint, Gamma squared=Delta including domains, and b=(I+Gamma)\textasciicircum{}(-1).\end{standing}
 \begin{lemma}[{The square determines the bounded resolvent through q}\unittag{04L3}]\label{oa:bounded-modular-polar-provider-31}

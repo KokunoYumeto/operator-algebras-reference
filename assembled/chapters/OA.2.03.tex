@@ -4914,61 +4914,48 @@ For the dimension assertion, let \((\sigma,L,\zeta)\) be cyclic for \(A^+\), wit
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}145-\allowbreak{}169}
 \unituses{\ref{oa:cyclic-gns-with-a-bounded-approximate-identity-and-its-exact-constants}}\end{unitnotes}
 \begin{lemma}[{Any two unit vectors can be matched by a unitary at operator-norm distance exactly their distance from one another}\unittag{07EX}]\label{oa:representation-fields-rotation}
-For unit vectors \(\alpha,\beta\) in a complex Hilbert space there is a unitary \(U\) with
-
-\begin{equation*}
-U\alpha=\beta,\qquad \|U-I\|=\|\alpha-\beta\|.
-\tag{5.1}
-\end{equation*}
+For unit vectors \(\alpha,\beta\) in a complex Hilbert space \(H\), there is a unitary \(U\) on \(H\) with
+\[
+ U\alpha=\beta,\qquad \|U-I\|=\|\alpha-\beta\|.\tag{5.1}
+\]
 \end{lemma}
 \begin{proof}
-If \(\beta=r\alpha\), multiply the line \(\mathbb C\alpha\) by \(r\) and leave its orthogonal complement fixed. Otherwise write
-\(\beta=r\alpha+s\gamma\), where \(\gamma\perp\alpha\) is a unit vector, \(s>0\), and \(|r|^2+s^2=1\). On the ordered orthonormal pair \((\alpha,\gamma)\), take
-
+Follow Yuhjtman, Lemma~2.2. If \(\beta=r\alpha\), then \(|r|=1\). Let \(U\) act by \(r\) on \(\mathbb C\alpha\) and by the identity on its orthogonal complement. Its displacement norm is \(|r-1|\), as claimed. Otherwise write \(r=\langle\beta,\alpha\rangle\), \(s=\|\beta-r\alpha\|>0\), and \(\gamma=(\beta-r\alpha)/s\). On the orthonormal pair \((\alpha,\gamma)\) take the matrix
 \[
-U=\begin{pmatrix}r&-s\\s&\overline r\end{pmatrix},
+ U_0=\begin{pmatrix}r&-s\\s&\overline r\end{pmatrix}.
 \]
-
-and use the identity on the orthogonal complement. The two columns are orthonormal. Moreover \(U+U^*=2\operatorname{Re}(r)I\) on this plane, so
-\((U-I)^*(U-I)=(2-2\operatorname{Re}r)I\). This is precisely \(\|\alpha-\beta\|^2I\).
+Its first column gives \(U_0\alpha=\beta\). Its columns are orthogonal of norm one, since \(|r|^2+s^2=1\). Moreover \(U_0+U_0^*=2\operatorname{Re}(r)I\), so on this plane
+\[
+ (U_0-I)^*(U_0-I)=2(1-\operatorname{Re}r)I
+ =\|\alpha-\beta\|^2 I .
+\]
+Extend \(U_0\) by the identity on the orthogonal complement. Its displacement vanishes there and equals the indicated norm on each unit vector of the plane. This gives the asserted equality.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}178-\allowbreak{}183}\end{unitnotes}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Sergio Andrés Yuhjtman (2013, version 3 (2015)), The quasi-state space of a C*-algebra is a topological quotient of the representation space, Lemma 2.2 and complete two-plane proof, source lines 175–197}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}178-\allowbreak{}183}\end{unitnotes}
 \begin{standing}A is an arbitrary C*-algebra; H is infinite dimensional of Hilbert dimension κ at least that of every cyclic representation of A. Rep(A,H) includes degenerate representations with their zero complements. No separability is assumed.\end{standing}
 \begin{lemma}[{Close finite Gram matrices allow approximate vector matching by an isometry with one distinguished unit vector matched exactly, including changes of rank}\unittag{07EY}]\label{oa:representation-fields-gram}
-Let \(K\) be an infinite-dimensional Hilbert space of dimension \(\kappa\). Fix vectors \(v_0,\ldots,v_m\in K\) with \(\|v_0\|=1\). For every \(\varepsilon>0\), sufficiently close Gram matrices have the following consequence. If \(w_0,\ldots,w_m\) belong to a Hilbert space \(L\) of dimension at most \(\kappa\), \(\|w_0\|=1\), and
-
+Let \(K\) be an infinite-dimensional complex Hilbert space of Hilbert dimension \(\kappa\). Fix \(v_0,\ldots,v_m\in K\) with \(\|v_0\|=1\), and use the Gram convention \(G_v=(\langle v_k,v_j\rangle)_{j,k=0}^m\), linear in the first slot. For every \(\varepsilon>0\) there is \(d>0\) with the following property. For any complex Hilbert space \(L\) with \(\dim L\le\kappa\), if \(\|w_0\|=1\) and \(\|G_w-G_v\|<d\) for a tuple \(w_0,\ldots,w_m\in L\), there is a linear isometry \(V:L\to K\) such that
 \[
-G_v=(\langle v_k,v_j\rangle)_{j,k=0}^m,
-\qquad G_w=(\langle w_k,w_j\rangle)_{j,k=0}^m
+ Vw_0=v_0,\qquad \max_{0\le j\le m}\|Vw_j-v_j\|<\varepsilon .\tag{5.2}
 \]
-
-are sufficiently close in norm, then an isometry \(V:L\to K\) exists with
-
-\begin{equation*}
-Vw_0=v_0,\qquad \|Vw_j-v_j\|<\varepsilon\quad(0\le j\le m).
-\tag{5.2}
-\end{equation*}
-
-No linear independence or constant-rank assumption is needed.
+If all \(v_j\) are orthogonal to a prescribed finite-dimensional \(Z\subset K\), the range of \(V\) can be taken in \(Z^\perp\).
 \end{lemma}
 \begin{proof}
-Define \(T_v:\mathbb C^{m+1}\to K\) by \(T_ve_j=v_j\); then \(T_v^*T_v=G_v\). The rule \(W(G_v^{1/2}u)=T_vu\) is a well-defined isometry on the range of \(G_v^{1/2}\), since both squared norms equal \(\langle G_vu,u\rangle\). Thus \(T_v=W G_v^{1/2}\). Extend \(W\) from its initial space to an isometry \(J:\mathbb C^{m+1}\to K\) by completing finite orthonormal families. Thus \(JG_v^{1/2}e_j=v_j\).
+Bichteler's lemma following Proposition~4, attributed there to Dixmier, gives approximate unitary matching from close Gram entries in one Hilbert space. To keep the rank free and match the first vector exactly, use positive matrix square roots followed by Yuhjtman's Lemma~2.2.
 
-Put \(z_j=JG_w^{1/2}e_j\). Their Gram matrix is exactly \(G_w\), so the linear rule \(w_j\mapsto z_j\) is a well-defined isometry on their span: the squared norm of every linear combination is given by the same Gram matrix. Extend this map to an isometry \(V_0:L\to K\). Such an extension exists by choosing orthonormal bases of the complements: the prescribed subspace is finite-dimensional, so its complement in \(K\) still has dimension \(\kappa\).
+Let \(T_v:\mathbb C^{m+1}\to K\) have columns \(v_j\). Then \(T_v^*T_v=G_v\). The rule \(G_v^{1/2}u\mapsto T_vu\) is well defined and isometric on its range, since both sides have squared norm \(\langle G_vu,u\rangle\). Extend the rule to an isometric embedding \(J:\mathbb C^{m+1}\to K\) by completing an orthonormal basis of the finite-dimensional range. The target has enough orthogonal unit vectors. Set \(z_j=JG_w^{1/2}e_j\). The two families \((z_j)\) and \((w_j)\) have the same Gram matrix. Sending a linear combination of the latter to the corresponding combination of the former preserves its squared norm, so this defines an isometry of their spans even when they have linear relations. Extend it to \(V_0:L\to K\). Indeed the finite-dimensional image span has complement of dimension \(\kappa\), sufficient for an orthonormal basis of the domain complement.
 
-Let \(\delta=\|G_w^{1/2}-G_v^{1/2}\|\). Then \(\|z_j-v_j\|\le\delta\). Both \(z_0\) and \(v_0\) are unit vectors. Lemma 5.1 supplies a unitary \(U\) with \(Uz_0=v_0\) and \(\|U-I\|\le\delta\). For \(V=UV_0\),
-
-\begin{equation*}
-\|Vw_j-v_j\|
-\le\delta\|w_j\|+\delta.
-\tag{5.3}
-\end{equation*}
-
-When \(G_w\to G_v\), its diagonal entries bound the finitely many \(\|w_j\|\), and \(\delta\to0\). To see the last fact without assuming invertibility, bound both spectra in a common interval \([0,M]\), approximate \(\sqrt t\) uniformly there by a polynomial, and use norm continuity of that polynomial in the matrix entries. Functional calculus bounds the two uniform approximation errors. Equation (5.3) proves the assertion. \(\square\)
-
-The same lemma can impose a finite-dimensional forbidden subspace \(Z\): if every \(v_j\perp Z\), apply it with target \(Z^\perp\). Its dimension remains \(\kappa\).
+Write \(h=\|G_w^{1/2}-G_v^{1/2}\|\). Since \(v_j=JG_v^{1/2}e_j\), every \(\|z_j-v_j\|\le h\). Both distinguished vectors are unit, so a unitary \(U\) has \(Uz_0=v_0\) and \(\|U-I\|=\|z_0-v_0\|\le h\). The isometry \(V=UV_0\) consequently satisfies
+\[
+ \|Vw_j-v_j\|\le h\|w_j\|+h .\tag{5.3}
+\]
+For \(\|G_w-G_v\|<1\), the squared norms of the \(w_j\) are bounded by \(M=1+\|G_v\|\). Both matrix spectra lie in \([0,M]\). Approximate \(t\mapsto\sqrt t\) uniformly there by a polynomial. Functional calculus bounds the two approximation errors, and evaluating a fixed polynomial is norm continuous. Thus \(h\to0\) with \(\|G_w-G_v\|\), including at singular matrices. Choose \(d\le1\) so that \((1+\sqrt M)h<\varepsilon\). Finally, \(Z^\perp\) has dimension \(\kappa\) because removal of a finite-dimensional subspace leaves the dimension of an infinite Hilbert space unchanged. The same construction in that target proves the last assertion.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}196-\allowbreak{}210}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Klaus Bichteler (1969/1970), A generalization to the non-separable case of Takesaki's duality theorem for C*-algebras, Unnumbered lemma following Proposition 4(ii), p. 92 (digitized volume, PDF p. 99). Bichteler cites Dixmier, §3.5.6, for the proof; Sergio Andrés Yuhjtman (2013, version 3 (2015)), The quasi-state space of a C*-algebra is a topological quotient of the representation space, Lemma 2.2, source lines 175–197; comparison with Propositions 2.3–2.4, lines 199–250; Bruce Blackadar (2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, revised author version, II.2.3.2(iii) and II.2.3.3, pp. 63–64, uniform approximation and continuity for varying normal elements}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}196-\allowbreak{}210}
 \unituses{\ref{oa:representation-fields-rotation}}\end{unitnotes}
 \begin{standing}A is an arbitrary C*-algebra; H is infinite dimensional of Hilbert dimension κ at least that of every cyclic representation of A. Rep(A,H) includes degenerate representations with their zero complements. No separability is assumed.\end{standing}
 \begin{theorem}[{Evaluation at a fixed unit vector is a continuous surjective quotient map from the representation space onto the quasi-state space}\unittag{07EZ}]\label{oa:representation-fields-quotient}
@@ -5104,9 +5091,19 @@ Let \(A=c_0(\mathbb N)\), fix a rank-one projection \(P\), and put \(\pi_n(a)=a_
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}348-\allowbreak{}348}
 \unituses{\ref{oa:representation-fields-bidual}, \ref{oa:representation-fields-continuous}}\end{unitnotes}
 \begin{example}[{Nearly equal Gram matrices of matching tuples can have unequal ranks}\unittag{07F3}]\label{oa:representation-fields-rank-jump}
-With orthonormal \(e_0,e_1\), take \(v_0=w_0=e_0\), \(v_1=0\), and \(w_1=\delta e_1\). The Gram matrices differ by \(\operatorname{diag}(0,|\delta|^2)\), although one has rank one and the other rank two when \(\delta\ne0\). Lemma 5.2 allows this: it matches the unit vectors exactly and the second vectors within \(|\delta|\). Inverting a Gram matrix would exclude this necessary case.
+Arbitrarily close Gram matrices can have different ranks even when one fixed unit vector agrees in both tuples. In a complex Hilbert space with orthonormal vectors \(e_0,e_1\), take \(v=(e_0,0)\) and \(w=(e_0,\delta e_1)\), with \(\delta\ne0\). Then the ranks are one and two, the operator-norm difference of the Gram matrices is \(|\delta|^2\), and the largest distance between corresponding vectors is \(|\delta|\).
 \end{example}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}350-\allowbreak{}350}
+\begin{proof}
+Orthogonality makes the off-diagonal entries zero, and the diagonal entries are the squared norms. Hence
+\[
+ G_v=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ G_w=\begin{pmatrix}1&0\\0&|\delta|^2\end{pmatrix}.
+\]
+Counting their nonzero diagonal entries gives the two ranks. Their difference vanishes on the first coordinate and multiplies the second by \(|\delta|^2\), up to sign. Its norm is therefore \(|\delta|^2\). The identity on the ambient space fixes the first vector and the second-coordinate vector error is exactly \(\|\delta e_1\|=|\delta|\). Taking nonzero \(\delta\) tending to zero proves the assertion and tests the singular case in the matching lemma.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Bruce Blackadar (2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, revised author version, II.6.6.1, opening matrix representation on a Hilbert direct sum; II.2.3.2, pp. 63–64, continuous functional calculus; Klaus Bichteler (1969/1970), A generalization to the non-separable case of Takesaki's duality theorem for C*-algebras, Unnumbered lemma following Proposition 4(ii), p. 92 (digitized volume, PDF p. 99). Bichteler cites Dixmier, §3.5.6, for the proof}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}representation-\allowbreak{}fields-\allowbreak{}and-\allowbreak{}quasi-\allowbreak{}state-\allowbreak{}duality.\allowbreak{}md:\allowbreak{}350-\allowbreak{}350}
 \unituses{\ref{oa:representation-fields-gram}}\end{unitnotes}
 \begin{example}[{Even for the unital algebra ℂ, forcing a new unit realizes all quasi-state norms between zero and one}\unittag{07F4}]\label{oa:representation-fields-unit-example}
 For \(A=\mathbb C\), quasi-states are \(\varphi_t(\lambda)=t\lambda\), \(0\le t\le1\). The forced unitization is isomorphic to \(\mathbb C\oplus\mathbb C\) by \((a,\lambda)\mapsto(a+\lambda,\lambda)\). Under this identification, \(\varphi_t^+\) is the state with weights \(t\) and \(1-t\). Its state space is the whole interval \(Q(A)\). Simply keeping the old identity would retain only the state \(t=1\), and would lose the quotient construction at smaller norms.

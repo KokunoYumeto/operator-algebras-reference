@@ -12,8 +12,9 @@ use, under CC0 1.0.
 - **On the web:** a page for every section of the 84 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
   reference shows the statement it points to; the search covers the whole text.
-- **As a PDF:** [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf), 17,091 pages. It is the state of 2 December 2026, in the
-  lessons' own text; the web pages carry the integrated text described below, and an updated PDF will follow.
+- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-11/OA_REFERENCE.pdf), 18,181 pages (89 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-11), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **The text:** the lessons' own text of 2 December 2026, except the 2,023 units that the rework described below had reworked against
+  their sources and checked by 10 December 2026; each unit says which it is.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
 
 ## Why it exists
@@ -38,19 +39,37 @@ of the 25,485 units against the literature:
 - a reading of Kirchberg's monograph on the classification of purely infinite C\*-algebras, published in 2025 after his death, with
   1,808 of its passages placed in the reference.
 
-Corrections of printed statements in the literature, each with its counterexample and with what does hold, are on the site with the
-units they concern ([what is new, unit by unit](https://kokunoyumeto.github.io/operator-algebras-reference/integration/index.html)).
-Claude Opus 5.5 (Anthropic) at effort max assembled the site, the tags and the records.
+The pass's records, with its rows and its checks, are in [`integration/`](integration/). Its text is not printed here: it had written the
+mathematics of 15,077 statements and 6,883 proofs as plain text with Unicode symbols, which cannot be typeset, so the site went back to
+the lessons' text of 2 December 2026, and the rework below takes the pass's findings in one unit at a time, each checked against its
+source. Claude Opus 5.5 (Anthropic) at effort max assembled the site, the tags and the records.
+
+## The rework (since 8 December 2026)
+
+A rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_OPERATOR_ALGEBRAS) takes the 25,485 units one at a time, in the reading
+order. For each it compares the lessons' text and the integration pass's text with the human source the unit is credited to, read at
+its locator; establishes the correct statement and proof; and writes both in full, in LaTeX, to the standard of the Stacks project. A
+unit counts as done only when its row is complete and a separate worker of the run, who did not write it, has checked the statement
+against the source and against the proof, the proof step by step, and the LaTeX.
+
+At its checkpoint 48 (10 December 2026) 2,023 units were done, and all of them are printed on the site and in the PDF with the
+rework's statement, proof, sources and checks: 599 correct as the lessons had them, 1,272 with the integration pass's change kept,
+152 corrected; 44 of them are presented with another unit that states the same, and 8 are not kept as separate results. Their
+strongest separate check is an independent re-proof for 226 of them and a targeted proof check for 1,797. The other 23,462 units
+show the lessons' text of 2 December 2026, unchanged. No unit has been reviewed by a human expert. The reworked units and their checks are in
+[`rework/`](rework/) and on the site ([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)); both
+are brought up to date as the rework goes on.
 
 ## What comes next
 
 A series of volumes written from this reference, each result placed in the human literature first and its open sources linked, for
 [Hexagon](https://hexagonmath.org).
 
-## The PDF and the data, in detail (state of 2 December 2026)
+## The PDF and the data, in detail
 
-[`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) (17091 pages) is the reference as far as the review
-has reached: 84 chapters with 25485 units, 18018 of them with their proofs, and 3992
+[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-11/OA_REFERENCE.pdf) (18,181 pages, in the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-11)) is the reference as far as the review
+has reached, with the 2,023 units reworked by 10 December 2026 set in the rework's text (since 11 December 2026): 84 chapters with
+25485 units, 18,855 of them with their proofs, and 3992
 restatements listed under the unit that is their home. It is the review's final return of 29 November 2026 with the reading pass over every lesson of the reference (1074 lesson files) taken in
 (READING_REFERENCES, from its checkpoint ?, 2 December 2026): the pass decided every record the review had left, as 10,328 new units and 3,277
 restatements under their homes; the lessons' 0 exercises were placed by script after the units before them.
@@ -64,7 +83,10 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
 [`tags/tags`](tags/tags). A tag is never changed or reused; a unit that leaves the reference keeps its tag, listed in
 [`tags/obsolete`](tags/obsolete). In the PDF the head of each unit ends with its tag, which links to the unit's web page.
 
-- **The text is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
+- **The reworked units** (2,023 by 10 December 2026) are printed in the rework's text: its title, statement and proof in its own
+  LaTeX, as the run wrote them, with a note of who reworked and checked the unit, the outcome, its place in the series and the
+  sources read with their locators. Their records are in [`rework/`](rework/).
+- **The text of the other units is the lessons' own.** Each unit is the CC0 lesson text at the lines the review cut for it, converted from
   Markdown to LaTeX by pandoc and not rewritten. Left out are only the lesson's own heading of a statement or proof
   (the environment prints one) and its links to other lesson files (a unit's references are its "Uses" line). Where a
   cut ended or began inside a displayed formula, it was carried to the line that closes or opens the display (the
@@ -81,7 +103,9 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   check events among the others, and its report in `review/READING_REPORT.md`. The units have their permanent tags
   since 30 November 2026.
 - **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
-  from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the PDF builds with pdfLaTeX with no errors and no undefined references, and has 2 overfull boxes beyond 2pt (the widest 2pt), listed in the build log, still to be fixed in the build. Formulas written for
+  from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the
+  reworked units were set into the chapters by `rework_pdf.py` (the same, 11 December 2026), which declares the characters their
+  text brings (Vietnamese letters in the T5 encoding, Cyrillic runs in T2A). The PDF builds with pdfLaTeX with no errors and no undefined references, and has 2 overfull boxes beyond 2pt (the widest 2.03pt), listed in the build log. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
   list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
@@ -116,4 +140,4 @@ cited from the [Stacks project](https://stacks.math.columbia.edu) and our
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026.
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 December 2026.

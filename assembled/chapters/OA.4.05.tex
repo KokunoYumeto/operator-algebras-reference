@@ -2297,9 +2297,27 @@ The last inequality uses \(Q_eP\subset P\) and self-duality. Thus \(d_+=0\), pro
 \unituses{\ref{oa:the-quarter-modular-power-of-x-defines-an-injective-bounded-linear-embedding-of-m-with-exact-norm}, \ref{oa:natural-cone-orthogonality-is-exactly-orthogonality-of-functional-supports}, \ref{oa:every-projection-has-a-faithful-standard-cone-corner}}\end{unitnotes}
 \begin{standing}(M,H,J,P) is one fixed standard form. Cone order means η−ξ∈P. Positive functional vectors are the unique representatives in P; s(η) denotes the support of a cone vector. For a faithful normal bounded functional χ, Θχ(x)=Δχ\textasciicircum{}(1/4)xξχ for x∈M. Inner products are linear in the first variable. For comparison φ,ψ are faithful finite normal functionals, allowed any positive mass. D=Δψ,φ is the relative modular operator on their common standard space and D\textasciicircum{}(1/2)xξφ=Jx*ξψ. Endpoint continuations are bounded on the closed lower quarter strip, σ-weakly continuous there and norm holomorphic inside.\end{standing}
 \begin{lemma}[{A half-power graph core is a quarter-power graph core}\unittag{0AGE}]\label{oa:a-half-power-graph-core-is-a-quarter-power-graph-core}
-The space \(M\xi_\varphi\) is a core for \(\Delta_\varphi^{1/2}\), by the finite Tomita construction. It is also a core for \(\Delta_\varphi^{1/4}\): truncate a vector in the latter domain to bounded spectral bands, then approximate each truncation in the half-power graph norm. The estimate \(\|\Delta_\varphi^{1/4}w\|^2\le\|w\|\|\Delta_\varphi^{1/2}w\|\) makes these approximations converge in the quarter-power graph norm. For a quarter-domain vector, choose such a sequence from \(M\xi_\varphi\). Inequality (PA.2) makes its images under \(D^{1/4}\) Cauchy. Closedness of \(D^{1/4}\) therefore proves
+Let \(T\) be positive self-adjoint. Every graph core for \(T^{1/2}\) is also a graph core for \(T^{1/4}\).
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}positive-\allowbreak{}cone-\allowbreak{}automorphisms.\allowbreak{}md:\allowbreak{}81-\allowbreak{}81}
+\begin{proof}
+For \(v\in D(T^{1/4})\), the bounded spectral cuts \(v_n=E_T([0,n])v\) lie in \(D(T^{1/2})\) and converge to \(v\) in the quarter-power graph norm: the squared tails are the integrals of \(1+t^{1/2}\) against the scalar spectral measure on \((n,\infty)\). On \(D(T^{1/2})\) the spectral inner-product formula and Cauchy--Schwarz give
+\[
+ \|T^{1/4}w\|^2=\langle T^{1/2}w,w\rangle\le\|w\|\,\|T^{1/2}w\|.
+\]
+For each \(n\) approximate \(v_n\) within \(1/n\) in half-power graph norm by a vector of the given core. The estimate makes the quarter-power error tend to zero as well, proving the claim.
+
+In the finite Tomita construction for a faithful normal positive functional \(\varphi\), the space \(M\xi_\varphi\) is a half-power core, hence a quarter-power core. For another faithful finite normal functional \(\psi\) on the same standard form let \(D=\Delta_{\psi,\varphi}\) and suppose \(\xi_\varphi-\xi_\psi\) belongs to the natural cone. The defining relative Tomita pairing \(D^{1/2}x\xi_\varphi=Jx^*\xi_\psi\), together with \(J\xi_\psi=\xi_\psi\), gives
+\[
+ \|D^{1/4}x\xi_\varphi\|^2
+ =\langle\xi_\psi,xJxJ\xi_\varphi\rangle
+ \le\langle\xi_\varphi,xJxJ\xi_\varphi\rangle
+ =\|\Delta_\varphi^{1/4}x\xi_\varphi\|^2 .\tag{PA.2}
+\]
+Here \(xJxJ\) preserves the natural cone and the cone is self-dual. Apply this inequality to differences in the quarter-power core. For \(v\in D(\Delta_\varphi^{1/4})\) take core vectors converging to it in the quarter-power graph norm. Their images under \(D^{1/4}\) are Cauchy. Closedness yields \(v\in D(D^{1/4})\) and \(\|D^{1/4}v\|\le\|\Delta_\varphi^{1/4}v\|\).
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Konrad Schmüdgen (2012), Unbounded Self-adjoint Operators on Hilbert Space, Chapter 4, Theorem 4.13, (4.26)–(4.28), and Proposition 4.15, (4.32)–(4.33); Bruce Blackadar (2006; author revision 2017), Operator Algebras: Theory of C*-Algebras and von Neumann Algebras, III.4.1.2–4, pp. 312–313; Masamichi Takesaki (2003), Theory of Operator Algebras II, IX §1, Exercise 8(c), pp. 163–164}
+\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}positive-\allowbreak{}cone-\allowbreak{}automorphisms.\allowbreak{}md:\allowbreak{}81-\allowbreak{}81}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Encyclopaedia of Mathematical Sciences 125, Exercise IX.1(8)} (2003)}
 \unituses{\ref{oa:spectral-cutoffs-form-and-operator-cores}}\end{unitnotes}
 \begin{standing}(M,H,J,P) is one fixed standard form. Cone order means η−ξ∈P. Positive functional vectors are the unique representatives in P; s(η) denotes the support of a cone vector. For a faithful normal bounded functional χ, Θχ(x)=Δχ\textasciicircum{}(1/4)xξχ for x∈M. Inner products are linear in the first variable. For comparison φ,ψ are faithful finite normal functionals, allowed any positive mass. D=Δψ,φ is the relative modular operator on their common standard space and D\textasciicircum{}(1/2)xξφ=Jx*ξψ. Endpoint continuations are bounded on the closed lower quarter strip, σ-weakly continuous there and norm holomorphic inside.\end{standing}

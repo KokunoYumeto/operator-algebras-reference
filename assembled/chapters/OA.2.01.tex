@@ -1237,9 +1237,20 @@ For clarity, a continuous function on \(X\) vanishing at \(q\) has compact level
 
 \section{Algebraic derivations, norm-continuous flows and full fixed corners}
 \begin{lemma}[{The bounded operators on a Banach space form a Banach algebra with a norm-convergent geometric resolvent series}\unittag{074D}]\label{oa:dfd-the-bounded-operators-on-a-banach-space-form-a-banach-algebra-with-a-norm-convergent-ge}
-The bounded operators on a Banach space form a Banach algebra: an operator-norm Cauchy sequence has pointwise limits, these define a bounded linear map, and the original sequence converges to it in operator norm. Absolutely summable operator series therefore converge. In particular \(\sum_{n\ge0}R^n\) is the inverse of \(I-R\) when \(\|R\|<1\), by multiplying its partial sums and letting their remainders tend to zero.
+For a real or complex Banach space \(X\), the bounded operators \(B(X)\), with the operator norm and composition, form a Banach algebra. Every absolutely summable series of operators converges in norm. If \(R\in B(X)\) and \(\|R\|<1\), then
+\[
+ (I-R)^{-1}=\sum_{n\ge0}R^n .
+\]
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L34.\allowbreak{}md:\allowbreak{}85-\allowbreak{}85}
+\begin{proof}
+Take an operator-norm Cauchy sequence \((T_n)\). It has a uniform norm bound \(C\), and for each \(x\in X\) the estimate \(\|T_nx-T_mx\|\le\|T_n-T_m\|\|x\|\) makes its values Cauchy in \(X\). Write \(Tx\) for the pointwise limit. Taking limits in linear identities shows linearity, and \(\|Tx\|\le C\|x\|\) shows boundedness. Given \(\varepsilon>0\), choose a Cauchy threshold \(N\); for \(n,m\ge N\) the difference is bounded by \(\varepsilon\|x\|\). Letting \(m\) increase and taking the supremum over the unit ball gives \(\|T_n-T\|\le\varepsilon\). The composition estimate \(\|ST\|\le\|S\|\|T\|\) follows by applying both factors successively. This proves the Banach algebra assertion, also on the zero space.
+
+If \(\sum_j\|A_j\|<\infty\), a scalar tail bounds every operator-norm tail, and completeness gives a sum. Apply this to the powers of \(R\). The scalar bound \(\sum_{n>N}\|R\|^n=\|R\|^{N+1}/(1-\|R\|)\) tends to zero. Multiplying a finite geometric sum by \(I-R\) on either side telescopes to \(I-R^{N+1}\). Taking limits in operator norm gives both inverse identities.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitseries{not kept as a separate result}
+\unitread{Chin-Lung Wang (2012), Banach Calculus, §1.1, Exercises 1 and 3 and the submultiplicativity calculation between them, p. 2; §2.1.3 p. 5; Bruce K. Driver (2020), Functional Analysis Tools with Examples; version 13 February 2020 (file 241Functional\_2020\_Ver4.pdf), §2.1, Example 2.3(1) p. 21, Proposition 2.12 and Corollary 2.15 pp. 23–24}
+\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L34.\allowbreak{}md:\allowbreak{}85-\allowbreak{}85}
 \unituses{\ref{oa:bounded-operator-space-completeness}}\end{unitnotes}
 
 \section{Norm logarithms of near-identity automorphisms}

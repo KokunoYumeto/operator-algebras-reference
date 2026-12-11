@@ -847,13 +847,22 @@ For any \(\mathfrak g\)-valued form \(\alpha\), direct expansion gives
 \unituses{\ref{oa:curvature-lie-1}, \ref{oa:curvature-lie-129}, \ref{oa:scalar-exterior-7}}\end{unitnotes}
 \begin{standing}Manifolds are finite-dimensional smooth Hausdorff and second countable. The coefficient Lie algebra is finite-dimensional and real; complex representation spaces retain complex-linear matrix action and real-linear differentialr. Forms have nonnegative integer degree. The bracket uses the stated shuffle convention. Matrix products usem(S,T)=ST and the action usesmu(T,w)=Tw after the scalar wedge, with unchanged coefficient order. W is a fixed finite-dimensional real or complex vector space andB is any smoothEnd(W)-\allowbreak{}valued one-form; the actual mapsm andmu are retained.\end{standing}
 \begin{lemma}[{The ordered matrix exterior operator squares to its matrix curvature}\unittag{02NB}]\label{oa:curvature-bianchi-229}
-For the general representation put \(B=r(\omega)\). The ordinary product rule for matrix-valued forms follows by summing scalar wedge products over matrix indices. It gives
+Let \(B\) be a smooth one-form on a manifold with values in the endomorphisms of a finite-dimensional real or complex space \(V\). On \(V\)-valued forms set \(D\alpha=d\alpha+B\wedge\alpha\), composing matrix factors in their written order. Then
 \[
-(d+B\wedge)^2\alpha=(dB+B\wedge B)\wedge\alpha.
+ D^2\alpha=(dB+B\wedge B)\wedge\alpha.
 \]
-The two terms containing \(B\wedge d\alpha\) have opposite signs and cancel. At two tangent vectors \(v,w\), (A.11) gives
+In a representation with connection form \(\omega\) this applies to \(B=r(\omega)\), where \(r\) is the infinitesimal representation.
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}298-\allowbreak{}302}
+\begin{proof}
+In a basis, the \(i\)-th component of \(B\wedge\alpha\) is \(\sum_j B_{ij}\wedge\alpha_j\). Since every \(B_{ij}\) has degree one, componentwise scalar differentiation gives
+\[
+ d(B\wedge\alpha)=dB\wedge\alpha-B\wedge d\alpha.
+\]
+Expanding the square now cancels the negative term against the positive term from applying \(B\wedge\) to \(d\alpha\); \(d^2\alpha=0\). The remaining double sum in component \(i\) is \(\sum_{j,k}B_{ij}\wedge B_{jk}\wedge\alpha_k\), the component of the associative product \((B\wedge B)\wedge\alpha\). In particular \((B\wedge B)(v,w)=[B(v),B(w)]\). This is Nicolaescu's local curvature computation, Example 3.3.12, with his graded differentiation rule (Proposition 3.3.8) applied in every form degree.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Liviu I. Nicolaescu (2007), Lectures on the Geometry of Manifolds, §3.3.3, Proposition 3.3.8, Lemma 3.3.10 and Definition 3.3.11 p.102; Example 3.3.12 p.103}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}298-\allowbreak{}302}
 \unituses{\ref{oa:scalar-exterior-7}, \ref{oa:scalar-exterior-83}}\end{unitnotes}
 \begin{standing}Manifolds are finite-dimensional smooth Hausdorff and second countable. The coefficient Lie algebra is finite-dimensional and real; complex representation spaces retain complex-linear matrix action and real-linear differentialr. Forms have nonnegative integer degree. The bracket uses the stated shuffle convention. Matrix products usem(S,T)=ST and the action usesmu(T,w)=Tw after the scalar wedge, with unchanged coefficient order. rho:G→GL(W) is smooth; g is its real source Lie algebra andomega is an arbitraryg-valued one-form on a smooth manifold.\end{standing}
 \begin{lemma}[{The differentiated representation carries formal curvature to matrix curvature}\unittag{02NC}]\label{oa:curvature-bianchi-230}
@@ -3137,77 +3146,78 @@ For a quotient group one restricts the summation to the allowed shifted weights.
 \section{Double vertical tangent and affine differences}
 \begin{standing}Manifolds and bundles are finite-dimensional smooth Hausdorff and second countable. The bundle mapF:E→Eprime covers the same baseM and is an arbitrary smooth map. VE is the vertical tangent ofE→M. In V(VE), the base is the compositeVE→M, so the fixed-base fibre isT(T(E\_x)). Coordinate order is(x;y,u;v,w), withu the first epsilon derivative andv the firstt derivative. Affine differences compare points in one fibre of the displayed double projection.\end{standing}
 \begin{lemma}[{Double vertical tangent coordinates have the exact two-parameter realization}\unittag{02QW}]\label{oa:vertical-interchange-241}
-Our order is the ordinary tangent order: \((x;y,u)\) is the point of \(VE\), and \((v,w)\) is its vertical tangent vector. Thus for a two-parameter map \(a(t,\epsilon)\) inside a fixed fibre, representing
-\(\left.\partial_t\right|_0\left.\partial_\epsilon\right|_0a(t,\epsilon)\),
-we have
+Let \(E\to M\) be a smooth fibre bundle and fix \(x\in M\). In a chart of \(E_x\), a point of \(T(T E_x)\) has coordinates \((y,u;v,w)\) realized by a two-parameter fibre map \(a(t,\varepsilon)\):
 \[
-y=a(0,0),\quad u=\partial_\epsilon a(0,0),\quad
-v=\partial_t a(0,0),\quad w=\partial_t\partial_\epsilon a(0,0).
+ (y,u;v,w)=(a,\partial_\varepsilon a;\partial_t a,\partial_t\partial_\varepsilon a)(0,0).
 \]
+Here the point of \(TE_x\) is \((y,u)\) and its tangent vector is \((v,w)\).
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}351-\allowbreak{}357}
+\begin{proof}
+For each \(t\), differentiating the curve \(\varepsilon\mapsto a(t,\varepsilon)\) gives the coordinate pair \((a(t,0),\partial_\varepsilon a(t,0))\) in \(TE_x\). Differentiate this pair in \(t\) to get the stated four entries. Conversely, in the open coordinate image choose \(a(t,\varepsilon)=y+\varepsilon u+tv+t\varepsilon w\); restricting both parameters near zero keeps the polynomial in that image. Composing with the inverse chart gives a smooth map into the fixed fibre, with exactly the prescribed entries. Under a new coordinate map \(b\), the fourth entry becomes \(Db(y)w+D^2b(y)[v,u]\), as required by differentiating the tangent chart twice. This also explains the flip of the two middle entries in Kolář, Michor and Slovák §6.12.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §§6.11–6.12, pp.54–56, the canonical flip and property (6)}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}351-\allowbreak{}357}
 \unituses{\ref{oa:vertical-interchange-bundle-49}}\end{unitnotes}
 \begin{standing}Manifolds and bundles are finite-dimensional smooth Hausdorff and second countable. The bundle mapF:E→Eprime covers the same baseM and is an arbitrary smooth map. VE is the vertical tangent ofE→M. In V(VE), the base is the compositeVE→M, so the fixed-base fibre isT(T(E\_x)). Coordinate order is(x;y,u;v,w), withu the first epsilon derivative andv the firstt derivative. Affine differences compare points in one fibre of the displayed double projection.\end{standing}
 \begin{lemma}[{The second vertical derivative has its full Hessian transformation term}\unittag{02QX}]\label{oa:vertical-interchange-242}
-For a change of fibre coordinates \(z=f(x,y)\), keep \(x\) fixed while taking the two fibre derivatives. The chain and product rules give
-\begin{equation*}
-\begin{aligned}
-z&=f(x,y),&
-u_z&=f_yu,&
-v_z&=f_yv,\\
-w_z&=f_yw+f_{yy}(v,u).
-\end{aligned}
-\tag{B.4}
-\end{equation*}
+For a smooth fibre bundle \(E\to M\), take vertical tangents twice over \(M\). Thus at each \(x\in M\) we work in \(T(TE_x)\). In fibre coordinates \((y,u;v,w)\) the two first components are the ordered derivatives \(u=\partial_\epsilon a\), \(v=\partial_t a\), and \(w=\partial_t\partial_\epsilon a\) of a fibre map at the parameter origin. A fibre-coordinate change \(z=f(x,y)\) induces the exact transformation\[
+ (y,u;v,w)\longmapsto\bigl(f(x,y),D_yf\,u;D_yf\,v,D_yf\,w+D_y^2f[v,u]\bigr).
+\]
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}375-\allowbreak{}383}
+\begin{proof}
+Differentiate \(f(x,a(t,\epsilon))\) first in \(\epsilon\); the resulting fibre component is \(D_yf(x,a)\partial_\epsilon a\). Differentiation in \(t\) sends this to \(D_y^2f(x,y)[v,u]+D_yf(x,y)w\), because the base point \(x\) is held fixed. The other components come from the two first derivatives separately. Every tuple is realized in an open chart by \(a=y+tv+\epsilon u+t\epsilon w\) near zero. All derivatives in the displayed law are evaluated at \((x,y)\). A one-dimensional test \(f(y)=y+y^2\) near zero, with \(u=v=1\), \(w=0\), gives mixed component two, so omitting the Hessian would already fail for a legitimate local coordinate change.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §§6.11–6.12 pp.54–56, tangent chart and flip properties (1)–(6); Gustavo Amílcar Saldaña Moncada; Gregor Weingart (2022), On Connections and their Curvatures, §2, displays labelled theta and swap, paragraph before vconex; affine difference paragraph after cross}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}375-\allowbreak{}383}
 \unituses{\ref{oa:vertical-interchange-bundle-49}, \ref{oa:elementary-smooth-89}, \ref{oa:elementary-smooth-90}, \ref{oa:scalar-exterior-6}}\end{unitnotes}
 \begin{standing}Manifolds and bundles are finite-dimensional smooth Hausdorff and second countable. The bundle mapF:E→Eprime covers the same baseM and is an arbitrary smooth map. VE is the vertical tangent ofE→M. In V(VE), the base is the compositeVE→M, so the fixed-base fibre isT(T(E\_x)). Coordinate order is(x;y,u;v,w), withu the first epsilon derivative andv the firstt derivative. Affine differences compare points in one fibre of the displayed double projection.\end{standing}
 \begin{lemma}[{Hessian symmetry makes the interchange a global involution}\unittag{02QY}]\label{oa:vertical-interchange-243}
-On \(V(VE)\) there is a canonical smooth involution \(\kappa\). In local fibre coordinates its rule is
-\begin{equation*}
-\kappa(x;y,u;v,w)=(x;y,v;u,w).
-\tag{B.1}
-\end{equation*}
-Our order is the ordinary tangent order: \((x;y,u)\) is the point of \(VE\), and \((v,w)\) is its vertical tangent vector. Thus for a two-parameter map \(a(t,\epsilon)\) inside a fixed fibre, representing
-\(\left.\partial_t\right|_0\left.\partial_\epsilon\right|_0a(t,\epsilon)\),
-we have
-\[
-y=a(0,0),\quad u=\partial_\epsilon a(0,0),\quad
-v=\partial_t a(0,0),\quad w=\partial_t\partial_\epsilon a(0,0).
-\]
-The double projection is
-\begin{equation*}
-\Pi(x;y,u;v,w)=((x;y,u),(x;y,v))\in VE\times_E VE.
-\tag{B.2}
-\end{equation*}
+For a smooth fibre bundle \(E\to M\), take vertical tangents twice over \(M\). Thus at each \(x\in M\) we work in \(T(TE_x)\). In fibre coordinates \((y,u;v,w)\) the two first components are the ordered derivatives \(u=\partial_\epsilon a\), \(v=\partial_t a\), and \(w=\partial_t\partial_\epsilon a\) of a fibre map at the parameter origin. The rule \(\kappa(y,u;v,w)=(y,v;u,w)\) defines a smooth involution of \(V(VE)\). It exchanges \(\pi_{TE_x}\) and \(T\pi_{E_x}\), the two projections to \(TE_x\).
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}346-\allowbreak{}361}
+\begin{proof}
+Differentiate \(f(x,a(t,\epsilon))\) first in \(\epsilon\); the resulting fibre component is \(D_yf(x,a)\partial_\epsilon a\). Differentiation in \(t\) sends this to \(D_y^2f(x,y)[v,u]+D_yf(x,y)w\), because the base point \(x\) is held fixed. The other components come from the two first derivatives separately. Every tuple is realized in an open chart by \(a=y+tv+\epsilon u+t\epsilon w\) near zero. In a chart the derivative law is\[
+ (y,u;v,w)\longmapsto\bigl(f(x,y),D_yf\,u;D_yf\,v,D_yf\,w+D_y^2f[v,u]\bigr).
+\]The Hessian is symmetric on the fibre, so applying this law before or after swapping \(u,v\) gives identical mixed coordinates. Chart independence and smoothness in \(x\) follow. The square of the flip is the identity. The tangent projection produces \((y,u)\) and the derivative of the underlying tangent-bundle projection produces \((y,v)\), which proves the exchange. This is the fibrewise involution of Saldaña Moncada and Weingart §2 and Kolář–Michor–Slovák §6.12.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Gustavo Amílcar Saldaña Moncada; Gregor Weingart (2022), On Connections and their Curvatures, §2, displays labelled theta and swap, paragraph before vconex; affine difference paragraph after cross; Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §§6.11–6.12 pp.54–56, tangent chart and flip properties (1)–(6)}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}346-\allowbreak{}361}
 \unituses{\ref{oa:vertical-interchange-242}}\end{unitnotes}
 \begin{standing}Manifolds and bundles are finite-dimensional smooth Hausdorff and second countable. The bundle mapF:E→Eprime covers the same baseM and is an arbitrary smooth map. VE is the vertical tangent ofE→M. In V(VE), the base is the compositeVE→M, so the fixed-base fibre isT(T(E\_x)). Coordinate order is(x;y,u;v,w), withu the first epsilon derivative andv the firstt derivative. Affine differences compare points in one fibre of the displayed double projection.\end{standing}
 \begin{lemma}[{The common-fibre Hessian term gives the intrinsic affine action and difference}\unittag{02QZ}]\label{oa:vertical-interchange-244}
-Each fibre of \(\Pi\) is an affine space modelled on \(V_{(x,y)}E\). Its canonical difference is
-\begin{equation*}
-(x;y,u;v,w)-_\Pi(x;y,u;v,\widehat w)
-=(x;y,w-\widehat w).
-\tag{B.3}
-\end{equation*}
+Let \(\Pi:V(VE)\to VE\times_E VE\) send \((x;y,u;v,w)\) to \(((x;y,u),(x;y,v))\), where the vertical directions in the iteration are taken over \(M\). Its fibre at a fixed ordered pair is canonically an affine space modeled on \(V_{(x,y)}E\). If \(A,B\) have mixed coordinates \(w,\widetilde w\) there, their difference has vertical coordinate \(w-\widetilde w\).
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}363-\allowbreak{}367}
+\begin{proof}
+Both points have the same linear map \(D_yf\) and translation \(D_y^2 f[v,u]\) in the transformed fourth coordinate. Subtraction cancels the translation, so \(w-\widetilde w\) transforms exactly as a fibre tangent. Conversely a tangent \(h\) acts by \(w\mapsto w+h\), and the same identity makes the action intrinsic. The fibre is nonempty and every possible fourth coordinate occurs by the two-parameter polynomial realization. Thus the action is free and transitive. Kolář–Michor–Slovák §50.3 uses opposite projections for its strong difference: in those symbols the same-fibre difference here is \(A\div(\kappa B)\). Saldaña Moncada and Weingart §2 explicitly identify the affine model after their curvature commutator formula.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Gustavo Amílcar Saldaña Moncada; Gregor Weingart (2022), On Connections and their Curvatures, §2, displays labelled theta and swap, paragraph before vconex; affine difference paragraph after cross; Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §50.2(4), §50.3 formula (1) and following naturality lemma, pp.391–392; Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §§6.11–6.12 pp.54–56, tangent chart and flip properties (1)–(6)}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}363-\allowbreak{}367}
 \unituses{\ref{oa:vertical-interchange-242}, \ref{oa:vertical-interchange-bundle-49}}\end{unitnotes}
 \begin{standing}Manifolds and bundles are finite-dimensional smooth Hausdorff and second countable. The bundle mapF:E→Eprime covers the same baseM and is an arbitrary smooth map. VE is the vertical tangent ofE→M. In V(VE), the base is the compositeVE→M, so the fixed-base fibre isT(T(E\_x)). Coordinate order is(x;y,u;v,w), withu the first epsilon derivative andv the firstt derivative. Affine differences compare points in one fibre of the displayed double projection.\end{standing}
 \begin{lemma}[{Every smooth bundle map preserves the interchange and affine difference}\unittag{02R0}]\label{oa:vertical-interchange-245}
-Every smooth bundle map \(F:E\to E'\) over \(M\) induces maps \(VF,VVF\); they commute with \(\kappa\), and \(VVF\) preserves these affine differences with linear part \(VF\).
+For a smooth bundle map \(F:E\to E'\) over \(M\), the iterated fibrewise derivative \(VVF\) commutes with the canonical interchange \(\kappa\). If \(A,B\) have the same double projection in \(V(VE)\), their images have the same double projection and
+\[
+ VVF(A)-_{\Pi'}VVF(B)=VF(A-_{\Pi}B).
+\]
+Thus the induced map between each pair of affine fibres has linear part \(VF\).
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}369-\allowbreak{}369}
+\begin{proof}
+Use local fibre coordinates \(F(x,y)=(x,f(x,y))\). Applying the two-variable chain rule to a representative gives the two first derivatives \(D_yf\,u,D_yf\,v\) and mixed derivative \(D_yf\,w+D_y^2 f[v,u]\). Hessian symmetry proves the commutation assertion. For the two points in the same ordered joint fibre the first derivatives agree in both images, while the difference of the mixed derivatives is exactly \(D_yf(w-\widetilde w)\). This proves the affine identity, also for a constant map or a map of nonmaximal rank. With the second argument flipped it is the strong-difference naturality lemma of Kolář–Michor–Slovák §50.3.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §§6.11–6.12 pp.54–56, tangent chart and flip properties (1)–(6); Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §50.2(4), §50.3 formula (1) and following naturality lemma, pp.391–392; Gustavo Amílcar Saldaña Moncada; Gregor Weingart (2022), On Connections and their Curvatures, §2, displays labelled theta and swap, paragraph before vconex; affine difference paragraph after cross}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}369-\allowbreak{}369}
 \unituses{\ref{oa:vertical-interchange-242}, \ref{oa:vertical-interchange-243}, \ref{oa:vertical-interchange-244}}\end{unitnotes}
 \begin{standing}Manifolds and bundles are finite-dimensional smooth Hausdorff and second countable. The bundle mapF:E→Eprime covers the same baseM and is an arbitrary smooth map. VE is the vertical tangent ofE→M. In V(VE), the base is the compositeVE→M, so the fixed-base fibre isT(T(E\_x)). Coordinate order is(x;y,u;v,w), withu the first epsilon derivative andv the firstt derivative. Affine differences compare points in one fibre of the displayed double projection.\end{standing}
 \begin{lemma}[{The double vertical interchange and its affine fibres}\unittag{02R1}]\label{oa:vertical-interchange-8}
 On \(V(VE)\) there is a canonical smooth involution \(\kappa\). In local fibre coordinates its rule is
-\begin{equation*}
+\[
 \kappa(x;y,u;v,w)=(x;y,v;u,w).
 \tag{B.1}
-\end{equation*}
+\]
 Our order is the ordinary tangent order: \((x;y,u)\) is the point of \(VE\), and \((v,w)\) is its vertical tangent vector. Thus for a two-parameter map \(a(t,\epsilon)\) inside a fixed fibre, representing
 \(\left.\partial_t\right|_0\left.\partial_\epsilon\right|_0a(t,\epsilon)\),
 we have
@@ -3216,17 +3226,17 @@ y=a(0,0),\quad u=\partial_\epsilon a(0,0),\quad
 v=\partial_t a(0,0),\quad w=\partial_t\partial_\epsilon a(0,0).
 \]
 The double projection is
-\begin{equation*}
+\[
 \Pi(x;y,u;v,w)=((x;y,u),(x;y,v))\in VE\times_E VE.
 \tag{B.2}
-\end{equation*}
+\]
 Each fibre of \(\Pi\) is an affine space modelled on \(V_{(x,y)}E\). Its canonical difference is
-\begin{equation*}
+\[
 (x;y,u;v,w)-_\Pi(x;y,u;v,\widehat w)
 =(x;y,w-\widehat w).
 \tag{B.3}
-\end{equation*}
-Every smooth bundle map \(F:E\to E'\) over \(M\) induces maps \(VF,VVF\); they commute with \(\kappa\), and \(VVF\) preserves these affine differences with linear part \(VF\).
+\]
+Every smooth bundle map \(F:E\to E'\) over \(M\) induces maps \(VF,VVF\); the double derivative satisfies \(VVF\circ\kappa_E=\kappa_{E'}\circ VVF\), and \(VVF\) preserves these affine differences with linear part \(VF\).
 \end{lemma}
 \begin{proof}
 PB C.2 supplies the tangent construction and its coordinate changes. In a bundle chart, a curve in \(T(E_x)\) has local data \(t\mapsto(y(t),u(t))\); its tangent at zero is the displayed quadruple. Every such quadruple is represented by a two-parameter map, using
@@ -3234,7 +3244,7 @@ PB C.2 supplies the tangent construction and its coordinate changes. In a bundle
 in a coordinate neighbourhood and restricting both parameters sufficiently near zero. Equality of the four coordinates is therefore precisely equality of the resulting tangent vectors in \(T(T(E_x))\).
 
 For a change of fibre coordinates \(z=f(x,y)\), keep \(x\) fixed while taking the two fibre derivatives. The chain and product rules give
-\begin{equation*}
+\[
 \begin{aligned}
 z&=f(x,y),&
 u_z&=f_yu,&
@@ -3242,14 +3252,18 @@ v_z&=f_yv,\\
 w_z&=f_yw+f_{yy}(v,u).
 \end{aligned}
 \tag{B.4}
-\end{equation*}
+\]
 Here \(f_y\) and \(f_{yy}\) are evaluated at \((x,y)\). The Hessian is symmetric by Local tools 0.3 and PB C.3's mixed-partial proof. Consequently exchanging \(u,v\) commutes with (B.4), so (B.1) defines a chart-independent smooth involution. This also proves that it interchanges the two projections in (B.2).
 
 At fixed \(x,y,u,v\), (B.4)'s last line is an affine bijection in \(w\), with linear part \(f_y\). Subtracting two such lines cancels the Hessian term and transforms their difference by \(f_y\), the coordinate transformation of a vertical vector. This proves (B.3) is intrinsic. Adding a vertical vector to \(w\) defines a free transitive action on each fibre, independent of coordinates by the same calculation, which proves the affine-space assertion.
 
 For a smooth map \(F\) over \(M\), use its local expression \((x,y)\mapsto(x,f(x,y))\). The derivative formula is still (B.4), even when \(f_y\) is not invertible. Symmetry of \(f_{yy}\) again proves commutation with \(\kappa\), and cancellation of its common Hessian term proves preservation of affine differences. No rank hypothesis on \(F\) is needed.
+
+More precisely, the two vertical operations are relative to the original base \(M\), so all the computations act in \(T(TE_x)\). Saldaña Moncada and Weingart, §2 between their interchange and connection formulas and following the curvature commutator, explicitly describe the fibrewise flip, double projection and affine fibres. Kolář–Michor–Slovák, §50.3, describes the natural strong difference; its second argument is flipped when the original two arguments have the same ordered projections.
 \end{proof}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}346-\allowbreak{}369}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{corrected}
+\unitread{Gustavo Amílcar Saldaña Moncada; Gregor Weingart (2022), On Connections and their Curvatures, §2, displays labelled theta and swap, paragraph before vconex; affine difference paragraph after cross; Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §§6.11–6.12 pp.54–56, tangent chart and flip properties (1)–(6); Ivan Kolář; Peter W. Michor; Jan Slovák (1993), Natural Operations in Differential Geometry, §50.2(4), §50.3 formula (1) and following naturality lemma, pp.391–392}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}346-\allowbreak{}369}
 \unituses{\ref{oa:vertical-interchange-241}, \ref{oa:vertical-interchange-242}, \ref{oa:vertical-interchange-243}, \ref{oa:vertical-interchange-244}, \ref{oa:vertical-interchange-245}}
 \unitalso{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}346-\allowbreak{}369}\end{unitnotes}
 
@@ -3401,23 +3415,31 @@ For \(x>y\) this is (2.2); the other cases follow as in (2.4). Bilinearity gives
 \unituses{\ref{oa:enveloping-full-13}, \ref{oa:enveloping-full-14}}
 \unitalso{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}299-\allowbreak{}299}\end{unitnotes}
 \begin{standing}k is an arbitrary field and g is a possibly infinite-\allowbreak{}dimensional Lie algebra; its bracket is alternating in every characteristic. Tensor products and algebras are algebraic and unital.\end{standing}
-\begin{lemma}[{Finite minimal exponents in a finite orthant}\unittag{02R7}]\label{oa:enveloping-full-16}
-
+\begin{lemma}[{Finite minimal sets in the coordinatewise order on exponents}\unittag{02R7}]\label{oa:enveloping-full-16}
+Let \(m\ge0\) be finite, with \(\mathbb N=\{0,1,\ldots\}\). Every \(A\subseteq\mathbb N^m\) has finitely many coordinatewise minimal elements, and each \(a\in A\) dominates one of them. If \(A\) is upward closed, these elements form its unique minimal generating antichain under addition by \(\mathbb N^m\).
 \end{lemma}
 \begin{proof}
-First, every set of exponent vectors in \(\mathbb N^m\) has only finitely many minimal vectors for the coordinatewise order. To see this, an infinite sequence in \(\mathbb N\) has an infinite nondecreasing subsequence: either a value repeats infinitely, or successive larger values can be selected since each bounded set then occurs only finitely often. Repeating this selection for each of the \(m\) coordinates gives an infinite coordinatewise nondecreasing subsequence from any infinite sequence in \(\mathbb N^m\). Infinitely many distinct minimal vectors would contradict this. Every exponent dominates a minimal one, since a strict coordinatewise descent lowers the sum of its coordinates. Thus every upward-closed set of exponents is generated by finitely many minimal exponents. The case \(m=0\) is immediate.
+For a sequence of natural numbers, a value occurring infinitely often supplies a constant subsequence. If no value recurs infinitely, each finite initial interval contains only finitely many sequence entries. After any chosen term one can therefore choose a later, larger term. In either case there is an infinite nondecreasing subsequence. As in Demri and coauthors' Lemma~1.15, extract such a subsequence first in one coordinate, then another, preserving monotonicity of the earlier coordinates. After finitely many extractions one has an infinite coordinatewise nondecreasing subsequence.
+
+An infinite set of distinct minimal vectors could be listed in a sequence (for example by increasing coordinate sum, then lexicographically). Its monotone subsequence would have two distinct comparable minimal members, a contradiction. Given any \(a\in A\), choose a member of \(A\) below it with smallest coordinate sum. Any strictly smaller member would have smaller sum, so the chosen member is minimal in \(A\). If \(A\) is upward closed, the translates of \(\mathbb N^m\) by its minimal members lie inside \(A\) and cover it. Each generating set contained in \(A\) must contain every minimal member, proving uniqueness of this generating antichain. For the empty set it is empty, and \(\mathbb N^0\) consists of the empty tuple alone.
 \end{proof}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}126-\allowbreak{}126}\end{unitnotes}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Stéphane Demri, Alain Finkel, Jean Goubault-Larrecq, Sylvain Schmitz and Philippe Schnoebelen (2018/2019, revised lecture notes), Well-Quasi-Orders for Algorithms, §1.3, Lemma 1.15 and Corollaries 1.16–1.17, p. 6; §1.10.8, polynomial ideals, p. 31; Michael E. O’Sullivan (2023), Math 620: Groups, Rings, and Fields, §§7–10, §9, Lemma 9.1 and subsequent paragraph, p. 29}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}126-\allowbreak{}126}\end{unitnotes}
 \begin{standing}k is an arbitrary field and g is a possibly infinite-\allowbreak{}dimensional Lie algebra; its bracket is alternating in every characteristic. Tensor products and algebras are algebraic and unital.\end{standing}
-\begin{lemma}[{Finite polynomial rings are Noetherian}\unittag{02R8}]\label{oa:enveloping-full-3}
-A polynomial ring \(k[t_1,\ldots,t_m]\), with finitely many variables, is Noetherian.
+\begin{lemma}[{Hilbert’s basis theorem for finitely many polynomial variables over a field}\unittag{02R8}]\label{oa:enveloping-full-3}
+For any field \(k\) and integer \(m\ge0\), the polynomial ring \(k[t_1,\ldots,t_m]\) is Noetherian: every ideal is finitely generated.
 \end{lemma}
 \begin{proof}
-First, every set of exponent vectors in \(\mathbb N^m\) has only finitely many minimal vectors for the coordinatewise order. To see this, an infinite sequence in \(\mathbb N\) has an infinite nondecreasing subsequence: either a value repeats infinitely, or successive larger values can be selected since each bounded set then occurs only finitely often. Repeating this selection for each of the \(m\) coordinates gives an infinite coordinatewise nondecreasing subsequence from any infinite sequence in \(\mathbb N^m\). Infinitely many distinct minimal vectors would contradict this. Every exponent dominates a minimal one, since a strict coordinatewise descent lowers the sum of its coordinates. Thus every upward-closed set of exponents is generated by finitely many minimal exponents. The case \(m=0\) is immediate.
+O'Sullivan's Proposition~9.3 and Theorem~9.4 lift generators of the leading-monomial ideal. Fix degree-lexicographic order on the monomials in \(k[t_1,\ldots,t_m]\): compare total degree first and then compare the exponent vectors lexicographically. This is a well-order compatible with multiplication, since each fixed degree contains only finitely many monomials.
 
-Use degree-lexicographic order on monomials. For an ideal \(I\), the exponents of leading monomials of its nonzero elements are upward-closed, because multiplication by a monomial adds its exponent. Select \(p_1,\ldots,p_r\in I\) whose leading monomials are its finitely many minimal ones. For any nonzero \(p\in I\), some leading monomial of \(p_i\) divides that of \(p\). Subtract a suitable monomial multiple of \(p_i\) to cancel the leading term. Repeat. The leading monomial strictly decreases in a well-order, so the process stops. A nonzero remainder would still belong to \(I\) and have a divisible leading monomial, contradicting termination. Therefore \(I=(p_1,\ldots,p_r)\).
+Dickson's lemma says that a set of exponent vectors in \(\mathbb N^m\) has only finitely many coordinatewise minimal members. Indeed an infinite sequence of natural numbers has an infinite nondecreasing subsequence: either some value recurs infinitely often, or only finitely many entries lie below any chosen bound, so a strictly increasing subsequence can be chosen. Apply this successively to the \(m\) coordinates. An infinite sequence of distinct minimal exponents would then have two comparable members. Moreover each exponent in a set dominates a minimal one, since strict coordinatewise descent lowers the sum of the coordinates.
+
+For a nonzero ideal \(I\), the exponents of its leading monomials form an upward-closed set: multiply any element of \(I\) by a monomial. Choose \(g_1,\ldots,g_s\in I\) lifting the minimal exponents and scale their leading coefficients to one. For nonzero \(f\in I\) one of these leading monomials divides the leading monomial of \(f\). Subtraction of a suitable scalar and monomial multiple of the corresponding \(g_i\) stays in \(I\) and cancels its leading term. The successive leading monomials strictly descend in the well-order until zero is reached. Reversing the subtractions writes \(f\) in the ideal generated by the \(g_i\). The zero ideal has the empty generating set, and for \(m=0\) the polynomial ring is the field itself.
 \end{proof}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}124-\allowbreak{}124}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Michael E. O’Sullivan (2023), Math 620: Groups, Rings, and Fields, §§7–10, §7 Definition 7.1 p. 24; §9 Lemma 9.1 and Proposition 9.3 p. 29, Theorem 9.4 and its proof p. 30, 7 February 2023 version}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}124-\allowbreak{}124}
 \unituses{\ref{oa:enveloping-full-16}}\end{unitnotes}
 \begin{standing}k is an arbitrary field and g is a possibly infinite-\allowbreak{}dimensional Lie algebra; its bracket is alternating in every characteristic. Tensor products and algebras are algebraic and unital. g is finite-\allowbreak{}dimensional.\allowbreak{}\end{standing}
 \begin{proposition}[{Finite-dimensional enveloping algebras are left and right Noetherian}\unittag{02R9}]\label{oa:enveloping-full-4}
@@ -3491,13 +3513,21 @@ Order a basis of \(\mathfrak n^-\) first, one of \(\mathfrak h\) next, and one o
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}170-\allowbreak{}176}
 \unituses{\ref{oa:enveloping-full-1}, \ref{oa:enveloping-full-18}, \texttt{ext:\allowbreak{}Pavel Etingof, Lie Groups and Lie Algebras, MIT18.\allowbreak{}745 (2020), Proposition19.\allowbreak{}11, printed103; positive-\allowbreak{}root triangular grouping}}\end{unitnotes}
 \begin{standing}k is an arbitrary field and g is a possibly infinite-\allowbreak{}dimensional Lie algebra; its bracket is alternating in every characteristic. Tensor products and algebras are algebraic and unital.\end{standing}
-\begin{lemma}[{Polynomial algebras on arbitrary variable sets are domains}\unittag{02RE}]\label{oa:enveloping-full-19}
-
+\begin{lemma}[{Polynomial algebras on arbitrary sets of indeterminates are domains}\unittag{02RE}]\label{oa:enveloping-full-19}
+Let \(k\) be a field and \(S\) any set. The polynomial algebra \(k[X_s:s\in S]\) has no zero divisors. In particular, for a vector space \(V\) with a basis indexed by \(S\), the symmetric algebra \(S(V)\) is an integral domain.
 \end{lemma}
 \begin{proof}
-Distinct basis letters remain independent by PBW. If \(a,b\ne0\), let \(r,s\) be their degrees in the filtration, and let \(\sigma(a),\sigma(b)\) be their nonzero leading symbols. The symmetric algebra is a domain: any two polynomials use finitely many variables, and in that polynomial ring the coefficient of the product of the leading monomials is the product of two nonzero field elements. Hence
+Altman and Kleiman, §(2.3), prove the more general result for any coefficient domain. For nonzero \(f,g\) take the finite union \(T\subset S\) of the sets of variables appearing in their finitely many monomials. Their monomial expansions are unchanged in \(k[X_t:t\in T]\). This smaller algebra is a domain: in one variable the coefficient of highest possible degree in a product is the product of the leading coefficients; induction adjoins the finitely many variables one by one. Thus \(fg\ne0\) there. Distinct monomials indexed by \(T\) remain distinct when indexed by \(S\), so inclusion preserves this nonzero product. If \(S\) is empty the algebra is simply \(k\). With a basis for \(V\), its commutative monomials form the polynomial basis of \(S(V)\), giving the last assertion.
+
+The original fragment occurs in the PBW corollary on the map \(j:\mathfrak g\to U(\mathfrak g)\). Assuming PBW there, the independent degree-one basis elements give injectivity of \(j\), and \(\operatorname{gr}U(\mathfrak g)\cong S(\mathfrak g)\). For nonzero elements \(a,b\) of filtration degrees \(r,s\), multiplication in the associated graded algebra gives
+\[
+ \sigma(a)\sigma(b)\ne0,\qquad \deg(ab)=r+s,\qquad ab\ne0.\tag{3.1}
+\]
+Indeed the first product is the class of \(ab\) in filtration degree \(r+s\), so \(ab\) cannot lie in the preceding filtration step. This explains how the standalone domain lemma is used in that later corollary.
 \end{proof}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}110-\allowbreak{}110}\end{unitnotes}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Allen Altman and Steven Kleiman (3 September 2012), A Term of Commutative Algebra, §1, polynomial rings in infinitely many variables, and §2 (2.3), Fields, Domains, paragraphs on polynomial rings; Pavel Etingof (2022; arXiv v6, 1 December 2026), Lie Groups and Lie Algebras, Example 12.8 and Proposition 12.6 p. 68 (proof set as Exercise 12.7), Example 12.10 p. 69, and §13.1 Theorems 13.1–13.2, Corollary 13.3 p. 70; proof of PBW §13.2}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}13.\allowbreak{}md:\allowbreak{}110-\allowbreak{}110}\end{unitnotes}
 \begin{standing}k is an arbitrary field and g is a possibly infinite-\allowbreak{}dimensional Lie algebra; its bracket is alternating in every characteristic. Tensor products and algebras are algebraic and unital.\end{standing}
 \begin{corollary}[{Injectivity and the enveloping domain}\unittag{02RF}]\label{oa:enveloping-full-2}
 The map \(j:\mathfrak g\to U(\mathfrak g)\) is injective, and \(U(\mathfrak g)\) has no zero divisors.
@@ -5333,9 +5363,20 @@ D^V_X(s,u)
 \unituses{\ref{oa:circle-gaussian-connection-1}, \ref{oa:vertical-interchange-241}}\end{unitnotes}
 \begin{standing}E→M is a finite-dimensional smooth fibre bundle over a Hausdorff second-countable manifold. Phi:TE→VE is a smooth fibrewise-linear projection onto the vertical tangent, equal to identity there. The induced connection is on the compositeVE→M. Families of local sections are jointly smooth in the base and real parameter epsilon. X is a smooth base vector field, so its coefficients have no epsilon or fibre dependence.\end{standing}
 \begin{lemma}[{Each local vertical section is realized by a smooth local variation}\unittag{02UD}]\label{oa:vertical-connection-248}
-Conversely (B.7), extended linearly and smoothly, defines a projection onto the vertical tangent space of \(VE\to M\): it is the identity on that space, and all displayed values are vertical. Conn A.1 therefore makes it a connection in each coordinate neighbourhood. Every local section \((s,u)\) is locally the variation of some family \(s_\epsilon\), by taking \(s_\epsilon(x)=s(x)+\epsilon u(x)\) in fibre coordinates near the point in question and restricting the neighbourhood and parameter if necessary. Formula (B.6) thus determines its covariant derivative on every local section.
+Let \(E\to M\) carry a smooth connection projection \(\Phi:TE\to VE=\ker d\pi\). In bundle coordinates \((x,y)\) write \(\Gamma_X=\sum_i X^i\Gamma_i(x,y)\) with \(\Phi(\partial_i)=\Gamma_i\partial_y\). On the composite bundle \(VE\to M\), in coordinates \((x,y,u)\), the local induced connection projection is
+\[
+ \Phi^v_{(x,y,u)}(X,Y,U)=(0,\,Y+\Gamma_X,\,U+(D_y\Gamma_X)u).
+\]
+Every smooth local section \((s,u)\) of \(VE\to M\) is locally the first variation of a smooth family of sections of \(E\).
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}432-\allowbreak{}432}
+\begin{proof}
+The displayed operator is smooth and linear in tangent data \((X,Y,U)\). All its values have zero base component, and its restriction to \(X=0\) is the identity. Thus it is idempotent with the exact vertical range, and its kernel complements that range. For a section with fibre coordinates \(s(x)\) and vertical component \(u(x)\), choose \(s_\varepsilon(x)=s(x)+\varepsilon u(x)\) in a fixed fibre chart. The inverse image of the open chart domain under this continuous formula contains a product of a base neighborhood and an interval about zero. Composing there with the inverse chart yields a jointly smooth family of sections, with \(s_0=s\) and derivative \(u\).
+
+The expression for \(D_Xs_\varepsilon\) has fibre velocity \(d s_\varepsilon(X)+\Gamma_X(x,s_\varepsilon)\). Differentiating at zero produces \(du(X)+(D_y\Gamma_X)u\), whereas the original velocity is \(ds(X)+\Gamma_X\). After interchanging the two first derivatives so the base in \(VE\) is \((s,u)\), these are precisely the two components predicted by the displayed projection. The coefficients of the base vector field \(X\) are held fixed in the variation. This is the computation preceding (29) in Saldaña Moncada and Weingart.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Gustavo Amílcar Saldaña Moncada; Gregor Weingart (2022), On Connections and their Curvatures, §2 Definition 2.1 and (7); Appendix A, derivative and flip calculation between (27) and (29), especially the displayed induced projection}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}432-\allowbreak{}432}
 \unituses{\ref{oa:vertical-interchange-241}}\end{unitnotes}
 \begin{standing}E→M is a finite-dimensional smooth fibre bundle over a Hausdorff second-countable manifold. Phi:TE→VE is a smooth fibrewise-linear projection onto the vertical tangent, equal to identity there. The induced connection is on the compositeVE→M. Families of local sections are jointly smooth in the base and real parameter epsilon. X is a smooth base vector field, so its coefficients have no epsilon or fibre dependence.\end{standing}
 \begin{lemma}[{Covariant derivatives on local sections determine the projection}\unittag{02UE}]\label{oa:vertical-connection-249}
@@ -5774,9 +5815,18 @@ Its square is itself, but its adjoint is different. Thus it is an isotypic proje
 \section{Lie groups and coverings}
 \begin{standing}All Lie groups and manifolds used here are finite dimensional, Hausdorff, second countable and smooth, unless a recovered statement explicitly has only topological-group hypotheses. Lie algebras are real until explicitly complexified. Representations act on finite-dimensional complex vector spaces, including the zero space; continuous homomorphisms are assumed where smoothness is concluded. All classical matrix indices satisfy n≥1; U(0)=Sp(0)=\{1\} are auxiliary induction bases. Compact groups carry normalized Haar probability, positive on nonempty open sets and invariant on both sides. Use the intrinsic Lie-group topology on the domain.\end{standing}
 \begin{lemma}[{Surjective local-diffeomorphism homomorphisms are coverings}\unittag{02V2}]\label{oa:rt5-surjective-local-diffeomorphism-homomorphism-cover}
-This projection is a covering, even when the immersed subgroup is not closed in the product. Choose an identity neighbourhood \(U\) on which \(p\) is a diffeomorphism onto an open \(V\), small enough that \(U^{-1}U\cap\ker p=\{e\}\). Every point of \(p^{-1}(V)\) differs from the unique point of \(U\) above it by a kernel element. The resulting kernel translates of \(U\) are disjoint, by the displayed intersection property. They give evenly covered neighbourhoods, translated at other points. When \(G\) is simply connected, path and homotopy lifting make this connected covering a diffeomorphism: lifting paths from the identity is independent of their chosen representatives and gives its inverse. Compose that inverse with the other projection \(S\to H\). Its derivative is \(\phi\), so it is the required smooth homomorphism.
+A surjective smooth homomorphism \(p:S\to G\) of Lie groups which is a local diffeomorphism is a smooth covering. If \(S\) is connected and \(G\) simply connected, \(p\) is a diffeomorphism. In particular, for connected simply connected \(G\), the connected immersed graph subgroup in \(G\times H\) for a Lie-algebra homomorphism \(\phi:\mathfrak g\to\mathfrak h\) projects isomorphically to \(G\), and the other projection induces a smooth group homomorphism with derivative \(\phi\).
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}05.\allowbreak{}md:\allowbreak{}32-\allowbreak{}32}
+\begin{proof}
+Let \(K=\ker p\). On an open identity neighborhood the map is injective, so \(K\) is discrete. By continuity of multiplication and inversion shrink to an open identity neighborhood \(U\) on which \(p:U\to V\) is a diffeomorphism and \(U^{-1}U\cap K=\{e\}\). For \(s\in p^{-1}(V)\) there is a unique \(u\in U\) with \(p(u)=p(s)\); then \(s=u k\) for \(k=u^{-1}s\in K\). If \(u k=v l\) with \(u,v\in U\), then \(v^{-1}u=lk^{-1}\in K\), forcing \(u=v\) and \(k=l\). Hence the open sheets \(Uk\) give the whole preimage, and each restriction of \(p\) has smooth inverse given by right translation of the inverse on \(V\). Translating in the base and by any chosen lift in the source gives evenly covered neighborhoods everywhere.
+
+Fix the identities as basepoints. Lifting any path from the base identity defines an endpoint in the fiber over its endpoint. In a simply connected manifold paths with the same endpoints are homotopic relative to them, so homotopy lifting makes that lifted endpoint independent of the path. Every point of the connected manifold \(S\) is joined to its identity by a path, whose projection and unique lift recover that point. Thus this construction is a two-sided inverse; locally it is an inverse of \(p\) in a sheet and therefore smooth.
+
+For the connected integral subgroup of the Lie-algebra graph, the differential of the first projection identifies \((X,\phi X)\) with \(X\). The inverse theorem and translations make this projection a local diffeomorphism. Its image is an open subgroup of connected \(G\); the other open cosets show its complement is open, so the image is all of \(G\). The covering result gives a smooth isomorphism, even when the subgroup is not closed in the product and is given its immersed Lie-group topology. Composing its inverse with the second projection gives a smooth homomorphism: its derivative sends \(X\) to the second coordinate of \((X,\phi X)\), namely \(\phi X\).
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Pavel Etingof (2022), Lie Groups and Lie Algebras, MIT full 18.745 lecture notes, §10.2.2, proof of Theorem 9.12, p. 61; supplied TeX, proof labelled second, lines 2293–2304}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}05.\allowbreak{}md:\allowbreak{}32-\allowbreak{}32}
 \unituses{\ref{oa:homogeneous-local-8}}\end{unitnotes}
 \begin{standing}All Lie groups and manifolds used here are finite dimensional, Hausdorff, second countable and smooth, unless a recovered statement explicitly has only topological-group hypotheses. Lie algebras are real until explicitly complexified. Representations act on finite-dimensional complex vector spaces, including the zero space; continuous homomorphisms are assumed where smoothness is concluded. All classical matrix indices satisfy n≥1; U(0)=Sp(0)=\{1\} are auxiliary induction bases. Compact groups carry normalized Haar probability, positive on nonempty open sets and invariant on both sides. The general homomorphism clause is explicitly stated at 20 and proved by the exact external programme provider.\end{standing}
 \begin{lemma}[{Adjoint differentiation and brackets of homomorphisms}\unittag{02V3}]\label{oa:rt5-adjoint-and-homomorphism-differentiation}
@@ -5821,12 +5871,18 @@ More generally a smooth group homomorphism \(f:G\to H\) relates \(L_X\) to \(L_{
 \unituses{\ref{oa:homogeneous-local-14}, \ref{oa:curvature-lie-115}, \ref{oa:curvature-lie-116}}\end{unitnotes}
 \begin{standing}G is a connected topological group; no Hausdorff, local compactness, countability or Lie assumption is needed. U is a neighbourhood of its identity.\end{standing}
 \begin{lemma}[{Identity neighbourhoods generate a connected topological group}\unittag{02V4}]\label{oa:rt5-connected-topological-group-neighbourhood-generation}
-
+Every neighbourhood \(U\) of the identity in a connected topological group \(G\) generates \(G\), with no separation or countability hypotheses. Hence two homomorphisms agreeing on \(U\) agree everywhere. For a connected Lie group, smooth homomorphisms with the same differential at the identity agree. A subspace \(W\) of a finite-dimensional representation \((V,\rho)\) is \(G\)-invariant exactly when it is invariant under every \(d\rho(X)\). Here the representation of the Lie group is smooth.
 \end{lemma}
 \begin{proof}
-The subgroup generated by an exponential identity neighborhood is open. Every coset is open, so its complement is also open. Connectedness forces it to be all of \(G\). Consequently the exponential formula (4.3) determines \(\pi\) on generators and hence everywhere. If \(W\) is \(G\)-invariant, differentiating its orbit curves keeps the derivative in \(W\), since \(W\) is closed. Conversely derivative invariance implies invariance under all powers of \(d\pi(X)\), hence under its exponential, and then under all of \(G\).
+Kramer's open-subgroup argument applies even when \(U\) itself is not open. Choose an open identity neighbourhood \(O\subset U\) and put \(H=\langle U\rangle\). The translates \(hO\) for \(h\in H\) cover \(H\) and are contained in it. Thus \(H\) is open, as are all its left cosets. The complement is their union over cosets distinct from \(H\), so \(H\) is closed. Since \(H\) contains the identity, connectedness gives \(H=G\). Agreement of homomorphisms passes from generators to products and inverses.
+
+For a smooth homomorphism \(f\), uniqueness of one-parameter subgroups gives \(f(\exp(tX))=\exp(t\,df_e(X))\), as in Etingof's Theorem~7.5. The exponential image of a neighbourhood of zero contains an identity neighbourhood. Thus equality of differentials gives agreement there and then on the entire group.
+
+For a representation the target exponential is the matrix exponential. If \(W\) is group invariant, the derivative at zero of \(t\mapsto\rho(\exp(tX))w\) belongs to \(W\) for every \(w\in W\), because this finite-dimensional subspace is closed. Conversely, if \(d\rho(X)W\subset W\), all powers preserve \(W\), so the exponential series does as well. Applying the same argument to \(-X\) gives equality under these exponentials. They generate \(G\), giving group invariance.
 \end{proof}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}05.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}\end{unitnotes}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Linus Kramer (2020), Locally Compact Groups and Lie Groups, Chapter 1, Chapter 1, Proposition 1.12(i)–(ii) and Corollary 1.13, p. 8; Pavel Etingof (2024), Lie Groups and Lie Algebras, §3.3, Proposition 3.15(i), p. 27; §7.1, Theorem 7.5(i),(iii), p. 45, and Proposition 7.6, p. 46}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}05.\allowbreak{}md:\allowbreak{}188-\allowbreak{}188}\end{unitnotes}
 \begin{standing}All Lie groups and manifolds used here are finite dimensional, Hausdorff, second countable and smooth, unless a recovered statement explicitly has only topological-group hypotheses. Lie algebras are real until explicitly complexified. Representations act on finite-dimensional complex vector spaces, including the zero space; continuous homomorphisms are assumed where smoothness is concluded. All classical matrix indices satisfy n≥1; U(0)=Sp(0)=\{1\} are auxiliary induction bases. Compact groups carry normalized Haar probability, positive on nonempty open sets and invariant on both sides. The integration domain is connected and simply connected; the target need not be connected, compact or simply connected. General connected domains are treated on their universal cover.\end{standing}
 \begin{theorem}[{Covering Lie groups, integration and the descent criterion}\unittag{02V5}]\label{oa:rt5-lie-integration-covering-descent}
 \leavevmode
@@ -5855,9 +5911,14 @@ Uniqueness follows because the derivative determines a homomorphism on exponenti
 \unituses{\ref{oa:flat-holonomy-path-and-square-lifting-for-a-covering}, \ref{oa:flat-holonomy-the-path-class-construction-gives-the-smooth-universal-covering}, \ref{oa:flat-holonomy-integration-and-uniqueness-of-an-immersed-connected-lie-subgroup}, \ref{oa:homogeneous-local-14}, \ref{oa:rt5-surjective-local-diffeomorphism-homomorphism-cover}, \ref{oa:rt5-connected-topological-group-neighbourhood-generation}}\end{unitnotes}
 \begin{standing}All Lie groups and manifolds used here are finite dimensional, Hausdorff, second countable and smooth, unless a recovered statement explicitly has only topological-group hypotheses. Lie algebras are real until explicitly complexified. Representations act on finite-dimensional complex vector spaces, including the zero space; continuous homomorphisms are assumed where smoothness is concluded. All classical matrix indices satisfy n≥1; U(0)=Sp(0)=\{1\} are auxiliary induction bases. Compact groups carry normalized Haar probability, positive on nonempty open sets and invariant on both sides. Normalized straight segments suffice for nonantipodal endpoints; an orthogonal intermediate point handles antipodal endpoints.\end{standing}
 \begin{lemma}[{Every positive-dimensional sphere is path connected}\unittag{02V6}]\label{oa:rt5-positive-dimensional-sphere-path-connected}
-Induction now applies because all the displayed spheres are path connected. The base cases are \(U(1)=S^1\), \(SU(1)=SO(1)=\{1\}\), and \(Sp(0)=\{1\}\). This proves every claimed connectedness statement. Finally, determinant gives a continuous surjection \(O(n)\to\{1,-1\}\). Its positive fiber is \(SO(n)\); its negative fiber is any fixed reflection times \(SO(n)\). Each fiber is path connected and both are open and closed. \(\square\)
+The sphere \(S^d\) is path connected for \(d\ge1\). For \(n\ge1\), \(U(n),SU(n),SO(n)\) and the compact quaternionic unitary group \(Sp(n)\) are path connected. The group \(O(n)\) has exactly two path components, the inverse images of \(1\) and \(-1\) under determinant.
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}05.\allowbreak{}md:\allowbreak{}112-\allowbreak{}112}
+\begin{proof}
+Two nonantipodal unit vectors are joined by normalizing their straight segment. For antipodal points use a third unit vector perpendicular to them and join twice; this is possible when \(d\ge1\). The map taking a unitary matrix over the real, complex or quaternionic field to its first column is transitive on the unit sphere by completion of an orthonormal basis. For special orthogonal or special unitary matrices in size at least two one may adjust the last complementary column to obtain determinant one. Each stabilizer consists of the corresponding matrices of size one less on the orthogonal complement. The orbit map is locally trivial by the homogeneous-space bundle theorem (Etingof, Corollary 4.16). A path in the base lifts from any chosen point of its fiber by successively using product charts along finitely many subintervals. A path-connected base and path-connected fiber therefore give a path-connected total group. Apply induction to the real sphere \(S^{n-1}\) for \(SO(n)\) starting at \(SO(1)=\{1\}\), to \(S^{2n-1}\) for \(U(n),SU(n)\) starting at the circle or the trivial group, and to \(S^{4n-1}\) for \(Sp(n)\) starting at \(Sp(0)=\{1\}\). Finally determinant is continuous with discrete range \(\{1,-1\}\); its positive fiber is \(SO(n)\) and multiplication by a fixed reflection carries this fiber homeomorphically onto the negative one. Both are nonempty, open, closed and path connected.
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Mark R. Sepanski (2007), Compact Lie Groups, Chapter 1, Theorem 1.20 and proof, p. 10; Timothy Murphy (undated), Course 424, Group Representations II, Chapter 1: Compact Groups, §§1.1–1.2, pp. 1–3 and 1–8 to 1–10, Corollaries 1.1–1.3 and remark on the full unitary group; Pavel Etingof (2022), Lie Groups and Lie Algebras I \& II, §3.1 and §4.2, Corollary 4.16 and Example 4.17, transitive-action fibrations and the rotation group over the two-sphere; Anthony W. Knapp (2002 (printed second edition; identical text read in author digital second edition2023)), Lie Groups Beyond an Introduction, second edition, I §8, discussion preceding Proposition 1.143, and Proposition 1.143 on Cartan decomposition}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}05.\allowbreak{}md:\allowbreak{}112-\allowbreak{}112}
 \unituses{\ref{oa:elementary-smooth-1}, \ref{oa:elementary-smooth-3}}\end{unitnotes}
 \begin{standing}All Lie groups and manifolds used here are finite dimensional, Hausdorff, second countable and smooth, unless a recovered statement explicitly has only topological-group hypotheses. Lie algebras are real until explicitly complexified. Representations act on finite-dimensional complex vector spaces, including the zero space; continuous homomorphisms are assumed where smoothness is concluded. All classical matrix indices satisfy n≥1; U(0)=Sp(0)=\{1\} are auxiliary induction bases. Compact groups carry normalized Haar probability, positive on nonempty open sets and invariant on both sides.\end{standing}
 \begin{lemma}[{The three-sphere is simply connected}\unittag{02V7}]\label{oa:rt5-three-sphere-simple-connectivity-provider}
@@ -5931,9 +5992,14 @@ Let \(E\to M\) be a real vector bundle. A smooth connection projection on its to
 \unituses{\ref{oa:parallel-bundle-map-259}, \ref{oa:elementary-smooth-89}, \ref{oa:circle-gaussian-connection-1}}\end{unitnotes}
 \begin{standing}E→M is a finite-rank smooth real vector bundle over a finite-dimensional Hausdorff second-countable smooth manifold, with a smooth connection projectionPhi. Every real fibre dilationlambda, including 0, is used in the stated equivalence. The global-section converse uses the actual fixed-cutoff extensions atLocal-tools108.\end{standing}
 \begin{lemma}[{Fibre curves give the canonical vertical vector-bundle isomorphism}\unittag{02VE}]\label{oa:linear-connection-278}
-In that case, under the canonical vertical identification \(VE=E\times_M E\), its reduced derivative is
+For a smooth real vector bundle \(E\to M\), the vertical tangent at each \(v\in E_x\) is canonically isomorphic to \(E_x\). In bundle form the isomorphism \(E\times_M E\to VE\) over \(E\) sends \((v,w)\) to the tangent at zero of \(t\mapsto v+tw\).
 \end{lemma}
-\begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}680-\allowbreak{}680}
+\begin{proof}
+The curve lies in the single fibre over \(x\), so its base velocity is zero. In a vector-bundle chart its image tangent has coordinates \((x,v;0,w)\). Every vertical tangent in that chart is uniquely of this form and both coordinate maps are smooth and linear in \(w\) at fixed \(v\). Under a transition \(v\mapsto A(x)v\), differentiating with \(x\) fixed sends \(w\) to \(A(x)w\); there is no base derivative term. The local identifications therefore glue to the stated canonical vector-bundle isomorphism. It includes the zero-rank case. This is the inverse of the vertical trivialization in Saldaña Moncada and Weingart (17).
+\end{proof}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Gustavo Amílcar Saldaña Moncada; Gregor Weingart (2022), On Connections and their Curvatures, §4, fibre curve and vertical trivialization (17), p.8}
+\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}680-\allowbreak{}680}
 \unituses{\ref{oa:vertical-interchange-bundle-49}, \ref{oa:elementary-smooth-89}}\end{unitnotes}
 \begin{standing}E→M is a finite-rank smooth real vector bundle over a finite-dimensional Hausdorff second-countable smooth manifold, with a smooth connection projectionPhi. Every real fibre dilationlambda, including 0, is used in the stated equivalence. The global-section converse uses the actual fixed-cutoff extensions atLocal-tools108.\end{standing}
 \begin{lemma}[{Reduced derivative axioms and their global converse follow through fixed-cutoff extensions}\unittag{02VF}]\label{oa:linear-connection-279}
@@ -11563,93 +11629,57 @@ One way to check every component is the contraction identity
 
 \section{Space forms, Euclidean deck groups and flat manifolds}
 \begin{standing}M is a smooth Hausdorff second-countable manifold. The Riemannian metric is positive definite with Levi-Civita derivative and curvature R(X,Y)Z=[∇ₓ,∇ᵧ]Z−∇\_\allowbreak{}[X,Y]Z.\allowbreak{} A space form is connected, nonempty and complete with constant sectional curvature.\end{standing}
-\begin{lemma}[{the finite-group counting needed below}\unittag{072U}]\label{oa:sectional-curvature-and-space-forms-the-finite-group-counting-needed-below}
-Let \(G\) be a finite group.
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  The order of a subgroup divides \(|G|\), and the size of an orbit of a \(G\)-action is the index of its stabilizer.
-\item
-  If a prime \(p\) divides \(|G|\), some element has order \(p\).
-\item
-  Every group of order \(p^2\) is abelian.
-\item
-  If \(|G|=pq\), with primes \(p<q\), there is a unique subgroup \(Q\) of order \(q\); it is normal. There is a subgroup \(P\) of order \(p\), and every element of \(G\) is uniquely \(ab\), with \(a\in Q\), \(b\in P\).
-\end{enumerate}
+\begin{lemma}[{Cosets, prime-order elements and groups of order p squared or pq}\unittag{072U}]\label{oa:sectional-curvature-and-space-forms-the-finite-group-counting-needed-below}
+For a subgroup \(H\) of a finite group \(G\), its order divides \(|G|\). In a \(G\)-set the orbit of \(x\) has size \([G:G_x]\). If a prime \(p\) divides \(|G|\), some element has order \(p\). Every group of order \(p^2\) is abelian. If \(|G|=pq\) with primes \(p<q\), there is a unique subgroup \(Q\) of order \(q\), and it is normal. For any subgroup \(P\) of order \(p\) the multiplication map \(Q\times P\to G\) is a bijection of sets; such a \(P\) exists.
 \end{lemma}
 \begin{proof}
-For a subgroup \(H\), the left cosets \(gH\) partition \(G\). In fact an intersection \(gH\cap kH\ne\varnothing\) gives \(g^{-1}k\in H\), and hence \(gH=kH\). Multiplication by \(g\) bijects \(H\) with \(gH\). Thus
-\begin{equation*}
-|G|=[G:H]|H|.
-\tag{E.2}
-\end{equation*}
-For a point \(x\) of any \(G\)-set, \(gx=kx\) holds exactly when \(k^{-1}g\) belongs to its stabilizer \(H_x\). The orbit is consequently in bijection with the left cosets of \(H_x\). These observations prove the first assertion. Applied to the cyclic subgroup generated by an element, they also show that its order divides \(|G|\). More directly, if the least positive \(r\) with \(g^r=1\) exists, division of any exponent \(s\) by \(r\) proves that \(g^s=1\) exactly when \(r\mid s\).
-
-For the second assertion consider
+Left multiplication identifies each left coset with \(H\), and different cosets are disjoint. Thus
 \[
-\mathcal T=\{(g_1,\ldots,g_p)\in G^p\mid g_1\cdots g_p=1\}.
+ |G|=[G:H]|H|.\tag{E.2}
 \]
-The first \(p-1\) entries can be chosen freely, and the last is then forced, so \(|\mathcal T|=|G|^{p-1}\). Cyclically rotate the entries. Rotation preserves \(\mathcal T\), since
-\[
-g_2\cdots g_pg_1=g_1^{-1}(g_1\cdots g_p)g_1=1.
-\]
-The cyclic rotation group has order \(p\); each orbit therefore has size \(1\) or \(p\), by the first assertion. A fixed tuple has all entries equal to some \(g\) satisfying \(g^p=1\). As \(|\mathcal T|\) is divisible by \(p\), the number of fixed tuples is divisible by \(p\). One is the identity tuple, so at least one more exists. Its entry \(g\ne1\) has order \(p\), because its order divides the prime \(p\).
+In an action, \(g x=h x\) holds exactly when \(h^{-1}g\in G_x\); this identifies the orbit with the left cosets of \(G_x\). These are Milne's Theorem~1.26 and Corollary~4.8.
 
-For the third assertion let \(|G|=p^2\). If an element has order \(p^2\), it generates \(G\), and the assertion follows. Otherwise each nonidentity element has order \(p\), by (E.2). For a noncentral element \(g\), its centralizer contains \(\langle g\rangle\) and is a proper subgroup, so it has order \(p\). The conjugacy class of \(g\) has size \(p\), by the orbit formula applied to conjugation. Splitting \(G\) into its central elements and its noncentral conjugacy classes shows
-\[
-|G|=|Z(G)|+p\,k
-\]
-for an integer \(k\). Hence \(p\mid |Z(G)|\). The centre contains the identity, and (E.2) leaves the possibilities \(|Z(G)|=p\) or \(p^2\). In the latter case \(G\) is abelian. In the former case the quotient \(G/Z(G)\) has order \(p\), hence is generated by any of its nonidentity elements. Choose a lift \(g\) of such a generator. Every element of \(G\) is \(g^jz\) for \(z\in Z(G)\). Two such expressions commute, since their central factors commute with everything and their powers of \(g\) commute. This makes \(G\) abelian too, and in fact contradicts \(|Z(G)|=p\). Thus only the abelian case occurs.
+For Cauchy's theorem use McKay's cyclic permutation proof. There are \(|G|^{p-1}\) ordered \(p\)-tuples with product one, as their last entry is forced. Rotation preserves this condition: the rotated product is the conjugate of the original product by the first entry. Under the rotation group of prime order, orbits have size one or \(p\); singletons are the constant tuples \((g,\ldots,g)\) with \(g^p=1\). Since the total is divisible by \(p\), so is the number of such tuples. One is the identity tuple, hence there is a nonidentity solution, necessarily of order \(p\).
 
-For the fourth assertion the second gives subgroups of orders \(p\) and \(q\). Distinct subgroups of order \(q\) intersect only in the identity: a nonidentity intersection element generates both. Let \(r\) be the number of subgroups of order \(q\). Counting their disjoint sets of \(q-1\) nonidentity elements gives
-\begin{equation*}
-r(q-1)\le pq-1,\qquad
-r\le p,
-\tag{E.3}
-\end{equation*}
-where the last inequality uses \(p<q\) and
-\((pq-1)/(q-1)=p+(p-1)/(q-1)<p+1\).
+For \(|G|=p^2\), each noncentral conjugacy class has size divisible by \(p\), since its centralizer is proper and its index is a nontrivial divisor of \(p^2\). It follows that the number of central elements is divisible by \(p\); in particular the centre \(Z\) is nontrivial. The quotient by \(Z\) has order one or \(p\), so is cyclic. Every group with cyclic quotient by its centre is abelian: each element is a power of one chosen lift times a central element. This proves the claim as in Milne's Proposition~4.18.
 
-Fix one of them, \(Q\), and let it act by conjugation on the set of all such subgroups. Each orbit has size \(1\) or \(q\). The subgroup \(Q\) itself is fixed. No other subgroup \(Q'\) can be fixed. If it were, \(Q\) would normalize \(Q'\), and \(QQ'\) would be a subgroup of order \(q^2\). To check both points of this last claim, normalizing allows factors from \(Q\) to be moved past factors from \(Q'\), proving closure and inverses of the product set; and \(ab=a'b'\) forces
-\(a'^{-1}a=b'b^{-1}\in Q\cap Q'=\{1\}\), proving that its \(q^2\) expressions are distinct. Equation (E.2) forbids \(q^2\mid pq\). Thus \(Q\) is the only fixed point of its conjugation action, and
+Now suppose \(|G|=pq\). Cauchy's theorem supplies \(Q\) and \(P\) of the respective orders. Conrad's coset argument rules out any second subgroup \(Q'\) of order \(q\). Distinct subgroups of prime order \(q\) have trivial intersection. The \(q\) elements of \(Q'\) would then lie in distinct left cosets of \(Q\), although there are only \(p<q\) cosets. Thus \(Q\) is unique and hence normal. In the original counting version, if \(r\) counts the order-\(q\) subgroups, disjointness of their nonidentity elements gives
 \[
-r=1+qk
+ r(q-1)\le pq-1,\qquad r\le p.\tag{E.3}
 \]
-for a nonnegative integer \(k\). Together with (E.3), this gives \(r=1\). The unique \(Q\) is normal, because every conjugate has the same order. Choose any subgroup \(P\) of order \(p\). Its intersection with \(Q\) is trivial by (E.2); therefore the \(pq\) products \(ab\), \(a\in Q,b\in P\), are distinct and exhaust \(G\), as claimed.
+Since \((pq-1)/(q-1)=p+(p-1)/(q-1)<p+1\), the integer bound follows. The shorter coset argument already forces \(r=1\). For any \(P\) of order \(p\), the intersection \(Q\cap P\) is trivial. Therefore \(ab=a'b'\), with the first factors in \(Q\) and the second in \(P\), forces \(a'^{-1}a=b'b^{-1}=1\). There are \(pq\) distinct products, so every element has the asserted unique expression.
 \end{proof}
-\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}sectional-\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}space-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}677-\allowbreak{}682}\end{unitnotes}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{J. S. Milne (2025), Group Theory (v4.01), Chapter 1, Theorem 1.26 p. 17; Chapter 4, Proposition 4.7 and Corollary 4.8 p. 61, class equation and Theorem 4.13 p. 62, Proposition 4.18 and Lemma 4.19 p. 63; §5.14 p. 82; Keith Conrad (n.d.), Consequences of Cauchy’s theorem, §3, Groups of Size pq, Lemma 3.4 and its proof, pp. 3–4; James H. McKay (1959), Another Proof of Cauchy’s Group Theorem, American Mathematical Monthly 66 (2), p. 119, entire cyclic permutation argument}
+\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}sectional-\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}space-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}677-\allowbreak{}682}\end{unitnotes}
 \begin{standing}M is a smooth Hausdorff second-countable manifold. The Riemannian metric is positive definite with Levi-Civita derivative and curvature R(X,Y)Z=[∇ₓ,∇ᵧ]Z−∇\_\allowbreak{}[X,Y]Z.\allowbreak{} A space form is connected, nonempty and complete with constant sectional curvature.\end{standing}
-\begin{lemma}[{finite-order eigenspaces and finite circle groups}\unittag{072V}]\label{oa:sectional-curvature-and-space-forms-finite-order-eigenspaces-and-finite-circle-groups}
+\begin{lemma}[{Finite-order eigenspaces, simultaneous diagonalization and finite circle subgroups}\unittag{072V}]\label{oa:sectional-curvature-and-space-forms-finite-order-eigenspaces-and-finite-circle-groups}
 Let \(T\) be a complex linear operator on a finite-dimensional complex vector space \(W\), with \(T^m=I\), \(m\ge1\). Put \(\zeta=\exp(2\pi i/m)\). Then
-\begin{equation*}
+\[
 W=\bigoplus_{k=0}^{m-1}\ker(T-\zeta^k I).
 \tag{E.4}
-\end{equation*}
+\]
 A finite family of commuting finite-order operators has a common eigenspace decomposition. Every finite subgroup of \(U(1)\) is cyclic.
 \end{lemma}
 \begin{proof}
-The exponential and its exact period are proved in Connections, E.1. They imply that \(\zeta^r=1\) exactly when \(m\mid r\). The finite geometric-sum identity therefore gives
-\begin{equation*}
-\sum_{j=0}^{m-1}\zeta^{rj}
-=\begin{cases}m,&m\mid r,\\0,&m\nmid r.\end{cases}
-\tag{E.5}
-\end{equation*}
-For the nontrivial case multiply the sum by \(1-\zeta^r\): all intermediate terms cancel and the remaining term is \(1-\zeta^{rm}=0\).
+Kowalski's Proposition~4.3.23 gives the character projectors for a finite group. For the cyclic group of order \(m\) acting by powers of \(T\), the projector for the character with value \(\zeta^k\) on its generator is
+\[
+ P_k=\frac1m\sum_{j=0}^{m-1}\zeta^{-kj}T^j.\tag{E.6}
+\]
+Indeed the exact period of \(\zeta\) and the geometric sum give
+\[
+ \sum_{j=0}^{m-1}\zeta^{hj}
+ =\begin{cases}m,&m\mid h,\\0,&m\nmid h.\end{cases}\tag{E.5}
+\]
+In the second case multiply the sum by \(1-\zeta^h\), which is nonzero, and telescope. Summing the projectors over \(k\) gives \(I\). Shifting the power index modulo \(m\) and using \(T^m=I\) gives \(TP_k=\zeta^k P_k\), so each range lies in the indicated eigenspace. Applied to a vector of eigenvalue \(\zeta^h\), (E.5) makes \(P_k\) act as the identity for \(h=k\) modulo \(m\) and zero otherwise. This proves both spanning and directness in (E.4), including vanishing eigenspaces and \(m=1\).
 
-Define operators
-\begin{equation*}
-P_k=\frac1m\sum_{j=0}^{m-1}\zeta^{-kj}T^j.
-\tag{E.6}
-\end{equation*}
-Equation (E.5), summing first over \(k\), gives \(\sum_kP_k=I\). Reindexing the sum and using \(T^m=I\) gives \(TP_k=\zeta^kP_k\), so the range of \(P_k\) belongs to the indicated eigenspace. Conversely, on an eigenvector of eigenvalue \(\zeta^\ell\), (E.5) gives \(P_kv=v\) if \(k=\ell\) and zero otherwise. Thus those eigenspaces are independent: applying \(P_k\) to a sum of vectors in them isolates its \(k\)-th term. Their sum is all \(W\) by \(\sum P_k=I\). This proves (E.4), including \(m=1\).
+If another operator \(S\) commutes with \(T\), each eigenspace of \(T\) is stable under \(S\). Its restriction satisfies the same finite-order relation as \(S\). Repeating the decomposition within the existing summands produces a direct sum of joint eigenspaces for any finite commuting family. Equivalently, the commuting finite-order operators generate a finite abelian group: a product of powers can be reduced modulo the finitely many individual orders. Maschke's theorem and the one-dimensional complex irreducibles of finite abelian groups then give the same joint decomposition, as in Etingof and collaborators.
 
-If another operator commutes with \(T\), it preserves each of these eigenspaces, because \(T(Sv)=S(Tv)\). Apply (E.4) to its restriction on each eigenspace. Continuing through the finite commuting family proves the simultaneous decomposition. On each resulting nonzero subspace all the operators act as scalars; choosing any nonzero vector there gives a common eigenvector.
-
-Now let \(A\subset U(1)\) be finite, of order \(N\). E.1 gives \(a^N=1\) for every \(a\in A\). Write \(a=\exp(it)\), using Connections E.1. Its period makes \(Nt\in2\pi\mathbb Z\), so \(a\) is a power of \(\exp(2\pi i/N)\). Thus \(A\) is a subgroup of that cyclic group. For completeness, any subgroup of a finite cyclic group is cyclic: the set of integers \(j\) whose powers belong to the subgroup is closed under sums and differences and contains \(N\). Choose its least positive element \(d\). Dividing any such \(j\) by \(d\), the remainder is another nonnegative member smaller than \(d\), so it is zero. The powers in the subgroup are consequently exactly the powers of the \(d\)-th power of the original generator.
+For a subgroup \(A\le U(1)\) of order \(N\), Lagrange's theorem gives \(a^N=1\) for all \(a\in A\). Over \(\mathbb C\), the \(N\) distinct powers of \(e^{2\pi i/N}\) are all the roots of \(X^N-1\), by their period and the polynomial root bound. Since \(A\) already has \(N\) elements, it equals this cyclic group. This includes the identity subgroup.
 \end{proof}
-\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}sectional-\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}space-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}723-\allowbreak{}728}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{correct as the lessons have it}
+\unitread{Emmanuel Kowalski (23 September 2011), Representation Theory, §4.3, Proposition 4.3.23, formula (4.20), Projectors on isotypic components; Pavel Etingof; Oleg Golberg; Sebastian Hensel; Tiankai Liu; Alex Schwendner; Elena Udovina; Dmitry Vaintrob (2010), Introduction to representation theory, 13 July 2010 version, §3.1 Theorem 3.1 pp. 32–33 and §3.3 Example 1 (finite abelian groups) p. 34; Keith Conrad (n.d.), Cyclotomic Extensions, §1, Theorem 1.1 p. 1 and the preceding description of the complex nth roots}
+\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}sectional-\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}space-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}723-\allowbreak{}728}
 \unituses{\ref{oa:sectional-curvature-and-space-forms-the-finite-group-counting-needed-below}}\end{unitnotes}
 \begin{standing}M is a smooth Hausdorff second-countable manifold. The Riemannian metric is positive definite with Levi-Civita derivative and curvature R(X,Y)Z=[∇ₓ,∇ᵧ]Z−∇\_\allowbreak{}[X,Y]Z.\allowbreak{} A space form is connected, nonempty and complete with constant sectional curvature.\end{standing}
 \begin{theorem}[{the two-prime restriction}\unittag{072W}]\label{oa:sectional-curvature-and-space-forms-the-two-prime-restriction}
@@ -11696,20 +11726,20 @@ For example, this excludes \(C_p\times C_p\): it has order \(p^2\), but every el
 \unituses{\ref{oa:sectional-curvature-and-space-forms-the-finite-group-counting-needed-below}, \ref{oa:sectional-curvature-and-space-forms-finite-order-eigenspaces-and-finite-circle-groups}}\end{unitnotes}
 \begin{standing}M is a smooth Hausdorff second-countable manifold. The Riemannian metric is positive definite with Levi-Civita derivative and curvature R(X,Y)Z=[∇ₓ,∇ᵧ]Z−∇\_\allowbreak{}[X,Y]Z.\allowbreak{} A space form is connected, nonempty and complete with constant sectional curvature.\end{standing}
 \begin{lemma}[{the small-rotation lemma}\unittag{072X}]\label{oa:sectional-curvature-and-space-forms-the-small-rotation-lemma}
-Let \(A,B\) be unitary matrices. If \(\|B-I\|<1\) and \(A\) commutes with \([A,B]\), then \(A\) commutes with \(B\).
+Let \(A,B\) be complex unitary matrices of the same finite size, and put \(C=ABA^{-1}B^{-1}\). If \(AC=CA\) and \(\|B-I\|<1\) in operator norm, then \(AB=BA\).
 \end{lemma}
 \begin{proof}
-Put \(D=BA^{-1}B^{-1}\). Since \([A,B]=AD\), the equality \(A(AD)=(AD)A\) is equivalent, after multiplying by \(A^{-1}\) on the left, to \(AD=DA\).
-
-Write \(\mathbb C^n=\bigoplus_\lambda V_\lambda\) for the eigenspaces of \(A\) from I.1. The eigenspace of \(D\) for the eigenvalue \(\lambda^{-1}\) is \(B(V_\lambda)\): substituting \(Bv\) verifies one inclusion, and applying \(B^{-1}\) verifies the other. Commutation of \(A,D\) makes each \(B(V_\lambda)\) invariant under \(A\). By I.1 it is the direct sum of its intersections with the \(V_\mu\).
-
-For \(\mu\ne\lambda\), that intersection is zero. Otherwise a nonzero vector \(Bv\in V_\mu\), \(v\in V_\lambda\), is orthogonal to \(v\). Unitarity gives
+Frobenius's Satz~V proves this whenever the eigenvalues of \(B\) lie on an arc of length less than \(\pi\). Indeed, diagonalize \(B\) unitarily and write its eigenvalues as \(b_j=e^{i\theta_j}\). Our bound gives \(|b_j-1|<1\), so the principal arguments all belong to \((-\pi/3,\pi/3)\). Put \(D=BA^*B^*\); then \(C=AD\) and \(AC=CA\) gives \(AD=DA\). Write \(A=(a_{jk})\) in this basis. The two expressions for the \(j\)-th diagonal entry of \(C\) give
 \[
-|(B-I)v|^2=|Bv|^2+|v|^2=2|v|^2,
+ \sum_k |a_{jk}|^2 b_k/b_j=\sum_k |a_{kj}|^2 b_j/b_k.
 \]
-contradicting \(|(B-I)v|<|v|\). Therefore \(B(V_\lambda)\subset V_\lambda\), and equality follows from their equal finite dimensions. On this subspace \(A\) is the scalar \(\lambda I\), so it commutes with \(B\). The direct sum of these equalities proves the result.
+Taking imaginary parts yields \(\sum_k(|a_{jk}|^2+|a_{kj}|^2)\sin(\theta_k-\theta_j)=0\). If \(\theta_j\) is minimal, the summands are nonnegative and the sine is positive for every larger angle, since all angular differences have magnitude less than \(\pi\). Thus both entries connecting \(j\) to any larger-angle index vanish. Removing the whole minimal-angle block and repeating separates all distinct eigenspaces of \(B\). On each block \(B\) is scalar, hence \(AB=BA\).
+
+The lesson's eigenspace proof gives the same conclusion directly under \(\|B-I\|<\sqrt2\). For each eigenspace \(V_\lambda\) of \(A\), the space \(B(V_\lambda)\) is the \(\lambda^{-1}\)-eigenspace of \(D\), and is \(A\)-invariant because \(AD=DA\). The spectral projections of \(A\) are polynomials in \(A\), so this space splits across its intersections with the \(V_\mu\). A nonzero \(Bv\in V_\mu\) with \(v\in V_\lambda\) and \(\mu\ne\lambda\) would give \(Bv\perp v\) and \(\|(B-I)v\|=\sqrt2\|v\|\), a contradiction. Thus \(B\) preserves every \(V_\lambda\), proving commutation again.
 \end{proof}
-\begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}sectional-\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}space-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}1235-\allowbreak{}1235}
+\begin{unitnotes}\unitrework{GPT-6 Astra (OpenAI), ChatGPT Pro mode, run SER\_OPERATOR\_ALGEBRAS, checkpoint 48, 10 December 2026}{the change made by the earlier pass (4 to 7 December 2026) kept}
+\unitread{Georg Frobenius (1911), Über unitäre Matrizen, §4, Satz V, pp. 373–374 (full-volume PDF pp. 407–408); Helene Shapiro (1997), Commutators which Commute with One Factor, Introduction, Theorem A on p. 323; Theorem 1 and its proof on pp. 326–327}
+\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}companions/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}sectional-\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}space-\allowbreak{}forms.\allowbreak{}md:\allowbreak{}1235-\allowbreak{}1235}
 \unitcredit{Bruno Martelli, \emph{An Introduction to Geometric Topology, version 4, §§3.4.8, 4.4} (2025)}
 \unituses{\ref{oa:sectional-curvature-and-space-forms-unitary-eigenspaces-and-invariant-subspaces}}\end{unitnotes}
 \begin{standing}Euclidean motions are written (A,p), acting by x↦Ax+p. Translation lattices are additive discrete subgroups of their real spans, and crystallographic groups act discretely and cocompactly. In the abstract extension statements the finite group acts on a finite-rank integral lattice as indicated.\end{standing}
