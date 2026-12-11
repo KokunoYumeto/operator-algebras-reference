@@ -12,7 +12,7 @@ use, under CC0 1.0.
 - **On the web:** a page for every section of the 84 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
   reference shows the statement it points to; the search covers the whole text.
-- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-11/OA_REFERENCE.pdf), 18,181 pages (89 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-11), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-11/OA_REFERENCE.pdf), 18,244 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-11), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The text:** the lessons' own text of 2 December 2026, except the 2,023 units that the rework described below had reworked against
   their sources and checked by 10 December 2026; each unit says which it is.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
@@ -39,7 +39,7 @@ of the 25,485 units against the literature:
 - a reading of Kirchberg's monograph on the classification of purely infinite C\*-algebras, published in 2025 after his death, with
   1,808 of its passages placed in the reference.
 
-The pass's records, with its rows and its checks, are in [`integration/`](integration/). Its text is not printed here: it had written the
+The pass's records as they stood at its checkpoint 30 (6 December 2026, 22:04 UTC; 4,383 units decided), with its rows and its checks, are in [`integration/`](integration/); the records of its final return (7 December 2026, 23:15 UTC), from which the counts above come, are not in this repository. Its text is not printed here: it had written the
 mathematics of 15,077 statements and 6,883 proofs as plain text with Unicode symbols, which cannot be typeset, so the site went back to
 the lessons' text of 2 December 2026, and the rework below takes the pass's findings in one unit at a time, each checked against its
 source. Claude Opus 5.5 (Anthropic) at effort max assembled the site, the tags and the records.
@@ -67,12 +67,12 @@ A series of volumes written from this reference, each result placed in the human
 
 ## The PDF and the data, in detail
 
-[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-11/OA_REFERENCE.pdf) (18,181 pages, in the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-11)) is the reference as far as the review
+[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-11/OA_REFERENCE.pdf) (18,244 pages, in the release [`pdf-2026-12-11`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-11)) is the reference as far as the review
 has reached, with the 2,023 units reworked by 10 December 2026 set in the rework's text (since 11 December 2026): 84 chapters with
 25485 units, 18,855 of them with their proofs, and 3992
 restatements listed under the unit that is their home. It is the review's final return of 29 November 2026 with the reading pass over every lesson of the reference (1074 lesson files) taken in
-(READING_REFERENCES, from its checkpoint ?, 2 December 2026): the pass decided every record the review had left, as 10,328 new units and 3,277
-restatements under their homes; the lessons' 0 exercises were placed by script after the units before them.
+(READING_REFERENCES, its final return of 2 December 2026, 16:01 UTC): the pass decided every record the review had left, as 10,328 new units and 3,277
+restatements under their homes; none of the lessons' exercises was left for the script to place.
 
 **The same units as web pages:** [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/), a page
 per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, its
@@ -108,7 +108,7 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   text brings (Vietnamese letters in the T5 encoding, Cyrillic runs in T2A). The PDF builds with pdfLaTeX with no errors and no undefined references, and has 2 overfull boxes beyond 2pt (the widest 2.03pt), listed in the build log. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
-  list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). A figure in SVG is named, not drawn.
+  list is in [`assembled/FITTED_DISPLAYS.txt`](assembled/FITTED_DISPLAYS.txt)). The lessons' figures are drawn from their files in the public lessons repository ([open-math-courses-public](https://github.com/KokunoYumeto/open-math-courses-public), commit `46b3d847`): 113 figures from 104 files, in [`assembled/figures/`](assembled/figures/), 55 of them PNG as they are and 49 SVG printed to PDF by headless Chrome; the web pages show the same files.
 - The lessons themselves are untouched; who wrote each lesson is recorded in the courses' own manifests.
 
 ## How it is built
