@@ -58,10 +58,12 @@ printed on the site and in the PDF with the rework's statement, proof, sources a
 1,383 with the integration pass's change kept, 155 corrected; 44 of them are presented with another unit that states the same, and 8
 are not kept as separate results. Their strongest separate check is an independent re-proof for 226 of them and a targeted proof
 check for 1,961. In one of them the run's LaTeX had a literal `&` outside an alignment, set as `\&` with the same words (1 place,
-listed in [`rework/LATEX_FIXES.tsv`](rework/LATEX_FIXES.tsv)). The other 23,298 units show the lessons' text of 2 December 2026,
-unchanged. No unit has been reviewed by a human expert. The reworked units and their checks are in [`rework/`](rework/) and on the
-site ([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)); both are brought up to date as the
-rework goes on.
+listed in [`rework/LATEX_FIXES.tsv`](rework/LATEX_FIXES.tsv)). Where a unit's text gives the address of the copy the run read and
+that copy is a book put online by someone other than its author or publisher, the address is not printed (3 addresses in 3 units);
+the citation stays. The other 23,298 units show the lessons' text of 2 December 2026, unchanged. No unit has been reviewed by a
+human expert. The reworked units and their checks are in [`rework/`](rework/) and on the site ([the
+list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)); both are brought up to date as the rework goes
+on.
 
 ## What comes next
 

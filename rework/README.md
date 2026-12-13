@@ -24,6 +24,7 @@ checkpoint for its form: the mathematics in LaTeX, a source with its locator, th
 
 Every accepted unit of the checkpoint is published.
 In 1 unit the run's LaTeX had a literal `&` outside an alignment, set as LaTeX with the same words (1 place, listed in `LATEX_FIXES.tsv`).
+Where a unit's text gives the address of the copy the run read and that copy is a book put online by someone other than its author or publisher, the address is not printed (3 addresses in 3 units); the citation stays.
 
 Before publication a script (`rework_overlay.py`, written by Claude Opus 5.5 at effort max) tested each unit again: its row
 complete, its LaTeX free of Unicode stand-ins for mathematics, its source with a locator, the check event of a worker other than
