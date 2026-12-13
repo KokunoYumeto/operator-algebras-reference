@@ -1,6 +1,6 @@
 # The reworked units of 13 December 2026
 
-The reference is being rewritten unit by unit. On 13 December 2026, at 08:31 UTC, 2,187 of its 25,485 results were reworked, each with its statement and its complete proof in LaTeX, its human sources at exact places, and a review by a second worker. The web pages and the PDF of this repository still show the 2,023 units reworked by 10 December; the 164 reworked since are here, as data, until they are rebuilt. None of the 28 volumes is written yet.
+The reference is being rewritten unit by unit. On 13 December 2026, at 08:31 UTC, 2,187 of its 25,485 results were reworked, each with its statement and its complete proof in LaTeX, its human sources at exact places, and a review by a second worker. Since 13 December 2026 the web pages and the PDF of this repository show all 2,187 of them. None of the 28 volumes is written yet.
 
 The release [units-2026-12-13](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/units-2026-12-13) holds:
 - `REWORK_SER_OPERATOR_ALGEBRAS_C6_cp08.jsonl.gz`: the 2,187 reworked units, one JSON record each, with the statement and the proof in LaTeX, the sources, the reviews and the checks;
