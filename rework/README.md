@@ -1,7 +1,7 @@
 # The units reworked against their sources and checked
 
 This folder holds the units of the reference that have been reworked against their sources and checked, as the site
-([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)) and the PDF ([`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-11/OA_REFERENCE.pdf), attached to a release) print them.
+([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)) and the PDF ([`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-13/OA_REFERENCE.pdf), attached to a release) print them.
 
 **The rework.** Since 8 December 2026 a rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_OPERATOR_ALGEBRAS, continued in later sessions) takes the 25,485 units of the
 reference one at a time, in the reading order. For each unit it compares the lessons' text and the text of the integration pass of
@@ -15,21 +15,22 @@ it; the pass's change kept; corrected, with the reason); and the check event of 
 against the source and the proof, the proof step by step, and the LaTeX". A check script of the run tests every row at every
 checkpoint for its form: the mathematics in LaTeX, a source with its locator, the separate check present.
 
-**What is here: checkpoint 48 of 10 December 2026.** The run had done 2,023 of the 25,485 units; 2,023 of them are here:
+**What is here: checkpoint 08 of 13 December 2026.** The run had done 2,187 of the 25,485 units; 2,187 of them are here:
 
-- 599 correct as the lessons had them, 1,272 with the integration pass's change kept, 152 corrected;
-- 1,971 kept as units of their own, 44 presented with another unit that states the same, 8 not kept as separate results;
-- their strongest check by a worker other than the writer: an independent re-proof for 226, a targeted proof check for 1,797;
-  149 of them were checked by two or more workers.
+- 649 correct as the lessons had them, 1,383 with the integration pass's change kept, 155 corrected;
+- 2,135 kept as units of their own, 44 presented with another unit that states the same, 8 not kept as separate results;
+- their strongest check by a worker other than the writer: an independent re-proof for 226, a targeted proof check for 1,961;
+  336 of them were checked by two or more workers.
 
 Every accepted unit of the checkpoint is published.
+In 1 unit the run's LaTeX had a literal `&` outside an alignment, set as LaTeX with the same words (1 place, listed in `LATEX_FIXES.tsv`).
 
 Before publication a script (`rework_overlay.py`, written by Claude Opus 5.5 at effort max) tested each unit again: its row
 complete, its LaTeX free of Unicode stand-ins for mathematics, its source with a locator, the check event of a worker other than
 its writer, and nothing in its title, statement, proof or literature note that LaTeX reads otherwise than written
 (`rework_sweep.py`). No unit has been reviewed by a human expert, and none has a formal proof.
 
-The other 23,462 units still show the lessons' text of 2 December 2026, unchanged. The site, the PDF and this folder are brought up
+The other 23,298 units still show the lessons' text of 2 December 2026, unchanged. The site, the PDF and this folder are brought up
 to date as the rework goes on.
 
 ## Files
