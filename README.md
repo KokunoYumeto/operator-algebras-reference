@@ -13,7 +13,7 @@ use, under CC0 1.0.
   the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
   reference shows the statement it points to; the search covers the whole text.
 - **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-13/OA_REFERENCE.pdf), 18,360 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-13`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-13), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
-- **The newest reworked units (13 December 2026):** 2,187 units, with their checks and registers, in the release [units-2026-12-13](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/units-2026-12-13); see [`units/`](units/README.md).
+- **The newest reworked units (14 December 2026):** 2,334 units, with their checks and registers, in the release [units-2026-12-14](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/units-2026-12-14); see [`units/`](units/README.md).
 - **The text:** the lessons' own text of 2 December 2026, except the 2,187 units that the rework described below had reworked against
   their sources and checked by 13 December 2026; each unit says which it is.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
