@@ -5,15 +5,18 @@
 
 The standard mathematics of operator algebras, in one place: Banach and Hilbert spaces and spectral theory, C\*-algebras and their
 representations, von Neumann algebras, modular theory and weights, crossed products and dynamics, approximation and the classification
-of factors, subfactors and index, K-theory and KK-theory, noncommutative geometry. 25,485 results, each with its statement and its proof,
-the results it uses and the results that use it, the published work it comes from at the exact place, and the checks it has had. Free to
-use, under CC0 1.0.
+of factors, subfactors and index, K-theory and KK-theory, noncommutative geometry. 25,485 units: 19,447 theorems, propositions, lemmas
+and corollaries, with statements, definitions, constructions, examples, exercises and remarks; 18,909 of the units are printed with a
+proof. Each unit comes with the results it uses and the results that use it, the checks it has had, and credits to published work where
+the review or the rework has made them. Free to use, under CC0 1.0.
 
 - **On the web:** a page for every section of the 84 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
   reference shows the statement it points to; the search covers the whole text.
 - **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-13/OA_REFERENCE.pdf), 18,360 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-13`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-13), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The newest reworked units (14 December 2026, 03:57 UTC):** 2,391 units, with their checks and registers, in the release [units-2026-12-14T0357Z](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/units-2026-12-14T0357Z); see [`units/`](units/README.md).
+  The site and the PDF have the 2,187 units reworked by 13 December 2026; the 204 reworked since then are in this release only, not yet
+  on the site or in the PDF.
 - **The text:** the lessons' own text of 2 December 2026, except the 2,187 units that the rework described below had reworked against
   their sources and checked by 13 December 2026; each unit says which it is.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
@@ -23,8 +26,9 @@ use, under CC0 1.0.
 Much of this mathematics is hard to get at. It sits in expensive books (Takesaki's three volumes are the standard ones) and in papers
 spread over decades of journals, many of them behind paywalls, and few free references give the results with complete proofs. We wanted a
 place where anyone can look up a result, read a complete proof, see exactly where in the literature it comes from, and follow what it
-depends on and what depends on it. Every result is credited to the mathematicians whose work it is, at the place where they state or
-prove it; what the reference adds of its own is marked as such.
+depends on and what depends on it. Where the review or the rework has placed a result in the literature, it is credited to the
+mathematicians whose work it is; the rework gives the place where they state or prove it, for every unit it reaches, and marks what the
+reference adds of its own.
 
 ## What it is made of, and who made it
 
@@ -74,14 +78,14 @@ A series of volumes written from this reference, each result placed in the human
 
 [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-13/OA_REFERENCE.pdf) (18,360 pages, in the release [`pdf-2026-12-13`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-13)) is the reference as far as the review
 has reached, with the 2,187 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 December 2026): 84 chapters with
-25485 units, 18,855 of them with their proofs, and 3992
+25485 units, 18,909 of them with their proofs, and 3992
 restatements listed under the unit that is their home. It is the review's final return of 29 November 2026 with the reading pass over every lesson of the reference (1074 lesson files) taken in
 (READING_REFERENCES, its final return of 2 December 2026, 16:01 UTC): the pass decided every record the review had left, as 10,328 new units and 3,277
 restatements under their homes; none of the lessons' exercises was left for the script to place.
 
 **The same units as web pages:** [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/), a page
-per section, each result with its proof, the results it uses and those that use it, the lesson lines it comes from, its
-check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
+per section, each unit with its proof where it has one, the results it uses and those that use it, the lesson lines it comes from,
+its check events, and search (built by `build_site.py` from the same cut; numbers as in the PDF). The same content for machines:
 [data](https://kokunoyumeto.github.io/operator-algebras-reference/data/) (every unit, use, restatement, credit and check by tag, as CSV and JSON). Every unit has a permanent tag of four
 characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), with its own address, such as
 [t/00K1/](https://kokunoyumeto.github.io/operator-algebras-reference/t/00K1/). All 25,485 tags with their labels are in
@@ -129,8 +133,8 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
    standard results still missing; then every proof checked. AI runs do this and record it unit by unit.
 4. **The text:** the chapters are assembled from the lessons' own text, cut at each unit and put in the skeleton's
    order: the statement and the proof as the lesson has them, with the assumptions the unit takes from its context
-   recorded beside it, references to other results pointing to their units, and the original authors credited. The
-   text is copied into the reference, not linked; each unit records the lesson it came from as its provenance.
+   recorded beside it, references to other results pointing to their units, and the original authors credited where the
+   review names them. The text is copied into the reference, not linked; each unit records the lesson it came from as its provenance.
 5. **Tags** are minted after merging, in the namespace `OA`, in the form of the Stacks project's tags: four
    characters, permanent, never reused.
 6. **The site:** part and chapter pages, a page per tag with the statement, the proof, what it uses, what uses it, the
