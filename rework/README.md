@@ -1,7 +1,7 @@
 # The units reworked against their sources and checked
 
 This folder holds the units of the reference that have been reworked against their sources and checked, as the site
-([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)) and the PDF ([`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-13/OA_REFERENCE.pdf), attached to a release) print them.
+([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)) and the PDF ([`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-17/OA_REFERENCE.pdf), attached to a release) print them.
 
 **The rework.** Since 8 December 2026 a rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_OPERATOR_ALGEBRAS, continued in later sessions) takes the 25,485 units of the
 reference one at a time, in the reading order. For each unit it compares the lessons' text and the text of the integration pass of
@@ -43,5 +43,6 @@ to date as the rework goes on.
 - `HELD_BACK.tsv`: accepted units not published, with the reason.
 - `LATEX_FIXES.tsv`: every mechanical fix of the run's LaTeX: unit, field, kind, the text before and after.
 - `REWORK.json`: the counts.
+- `NOT_CORRECT_AS_PRINTED.tsv`: the 7 units whose printed text a check found false, with the note each prints at its head: the date of the check and who made it, what fails, with the counterexample, and the correct form; `\unitref{TAG}` in a note stands for the unit with that tag.
 
 The run's records keep the addresses of the copies it read; they are not reproduced here.

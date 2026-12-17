@@ -13,12 +13,15 @@ the review or the rework has made them. Free to use, under CC0 1.0.
 - **On the web:** a page for every section of the 84 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
   reference shows the statement it points to; the search covers the whole text.
-- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-13/OA_REFERENCE.pdf), 18,360 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-13`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-13), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-17/OA_REFERENCE.pdf), 18,360 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-17`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-17), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The newest reworked units (14 December 2026, 03:57 UTC):** 2,391 units, with their checks and registers, in the release [units-2026-12-14T0357Z](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/units-2026-12-14T0357Z); see [`units/`](units/README.md).
   The site and the PDF have the 2,187 units reworked by 13 December 2026; the 204 reworked since then are in this release only, not yet
   on the site or in the PDF.
 - **The text:** the lessons' own text of 2 December 2026, except the 2,187 units that the rework described below had reworked against
   their sources and checked by 13 December 2026; each unit says which it is.
+- **Statements a check found false:** the 7 units whose printed text a check found false open with a note, "Not correct as
+  printed", that says who made the check and when, what fails with its counterexample, and the correct form; the notes are also in
+  [`rework/NOT_CORRECT_AS_PRINTED.tsv`](rework/NOT_CORRECT_AS_PRINTED.tsv).
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
 
 ## Why it exists
@@ -64,7 +67,10 @@ are not kept as separate results. Their strongest separate check is an independe
 check for 1,961. In one of them the run's LaTeX had a literal `&` outside an alignment, set as `\&` with the same words (1 place,
 listed in [`rework/LATEX_FIXES.tsv`](rework/LATEX_FIXES.tsv)). Where a unit's text gives the address of the copy the run read and
 that copy is a book put online by someone other than its author or publisher, the address is not printed (3 addresses in 3 units);
-the citation stays. The other 23,298 units show the lessons' text of 2 December 2026, unchanged. No unit has been reviewed by a
+the citation stays. The other 23,298 units show the lessons' text of 2 December 2026, unchanged. Checks of the review
+(27 November to 2 December 2026) found the printed text of 7 units false, among them two units that print the same text under the
+review's corrected title; these 7 units open with a note that says so, naming who made the check, with the counterexample and the
+correct form. No unit has been reviewed by a
 human expert. The reworked units and their checks are in [`rework/`](rework/) and on the site ([the
 list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)); both are brought up to date as the rework goes
 on.
@@ -76,8 +82,8 @@ A series of volumes written from this reference, each result placed in the human
 
 ## The PDF and the data, in detail
 
-[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-13/OA_REFERENCE.pdf) (18,360 pages, in the release [`pdf-2026-12-13`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-13)) is the reference as far as the review
-has reached, with the 2,187 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 December 2026): 84 chapters with
+[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-17/OA_REFERENCE.pdf) (18,360 pages, in the release [`pdf-2026-12-17`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-17)) is the reference as far as the review
+has reached, with the 2,187 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 December 2026; since 17 December 2026 the 7 units whose printed text a check found false say so at their head): 84 chapters with
 25485 units, 18,909 of them with their proofs, and 3992
 restatements listed under the unit that is their home. It is the review's final return of 29 November 2026 with the reading pass over every lesson of the reference (1074 lesson files) taken in
 (READING_REFERENCES, its final return of 2 December 2026, 16:01 UTC): the pass decided every record the review had left, as 10,328 new units and 3,277
@@ -113,7 +119,7 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   since 30 November 2026.
 - **Made by:** the chapters were assembled by script (`build_reference.py`, written by Claude Opus 5.5 at effort max)
   from the review's tables, and the reading pass's rows taken in by `intake_reading.py` (the same; `review/INTAKE_REPORT.md`); the
-  reworked units were set into the chapters by `rework_pdf.py` (the same, 11 December 2026, and again on 13 December 2026), which declares the characters their
+  reworked units were set into the chapters by `rework_pdf.py` (the same, 11 December 2026, and again on 13 and 17 December 2026), which declares the characters their
   text brings (Vietnamese letters in the T5 encoding, Cyrillic runs in T2A). The PDF builds with pdfLaTeX with no errors and no undefined references, and has 2 overfull boxes beyond 2pt (the widest 2.03pt), listed in the build log. Formulas written for
   MathJax are set as LaTeX sets them (a display with one `\tag` as `equation*`, blank lines inside displays removed,
   Unicode symbols declared), with the same mathematics. A display wider than the line is scaled down to the line (the
@@ -149,4 +155,4 @@ cited from the [Stacks project](https://stacks.math.columbia.edu) and our
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026.
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false on 17 December 2026.
