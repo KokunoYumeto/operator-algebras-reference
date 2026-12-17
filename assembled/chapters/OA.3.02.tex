@@ -114,8 +114,13 @@ At tensor level, \(p\otimes\overline p\) is contractive by (CP.2), extends to th
 Let \(\omega\in M_*^+\). It is positive and ultraweakly continuous by CP-06, so the written bounded positive-functional support proof NP3 applies. That proof constructs finite joins of null projections by BK-06 range supports, then uses BK-04 for their arbitrary increasing-net supremum and proves that the limit is a projection. It gives the largest null projection and faithful complementary corner directly. Its inputs are bounded Hilbert calculus, concrete operator topologies and bounded monotone nets. No predual duality, universal-bidual construction, general weight support or NW converse is an input. The word normal in NP3 means ultraweak continuity.
 
 The support proof supplies a largest projection \(q\) with \(\omega(q)=0\), and says that \(\omega\) is faithful on \(pMp\), where \(p=1-q\). Here is the compression consequence with our conventions. Cauchy--Schwarz (CP.13) gives
+
+\[
+|\omega(xq)|^2\le\omega(q)\,\omega(xx^*)=0,
+\qquad x\in M.
+\]
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}440-\allowbreak{}442}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}concrete-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}440-\allowbreak{}447}
 \unituses{\ref{oa:support-from-continuous-resolvents}, \ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:bounded-weak-ultraweak-coefficient-tests}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}, \ref{oa:normal-continuous-functional-calculus}, \ref{oa:hilbert-orthogonal-projection}}
 \unitalso{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}foundations/\allowbreak{}tracial-\allowbreak{}normality-\allowbreak{}foundations.\allowbreak{}md:\allowbreak{}247-\allowbreak{}281}\end{unitnotes}
 \begin{standing}M is a concrete unital von Neumann algebra on an arbitrary complex Hilbert space H, including zero. The specified quotient predual and its exact duality and topology are CP30–35. Inner products are linear in the first variable. Real and conjugate Hilbert spaces are identified only by the explicit maps in the statements. A corner projection p belongs to M and need not be central. Its corner acts on pH with its own identity p; p=0 is included. The bounded support argument starts with a positive ultraweakly continuous functional. It does not use the scalar order-normal converse or a general normal-weight theorem.\end{standing}
@@ -644,8 +649,14 @@ We first make the identification \(B(G)\subset C_b(G)\) and its norm quantitativ
 \end{equation*}
 
 Indeed choose a quotient representative within \(\varepsilon/2\) of its infimum and then a series representation within \(\varepsilon/2\) of that representative's projective norm. The series is absolutely and uniformly convergent on the operator unit ball. Zero pairs can be omitted. For each remaining pair multiply \(x_n\) by \(\sqrt{\|y_n\|/\|x_n\|}\) and \(y_n\) by the reciprocal positive scalar. This leaves its coefficient unchanged and makes both squared norms \(\|x_n\|\|y_n\|\). Collect the balanced vectors as \(X=(x_n)\), \(Y=(y_n)\) in \(H_u\otimes\ell^2\). Then
+
+\begin{equation*}
+\widetilde\Lambda(T)=\langle(T\otimes1)X,Y\rangle,\qquad
+ \|X\|\|Y\|=\sum_n\|x_n\|\|y_n\|<\|\Lambda\|+\varepsilon .
+\tag{PF.96}
+\end{equation*}
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1157-\allowbreak{}1166}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1157-\allowbreak{}1172}
 \unituses{\ref{oa:telescoping-approximants-give-absolutely-summable-tensor-expansions}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}}\end{unitnotes}
 
 \section{Hilbert weight recovery}
@@ -1894,8 +1905,14 @@ For clarity, why is the last coefficient in \(A(G)\) at arbitrary Hilbert cardin
 
 converges absolutely, since \(\sum_j\|p_j\|\|q_j\|
 \le\|P'\|\|Q'\|\). Each finite partial sum is normal, and the tail tends to zero in functional norm; CP-06 makes the predual norm closed. Hence \(\Theta\in(M_l)_*\), its group coefficient is \(ab\), and
+
+\begin{equation*}
+\|ab\|_A\le\|\Theta\|\le\|P'\|\|Q'\|
+ =\|P\|\|Q\|\|x\|\|y\| .
+\tag{PF.108}
+\end{equation*}
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1262-\allowbreak{}1277}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1262-\allowbreak{}1283}
 \unituses{\ref{oa:normal-amplification-has-its-explicit-vector-functional-pullback}, \ref{oa:the-quotient-predual-norm-equals-its-functional-norm-on-the-algebra}, \ref{oa:concrete-predual-functionals-are-exactly-restricted-vector-series}, \ref{oa:orthonormal-bases-and-hilbert-dimension}, \ref{oa:hilbert-tensor-product-construction}, \ref{oa:ell-two-arbitrary-index-completion}}\end{unitnotes}
 \begin{standing}G is a locally compact Hausdorff group with fixed left Haar measure, H=L2(G), and N=lambda(G) double-prime. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{} D=C*(G) is the full completion specified by H62, and W=D** carries the actual UB20–22 product and specified predual D*. A(G) retains its source pair definition and the proved PF146 inverse identification with N\_*. B(G) retains its full-group functional/\allowbreak{}coefficient identification PF94–96. Every comparison below gives the actual map on these original objects. The absorption argument uses the local Lusin Hilbert-valued L2 completion through its exact compact-function core map. No Hilbert separability, group countability, sigma finiteness or unimodularity is imposed.\end{standing}
 \begin{lemma}[{The regular integrated representation has its exact bidual central carrier}\unittag{03WO}]\label{oa:the-regular-integrated-representation-has-its-exact-bidual-central-carrier}
@@ -4006,6 +4023,17 @@ For \(\psi\in M_*\) with \(\psi=u|\psi|\) and \(a\in M_1\), the Cauchy--Schwarz 
 \end{lemma}
 \begin{proof}
 Also \(|\psi(ea(1-e))|=|\psi^*((1-e)a^*e)|\), to which (12.1) applies with \(\psi^*\) and \(a^*e\). Now split \(a=eae+ea(1-e)+(1-e)a\). For \(i\ge i_0\) and \(a\in M_1\),
+\[
+\begin{gathered}
+|(\varphi-\varphi_i)(a)|\\
+\le\varepsilon+|\varphi(ea(1-e))|\\
++|\varphi_i(ea(1-e))|\\
++|\varphi((1-e)a)|\\
++|\varphi_i((1-e)a)|\\
+\le\varepsilon+4(c\varepsilon)^{1/2},
+\end{gathered}
+\]
+since \(|\varphi|,|\varphi^*|,|\varphi_i|,|\varphi_i^*|\in K\). So \(\|\varphi-\varphi_i\|\le\varepsilon+4(c\varepsilon)^{1/2}\) for \(i\ge i_0\).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}polar-\allowbreak{}decomposition-\allowbreak{}of-\allowbreak{}functionals-\allowbreak{}and-\allowbreak{}weak-\allowbreak{}compactness-\allowbreak{}in-\allowbreak{}preduals.\allowbreak{}md:\allowbreak{}1070-\allowbreak{}1078}
 \unituses{\ref{oa:unique-supported-polar-decomposition-of-a-normal-functional}, \ref{oa:algebraic-positivity-gives-hermitian-forms-and-cauchy-schwarz}}\end{unitnotes}
@@ -4698,6 +4726,10 @@ Let \(\rho:M\to B(H)\) be a nonzero unital singular representation. Suppose \(N=
 \end{lemma}
 \begin{proof}
 Then \(\psi\) is a singular state. Indeed, normal functionals on \(N\) extend normally to \(B(H)\) and are norm-convergent sums of vector coefficients; singular coefficients form a norm-closed space. Faithfulness gives
+\begin{equation*}
+\psi(x^*x)=0\quad\Longleftrightarrow\quad \rho(x)=0.
+\tag{1.1}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}type-\allowbreak{}ii-\allowbreak{}and-\allowbreak{}separable-\allowbreak{}representations.\allowbreak{}md:\allowbreak{}24-\allowbreak{}31}
 \unituses{\ref{oa:normal-singular-splitting-for-invariant-subspaces-and-representations}, \ref{oa:concrete-bicommutant-positive-vector-series-representation}}\end{unitnotes}
@@ -4762,6 +4794,10 @@ Although \(f_n\downarrow0\) in \(M\), the projections \(\pi_\psi(f_n)\) have a n
 \|\pi_\psi(f_n)\xi_\psi\|^2=\psi(f_n)>a/2.
 \]
 The vectors converge to a nonzero vector \(\zeta\) with
+\begin{equation*}
+\pi_\psi(f_n)\zeta=\zeta\quad\text{for every }n.
+\tag{4.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}type-\allowbreak{}ii-\allowbreak{}and-\allowbreak{}separable-\allowbreak{}representations.\allowbreak{}md:\allowbreak{}170-\allowbreak{}177}
 \unituses{\ref{oa:clopen-central-cutoffs-for-singular-mass-and-small-centre-valued-trace}, \ref{oa:projection-the-projection-lattice-is-complete-with-ambient-hilbert-space-meets-and-joins}}\end{unitnotes}
@@ -5780,6 +5816,14 @@ The zero functional gives the singleton interval, so the degenerate case is incl
 This is a normal positive functional and \(0\le\rho_T\le\nu\). Conversely every \(0\le\rho\le\nu\) has the unique operator \(T\in C_\nu\) given by DW03, since both functionals have finite domain all of \(M\). Evaluate its pairing at \(a\) and \(1\) to obtain (VT.24). No faithfulness of \(\nu\) is assumed.
 
 The set \(C_\nu\) is ultraweakly closed inside the operator unit ball: commutation is a family of closed coefficient equalities, and both positive inequalities are families of closed quadratic-form inequalities. The written Banach--Alaoglu proof AB05, applied to the concrete predual and its onto dual identification CP06, makes the ball compact. The map \(T\mapsto\rho_T\) is continuous from this topology to \(\sigma(M_*,M)\), because for fixed \(a\) its second expression is a single ultraweakly continuous vector coefficient of \(T\). Hence \([0,\nu]\) is weakly compact as its image. Translation gives
+
+\begin{equation*}
+[\varphi,\psi]
+ =\varphi+[0,\psi-\varphi],
+ \qquad
+ [\varphi,\psi]\ \text{weakly compact in }M_*.
+\tag{VT.25}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}closed-\allowbreak{}gns-\allowbreak{}graphs-\allowbreak{}and-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}331-\allowbreak{}345; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}closed-\allowbreak{}gns-\allowbreak{}graphs-\allowbreak{}and-\allowbreak{}cyclic-\allowbreak{}vectors.\allowbreak{}md:\allowbreak{}351-\allowbreak{}361}
 \unituses{\ref{oa:dw-provider-2}, \ref{oa:the-concrete-predual-has-its-exact-quotient-and-functional-norms}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}banach-\allowbreak{}second-\allowbreak{}adjoint\#\allowbreak{}7}}\end{unitnotes}
@@ -6969,6 +7013,12 @@ Here is the entire normal-functional argument, without a trace density. On the c
 \tag{4}
 \end{equation*}
 The exact coefficient topology and its continuous dual are explained in Section 6.7. Conjugation by \(W_{u_j}\) pulls this functional back to the same series with \(\xi_n,\eta_n\) replaced by \(W_{u_j}^*\xi_n,W_{u_j}^*\eta_n\). Strong convergence of these adjoints follows from the already proved convergence for \(u_j^{-1}\). It implies convergence on each square-summable list in its square-sum norm: first retain finitely many vectors, and then bound each omitted difference by twice the vector's norm. Cauchy--Schwarz bounds the functional-norm difference by
+\[
+\big\|((W_{u_j}^*-W_u^*)\xi_n)_n\big\|_{\ell^2}\,
+ \|(\eta_n)_n\|_{\ell^2}
++\|(\xi_n)_n\|_{\ell^2}\,
+ \big\|((W_{u_j}^*-W_u^*)\eta_n)_n\big\|_{\ell^2}.
+\]
 \end{lemma}
 \begin{proof}
 The concrete ultraweak topology is the topology of the coefficients
@@ -6976,7 +7026,7 @@ The concrete ultraweak topology is the topology of the coefficients
 
 There is also a full local Banach predual identification, rather than a definition silently replacing the predual in Theorem 1.1. CAR Section 19.1 completes \(\overline H\otimes H\) in the projective norm, proves its dual is \(B(H)\) by Riesz, and represents every element by a projectively summable series. Reciprocal scalar rescaling turns that series into two square-summable lists. Quotienting by the closed subspace of coefficients vanishing on \(R\) yields a Banach space with dual exactly \(R\): a commutator coefficient detects any operator outside \(R=R''\). Hahn--Banach, proved there, identifies its quotient norm with the functional norm on \(R\). Thus its image is the whole concrete \(R_*\), is norm complete, and consists exactly of the series used in (4). Theorem 1.1 proves convergence for every member of this actual predual. No \(L^1\) identification, normal trace density, or truncation of an unbounded density is required.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}bogoliubov-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}innerness.\allowbreak{}md:\allowbreak{}197-\allowbreak{}203; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}bogoliubov-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}innerness.\allowbreak{}md:\allowbreak{}700-\allowbreak{}703}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}bogoliubov-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}innerness.\allowbreak{}md:\allowbreak{}197-\allowbreak{}209; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}bogoliubov-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}innerness.\allowbreak{}md:\allowbreak{}700-\allowbreak{}703}
 \unituses{\ref{oa:infinite-tensor-products-countable-hilbert-sums-realize-the-square-summable-vector-coefficients-defining-th}, \texttt{ext:\allowbreak{}CAR §19.\allowbreak{}1, coefficient Banach space and annihilator quotient}}\end{unitnotes}
 
 \section{Centralizing sequences, fullness and free-group examples}
@@ -7811,6 +7861,9 @@ Null projections are closed under joins, including uncountable joins. If \(e,f\)
  h(h+\varepsilon)^{-1}\le\varepsilon^{-1}h
 \]
 increase strongly to the range projection of \(h\), which is \(e\vee f\): \(\ker h=\ker e\cap\ker f\). Normality gives \(\omega(e\vee f)=0\). The directed net of finite joins of any family of null projections has a strong supremum and zero \(\omega\)-value. Let \(r\) be the join of all null projections and put
+\[
+ s(\omega)=1-r.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}standard-\allowbreak{}cone-\allowbreak{}geometry.\allowbreak{}md:\allowbreak{}52-\allowbreak{}56; OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}standard-\allowbreak{}cone-\allowbreak{}geometry.\allowbreak{}md:\allowbreak{}63-\allowbreak{}75}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}NF\#\allowbreak{}6}}\end{unitnotes}
@@ -7841,6 +7894,11 @@ This both makes the definition independent of representatives and extends it con
  \beta(xa\gamma,b\gamma)=\beta(a\gamma,x^*b\gamma).
 \]
 Thus \(x^*T=Tx^*\) on a dense set and then on \(H\), so \(T\in M'\). Its bounded positive square root gives
+\begin{equation*}
+\psi(a)=\langle\gamma,Ta\gamma\rangle
+        =\langle T^{1/2}\gamma,aT^{1/2}\gamma\rangle.
+\tag{17}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}standard-\allowbreak{}cone-\allowbreak{}geometry.\allowbreak{}md:\allowbreak{}334-\allowbreak{}345; OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}standard-\allowbreak{}cone-\allowbreak{}geometry.\allowbreak{}md:\allowbreak{}349-\allowbreak{}355}\end{unitnotes}
 
@@ -8624,8 +8682,14 @@ is normal. Indeed, approximate \(\xi\) in Hilbert norm by vectors \(b\Omega_\phi
 of \(A_0\) is dense in the unit ball of \(A_0''\) for the strong* topology. Every normal state \(\varphi\) of a von
 Neumann algebra \(M\subset B(H)\) has the form \(\varphi=\sum_n\langle\,\cdot\,\eta_n,\eta_n\rangle\) with
 \(\sum_n\|\eta_n\|^2=1\). Proved in The double commutant theorem, Theorem 4.4, Kaplansky's
+density theorem and its consequences, Theorem 7.1, and, since a normal state is \(\sigma\)-strongly
+continuous (Compact and trace-class operators, Theorem 9.1(ii)), The double commutant theorem,
+Theorem 10.1. For the matrix statement: an operator commuting with \(M_n(A_0)\) commutes with the
+matrix units, so it is a diagonal operator \(\mathrm{diag}(t,\dots,t)\), and \(t\in A_0'\); and the operators commuting
+with all \(\mathrm{diag}(t,\dots,t)\), \(t\in A_0'\), are the matrices with entries in \(A_0''\) by Projections and types of
+von Neumann algebras, Lemma 8.2(1).
 \end{theorem}
-\begin{unitnotes}\unitsource{entropy-\allowbreak{}of-\allowbreak{}automorphisms/\allowbreak{}src/\allowbreak{}dynamical-\allowbreak{}entropy-\allowbreak{}of-\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}121-\allowbreak{}123}
+\begin{unitnotes}\unitsource{entropy-\allowbreak{}of-\allowbreak{}automorphisms/\allowbreak{}src/\allowbreak{}dynamical-\allowbreak{}entropy-\allowbreak{}of-\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}121-\allowbreak{}129}
 \unituses{\ref{oa:concrete-bicommutant-positive-vector-series-representation}}\end{unitnotes}
 \begin{standing}M is a von Neumann algebra with normal state φ.\end{standing}
 \begin{lemma}[{Normal abelian model representatives suffice for a normal state}\unittag{080Q}]\label{oa:normal-abelian-model-representatives-suffice-for-a-normal-state}

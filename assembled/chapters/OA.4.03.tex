@@ -277,8 +277,16 @@ For arbitrary test vectors, the difference of the continuous bounded matrix coef
 \begin{standing}phi is a faithful normal semifinite weight on an arbitrary M, acting in its faithful normal GNS representation. S=J Delta\textasciicircum{}(1/2), F=S*=J Delta\textasciicircum{}(-1/2), and inner products are linear in the first variable. Every finite-ideal product denotes its complex linear product span.\end{standing}
 \begin{unit}[{The full Tomita algebra and exact real-power graph cores}\unittag{04HP}]\label{oa:analytic-generator-section-5}
 \par\noindent\textbf{The Tomita test algebra is a power core}\par 
+
+For a faithful normal semifinite weight \(\varphi\), work on its faithful normal GNS space, suppress the representation, and put
+
+\begin{equation*}
+S=J\Delta^{1/2},\quad F=S^*=J\Delta^{-1/2},\quad
+ \mathcal A=\Lambda_\varphi(\mathfrak n_\varphi\cap\mathfrak n_\varphi^*).
+\tag{AG.16}
+\end{equation*}
 \end{unit}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}175-\allowbreak{}175}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}generators-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}domains.\allowbreak{}md:\allowbreak{}175-\allowbreak{}183}
 \unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MA.\allowbreak{}md:\allowbreak{}15-\allowbreak{}31}\end{unitnotes}
 
 \section{Analytic modular algebra and exact graph cores}
@@ -451,11 +459,17 @@ The conjugated coefficients are essential. Both integrals have integrable norm t
 \begin{standing}H is an arbitrary complex Hilbert space with inner product linear in the first variable. A is the full left Hilbert algebra on H, with closed involution S, generated algebra M, and full right algebra D=JA with right product eta theta=R\_theta eta and involution F=S-star. The original positive injective self-adjoint operator is Delta=S-star S and S=J Delta\textasciicircum{}(1/2), F=J Delta\textasciicircum{}(-1/2). The previously proved exact full-algebra covariance and polar-domain identities are those of MF22–30,50–59. A0 consists of xi in every integer-power domain with Delta\textasciicircum{}n xi in A for every integer n; U\_z xi=Delta\textasciicircum{}(iz)xi on its actual spectral domain. No separability is assumed.\end{standing}
 \begin{lemma}[{Every Gaussian approximation belongs to the maximal analytic algebra}\unittag{04I1}]\label{oa:modular-analytic-core-provider-80}
 and \(\xi_r\in\mathcal A_0\). Moreover,
+
+\begin{equation*}
+\xi_r\longrightarrow\xi,\qquad S\xi_r\longrightarrow S\xi
+\quad\hbox{in }H,
+\tag{MF.41}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 The conjugated coefficients are essential. Both integrals have integrable norm tails, so closedness of \(S\) proves this equality and its domain assertion. Thus \(F_r(z)\in\mathcal A\). In particular \(\Delta^n\xi_r=F_r(-in)\in\mathcal A\) for every integer \(n\), proving membership in \(\mathcal A_0\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}564-\allowbreak{}564}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}564-\allowbreak{}570}
 \unituses{\ref{oa:modular-full-algebra-provider-25}, \ref{oa:modular-analytic-core-provider-66}, \ref{oa:modular-analytic-core-provider-77}, \ref{oa:modular-analytic-core-provider-78}, \ref{oa:modular-analytic-core-provider-79}}\end{unitnotes}
 \begin{standing}H is an arbitrary complex Hilbert space with inner product linear in the first variable. A is the full left Hilbert algebra on H, with closed involution S, generated algebra M, and full right algebra D=JA with right product eta theta=R\_theta eta and involution F=S-star. The original positive injective self-adjoint operator is Delta=S-star S and S=J Delta\textasciicircum{}(1/2), F=J Delta\textasciicircum{}(-1/2). The previously proved exact full-algebra covariance and polar-domain identities are those of MF22–30,50–59. A0 consists of xi in every integer-power domain with Delta\textasciicircum{}n xi in A for every integer n; U\_z xi=Delta\textasciicircum{}(iz)xi on its actual spectral domain. No separability is assumed.\end{standing}
 \begin{lemma}[{Gaussian approximations converge in the original S graph norm}\unittag{04I2}]\label{oa:modular-analytic-core-provider-81}
@@ -526,6 +540,7 @@ valid on the power domains already proved. A left Hilbert algebra equipped with 
 \begin{proof}
 The first three follow from MF-07 and the spectral adjoint formula; the last is
 \(\langle S\xi,S\eta\rangle=\langle\Delta\eta,\xi\rangle\),
+valid on the power domains already proved. A left Hilbert algebra equipped with an algebraic group of automorphisms satisfying these four conditions is called a \textbf{Tomita algebra}.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}644-\allowbreak{}650}
 \unituses{\ref{oa:modular-full-algebra-provider-28}, \ref{oa:modular-analytic-core-provider-67}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
@@ -742,6 +757,10 @@ The adjoint of the coordinate sharp operation has formula
 Since \(\|d_{k,n}^{-1/2}\|\leq1\), every \(\xi\in H\) has uniformly bounded left matrices \(\xi_{k,n}d_{k,n}^{-1/2}\), with supremum norm at most \(\|\xi\|\). These are also the full left-bounded tests: for any right-algebra vector \(\theta\), its bounded right multiplier agrees on finite-coordinate vectors with right multiplication by \(d_{k,n}^{-1/2}\theta_{k,n}\), hence agrees everywhere by density. Applying it to \(\xi\) gives \((\xi_{k,n}d_{k,n}^{-1/2})\theta_{k,n}\). The full left algebra is therefore \(\mathcal A=D(S)\).
 
 The generated left algebra consists of all bounded blockwise left matrices: it contains every finite block matrix, and bounded finite-coordinate truncations converge strongly to every such family. Its commutant consists exactly of bounded blockwise right matrices. Commutation with each coordinate projection first prevents mixing different blocks. In a single matrix block, a map commuting with left multiplication satisfies \(T(x)=xT(I)\), hence is right multiplication. This also proves \(JMJ=M'\) directly and gives
+\begin{equation*}
+\sigma_t^\varphi(x)_{k,n}=d_{k,n}^{it}x_{k,n}d_{k,n}^{-it}.
+\tag{MF.67}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}890-\allowbreak{}893}
 \unituses{\ref{oa:modular-tail-provider-139}, \ref{oa:modular-tail-provider-143}, \ref{oa:modular-tail-provider-145}}\end{unitnotes}
@@ -849,8 +868,15 @@ Direct integrals, tensor modular data, KMS characterization and uniqueness, cocy
 \begin{standing}A is the full left Hilbert algebra on an arbitrary complex Hilbert space H, with inner product linear in the first variable, original closed involution S, modular operator Delta=S-star S and conjugation J. D=JA is the full right algebra, F=S-star=J Delta\textasciicircum{}(-1/2), and U\_z=Delta\textasciicircum{}(iz) on its maximal spectral domain. A0 is the all-integer-power algebra of MF66. The same-vector identities MF25/26/50/51 and MF69–82 are used with their actual domains. Gaussian parameter r is positive; z and w are complex. No separability is assumed.\end{standing}
 \begin{remark}[{The named Rieffel–Van Daele passage is an unverified historical locator}\unittag{04IM}]\label{oa:modular-tail-provider-156}
 The full-algebra transport proved in MC-06--07 and MF-06 precedes this analytic smoothing. Its free human source is Rieffel and Van Daele, \href{https://msp.org/pjm/1977/69-1/pjm-v69-n1-p17-s.pdf}{\emph{A bounded operator approach to Tomita--Takesaki theory}}, Theorems 5.13--5.15 and the appendix, pages 217--220. We derive the following quantitative refinements directly from that transport and MF-08:
+
+\begin{equation*}
+\|R_{U_zG_r\xi}\|
+ \leq e^{r(\operatorname{Im}z+1/2)^2}\|\lambda_\xi\|,
+\qquad \xi\in\mathcal A,
+\tag{MF.71}
+\end{equation*}
 \end{remark}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}949-\allowbreak{}949}\end{unitnotes}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}949-\allowbreak{}956}\end{unitnotes}
 \begin{standing}A is the full left Hilbert algebra on an arbitrary complex Hilbert space H, with inner product linear in the first variable, original closed involution S, modular operator Delta=S-star S and conjugation J. D=JA is the full right algebra, F=S-star=J Delta\textasciicircum{}(-1/2), and U\_z=Delta\textasciicircum{}(iz) on its maximal spectral domain. A0 is the all-integer-power algebra of MF66. The same-vector identities MF25/26/50/51 and MF69–82 are used with their actual domains. Gaussian parameter r is positive; z and w are complex. No separability is assumed.\end{standing}
 \begin{lemma}[{The complex Gaussian has exactly its shifted absolute mass}\unittag{04IN}]\label{oa:modular-tail-provider-157}
 For \(z=x+iy\), the exact Gaussian mass is
@@ -895,6 +921,10 @@ All the Gaussian times power multipliers in this equality are bounded; the ident
 \end{lemma}
 \begin{proof}
 The middle equality uses the real even function of \(\log\Delta\). The last is defined because \(S\xi\in\mathcal A\subset D(\Delta^{1/2})\) and \(S^2\xi=\xi\). Multiplying spectral functions on this domain yields
+\begin{equation*}
+JU_zG_r\xi=U_{\overline z-i/2}G_rS\xi.
+\tag{MF.75}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}989-\allowbreak{}993}
 \unituses{\ref{oa:modular-tail-provider-158}, \ref{oa:modular-analytic-core-provider-93}, \ref{oa:maximal-unbounded-spectral-calculus}, \ref{oa:vector-dominated-spectral-convergence}}\end{unitnotes}
@@ -975,6 +1005,15 @@ For \(d=\operatorname{diag}(1,e^\ell)\), use the faithful functional \(\operator
 \end{lemma}
 \begin{proof}
 \textbf{Solution.} The Hilbert-vector product is \(\xi\eta=\xi d^{-1/2}\eta\). Thus the left matrix for \(\xi\) is \(E_{21}\), with norm one, and the right matrix is \(e^{-\ell/2}E_{21}\). These matrix norms are also the operator norms on Hilbert--Schmidt space: multiplication has the norm upper bound, and a rank-one input using a unit maximizing vector attains it. The modular eigenvalue on \(E_{21}\) is \(e^\ell\). For \(y=\operatorname{Im}z\), it follows that
+\begin{equation*}
+\begin{aligned}
+\|\lambda_{U_zG_r\xi}\|
+ &=\exp\!\left(-y\ell-\frac{\ell^2}{4r}\right),\\
+\|R_{U_zG_r\xi}\|
+ &=\exp\!\left(-(y+1/2)\ell-\frac{\ell^2}{4r}\right).
+\end{aligned}
+\tag{MF.82}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}1063-\allowbreak{}1070}
 \unituses{\ref{oa:modular-tail-provider-170}, \ref{oa:modular-analytic-core-provider-92}}\end{unitnotes}
@@ -2105,6 +2144,10 @@ y+z\in(iK)^{\perp_{\mathbb R}}=E.
 \tag{MP1.2}
 \end{equation*}
 These conditions say that \(y=u+iv\), \(u,v\in E\), and \(z=u-iv\). They are also sufficient, by adding the two real pairing equalities. Hence
+\begin{equation*}
+S^*=F,\qquad D(S^*)=E+iE.
+\tag{MP1.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}34-\allowbreak{}43}
 \unituses{\ref{oa:bounded-modular-polar-provider-11}, \ref{oa:bounded-modular-polar-provider-9}}\end{unitnotes}
@@ -2218,6 +2261,12 @@ The domain of \(A^2\) is exactly \(\operatorname{ran}C^2=\operatorname{ran}R\). 
 u=(C^2u+D^2u)/2=C(Cu+Dv)/2\in\operatorname{ran}C.
 \]
 So \(x\in\operatorname{ran}C^2\). Conversely, \(x=C^2u\) has \(Ax=CDu\in\operatorname{ran}C\), and \(A^2x=D^2u\). Define
+\begin{equation*}
+\Delta=A^2,\qquad
+D(\Delta)=\operatorname{ran}R,\qquad
+\Delta(Ru)=(2I-R)u.
+\tag{MP3.1}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}102-\allowbreak{}113}
 \unituses{\ref{oa:bounded-modular-polar-provider-15}, \ref{oa:bounded-modular-polar-provider-18}}\end{unitnotes}
@@ -2287,6 +2336,11 @@ D(S)=\operatorname{ran}R^{1/2}=K+iK.
 Using \(R=C^2,T=CD\) and canceling the bounded injective \(C\), we get \(C(JS)x=Dx\). By (MP2.6), this says \(x\in D(A)\) and \(Ax=JSx\). Hence \(JS\subset A\).
 
 Both operators are self-adjoint, so they are equal. The short maximality argument is as follows: an inclusion \(V\subset W\) of densely defined linear operators gives \(W^*\subset V^*\), directly by restricting the adjoint tests. If both operators are self-adjoint, this is the opposite inclusion. Consequently
+\begin{equation*}
+JS=A,\qquad S=JA,\qquad
+D(S)=\operatorname{ran}R^{1/2}=K+iK.
+\tag{MP4.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}151-\allowbreak{}157}
 \unituses{\ref{oa:bounded-modular-polar-provider-14}, \ref{oa:bounded-modular-polar-provider-18}, \ref{oa:bounded-modular-polar-provider-24}}\end{unitnotes}
@@ -3081,13 +3135,30 @@ xa^*\in\mathfrak n_\varphi,\qquad
 \begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
 \begin{unit}[{Conjugation domination and the whole Tomita graph}\unittag{04LY}]\label{oa:halfstrip-section-2}
 \par\noindent\textbf{A conjugation inequality produces the endpoint}\par 
+
+Fix a faithful normal semifinite weight \(\varphi\) on \(M\), represented on its faithful normal GNS space. Write
+
+\begin{equation*}
+S=J\Delta^{1/2},\qquad \sigma_t=\sigma_t^\varphi,\qquad
+ \mathfrak a_\varphi=\mathfrak n_\varphi\cap\mathfrak n_\varphi^*.
+\tag{HS.9}
+\end{equation*}
 \end{unit}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}93-\allowbreak{}93}\end{unitnotes}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}93-\allowbreak{}101}\end{unitnotes}
 \begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
 \begin{unit}[{The whole finite-left-ideal endpoint formula}\unittag{04LZ}]\label{oa:halfstrip-section-3}
 \par\noindent\textbf{A strip endpoint acts on the whole finite left ideal}\par 
+
+Conversely, suppose \(\sigma_t(a)\) has a bounded \(M\)-valued extension \(F\) to the closed lower half-strip, with \(b=F(-i/2)\). Then
+
+\begin{equation*}
+xa^*\in\mathfrak n_\varphi,\qquad
+ \Lambda_\varphi(xa^*)=JbJ\Lambda_\varphi(x)
+ \quad(x\in\mathfrak n_\varphi).
+\tag{HS.15}
+\end{equation*}
 \end{unit}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}146-\allowbreak{}155}
 \unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}action-\allowbreak{}and-\allowbreak{}functional-\allowbreak{}centralizers.\allowbreak{}md:\allowbreak{}53-\allowbreak{}61}\end{unitnotes}
 \begin{standing}The finite matrix algebra M2(C) carries phi(x)=Tr(diag(1,4)x), with a=2E12.\end{standing}
 \begin{exercise}[{A contractive right GNS multiplier can have algebra norm two}\unittag{04M0}]\label{oa:right-gns-contraction-with-larger-algebra-norm}
@@ -3409,8 +3480,13 @@ Because \(J\xi=\xi\), this implies
 \end{equation*}
 
 The vector \(x\xi\) therefore lies in the required square-root domain; no formal manipulation of unbounded powers is needed. For \(s\in\mathbb R\),
+
+\begin{equation*}
+|e^{its}-1|\le4(1+|t|)|e^{s/2}-1|.
+\tag{NC.17}
+\end{equation*}
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}189-\allowbreak{}199}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}189-\allowbreak{}204}
 \unituses{\ref{oa:faithful-cone-vector-transports-the-exact-gns-tomita-graph}}\end{unitnotes}
 \begin{standing}(M,H,J,P) is an arbitrary standard form, with no separability or countability assumption. phi is a bounded normal positive functional, xi=xi\_phi is its unique cone vector, and inner products are linear in the first entry. Right multiplication is eta a=J a* J eta. Unless expressly required, phi may be zero or nonfaithful. All algebra elements used in the first three estimates are bounded. phi is faithful. Component 33 proves the full-support GNS/Tomita transport used in the later modular statements. x belongs to M and t is real.\end{standing}
 \begin{theorem}[{Modular-time displacement from one vector commutator}\unittag{04MG}]\label{oa:modular-time-displacement-controlled-by-one-vector-commutator}
@@ -3699,6 +3775,12 @@ Applying this also to \(-t\) gives equality of the invariant spaces. The symmetr
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. The original left Hilbert algebra is C. A=C double-prime is its full completion on the same H, with the same original closed involution S and generated algebra M. D is its full right Hilbert algebra, with right product eta theta=R\_theta eta and closed involution F=S-star. In the MC programme the dual is a left Hilbert algebra with product u circle v=R\_u v; it is exactly D-op under the identity map on H. The programme conjugation, unitary group and bounded coordinates have been identified with the original Delta=S-star S and its powers through the MC and MP source proofs. All unbounded equalities include domains; neither H nor the predual is assumed separable.\end{standing}
 \begin{lemma}[{The full vector action preserves both products and both involutions}\unittag{04MX}]\label{oa:modular-full-algebra-provider-57}
 On each algebra the action is by complex-linear involution-preserving algebra automorphisms. The map \(J\) is a conjugate-linear involution-preserving algebra anti-isomorphism between \(\mathcal A\) and \(\mathcal D\):
+
+\begin{equation*}
+J(\xi\zeta)=(J\zeta)(J\xi),\qquad
+J(S\xi)=F(J\xi).
+\tag{MF.30}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Spectral calculus in (MF.3--4) gives
@@ -3712,7 +3794,7 @@ U_t(\xi\zeta)
 
 This proves the algebra and involution assertions, and the right case follows with its specified product order.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}391-\allowbreak{}391}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}391-\allowbreak{}397}
 \unituses{\ref{oa:modular-full-algebra-provider-23}, \ref{oa:modular-full-algebra-provider-55}, \ref{oa:modular-full-algebra-provider-56}, \ref{oa:imaginary-powers-preserve-involution-domains-and-commute-there}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. The original left Hilbert algebra is C. A=C double-prime is its full completion on the same H, with the same original closed involution S and generated algebra M. D is its full right Hilbert algebra, with right product eta theta=R\_theta eta and closed involution F=S-star. In the MC programme the dual is a left Hilbert algebra with product u circle v=R\_u v; it is exactly D-op under the identity map on H. The programme conjugation, unitary group and bounded coordinates have been identified with the original Delta=S-star S and its powers through the MC and MP source proofs. All unbounded equalities include domains; neither H nor the predual is assumed separable.\end{standing}
 \begin{lemma}[{J reverses the actual left and right vector products}\unittag{04MY}]\label{oa:modular-full-algebra-provider-58}
@@ -4333,6 +4415,12 @@ W_z=\int_{\mathbb R}a_z(t)\,
 \end{lemma}
 \begin{proof}
 Indeed finite Riemann sums belong to the graph, both coordinates converge by their absolute tail estimates, and \(S\) is closed. Define the bounded operator by vectorwise integration
+\begin{equation*}
+W_z=\int_{\mathbb R}a_z(t)\,
+ U_tJR_\eta^*JU_{-t}\,dt,\qquad
+\|W_z\|\leq\gamma(z)\|R_\eta\|.
+\tag{MF.12}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}176-\allowbreak{}180}
 \unituses{\ref{oa:modular-resolvent-weak-provider-33}, \ref{oa:modular-resolvent-weak-provider-35}, \ref{oa:unitary-orbit-strong-continuity-occurrence}, \ref{oa:uniform-strong-orbit-vectorwise-integrals}}\end{unitnotes}
@@ -4575,6 +4663,11 @@ For \(\zeta\in\mathcal D\), putting \(\xi_r=(\Delta+e^r)^{-1}\eta\), this also y
 
 The first line uses \(\lambda_{\xi_r}^*=\lambda_{S\xi_r}\). For the second, (MF.10) at \(\theta=0,s=e^r\) identifies
 \(e^{r/2}\Delta^{1/2}(\Delta+e^r)^{-1}\) with that integral. Consequently
+\begin{equation*}
+\int_{\mathbb R}k_r(t)
+ [U_tR_\eta U_{-t}J\zeta-JR_\zeta JU_t\eta]\,dt=0.
+\tag{MF.25}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}354-\allowbreak{}357}
 \unituses{\ref{oa:modular-resolvent-weak-provider-99}, \ref{oa:modular-resolvent-weak-provider-101}}\end{unitnotes}
@@ -4963,6 +5056,11 @@ Ae=e+\tfrac13 f,\qquad Af=f-\tfrac13 e.
 \end{example}
 \begin{proof}
 For a geometric view, normalize these two real-orthogonal vectors to \(e=r/\sqrt{3/2}\) and \(f=s/\sqrt{3/2}\). The real space \(E\) is the orthogonal sum of their plane and its diagonal-matrix part. Multiplication by \(i\) keeps off-diagonal matrices orthogonal to that diagonal part. Equation (RC.3) and the displayed pairings therefore give
+\begin{equation*}
+Ce=\tfrac13 f,\qquad Cf=-\tfrac13 e,\qquad
+Ae=e+\tfrac13 f,\qquad Af=f-\tfrac13 e.
+\tag{RC.8}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}172-\allowbreak{}181}
 \unituses{\ref{oa:real-coercivity-notes-provider-6}, \ref{oa:real-coercivity-notes-provider-17}}
@@ -5080,6 +5178,10 @@ These two formulas have different involutions and different coefficients. Their 
 \end{lemma}
 \begin{proof}
 For \(w\in\mathcal A'\), its flat-self-adjoint parts belong to \(E\) by GP1.5. Since \(Q=0\) there, the corresponding identity is
+\begin{equation*}
+Bw=Rw^\flat\quad(w\in\mathcal A').
+\tag{RS5.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}226-\allowbreak{}231}
 \unituses{\ref{oa:coercive-right-multiplier-provider-19}}\end{unitnotes}
@@ -5670,6 +5772,10 @@ They form a one-parameter group of normal \emph{-automorphisms. For each \(x\), 
 \tag{MF.32}
 \end{equation*}
 Thus, for \(a\in M_+\), finiteness of \(\varphi(a)\) is equivalent to finiteness of \(\varphi(\sigma_t^\varphi(a))\), by applying (MF.32) to \(a^{1/2}\) and the inverse automorphism. In the finite case their values are equal Hilbert norms, and otherwise both are infinite. Consequently
+\begin{equation*}
+\varphi\circ\sigma_t^\varphi=\varphi.
+\tag{MF.33}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}supplements/\allowbreak{}orbit-\allowbreak{}proof-\allowbreak{}route/\allowbreak{}mf.\allowbreak{}md:\allowbreak{}426-\allowbreak{}445}
 \unituses{\texttt{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}mf\#\allowbreak{}5}, \ref{oa:full-modular-real-modular-covariance-on-all-bounded-vectors}, \ref{oa:wh-gns-fullness-2}, \ref{oa:wh-gns-fullness-12}}\end{unitnotes}
@@ -6156,6 +6262,15 @@ R_aR_b=R_{ba},\qquad R_a^*=R_{a^*}.
 It is faithful by (TA.6). If \(a_i\uparrow a\) is a bounded increasing positive net in \(M\), then \(L_{a_i}\to L_a\) strongly, so conjugation by \(J_\tau\) gives \(R_{a_i}\to R_a\) strongly and preserves the positive order. This proves normality of the right action, without silently treating an antirepresentation as a representation.
 
 Apply MF-05 to the left Hilbert algebra proved in TA-01. Its generated von Neumann algebra is \(L(M)\), and its modular conjugation is precisely \(J_\tau\). The theorem yields \(L(M)'=J_\tau L(M)J_\tau\). Equation (TA.6) identifies that conjugate algebra with \(R(M)\). Taking commutants, and using that \(L(M)\) is already a von Neumann algebra, proves all the source algebra identities:
+
+\begin{equation*}
+\begin{aligned}
+ L(M)'&=R(M),& R(M)'&=L(M),\\
+ J_\tau L(M)J_\tau&=R(M),&
+ J_\tau R(M)J_\tau&=L(M).
+ \end{aligned}
+\tag{TA.8}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}expectations.\allowbreak{}md:\allowbreak{}56-\allowbreak{}66; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}expectations.\allowbreak{}md:\allowbreak{}68-\allowbreak{}96}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras I, V §2, Theorem 2.22, pp. 324–325} (2002)}
@@ -6190,6 +6305,11 @@ This computation concerns the actual trace GNS realization. It does not infer me
 \end{corollary}
 \begin{proof}
 For comparison with the trace weight itself, use the onto GNS unitary \(U:H_\tau^{\mathrm{GNS}}\to H_\tau\), \(U\Lambda_\tau(a)=a\), from TI-15. On the dense initial Tomita domain it sends \(\Lambda_\tau(a)\mapsto\Lambda_\tau(a^*)\) to \(a\mapsto a^*\). The latter has bounded closure \(J_\tau\). Passing to graph closures therefore gives \(US_\tau U^*=J_\tau\) and \(U\Delta_\tau U^*=I\). Modular covariance and faithfulness of the GNS representation now imply
+\begin{equation*}
+\sigma_t^\tau(a)=a
+ \quad(a\in M,\ t\in\mathbb R).
+\tag{TA.4}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}expectations.\allowbreak{}md:\allowbreak{}44-\allowbreak{}52}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras I, V §2, Theorem 2.22, pp. 324–325} (2002)}
@@ -7212,6 +7332,10 @@ S^{-1}=A^{-1}J^{-1}
 \]
 
 Here \(A^{-1}\) is self-adjoint on \(\operatorname{ran}A\), and antiunitary transport preserves positivity and self-adjointness, by SK-08. This is a polar factorization of \(S^{-1}=S\). Uniqueness proves
+\begin{equation*}
+J^{-1}=J,\qquad JAJ=A^{-1},\qquad JD(A)=D(A^{-1}).
+\tag{FS.11}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}faithful-\allowbreak{}state-\allowbreak{}modular-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}195-\allowbreak{}215; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}faithful-\allowbreak{}state-\allowbreak{}modular-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}234-\allowbreak{}276}
 \unituses{\ref{oa:state-tomita-the-algebra-and-commutant-involutions-are-closable-and-the-closed-algebra-involution-eq}, \ref{oa:closed-involution-positive-modulus-with-exact-domains}, \ref{oa:closed-antilinear-involution-polar-theorem-with-inverse-domains}, \ref{oa:closed-involution-adjoint-and-all-polar-product-domains}, \ref{oa:closed-involution-complex-power-transport-and-unitary-group}, \ref{oa:closed-nonnegative-form-representation}, \ref{oa:spectral-transport-and-algebra-container}}\end{unitnotes}
@@ -7470,6 +7594,12 @@ B_td\Omega=dB_t\Omega\qquad(d\in M').
 
 For \(d_1,d_2\in M'\), applying it to \(d_1d_2\) and then to \(d_2\) gives
 \(B_td_1d_2\Omega=d_1B_td_2\Omega\). Density of \(M'\Omega\) proves \(B_t\in(M')'=M\). We have obtained
+
+\begin{equation*}
+JU_{-t}M'U_tJ\subset M,
+\qquad JM'J\subset M\quad(t=0).
+\tag{FS.34}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}faithful-\allowbreak{}state-\allowbreak{}modular-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}544-\allowbreak{}555; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}faithful-\allowbreak{}state-\allowbreak{}modular-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}599-\allowbreak{}612}
 \unituses{\ref{oa:state-tomita-every-commutant-vector-has-a-unique-algebra-representative-after-a-complex-unit-modular}, \ref{oa:state-tomita-the-resolvent-representative-satisfies-the-two-half-power-pairing-equation-on-their-joi}, \ref{oa:state-tomita-the-complex-phase-cosh-integral-uniquely-solves-the-bounded-half-power-pairing-equation}, \ref{oa:state-tomita-the-complex-phase-cosh-kernel-has-the-indicated-fourier-multiplier-l1-norm-and-strong-s}, \ref{oa:continuous-l1-fourier-pointwise-uniqueness}}\end{unitnotes}
@@ -7522,6 +7652,10 @@ Thus \(\sigma_t^\varphi=\operatorname{Ad}U_t|_M\) is a group of \emph{-automorph
 and \(\sigma_t^\varphi(a)\Omega=U_ta\Omega\), proving (FS.3).
 
 Finally \(F=JSJ\) with domain \(JD(S)\). The antiunitary \(J\) transports the graph core \(M\Omega\) for \(S\) to a graph core \(JM\Omega=M'\Omega\) for \(F\). More explicitly, \(JS_0J=F_0\) on \(M'\Omega\): writing \(b=JaJ\), one obtains \(JS_0J(b\Omega)=Ja^*\Omega=b^*\Omega\). Taking closures gives
+\begin{equation*}
+\boxed{\ \overline{F_0}=J\overline{S_0}J=JSJ=S^*.\ }
+\tag{FS.36}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}faithful-\allowbreak{}state-\allowbreak{}modular-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}619-\allowbreak{}622; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}faithful-\allowbreak{}state-\allowbreak{}modular-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}639-\allowbreak{}664}
 \unitcredit{Masamichi Takesaki, \emph{Tomita’s Theory of Modular Hilbert Algebras and its Applications, Lecture Notes in Mathematics 128, Springer} (1970)}
@@ -8078,6 +8212,11 @@ V\mathcal D(\Delta_\varphi^z)=\mathcal D(\Delta_\psi^z),\qquad
 \end{equation*}
 
 Precisely, the domain condition is \(\int_{(0,\infty)}\lambda^{2\operatorname{Re}z}\,d\|E_\varphi(\lambda)\xi\|^2<\infty\); (ANC.43) transports the spectral projections. Both modular operators are injective. Formula (ANC.44) includes unbounded positive and negative real powers, not just the bounded modular unitaries. In particular
+
+\begin{equation*}
+\sigma_t^\psi\Phi=\Phi\sigma_t^\varphi.
+\tag{ANC.45}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}ancillary-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}418-\allowbreak{}431; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}ancillary-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}transport.\allowbreak{}md:\allowbreak{}443-\allowbreak{}465}
 \unituses{\ref{oa:weight-transport-positive-scaling-and-isomorphic-pullback-carry-all-finite-weight-domains-and-preserve-r}, \ref{oa:weight-transport-transport-of-finite-domain-largest-null-effective-support-and-null-carrier-projections}, \ref{oa:weight-transport-canonical-gns-transport-under-a-scaled-pullback-has-square-root-normalization}}\end{unitnotes}
@@ -8552,6 +8691,11 @@ R_dJ\eta
 \tag{MW3}
 \end{equation*}
 Thus \(J\eta\in B_l\) and \(\lambda_{J\eta}=JR_\eta J\). Since \(J^2=I\), these prove
+\begin{equation*}
+JB_l=B_r,\qquad JB_r=B_l
+\tag{MW4}
+\end{equation*}
+with the exact multiplier identities on those whole spaces. No unbounded product or extra involution-domain assumption occurs in (MW2)--(MW4).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MW.\allowbreak{}md:\allowbreak{}23-\allowbreak{}23; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MW.\allowbreak{}md:\allowbreak{}33-\allowbreak{}48}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MF06\#\allowbreak{}1}, \texttt{ext:\allowbreak{} Fullification and mixed products, OA-\allowbreak{}FLOW-\allowbreak{}WH04, §§2–4}}\end{unitnotes}
@@ -9995,6 +10139,12 @@ For \(d\in D\) and \(\eta\in B_r\), they give
 \]
 
 Consequently
+\begin{equation*}
+JB_l=B_r,\quad JB_r=B_l,\qquad
+ R_{J\xi}=J\lambda_\xi J,\quad
+ \lambda_{J\eta}=JR_\eta J.
+\tag{BW11}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}bounded-\allowbreak{}vector-\allowbreak{}weight-\allowbreak{}interface.\allowbreak{}md:\allowbreak{}215-\allowbreak{}220; OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}bounded-\allowbreak{}vector-\allowbreak{}weight-\allowbreak{}interface.\allowbreak{}md:\allowbreak{}239-\allowbreak{}249}
 \unituses{\texttt{OA-\allowbreak{}APPROX/\allowbreak{}bounded-\allowbreak{}vector-\allowbreak{}weight-\allowbreak{}interface\#\allowbreak{}3}, \ref{oa:bounded-vector-weight-interface-fullification-preserves-the-entire-spaces-of-bounded-vectors-the-multiplier}, \ref{oa:bounded-graph-full-graphs}}\end{unitnotes}
@@ -10223,6 +10373,11 @@ S f_n(\Delta)b_j\Omega
 \]
 The approximating vectors belong to \(B\Omega\) by (SE6). Closedness of \(S_B\) gives \(f_n(\Delta)\xi\in D(S_B)\), with the displayed value of \(S_B\). Finally \(f_n(\Delta)\xi\to\xi\) and
 \(\Delta^{1/2}f_n(\Delta)\xi\to\Delta^{1/2}\xi\)
+by dominated convergence against the finite graph spectral measure of \(\xi\). Another use of closedness proves
+\begin{equation*}
+D(S_B)=H_B\cap D(S),\qquad S_B=S|_{H_B}.
+\tag{SE7}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}state-\allowbreak{}expectations-\allowbreak{}from-\allowbreak{}bounded-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}99-\allowbreak{}108; OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}state-\allowbreak{}expectations-\allowbreak{}from-\allowbreak{}bounded-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}118-\allowbreak{}131}
 \unituses{\ref{oa:state-expectations-from-bounded-graphs-state-gns-tomita-centralizer-equals-fixed}, \ref{oa:state-expectations-from-bounded-graphs-gaussian-smoothing-preserves-invariant-state-subalgebra}, \ref{oa:bounded-graph-full-graphs}}\end{unitnotes}

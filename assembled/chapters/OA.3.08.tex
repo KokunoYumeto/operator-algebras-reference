@@ -1120,6 +1120,10 @@ All the stated conclusions follow.
 \begin{standing}A is a complex C*-algebra; a derivation is algebraically complex linear and obeys Leibniz. A star derivation also preserves the involution. Write [a,x]=ax−xa.\end{standing}
 \begin{unit}[{Every algebraic derivation of a possibly nonunital C-star algebra is bounded}\unittag{09N1}]\label{oa:every-algebraic-derivation-of-a-possibly-nonunital-c-star-algebra-is-bounded}
 Every derivation of every \(C^*\)-algebra is bounded. If \(M\) is a von Neumann algebra and \(\delta:M\to M\) is a derivation, then there exists \(a\in M\) such that
+\[
+\delta(x)=ax-xa\qquad(x\in M),
+\qquad \|a\|\le 2\|\delta\|.
+\]
 \end{unit}
 \begin{proof}
 **1.1. Algebraic reduction to *-derivations.** For an arbitrary derivation define
@@ -1232,7 +1236,7 @@ a contradiction.
 
 The graph of the real-linear map \(D:A_h\to A_h\) is therefore closed: a convergent graph sequence is reduced to the preceding case by subtracting its limiting first coordinate. The real Closed Graph Theorem makes this restriction bounded. Every \(x\in A\) is \(x=h+ik\), where \(h,k\in A_h\) and \(\|h\|,\|k\|\le\|x\|\); hence \(D\) is bounded on \(A\). Applying this to \(\delta_1,\delta_2\) proves automatic continuity for \(\delta\).
 \end{proof}
-\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}support/\allowbreak{}src/\allowbreak{}derivations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras-\allowbreak{}alternative.\allowbreak{}md:\allowbreak{}15-\allowbreak{}15}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}support/\allowbreak{}src/\allowbreak{}derivations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras-\allowbreak{}alternative.\allowbreak{}md:\allowbreak{}15-\allowbreak{}19}
 \unitcredit{Shôichirô Sakai, \emph{On a conjecture of Kaplansky, Tôhoku Mathematical Journal 12, 31–33} (1960)}
 \unituses{\ref{oa:every-algebraic-derivation-splits-into-two-involution-preserving-derivations-with-contractive-parts-after}, \ref{oa:a-derivation-extends-algebraically-to-the-new-unit-by-taking-zero-on-scalars}, \ref{oa:a-state-restricting-to-a-spectral-character-annihilates-the-derivative-of-a-self-adjoint-element}, \ref{oa:normal-continuous-functional-calculus}, \ref{oa:states-attain-positive-norms-and-extend-from-a-common-unit-subalgebra}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}hahn-\allowbreak{}banach-\allowbreak{}baire-\allowbreak{}and-\allowbreak{}the-\allowbreak{}basic-\allowbreak{}theorems-\allowbreak{}on-\allowbreak{}banach-\allowbreak{}spaces\#\allowbreak{}14}}
 \unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L34.\allowbreak{}md:\allowbreak{}115-\allowbreak{}115}\end{unitnotes}
@@ -1452,6 +1456,11 @@ D(e_Jxe_J)=[a,e_Jxe_J].
 The projections \(e_J\) increase strongly to \(1\); consequently \(e_Jxe_J\to x\) strongly, with norms bounded by \(\|x\|\). Bounded strong convergence implies weak-* convergence OT, Lemma 8.5. By Step 3 and separate normality of multiplication, \(D(x)=[a,x]\).
 
 \textbf{4.3. Arbitrary type I algebras.} Decompose a type I algebra into its homogeneous central summands by PT, Theorem 10.3. Apply 4.2 on each summand and combine the implementers by Step 2. Setting \(h=-ia\) for the combined skew-adjoint implementer gives
+\begin{equation*}
+D(x)=i[h,x],\qquad h=h^*\in P,\qquad \|h\|\le\|D\|
+\tag{4.3}
+\end{equation*}
+for every *-derivation of every type I von Neumann algebra. There is no restriction on the cardinalities of the homogeneous summands.
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}support/\allowbreak{}src/\allowbreak{}derivations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras-\allowbreak{}alternative.\allowbreak{}md:\allowbreak{}305-\allowbreak{}310}
 \unitcredit{Richard V. Kadison, \emph{Derivations of operator algebras, Annals of Mathematics 83, 280–293} (1966)}
@@ -1930,6 +1939,11 @@ h_i=h_i^*\in Mz_i,\qquad \|h_i\|\le C,
 \qquad D|_{Mz_i}=i[h_i,\cdot].
 \]
 The uniform central-sum construction of Step 2 applies to the arbitrary index set \(I\). It gives
+\begin{equation*}
+h=\sum_i h_i\in M_h,\qquad \|h\|\le C,
+\qquad D(x)=i[h,x]\quad(x\in M).
+\tag{12.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}support/\allowbreak{}src/\allowbreak{}derivations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras-\allowbreak{}alternative.\allowbreak{}md:\allowbreak{}870-\allowbreak{}870; foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}support/\allowbreak{}src/\allowbreak{}derivations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras-\allowbreak{}alternative.\allowbreak{}md:\allowbreak{}875-\allowbreak{}879}
 \unitcredit{Richard V. Kadison, \emph{Derivations of operator algebras, Annals of Mathematics 83, 280–293} (1966)}
@@ -2520,6 +2534,14 @@ e_s=1_{[s,\infty)}(h).
 \end{equation*}
 
 In the middle meet it suffices to take a scalar sequence \(r\uparrow s\); this is no countability assumption on \(M\) or \(H\). Values \(s\le0\) and \(s>D\) follow from the bounds on \(h\). Its actual bounded spectral measure \(E\) thus has exactly these tails, is supported in \([0,D]\), and lies in \(Z(M^\alpha)\) by the preceding bicommutant argument. Consequently
+
+\begin{equation*}
+\begin{gathered}
+h=\int_{[0,D]}\lambda\,dE(\lambda), \\
+\beta_t(x)=e^{ith}xe^{-ith}.
+\end{gathered}
+\tag{GI.14}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}337-\allowbreak{}359; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}413-\allowbreak{}428}
 \unitcredit{M. Takesaki, \emph{Theory of Operator Algebras II, Theorem XI.3.5} (2003)}
@@ -2628,6 +2650,10 @@ d_2=(d-d^\dagger)/(2i).
 \]
 
 The bounded algebraic preparation above proves both are star derivations and \(d=d_1+i d_2\). Since the involution is isometric, \(\|d^\dagger\|=\|d\|\) and \(D_j=\|d_j\|\le\|d\|\). Apply the centered bound to each component and choose selfadjoint \(h_j\in M\) with \(d_j=i[h_j,\cdot]\) and \(\|h_j\|\le D_j/2\). Then
+\begin{equation*}
+d=[ih_1-h_2,\cdot].
+\tag{GI.20}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}495-\allowbreak{}510; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}512-\allowbreak{}512; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}526-\allowbreak{}529}
 \unitcredit{M. Takesaki, \emph{Theory of Operator Algebras II, Theorem XI.3.5} (2003)}
@@ -2871,6 +2897,11 @@ Suppose it is not. Starting with \(r_0=1\), maintain a projection \(r_j\) on who
 For sufficiently large \(n\), both \(e\) and \(r_{j-1}-e\) are fixed. At least one of their corners still has nontrivial action for infinitely many \(n\); otherwise the action on \(r_{j-1}B\), the direct sum of these two corners, would eventually be the identity. Retain such a corner as \(r_j\) and denote the discarded projection by \(f_j\). Then \((f_j)\) is orthogonal and \(\|\gamma_{n_j}(f_j)-f_j\|=1\). Applying (UW.2), whose proof only required point-norm convergence and boundedness, gives a contradiction.
 
 Apply this result to \(B=Z(M)\) and \(\gamma_n=\beta_n|_{Z(M)}\). After discarding finitely many indices we may therefore assume
+
+\begin{equation*}
+\beta_n(z)=z\qquad(z\in Z(M),\ n\ge1).
+\tag{UW.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}norm-\allowbreak{}continuous-\allowbreak{}automorphism-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}142-\allowbreak{}142; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}norm-\allowbreak{}continuous-\allowbreak{}automorphism-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}148-\allowbreak{}152}
 \unituses{\ref{oa:point-norm-convergent-automorphisms-have-vanishing-diagonal-errors-on-orthogonal-projections-and-vanishing}}
@@ -4505,6 +4536,10 @@ The action implemented by \(b_\pi\) has the finite expansion
 =\sum_{j,k}e^{it(\tau_j-\tau_k)}q_jxq_k.\]
 
 Consequently its \(H\) filter is \(\sum_{j,k}H(\tau_j-\tau_k)q_jxq_k\). If \(\operatorname{supp}H\) is disjoint from \([r,\infty)\), its compact support has positive distance below \(r\). For sufficiently small \(\eta\), (29) makes this filter zero. Norm convergence \(b_\pi\to b\) gives norm convergence of the exponentials uniformly for \(t\) in every compact interval (use the power series, or telescope each power). All these actions are isometries; the remaining filter tails are bounded by \(\|H^\vee\|_1\|x\|\). Passing to the norm integral gives \(T_H^\Phi x=0\). Therefore
+\begin{equation*}
+M_\alpha([r,\infty))\subseteq M_\Phi([r,\infty))\qquad(r\in\mathbb R).
+\tag{30}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}293-\allowbreak{}313; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}330-\allowbreak{}352}
 \unitcredit{Dorte Olesen, \emph{Derivations of AW*-algebras are inner, Pacific Journal of Mathematics 53, Theorem 2 and Proposition 3, pp. 558–561} (1974)}
@@ -4686,6 +4721,10 @@ Set \(k=ih_1-h_2\). Its norm is at most \((\|d_1\|+\|d_2\|)/2\leq\|d\|\). This p
 Every derivation in Theorem 1 is ultraweakly continuous. We give a direct proof after constructing its implementer, so no normal-map criterion is needed in the innerness argument.
 
 Recall the concrete ultraweak topology on a von Neumann algebra in \(B(H)\): it is the topology induced by the functionals
+
+\[x\longmapsto\sum_{n=1}^{\infty}\langle x\xi_n,\eta_n\rangle,
+\qquad \sum_n\|\xi_n\|^2<\infty,\quad
+\sum_n\|\eta_n\|^2<\infty.\]
 \end{unit}
 \begin{proof}
 The series is absolutely convergent, since its absolute sum is at most \(\|x\|(\sum_n\|\xi_n\|^2)^{1/2}(\sum_n\|\eta_n\|^2)^{1/2}\) by Cauchy--Schwarz for finite sums and passage to the limit. Fix \(a,b\in M\). Composing one such functional with \(x\mapsto axb\) gives
@@ -4697,7 +4736,7 @@ The two new vector families remain square summable, bounded by \(\|b\|^2\sum_n\|
 
 Theorem 1 supplies \(d(x)=kx-xk\) with \(k\in M\). The difference of the two continuous multiplication maps is ultraweakly continuous. In the star case, \(\alpha_t(x)=e^{itb}xe^{-itb}\) and its inverse are also such multiplication maps, so each is an ultraweak homeomorphism. The spectral construction above did not use this conclusion as an input.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}389-\allowbreak{}391; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}404-\allowbreak{}404}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}389-\allowbreak{}395; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}404-\allowbreak{}404}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, §XI.3, Proposition 3.3, Lemma 3.4 and Theorem 3.5, pp. 352–354} (2003)}
 \unituses{\ref{oa:every-von-neumann-derivation-is-inner-with-a-norm-bound-and-a-star-derivation-has-a-least-positive-centrally}, \ref{oa:the-concrete-predual-has-its-exact-quotient-and-functional-norms}}
 \unitalso{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}728-\allowbreak{}728; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}713-\allowbreak{}721}\end{unitnotes}
@@ -4824,6 +4863,12 @@ Let \(V\subseteq A^*\) be a norm-closed complex-linear subspace invariant under 
 \tag{R19}
 \end{equation*}
 Both sides of invariance are hypotheses. Define its annihilator in the bidual by
+\begin{equation*}
+I=V^\perp
+   =\{X\in A^{**}:\langle X,\varphi\rangle=0
+                       \text{ for every }\varphi\in V\}.
+\tag{R20}
+\end{equation*}
 \end{theorem}
 \begin{proof}
 We record explicitly why it is a two-sided ideal. Regard \(\varphi\in A^*\) as its canonical normal extension to \(A^{**}\). For fixed \(a\in A\), the normal extensions of the two functionals in (R19) are \(X\mapsto\varphi(Xj(a))\) and \(X\mapsto\varphi(j(a)X)\): they are normal by separate continuity, and they agree with (R19) on the ultraweakly dense copy of \(A\). Thus, for \(X\in I\),
@@ -4864,7 +4909,7 @@ I_\perp=V.
 \end{equation*}
 Equations (R24)--(R25) prove the inclusion. The norm bound is the elementary adjoint bound in (R1), restricted to \(V\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}659-\allowbreak{}666; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}693-\allowbreak{}698}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}659-\allowbreak{}672; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}693-\allowbreak{}698}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, §XI.3, Proposition 3.3, Lemma 3.4 and Theorem 3.5, pp. 352–354} (2003)}
 \unituses{\ref{oa:a-c-star-derivation-extends-uniquely-to-a-normal-bidual-derivation-of-the-same-norm-preserving-star-when}, \ref{oa:the-bidual-derivation-annihilates-central-projections-and-preserves-their-central-summands}, \ref{oa:the-bidual-annihilator-of-a-norm-closed-dual-bimodule-is-an-ultraweakly-closed-two-sided-ideal}, \ref{oa:hahn-banach-norm-duality-consequences}, \texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}the-\allowbreak{}universal-\allowbreak{}enveloping-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebra-\allowbreak{}of-\allowbreak{}a-\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebra-\allowbreak{}and-\allowbreak{}w-\allowbreak{}star-\allowbreak{}algebras\#\allowbreak{}11}}\end{unitnotes}
 \begin{standing}For the bidual and represented-\allowbreak{}derivation results A may be any complex C*-algebra, including zero and nonunital. Its derivation is everywhere defined. π:A→B(H) may have both a kernel and an inessential Hilbert-space summand.\end{standing}
@@ -4945,6 +4990,10 @@ We record explicitly why it is a two-sided ideal. Regard \(\varphi\in A^*\) as i
 So \(I\) is stable under multiplication on both sides by \(A\). Fixing \(X\in I\), approximate any \(Y\in A^{**}\) ultraweakly by a net in \(j(A)\). Separate continuity and ultraweak closedness of \(I\) give \(XY,YX\in I\). This proves the ideal assertion without requiring norm continuity of the module action in an ultraweakly varying multiplier.
 
 The proved closed-ideal classification, Lemma 4.2, gives \(I=A^{**}e\) for a central projection \(e\). By (R5)--(R6),
+\begin{equation*}
+d^{**}(I)\subseteq I.
+\tag{R22}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L35.\allowbreak{}md:\allowbreak{}659-\allowbreak{}686}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, §XI.3, Proposition 3.3, Lemma 3.4 and Theorem 3.5, pp. 352–354} (2003)}
@@ -5147,6 +5196,12 @@ For \(x\in N\), covariance and pointwise fixation give
 Thus \(b_s\) is a unitary in \(i(N)'\cap P=i(Z)\), by (RCC0.d). Write \(b_s=i(c(s))\). Multiplying \(\alpha(u_su_t)\) and using \(u_si(z)u_s^*=i(\theta_s(z))\) gives exactly (RCC6.a).
 
 The map \(s\mapsto c(s)\) is strongly continuous. Indeed the original translations are strongly continuous unitary fields. A normal isomorphism preserves strong-star convergence on bounded sets, by the positive-functional and vector-series proof in ST2. Apply this to \(\alpha\), multiply the two unitary fields in (RCC6.g), and then apply the normal inverse of \(i:N\to i(N)\). These steps give continuity in any faithful normal representation of \(N\). Therefore \(c\in Z^1_\theta\). The two normal automorphisms \(\alpha,\alpha_c\) agree on coefficients and translations, and hence on the full generated algebra. We have proved a group isomorphism
+\begin{equation*}
+Z^1_\theta
+ \ \cong\
+ \{\alpha\in\operatorname{Aut}(P):\alpha|_{i(N)}=\mathrm{id}\}.
+\tag{RCC6.i}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}RCC.\allowbreak{}md:\allowbreak{}1215-\allowbreak{}1219; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}RCC.\allowbreak{}md:\allowbreak{}1230-\allowbreak{}1239}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XII, Theorem 1.10(i)–(iii), pp. 375–377} (2003)}
@@ -5419,6 +5474,11 @@ Write \(a_k=w_{k,k-1}\). Centrality and \(S\in N\) give \(wS=Sw\). Their \((k,k)
 The unitarity identities follow by compressing \(w^*w=ww^*=1\) to a diagonal entry. Commutation with \(D_x\) has \((k,k-1)\) entry
 \(a\sigma^{-(k-1)}(x)=\sigma^{-k}(x)a\).
 At \(k=0\) this reads \(a\sigma(x)=xa\), and therefore
+
+\begin{equation*}
+\sigma(x)=a^*xa\quad(x\in M).
+\tag{CE9}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L124.\allowbreak{}md:\allowbreak{}120-\allowbreak{}126; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L124.\allowbreak{}md:\allowbreak{}128-\allowbreak{}134}
 \unituses{\ref{oa:l124-fixed-diagonal-and-shift}, \ref{oa:usutr-bounded-operator-arrays-over-m-are-characterized-by-uniform-finite-corner-norms-and-amp}}\end{unitnotes}
@@ -5578,6 +5638,11 @@ L=\max_{\lambda\in EF^{-1}}\|(S-\lambda)^{-1}\|<\infty.
 \end{equation*}
 
 Choose \(r>0\) with \(2Lr<1\). Cover \(E\) and \(F\) by finitely many open \(r\)-arcs whose centers belong to the respective compact sets. Disjointify each cover by subtracting all earlier sets; these are Borel pieces contained in the chosen arcs. A nonzero corner between any two pieces would contradict CO12--CO14. Finite additivity of the spectral projections then gives \(P(E)MP(F)=0\), and PC2 yields
+
+\begin{equation*}
+z(P(E))z(P(F))=0.
+\tag{CO15}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L125.\allowbreak{}md:\allowbreak{}142-\allowbreak{}149; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L125.\allowbreak{}md:\allowbreak{}171-\allowbreak{}171; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L125.\allowbreak{}md:\allowbreak{}180-\allowbreak{}189}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Lemma XI.2.19, pp. 343–345} (2003)}
@@ -5794,6 +5859,14 @@ On \(q_jM\), equations (P13) and (P18) rotate the relevant arc to the identity:
 \end{equation*}
 
 There are only finitely many central summands, so
+
+\begin{equation*}
+\boxed{
+\sigma=\operatorname{Ad}(v),
+\qquad
+\operatorname{Sp}_M(v)\subset V(2\varepsilon).}
+\tag{P21}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L125.\allowbreak{}md:\allowbreak{}439-\allowbreak{}446; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L125.\allowbreak{}md:\allowbreak{}449-\allowbreak{}477; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L125.\allowbreak{}md:\allowbreak{}561-\allowbreak{}570}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Lemma XI.2.20, pp. 343–345} (2003)}
@@ -5853,6 +5926,20 @@ Using \(\alpha_s(v)=va_s\), (P37), and (P39), we obtain
 \end{equation*}
 
 Therefore \(u\in\mathcal U(M^\alpha)\), and Lemma XI.2.22(ii) is proved:
+
+\begin{equation*}
+\boxed{
+\begin{gathered}
+\sigma\in\operatorname{Int}(M),
+\qquad \sigma\alpha_s=\alpha_s\sigma\quad(s\in G),\\
+\operatorname{Sp}(\sigma)\subset V(\varepsilon),
+\qquad 0<\varepsilon<\dfrac{\pi}{4},\\
+\Longrightarrow\quad
+\sigma=\operatorname{Ad}(u)
+\text{ for some }u\in\mathcal U(M^\alpha).
+\end{gathered}}
+\tag{P43}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L125.\allowbreak{}md:\allowbreak{}837-\allowbreak{}849}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Lemma XI.2.22(ii), pp. 343–345} (2003)}
@@ -6239,6 +6326,13 @@ The preceding proof shows that \(K\) is compact and convex and equals the closed
 \end{equation*}
 
 Indeed, the derivative at zero of \(|(1-t)z_0+tz|^2\) is nonnegative for \(0\leq t\leq1\). After multiplying \(u\) by the scalar \(\overline{z_0}/|z_0|\), equations (18)--(19) give
+
+\begin{equation*}
+\operatorname{Sp}(u)\subset
+\{z\in\mathbb T:\operatorname{Re}z\geq|z_0|\}
+\subset\{z:\operatorname{Re}z\geq\varepsilon\}.
+\tag{20}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}228-\allowbreak{}232; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}242-\allowbreak{}248; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}259-\allowbreak{}265}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XI.3.6–XI.3.10, pp. 354–357} (2003)}
@@ -6582,6 +6676,16 @@ Thus the logarithm on the atomic von Neumann algebra preserves the faithful copy
 \end{equation*}
 
 Faithfulness of \(\pi_0\) proves the Leibniz identity. The same restriction of the star derivation \(i\operatorname{ad}h\) proves \(\delta(x^*)=\delta(x)^*\). We have therefore proved the small-automorphism theorem:
+
+\begin{equation*}
+\boxed{
+r(\alpha-\operatorname{id})<\sqrt3
+\ \text{or}\ 
+\|\alpha-\operatorname{id}\|<2
+\quad\Longrightarrow\quad
+\operatorname{Log}\alpha\text{ is a bounded star derivation of }A.}
+\tag{45}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}37-\allowbreak{}55; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}492-\allowbreak{}503}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XI.3.6–XI.3.10, pp. 354–357} (2003)}
@@ -6646,6 +6750,11 @@ Thus \(h=h^*\), \(\|h\|\le\pi\), and \(e^{ih}=x+iy=u\). Hence
 \end{equation*}
 
 is a norm-continuous path from the identity to \(\operatorname{Ad}u\). Indeed its values at \(t,s\) differ in operator norm by at most \(2\|e^{ith}-e^{ish}\|\le2|t-s|\|h\|\), by integrating the norm derivative of the exponential. The inner automorphism group is therefore path connected. Since a connected component containing the identity lies in every clopen subgroup containing the identity, (48)--(49) prove
+
+\begin{equation*}
+\operatorname{Aut}(M)_0=\operatorname{Int}(M),
+\tag{50}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}521-\allowbreak{}526; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}539-\allowbreak{}545}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XI.3.6–XI.3.10, pp. 354–357} (2003)}
@@ -9208,6 +9317,20 @@ v_n=u_{n+1}u_n^*,\qquad w_n=u_n^*\theta(u_n).
 \end{equation*}
 
 Summing the tails makes \(w_n\) Cauchy for the complete strong* unitary metric proved in the central-sequence lesson. Its limit \(w\) is a unitary. CT0's vector-pair proof makes their inner automorphisms \(u\)-convergent; continuity of the group operations gives
+\begin{equation*}
+\operatorname{Ad}(w)
+=\lim_n\alpha_n^{-1}\theta\alpha_n\theta^{-1}
+=\alpha^{-1}\theta\alpha\theta^{-1}.
+\tag{13}
+\end{equation*}
+
+Summing the tails makes \(w_n\) Cauchy for the complete strong* unitary metric proved in the central-sequence lesson. Its limit \(w\) is a unitary. CT0's vector-pair proof makes their inner automorphisms \(u\)-convergent; continuity of the group operations gives
+\begin{equation*}
+\operatorname{Ad}(w)
+=\lim_n\alpha_n^{-1}\theta\alpha_n\theta^{-1}
+=\alpha^{-1}\theta\alpha\theta^{-1}.
+\tag{13}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Then \(\operatorname{Ad}(v_n)=\alpha_{n+1}\alpha_n^{-1}\in V_n\), so both \(\sigma_i\)-seminorms of \(\theta(v_n)-v_n\) are less than \(2^{-n}\). The exact successive identities are
@@ -9260,7 +9383,7 @@ Subtract \(w_n=u_n^*\theta(u_n)\) and factor the fixed outer multipliers to obta
 \]
 This tends to zero uniformly in \(m>n\). The earlier complete unitary metric consequently gives a unitary strong* limit, not merely a contraction or one-sided limit. CT0 then gives \(u\)-convergence of its inner automorphisms, and (13) identifies the automorphism it implements.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}decreasing-\allowbreak{}afd-\allowbreak{}factors.\allowbreak{}md:\allowbreak{}223-\allowbreak{}228; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}decreasing-\allowbreak{}afd-\allowbreak{}factors.\allowbreak{}md:\allowbreak{}246-\allowbreak{}259}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}decreasing-\allowbreak{}afd-\allowbreak{}factors.\allowbreak{}md:\allowbreak{}223-\allowbreak{}265; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}decreasing-\allowbreak{}afd-\allowbreak{}factors.\allowbreak{}md:\allowbreak{}246-\allowbreak{}265}
 \unitcredit{Alain Connes, \emph{Outer conjugacy classes of automorphisms of factors, Annales scientifiques de l’École Normale Supérieure 8, Theorem 2.2.1, pp. 400–402 (two-state method)} (1975)}
 \unituses{\ref{oa:central-triviality-controls-the-displacement-of-unitaries-in-finitely-many-prescribed-state-seminorms}, \ref{oa:centrally-trivial-and-bernoulli-inputs-normal-automorphism-topology-and-centralizing-transport}}\end{unitnotes}
 \begin{standing}M is a nonzero factor with separable predual unless the stated II₁ displacement lemma explicitly allows arbitrary predual. Aut(M) carries pointwise norm convergence on M*, meaning its normal predual M\_*. Int denotes inner automorphisms and its closure is taken in this topology. Cnt(M) fixes every bounded ordinary centralizing sequence modulo strong-star null sequences. With faithful normal φ, its two-square seminorm is [φ(x*x+xx*)/2]¹ᐟ², and hypercentral sequences commute asymptotically with all centralizing sequences.\end{standing}

@@ -131,6 +131,7 @@ For fixed \(\theta\in\mathcal D\), pass to the limit in
 \(R_\theta\Delta^n\xi_j=\lambda_{\Delta^n\xi_j}\theta\).
 It gives \(R_\theta\eta_n=x_n\theta\); thus \(\eta_n\) is left bounded with multiplier \(x_n\). The scalar inequality
 \(s^{2n+1}\leq(s^{2n}+s^{2n+2})/2\)
+shows \(\eta_n\in D(\Delta^{1/2})\). By the full-domain test it belongs to \(\mathcal A\), for every \(n\). Hence \(\xi\in\mathcal A_0\), and the defining limits prove \(p_n(\xi_j-\xi)\to0\).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}802-\allowbreak{}802}
 \unituses{\ref{oa:abstract-tomita-completion-provider-127}, \ref{oa:abstract-tomita-completion-provider-128}, \ref{oa:abstract-tomita-completion-provider-129}}\end{unitnotes}
@@ -1395,8 +1396,13 @@ Let \(\mathcal A\) be a dense complex involutive algebra in a Hilbert space \(H\
 \end{enumerate}
 
 Every left Hilbert algebra has these properties. We will not need its additional closability axiom for the assertion in this note. Define
+\begin{equation*}
+K=\overline{\operatorname{span}_{\mathbb R}\{x^\sharp x:x\in\mathcal A\}},
+\qquad E=(iK)^{\perp_{\mathbb R}}.
+\tag{GP1.1}
+\end{equation*}
 \end{definition}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}right-\allowbreak{}multiplier.\allowbreak{}md:\allowbreak{}57-\allowbreak{}63}\end{unitnotes}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}right-\allowbreak{}multiplier.\allowbreak{}md:\allowbreak{}57-\allowbreak{}68}\end{unitnotes}
 \begin{standing}A is a dense complex involutive algebra in H, with bounded left multipliers L\_x, L\_\allowbreak{}x-\allowbreak{}star=L\_\allowbreak{}x-\allowbreak{}sharp, and dense complex product span A squared. These three hypotheses are imposed; closability of the original algebra involution is not used. Inner products are linear in the first variable, and no separability or unit in A is assumed.\end{standing}
 \begin{definition}[{The two initial real spaces retain their exact square-span definition}\unittag{049V}]\label{oa:coercive-right-multiplier-provider-14}
 \begin{equation*}
@@ -1491,6 +1497,11 @@ b^*b=c(I-c),\quad bc=(I-a)b.
 \end{lemma}
 \begin{proof}
 Diagonal left multiplication preserves the generating graph and its closure. The same is true for its adjoint, by assumption 2. It follows that the orthogonal complement is invariant too, so the projection commutes with diagonal left multiplication. Thus \(a,b,c\) all commute with every \(L_x\). Positivity, contractivity and \(P_G^2=P_G\) give
+\begin{equation*}
+0\leq a,c\leq I,\quad bb^*=a(I-a),\quad
+b^*b=c(I-c),\quad bc=(I-a)b.
+\tag{GP2.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}right-\allowbreak{}multiplier.\allowbreak{}md:\allowbreak{}120-\allowbreak{}123}
 \unituses{\ref{oa:coercive-right-multiplier-provider-20}, \ref{oa:coercive-right-multiplier-provider-21}, \ref{oa:positive-form-cauchy-schwarz-gp}, \ref{oa:adjoint-construction-gp}}\end{unitnotes}
@@ -1610,6 +1621,9 @@ Choose \(0<\varepsilon<\delta\), and a nonnegative continuous \(f\) supported in
 \tag{GP4.2}
 \end{equation*}
 The coefficient is positive. Since \(ea\geq0\), (GP0.5) gives \(ea\eta=0\). For every \(x\in\mathcal A\),
+\[
+ebx=eL_xa\eta=L_xea\eta=0.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}right-\allowbreak{}multiplier.\allowbreak{}md:\allowbreak{}190-\allowbreak{}201}
 \unituses{\ref{oa:coercive-right-multiplier-provider-30}, \ref{oa:bernstein-positive-contraction-calculus}}\end{unitnotes}
@@ -2166,8 +2180,14 @@ R_{\eta^\flat}=R_\eta^*.
 \end{equation*}
 
 The product span is Hilbert dense, so the representation \(R(\mathcal A_r)\) is nondegenerate. Define the left-bounded vectors relative to this right algebra by
+
+\begin{equation*}
+\mathcal B_l=\left\{\xi\in H:\ \exists C<\infty\ \forall\eta\in\mathcal A_r,
+\ \|R_\eta\xi\|\leq C\|\eta\|\right\}.
+\tag{FL.4}
+\end{equation*}
 \end{definition}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}13-\allowbreak{}37}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}13-\allowbreak{}43}
 \unituses{\ref{oa:generated-left-algebra-and-triple-commutant}, \ref{oa:hilbert-algebra-closed-involution-and-adjoint-domain}, \ref{oa:rd-density-chain-4}, \ref{oa:rd-density-chain-5}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. A\_r, F, M prime and their exact right multiplication are the established RD4/5 constructions. B\_l is tested on A\_r, lambda\_xi is its bounded extension, and A-double is B\_l intersect D(S). The original A is not assumed full.\end{standing}
 \begin{definition}[{Left boundedness uses the exact dense right-algebra test domain}\unittag{04B0}]\label{oa:fl-source-component-6}
@@ -2196,6 +2216,13 @@ For \(\xi\in\mathcal B_l\), let \(\lambda_\xi\) be the bounded extension determi
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. A\_r, F, M prime and their exact right multiplication are the established RD4/5 constructions. B\_l is tested on A\_r, lambda\_xi is its bounded extension, and A-double is B\_l intersect D(S). The original A is not assumed full.\end{standing}
 \begin{lemma}[{The left multiplier belongs to the original von Neumann algebra}\unittag{04B2}]\label{oa:fl-source-component-8}
 Then \(\lambda_\xi\in M\), the assignment \(\xi\mapsto\lambda_\xi\) is linear and injective, and
+
+\begin{equation*}
+x\xi\in\mathcal B_l,\qquad
+\lambda_{x\xi}=x\lambda_\xi
+\quad(x\in M,\ \xi\in\mathcal B_l).
+\tag{FL.6}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 For \(\xi\in\mathcal B_l\), \(\eta,\zeta\in\mathcal A_r\), associativity in the right Hilbert algebra gives
@@ -2210,16 +2237,23 @@ For \(\xi\in\mathcal B_l\), \(\eta,\zeta\in\mathcal A_r\), associativity in the 
 Both sides are bounded operators and \(\mathcal A_r\) is dense, so \(\lambda_\xi\) commutes with every \(R_\eta\). Equation (FL.2) yields
 \(\lambda_\xi\in R(\mathcal A_r)'=(M')'=M\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}52-\allowbreak{}52}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}52-\allowbreak{}59}
 \unituses{\ref{oa:fl-source-component-7}, \ref{oa:ha-right-interface-64}, \ref{oa:ha-right-interface-65}, \ref{oa:rd-density-chain-5}, \ref{oa:generated-left-algebra-and-triple-commutant}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. A\_r, F, M prime and their exact right multiplication are the established RD4/5 constructions. B\_l is tested on A\_r, lambda\_xi is its bounded extension, and A-double is B\_l intersect D(S). The original A is not assumed full.\end{standing}
 \begin{lemma}[{The bounded multiplier assignment is linear and faithful}\unittag{04B3}]\label{oa:fl-source-component-9}
 Then \(\lambda_\xi\in M\), the assignment \(\xi\mapsto\lambda_\xi\) is linear and injective, and
+
+\begin{equation*}
+x\xi\in\mathcal B_l,\qquad
+\lambda_{x\xi}=x\lambda_\xi
+\quad(x\in M,\ \xi\in\mathcal B_l).
+\tag{FL.6}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 If \(\lambda_\xi=0\), every operator in \(R(\mathcal A_r)\) kills \(\xi\). Nondegeneracy, or the positive contraction net in \(R(\mathcal A_r)\) converging strongly to the identity, gives \(\xi=0\). Thus the assignment is injective.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}52-\allowbreak{}52}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}52-\allowbreak{}59}
 \unituses{\ref{oa:fl-source-component-7}, \ref{oa:rd-density-chain-46}, \ref{oa:rd-density-chain-50}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. A\_r, F, M prime and their exact right multiplication are the established RD4/5 constructions. B\_l is tested on A\_r, lambda\_xi is its bounded extension, and A-double is B\_l intersect D(S). The original A is not assumed full.\end{standing}
 \begin{lemma}[{Commutant covariance gives the left multiplication ideal}\unittag{04B4}]\label{oa:fl-source-component-10}
@@ -2545,26 +2579,36 @@ Its product span is a graph core for \(F\) by RD04. Equivalently, the general ad
 \begin{lemma}[{The second opposite product gives left multiplication and the involution}\unittag{04BI}]\label{oa:fl-source-component-25}
 With product \(\xi\zeta=\lambda_\xi\zeta\) and involution
 \(\xi^\sharp=S\xi\), the space \(\mathcal A^{\prime\prime}\) is a left Hilbert algebra containing \(\mathcal A\). Its closed involution is \(S\), and
+
+\begin{equation*}
+\lambda(\mathcal A^{\prime\prime})''=M.
+\tag{FL.15}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Apply the right-algebra construction to the opposite left Hilbert algebra just used. Its right-bounded space is precisely \(\mathcal B_l\), and its adjoint-domain algebra is (FL.12). Taking the opposite of the resulting right algebra gives the displayed product on \(\mathcal A^{\prime\prime}\). RD04 applied to this opposite algebra supplies all four Hilbert-algebra axioms and the graph-core assertion for \(S\). RD05 applied in the same dualized setting gives
 \(\lambda(\mathcal A^{\prime\prime})''=(M')'=M\). The inclusion
 \(\mathcal A\subseteq\mathcal A^{\prime\prime}\) follows from FL-01 and \(\mathcal A\subseteq D(S)\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}179-\allowbreak{}180}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}179-\allowbreak{}185}
 \unituses{\ref{oa:rd-density-chain-68}, \ref{oa:opposite-algebra-transports-right-multiplication}, \ref{oa:ha-right-interface-11}, \ref{oa:fl-source-component-21}}
 \unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}108-\allowbreak{}113}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. A\_r, F, M prime and their exact right multiplication are the established RD4/5 constructions. B\_l is tested on A\_r, lambda\_xi is its bounded extension, and A-double is B\_l intersect D(S). The original A is not assumed full.\end{standing}
 \begin{lemma}[{The full completion has dense products and closed involution S}\unittag{04BJ}]\label{oa:fl-source-component-26}
 With product \(\xi\zeta=\lambda_\xi\zeta\) and involution
 \(\xi^\sharp=S\xi\), the space \(\mathcal A^{\prime\prime}\) is a left Hilbert algebra containing \(\mathcal A\). Its closed involution is \(S\), and
+
+\begin{equation*}
+\lambda(\mathcal A^{\prime\prime})''=M.
+\tag{FL.15}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Apply the right-algebra construction to the opposite left Hilbert algebra just used. Its right-bounded space is precisely \(\mathcal B_l\), and its adjoint-domain algebra is (FL.12). Taking the opposite of the resulting right algebra gives the displayed product on \(\mathcal A^{\prime\prime}\). RD04 applied to this opposite algebra supplies all four Hilbert-algebra axioms and the graph-core assertion for \(S\). RD05 applied in the same dualized setting gives
 \(\lambda(\mathcal A^{\prime\prime})''=(M')'=M\). The inclusion
 \(\mathcal A\subseteq\mathcal A^{\prime\prime}\) follows from FL-01 and \(\mathcal A\subseteq D(S)\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}179-\allowbreak{}180}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}179-\allowbreak{}185}
 \unituses{\ref{oa:fl-source-component-25}, \ref{oa:rd-density-chain-4}, \ref{oa:opposite-algebra-transports-right-multiplication}}
 \unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}108-\allowbreak{}119}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. A\_r, F, M prime and their exact right multiplication are the established RD4/5 constructions. B\_l is tested on A\_r, lambda\_xi is its bounded extension, and A-double is B\_l intersect D(S). The original A is not assumed full.\end{standing}
@@ -2730,13 +2774,18 @@ FL01 proves the covariant left ideal; FL02 constructs the closed affiliated left
 \begin{lemma}[{The original algebra is a graph core of its full completion}\unittag{04BX}]\label{oa:fl-source-component-39}
 With product \(\xi\zeta=\lambda_\xi\zeta\) and involution
 \(\xi^\sharp=S\xi\), the space \(\mathcal A^{\prime\prime}\) is a left Hilbert algebra containing \(\mathcal A\). Its closed involution is \(S\), and
+
+\begin{equation*}
+\lambda(\mathcal A^{\prime\prime})''=M.
+\tag{FL.15}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Apply the right-algebra construction to the opposite left Hilbert algebra just used. Its right-bounded space is precisely \(\mathcal B_l\), and its adjoint-domain algebra is (FL.12). Taking the opposite of the resulting right algebra gives the displayed product on \(\mathcal A^{\prime\prime}\). RD04 applied to this opposite algebra supplies all four Hilbert-algebra axioms and the graph-core assertion for \(S\). RD05 applied in the same dualized setting gives
 \(\lambda(\mathcal A^{\prime\prime})''=(M')'=M\). The inclusion
 \(\mathcal A\subseteq\mathcal A^{\prime\prime}\) follows from FL-01 and \(\mathcal A\subseteq D(S)\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}179-\allowbreak{}180}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}left-\allowbreak{}hilbert-\allowbreak{}completion.\allowbreak{}md:\allowbreak{}179-\allowbreak{}185}
 \unituses{\ref{oa:fl-source-component-26}, \ref{oa:fl-source-component-28}, \ref{oa:hilbert-algebra-involution-core-has-its-actual-graph-completion}}
 \unitalso{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}162-\allowbreak{}162}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. A\_r, F, M prime and their exact right multiplication are the established RD4/5 constructions. B\_l is tested on A\_r, lambda\_xi is its bounded extension, and A-double is B\_l intersect D(S). The original A is not assumed full.\end{standing}
@@ -4007,6 +4056,12 @@ The span in (HA.6) contains \(\mathcal A^2\), so property 4 proves nondegeneracy
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed.\end{standing}
 \begin{lemma}[{The left representation is injective without an algebra unit}\unittag{04CS}]\label{oa:left-multiplier-representation-is-injective-without-a-unit}
 The map \(a\mapsto L_a\) is an injective algebraic *-representation:
+
+\begin{equation*}
+L_{\alpha a+\beta b}=\alpha L_a+\beta L_b,\qquad
+L_{ab}=L_aL_b,\qquad L_{a^\sharp}=L_a^*.
+\tag{HA.5}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Finally suppose \(L_a=0\). Taking adjoints gives \(L_{a^\sharp}=0\). For \(b\in\mathcal A\),
@@ -4017,7 +4072,7 @@ ba=(a^\sharp b^\sharp)^\sharp=0.
 
 Thus \(L_ba=0\) for every \(b\), and (HA.7) gives \(a=0\). This proves injectivity without inserting an algebra unit.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}57-\allowbreak{}57}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}57-\allowbreak{}63}
 \unituses{\ref{oa:left-multiplier-algebra-and-adjoint-identities}, \ref{oa:left-multipliers-have-zero-common-kernel}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed.\end{standing}
 \begin{corollary}[{Every higher product span is norm dense}\unittag{04CT}]\label{oa:all-higher-hilbert-algebra-products-are-norm-dense}
@@ -4189,6 +4244,11 @@ The right algebra obtained by dualizing \(\mathcal A_l\) is exactly \(\mathcal A
 \end{lemma}
 \begin{proof}
 The closed involution of \(\mathcal A_l\) is \(S\), so the adjoint-domain condition for its right algebra is membership in \(D(F)\). If \(\eta\) belongs to that right algebra, restricting its right-boundedness inequality to \(\mathcal A\subseteq\mathcal A_l\) puts \(\eta\) in \(\mathcal B_r\). Therefore \(\eta\in\mathcal A_r\). Conversely, if \(\eta\in\mathcal A_r\), then for every \(\xi\in\mathcal A_l\),
+
+\[
+\|\lambda_\xi\eta\|=\|R_\eta\xi\|
+\leq\|R_\eta\|\|\xi\|.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}141-\allowbreak{}141}
 \unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}30}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}32}}
@@ -4373,6 +4433,12 @@ t^{-1/2},&t\geq1.
 \end{lemma}
 \begin{proof}
 This is bounded and continuous. Since \(T\) is a contraction,
+
+\begin{equation*}
+k(T_nT_n^*)\to I,\qquad k(T_n^*T_n)\to I
+\quad\hbox{strongly}.
+\tag{HAP.23}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}300-\allowbreak{}306}\end{unitnotes}
 \begin{standing}A is an arbitrary left Hilbert algebra in its Hilbert completion H, with inner product linear in the first variable, M=L(A) double-prime, S the closure of its involution and F=S-star. A need not be full or unital. No separability is assumed. A\_r is the actual dense right algebra, B\_l is tested by eta to R\_eta xi on A\_r, lambda\_xi is its unique bounded extension, and A\_l=B\_l intersect D(S). The original vectors and all multipliers remain in the same H. The full-algebra target xi is in the positive-scaling branch ||lambda\_xi||=1. Symbols v\_n,T\_n,k,p\_n denote the explicitly constructed objects of 66–80 where used; no initial norm bound on T\_n is assumed.\end{standing}
@@ -4488,6 +4554,11 @@ L_{b_n}=p_n(T_nT_n^*)T_n.
 \end{lemma}
 \begin{proof}
 The formula means the corresponding finite sum of products; its constant term is a scalar multiple of \(v_n\), so no identity in \(\mathcal A\) is needed. Real coefficients and algebraic intertwining give
+\[
+b_n=p_n(T_nT_n^*)v_n,\qquad
+b_n^\sharp=p_n(T_n^*T_n)v_n^\sharp,\qquad
+L_{b_n}=p_n(T_nT_n^*)T_n.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}368-\allowbreak{}372}
 \unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation\#\allowbreak{}39}, \ref{oa:hilbert-approximation-vector-provider-77}}\end{unitnotes}
@@ -4539,6 +4610,10 @@ The sequence is chosen for one vector in the Hilbert graph. It supplies no count
 \end{lemma}
 \begin{proof}
 Put \(T=\lambda_\xi\). The case \(T=0\) is again trivial. Take the bounded polar decomposition \(T=u|T|\) in \(M\), and set
+
+\[
+\zeta=u^*\xi.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}408-\allowbreak{}411}
 \unituses{\ref{oa:bounded-polar-strong-star-regularization}}\end{unitnotes}
@@ -4726,6 +4801,10 @@ This is one vector test for each \(n\); choosing its witness from the approximat
 \end{lemma}
 \begin{proof}
 HAP-05, applied to the contraction \(u\in M\) and \(\mathcal C=L(\mathcal A)\), supplies a contraction \(L_{b_n}\), \(b_n\in\mathcal A\), with
+\begin{equation*}
+\|(L_{b_n}-u)v_n\|<(2n)^{-1}.
+\tag{HAP.32}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}427-\allowbreak{}431}
 \unituses{\ref{oa:hilbert-approximation-vector-provider-88}, \ref{oa:hilbert-approximation-vector-provider-89}}\end{unitnotes}
@@ -4936,8 +5015,12 @@ To verify the bounded-space statement, test the defining left-boundedness inequa
 \begin{standing}G is a locally compact Hausdorff group with fixed nonzero left Haar measure, H=L2(G) with first-\allowbreak{}variable-\allowbreak{}linear inner product, K=C\_c(G), and the actual lambda/rho actions of PF124. The continuous modular character obeys integral F(tg)dt=delta(g)\textasciicircum{}(-\allowbreak{}1)integral F(t)dt and Haar inversion with density delta(t)\textasciicircum{}(-1). The left Hilbert algebra K has its concrete S=J multiplication-\allowbreak{}by-\allowbreak{}delta\textasciicircum{}(1/\allowbreak{}2) from PF129 and N=L(K) double-prime from PF133. Its right-bounded space B\_r consists of vectors whose map u maps to L\_u eta is bounded on K; A\_r=B\_r intersect D(F), F=S*. Its full left multiplier domain is the exact WH25 test on A\_r. The canonical Plancherel weight is the actual PF137 weight on N. Scalar convolutions in the right-coefficient and identity-point formulas mean the explicitly absolutely convergent integrals; no multiplier or involution domain is assigned merely from L2 membership.\end{standing}
 \begin{lemma}[{The compact left test equals the full right-algebra multiplier test with the same bound}\unittag{04E1}]\label{oa:the-compact-left-test-equals-the-full-right-algebra-multiplier-test-with-the-same-bound}
 Suppose \(\xi\in H\) is left bounded on \(\mathcal K=C_c(G)\): there is \(C<\infty\) such that \(\|R_k\xi\|_2\le C\|k\|_2\) for every \(k\in\mathcal K\). The map \(k\mapsto R_k\xi\) extends uniquely to \(T\in B(H)\). We show that it satisfies the bounded test on the full associated right algebra \(\mathcal A_r\). For \(k,h\in\mathcal K\), associativity of compact-kernel right convolution, extended to \(H\) by density, gives \(TR_kh=R_{h*k}\xi=R_kR_h\xi=R_kTh\). Hence \(T\) commutes with all \(R_k\), and (PF.10) gives \(T\in M_l\). By MF11 and WH03, \(\mathcal K\subseteq\mathcal A_r\), \(R_\eta\in M_l'\) for \(\eta\in\mathcal A_r\), and \(R_\eta u=L_u\eta\) for \(u\in\mathcal K\). Take the normalized nonnegative \(u_U\) from (PF.5). Formula (PF.9), with the vector-integral norm bound proved in HG02, yields \(\|R_{u_U}\xi-\xi\|_2\le\sup_{s\in U}\|\delta(s)^{-1/2}\rho(s^{-1})\xi-\xi\|_2\to0\). The limit follows from continuity of \(\delta\) at the identity and strong continuity of \(\rho\). Also \(L_{u_U}\eta\to\eta\) by (PF.5). Therefore \(T\eta=\lim_U TR_\eta u_U=\lim_U R_\eta T u_U=\lim_U R_\eta R_{u_U}\xi=R_\eta\xi\). Thus \(\xi\) is left bounded on all of \(\mathcal A_r\), with the same bound \(C\), and \(T=L_\xi\). The converse follows by restricting the test to \(\mathcal K\). No involution-domain assumption on \(\xi\) was added. The exact finite-ideal theorem gives
+\begin{equation*}
+\psi_G(L_\xi^*L_\xi)=\|\xi\|_2^2.
+\tag{PF.16}
+\end{equation*}
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}197-\allowbreak{}197}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}197-\allowbreak{}201}
 \unituses{\ref{oa:the-modular-inversion-formula-gives-the-concrete-antiunitary-involution}, \ref{oa:the-modular-multiplication-domain-has-the-exact-weighted-radon-graph-norm}, \ref{oa:the-concrete-sharp-closure-has-exactly-the-modular-multiplication-polar-data}, \ref{oa:compact-integrated-multipliers-generate-the-actual-left-regular-algebra}, \ref{oa:compact-right-convolution-has-its-precise-modular-weighted-integral}, \ref{oa:adjoint-polar-factorization-and-exact-inverse-square-root-domain}, \ref{oa:ha-right-interface-49}, \ref{oa:ha-right-interface-50}, \ref{oa:ha-right-interface-52}, \ref{oa:wh-left-interface-24}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}25}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}26}, \ref{oa:wh-left-interface-4}, \ref{oa:one-compact-probability-net-approximates-both-regular-multiplication-actions}, \ref{oa:the-compact-left-test-has-a-unique-operator-commuting-with-every-right-translation}}\end{unitnotes}
 
 \section{Regular standard coefficients}
@@ -5030,11 +5113,16 @@ Indeed, the supremum is the norm on the dense domain; taking norm approximations
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. S is the graph closure of the algebraic involution, F=S*, and M=L(A) double-prime. Right boundedness and A\_r are the exact definitions in components 49 and 58. No density of A\_r in H is assumed in this interface.\end{standing}
 \begin{lemma}[{Right multipliers depend linearly and faithfully on their vectors}\unittag{04E9}]\label{oa:ha-right-interface-51}
 The set \(\mathcal B_r\) is a complex vector space. The map \(\eta\mapsto R_\eta\) is linear and injective, and
+
+\begin{equation*}
+R_\eta\in M'\quad(\eta\in\mathcal B_r).
+\tag{HA.19}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Linear combinations satisfy the bound in (HA.17), and uniqueness of extension proves linearity. If \(R_\eta=0\), then \(L_a\eta=0\) for every \(a\); (HA.7) gives \(\eta=0\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}249-\allowbreak{}249}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}249-\allowbreak{}254}
 \unituses{\ref{oa:ha-right-interface-50}, \ref{oa:left-multipliers-have-zero-common-kernel}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. S is the graph closure of the algebraic involution, F=S*, and M=L(A) double-prime. Right boundedness and A\_r are the exact definitions in components 49 and 58. No density of A\_r in H is assumed in this interface.\end{standing}
 \begin{lemma}[{A bounded right multiplier belongs to the left commutant}\unittag{04EA}]\label{oa:ha-right-interface-52}
@@ -5111,6 +5199,11 @@ No product of two arbitrary vectors of \(H\) has been introduced.
 \end{lemma}
 \begin{proof}
 On the overlap \(a\in\mathcal A,\eta\in\mathcal B_r\), the definitions agree by (HA.16). They extend the original product whenever both old and new definitions apply. The commutation in (HA.19) gives the mixed associativity identity
+\begin{equation*}
+(a\xi)\eta=a(\xi\eta)
+\quad(a\in\mathcal A,\ \xi\in H,\ \eta\in\mathcal B_r).
+\tag{HA.22}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}293-\allowbreak{}301}
 \unituses{\ref{oa:ha-right-interface-52}, \ref{oa:ha-right-interface-54}}
@@ -5214,6 +5307,17 @@ F(R_\eta^*\zeta)=R_\zeta^*\eta.
 \end{lemma}
 \begin{proof}
 Because \(R_\eta^*\in M'\), equation (HA.20) already gives right boundedness of \(R_\eta^*\zeta\). For \(a\in\mathcal A\),
+
+\begin{equation*}
+\begin{aligned}
+\langle a^\sharp,R_\eta^*\zeta\rangle
+&=\langle R_\eta a^\sharp,\zeta\rangle\\
+&=\langle L_{a^\sharp}\eta,\zeta\rangle\\
+&=\langle\eta,L_a\zeta\rangle\\
+&=\langle R_\zeta^*\eta,a\rangle.
+\end{aligned}
+\tag{HA.33}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}444-\allowbreak{}444}
 \unituses{\ref{oa:ha-right-interface-52}, \ref{oa:ha-right-interface-53}, \ref{oa:rectangular-adjoints-and-cstar-norm}}\end{unitnotes}
@@ -5455,12 +5559,27 @@ R_{\eta\zeta}&=R_\zeta R_\eta,\\
 \end{lemma}
 \begin{proof}
 Equation (HA.20), with \(x=R_\zeta\), gives \(R_{\eta\zeta}=R_\zeta R_\eta\). Hence, for \(\theta\in\mathcal A_r\),
+
+\[
+(\eta\zeta)\theta=R_\theta R_\zeta\eta
+=R_{\zeta\theta}\eta=\eta(\zeta\theta).
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}468-\allowbreak{}468}
 \unituses{\ref{oa:ha-right-interface-53}, \ref{oa:ha-right-interface-54}, \ref{oa:ha-right-interface-63}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. S is the graph closure of the algebraic involution, F=S*, and M=L(A) double-prime. Right boundedness and A\_r are the exact definitions in components 49 and 58. No density of A\_r in H is assumed in this interface.\end{standing}
 \begin{lemma}[{The right product is associative on its established domain}\unittag{04EU}]\label{oa:ha-right-interface-65}
 For \(\eta,\zeta\in\mathcal A_r\), use the product \(\eta\zeta=R_\zeta\eta\) from (HA.21), and set \(\eta^\flat=F\eta\). This makes \(\mathcal A_r\) an associative involutive algebra, with
+
+\begin{equation*}
+\begin{aligned}
+R_{\eta\zeta}&=R_\zeta R_\eta,\\
+(\eta\zeta)^\flat&=\zeta^\flat\eta^\flat,\\
+\langle\eta\zeta,\theta\rangle&=\langle\eta,\theta\zeta^\flat\rangle
+\quad(\theta\in\mathcal A_r).
+\end{aligned}
+\tag{HA.34}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Equation (HA.20), with \(x=R_\zeta\), gives \(R_{\eta\zeta}=R_\zeta R_\eta\). Hence, for \(\theta\in\mathcal A_r\),
@@ -5470,7 +5589,7 @@ Equation (HA.20), with \(x=R_\zeta\), gives \(R_{\eta\zeta}=R_\zeta R_\eta\). He
 =R_{\zeta\theta}\eta=\eta(\zeta\theta).
 \]
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}464-\allowbreak{}464}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}kernel.\allowbreak{}md:\allowbreak{}464-\allowbreak{}474}
 \unituses{\ref{oa:ha-right-interface-63}, \ref{oa:ha-right-interface-64}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. S is the graph closure of the algebraic involution, F=S*, and M=L(A) double-prime. Right boundedness and A\_r are the exact definitions in components 49 and 58. No density of A\_r in H is assumed in this interface.\end{standing}
 \begin{lemma}[{The restricted involution reverses products and squares to the identity}\unittag{04EV}]\label{oa:ha-right-interface-66}
@@ -5779,6 +5898,11 @@ The same argument applies to \(k\), proving (RD.13).
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. M=L(A) double-prime, S is the graph closure of the original involution, F=S*. B\_r is the right-\allowbreak{}bounded-\allowbreak{}vector space, n\_r its faithful bounded-multiplier image, and A\_r=B\_r intersect D(F). Their density, product-core properties and commutant equality are conclusions proved in the listed components, not initial assumptions.\end{standing}
 \begin{lemma}[{The cutoff vectors belong to the right product span}\unittag{04F9}]\label{oa:rd-density-chain-36}
 and both cutoff vectors in (RD.12) belong to \(\mathcal A_r^2\). Their adjoint-involution relation is
+
+\begin{equation*}
+F(f(k)\eta)=\overline f(h)F\eta.
+\tag{RD.14}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Set \(v=f(k)\eta\), already known to lie in \(\mathcal B_r\). As \(\chi(k)\) is self-adjoint and belongs to \(R(\mathcal A_r)\), it can be written \(R_\alpha^*\) for some \(\alpha\in\mathcal A_r\), by (RD.3). Since \(\chi(k)v=v\), equation (RD.2) gives \(v\in\mathcal A_r\). Write also \(\chi(k)=R_\beta\), \(\beta\in\mathcal A_r\). Then
@@ -5789,7 +5913,7 @@ v=\chi(k)v=R_\beta v=v\beta\in\mathcal A_r^2.
 
 The same reasoning using \(h\) proves \(f(h)F\eta\in\mathcal A_r^2\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}density.\allowbreak{}md:\allowbreak{}203-\allowbreak{}203}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}density.\allowbreak{}md:\allowbreak{}203-\allowbreak{}208}
 \unituses{\ref{oa:rd-density-chain-32}, \ref{oa:rd-density-chain-35}, \ref{oa:ha-right-interface-9}, \ref{oa:ha-right-interface-10}, \ref{oa:ha-right-interface-54}, \ref{oa:maximal-unbounded-spectral-calculus}}
 \unitalso{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}supplements/\allowbreak{}orbit-\allowbreak{}proof-\allowbreak{}route/\allowbreak{}rd.\allowbreak{}md:\allowbreak{}174-\allowbreak{}174}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. M=L(A) double-prime, S is the graph closure of the original involution, F=S*. B\_r is the right-\allowbreak{}bounded-\allowbreak{}vector space, n\_r its faithful bounded-multiplier image, and A\_r=B\_r intersect D(F). Their density, product-core properties and commutant equality are conclusions proved in the listed components, not initial assumptions.\end{standing}
@@ -6097,11 +6221,17 @@ This proves that \(\mathcal A_r^2\) is a graph core. Since
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. M=L(A) double-prime, S is the graph closure of the original involution, F=S*. B\_r is the right-\allowbreak{}bounded-\allowbreak{}vector space, n\_r its faithful bounded-multiplier image, and A\_r=B\_r intersect D(F). Their density, product-core properties and commutant equality are conclusions proved in the listed components, not initial assumptions.\end{standing}
 \begin{lemma}[{The right algebra satisfies its remaining product-density axiom}\unittag{04FK}]\label{oa:rd-density-chain-43}
 Both \(\mathcal A_r\) and \(\mathcal A_r^2\) are graph cores for \(F\). In particular, both are dense in \(H\), \(\mathcal A_r\) is a right Hilbert algebra, and
+
+\begin{equation*}
+\overline{F|_{\mathcal A_r}}=F,\qquad
+(F|_{\mathcal A_r})^*=F^*=S.
+\tag{RD.17}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 OA-MOD-HA-08 established the first three right Hilbert algebra properties; density of \(\mathcal A_r^2\) supplies the fourth. Graph density proves the first equality in (RD.17), and taking adjoints gives the second by \(F=S^*\), \(S^{**}=S\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}density.\allowbreak{}md:\allowbreak{}269-\allowbreak{}269}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}density.\allowbreak{}md:\allowbreak{}269-\allowbreak{}275}
 \unituses{\ref{oa:rd-density-chain-42}, \ref{oa:ha-right-interface-11}, \ref{oa:right-hilbert-algebra-axioms}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. M=L(A) double-prime, S is the graph closure of the original involution, F=S*. B\_r is the right-\allowbreak{}bounded-\allowbreak{}vector space, n\_r its faithful bounded-multiplier image, and A\_r=B\_r intersect D(F). Their density, product-core properties and commutant equality are conclusions proved in the listed components, not initial assumptions.\end{standing}
 \begin{lemma}[{Graph closure of the right involution and its adjoint are exactly F and S}\unittag{04FL}]\label{oa:rd-density-chain-44}
@@ -6430,6 +6560,12 @@ g_\delta(A^*A)a^\sharp\longrightarrow a^\sharp
 \end{lemma}
 \begin{proof}
 For \(\delta>0\), let \(g_\delta(t)=t/(t+\delta)\) on \([0,\infty)\). The support-cutoff theorem gives
+\begin{equation*}
+g_\delta(AA^*)a\longrightarrow a,\qquad
+g_\delta(A^*A)a^\sharp\longrightarrow a^\sharp
+\quad(\delta\downarrow0).
+\tag{RD.28}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}density.\allowbreak{}md:\allowbreak{}426-\allowbreak{}432}
 \unituses{\ref{oa:rd-density-chain-55}, \ref{oa:support-from-continuous-resolvents}, \ref{oa:complex-projection-from-real-projection}, \ref{oa:rectangular-adjoints-and-cstar-norm}, \ref{oa:bounded-range-kernel-identity}}
@@ -6437,6 +6573,16 @@ For \(\delta>0\), let \(g_\delta(t)=t/(t+\delta)\) on \([0,\infty)\). The suppor
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. M=L(A) double-prime, S is the graph closure of the original involution, F=S*. B\_r is the right-\allowbreak{}bounded-\allowbreak{}vector space, n\_r its faithful bounded-multiplier image, and A\_r=B\_r intersect D(F). Their density, product-core properties and commutant equality are conclusions proved in the listed components, not initial assumptions.\end{standing}
 \begin{lemma}[{The product span is an S graph core}\unittag{04G0}]\label{oa:rd-density-chain-61}
 The product span \(\mathcal A^2\) is dense in \(D(S)\) for the graph norm of \(S\). Equivalently, for \(v,w\in H\),
+
+\begin{equation*}
+\left[
+\langle a^\sharp b,v\rangle=\langle w,b^\sharp a\rangle
+\quad\text{for every }a,b\in\mathcal A
+\right]
+\quad\Longleftrightarrow\quad
+v\in D(F),\ Fv=w.
+\tag{RD.27}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Take \(\delta_n=1/n\). If \(A=0\), faithfulness gives \(a=0\), and there is nothing to prove. Otherwise choose real polynomials \(p_n\) with \(p_n(0)=0\) such that
@@ -6504,7 +6650,7 @@ Uniform functional calculus and (RD.28--29) now prove
 \(a_n\to a\) and \(a_n^\sharp\to a^\sharp\).
 Thus \(\mathcal A^2\) is graph dense in \(\mathcal A\), and therefore in \(D(S)\). Explicitly, approximate a vector of \(D(S)\) by algebra vectors with graph error \(1/n\), and for each of those choose a product-span vector with a further graph error \(1/n\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}density.\allowbreak{}md:\allowbreak{}406-\allowbreak{}406}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}right-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}density.\allowbreak{}md:\allowbreak{}406-\allowbreak{}416}
 \unituses{\ref{oa:rd-density-chain-56}, \ref{oa:rd-density-chain-59}, \ref{oa:rd-density-chain-60}, \ref{oa:left-multiplier-representation-is-injective-without-a-unit}, \ref{oa:hilbert-algebra-involution-core-has-its-actual-graph-completion}, \ref{oa:selfadjoint-interval-continuous-calculus}}\end{unitnotes}
 \begin{standing}A is an associative complex involutive algebra with positive-definite inner product linear in the first variable. Its Hilbert completion is H. Each left multiplication is bounded, <ab,c>=<b,a\#c>, the algebraic involution is closable, and the span of products is dense in H. No unit, separability or countability assumption is imposed; zero spaces are allowed. M=L(A) double-prime, S is the graph closure of the original involution, F=S*. B\_r is the right-\allowbreak{}bounded-\allowbreak{}vector space, n\_r its faithful bounded-multiplier image, and A\_r=B\_r intersect D(F). Their density, product-core properties and commutant equality are conclusions proved in the listed components, not initial assumptions.\end{standing}
 \begin{lemma}[{The product-pairing condition is exactly the adjoint-domain test}\unittag{04G1}]\label{oa:rd-density-chain-62}
@@ -7188,11 +7334,16 @@ Injectivity gives \(\mathcal A_l=\mathcal A_\varphi\), proving fullness.
 \begin{standing}M is a concrete unital von Neumann algebra, phi is a faithful normal semifinite weight, (H,pi,Lambda) is its actual GNS construction, and inner products are linear in the first variable. Hilbert spaces and directed nets have no countability restriction. a\_phi=n\_phi intersect n\_phi star; A\_\allowbreak{}phi=Lambda(a\_\allowbreak{}phi).\allowbreak{} Closability is proved in WH11 before using any full Hilbert-algebra construction. The original algebra is not assumed full.\end{standing}
 \begin{lemma}[{Multiplier injectivity proves fullness of the original GNS algebra}\unittag{04GY}]\label{oa:wh-gns-fullness-65}
 Moreover \(\mathcal A_\varphi\) is full, and the reconstructed weight satisfies
+
+\begin{equation*}
+\psi(\pi(a))=\varphi(a)\qquad(a\in M_+),
+\tag{WH.34}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Injectivity gives \(\mathcal A_l=\mathcal A_\varphi\), proving fullness.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}519-\allowbreak{}519}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}519-\allowbreak{}524}
 \unituses{\ref{oa:wh-gns-fullness-64}, \ref{oa:fl-source-component-9}, \ref{oa:fl-source-component-29}}
 \unitalso{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}supplements/\allowbreak{}orbit-\allowbreak{}proof-\allowbreak{}route/\allowbreak{}wh.\allowbreak{}md:\allowbreak{}452-\allowbreak{}452; OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}supplements/\allowbreak{}orbit-\allowbreak{}proof-\allowbreak{}route/\allowbreak{}wh.\allowbreak{}md:\allowbreak{}501-\allowbreak{}501}\end{unitnotes}
 \begin{standing}M is a concrete unital von Neumann algebra, phi is a faithful normal semifinite weight, (H,pi,Lambda) is its actual GNS construction, and inner products are linear in the first variable. Hilbert spaces and directed nets have no countability restriction. a\_phi=n\_phi intersect n\_phi star; A\_\allowbreak{}phi=Lambda(a\_\allowbreak{}phi).\allowbreak{} Closability is proved in WH11 before using any full Hilbert-algebra construction. The original algebra is not assumed full.\end{standing}
@@ -8121,6 +8272,12 @@ I\pi_\Phi(y)I^*=y\quad(y\in N),\qquad
 \end{proposition}
 \begin{proof}
 OA-MOD-WH-03 proves that the original algebra is a graph core for the involution on its full left completion. OA-MOD-WH-05--07 constructs the associated n.s.f. weight with its exact finite ideal. OA-MOD-WH-08 gives the surjective canonical GNS unitary, identifies the full finite-star algebra under it, and identifies the closure of that algebra's involution with \(S\). For this associated weight, WH-08 and the graph-core preservation in WH-03 already identify the closure of the transported finite-star involution. Thus the two operators have the same transported graph, not merely the same action on a smaller algebra:
+
+\begin{equation*}
+I\pi_\Phi(y)I^*=y\quad(y\in N),\qquad
+  IS_\Phi I^*=S.
+\tag{C1}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}supplements/\allowbreak{}orbit-\allowbreak{}proof-\allowbreak{}route/\allowbreak{}owned-\allowbreak{}2.\allowbreak{}md:\allowbreak{}11-\allowbreak{}16}
 \unituses{\ref{oa:wh-left-interface-3}, \ref{oa:the-constructed-weight-recovers-its-exact-representation-and-full-hilbert-algebra}}\end{unitnotes}
@@ -9542,6 +9699,14 @@ The bound is finite because \(k\) has compact support. Since \(\rho(u^{-1})^*=\r
 \end{equation*}
 
 On the other hand, insert \(k^b(v)=\overline{k(v^{-1})}\) in (HG.11) and substitute \(u=v^{-1}\). Haar inversion changes \(dv\) to \(\delta(u)^{-1}du\), while \(\delta(v)^{-1/2}=\delta(u)^{1/2}\). The result is exactly the right side of (HG.12). Hence
+
+\begin{equation*}
+\begin{aligned}
+ R_k^*&=R_{k^b},\\
+ \langle f*k,h\rangle&=\langle f,h*k^b\rangle.
+ \end{aligned}
+\tag{HG.13}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}convolution-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}90-\allowbreak{}108; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}convolution-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}122-\allowbreak{}129; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}convolution-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}131-\allowbreak{}143; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}convolution-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}158-\allowbreak{}163}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Encyclopaedia of Mathematical Sciences 125, Example VI.1.2, p. 2} (2003)}
@@ -10232,6 +10397,14 @@ In particular the involution is an isometry of this dense subspace. Its unique c
 The finite-trace projections form a directed net \(e\uparrow1\); the join of two such projections still has finite trace. For \(a\in\mathcal A_\tau\), TI-11 gives \(ea\to a\) in \(L^2\). Every \(ea\) is the product of two elements of \(\mathcal A_\tau\). Since the core is dense by TI-09, its product span is dense in \(H_\tau\). This proves the product-density axiom rather than presuming that density of the core already implies it. Together with (TA.1--2) and the closed involution, it establishes all left Hilbert algebra axioms.
 
 For this Hilbert algebra the closed involution and its antilinear adjoint are both \(J_\tau\). Consequently
+
+\begin{equation*}
+S=F=J_\tau,
+ \qquad \Delta=FS=I_{H_\tau},
+ \qquad D(S)=D(F)=D(\Delta^z)=H_\tau
+ \quad(z\in\mathbb C).
+\tag{TA.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}expectations.\allowbreak{}md:\allowbreak{}11-\allowbreak{}25; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}tracial-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}expectations.\allowbreak{}md:\allowbreak{}28-\allowbreak{}42}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras I, V §2, Theorem 2.22, pp. 324–325} (2002)}
@@ -10461,6 +10634,15 @@ It follows directly from the integral definition, including its multiplier bound
 Involution is pointwise conjugation. This algebra is full. One can check fullness without using the disputed corollary: its finite-support simple vectors are dense in \(L^2(\Gamma\times\mathbb N)\); its closed involution is conjugation on that Hilbert space. Right boundedness is exactly essential boundedness of the coefficient function. The necessity follows by testing on normalized finite-measure indicator functions in a fixed coordinate; if a proposed bound fails, some coordinate exceeds it on a positive finite-measure set. The sufficiency is the pointwise multiplication estimate. Thus its right algebra is \(\mathcal D\), and its second dual is again \(\mathcal D\).
 
 No completed-measurable section can lie outside the original fibre algebra on a positive-measure set. After taking a Borel representative, it is some \(f_\alpha\) and is inside the fibres except on its countable initial segment and the representative's null set. This proves both the failure of the proper-completion selector and
+
+\begin{equation*}
+\text{under CH:}\qquad
+ \int^\oplus\mathcal A_\gamma\,d\mu=\mathcal D
+ \text{ is full},\qquad
+ \mathcal A_\gamma\ne(\mathcal A_\gamma)_{rr}
+ \text{ for every }\gamma .
+\tag{SCF.30}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}measurable-\allowbreak{}algebra-\allowbreak{}cores-\allowbreak{}and-\allowbreak{}selection.\allowbreak{}md:\allowbreak{}414-\allowbreak{}423; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}measurable-\allowbreak{}algebra-\allowbreak{}cores-\allowbreak{}and-\allowbreak{}selection.\allowbreak{}md:\allowbreak{}452-\allowbreak{}463}
 \unituses{\ref{oa:a-borel-or-analytic-relation-with-polish-witness-admits-a-measurable-selector-on-its-projection-after-measure}, \ref{oa:constant-measurable-graph-data-can-conceal-a-nonmeasurable-locus-of-nonfull-original-fibre-algebras}}\end{unitnotes}
@@ -11714,6 +11896,11 @@ If \(\eta\in D\), the dual definition in BG6 gives
 Products span \(A^2\), which is a whole graph core for \(S\) by BG6.
 Taking conjugates in (BW5) and extending in graph norm is precisely the
 adjoint criterion for \(\eta\in D(F)\), with \(F\eta=\zeta\). Hence
+\begin{equation*}
+I_r\cap I_r^*=R(D),\qquad
+ \theta_r(R_\eta^*)=F\eta\quad(\eta\in D).
+\tag{BW6}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}bounded-\allowbreak{}vector-\allowbreak{}weight-\allowbreak{}interface.\allowbreak{}md:\allowbreak{}95-\allowbreak{}96; OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}bounded-\allowbreak{}vector-\allowbreak{}weight-\allowbreak{}interface.\allowbreak{}md:\allowbreak{}111-\allowbreak{}113; OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}bounded-\allowbreak{}vector-\allowbreak{}weight-\allowbreak{}interface.\allowbreak{}md:\allowbreak{}133-\allowbreak{}145}
 \unitcredit{François Combes, \emph{Poids associé à une algèbre hilbertienne à gauche, Compositio Mathematica 23, Lemmas 2.2–2.5, pp. 51–52} (1971)}

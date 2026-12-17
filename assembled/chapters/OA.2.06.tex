@@ -1062,6 +1062,11 @@ The same two successive one-variable limits used in OA-MOD-UB-06 prove
 multiplicativity; one limit proves preservation of the involution.
 Thus it is a normal *-homomorphism for the structures just constructed.
 Banach adjoints give
+\begin{equation*}
+(\beta\alpha)^{**}=\beta^{**}\alpha^{**},\qquad
+ (\operatorname{id}_A)^{**}=\operatorname{id}_{A^{**}}.
+\tag{UB.21}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}474-\allowbreak{}495}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras I, III §2, Proposition 2.1 through Theorem 2.4, pp. 120–123} (1979)}
@@ -1089,6 +1094,7 @@ is any extension to \(A\). Two such extensions differ in \(B^\perp\);
 norm-preserving lifts give \(|Y(f)|\leq\|X\|\|f\|\).
 Thus \(Y\in B^{**}\) and \(j^{**}Y=X\).
 The annihilator is weak-star closed. This is the precise functorial
+bidual input used by the hereditary-corner proof HF-05 and ND-02.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}497-\allowbreak{}505; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}513-\allowbreak{}514}
 \unituses{\ref{oa:bidual-extension-of-arbitrary-star-homomorphisms-preserves-products-adjoints-composition-and-identity-maps}, \ref{oa:dual-pairs-and-canonical-embedding-section}}\end{unitnotes}
@@ -2076,6 +2082,13 @@ D_I&=\overline{(I_1)_{\mathrm{sa}}^\uparrow}^{\|\cdot\|}.
 \end{lemma}
 \begin{proof}
 Let \(I\) be a closed two-sided ideal of \(A\). Its ultraweak closure is \(Mz\) for a central projection \(z\). Its increasing positive approximate identity converges to \(z\), so \(z\) is open. The canonical bidual inclusion identifies \(I^{**}\) with \(Mz\), whose identity is \(z\). Put
+\[
+\begin{aligned}
+I_1&=I+\mathbb Cz\subset Mz,\\
+C_I&=\overline{I_{\mathrm{sa}}^\uparrow}^{\|\cdot\|},\\
+D_I&=\overline{(I_1)_{\mathrm{sa}}^\uparrow}^{\|\cdot\|}.
+\end{aligned}
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}open-\allowbreak{}projections-\allowbreak{}and-\allowbreak{}closed-\allowbreak{}one-\allowbreak{}sided-\allowbreak{}ideals.\allowbreak{}md:\allowbreak{}280-\allowbreak{}289}
 \unituses{\texttt{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}the-\allowbreak{}universal-\allowbreak{}enveloping-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebra-\allowbreak{}of-\allowbreak{}a-\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebra-\allowbreak{}and-\allowbreak{}w-\allowbreak{}star-\allowbreak{}algebras\#\allowbreak{}11}, \ref{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}, \ref{oa:the-full-positive-contraction-set-is-an-increasing-approximate-identity}}\end{unitnotes}
@@ -3367,6 +3380,10 @@ For \(v\in P_i\), the left and right projection expectations agree, because \(J_
 \]
 
 Every quantity on the right is determined by the Hilbert cone and its closed faces. It follows that
+\[
+ \omega_{Uv}(f(p))=\omega_v(p)
+ \qquad(v\in P_1).
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cone-\allowbreak{}isometries-\allowbreak{}and-\allowbreak{}jordan-\allowbreak{}reconstruction.\allowbreak{}md:\allowbreak{}15-\allowbreak{}32; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cone-\allowbreak{}isometries-\allowbreak{}and-\allowbreak{}jordan-\allowbreak{}reconstruction.\allowbreak{}md:\allowbreak{}37-\allowbreak{}61}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Exercise IX.1(6)} (2003)}
@@ -3585,6 +3602,10 @@ For self-adjoint \(a\), we have \(R_i(a\xi_i)=j_i(a)\xi_i\). The symmetrized ope
 \]
 
 first on the dense self-adjoint GNS vectors, then on all of \(K_1\). Taking real adjoints gives \(U R_1R_1^*U^*=R_2R_2^*\). Invert these bounded invertible operators and use uniqueness of the positive square root in JR-05; the result is \(UC_1=C_2U\). Formula (JR.5) now yields \(UT_1=T_2W\), so
+\[
+ U\Delta_1^{1/4}a\xi_1
+   =\Delta_2^{1/4}\theta(a)\xi_2
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cone-\allowbreak{}isometries-\allowbreak{}and-\allowbreak{}jordan-\allowbreak{}reconstruction.\allowbreak{}md:\allowbreak{}266-\allowbreak{}280; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cone-\allowbreak{}isometries-\allowbreak{}and-\allowbreak{}jordan-\allowbreak{}reconstruction.\allowbreak{}md:\allowbreak{}294-\allowbreak{}306}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Exercise IX.1(6)} (2003)}
@@ -3877,6 +3898,15 @@ Multiply the latter identity on the left by \(D\). Since \(DE=0\), this gives \(
 \]
 
 Apply this to each vector \(yE\xi\). We have proved the stronger separation
+
+\begin{equation*}
+\begin{gathered}
+ D(a,b)\,N\,E(a,b)\\
+ =\{0\}\\
+ (a=a^*,\ b=b^*).
+ \end{gathered}
+\tag{JI.4}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation.\allowbreak{}md:\allowbreak{}49-\allowbreak{}55; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation.\allowbreak{}md:\allowbreak{}81-\allowbreak{}90; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation.\allowbreak{}md:\allowbreak{}103-\allowbreak{}111}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Exercise IX.1(7)} (2003)}
@@ -3915,6 +3945,14 @@ Next replace the common second argument by \(b+d\) and subtract the two diagonal
 \]
 
 Again multiply by \(z(D(a,b))\). The first term is unchanged, and the second vanishes by the already proved fixed-second-argument conclusion. Therefore
+
+\begin{equation*}
+\begin{gathered}
+ D(a,b)\,N\,E(c,d)\\
+ =\{0\}.
+ \end{gathered}
+\tag{JI.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation.\allowbreak{}md:\allowbreak{}135-\allowbreak{}135; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}jordan-\allowbreak{}isomorphisms-\allowbreak{}and-\allowbreak{}standard-\allowbreak{}implementation.\allowbreak{}md:\allowbreak{}155-\allowbreak{}165}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Exercise IX.1(7)} (2003)}

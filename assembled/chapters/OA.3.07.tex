@@ -879,6 +879,12 @@ Define \(\tau([X])=\lim_{\mathcal U}\psi(X_i)\). Cauchy--Schwarz makes this well
 \]
 
 so \(\tau\) is tracial. If \(\tau([X]^*[X])=0\), then also \(\lim_{\mathcal U}\psi(X_iX_i^*)=0\), since the difference is bounded by \(K\|[X_i,\psi]\|\). Thus \(X\in\mathcal J_\psi\); \(\tau\) is faithful. In particular,
+
+\begin{equation*}
+\|[X]\|_{2,\tau}=
+\lim_{\mathcal U}q_\psi(X_i).
+\tag{DQI.6}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}directed-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}innerness.\allowbreak{}md:\allowbreak{}44-\allowbreak{}55; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}directed-\allowbreak{}quotients-\allowbreak{}and-\allowbreak{}approximate-\allowbreak{}innerness.\allowbreak{}md:\allowbreak{}89-\allowbreak{}102}
 \unituses{\ref{oa:the-directed-finite-test-family-has-a-cofinal-countably-incomplete-ultrafilter-retaining-the-quantitative}, \texttt{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}ultraproducts-\allowbreak{}and-\allowbreak{}the-\allowbreak{}asymptotic-\allowbreak{}centralizer\#\allowbreak{}4}}\end{unitnotes}
@@ -3896,6 +3902,7 @@ for large \(n\), and by the same uniform bounds \([u_n,y]\to0\) \(*\)-strongly f
 \((u_n)\) lies in \(M'\cap M^\omega\). But \(\|[u_n,\varphi]\|=(1-\lambda)/(1+\lambda)\) for every \(n\), and changing
 \((u_n)\) by an element of \(\mathcal I_\omega\) does not change \(\lim_\omega\|[u_n,\varphi]\|\), because
 \(\|[z,\varphi]\|\le\|z\|_\varphi+\|z^*\|_\varphi\). So the class is not in \(M_\omega\) {[}Ando--Haagerup 2014, Example
+5.1{]}. We do not use these facts.
 \end{proof}
 \begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}ultraproducts-\allowbreak{}and-\allowbreak{}the-\allowbreak{}asymptotic-\allowbreak{}centralizer.\allowbreak{}md:\allowbreak{}932-\allowbreak{}944}
 \unitcredit{Hiroshi Ando and Uffe Haagerup, \emph{Ultraproducts of von Neumann algebras, Proposition 4.35 and Example 5.1} (2014)}
@@ -6952,6 +6959,10 @@ The traces here use the evident two matrix-copy identifications. The state is pr
 One can also check the expectation clause directly in this example. Put \(m(k)=\lfloor\sqrt{k}\rfloor\), and let \(X_{m(k)},Z_{m(k)}\) be the two Pauli matrices in that leg. They satisfy \(X_{m(k)}^2=Z_{m(k)}^2=1\), are self-adjoint, and anticommute. The projections \((1\pm Z_{m(k)})/2\) have trace one half; together with the off-diagonal units obtained from \(X_{m(k)}\) they give nonzero matrix units. Thus the quotient copy is a faithful unital \(M_2\) copy.
 
 For each fixed tensor head, the new leg is eventually outside it. To extend its commutation to every normal functional, approximate that functional in norm by finite-head coefficient functionals, using the full tensor-predual density proof in the expectation lesson. Its commutator with any one such coefficient eventually vanishes; the error is bounded by twice the uniform operator bound times the functional approximation error. Hence the representatives are centralizing. For an element of this finite-dimensional matrix copy, the weak limit is its normalized matrix trace times one: pair first against finite-head coefficients, where tensor independence is exact, then use the same norm approximation. At distinct legs the same calculation gives, for \(a\in Q\) and \(x\in P\),
+\[
+E_\omega(a\Phi(x))=\operatorname{tr}_2(a)\operatorname{tr}_2(x)1
+=E_\omega(a)E_\omega(x).
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}slow-\allowbreak{}reindexing-\allowbreak{}and-\allowbreak{}semilift-\allowbreak{}compatibility.\allowbreak{}md:\allowbreak{}217-\allowbreak{}225; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}slow-\allowbreak{}reindexing-\allowbreak{}and-\allowbreak{}semilift-\allowbreak{}compatibility.\allowbreak{}md:\allowbreak{}229-\allowbreak{}234}
 \unituses{\ref{oa:ultraproduct-expectations-and-semilift-ambiguity-unrestricted-semi-lift-equivariance-is-incompatible-with}}\end{unitnotes}
@@ -11671,6 +11682,14 @@ The quotient action of \(Q=G/N\) on \(F\) is therefore faithful. In particular e
 \end{lemma}
 \begin{proof}
 For this fixed free ultrafilter, an induced automorphism on \(F=(R_\infty)_\omega\) is the identity exactly when the original automorphism is centrally trivial. Here is the full quantifier check. If an ordinary bounded central sequence is displaced, pass to a subsequence whose faithful-state sharp displacement is bounded below by one positive number. The subsequence is still ordinarily central, so it is central along the prescribed ultrafilter and defines a displaced class there. Conversely, a displaced class has bounded central representatives and a positive displacement lower bound on an ultrafilter-large set. At stage \(r\), intersect that set with the first \(r\) predual centrality tests, each with tolerance \(1/r\), and with the indices larger than the preceding choice. The intersection is ultrafilter-large. The selected ordinary sequence is central by predual norm density and remains displaced by the faithful-state criterion. Thus no change of the chosen ultrafilter is needed in either direction. Consequently
+\begin{equation*}
+\begin{aligned}
+\ker(G\longrightarrow\operatorname{Aut}F)
+&=\{g:\sigma_g\in\operatorname{Ct}(R_\infty)\}\\
+&=N.
+\end{aligned}
+\tag{5.2}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}characteristic-\allowbreak{}compatible-\allowbreak{}inner-\allowbreak{}approximations.\allowbreak{}md:\allowbreak{}238-\allowbreak{}247}
 \unituses{\texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}bounded-\allowbreak{}topology-\allowbreak{}and-\allowbreak{}tracial-\allowbreak{}representations\#\allowbreak{}6}, \ref{oa:bounded-tracial-topology-joint-extraction}, \ref{oa:central-lifts-finite-normal}}\end{unitnotes}
@@ -11798,6 +11817,11 @@ Fix this algebra, its probability model and its exhaustion once for the induced 
 \end{lemma}
 \begin{proof}
 The two algebras commute. If \((a_k)\) represents \(a\in A\), the scalar ultraweak limit in Independent copies of orbit algebras, Section 2, is \(a_k\to\tau(a)1\) along \(\omega\). Applying the fixed normal functional \(y\mapsto\psi(xy)\) gives
+\begin{equation*}
+\psi^\omega(xa)=\psi(x)\tau(a)
+\quad(x\in M,\ a\in A).
+\tag{2.2}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}near-\allowbreak{}identity-\allowbreak{}two-\allowbreak{}cocycle-\allowbreak{}correction-\allowbreak{}on-\allowbreak{}the-\allowbreak{}original-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}61-\allowbreak{}67}
 \unituses{\texttt{ext:\allowbreak{}Independent copies of orbit algebras, Section 2, scalar ultraweak limit of a central sequence}}\end{unitnotes}

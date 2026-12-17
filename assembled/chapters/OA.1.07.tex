@@ -127,6 +127,11 @@ Let \(\mu\) be a finite positive Borel measure on \(\mathbb R\) and \(\hat\mu(s)
 \begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity 0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed. Sigma\_G and mu are the completed locally determined coset-sum Haar domain and measure of Theorem 5.1; mu is compact-finite and compact-\allowbreak{}inner-\allowbreak{}regular on every measurable set, with no global outer-regularity assumption. Functions and L1 classes use Sigma\_G unless explicitly restricted to Borel representatives.\end{standing}
 \begin{lemma}[{Convolution on an LCA group's L1 algebra is commutative}\unittag{028W}]\label{oa:ha-abelian-l1-convolution-commutativity}
 Together with \(f^*(x)=\overline{f(-x)}\), convolution makes \(L^1(\mu)\) a commutative Banach star algebra:
+\[
+ (f*g)*h=f*(g*h),\quad
+ (f*g)^*=g^**f^*,\quad
+ \|f^*\|_1=\|f\|_1,\quad f^{**}=f.
+\]
 \end{lemma}
 \begin{proof}
 Substitution \(y\mapsto x-y\), using both translation and inversion invariance, gives commutativity.
@@ -145,7 +150,7 @@ For general \(f,g\in L^1\), choose \(f_n,g_n\in C_c(G)\) converging in \(L^1\), 
 \]
 shows that the products form a Cauchy sequence. Completeness of \(L^1\) gives a limit independent of the approximants, by the same estimate comparing two choices. This extends convolution bilinearly with (6.3). The isometric involution also passes to the limit. Associativity, commutativity, the star identity and (6.2) pass to the limit in these bounded operations. For associativity, for example, the error in replacing an input of a triple product is bounded by its \(L^1\) error times the two other norms; convergent approximating sequences have bounded norms.
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}298-\allowbreak{}298}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}298-\allowbreak{}303}
 \unituses{\ref{oa:ha-full-abelian-haar-domain}, \ref{oa:ha-general-measure-preserving-pullback}, \ref{oa:ha-full-domain-l1-borel-representatives}, \ref{oa:ng-modular-l1-banach-star-algebra}}\end{unitnotes}
 \begin{standing}G is an arbitrary locally compact Hausdorff abelian group, written additively, with identity 0. No separability, metrizability, sigma-compactness or countable neighborhood basis is assumed. Sigma\_G and mu are the completed locally determined coset-sum Haar domain and measure of Theorem 5.1; mu is compact-finite and compact-\allowbreak{}inner-\allowbreak{}regular on every measurable set, with no global outer-regularity assumption. Functions and L1 classes use Sigma\_G unless explicitly restricted to Borel representatives.\end{standing}
 \begin{lemma}[{Translation of either convolution factor gives the translated product}\unittag{028X}]\label{oa:ha-abelian-convolution-translated-factors}
@@ -537,6 +542,16 @@ K=\prod_p\mathbb Z_p,\qquad
 \end{equation*}
 Give \(\mathbb A_f\) the restricted-product topology: an identity-neighbourhood basis consists of
 \(\prod_{p\in S}U_p\times\prod_{p\notin S}\mathbb Z_p\), with \(S\) finite and \(U_p\) identity neighbourhoods in \(\mathbb Q_p\). These are LCA groups, \(\mathbb A\) is sigma-compact, and the diagonal copy of \(\mathbb Q\) is discrete and cocompact. For Haar measure
+\begin{equation*}
+dx=dx_\infty\,du,\qquad du(K)=1,
+\tag{22}
+\end{equation*}
+and counting measure on \(\mathbb Q\), the quotient \(\mathbb A/\mathbb Q\) has mass one. The set
+\begin{equation*}
+\mathcal F=[0,1)\times K
+\tag{23}
+\end{equation*}
+contains exactly one representative of every rational coset.
 \end{construction}
 \begin{proof}
 The restricted tuples form a group under coordinatewise addition, since the union of two finite sets of nonintegral coordinates is finite. The displayed neighbourhoods give a Hausdorff group topology: choose smaller coordinate neighbourhoods for addition and inversion at the finitely many designated coordinates; elsewhere \(\mathbb Z_p\) is already a subgroup. Any two different tuples are separated in a coordinate where they differ. This topology restricts to the product topology on \(K\).
@@ -545,7 +560,7 @@ The group \(K\) is compact by the Banach reading, Lemma 4.1 and compactness of e
 
 Every tuple belongs to some \(D^{-1}K\): choose \(D\) with sufficiently large powers of the finitely many primes at which the tuple is nonintegral. Moreover the sets \(n!^{-1}K\) are increasing and cover \(\mathbb A_f\), since every \(D\) divides some factorial. Thus \(\mathbb A_f\), and hence its product with \(\mathbb R\), is sigma-compact. Every compact subset of \(\mathbb A_f\) is contained in one \(D^{-1}K\), by a finite subcover. The sets \(DK\), \(D\ge1\), form an identity-neighbourhood basis: a large enough power at each of the finitely many specified primes fits inside the prescribed \(U_p\).
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}268-\allowbreak{}276}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}268-\allowbreak{}286}
 \unituses{\ref{oa:ha-lca-compact-hausdorff-product-variant}, \ref{oa:coordinate-compactness-and-elementary-continuity}, \ref{oa:p-adic-inverse-limit-compact-ring}, \ref{oa:p-adic-units-valuations-integral-domain}, \ref{oa:p-adic-local-field-ultrametric-topology}}\end{unitnotes}
 \begin{standing}For every prime p, Q\_p, Z\_p and the continuous character psi\_p with kernel Z\_p are the already constructed p-adic objects. K is the product of the Z\_p, A\_f is the restricted product of the Q\_p relative to Z\_p, and A=R times A\_f. The restricted-product topology specifies only finitely many exceptional p-adic coordinates and uses Z\_p in every other coordinate. R has its usual topology. Groups are Hausdorff, abelian and additive. E(t)=exp(2 pi i t). The adelic pairing is E(x\_infinity y\_infinity) times the finite product of conjugate psi\_p(x\_p y\_p). Fourier transforms conjugate the pairing. Haar measures use the full completed locally determined domains.\end{standing}
 \begin{lemma}[{A rational number integral at every prime is an integer}\unittag{029B}]\label{oa:rational-integrality-at-all-primes}
@@ -564,11 +579,21 @@ Here intersections mean membership under the embeddings of \(\mathbb Q\) in the 
 \begin{standing}For every prime p, Q\_p, Z\_p and the continuous character psi\_p with kernel Z\_p are the already constructed p-adic objects. K is the product of the Z\_p, A\_f is the restricted product of the Q\_p relative to Z\_p, and A=R times A\_f. The restricted-product topology specifies only finitely many exceptional p-adic coordinates and uses Z\_p in every other coordinate. R has its usual topology. Groups are Hausdorff, abelian and additive. E(t)=exp(2 pi i t). The adelic pairing is E(x\_infinity y\_infinity) times the finite product of conjugate psi\_p(x\_p y\_p). Fourier transforms conjugate the pairing. Haar measures use the full completed locally determined domains.\end{standing}
 \begin{lemma}[{The diagonal rationals form a closed discrete adelic subgroup}\unittag{029C}]\label{oa:rational-diagonal-closed-discrete}
 \(\prod_{p\in S}U_p\times\prod_{p\notin S}\mathbb Z_p\), with \(S\) finite and \(U_p\) identity neighbourhoods in \(\mathbb Q_p\). These are LCA groups, \(\mathbb A\) is sigma-compact, and the diagonal copy of \(\mathbb Q\) is discrete and cocompact. For Haar measure
+\begin{equation*}
+dx=dx_\infty\,du,\qquad du(K)=1,
+\tag{22}
+\end{equation*}
+and counting measure on \(\mathbb Q\), the quotient \(\mathbb A/\mathbb Q\) has mass one. The set
+\begin{equation*}
+\mathcal F=[0,1)\times K
+\tag{23}
+\end{equation*}
+contains exactly one representative of every rational coset.
 \end{lemma}
 \begin{proof}
 The neighbourhood \((-1/2,1/2)\times K\) meets the diagonal rationals only at zero by (24); hence they form a discrete subgroup. This subgroup is closed by HA-LCA-09, Lemma 1.2.
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}276-\allowbreak{}276}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}276-\allowbreak{}286}
 \unituses{\ref{oa:finite-adeles-lca-compact-exhaustion}, \ref{oa:rational-integrality-at-all-primes}, \ref{oa:locally-compact-subgroup-is-closed}}
 \unitalso{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}02.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146}\end{unitnotes}
 \begin{standing}For every prime p, Q\_p, Z\_p and the continuous character psi\_p with kernel Z\_p are the already constructed p-adic objects. K is the product of the Z\_p, A\_f is the restricted product of the Q\_p relative to Z\_p, and A=R times A\_f. The restricted-product topology specifies only finitely many exceptional p-adic coordinates and uses Z\_p in every other coordinate. R has its usual topology. Groups are Hausdorff, abelian and additive. E(t)=exp(2 pi i t). The adelic pairing is E(x\_infinity y\_infinity) times the finite product of conjugate psi\_p(x\_p y\_p). Fourier transforms conjugate the pairing. Haar measures use the full completed locally determined domains.\end{standing}
@@ -680,20 +705,30 @@ The pairing
 \tag{27}
 \end{equation*}
 identifies \(\mathbb A\) topologically with its dual. The Haar measure (22) is self-dual for this pairing, and
+\begin{equation*}
+\mathbb Q^\perp=\mathbb Q
+ \quad\text{inside }\mathbb A.
+\tag{28}
+\end{equation*}
 \end{theorem}
 \begin{proof}
 Real self-duality and finite-product duality, proved in HA-LCA-02, Theorem 3.1 and Proposition 4.1, now give precisely the topological identification (27). The product normalization of HA-LCA-07, Lemma 3.0, gives the self-duality of (22).
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}320-\allowbreak{}326}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}320-\allowbreak{}331}
 \unituses{\ref{oa:finite-adeles-topological-self-duality}, \ref{oa:real-line-character-classification}, \ref{oa:compact-products-and-discrete-sums-duality}}\end{unitnotes}
 \begin{standing}For every prime p, Q\_p, Z\_p and the continuous character psi\_p with kernel Z\_p are the already constructed p-adic objects. K is the product of the Z\_p, A\_f is the restricted product of the Q\_p relative to Z\_p, and A=R times A\_f. The restricted-product topology specifies only finitely many exceptional p-adic coordinates and uses Z\_p in every other coordinate. R has its usual topology. Groups are Hausdorff, abelian and additive. E(t)=exp(2 pi i t). The adelic pairing is E(x\_infinity y\_infinity) times the finite product of conjugate psi\_p(x\_p y\_p). Fourier transforms conjugate the pairing. Haar measures use the full completed locally determined domains. The product measure is ordinary real Lebesgue measure times finite-adelic Haar with K mass 1.\end{standing}
 \begin{theorem}[{The product adelic Haar measure is self-dual}\unittag{029L}]\label{oa:adeles-self-dual-product-haar}
 identifies \(\mathbb A\) topologically with its dual. The Haar measure (22) is self-dual for this pairing, and
+\begin{equation*}
+\mathbb Q^\perp=\mathbb Q
+ \quad\text{inside }\mathbb A.
+\tag{28}
+\end{equation*}
 \end{theorem}
 \begin{proof}
 Real self-duality and finite-product duality, proved in HA-LCA-02, Theorem 3.1 and Proposition 4.1, now give precisely the topological identification (27). The product normalization of HA-LCA-07, Lemma 3.0, gives the self-duality of (22).
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}326-\allowbreak{}326}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}326-\allowbreak{}331}
 \unituses{\ref{oa:adeles-topological-self-duality}, \ref{oa:finite-adeles-self-dual-haar}, \ref{oa:euclidean-self-dual-haar-normalizations}, \ref{oa:finite-products-preserve-dual-haar-normalization}}\end{unitnotes}
 \begin{standing}For every prime p, Q\_p, Z\_p and the continuous character psi\_p with kernel Z\_p are the already constructed p-adic objects. K is the product of the Z\_p, A\_f is the restricted product of the Q\_p relative to Z\_p, and A=R times A\_f. The restricted-product topology specifies only finitely many exceptional p-adic coordinates and uses Z\_p in every other coordinate. R has its usual topology. Groups are Hausdorff, abelian and additive. E(t)=exp(2 pi i t). The adelic pairing is E(x\_infinity y\_infinity) times the finite product of conjugate psi\_p(x\_p y\_p). Fourier transforms conjugate the pairing. Haar measures use the full completed locally determined domains.\end{standing}
 \begin{lemma}[{Rational local fractional parts sum to the rational modulo an integer}\unittag{029M}]\label{oa:rational-local-fractional-part-identity}
@@ -1355,6 +1390,16 @@ M(f)=\int_{bG}F(z)\,dz,\qquad
 \end{equation*}
 
 \textbf{Proposition 4.1 --- Mean and Parseval.} The functional \(M\) is positive, bounded of norm one, and invariant under all translations of \(G\). It is the unique bounded linear functional on \(AP(G)\) with translation invariance and \(M(1)=1\). Moreover
+\begin{equation*}
+M(|f|^2)=\sum_{\gamma\in\Gamma}|a_\gamma(f)|^2,
+\tag{8}
+\end{equation*}
+where the sum means the supremum of sums over finite subsets. Only countably many of the coefficients are nonzero. If \(G=\mathbb R\), then
+\begin{equation*}
+\lim_{T\to\infty}\ \sup_{s\in\mathbb R}
+ \left|\frac1{2T}\int_{s-T}^{s+T}f(x)\,dx-M(f)\right|=0.
+\tag{9}
+\end{equation*}
 \end{proposition}
 \begin{proof}
 Haar measure and its normalization are proved in PRE-HAAR, Theorems 2.2, 3.1 and 4.1. Positivity, \(|M(f)|\le\|f\|_\infty\), and \(M(1)=1\) give the norm assertion. Translation of \(f\) corresponds to translation of \(F\) by \(\beta(y)\); Haar invariance gives invariance of \(M\).
@@ -1362,7 +1407,7 @@ Haar measure and its normalization are proved in PRE-HAAR, Theorems 2.2, 3.1 and
 If \(\ell\) is another such functional and \(\gamma\ne1\), choose \(y\) with \(\gamma(y)\ne1\). Since \(L_y\gamma=\overline{\gamma(y)}\gamma\), invariance gives
 \((1-\overline{\gamma(y)})\ell(\gamma)=0\). Thus \(\ell(\gamma)=0\). The same holds for \(M\), and both give value one at the trivial character. They agree on all trigonometric polynomials and then on \(AP(G)\) by boundedness and Theorem 3.2.
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}bohr-\allowbreak{}compactification.\allowbreak{}md:\allowbreak{}190-\allowbreak{}197}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}bohr-\allowbreak{}compactification.\allowbreak{}md:\allowbreak{}190-\allowbreak{}205}
 \unituses{\ref{oa:ha-bohr-compactification}, \ref{oa:ha-sigma-compact-abelian-inversion-and-uniqueness}, \ref{oa:ha-bohr-three-characterizations}, \ref{oa:complex-integral-linearity-and-modulus}}\end{unitnotes}
 \begin{standing}G is an arbitrary locally compact Hausdorff abelian group, Gamma its continuous circle-character dual, and Gamma\_d the same abstract group with discrete topology. Translations are L\_y f(x)=f(x-y). No countability, metrizability or sigma-compactness assumption is imposed unless expressly stated. The function f belongs to AP(G); coefficients are defined by its invariant mean.\end{standing}
 \begin{proposition}[{Parseval and countable coefficient support for almost periodic functions}\unittag{02AR}]\label{oa:ha-bohr-parseval}
@@ -1371,11 +1416,16 @@ M(|f|^2)=\sum_{\gamma\in\Gamma}|a_\gamma(f)|^2,
 \tag{8}
 \end{equation*}
 where the sum means the supremum of sums over finite subsets. Only countably many of the coefficients are nonzero. If \(G=\mathbb R\), then
+\begin{equation*}
+\lim_{T\to\infty}\ \sup_{s\in\mathbb R}
+ \left|\frac1{2T}\int_{s-T}^{s+T}f(x)\,dx-M(f)\right|=0.
+\tag{9}
+\end{equation*}
 \end{proposition}
 \begin{proof}
 The characters of the compact group \(bG\), indexed by \(\Gamma_d\), are an orthonormal basis of \(L^2(bG)\), by HA-LCA-08, Corollary 4.1. The coefficient of \(F\) at evaluation by \(\gamma\) is exactly (7). The arbitrary-index Parseval identity PRE-HILBERT, Theorem 4.2 proves (8). For each \(n\), only finitely many coefficients can have modulus at least \(1/n\), since otherwise the finite sums in (8) would be unbounded. Their union over \(n\) contains every nonzero coefficient.
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}bohr-\allowbreak{}compactification.\allowbreak{}md:\allowbreak{}199-\allowbreak{}201}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}functions-\allowbreak{}and-\allowbreak{}the-\allowbreak{}bohr-\allowbreak{}compactification.\allowbreak{}md:\allowbreak{}199-\allowbreak{}205}
 \unituses{\ref{oa:ha-bohr-invariant-mean}, \ref{oa:pontryagin-duality-lca}, \ref{oa:ha-plancherel-normalization-and-character-bases}, \ref{oa:ha-hilbert-bases-projections-weighted-expansions}}\end{unitnotes}
 \begin{standing}G=R with the usual topology and Lebesgue interval integrals; f is uniformly almost periodic.\end{standing}
 \begin{proposition}[{Real almost periodic interval averages converge uniformly in their centres}\unittag{02AS}]\label{oa:ha-bohr-real-interval-means}
@@ -1902,6 +1952,11 @@ This is a Banach algebra of continuous functions under pointwise multiplication:
 \begin{standing}M is a norm-closed complex linear subspace of L1(G).\end{standing}
 \begin{proposition}[{Closed convolution ideals are exactly closed translation-invariant subspaces}\unittag{02BL}]\label{oa:ha-wiener-22-closed-convolution-ideals-are-exactly-closed-translation-invariant-subspaces}
 A norm-closed linear subspace \(M\subseteq L^1(G)\) is an ideal if and only if \(L_xM\subseteq M\) for every \(x\in G\). For \(f\in L^1(G)\),
+\begin{equation*}
+\overline{\operatorname{span}\{L_xf:x\in G\}}
+ =\overline{\{h*f:h\in L^1(G)\}}.
+\tag{2}
+\end{equation*}
 \end{proposition}
 \begin{proof}
 Let \(\psi_U\) be the nonnegative mass-one approximate identities of Haar Corollary 6.3. If \(f\in M\) and \(M\) is an ideal, then
@@ -1919,7 +1974,7 @@ Conversely, suppose \(M\) is translation invariant and \(f\in M\). For \(h\in C_
 \]
 Thus \(h*f\in M\). Approximate arbitrary \(h\in L^1(G)\) by \(C_c(G)\); the convolution bound \(\|(h-h_n)*f\|_1\leq\|h-h_n\|_1\|f\|_1\) gives the conclusion.
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}closed-\allowbreak{}ideals-\allowbreak{}of-\allowbreak{}l1-\allowbreak{}g-\allowbreak{}and-\allowbreak{}wieners-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}35-\allowbreak{}35}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}closed-\allowbreak{}ideals-\allowbreak{}of-\allowbreak{}l1-\allowbreak{}g-\allowbreak{}and-\allowbreak{}wieners-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}35-\allowbreak{}39}
 \unituses{\ref{oa:ha-symmetric-abelian-approximate-identity}, \ref{oa:ha-abelian-joint-l1-translation-continuity}, \ref{oa:l1-translations-and-functional-convolution-integral}, \ref{oa:ha-full-domain-l1-borel-representatives}, \ref{oa:ha-commutative-full-domain-l1-algebra}}\end{unitnotes}
 \begin{standing}f belongs to L1(G).\end{standing}
 \begin{proposition}[{Closed translate spans equal closed principal convolution ideals}\unittag{02BM}]\label{oa:ha-wiener-23-closed-translate-spans-equal-closed-principal-convolution-ideals}
@@ -2023,6 +2078,7 @@ On \(\mathbb R\), show that \(\mathcal B\) is a proper ideal contained in no poi
 \begin{proof}
 If \(f=0\), take \(w=0\). Otherwise choose a positive approximate-identity member \(\psi\) with
 \(\|f-f*\psi\|_1<\varepsilon/2\). Approximate \(\psi\) by \(w\in\mathcal B\) with
+\(\|\psi-w\|_1<\varepsilon/(2\|f\|_1)\). The convolution bound and triangle inequality prove (5). The same construction works for finitely many \(f\)'s at once, by choosing a common sufficiently small approximate-identity member and a sufficiently accurate approximation to it.
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}closed-\allowbreak{}ideals-\allowbreak{}of-\allowbreak{}l1-\allowbreak{}g-\allowbreak{}and-\allowbreak{}wieners-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}113-\allowbreak{}113}
 \unituses{\ref{oa:ha-symmetric-abelian-approximate-identity}, \ref{oa:ha-wiener-3-compact-fourier-supports-are-norm-dense-and-approximate-convolution}, \ref{oa:ha-commutative-full-domain-l1-algebra}}\end{unitnotes}
@@ -3784,12 +3840,16 @@ The tangent vectors are orthogonal and the product of their lengths is one; thus
 \begin{standing}n is a positive integer and R\textasciicircum{}n has ordinary Lebesgue measure and the Fourier kernel exp(-2 pi i x dot xi). Smooth functions have derivatives of every order. Rapid decay means every polynomial weight times every derivative is bounded. K is compact, O is open, and K is contained in O; empty K is allowed.\end{standing}
 \begin{lemma}[{Smooth Euclidean cutoffs with prescribed compact support control}\unittag{02DW}]\label{oa:ha-tauberian-43-smooth-euclidean-cutoffs-with-prescribed-compact-support-control}
 If \(K\subset O\subset\mathbb R^n\), with \(K\) compact and \(O\) open, there is \(b\in C_c^\infty(\mathbb R^n)\) with \(0\le b\le1\), \(b=1\) near \(K\), and \(\operatorname{supp}b\subset O\). For every \(b\in C_c^\infty\), its inverse Fourier integral
+\[
+ \check b(x)=\int_{\mathbb R^n}b(\xi)e^{2\pi ix\cdot\xi}\,d\xi
+\]
+is smooth; it and all its derivatives decrease faster than every reciprocal power of \(1+|x|\). In particular, all its polynomial moments are integrable, and \(\widehat{\check b}=b\). Smooth compactly supported functions are uniformly dense in \(C_c\) when supports are allowed in one fixed compact enlargement.
 \end{lemma}
 \begin{proof}
 Define \(\eta(t)=e^{-1/t}\) for \(t>0\) and zero for \(t\le0\). Every derivative on \(t>0\) is a finite sum of powers of \(t^{-1}\) times \(e^{-1/t}\). They all tend to zero at \(0\): for every integer \(m\), the exponential series gives \(s^m e^{-s}\to0\) as \(s\to\infty\), by bounding with the term of degree \(m+1\) and then, if necessary, a still higher term. Induction on the derivative order therefore proves that \(\eta\) is smooth across zero. The function
 \(\eta(t)/[\eta(t)+\eta(1-t)]\) is a smooth step, zero for \(t\le0\) and one for \(t\ge1\). Composing it with affine functions of \(|\xi-a|^2\) gives a bump equal to one on a smaller closed ball and zero outside a larger open ball. Cover \(K\) by finitely many smaller balls whose larger closures lie in \(O\). If the resulting bumps are \(b_j\), the function \(1-\prod_j(1-b_j)\) has the required properties.
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}tauberian-\allowbreak{}theorems-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}synthesis.\allowbreak{}md:\allowbreak{}373-\allowbreak{}373}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}tauberian-\allowbreak{}theorems-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}synthesis.\allowbreak{}md:\allowbreak{}373-\allowbreak{}377}
 \unituses{\ref{oa:real-exponential-log-powers-arctangent}}\end{unitnotes}
 \begin{standing}n is a positive integer and R\textasciicircum{}n has ordinary Lebesgue measure and the Fourier kernel exp(-2 pi i x dot xi). Smooth functions have derivatives of every order. Rapid decay means every polynomial weight times every derivative is bounded. b belongs to Cc-infinity(Rn); beta is any multi-index and m is any nonnegative integer.\end{standing}
 \begin{lemma}[{Inverse transforms of Euclidean smooth compact functions are rapidly decreasing}\unittag{02DX}]\label{oa:ha-tauberian-44-inverse-transforms-of-euclidean-smooth-compact-functions-are-rapidly-decreasing}
@@ -7163,6 +7223,12 @@ is a finite exponential sum with real exponents in \(z\). To verify this explici
 The constants are finite because \(A_j,B_k\) have finite measure and the integral Fourier transform is bounded.
 
 For \(z=it\), both \(f_z\) and \(g_z\) have \(L^1\) norm one. Hence the \(L^1\to L^\infty\) bound gives \(|F(it)|\le1\). For \(z=1+it\), both have \(L^2\) norm one, so Plancherel and Cauchy--Schwarz give \(|F(1+it)|\le1\). Lemma 7.0 applies. At \(z=\theta\) the exponent \(p(1-\theta/2)\) is one, so restoring the normalizations yields
+\begin{equation*}
+\left|\int_\Gamma\widehat f\,g\,d\xi\right|
+ \le\|f\|_p\|g\|_p
+ \quad\hbox{for all such simple }f,g.
+\tag{18}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}plancherel-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}367-\allowbreak{}372}
 \unituses{\ref{oa:lca-fourier-transform-laws}, \ref{oa:ha-plancherel-arbitrary-lca}, \ref{oa:holder-minkowski-arbitrary-measures}, \ref{oa:ha-finite-exponential-strip-bound}}\end{unitnotes}
@@ -8772,6 +8838,15 @@ This proves both required convergences, with an explicit error bound and no poin
 \begin{theorem}[{The real Fourier transform preserves Schwartz functions}\unittag{02JD}]\label{oa:real-schwartz-fourier-stability}
 Let \(\mathcal S(\mathbb R)\) be the space of smooth functions \(g\) for which
 \(\sup_x(1+|x|)^m|g^{(j)}(x)|<\infty\) for all nonnegative integers \(m,j\). Let \(\mathcal D(\mathbb A_f)\) be the locally constant compactly supported functions. Both spaces are preserved by their Fourier transforms. The finite linear span
+\begin{equation*}
+\mathcal S(\mathbb A)
+ =\operatorname{span}\{\,g(x_\infty)v(x_f):
+                   g\in\mathcal S(\mathbb R),\
+                   v\in\mathcal D(\mathbb A_f)\,\}
+\tag{32}
+\end{equation*}
+is preserved by the Fourier transform for (27). For every member \(f\), the rational periodization
+\(\sum_{q\in\mathbb Q}f(x+q)\) converges absolutely and uniformly on each compact subset of \(\mathbb A\), and \(\sum_{q\in\mathbb Q}|\widehat f(q)|<\infty\).
 \end{theorem}
 \begin{proof}
 First consider the real factor. The decay conditions make every polynomial times every derivative of \(g\) integrable, using Lemma 2.0 in dimension one. Differentiation under the integral, as justified in the real-variable reading, Lemma 1.4, gives
@@ -8789,7 +8864,7 @@ The same integrable bounds give continuity of these derivatives by dominated con
 \end{equation*}
 All boundary terms vanish by rapid decay, and the integrals are absolutely convergent. Repeated product differentiation expresses the derivative in (34) as a finite sum of polynomial multiples of derivatives of \(g\); this follows by induction from the product rule. Its \(L^1\) norm bounds the right side uniformly in \(\xi\). For \(|\xi|\ge1\), divide by \(|2\pi\xi|^N\); for \(|\xi|\le1\), use (33). Since \(N\) is arbitrary, these are exactly all the Schwartz bounds for \(\widehat g\).
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}372-\allowbreak{}373}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}poisson-\allowbreak{}summation-\allowbreak{}formula.\allowbreak{}md:\allowbreak{}372-\allowbreak{}382}
 \unituses{\ref{oa:decay-integrability-uniform-lattice-sums}, \ref{oa:differentiation-under-integral-fixed-null-bound}, \ref{oa:lebesgue-parts-substitution-endpoint-limits}, \ref{oa:ha-complex-integral-norm-navigation}}\end{unitnotes}
 
 \section{Spectral synthesis and coideals}
@@ -10073,13 +10148,19 @@ Substitute the reciprocal volumes to obtain \(N=M\). Thus the normalization at d
 \begin{standing}The groups Gi are compact Hausdorff abelian and the transition maps are continuous surjections over a directed set.\end{standing}
 \begin{lemma}[{Compact inverse limits have surjective coordinate projections}\unittag{02LB}]\label{oa:ha-td-compact-limit-projections}
 Let \((G_i,p_{ij})\) be an inverse system of compact abelian groups over a directed set, with surjective transition maps \(p_{ij}:G_j\to G_i\) for \(i\le j\). Its inverse limit \(G\) is compact, and every projection \(q_i:G\to G_i\) is onto. Put \(H_i=\ker q_i\). Then
+\begin{equation*}
+\widehat G=\bigcup_i H_i^\perp
+            \ \cong\ \varinjlim_i\widehat{G_i}
+\tag{10}
+\end{equation*}
+as discrete groups, the direct maps being the injective character pullbacks.
 \end{lemma}
 \begin{proof}
 The product of the \(G_i\) is compact by PRE-BANACH, Lemma 4.1. Each compatibility condition \(p_{ij}(x_j)=x_i\) is closed because \(G_i\) is Hausdorff. Thus their intersection \(G\) is compact.
 
 Fix \(i\) and \(a\in G_i\), and add the closed constraint \(x_i=a\). Any finite list of compatibility constraints, together with this one, is satisfiable. Choose an index \(k\) dominating all their indices and \(i\); choose \(b\in G_k\) with \(p_{ik}(b)=a\), using surjectivity; set each coordinate occurring in the constraints to its image of \(b\). Fill other coordinates arbitrarily. The compatibility laws give all the required equalities. The finite intersection property in the compact product therefore supplies a compatible tuple with \(i\)-coordinate \(a\). This proves surjectivity, including for uncountable directed systems.
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}totally-\allowbreak{}disconnected-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}p-\allowbreak{}adic-\allowbreak{}numbers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}adeles.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}totally-\allowbreak{}disconnected-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}p-\allowbreak{}adic-\allowbreak{}numbers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}adeles.\allowbreak{}md:\allowbreak{}146-\allowbreak{}151}
 \unituses{\ref{oa:ha-lca-compact-hausdorff-product-variant}, \ref{oa:polish-hausdorff-closed-diagonal-graph}, \ref{oa:compact-closed-in-hausdorff-space}}\end{unitnotes}
 \begin{standing}(G\_i,q\_ij) is an inverse system of compact Hausdorff abelian groups over a nonempty directed set, with continuous surjective bonding maps. G is its inverse limit and q\_i:G→G\_i are the coordinate projections. Every character dual carries the compact-\allowbreak{}convergence topology; H\_i denotes ker(q\_i).\end{standing}
 \begin{theorem}[{Characters on a compact inverse limit factor through a stage}\unittag{02LC}]\label{oa:ha-td-characters-factor-stage}
@@ -10539,6 +10620,10 @@ as required for every integer \(k\). At \(a=0,k=0\) the same formula gives the s
 \begin{standing}A\_f is the restricted product of Q\_p relative to Z\_p, with its constructed restricted-product topology.\end{standing}
 \begin{proposition}[{The finite adele group and its dual are totally disconnected}\unittag{02M1}]\label{oa:ha-td-finite-adeles-class}
 The group \(\mathbb A_f\) belongs to \(\mathcal T\). The diagonal \(\mathbb Q\) is closed, discrete and cocompact in \(\mathbb A\), and
+\begin{equation*}
+\mathbb A/\mathbb Q\cong\Sigma.
+\tag{17}
+\end{equation*}
 \end{proposition}
 \begin{proof}
 The restricted-product construction, its local compactness, the compact open \(K_f\), the full Haar normalization, and the rational lattice with fundamental set
@@ -10551,7 +10636,7 @@ The finite-place pairing and its self-duality, and the full adelic pairing
 \]
 with \(K_f^\perp=K_f\), self-dual measure, and \(\mathbb Q^\perp=\mathbb Q\), are proved in HA-LCA-11, Lemma 4.3. Thus \(\mathbb A_f\in\mathcal T\). Formula (18) is \(B(x,-y)\). Reflection \(y\mapsto-y\) is a continuous automorphism preserving Haar measure, as proved in PRE-NONABELIAN-HAAR, Theorem 4.1 in the abelian case. Consequently the conjugate pairing is also a topological self-duality with the same self-dual measure, and has the same annihilator of \(\mathbb Q\).
 \end{proof}
-\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}totally-\allowbreak{}disconnected-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}p-\allowbreak{}adic-\allowbreak{}numbers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}adeles.\allowbreak{}md:\allowbreak{}282-\allowbreak{}282}
+\begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}totally-\allowbreak{}disconnected-\allowbreak{}groups-\allowbreak{}the-\allowbreak{}p-\allowbreak{}adic-\allowbreak{}numbers-\allowbreak{}and-\allowbreak{}the-\allowbreak{}adeles.\allowbreak{}md:\allowbreak{}282-\allowbreak{}285}
 \unituses{\ref{oa:finite-adeles-lca-compact-exhaustion}, \ref{oa:finite-adeles-topological-self-duality}}\end{unitnotes}
 \begin{standing}A\_f is the finite restricted product, A=R×A\_f and K\_f=∏Z\_p. Product Haar measure uses ordinary Lebesgue measure and mu\_f(K\_f)=1. The pairing Psi has negative real and positive finite-place signs.\end{standing}
 \begin{proposition}[{Finite adeles, the solenoid and Poisson summation with the conjugate pairing}\unittag{02M2}]\label{oa:ha-td-adelic-poisson-navigation}
@@ -11465,8 +11550,9 @@ Proved in the course \emph{Harmonic analysis on locally compact abelian groups}:
 theorem, Subgroups, quotients and annihilators
 for density and separation, The Plancherel theorem for the orthonormal basis, and Unitary
 representations of abelian groups: the spectral theorem
+for the spectral projections.
 \end{theorem}
-\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}166-\allowbreak{}178}\end{unitnotes}
+\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}166-\allowbreak{}179}\end{unitnotes}
 
 \section{Fourier completion and the compact-open character topology}
 \begin{standing}G is a locally compact Hausdorff abelian group with Haar measure m. The Fourier transform uses the conjugate character in the integral. D=C*(G) is the universal completion of L¹(G) and D⁺ denotes its forced unitization.\end{standing}
@@ -11964,6 +12050,12 @@ The integral exists because \(\|\eta\|_1\leq\|\eta\|_2\) on this probability spa
 Only the scalar circle has been expanded in a countable Fourier system; \(H\) and \(M\) remain arbitrary.
 
 Define \(L_t\eta(s)=\eta(s-t)\) and \(R_t\eta(s)=\eta(s+t)\). They are unitary and strongly continuous. This follows on continuous scalar functions by uniform continuity, then on scalar \(L^2\) by the density just proved, and on \(\mathcal H\) by finite tensors, approximation and the unitary bound. With \(W\eta(s)=z(s)\eta(s)\),
+
+\begin{equation*}
+L_t I_n=e^{-i\kappa nt}I_n,\quad
+R_t I_n=e^{i\kappa nt}I_n,\quad WI_n=I_{n+1}.
+\tag{CC8}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CC.\allowbreak{}md:\allowbreak{}32-\allowbreak{}46; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CC.\allowbreak{}md:\allowbreak{}74-\allowbreak{}96; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CC.\allowbreak{}md:\allowbreak{}98-\allowbreak{}107}
 \unituses{\ref{oa:pcc-pushing-normalized-interval-measure-to-the-circle-gives-a-translation-invariant-probabi}, \ref{oa:pcc-circle-fejer-means-converge-uniformly-on-continuous-functions-and-trigonometric-polynom}, \ref{oa:group-cstar-arbitrary-banach-valued-haar-l1-admits-a-unique-bounded-bochner-integral-and-dense-comp}, \ref{oa:group-cstar-the-hilbert-tensor-l2-g-k-is-canonically-the-strongly-measurable-vector-valued-haar-l2}, \ref{oa:arbitrary-hilbert-direct-sums-have-dense-finite-supports-and-diagonal-operator-norm-equal-to-the-supremum}}\end{unitnotes}
@@ -13123,6 +13215,11 @@ The sequential approximation concerns one compact vector range; it places no cou
 \end{lemma}
 \begin{proof}
 We will also use the double-annihilator identity for a closed subgroup \(L\le\widehat G\). Here is its deduction at the precise existing harmonic input. The quotient \(\widehat G/L\) is LCH and its quotient map is open by QF1. If \(p\notin L\), injectivity of H3 biduality on this quotient supplies a character nontrivial at \(p+L\). Pull it back to \(\widehat G\). H3 on \(G\) identifies that character with evaluation at some \(t\in G\). It is trivial on \(L\) and nontrivial at \(p\), so \(t\in L^\perp\) and \(p\notin(L^\perp)^\perp\). The reverse inclusion \(L\subseteq(L^\perp)^\perp\) is the definition. This proves
+
+\begin{equation*}
+(L^\perp)^\perp=L \quad(L\text{ a closed subgroup of }\widehat G).
+\tag{MF2}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L119.\allowbreak{}md:\allowbreak{}54-\allowbreak{}57}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}QF\#\allowbreak{}1}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}HARMONIC-\allowbreak{}LATE\#\allowbreak{}2}}\end{unitnotes}
@@ -13617,6 +13714,9 @@ Choose the point represented by \(H\). Then
 is a Borel character of \(H\). It is continuous by the positive-Haar-set automatic-continuity argument in L42: a small target neighborhood has a positive-measure inverse-image piece after countably many translates, and the difference of that piece contains a source neighborhood.
 
 Every closed subgroup of \(\mathbb R\) is \(\{0\}\), \(r_0\mathbb Z\) with \(r_0>0\), or \(\mathbb R\). Here is a proof. If \(H\ne\{0\}\), it has a positive element; put \(r_0=\inf(H\cap(0,\infty))\). If \(r_0>0\), a sequence of positive elements tending to \(r_0\) and closedness give \(r_0\in H\). Division by \(r_0\) leaves for each \(h\in H\) a remainder in \(H\cap[0,r_0)\), which must be zero. Thus \(H=r_0\mathbb Z\). If the infimum is zero, arbitrarily small positive \(h\in H\) allow every real number to be approximated within \(h\) by an integer multiple of \(h\). Hence \(H\) is dense and, being closed, equals \(\mathbb R\). In the first case choose \(\xi=0\). In the second choose \(\xi\) with \(e^{i\xi r_0}=\chi(r_0)\). In the third a continuous real-line character is \(e^{i\xi t}\): choose a continuous argument near zero, use the homomorphism equation there to make it additive, and then subdivide every real number into small increments. A continuous additive argument is linear: its values on rational multiples of a fixed small increment are determined by additivity, and continuity gives the remaining real values. Thus in all cases
+\[
+ \chi(h)=e^{i\xi h}\quad(h\in H).
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}SMC.\allowbreak{}md:\allowbreak{}91-\allowbreak{}101}
 \unituses{\ref{oa:fixed-centre-decomposition-almost-representation}}\end{unitnotes}
@@ -14098,6 +14198,12 @@ rotation of the plane distinct from the parity operator \(J\) in
 vector just found, \(w=J_0^{-1}p\) belongs to \(L^{\perp_\omega}\) and
 \(\omega(x,w)=-p\cdot x\notin2\pi\mathbb Z\). Alternation gives the
 opposite inclusion for elements of \(L\). We have therefore proved
+
+\begin{equation*}
+(L^{\perp_\omega})^{\perp_\omega}=L
+\quad\text{for every closed }L\le\mathbb R^2.
+\tag{Y23a}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L134.\allowbreak{}md:\allowbreak{}695-\allowbreak{}700; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L134.\allowbreak{}md:\allowbreak{}747-\allowbreak{}751}
 \unituses{\ref{oa:closed-subgroups-of-the-euclidean-plane-are-synthesis-sets-in-its-fourier-algebra}}\end{unitnotes}
@@ -14978,6 +15084,10 @@ Changing \(x\) to \(-x\) proves the same formula for negative \(u\). Substitute 
 \emph{Proof.} Put \(h(z)=\overline{f_p(z)}\). Fix \(q\). Keep \(h\) outside the interior of the cut arc, and interpolate linearly in its angular parameter between the two endpoint values inside the closed unit disk. This gives a continuous extension \(H\) with \(\|H\|_\infty\le1\).
 
 Choose one such polynomial \(g\) within \(s<1\), keeping it fixed as \(k\) varies. In particular \(\|g\|_\infty\le2\). Splitting the spectral integral into the good and omitted arcs gives
+\begin{equation*}
+\varphi(|h(t_k)-g(t_k)|^2)\leq s^2+9\cdot2^{-q}.
+\tag{4.2}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 Here is a fixed Laurent approximation, including the uniformity that will matter. With normalized Haar measure \(m\), put
@@ -14995,7 +15105,7 @@ K_N(e^{it})\le\frac{1}{N\sin^2(\delta/2)}
 \]
 On \(|t|<\delta\), uniform continuity makes \(H(ze^{-it})-H(z)\) uniformly small for all \(z\); on the complementary arc its integral is bounded by \(2\|H\|_\infty/[N\sin^2(\delta/2)]\). First choose \(\delta\), then \(N\). This proves \(\|g_N-H\|_\infty\to0\).
 \end{proof}
-\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}exact-\allowbreak{}implementers-\allowbreak{}for-\allowbreak{}cyclic-\allowbreak{}actions.\allowbreak{}md:\allowbreak{}185-\allowbreak{}202}\end{unitnotes}
+\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}exact-\allowbreak{}implementers-\allowbreak{}for-\allowbreak{}cyclic-\allowbreak{}actions.\allowbreak{}md:\allowbreak{}185-\allowbreak{}206}\end{unitnotes}
 
 \section{Comparison pairs and compatible inner approximation}
 \begin{lemma}[{Every circle-valued character on a subgroup of a countable discrete abelian group extends to the whole group}\unittag{06SK}]\label{oa:characteristic-approximants-character-extension}
@@ -18495,6 +18605,8 @@ The modified derivative weights, bounded approximation, identification
 of derivative limits and uniqueness proofs use these same estimates.
 They consequently prove the full continuity and smoothness assertions,
 including finite-seminorm control. The case \(A=0\) remains the exact
+identity case already stated after (G22). A finite bound on \(h\)
+does not imply that successive remainders have smaller weights.
 \end{proof}
 \begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}gauss-\allowbreak{}transform-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}525-\allowbreak{}538; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}gauss-\allowbreak{}transform-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}565-\allowbreak{}576}
 \unituses{\texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}gauss-\allowbreak{}transform-\allowbreak{}estimates\#\allowbreak{}62}, \ref{oa:cp-fourier-quadratic-count}, \ref{oa:cp-fourier-quadratic-point}, \ref{oa:cp-fourier-quadratic-remainder}, \ref{oa:cp-fourier-quadratic-rank-packing}}\end{unitnotes}
@@ -20244,6 +20356,14 @@ where the last inequality must be strict if \(q=\infty\). The constant is indepe
 \end{lemma}
 \begin{proof}
 Consequently, if \(V\subset B_1\), extend \(g\in L^p(V)\) by zero and define
+\(S_Vg=(G*g)|_V\). For every \(j\leq m\),
+
+\begin{equation*}
+\|D^\alpha S_Vg\|_{L^q(V)}\leq C\|g\|_{L^p(V)},\qquad
+p\leq q\leq\infty,\quad
+\frac1q\geq\frac1p-\frac{k}{n},
+\tag{L11}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients.\allowbreak{}md:\allowbreak{}128-\allowbreak{}136}
 \unituses{\texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients\#\allowbreak{}57}, \texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients\#\allowbreak{}59}, \texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients\#\allowbreak{}60}, \texttt{MA:\allowbreak{}elliptic-\allowbreak{}boundary-\allowbreak{}reduction/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients\#\allowbreak{}N8}}\end{unitnotes}

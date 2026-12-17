@@ -508,6 +508,11 @@ For the conjugate Hilbert space \(\overline H\), let \(C_H:H\to\overline H\) be 
 Indeed, its left and right operators are \(C_H\rho_H(a^*)C_H^{-1}\) and \(C_H\lambda_H(b^*)C_H^{-1}\). The adjoint and \(C_H\) conjugate scalars twice, so these operators depend complex-linearly on \(a,b\). The adjoint reverses products; it cancels the reversal in \(\rho_H\) for the left action and introduces the required reversal for the right action. Conjugation by an antiunitary preserves operator adjoints and positivity. Thus both actions preserve *, their units are identities, and they commute because the original actions commute. For an increasing bounded positive net, the original action converges strongly to its supremum by normality and BK-04. Antiunitary conjugation transports that strong limit and its order supremum. NP-04 therefore gives normality of both conjugate actions. Each conjugate action has the same kernel as its corresponding original action, after identifying the underlying algebra. These checks apply without a dimension or countability restriction.
 
 In particular, if \(K\) is only a left \(N\)-module, its conjugate is a right module with
+
+\begin{equation*}
+(C_K\eta)b=C_K(b^*\eta).
+\tag{FU.1}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}94-\allowbreak{}108}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §3, Definition 3.1} (2003)}
@@ -916,11 +921,16 @@ For clarity, the full-corner testing step also has a scalar proof. If \(er\,v=0\
 The same construction identifies the precise standard \((2,3)\) corner used with diagonal weights, including the bounded multiplication operator on its generators.
 
 Choose n.s.f. weights \(\phi\) on \(pRp\) and \(\nu\) on \(qRq\), and let
+
+\begin{equation*}
+\Phi(x)=\psi(exe)+\phi(pxp)+\nu(qxq),\qquad x\in R_+,
+\tag{FU.34}
+\end{equation*}
 \end{lemma}
 \begin{proof}
 \textbf{Auxiliary opposite weight.} The third corner \(qRq\) realizes \(\operatorname{End}_N(K)^{\mathrm{op}}\) through the anti-isomorphism \(B\mapsto C_KB^*C_K^{-1}\) used above. If an auxiliary weight is prescribed on the left-module endomorphism algebra, transport it through this anti-isomorphism before forming the balanced weight on the three corners. The map and its inverse preserve positive cones, sums and increasing suprema, which proves faithfulness and normality of the transported weight. They also transport an increasing net of finite positive contractions to such a net, so WG-008 proves semifiniteness. In (FU.34), \(\nu\) denotes this corner weight. This specifies how a prescribed auxiliary weight matches the source's third diagonal term.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}565-\allowbreak{}569}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}565-\allowbreak{}574}
 \unituses{\ref{oa:wg-provider-8}}\end{unitnotes}
 \begin{standing}All modules are Hilbert spaces with normal unital actions, possibly with kernels; right actions are linear star-\allowbreak{}antirepresentations.\allowbreak{} No cardinality restriction is imposed, and zero modules and algebras are allowed. Inner products are linear in the first variable. L\_A is a chosen standard module, with λ\_A(A)=ρ\_A(A)′. For a right N-module H and left N-module K, X\_H=Hom\_Nop(L\_N,H) and Y\_K=Hom\_N(L\_N,K) consist of bounded intertwiners. Fusion is the completion of the entire coefficient-form radical quotient. Rectangular strong-star convergence means strong convergence of maps and adjoints. Weight coordinates use faithful normal semifinite ψ, L\_N=Hψ, left GNS map Λ and linear opposite GNS map Λ′(x)=JΛ(x*) on nψ*. D(H,ψ) and D′(K,ψ) use the right and left finite-ideal bounds. Only the second diagonal linking weight in the last section may fail faithfulness.\end{standing}
 \begin{lemma}[{The balanced diagonal weight identifies rectangular bounded vectors with ambient bounded multipliers}\unittag{0BCW}]\label{oa:the-balanced-diagonal-weight-identifies-rectangular-bounded-vectors-with-ambient-bounded-multipliers}
@@ -5553,6 +5563,11 @@ If \(\xi,\eta\) are measurable sections of the two fields, their pointwise tenso
 \end{equation*}
 
 These are measurable. The Gram-testing criterion gives the assertion, or equivalently finite coordinate sums converge pointwise to the section. Its squared fibre norm is exactly \(\|\xi(y)\|^2\|\eta(y)\|^2\). Define the actual target Hilbert space, using DF06, by
+
+\begin{equation*}
+G=\int_Y^\oplus G_y\,d\mu(y).
+\tag{AF.4}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}fusion-\allowbreak{}and-\allowbreak{}weight-\allowbreak{}spectral-\allowbreak{}models.\allowbreak{}md:\allowbreak{}183-\allowbreak{}204}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §3, Proposition 3.23 and Remark 3.22} (2003)}
@@ -5602,6 +5617,13 @@ Here every first entry is right-bounded and every second entry belongs to \(K\).
 
 The isometry is onto. Let \(a\in L^2(Y,\mu)\) be supported in \(F_n\) and where \(g_{ij}\neq0\). The section \(ag_{ij}\) is the image of
 \((1_{F_n}e_i)\otimes_\psi(af_j)\). Its first entry has norm at most one pointwise and finite global norm; its second has finite global norm. Finite sums of these sections are dense in \(G\): expand a target vector in the countable frame, truncate the coordinate set, then restrict each coordinate to \(F_n\). Parseval and monotone convergence make both truncations converge in the Hilbert norm. The range of an isometry from a complete space is closed, so it contains all of \(G\). We have proved the specified unitary
+
+\begin{equation*}
+U_\psi:H\boxtimes_AK\longrightarrow G,\qquad
+ U_\psi(\xi\otimes_\psi\eta)(y)=\xi(y)\otimes\eta(y)
+ \quad(\xi\in D(H,\psi),\ \eta\in K).
+\tag{AF.8}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}fusion-\allowbreak{}and-\allowbreak{}weight-\allowbreak{}spectral-\allowbreak{}models.\allowbreak{}md:\allowbreak{}233-\allowbreak{}245; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}fusion-\allowbreak{}and-\allowbreak{}weight-\allowbreak{}spectral-\allowbreak{}models.\allowbreak{}md:\allowbreak{}248-\allowbreak{}260}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §3, Proposition 3.23 and Remark 3.22} (2003)}

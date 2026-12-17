@@ -144,6 +144,12 @@ To prove this without a formal interchange, first apply the vector integral
 \(\int e^{iant}\Delta_\psi^{it}\,dm(t)\) to \(Q_jH_\psi\): its value is \(\int e^{ia(n-j)t}\,dm(t)\) times the vector, hence \(\delta_{nj}\) times that vector. The orthogonal sum \(\sum_jQ_j=I\) converges strongly, by the countable spectral support and the zero kernel. Finite sums of their ranges are dense, while both the integral and \(Q_n\) are contractions. This proves equality of these bounded operators on the whole Hilbert space. Finally MW4 gives \(\alpha_t(x)\Omega=\Delta_\psi^{it}x\Omega\), so the actual vector Riemann sums prove (PF15).
 
 If \(P_n(x)\Omega=0\) for every \(x\), density would give \(Q_n=0\). Hence some \(P_n(x)\neq0\), lying in \(fMf\subseteq qMq\). Thus we have proved
+
+\begin{equation*}
+0\neq q\in\operatorname{Proj}(N),\ n\in\mathbb Z
+ \quad\Longrightarrow\quad qMq\cap M_n\neq\{0\}.
+\tag{PF16}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}PF.\allowbreak{}md:\allowbreak{}137-\allowbreak{}155; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}PF.\allowbreak{}md:\allowbreak{}167-\allowbreak{}176}
 \unitcredit{Alain Connes, \emph{Une classification des facteurs de type III, Ann. Sci. École Norm. Sup. 6, Theorem 2.4.1 and Lemma 2.4.2, pp. 186–187, 216–217} (1973)}
@@ -267,8 +273,15 @@ This proves the needed density statement without an external Radon--Nikodym theo
 \begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
 \begin{unit}[{Reflection and the finite centralizer identity}\unittag{04P2}]\label{oa:halfstrip-section-4}
 \par\noindent\textbf{Reflecting the strip proves the centralizer endpoint identity}\par 
+
+Let \(F,a,b\) be as in HS-03. Reflect and take the adjoint:
+
+\begin{equation*}
+G(z)=F(\bar z-i/2)^*,\qquad -1/2\leq\operatorname{Im}z\leq0.
+\tag{HS.20}
+\end{equation*}
 \end{unit}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}200-\allowbreak{}200}\end{unitnotes}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}200-\allowbreak{}207}\end{unitnotes}
 
 \section{Finite weight analytic generator tests}
 \begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it).\end{standing}
@@ -721,6 +734,10 @@ So the entire functions \(w\mapsto h(w+i/2)\) and \(w\mapsto k(w-i/2)\) agree on
 \tightlist
 \item
   (\emph{Right multiplication.}) If \(a\in D(\sigma_{-i/2})\) and \(x\in\mathfrak a\), then \(ax\in\mathfrak a\) and \(\Delta^{1/2}\Lambda(ax)=\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)\). Equivalently, if \(b\in D(\sigma_{i/2})\) and \(y\in\mathfrak a\), then \(yb\in\mathfrak a\) and
+  \begin{equation*}
+\Lambda(yb)=J\sigma_{i/2}(b)^*J\,\Lambda(y).
+\tag{11.1}
+\end{equation*}
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -731,9 +748,13 @@ So the entire functions \(w\mapsto h(w+i/2)\) and \(w\mapsto k(w-i/2)\) agree on
 \tightlist
 \item
   Let \(a\in D(\sigma_{-i/2})\) and \(x\in\mathfrak a\). By (W3), \(\Lambda(x)\in D(S)=D(\Delta^{1/2})=D(U_{-i/2})\). By Theorem 9.1(4), with \(N=M\), \(K=H\) and \(W=U\), which implements \(\sigma\) by (W4), the vector \(a\Lambda(x)=\Lambda(ax)\) lies in \(D(\Delta^{1/2})\) and \(\Delta^{1/2}\Lambda(ax)=\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)\). Since \(ax\in\mathfrak n\) and \(\Lambda(ax)\in D(S)\), (W3) gives \(ax\in\mathfrak a\) and
+  \[
+  \Lambda(x^*a^*)=S\Lambda(ax)=J\sigma_{-i/2}(a)\Delta^{1/2}\Lambda(x)=J\sigma_{-i/2}(a)J\,\Lambda(x^*),
+  \]
+  using \(J^2=1\) and \(J\Delta^{1/2}\Lambda(x)=S\Lambda(x)=\Lambda(x^*)\). Put \(b=a^*\) and \(y=x^*\). By Theorem 9.1(1), \(b\in D(\sigma_{i/2})\) exactly when \(a\in D(\sigma_{-i/2})\), with \(\sigma_{-i/2}(a)=\sigma_{i/2}(b)^*\). This is (11.1) for \(y\in\mathfrak a\).
 \end{enumerate}
 \end{proof}
-\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}572-\allowbreak{}572}
+\begin{unitnotes}\unitsource{analytic-\allowbreak{}elements-\allowbreak{}strips-\allowbreak{}and-\allowbreak{}kms/\allowbreak{}src/\allowbreak{}analytic-\allowbreak{}elements-\allowbreak{}and-\allowbreak{}strip-\allowbreak{}arguments.\allowbreak{}md:\allowbreak{}572-\allowbreak{}576}
 \unituses{\ref{oa:implemented-automorphism-strip-domain-covariance}, \ref{oa:spectral-groups-weak-strip-analytic-domains}, \ref{oa:wg-provider-2}, \ref{oa:wg-provider-6}, \ref{oa:wh-gns-fullness-12}, \ref{oa:fl-source-component-4}, \ref{oa:closed-conjugate-involution-modular-polar-data}, \ref{oa:modular-full-algebra-provider-6}}\end{unitnotes}
 \begin{standing}Scalars are complex. Hilbert inner products are linear in their first variable. Hilbert spaces and von Neumann algebras carry no separability assumption. Every unbounded operator retains its actual domain. M is a von Neumann algebra and phi is a faithful normal semifinite weight. Its finite left ideal is n=\{x:phi(x* x)<infinity\}; m is the finite linear span of y* x with x,y in n; a=n intersect n*. Phi on m means its finite complex-linear extension. Lambda:n->H is the faithful GNS map, with <Lambda(x),Lambda(y)>=phi(y* x) and Lambda(cx)=c Lambda(x). Its involution S, the closure of Lambda(x)-\allowbreak{}>Lambda(x*) on Lambda(a), equals J Delta\textasciicircum{}(1/2). For x in n, x belongs to a exactly when Lambda(x) belongs to D(S). The modular group is sigma\_t=Ad Delta\textasciicircum{}(it), preserves phi, and Lambda(sigma\_\allowbreak{}t(x))=Delta\textasciicircum{}(it)Lambda(x).\allowbreak{} Finite positive contractions e\_lambda increase to 1; normality applies to arbitrary increasing positive nets. The Tomita ideal a0 consists of x in a whose GNS vectors lie in every integer power domain of Delta, with Delta\textasciicircum{}n Lambda(x) in Lambda(a) for every integer n. Lambda(a0) is dense; these vectors are entire for Delta\textasciicircum{}(it). b belongs to D(sigma\_i/2), y belongs to the finite involutive algebra.\end{standing}
 \begin{theorem}[{An upper half-strip element acts on the finite involutive GNS domain by J sigma\_i/2(b)* J}\unittag{04PH}]\label{oa:half-strip-bounded-right-action-on-finite-involution-domain}
@@ -1320,6 +1341,12 @@ W:H_\psi\longrightarrow H_\varphi,
 \end{equation*}
 
 It maps the finite-star graph cores onto each other. Because \(\sqrt c\) is real and \(\theta(x^*)=\theta(x)^*\), it intertwines the initial antilinear involutions. Passing to their closures and using polar uniqueness gives, with the domains transported by \(W\),
+\begin{equation*}
+WS_\psi W^*=S_\varphi,\qquad
+WJ_\psi W^*=J_\varphi,\qquad
+W\Delta_\psi W^*=\Delta_\varphi.
+\tag{KM.28}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}kms-\allowbreak{}characterization.\allowbreak{}md:\allowbreak{}305-\allowbreak{}320}
 \unituses{\ref{oa:weight-transport-canonical-gns-transport-under-a-scaled-pullback-has-square-root-normalization}, \ref{oa:closed-antilinear-involution-polar-theorem-with-inverse-domains}}\end{unitnotes}
@@ -2257,6 +2284,12 @@ The product in the middle denotes the positive operator given by the commuting s
 \end{equation*}
 
 The same sign on the two written powers is essential: conjugation by the antiunitary \(J\) conjugates the scalar spectral function. The middle factor belongs to \(M'\), so (CZ.37) proves
+
+\begin{equation*}
+\sigma_t^\psi(x)=h^{it}\sigma_t^\varphi(x)h^{-it},
+\qquad x\in M.
+\tag{CZ.38}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}centralizers-\allowbreak{}and-\allowbreak{}perturbations.\allowbreak{}md:\allowbreak{}426-\allowbreak{}441; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}centralizers-\allowbreak{}and-\allowbreak{}perturbations.\allowbreak{}md:\allowbreak{}453-\allowbreak{}473}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Chapter VIII, §2} (2003)}
@@ -4546,8 +4579,9 @@ weight on \(eMe\) with \(\sigma^{\varphi_e}=\sigma^\varphi|_{eMe}\). For the tra
 \(\sigma^{\chi\circ E}_t|_N=\sigma^\chi_t\). Reduction: Fixed elements and changes of density,
 §CZ-09. Tensor products with the trace: Tensor operators, their full domains, and tensor
 weights. Expectations: Conditional expectations from modular invariance,
+§ME-10.
 \end{theorem}
-\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}111-\allowbreak{}118}
+\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}111-\allowbreak{}119}
 \unituses{\ref{oa:modular-expectation-covariant-projection-relation}, \ref{oa:kms-weight-the-modular-group-is-natural-under-star-isomorphisms-and-unchanged-by-positive-weight-s}}\end{unitnotes}
 
 \section{KMS strips and analytic cores for weights}
@@ -5680,6 +5714,10 @@ If \(X_n\ne0\), the ultraweakly closed linear spans of \(X_n^*X_n\) and \(X_nX_n
 
 Consequently, if \(X_n\ne0\) and \(X_m\ne0\), their product cannot be zero. Otherwise \(X_n^*X_nX_m=0\), and ultraweak density of the first product span would give \(X_m=0\). Also \(X_n^*=X_{-n}\). Thus
 \(\{n:X_n\ne0\}\) is a subgroup of \(\mathbb Z\). It is not \(\{0\}\), by (MIV33.c) and nontriviality of the modular action. If it were \(d\mathbb Z\), \(d>1\), the same Fourier convergence would make \(\sigma^\varphi_{P/d}\) the identity, contradicting leastness of \(P\). We have proved
+\begin{equation*}
+X_n\ne0\quad(n\in\mathbb Z).
+\tag{MIV33.d}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MIV.\allowbreak{}md:\allowbreak{}2636-\allowbreak{}2649; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MIV.\allowbreak{}md:\allowbreak{}2651-\allowbreak{}2677; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MIV.\allowbreak{}md:\allowbreak{}2683-\allowbreak{}2688}
 \unitcredit{Masamichi Takesaki, \emph{The structure of a von Neumann algebra with a homogeneous periodic state, Acta Mathematica 131, 79–121, Definition 1.1 and Theorems 1.27–1.28} (1973)}
@@ -5731,6 +5769,10 @@ T_{\mathcal L_n}(p)=\frac1{1+\lambda^n}1,\qquad
 \end{equation*}
 Because \(0<\lambda^n<1\), the full finite-algebra comparison theorem FCT7 gives \(q\precsim p\). Its implementing partial isometry belongs to
 \(p\mathcal L_nq=X_ne_{12}\). Thus there is \(s_n\in X_n\) with \(s_n^*s_n=1\). Taking \(n=1\), we obtain
+\begin{equation*}
+s^*s=1,\qquad s\in X_1,\qquad e=ss^*\in F,\qquad \tau(e)=\lambda .
+\tag{MIV33.i}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MIV.\allowbreak{}md:\allowbreak{}2690-\allowbreak{}2705; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MIV.\allowbreak{}md:\allowbreak{}2719-\allowbreak{}2731}
 \unitcredit{Masamichi Takesaki, \emph{The structure of a von Neumann algebra with a homogeneous periodic state, Acta Mathematica 131, 79–121, Definition 1.1 and Theorems 1.27–1.28} (1973)}
@@ -5811,6 +5853,11 @@ Factoriality of \(F\) is sufficient, but is not part of the decomposition hypoth
 To prove the first, let \(x\) commute with \(F\). Each Fourier coefficient \(x_n\) also commutes with \(F\). The polar part \(v\) of a nonzero \(x_n\) belongs to \(X_n\), and its supports \(p=v^*v,q=vv^*\) lie in \(F\). Both \(v\) and its supports commute with \(F\). In particular commutation with \(p\) gives \(q\le p\), and commutation with \(q\) gives \(p\le q\). Thus \(p=q\ne0\). The trace identity
 \(\tau(q)=\lambda^n\tau(p)\) forces \(n=0\).
 Fejér convergence leaves only \(x_0\in Z(F)\). The reverse inclusion is immediate. An element of \(Z(M)\) lies in this relative commutant. By (MIV34.b), a \(z\in Z(F)\) is central in \(M\) exactly when it commutes with \(s\) and \(s^*\). Using \(sz=\beta(z)s\), this is equivalent to \(\beta(z)=z\): the implication from commutation uses full central support of \(e\). This proves the second formula. In particular
+\begin{equation*}
+M\text{ is a factor}
+              \quad\Longleftrightarrow\quad Z(F)^\beta=\mathbb C1 .
+\tag{MIV34.g}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MIV.\allowbreak{}md:\allowbreak{}2785-\allowbreak{}2798}
 \unitcredit{Masamichi Takesaki, \emph{The structure of a von Neumann algebra with a homogeneous periodic state, Acta Mathematica 131, 79–121, Definition 1.1 and Theorems 1.27–1.28} (1973)}
@@ -6921,6 +6968,10 @@ Off-diagonal matrix multipliers are retained. Commutation with the scalar spectr
 \textbf{Example 5.1 (a matrix-valued centralizer).} For the one-unit groupoid, let \(\kappa=1\), \(H=L^2(\mathbb R,ds;\mathbb C^2)\) and \(T=M_{e^s}I_2\). Every bounded section of this one-unit field is a vector in \(H\), and its coefficient bound is its squared norm; a countable total vector family makes the original representation square integrable. The faithful weight \(\varphi(B)=\operatorname{Tr}(T^{1/2}BT^{1/2})\) has modular action \(\operatorname{Ad}T^{i\tau}\). Averaging a rank-one operator \(P_h\) gives \(2\pi M_{h(s)h(s)^*}\), by the earlier complete type I calculation and its coordinate-wise polarization. Bounded compactly supported vector functions are total, so their rank-one bounded-average cone has support join \(1\), proving integrability by the construction in Lemma 2.1 (or the same support argument).
 
 The stable kernel is the unit groupoid of \(\mathbb R\), \(L_s=\mathbb C^2\), \(V=1\). Its square-integrable coefficient sections are precisely uniformly bounded Borel vector functions, and the two constant coordinate sections are total. Its random-operator algebra is \(L^\infty(\mathbb R;M_2(\mathbb C))\); the map (1.6) is matrix-valued multiplication on \(H\). Thus
+\begin{equation*}
+B(H)_\varphi\cong L^\infty(\mathbb R;M_2(\mathbb C)).
+\tag{5.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}integrable-\allowbreak{}centralizers-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}intertwiners.\allowbreak{}md:\allowbreak{}188-\allowbreak{}195}
 \unituses{\ref{oa:integrable-centralizers-and-spectral-intertwiners-the-integrable-random-operator-centralizer-is-normally}, \ref{oa:integrable-centralizers-and-spectral-intertwiners-an-integrable-modular-action-has-positive-contractions}}\end{unitnotes}

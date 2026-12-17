@@ -1540,6 +1540,9 @@ For \(h\ge0\), (10.4) is the layer-cake formula of Fact 2.5(b) with \(p=2\), aft
 \emph{Step 1: the identity (10.4).} Let \(\nu\) be the measure \(B\mapsto\tau(1_B(h))\) on the Borel sets of \(\mathbb R\setminus\{0\}\). By Fact 2.4(a) applied to the positive measurable operator \(h^2\), \(\int t^2\,d\nu(t)=\tau(h^2)=\|h\|_2^2<\infty\). The point \(0\) contributes nothing to this integral. Hence \(\nu(\{t^2\ge a\})\le\|h\|_2^2/a\) for \(a>0\). So \(G_a(h)\) is a bounded operator whose support \(1_{\{t^2\ge a\}}(h)\) has finite trace, which means \(G_a(h)\in\mathfrak m_0\). Since \(G_a(h)^2=1_{\{t^2\ge a\}}(h)\), we get \(\|G_a(h)\|_2^2=\nu(\{t^2\ge a\})\), and this does not increase in \(a\). The measure \(\nu\) is \(\sigma\)-finite, so Tonelli's theorem gives \(\int_0^\infty\nu(\{t^2\ge a\})\,da=\int t^2\,d\nu(t)=\|h\|_2^2\).
 
 \emph{Step 2: finite spectrum.} Let \(h,k\in\mathfrak m_0\) be self-adjoint with finite spectrum, with the notation of Lemma 10.1. Apply (10.1) with \(f=g=G_a\):
+\[
+\|G_a(h)-G_a(k)\|_2^2=\sum_{(i,j)\neq(0,0)}\bigl(G_a(\alpha_i)-G_a(\beta_j)\bigr)^2c_{ij}.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{traces-\allowbreak{}and-\allowbreak{}noncommutative-\allowbreak{}integration/\allowbreak{}src/\allowbreak{}measurable-\allowbreak{}operators-\allowbreak{}for-\allowbreak{}a-\allowbreak{}trace-\allowbreak{}examples-\allowbreak{}convergence-\allowbreak{}and-\allowbreak{}the-\allowbreak{}commutant.\allowbreak{}md:\allowbreak{}644-\allowbreak{}644}
 \unitcredit{T. Fack and H. Kosaki, \emph{Generalized s-numbers of τ-measurable operators} (1986)}
@@ -2904,6 +2907,10 @@ For clarity, the projection itself is determined by the closed polar decompositi
 \]
 
 Both \(c,b\) are bounded, \(cH=D(T)\), and \(c^2+b^*b=1\). The map \(W\xi=(c\xi,b\xi)\) is therefore an isometry onto \(\operatorname{graph}(T)\). Onto follows because for \(\eta\in D(h)\), \((1+h^2)^{1/2}\eta\in H\), and applying \(W\) to that vector gives \((\eta,T\eta)\). Consequently
+\begin{equation*}
+g_T=WW^*=\begin{pmatrix}c^2&cb^*\\bc&bb^*\end{pmatrix}.
+\tag{MT.13}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}measurable-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}195-\allowbreak{}207}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §2, items 2.1–2.11} (2003)}
@@ -6088,6 +6095,18 @@ projection of \(|z|\) has finite trace and still belongs to
 \(L^\infty(\mathbb R)\) has a nonzero finite value. The scaling-measure lemma
 (HL.17) applies, so its coefficient is finite; (HL.20) then gives
 \(\varphi(1)<\infty\). We have proved
+
+\begin{equation*}
+\boxed{
+ \begin{gathered}
+ \varphi(1)<\infty\\
+ \Updownarrow\\
+ \mathcal A^\varphi\cap\mathfrak m_\tau\neq\{0\}\\
+ \Updownarrow\\
+ h_\varphi\in\mathscr S_\tau(\widetilde M).
+ \end{gathered}}
+\tag{HL.22}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}377-\allowbreak{}390; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}415-\allowbreak{}420; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}432-\allowbreak{}465}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XII §6, exercises on homogeneous operators and the canonical integral} (2003)}
@@ -6339,6 +6358,10 @@ is a linear bijection from \(\mathscr H(1)\) onto \(M_*\). Moreover
 \end{equation*}
 
 Since the predual is complete, (HL.37--38) prove that
+\(\mathscr H(1)\) is a Banach space. They also show why the ordinary core trace
+cannot replace the integral: in the scalar model \(M=\mathbb C\), the density
+\(ce^{-r}\) has infinite ordinary \(\tau\)-integral, while its canonical
+integral is \(c\).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}601-\allowbreak{}609; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}648-\allowbreak{}671; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}675-\allowbreak{}708}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XII §6, exercises on homogeneous operators and the canonical integral} (2003)}
@@ -6806,6 +6829,12 @@ It identifies \(\mathscr H(\alpha)\) with the dual of its reflexive
 complementary space. Taking the bidual and using cyclicity identifies the
 dual of \(\mathscr H(\alpha)\) with \(\mathscr H(1-\alpha)\) in the
 orientation (HL.56). Hence
+
+\begin{equation*}
+\boxed{\mathscr H(1-\alpha)\cong\mathscr H(\alpha)^*,\qquad
+ T\longmapsto[S\mapsto\int ST]}
+\tag{HL.60}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}1095-\allowbreak{}1129; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}1218-\allowbreak{}1226}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XII §6, exercises on homogeneous operators and the canonical integral} (2003); Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras, §11, Lemmas 11.14 and 11.17–11.21, Propositions 11.24–11.26 and Theorem 11.28} (2020)}
@@ -6870,6 +6899,11 @@ The two algebras joined in (HL.61) commute, so
 \(y\in M_\varphi\) commutes with \(\mathcal A^\varphi\) by (HL.64), and it
 commutes with \(Z(\widetilde M)\) by definition. It therefore commutes with all
 of \(\mathcal D^\varphi\), in particular with \(x\). Thus
+\begin{equation*}
+\boxed{
+ \mathcal D^\varphi\cap M\subseteq Z(M_\varphi).}
+\tag{HL.65}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}1232-\allowbreak{}1252; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}homogeneous-\allowbreak{}core-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}1269-\allowbreak{}1287}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XII §6, exercises on homogeneous operators and the canonical integral} (2003)}
@@ -7601,6 +7635,16 @@ For an invariant nonfaithful \(\Psi\), its support \(e=s(\Psi)\) is fixed by \(\
 \]
 
 Here \(\varphi\) is the compression, extended by zero. Its support is \(e\). For injectivity, the support argument makes equal dual weights have equal supports; add the same complementary faithful weight and apply faithful injectivity. The zero weight is included. We have proved the support-preserving bijection
+
+\begin{equation*}
+\begin{aligned}
+ \varphi&\longmapsto h_\varphi,\\
+ \varphi\circ E&=\tau_{h_\varphi},&
+ \theta_s(h_\varphi)&=e^{-s}h_\varphi,&
+ s(h_\varphi)&=s(\varphi).
+ \end{aligned}
+\tag{LP.7}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}arbitrary-\allowbreak{}nontracial-\allowbreak{}lp.\allowbreak{}md:\allowbreak{}81-\allowbreak{}95; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}arbitrary-\allowbreak{}nontracial-\allowbreak{}lp.\allowbreak{}md:\allowbreak{}98-\allowbreak{}108; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}arbitrary-\allowbreak{}nontracial-\allowbreak{}lp.\allowbreak{}md:\allowbreak{}121-\allowbreak{}131}
 \unitcredit{Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras, §11.1, Lemmas 11.1–11.4 and Theorem 11.5, pp. 101–106, arXiv:2004.02383} (2020); Alain Connes, \emph{Une classification des facteurs de type III, Annales scientifiques de l’École Normale Supérieure 6, 133–252} (1973)}
@@ -8588,8 +8632,9 @@ algebras, Corollary 10.4. The measure-theoretic description of \(C\) is Abelian 
 applied in the GNS representation of a faithful normal state of \(C\), which is cyclic; positive nonsingular operators
 affiliated with \(L^\infty(X,\mu)\) are multiplications by a.e. finite measurable functions \(X\to\,]0,\infty[\), by
 Unbounded decomposable operators and measurable spectral decomposition, Theorem
+5.5 with one-dimensional fibres.
 \end{theorem}
-\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}121-\allowbreak{}137}
+\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}121-\allowbreak{}138}
 \unituses{\ref{oa:trace-integrals-a-localized-lp-dual-functional-is-normal-and-has-compatible-l1-densities-uniformly-boun}}\end{unitnotes}
 
 \section{Tracial Radon–Nikodym densities for arbitrary normal weights}
@@ -9246,6 +9291,10 @@ This statement concerns the bounded restriction followed by the projection. It d
 \end{lemma}
 \begin{proof}
 Consequently, if \(T\) is a closed operator on \(H\) and \(eH\subset D(T)\) for a projection \(e\), then the everywhere defined map \(\xi\mapsto T(e\xi)\) has closed graph and is bounded. If \(T\) is affiliated with \(N\) and \(e\in N\), this map commutes with the commutant unitaries and therefore belongs to \(N\). We have proved
+\begin{equation*}
+eH\subset D(T)\quad\Longrightarrow\quad Te\in N.
+\tag{MG1}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MGO.\allowbreak{}md:\allowbreak{}33-\allowbreak{}37}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MGO\#\allowbreak{}N3}}\end{unitnotes}
@@ -9321,6 +9370,12 @@ d_T(e^{ps}a)=e^{-s}d_T(a).
 If \(p<0\) and \(T\) is bounded and nonzero, preservation of its norm under \(\theta_s\) contradicts its nonunit scalar scaling. If \(T\) is unbounded and measurable, choose \(a\) with \(0<d_T(a)<\infty\), using (MG5). For \(s>0\), the left side of (MG10) is at least \(d_T(a)\), whereas its right side is strictly smaller. Thus \(S_\alpha=\{0\}\) when \(\Re\alpha<0\).
 
 If \(p=0\), choose a high spectral projection of \(|T|\) with finite trace. It is fixed by \(\theta_s\), so its trace equals \(e^{-s}\) times itself. Its trace, and hence the projection, is zero. Therefore \(T\) is bounded. We obtain
+\begin{equation*}
+S_0=M,\qquad
+ S_{it}=\{x\in N:\theta_s(x)=e^{-its}x\text{ for all }s\},
+\tag{MG11}
+\end{equation*}
+with the operator norm on the latter bounded fiber.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}MGO.\allowbreak{}md:\allowbreak{}132-\allowbreak{}149}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, XII.6, Exercise 7, p. 457} (2003)}
@@ -10206,6 +10261,7 @@ Hölder inequality \(\|x^*x-y^*y\|_1\le\|x\|_2\|x-y\|_2+\|x-y\|_2\|y\|_2\).
   \(\varphi_h=\tau(h\,\cdot\,)\), and \(h^{1/2}\) is the vector representing \(\varphi_h\) in the positive cone of the
   standard form \(L^2(N,\tau)\). Theorem 3.1 then says \(\|\xi_\varphi-\xi_\psi\|^2\le\|\varphi-\psi\|\) for the
   representing vectors; in this form the inequality holds for every von Neumann algebra in standard form
+  {[}Haagerup 1975{]}.
 \end{enumerate}
 \end{proof}
 \begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}inequalities-\allowbreak{}for-\allowbreak{}finite-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}353-\allowbreak{}360}
@@ -10847,6 +10903,7 @@ operator \(Z_m-Z_m^*\) has \(|Z_m-Z_m^*|^2=Z_m^*Z_m+Z_mZ_m^*\) with orthogonal s
 \(p\le m<q\). Let \(r=\min(m,n-m)\) and restrict to the rows \(p=m+1-\beta\) and columns \(q=m+\alpha\),
 \(1\le\alpha,\beta\le r\): there \(q-p=\alpha+\beta-1\), so this compression of \(Z_m\) is \(\mathrm i\,\mathsf H_r\) up to a
 permutation. Compressions do not increase the trace norm, so by Lemma 5.5,
+\(\operatorname{Tr}|[S,P_m]|\ge\log(1+\min(m,n-m))\).
 \end{proof}
 \begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}inequalities-\allowbreak{}for-\allowbreak{}finite-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}576-\allowbreak{}587; injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}inequalities-\allowbreak{}for-\allowbreak{}finite-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}599-\allowbreak{}603}
 \unitcredit{Alain Connes, \emph{On the classification of von Neumann algebras and their automorphisms, IHÉS preprint P/76/132, §2.5} (1976)}
@@ -10977,8 +11034,12 @@ decompositions and functional calculus. Its restriction to \(L^2(N)\) is the uni
 \(U_\theta\hat x=\widehat{\theta(x)}\). For a projection \(e\ne0\), the map
 \(\xi\mapsto\tau(e)^{1/2}\xi\) identifies \(eL^2(N)e\) with \(L^2(N_e,\tau_e)\), compatibly with left and right
 multiplication by \(N_e\). The Hilbert space \(L^2(N,\tau)\), the two actions, the conjugation \(J\) and the
+commutation theorem \(N'=JNJ\) are proved in Integration for a trace, Sections 2--3 (Theorem
+3.1). The identification of \(L^2(N)\) with the square-integrable measurable operators, with left and right multiplication
+and \(J\xi=\xi^*\), is Measurable operators for a trace, Fact 2.6, proved in Trace densities and
+noncommutative integration; polar decompositions of measurable operators are Fact 2.3(g) there.
 \end{proposition}
-\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}approximately-\allowbreak{}inner-\allowbreak{}and-\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms.\allowbreak{}md:\allowbreak{}112-\allowbreak{}123}
+\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}approximately-\allowbreak{}inner-\allowbreak{}and-\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms.\allowbreak{}md:\allowbreak{}112-\allowbreak{}127}
 \unituses{\ref{oa:trace-scaling-isomorphisms-extend-uniquely-to-measurable-operators-preserve-spectral-and-polar-calculus-and}, \ref{oa:normalizing-the-trace-on-a-finite-corner-rescales-its-embedded-tracial-l2-space-by-the-square-root-of-its}}\end{unitnotes}
 \begin{standing}N is a II₁ factor with faithful normalized trace τ, tracial standard space L²(N,τ), left and right multiplication, and θ a trace-preserving automorphism when present. On a corner eNe use its normalized trace.\end{standing}
 \begin{lemma}[{Truncated polar parts commute with unitary left and right multiplication and automorphisms, and equal spectral projections on positive elements}\unittag{0B6O}]\label{oa:approximately-inner-and-centrally-trivial-automorphisms-polar-cut-covariance-and-positive-case}

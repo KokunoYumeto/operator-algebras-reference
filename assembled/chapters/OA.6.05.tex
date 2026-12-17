@@ -1337,6 +1337,11 @@ For local matrix tensors \(a,c\), define \(\Phi_{a,c}(x)=\Phi(c^*xa)\). If \(t\)
 \end{equation*}
 
 For all sufficiently large \(m\), \(\operatorname{Ad}v_{n,m}\) and its inverse agree with \(s_n=s_n^{-1}\) on both \(a,c\). Equation (AIA.17) makes the two pulled-back coefficient functionals exactly equal. These coefficient functionals have norm-dense complex span in \(\mathcal A_*\), since local vectors are dense and CP-04--06 gives the vector-coefficient error estimates. Since all predual maps have norm one, we obtain
+\begin{equation*}
+\operatorname{Ad}v_{n,m}\longrightarrow s_n
+ \quad\text{in the u-topology as }m\to\infty.
+\tag{AIA.18}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}approximately-\allowbreak{}inner-\allowbreak{}automorphisms-\allowbreak{}of-\allowbreak{}the-\allowbreak{}type-\allowbreak{}iii-\allowbreak{}one-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}166-\allowbreak{}181; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}approximately-\allowbreak{}inner-\allowbreak{}automorphisms-\allowbreak{}of-\allowbreak{}the-\allowbreak{}type-\allowbreak{}iii-\allowbreak{}one-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}191-\allowbreak{}199}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVIII §4, Theorem 4.29(i), pp. 400, 402–403} (2003)}
@@ -1435,6 +1440,11 @@ There is also a direct sequence of inner implementers. For fixed \(n\), replace 
 All three factors inside the parentheses are unitaries in \(\mathcal A\). Choose a sequence \((\psi_j)\) with norm-dense span in \(\mathcal A_*\), which is separable by its countable product Hilbert model. Choose \(m(n)\) making the differences between the two sides of (AIA.26), tested by \(\psi_1,\ldots,\psi_n\), smaller than \(2^{-n}\). The resulting inner automorphisms converge to \(b\) on every \(\psi_j\), by \(A_n\to b\), and hence on the full predual by density. Their inverses converge to \(b^{-1}\) by (AIA.3).
 
 Return through the normal identifications in Sections 3--4. They show \(h\alpha\in H(M)\); the factor \(h^{-1}\) is already in \(H(M)\). Thus \(\alpha\in H(M)\). Since \(\alpha\) was arbitrary, we have proved, for every separable-predual AFD type \(\mathrm{III}_1\) factor \(M\),
+
+\begin{equation*}
+\boxed{\operatorname{Aut}(M)=\overline{\operatorname{Int}(M)}^{\,u}}.
+\tag{AIA.27}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}approximately-\allowbreak{}inner-\allowbreak{}automorphisms-\allowbreak{}of-\allowbreak{}the-\allowbreak{}type-\allowbreak{}iii-\allowbreak{}one-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}283-\allowbreak{}290}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVIII §4, Theorem 4.29(i), pp. 400, 402–403} (2003)}
@@ -3865,6 +3875,8 @@ available, and Section 10 obtains less.
 \textbf{Example 8.4.} \(R_\lambda\mathbin{\bar\otimes}B(\ell^2)\) is AFD (tensor the filtrations of Example 2.4) and is a
 factor of type III\(_\lambda\) (amplification does not change the type). So it is isomorphic to \(R_\lambda\). The
 parameter matters: for \(\lambda\ne\mu\) in \(]0,1[\), \(R_\lambda\) and \(R_\mu\) have different types and are not
+isomorphic. The case \(\lambda=1\) is different in nature: there the crossed product structure of (B9)(a) is not
+available, and Section 10 obtains less.
 \end{proof}
 \begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}classification-\allowbreak{}of-\allowbreak{}injective-\allowbreak{}factors.\allowbreak{}md:\allowbreak{}808-\allowbreak{}812}
 \unituses{\ref{oa:classification-of-injective-factors-explicit-modular-invariant-finite-dimensional-filtrations-for-the-standard}, \ref{oa:classification-of-injective-factors-the-unique-injective-separable-predual-iii-factor-is-the-powers-factor-for}, \ref{oa:classification-of-injective-factors-faithful-matrix-product-states-give-factorial-tracial-powers-and}}
@@ -4968,7 +4980,17 @@ For the exact centre exponent, the rotations of \(W\) induced by \(Z_0\) and \(T
 Let \(M\) be a factor of type III₁ with separable predual. For faithful normal states
 \(\varphi,\psi\) of \(M\) and \(\varepsilon>0\) there is a unitary \(u\in M\) with
 \(\|\varphi(u\,\cdot\,u^*)-\psi\|<\varepsilon\) {[}Connes--Størmer 1978{]}. Let \(0<\lambda,\lambda'<1\) with
+\(\log\lambda/\log\lambda'\) irrational, and let \(\varphi\) be the product state on the infinite tensor product
+\(\bigotimes_{k\ge1}M_2\) whose factors alternate between the states with densities
+\(\mathrm{diag}(\tfrac1{1+\lambda},\tfrac\lambda{1+\lambda})\) and
+\(\mathrm{diag}(\tfrac1{1+\lambda'},\tfrac{\lambda'}{1+\lambda'})\). Then \(R=\pi_\varphi(\bigotimes M_2)''\) is a
+hyperfinite factor of type III₁, the extension of \(\varphi\) is faithful, and its modular group acts on the local
+algebra \(\bigotimes_{k\le p}M_2\) by \(\mathrm{Ad}(\rho_1^{it}\otimes\cdots\otimes\rho_p^{it})\), where \(\rho_k\) are
+the one-site densities. The infinite tensor product is a factor with a faithful normal product state, and its
+modular group acts on local algebras as stated: Infinite tensor products, Theorem 5.1, Proposition 5.2 and Theorem
+6.1; it is hyperfinite because the local algebras
+increase and generate it. For the transitivity statement see {[}Connes--Størmer 1978{]}; for the type see {[}Araki--Woods 1968{]}.
 \end{theorem}
-\begin{unitnotes}\unitsource{entropy-\allowbreak{}of-\allowbreak{}automorphisms/\allowbreak{}src/\allowbreak{}dynamical-\allowbreak{}entropy-\allowbreak{}of-\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}174-\allowbreak{}176}
+\begin{unitnotes}\unitsource{entropy-\allowbreak{}of-\allowbreak{}automorphisms/\allowbreak{}src/\allowbreak{}dynamical-\allowbreak{}entropy-\allowbreak{}of-\allowbreak{}c-\allowbreak{}star-\allowbreak{}algebras-\allowbreak{}and-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}174-\allowbreak{}186}
 \unitcredit{A. Connes and E. Størmer, \emph{Homogeneity of the state space of factors of type III₁} (1978)}
 \unituses{\texttt{ext:\allowbreak{}Connes and Størmer, Homogeneity of the state space of factors of type III₁ (1978)}}\end{unitnotes}
