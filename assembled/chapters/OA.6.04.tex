@@ -842,6 +842,11 @@ These vectors belong to the mutually orthogonal blocks \(\theta(e_\alpha)He_\alp
 \end{lemma}
 \begin{proof}
 Finally compare \(\xi_j\) with \(\xi_j^{\mathrm d}\) in the direct sum of the vector spaces. Left and right multiplication by \(X\) are contractions, and \(U_\theta\) is unitary. Hence
+
+\[
+D(X)\leq\tau\sqrt S+2\sqrt T
+\leq3\tau\sqrt S\leq3\tau\sqrt{\Phi(1)}.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}global-\allowbreak{}assembly-\allowbreak{}of-\allowbreak{}approximate-\allowbreak{}intertwiners.\allowbreak{}md:\allowbreak{}227-\allowbreak{}257}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVIII §4, Lemma 4.11, pp. 377–379} (2003)}
@@ -3552,6 +3557,10 @@ Conversely, if \(\alpha\in\operatorname{Cnt}(M)\), then Section 2 makes \(\alpha
 \end{equation*}
 
 The set
+
+\[
+\{k\in\mathbb Z:\alpha^k\in\operatorname{Cnt}(M)\}
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}central-\allowbreak{}freeness-\allowbreak{}and-\allowbreak{}relative-\allowbreak{}commutants.\allowbreak{}md:\allowbreak{}87-\allowbreak{}95; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}central-\allowbreak{}freeness-\allowbreak{}and-\allowbreak{}relative-\allowbreak{}commutants.\allowbreak{}md:\allowbreak{}253-\allowbreak{}259; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}central-\allowbreak{}freeness-\allowbreak{}and-\allowbreak{}relative-\allowbreak{}commutants.\allowbreak{}md:\allowbreak{}268-\allowbreak{}294}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVII §2, Lemmas 2.1–2.2, pp. 261–262} (2003)}
@@ -14968,6 +14977,7 @@ there is a unitary \(w_m\) with \(\theta(a)=w_maw_m^*\) for all \(a\in A_m\). Fo
 \|w_mxw_m^*-\theta(x)\|_2\le\|w_m(x-a)w_m^*\|_2+\|\theta(a-x)\|_2=2\|x-a\|_2 ,
 \]
 so \(\operatorname{Ad}w_m\to\theta\) by Lemma 2.1. The hyperfinite factor is semidiscrete, so this is a special case
+of Corollary 5.1.
 \end{proof}
 \begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}approximately-\allowbreak{}inner-\allowbreak{}and-\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms.\allowbreak{}md:\allowbreak{}847-\allowbreak{}849}
 \unituses{\ref{oa:approximately-inner-and-centrally-trivial-automorphisms-trace-u-topology}, \ref{oa:approximately-inner-and-centrally-trivial-automorphisms-conjugate-full-matrix-units}, \ref{oa:approximately-inner-and-centrally-trivial-automorphisms-dyadic-factor-extensions-and-amplified-scaling}}\end{unitnotes}
@@ -16468,8 +16478,20 @@ The spectral projections \(E_j=1_{\{\zeta^{-j}\}}(Y)\), for \(0\le j<n\), are or
 \tag{5.1a}
 \end{equation*}
 with indices modulo \(n\). Trace preservation makes all their traces equal, so each is \(1/n\). This is the exactly rotated relative partition required here. The unitary
+\begin{equation*}
+W_n=\sum_{j=0}^{n-1}z^{-j}E_j
+\tag{5.2}
+\end{equation*}
+satisfies
+\begin{equation*}
+\begin{aligned}
+\gamma(W_n)-zW_n&=(z^{-(n-1)}-z)E_0,\\
+\|\gamma(W_n)-zW_n\|_{2,\tau}&\leq2/\sqrt n.
+\end{aligned}
+\tag{5.3}
+\end{equation*}
 \end{proof}
-\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}character-\allowbreak{}eigenunitaries.\allowbreak{}md:\allowbreak{}216-\allowbreak{}224}
+\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}character-\allowbreak{}eigenunitaries.\allowbreak{}md:\allowbreak{}216-\allowbreak{}236}
 \unitcredit{A. Connes, \emph{Outer conjugacy classes of automorphisms of factors, Lemma 2.1.4} (1975)}
 \unituses{\ref{oa:gaussian-models-and-amenable-towers-amenable-relative-centralizer-unitary-cocycle-exact}}\end{unitnotes}
 
@@ -20855,6 +20877,11 @@ The calculation is the rotation formula of Section 2 in The simple outer group o
 For \(p=0\), the model \(\sigma_0\) has infinitely many two-dimensional coordinates. Make the same choice of \(V\) on those coordinates and take the identity on all other coordinates. The same tail entries prove (2.2).
 
 Every automorphism of \(R\), including \(a\), is approximately inner. TF1 product normal-functionals and their norm density show that \(\mathrm{id}_M\otimes a\) is approximately inner on \(M\overline\otimes R\). Its commutator with \(\theta\otimes\sigma_p\) is
+\begin{equation*}
+\mathrm{id}_M\otimes
+(\sigma_pa\sigma_p^{-1}a^{-1}).
+\tag{2.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}scaling-\allowbreak{}on-\allowbreak{}the-\allowbreak{}hyperfinite-\allowbreak{}semifinite-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}142-\allowbreak{}163}
 \unituses{\ref{oa:the-commutator-of-the-two-rotated-period-p-matrix-unitaries-has-angle-2-arcsin-sin2-p-sin-2t}, \ref{oa:all-automorphisms-of-r-are-approximately-inner-in-predual-norm-and-an-infinite-product-automorphism-is-out}}\end{unitnotes}
@@ -26653,6 +26680,11 @@ The approximately inner automorphisms form a normal subgroup, as proved in the a
 \end{equation*}
 
 Transport by \(\sigma^{-1}\). This is exactly the joint quotient comparison (4.1) of the preceding lesson, including its actual coefficient rather than merely its adjoint action. Theorem 4.1 there reconstructs
+
+\begin{equation*}
+z_g=U_{n(g)}x_{\bar g}\theta(V_{n(g)})^*.
+\tag{7.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}joint-\allowbreak{}quotient-\allowbreak{}comparisons-\allowbreak{}with-\allowbreak{}a-\allowbreak{}common-\allowbreak{}associator.\allowbreak{}md:\allowbreak{}348-\allowbreak{}381; outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}joint-\allowbreak{}quotient-\allowbreak{}comparisons-\allowbreak{}with-\allowbreak{}a-\allowbreak{}common-\allowbreak{}associator.\allowbreak{}md:\allowbreak{}383-\allowbreak{}392}
 \unitcredit{Toshihiko Masuda, \emph{Unified approach to classification of actions of discrete amenable groups on injective factors, arXiv:1006.1176v1, §§3–4, Lemma 5.2 and §6} (2010)}

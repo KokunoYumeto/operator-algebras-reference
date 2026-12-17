@@ -4689,6 +4689,11 @@ T_\xi^*(\zeta\otimes w)
 To justify the extension in (4.2), the tensor inner-product identity gives \(\langle T_\xi y,z\rangle=\langle y,Rz\rangle\) on finite tensors. The identity \(\|v\|=\sup_{\|y\|\leq1}\|\langle y,v\rangle\|\) proves \(\|Rz\|\leq\|T_\xi\|\|z\|\), including independence of representatives. Thus \(R\) extends and is the adjoint.
 
 Compatibility on \(E\) now gives
+\begin{equation*}
+\lambda_G({}_A\langle\xi,\zeta\rangle)
+=T_\xi T_\zeta^*.
+\tag{4.3}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{hilbert-\allowbreak{}c-\allowbreak{}star-\allowbreak{}modules-\allowbreak{}and-\allowbreak{}morita-\allowbreak{}equivalence/\allowbreak{}src/\allowbreak{}imprimitivity-\allowbreak{}bimodules-\allowbreak{}and-\allowbreak{}morita-\allowbreak{}equivalence.\allowbreak{}md:\allowbreak{}200-\allowbreak{}205}
 \unituses{\ref{oa:tensor-products-and-c-star-correspondences-interior-tensor-products-are-obtained-by-the-positive-balanced-form}, \ref{oa:tensor-products-and-c-star-correspondences-tensoring-by-a-compact-left-action-correspondence-carries-first}}
@@ -4814,6 +4819,7 @@ Lemma 1.2 applied to \(X^*\) shows that (2.1) is an ideal. Both constructions ar
 \tag{2.2}
 \end{equation*}
 The first inclusion in the last equality uses
+\(\langle x,yi\rangle_B=\langle x,y\rangle_Bi\). The reverse inclusion uses right fullness: the span of these products is dense in \(BI=I\). Interchanging \(A,B\) and using \(X^*\) proves \(\mathcal R(\mathcal S(J))=J\). This proves bijectivity and its order-preserving inverse. An intersection is characterized as the greatest lower bound, and a closed sum as the least upper bound; an order isomorphism preserves these characterizations.
 \end{proof}
 \begin{unitnotes}\unitsource{hilbert-\allowbreak{}c-\allowbreak{}star-\allowbreak{}modules-\allowbreak{}and-\allowbreak{}morita-\allowbreak{}equivalence/\allowbreak{}src/\allowbreak{}the-\allowbreak{}rieffel-\allowbreak{}correspondence-\allowbreak{}and-\allowbreak{}induced-\allowbreak{}representations.\allowbreak{}md:\allowbreak{}73-\allowbreak{}81}
 \unitcredit{Marc A. Rieffel, \emph{Induced representations of C*-algebras, Advances in Mathematics 13, 176–257} (1974)}
@@ -6575,9 +6581,13 @@ Take norms and then \(N\to\infty\). Thus \(\|p(U)\|\leq\|p\|_\infty\), for every
 
 Laurent polynomials are uniformly dense in \(C(\mathbb T)\). Indeed the kernels
 \(K_N(\theta)=N^{-1}|\sum_{k=0}^{N-1}e^{ik\theta}|^2\)
-are positive with normalized integral one. The geometric-series formula bounds their integral outside any fixed neighborhood of zero by a constant times \(N^{-1}\). Uniform continuity then makes convolution with \(K_N\) converge uniformly to a continuous circle function; each convolution is a Laurent polynomial. The polynomial norm bound therefore extends evaluation at \(U\) to a unital contractive *-homomorphism \(C(\mathbb T)\to\mathcal L(E)\). Multiplication and adjoints pass through uniform polynomial approximation. No earlier normal-calculus or spectral-representation assertion is needed for this construction. The map
+are positive with normalized integral one. The geometric-series formula bounds their integral outside any fixed neighborhood of zero by a constant times \(N^{-1}\). Uniform continuity then makes convolution with \(K_N\) converge uniformly to a continuous circle function; each convolution is a Laurent polynomial. The polynomial norm bound therefore extends evaluation at \(U\) to a unital contractive \emph{-homomorphism \(C(\mathbb T)\to\mathcal L(E)\). Multiplication and adjoints pass through uniform polynomial approximation. No earlier normal-calculus or spectral-representation assertion is needed for this construction. The map
+\[
+u(t)=(t-i)/(t+i)
+\]
+identifies \(\mathbb R\) with the circle minus \(1\). For \(f\in C_0(\mathbb R)\), its transported function extends by zero at \(1\); evaluate it at \(U\) to define \(f(D)\). This is a contractive }-homomorphism. It is nondegenerate because the function \(1-u(t)=2i/(t+i)\) has operator value \(1-U\), whose range is dense.
 \end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}11.\allowbreak{}md:\allowbreak{}35-\allowbreak{}51}\end{unitnotes}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}11.\allowbreak{}md:\allowbreak{}35-\allowbreak{}55}\end{unitnotes}
 \begin{standing}Hilbert C*-modules are right modules with adjointable module maps. A self-adjoint regular operator is closed, densely defined and self-adjoint with dense range of 1+D². Graded tensor products and commutators use Koszul signs.\end{standing}
 \begin{lemma}[{A nondegenerate vanishing-function calculus extends to bounded continuous functions on a Hilbert module}\unittag{0GR9}]\label{oa:kt-kk-11-a-nondegenerate-vanishing-function-calculus-extends-to-bounded-continuous-function}
 For completeness, its extension to \(C_b(\mathbb R)\) is also constructive. Let \(e_n\in C_c(\mathbb R)\) be positive cutoffs tending uniformly to one on compact sets, with \(0\leq e_n\leq1\). For bounded continuous \(h\), the uniformly bounded operators \((he_n)(D)\) converge on every vector \(f(D)\xi\), because \(he_nf\to hf\) uniformly. Such vectors have dense span, so the operators converge on every vector to a bounded operator \(h(D)\). The same argument for \(\overline h\) gives its adjoint. Products and adjoints pass to these uniformly bounded vector limits, proving the extended *-homomorphism. Its value does not depend on the chosen cutoffs, by the same dense-span argument.

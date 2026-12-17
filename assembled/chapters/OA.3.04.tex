@@ -6695,6 +6695,12 @@ If this failed, the support of the positive part of \(\Phi(a)-C\Phi(b)\) would g
 \end{lemma}
 \begin{proof}
 Let \(\mu\) be the infimum of all nonnegative real constants satisfying (LC1) on these residual corners. It is finite, at most \(C\), and its defining inequalities hold at the infimum because the positive cone is norm closed. It is positive: the full equivalent pair \(e_0,f_0\) gives \(\|\Phi(e_0)\|\le\mu\|\Phi(f_0)\|\), and both weights are nonzero. Since \(\mu/(1+\varepsilon)<\mu\), there are equivalent \(e\le e_0\), \(f\le f_0\) for which
+\((1+\varepsilon)\Phi(e)\not\le\mu\Phi(f)\). Cut by the support \(z\ne0\) of the positive part of \((1+\varepsilon)\Phi(e)-\mu\Phi(f)\), replacing \(e,f\) by \(ez,fz\). On this central corner
+\begin{equation*}
+(1+\varepsilon)\Phi(e)-\mu\Phi(f)>0
+\tag{LC2}
+\end{equation*}
+means a positive element with support \(z=c(e)=c(f)\). All the upper inequalities \(\Phi(a)\le\mu\Phi(b)\) for equivalent subprojections remain valid after this cut.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}projection-\allowbreak{}comparison-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}traces.\allowbreak{}md:\allowbreak{}3903-\allowbreak{}3916}
 \unitcredit{Jesse Peterson, \emph{Notes on operator algebras, April 27, §§5.1–5.4 and 6.4, pp. 84–106} (2020)}
@@ -9448,6 +9454,10 @@ Here are the trace consequences of the projection prerequisites. In a finite fac
 In a II\(_1\) factor, Proposition 13.3 halves every projection into two equivalent orthogonal projections. Repeating this in each corner gives a nested dyadic partition of the identity. For any \(t\in[0,1]\), let \(r_m\) be the sum of the first \(\lfloor2^mt\rfloor\) pieces at level \(m\), ordered so that each piece's children are consecutive. Then \(r_m\leq r_{m+1}\) and \(\tau(r_m)=2^{-m}\lfloor2^mt\rfloor\). The supremum \(r=\bigvee_mr_m\) has trace \(t\) by normality. Applying the same construction with the normalized trace in a nonzero corner gives every trace between zero and that corner's trace. In particular, any finite list of nonnegative trace values summing to one is realized by orthogonal projections summing to one: choose each projection in the unused corner, and use the final remainder for the last entry.
 
 Write \(d=n+s\), where \(n=\lfloor d\rfloor\) and \(0\leq s<1\). The preceding construction gives a projection \(p\in N\) with \(\tau(p)=s\). If \(s=0\), take \(p=0\). Let
+
+\[
+p_i=1\quad(1\leq i\leq n),\qquad p_{n+1}=p.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}bases-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}index.\allowbreak{}md:\allowbreak{}58-\allowbreak{}64}
 \unituses{\texttt{ext:\allowbreak{}Projection halving, Projections and types, Proposition 13.\allowbreak{}3}, \ref{oa:projection-and-basic-construction-in-a-factor-with-a-faithful-tracial-state-the-trace-orders-projections-and}}\end{unitnotes}

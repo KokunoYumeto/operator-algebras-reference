@@ -3105,8 +3105,15 @@ Let \(M\) be a nondegenerate \(*\)-subalgebra of \(B(H)\). Then \([M\xi]=[M''\xi
 \tag{4.2}
 \end{equation*}
 Since \((\xi_n)\) and \(\varepsilon\) were arbitrary, Lemma 1.2(a) shows that every \(\sigma\)-strong neighbourhood of \(a\) meets \(M\), so \(a\in\overline M^{\,\sigma s}\). Thus \(M''\subseteq\overline M^{\,\sigma s}\). On the other hand \(M''\) is weakly closed, being a commutant, and it contains \(M\), so \(\overline M^{\,w}\subseteq M''\). The comparisons of Lemma 1.2(b) now give
+\[
+\begin{gathered}
+M''\subseteq\overline M^{\,\sigma s}\subseteq\overline M^{\,\sigma w}\\
+\subseteq\overline M^{\,w}\subseteq M'',\\
+\overline M^{\,\sigma s}\subseteq\overline M^{\,s}\subseteq\overline M^{\,w}.
+\end{gathered}
+\]
 \end{proof}
-\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}273-\allowbreak{}278}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}the-\allowbreak{}double-\allowbreak{}commutant-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}273-\allowbreak{}285}
 \unituses{\ref{oa:coordinate-hilbert-sums-and-their-finite-support-completion}, \ref{oa:the-diagonal-amplification-and-its-exact-norm}, \ref{oa:amplification-preserves-nondegeneracy}, \ref{oa:amplification-commutes-with-taking-the-bicommutant}, \ref{oa:single-vector-approximation-from-the-bicommutant}, \ref{oa:combining-strong-type-neighborhood-tests}}\end{unitnotes}
 \begin{standing}H is an arbitrary complex Hilbert space, including zero, with inner product linear in the first variable. Every operator is bounded and everywhere defined. The amplification index set I is nonempty. A sum over I is the net of finite partial sums. For the density argument I=N and the test vector is an arbitrary square-summable sequence. M is an algebraic star subalgebra of B(H); it need not contain an identity or be norm closed. Nondegeneracy is imposed exactly in the stated nondegenerate components. General M uses its support e onto closure(MH). The one-vector and amplified density arguments impose no uniform norm bound on the approximating elements. Their conclusions do not assert density of a norm ball.\end{standing}
 \begin{lemma}[{All six closures equal the bicommutant in the nondegenerate case}\unittag{03LI}]\label{oa:all-six-closures-equal-the-bicommutant-in-the-nondegenerate-case}
@@ -4749,6 +4756,22 @@ F(x)^*\\
 =F(x^*).
 \end{gathered}
 \] For \(x\in S\), \(t\in[0,1]\), and \(1-4t/(1+t)^2=\big((1-t)/(1+t)\big)^2\), so
+\[
+\begin{gathered}
+G(F(x))\\
+=2x(1+t)^{-1}\Big(1+\tfrac{1-t}{1+t}\Big)^{-1}\\
+=2x(1+t)^{-1}\tfrac{1+t}2\\
+=x ,
+\end{gathered}
+\]
+where all functions are evaluated at \(t=x^*x\). For \(y\in S\) put \(\sigma=(1-y^*y)^{1/2}\) and \(\chi=(1+\sigma)^{-1}\), functions of \(y^*y\). Then \[
+\begin{gathered}
+G(y)^*G(y)\\
+=y^*y\chi^2\\
+=(1-\sigma^2)(1+\sigma)^{-2}\\
+=(1-\sigma)(1+\sigma)^{-1},
+\end{gathered}
+\] so \(1+G(y)^*G(y)=2(1+\sigma)^{-1}\), and \(F(G(y))=2y\chi\cdot\frac{1+\sigma}2=y\).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}1150-\allowbreak{}1152}
 \unituses{\ref{oa:kd-two-sided-continuous-calculus-intertwining}, \ref{oa:normal-continuous-functional-calculus}, \ref{oa:the-positive-cone-as-spectra-and-squares}}\end{unitnotes}
@@ -7056,6 +7079,11 @@ induces the sigma-strong topology on each norm ball of \(Mp\). On a norm ball of
 \end{lemma}
 \begin{proof}
 For \(x= xp\), \(x^*x\in pMp\); faithfulness there shows that \(d_\omega\) separates points. Only one direction of the topology assertion needs proof. Suppose \(x_\alpha,x\in Mp\), all of norm at most \(R\), and \(d_\omega(x_\alpha,x)\to0\). Put
+
+\[
+t_\alpha=(x_\alpha-x)^*(x_\alpha-x),\qquad
+0\leq t_\alpha\leq4R^2p.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}weight-\allowbreak{}characterizations.\allowbreak{}md:\allowbreak{}115-\allowbreak{}123}
 \unituses{\ref{oa:positive-functional-quadratic-expressions-are-seminorms}, \ref{oa:bounded-positive-functional-support-from-null-projection-joins}}
@@ -7327,8 +7355,16 @@ Let \(S\) be the unilateral shift on \(\ell^2\). Show that \(S\) is a strong lim
 Let \(E\) be the closure of the range of \(h\); then \(\ker h=E^\perp\), and \(R\subseteq E\). Write \(T\) for the restriction of \(h\) to \(E\). Since \(h-h^2\) vanishes on \(\ker h\), \(R\) is also the closure of the range of \(T-T^2\).
 
 (2)\(\Rightarrow\)(1). Let \(V_0:R\to\ker h\) be a linear isometry, and let \(V:E\to\ker h\) be \(V_0\) on \(R\) and \(0\) on \(E\ominus R\). Then \(V^*V=P_R\), the projection of \(E\) onto \(R\), which commutes with \(T\), and \((T-T^2)^{1/2}P_R=(T-T^2)^{1/2}\). With respect to \(H=E\oplus\ker h\) define
+\[
+\begin{gathered}
+f\\
+=\begin{pmatrix}T&(T-T^2)^{1/2}V^*\\V(T-T^2)^{1/2}&V(1-T)V^*\end{pmatrix},\\
+e\\
+=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\end{gathered}
+\]
 \end{proof}
-\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}529-\allowbreak{}531}
+\begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}kaplansky-\allowbreak{}s-\allowbreak{}density-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}its-\allowbreak{}consequences.\allowbreak{}md:\allowbreak{}529-\allowbreak{}539}
 \unituses{\ref{oa:normal-continuous-functional-calculus}, \ref{oa:the-positive-cone-as-spectra-and-squares}, \ref{oa:positive-operator-quadratic-estimate}, \ref{oa:bounded-range-kernel-identity}, \ref{oa:hilbert-orthogonal-projection}}\end{unitnotes}
 \begin{standing}H is a complex Hilbert space, including the zero space. The inner product is linear in its first variable. h in B(H) satisfies 0<=h<=I. Set d=h-h², E=closure ran(h), H0=ker(h), R=closure ran(d), and T=h restricted to E. All projections are orthogonal projections. J:R->H0 is a specified linear isometry.\end{standing}
 \begin{lemma}[{An isometry from the defect support extends to the required supported partial isometry}\unittag{03RS}]\label{oa:kd-defect-isometry-support-extension}

@@ -6332,6 +6332,12 @@ D(S)=\left\{(x,y)\in H:
 \end{example}
 \begin{proof}
 Finite-coordinate truncations show density and form a graph core; coordinate limits show closedness. The formula verifies (CI3) directly. Its polar data are
+\begin{equation*}
+J(x,y)=(\overline y,\overline x),\qquad
+\Delta(x,y)=((a_i^{-2}x_i)_i,(a_i^2y_i)_i),
+\tag{CI18}
+\end{equation*}
+with the squared spectral-integrability domain for \(\Delta\). For \(I=\mathbb N\) and \(a_i=i\), the vector \(x_i=1/i,y=0\) lies in \(D(S)\setminus D(F)\); the swapped vector lies in \(D(F)\setminus D(S)\). This checks that neither full domain may be replaced by their intersection. Arbitrary \(I\), including the empty set, is allowed.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CI.\allowbreak{}md:\allowbreak{}153-\allowbreak{}161}
 \unituses{\ref{oa:arbitrary-index-diagonal-self-adjoint}, \ref{oa:graph-sequences-do-not-require-separable-hilbert-space}}\end{unitnotes}
@@ -9525,6 +9531,10 @@ q(u,v)=\langle Tu,v\rangle,\qquad
 \end{lemma}
 \begin{proof}
 Positivity and polarization give a Hermitian positive form and its Cauchy--Schwarz inequality. Complete this inner-product space to \(V\). The inclusion into \(H\) extends to a contraction \(j:V\to H\). We claim \(j\) is injective. If \(v\in\ker j\), choose \(u_n\in D(T)\) converging to \(v\) in \(V\). Then \(u_n\to0\) in \(H\). For \(w\in D(T)\), symmetry gives
+
+\[
+ \langle u_n,w\rangle_V=\langle u_n,(I+T)w\rangle_H\longrightarrow0.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}52-\allowbreak{}60}
 \unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}closed-\allowbreak{}positive-\allowbreak{}forms\#\allowbreak{}16}}\end{unitnotes}
@@ -9778,6 +9788,13 @@ For \(\xi\in K\) and \(\zeta\in E\), the number \(\langle\xi,\zeta\rangle\) is r
 \ell_\xi(\zeta)=\langle\xi,\zeta\rangle
 \]
 is a bounded real-linear functional on \(E\), of norm at most \(\|\xi\|\). Applying the theorem yields a unique \(\eta\in E\) with
+\begin{equation*}
+\langle\xi,\zeta\rangle
+=\operatorname{Re}\bigl(\lambda\langle\eta,\zeta\rangle\bigr)
+\quad(\zeta\in E),\qquad
+\|\eta\|\leq\frac{\|\xi\|}{\operatorname{Re}\lambda}.
+\tag{RC.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}real-\allowbreak{}coercive-\allowbreak{}equations.\allowbreak{}md:\allowbreak{}97-\allowbreak{}105}
 \unituses{\ref{oa:real-complex-inner-product-inequalities-rc}}
@@ -11261,6 +11278,10 @@ For \(U(n)\), choose \(B(X,Y)=-\operatorname{tr}(XY)\) on skew-Hermitian matrice
 \end{theorem}
 \begin{proof}
 Ordering both eigenvalue lists the same way gives the minimum. Indeed a crossed pair costs an additional \(2(a_i-a_j)(b_i-b_j)\geq0\); successive removal of inversions proves the claim. Taking \(u=I\) then gives the Hoffman--Wielandt bound
+\[
+\sum_i(a_i-b_i)^2\leq\|A-B_0\|_{\mathrm{HS}}^2
+\]
+for the ordered lists. Repeated eigenvalues cause no exception. The Weyl quotient records both the conjugacy class and the optimal distance between classes.
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}07.\allowbreak{}md:\allowbreak{}183-\allowbreak{}187}
 \unituses{\ref{oa:rt7-adjoint-quotient-isometry}, \ref{oa:rt7-unitary-roots-and-permutation-weyl-group}, \ref{oa:compact-self-adjoint-spectral-expansion}, \ref{oa:finite-dimensional-hilbert-compactness}, \ref{oa:rectangular-hilbert-schmidt-conjugate-tensor}}\end{unitnotes}
@@ -11410,6 +11431,10 @@ JK=E,\qquad J(iK)=K^{\perp_{\mathbb R}}.
 For example the first identity follows from \(JPJ=I-Q\) by equality of ranges, not just an inclusion.
 
 The subspace \(E\) is again standard. Indeed \(iE=K^{\perp_{\mathbb R}}\), so \(E\cap iE=(K+iK)^{\perp_{\mathbb R}}=\{0\}\), while the real orthogonal complement of \(E+iE\) is \(iK\cap K=\{0\}\). A proper closed real subspace would have a nonzero orthogonal residual by the projection theorem, proving density. Its projections are \(P_E=I-Q\) and \(Q_E=I-P\). Consequently its associated operators are
+\begin{equation*}
+R_E=2I-R,\qquad B_E=B,\qquad T_E=T,\qquad J_E=J.
+\tag{RS2.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}82-\allowbreak{}93}
 \unituses{\ref{oa:bounded-real-subspace-provider-15}, \ref{oa:real-closed-subspace-projection-rc}}\end{unitnotes}
@@ -11488,6 +11513,11 @@ f_t(r)=\exp\left(it\log\frac{2-r}{r}\right).
 \end{lemma}
 \begin{proof}
 Multiplicativity, conjugation and \(|f_t|=1\) give \(U_{s+t}=U_sU_t\), \(U_0=I\), and \(U_t^*=U_{-t}\). Thus every \(U_t\) is unitary. To prove strong continuity, first observe that
+\begin{equation*}
+\sup_{0<r<2}|f_t(r)-f_s(r)|r(2-r)\longrightarrow0
+\quad\text{as }t\to s.
+\tag{RS3.6}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}real-\allowbreak{}subspaces.\allowbreak{}md:\allowbreak{}137-\allowbreak{}143}
 \unituses{\ref{oa:bounded-real-subspace-provider-20}}\end{unitnotes}
@@ -19921,6 +19951,9 @@ Finally \(F(({-\infty},\lambda])\) is finite rank, because
 If the range is zero the same estimate is immediate. This constructs
 all spectral multipliers and powers needed for the bounded-domain
 projector arguments without importing the general unbounded spectral
+theorem. For the arbitrary lower-bounded extension in Section 10,
+Sections 1--4 of Spectral measures with the original operator domain retained construct the full spectral measure on the unchanged
+Hilbert space and prove its exact multiplier and power domains.
 \end{proof}
 \begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}dirichlet-\allowbreak{}spectral-\allowbreak{}projectors.\allowbreak{}md:\allowbreak{}893-\allowbreak{}901; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}dirichlet-\allowbreak{}spectral-\allowbreak{}projectors.\allowbreak{}md:\allowbreak{}910-\allowbreak{}922; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}dirichlet-\allowbreak{}spectral-\allowbreak{}projectors.\allowbreak{}md:\allowbreak{}939-\allowbreak{}945; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}dirichlet-\allowbreak{}spectral-\allowbreak{}projectors.\allowbreak{}md:\allowbreak{}959-\allowbreak{}968; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}dirichlet-\allowbreak{}spectral-\allowbreak{}projectors.\allowbreak{}md:\allowbreak{}995-\allowbreak{}1003}
 \unituses{\texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}dirichlet-\allowbreak{}spectral-\allowbreak{}projectors\#\allowbreak{}N8}, \ref{oa:cp-dirichlet-compact-resolvent}}\end{unitnotes}
@@ -23642,6 +23675,7 @@ Let \(a\) range over a bounded subset of \(S^0\) and vanish for \(|\xi|<\varepsi
 \end{example}
 \begin{proof}
 \textbf{Solution.} For each \(\alpha,\beta\), the required weighted norm is
+\(\sup\varepsilon^{-1}\langle\xi\rangle^{-1+|\alpha|}\|\partial_\xi^\alpha\partial_x^\beta a\|\). It is zero inside the open ball and bounded by the original order-zero seminorm outside it, because \(\varepsilon^{-1}\langle\xi\rangle^{-1}\leq1\). At the boundary the same estimate holds by smoothness. In contrast, the order-zero seminorms of \(a\) need not tend to zero: a cutoff that equals one sufficiently far out has supremum one for every \(\varepsilon\). Ordinary boundedness would give only a fixed lower bound by the operator norm. Positivity and the order-one estimate for \(a/\varepsilon\) are what supply (P51).
 \end{proof}
 \begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}positive-\allowbreak{}quantization.\allowbreak{}md:\allowbreak{}816-\allowbreak{}816}
 \unituses{\texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}positive-\allowbreak{}quantization\#\allowbreak{}12}, \ref{oa:cp-positive-quantization-high-frequency}}\end{unitnotes}
@@ -25010,8 +25044,9 @@ The proof also applies to any continuous conjugate-linear forcing functional on 
 \end{lemma}
 \begin{proof}
 Choose \(\chi\in C_c^\infty(X)\) equal to one near \(\overline Y\), put \(v=\chi u\), and extend tangentially by zero beyond the patch. The product rule gives
+\(Pv=\chi f+[P,\chi]u=:g\in L^2\), with \(\|g\|_2\leq C(\|f\|_2+\|u\|_{H^1})\). All terms of the commutator have order at most one. The coefficient of \(D_t^2\) is nonzero near zero. Dividing by it preserves Lipschitz principal coefficients and bounded lower-order coefficients; it also preserves the weak equation because the Lipschitz product rule is associative, as follows by approximating the \(H^1\) input by smooth functions. Hence assume that coefficient is one.
 \end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}second-\allowbreak{}order-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}209-\allowbreak{}209}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}second-\allowbreak{}order-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}209-\allowbreak{}210}
 \unituses{\texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}local-\allowbreak{}elliptic-\allowbreak{}coefficients\#\allowbreak{}7}, \texttt{MA:\allowbreak{}elliptic-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}boundary-\allowbreak{}problems/\allowbreak{}second-\allowbreak{}order-\allowbreak{}boundary\#\allowbreak{}N2}}\end{unitnotes}
 \begin{standing}D=−i∂, the Fourier inverse in dimension n has factor (2π)⁻ⁿ, and inner products are linear in their first argument. A bounded open Ω has Dirichlet energy domain VΩ, the H¹(ℝⁿ) closure of interior tests. Traces γ on a flat patch are taken from t>0. The local scalar second-order operator is in nondivergence form. On a flat local patch its frozen real principal quadratic is elliptic, the principal coefficients continuous and lower coefficients bounded. For energy regularity the real symmetric matrix is uniformly positive. Additional Lipschitz or smooth hypotheses are specified by the result.\end{standing}
 \begin{example}[{The graph z|z| is a C¹,¹ boundary patch with an explicitly transformed elliptic Laplacian}\unittag{05OL}]\label{oa:ktcp-0957-the-graph-z-z-is-a-c1-1-boundary-patch-with-an-explicitly-transfo-n21}
@@ -30072,6 +30107,7 @@ C^{-1}T^{-B}e\le g_\nu\le CT^Be,\qquad
 \end{equation*}
 
 A Euclidean ball centered at this \(Y\) with radius
+\(\kappa T^{-B/2}\) lies in \(U'_\nu\), for a fixed small \(\kappa>0\), because its \(g_\nu\)-radius is less than the gap \(c-b\). These small balls inherit the bounded multiplicity of \(U'_\nu\), while all lie in one Euclidean ball of radius \(C T^{B/2}\). Integrating their characteristic functions bounds the number of indices by \(CT^{2nB}\). The argument applies first to every finite subcollection, so it bounds the whole index set. This proves (A16), for example with \(P=4nB\). Its center bound follows by taking \(T=1+R_\nu^2\). Finally split the indices into dyadic bands of \(1+R_\nu\); their contributions in (A17) form a geometric series when \(L>P\). No uncertainty assumption or bound on a vertical part of the metric was used.
 \end{proof}
 \begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}weyl-\allowbreak{}covariance-\allowbreak{}action.\allowbreak{}md:\allowbreak{}196-\allowbreak{}204}
 \unituses{\ref{oa:polynomial-growth-of-the-forms-weights-and-symbol-derivatives}, \ref{oa:locally-finite-ellipsoid-cover-with-bounded-multiplicity}}\end{unitnotes}
@@ -31433,6 +31469,7 @@ then gives S=0. We use this closure, and its ordered iterates, throughout.
 If T\_n and all its derivative words converge in norm, closedness applied
 successively shows that the limit lies in the domains of those derivative
 words and has exactly their limits. This supplies the operator-domain
+statement needed for the infinite sums below.
 \end{proof}
 \begin{unitnotes}\unitsource{NCG-\allowbreak{}FOLIATIONS/\allowbreak{}src/\allowbreak{}k-\allowbreak{}theory-\allowbreak{}of-\allowbreak{}the-\allowbreak{}leaf-\allowbreak{}space.\allowbreak{}md:\allowbreak{}28135-\allowbreak{}28142; NCG-\allowbreak{}FOLIATIONS/\allowbreak{}src/\allowbreak{}k-\allowbreak{}theory-\allowbreak{}of-\allowbreak{}the-\allowbreak{}leaf-\allowbreak{}space.\allowbreak{}md:\allowbreak{}28148-\allowbreak{}28155}
 \unituses{\ref{oa:leaf-space-concrete-arrow-differentiation-gives-a-dense-closable-metric-connection-on-the-enlarged-spectrum}}\end{unitnotes}

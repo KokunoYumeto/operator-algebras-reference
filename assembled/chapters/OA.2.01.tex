@@ -29,6 +29,11 @@ d=(1-\rho^{-2}a^**a)^{1/2}
 \end{lemma}
 \begin{proof}
 The series has an elementary algebraic verification. Put \(c_n=(-1)^n{1/2\choose n}\). Then \(c_0=1\) and \((n+1)c_{n+1}=(n-\tfrac12)c_n\), so \(|c_n|\le1\). For \(x=\rho^{-2}a^**a\), the bound \(\|x\|<1\) makes \(\sum c_nx^n\) absolutely convergent in the Banach unitization. Define \(b_n=\sum_{j=0}^n c_jc_{n-j}\). The coefficient recurrence and the symmetry under \(j\mapsto n-j\) give \((n+1)b_{n+1}=2\sum_{j=0}^n(j-\tfrac12)c_jc_{n-j}=(n-1)b_n\). Hence \(b_0=1\), \(b_1=-1\), and \(b_n=0\) for \(n\ge2\). The product series may be grouped by total degree: its absolute norm sum is bounded by \((\sum_n|c_n|\|x\|^n)^2\), and the omitted tails tend to zero. Consequently \(d^2=1-x\). Since the coefficients are real, \(x=x^*\), and the involution is norm-continuous, \(d=d^*\). This proves the asserted square-root identity without a prior representation or a C*-algebra functional calculus. For \(b\in A\), \(d*b\) is in \(A\), so positivity gives
+\begin{equation*}
+0\le F((d*b)^**(d*b))
+ =F(b^**b)-\rho^{-2}F((a*b)^**(a*b)).
+\tag{PF.83}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}1016-\allowbreak{}1024}
 \unituses{\ref{oa:unitization-algebra-sum-norm-and-product-description}, \ref{oa:group-l1-banach-star-algebra}}\end{unitnotes}
@@ -1396,6 +1401,12 @@ If the first inequality in (1) holds, every \(\lambda\in\operatorname{Sp}(\alpha
 \end{equation*}
 
 is a well-defined bounded operator on \(A\). Formula (3) already proves \(\exp\delta=\alpha\). The rest of the lesson proves the stronger conclusion
+
+\begin{equation*}
+\delta(xy)=\delta(x)y+x\delta(y),
+\qquad \delta(x^*)=\delta(x)^*.
+\tag{7}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}25-\allowbreak{}35; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L135.\allowbreak{}md:\allowbreak{}37-\allowbreak{}50}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}CF\#\allowbreak{}2}, \ref{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}}\end{unitnotes}
@@ -2334,6 +2345,10 @@ The last identity follows from \(c_n-c_{n-1}=-c_n/(2n-1)\). Products of these ab
 \tag{1.8}
 \end{equation*}
 In particular \(S\) is positive and invertible: for every \(\xi\), its quadratic form is at least \((1-\|I_K-S\|)\|\xi\|^2\), and \(R\) is its inverse. Thus these are precisely a positive square root and its inverse, constructed without a further spectral approximation theorem. Define
+\begin{equation*}
+W=TR.
+\tag{1.9}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}orthogonalizing-\allowbreak{}nearly-\allowbreak{}disjoint-\allowbreak{}projections.\allowbreak{}md:\allowbreak{}69-\allowbreak{}96}
 \unituses{\ref{oa:orthogonalizing-nearly-disjoint-projections-absolute-operator-series-cauchy-products}}\end{unitnotes}

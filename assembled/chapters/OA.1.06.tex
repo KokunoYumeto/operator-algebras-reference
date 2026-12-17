@@ -2404,6 +2404,7 @@ U_n\lambda(g)^{\otimes n}U_n^*
 \end{equation*}
 
 For \(n=1\), the second tensor factor is \(\mathbb C\). Iterating the Radon-product tensor bridge above identifies \(H^{\otimes n}\) with \(L^2(G^n)\); its proof applies to each finite product, which is again locally compact. The coordinate map is a homeomorphism. Thus it sends the tensor products of \(C_c\) vectors to compactly supported continuous vectors on \(G^n\). Approximate each transformed vector by finite elementary tensors in
+\(C_c(G)\odot C_c(G^{n-1})\), choosing cutoffs equal to one on its support projections. The Radon-product density argument gives \(L^2\) convergence while all first tensor factors remain supported in fixed compact sets \(K\) and \(L\) for the two vectors.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}493-\allowbreak{}509}
 \unituses{\ref{oa:haar-products-and-continuous-shears}, \ref{oa:radon-l2-tensor-product-unitary}, \ref{oa:radon-homeomorphic-pushforward}, \ref{oa:positive-cc-functional-radon-representation}, \ref{oa:hilbert-tensor-product-construction}, \ref{oa:the-two-concrete-regular-actions-are-continuous-commuting-unitary-representations}}\end{unitnotes}
@@ -6309,6 +6310,12 @@ The map \(|\cdot|:J_K\to\mathbb R_{>0}\) is a continuous surjective homomorphism
 \end{lemma}
 \begin{proof}
 On (4), the norm is the finite product \(\prod_{v\in S}|x_v|_v\), hence is continuous. Each local absolute value is multiplicative. Choose an archimedean place \(w\). Define a homomorphism \(s:\mathbb R_{>0}\to J_K\) by setting all components except \(w\) equal to \(1\), and setting
+
+\begin{equation*}
+s(t)_w=\begin{cases}t,&w\text{ real},\\ \sqrt t,&w\text{ complex}.
+                  \end{cases}
+\tag{9}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}100-\allowbreak{}100}
 \unituses{\texttt{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03\#\allowbreak{}7}, \ref{oa:idele-restricted-stage-definition}, \texttt{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03\#\allowbreak{}17}}\end{unitnotes}
@@ -6473,6 +6480,11 @@ J_{K,\infty}=K_\infty^\times\times U_f,
 \end{equation*}
 
 Surjectivity follows by placing uniformizer powers at the finitely many primes in an ideal factorization. Continuity follows because the kernel is open, or directly because valuation vectors are locally constant in idèle charts. Multiplying a chosen lift by \(s(|x|^{-1})\) changes no finite valuation and makes its norm one. Hence (17) is still surjective on \(J_K^1\). It takes a principal idèle \(a\) to \((a)\), and induces a continuous surjection
+
+\begin{equation*}
+C_K^1\longrightarrow\operatorname{Cl}_K.
+\tag{19}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}196-\allowbreak{}212}
 \unituses{\ref{oa:local-unit-compact-open-subgroups}, \ref{oa:idele-restricted-stage-definition}, \texttt{ext:\allowbreak{}A.\allowbreak{} V.\allowbreak{} Sutherland, Properties of Dedekind domains, MIT18.\allowbreak{}785 Lecture3 (15 September2021), Theorem3.\allowbreak{}11 and Corollary3.\allowbreak{}13, pp.\allowbreak{}3-\allowbreak{}5; exact ideal-\allowbreak{}valuation inverse maps and membership formula; preceding localization and number-\allowbreak{}field-\allowbreak{}Dedekind inputs remain recursive gates}, \ref{oa:valuation-minimum-principal-ideal-proof}}\end{unitnotes}
@@ -6540,6 +6552,11 @@ The valuation map fits into
 \end{construction}
 \begin{proof}
 Its image has finite index. Indeed, if \(h=\#\operatorname{Cl}_K\), then \(\mathfrak p_v^h=(a_v)\) for each \(v\in S_f\), and \(a_v\in E_{K,S}\) maps to \(h\) times the corresponding coordinate vector. Thus the image contains \(h\mathbb Z^{S_f}\); the lattice argument above shows it is free of rank \(\#S_f\). Lifting a basis splits (23) over its image and gives
+
+\begin{equation*}
+E_{K,S}\simeq\mu_K\times\mathbb Z^{r_1+r_2-1+\#S_f}.
+\tag{24}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}255-\allowbreak{}267}
 \unituses{\ref{oa:idele-units-diagonal-intersection}, \texttt{ext:\allowbreak{}A.\allowbreak{} V.\allowbreak{} Sutherland, Properties of Dedekind domains, MIT18.\allowbreak{}785 Lecture3 (15 September2021), Theorem3.\allowbreak{}11 and Corollary3.\allowbreak{}13, pp.\allowbreak{}3-\allowbreak{}5; exact ideal-\allowbreak{}valuation inverse maps and membership formula; preceding localization and number-\allowbreak{}field-\allowbreak{}Dedekind inputs remain recursive gates}}\end{unitnotes}
@@ -6726,6 +6743,12 @@ C_K/\operatorname{image}\bigl(\mathbb C^\times\times U_f\bigr)
 \end{lemma}
 \begin{proof}
 Indeed, \(\mathbb Z[i]\) is Euclidean for \(N(a+bi)=a^2+b^2\). Given a complex quotient, round each real coordinate to the nearest integer. The error has squared modulus at most \(1/2<1\), so division by a nonzero Gaussian integer has a remainder of smaller norm. A nonzero ideal contains an element of least positive norm; division by that element shows it generates the ideal. All fractional ideals are principal. Formula (17) then proves (31). In this case every norm-one class has a representative with all finite components units; its complex component must have ordinary modulus one. Hence
+
+\begin{equation*}
+C_{\mathbb Q(i)}^1\simeq (S^1\times U_f)/\mu_4,
+ \qquad \mu_4=\{1,-1,i,-i\},
+\tag{32}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}03.\allowbreak{}md:\allowbreak{}372-\allowbreak{}380}
 \unituses{\ref{oa:idele-class-quotients-locally-compact}, \ref{oa:idele-fractional-ideal-map}, \ref{oa:gaussian-ideals-principal}}\end{unitnotes}
@@ -8120,6 +8143,10 @@ Monotone convergence in the tools lesson, Theorem 2.1, gives \(\int_b^\infty y^{
 \end{lemma}
 \begin{proof}
 Every \(g\in G\) has a unique expression \(s(z)k\): set \(z=gi\), and then \(s(z)^{-1}g\) fixes \(i\), so belongs to \(K\). These operations are continuous, giving a homeomorphism \(\mathbb H\times K\to G\). Fix the Haar normalization
+\begin{equation*}
+dg=\frac{dx\,dy}{y^2}\,\frac{d\theta}{2\pi}.
+\tag{3.1}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}covolume-\allowbreak{}and-\allowbreak{}arithmetic-\allowbreak{}quotients.\allowbreak{}md:\allowbreak{}144-\allowbreak{}147}
 \unituses{\ref{oa:sl2r-so2-upper-half-plane-quotient-homeomorphism}, \ref{oa:positive-real-square-root-supremum-derivative}}\end{unitnotes}
@@ -8312,6 +8339,12 @@ is a uniform lattice. For Lebesgue Haar measure and counting measure on \(\Gamma
 \end{lemma}
 \begin{proof}
 The group law and inverse formula preserve integer coordinates, so \(\Gamma\) is a subgroup. It is closed and discrete in \(\mathbb R^3\). Let \(D=[0,1)^3\). For \(g=(x,y,z)\), define
+\[
+\begin{aligned}
+m&=\lfloor x\rfloor,& n&=\lfloor y\rfloor,\\
+u&=x-m,& v&=y-n.
+\end{aligned}
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}covolume-\allowbreak{}and-\allowbreak{}arithmetic-\allowbreak{}quotients.\allowbreak{}md:\allowbreak{}256-\allowbreak{}260}
 \unituses{\ref{oa:haar-heisenberg-volume-and-coordinates}}\end{unitnotes}
@@ -8335,8 +8368,11 @@ Then \(d=(u,v,w)\in D\), \(\gamma=(m,n,k)\in\Gamma\), and
 d\gamma=(u+m,v+n,w+k+un)=(x,y,z).
 \]
 The half-open conditions first force \(m,n\), then \(k\), so the factorization is unique. Thus \(D\) is a Borel right-coset transversal. Its closure is compact and its quotient image covers \(N/\Gamma\); this proves cocompactness. The group is sigma-compact and unimodular by the Haar example, so Theorem 1.2 gives
+\[
+\nu(N/\Gamma)=\mu(D)=\int_0^1\int_0^1\int_0^1 dz\,dy\,dx=1.
+\]
 \end{proof}
-\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}covolume-\allowbreak{}and-\allowbreak{}arithmetic-\allowbreak{}quotients.\allowbreak{}md:\allowbreak{}260-\allowbreak{}274}
+\begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}covolume-\allowbreak{}and-\allowbreak{}arithmetic-\allowbreak{}quotients.\allowbreak{}md:\allowbreak{}260-\allowbreak{}277}
 \unituses{\ref{oa:integer-heisenberg-subgroup}}\end{unitnotes}
 \begin{standing}N=R³ with product(x,y,z)(xprime,yprime,zprime)=(x+xprime,y+yprime,z+zprime+x*yprime), Lebesgue Haar measure, and Gamma=Z³ with counting measure.\end{standing}
 \begin{lemma}[{The closed cube maps onto the Heisenberg lattice quotient}\unittag{01VJ}]\label{oa:heisenberg-compact-quotient-cover}
@@ -11518,6 +11554,10 @@ Choose nonzero positive autocorrelations \(h_j\in C_c(G_j)\) as in Lemma 1.1. Th
 \end{lemma}
 \begin{proof}
 \(h(x_1,x_2)=h_1(x_1)h_2(x_2)\) has positive type: pulling back a positive-type function along a homomorphism preserves each defining nonnegative quadratic form, and products preserve positive type. Thus \(h\in B^1(G_1\times G_2)\). Compact-localized integration gives
+\[
+ \widehat h(\gamma_1,\gamma_2)
+ =\widehat h_1(\gamma_1)\widehat h_2(\gamma_2).
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{HA-\allowbreak{}LCA/\allowbreak{}src/\allowbreak{}the-\allowbreak{}fourier-\allowbreak{}inversion-\allowbreak{}theorem-\allowbreak{}and-\allowbreak{}the-\allowbreak{}dual-\allowbreak{}haar-\allowbreak{}measure.\allowbreak{}md:\allowbreak{}197-\allowbreak{}198}\end{unitnotes}
 \begin{standing}G is an arbitrary locally compact Hausdorff group. Haar integration uses the complete locally determined left Haar domain; no countability, separability, commutativity or unimodularity is assumed. Inner products are linear in the first variable. The modular convention is mu(Ea)=Delta(a)mu(E), and f-\allowbreak{}star(x)=Delta(x)\textasciicircum{}(-\allowbreak{}1)conjugate(f(x\textasciicircum{}(-\allowbreak{}1))).\allowbreak{} Matrix positivity means nonnegative finite quadratic forms with entries phi(x\_j\textasciicircum{}(-1)x\_i). Integral positivity is defined for bounded L-infinity classes by their L1 convolution-square pairings. Point values of a class are taken only after choosing its canonical continuous representative.\end{standing}
@@ -13625,8 +13665,13 @@ Every set on the left is open conull by Lemma 3.1, and the intersection is finit
 The action on the von Neumann algebra is continuous by the compact-model lesson, Theorem 2.2 and Proposition 2.4. For an \(H\)-fixed class \(f\), the closedness of its stabilizer under this continuous action makes it fixed by \(J=\overline H\). The separable locally compact group \(G\) is sigma-compact: choose a relatively compact open identity neighborhood \(V\) and a countable dense set \(D\); the sets \(dV\), \(d\in D\), cover \(G\). Their compact closures give a countable compact cover. Since \(J\) is closed, intersecting this cover with \(J\) makes \(J\) sigma-compact as well. Its Haar measure is therefore sigma-finite.
 
 Replace the base measure by an equivalent probability, choose a bounded Borel representative of \(f\), and choose a Haar probability density \(k\) on \(J\) positive almost everywhere. Such a density is obtained by summing positive constants times indicators of a countable finite-Haar compact cover, with summable integrals, and normalizing. Put
+\begin{equation*}
+b(x)=\int_J k(t)f(tx)\,dt,\qquad
+q(x)=\int_J k(t)|f(tx)-b(x)|^2\,dt.
+\tag{4.2}
+\end{equation*}
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}196-\allowbreak{}198}\end{unitnotes}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}compact-\allowbreak{}fixed-\allowbreak{}sets-\allowbreak{}and-\allowbreak{}free-\allowbreak{}polish-\allowbreak{}models.\allowbreak{}md:\allowbreak{}196-\allowbreak{}203}\end{unitnotes}
 
 \section{Regular absorption carrier ideal}
 \begin{standing}G is a locally compact Hausdorff group with fixed left Haar measure, H=L2(G), and N=lambda(G) double-prime. Inner products are first-\allowbreak{}variable-\allowbreak{}linear.\allowbreak{} D=C*(G) is the full completion specified by H62, and W=D** carries the actual UB20–22 product and specified predual D*. A(G) retains its source pair definition and the proved PF146 inverse identification with N\_*. B(G) retains its full-group functional/\allowbreak{}coefficient identification PF94–96. Every comparison below gives the actual map on these original objects. The absorption argument uses the local Lusin Hilbert-valued L2 completion through its exact compact-function core map. No Hilbert separability, group countability, sigma finiteness or unimodularity is imposed.\end{standing}
@@ -14055,6 +14100,7 @@ u_\chi(g)=u_\phi(g)u_\psi(g).
 The predual is complete. Its projective vector-series quotient description in The concrete predual and its intrinsic norm shows
 \(\|\phi\otimes\psi\|\le\|\phi\|\|\psi\|\):
 tensor near-minimal series representatives and take the infimum of their product costs. Since \(\Gamma\) is contractive, (PF.25) now yields
+\(\|uv\|_A\le\|u\|_A\|v\|_A\).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}296-\allowbreak{}301}
 \unituses{\ref{oa:the-diagonal-regular-map-is-a-normal-injective-unital-star-homomorphism}, \ref{oa:normal-tensor-functionals-have-a-representation-independent-product-norm-bound}, \ref{oa:the-source-defined-scalar-coefficient-set-equals-the-regular-predual-image}, \ref{oa:the-pair-defined-coefficient-space-has-its-complete-exact-predual-norm}}\end{unitnotes}
@@ -15738,6 +15784,10 @@ Compute the multiplicative measure and the additive measure of \(\widehat{\mathb
 \end{lemma}
 \begin{proof}
 \textbf{Solution.} Its multiplicative measure is one, by Proposition 1.2. Additively, \(\mathbb Z_p^\times=\mathbb Z_p\setminus p\mathbb Z_p\) has measure \(1-1/p\). Let
+\[
+C_N=\prod_{p\leq N}\mathbb Z_p^\times
+\times\prod_{p>N}\mathbb Z_p.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{harmonic-\allowbreak{}analysis-\allowbreak{}on-\allowbreak{}locally-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}dependencies/\allowbreak{}NT-\allowbreak{}ADL/\allowbreak{}src/\allowbreak{}NT-\allowbreak{}ADL-\allowbreak{}01.\allowbreak{}md:\allowbreak{}349-\allowbreak{}351}
 \unituses{\ref{oa:finite-idele-normalized-unit-coset-measures}}\end{unitnotes}
@@ -17624,6 +17674,13 @@ For a smooth compact test \(f\) supported where \(|p|\ge a>D\), put \(g_n(p)=f(p
 \end{lemma}
 \begin{proof}
 follows by Cauchy-Schwarz with weight \((1+t^2)^{-1}\), then Plancherel for \(k_g\) and \(t k_g\). Its Fourier-normalization constant \(C\) is independent of \(g\). On the fixed support of \(f\), differentiation gives
+
+\[
+\begin{gathered}
+g_n^\prime=\frac{f^\prime}{(ip)^n}-\frac{ni f}{(ip)^{n+1}}, \\
+\|k_{g_n}\|_1\le C_f(n+1)a^{-n}.
+\end{gathered}
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bounded-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}spectral-\allowbreak{}tails.\allowbreak{}md:\allowbreak{}305-\allowbreak{}311}
 \unituses{\ref{oa:scalar-and-banach-integration-operator-projection-joins-and-fixed-point-calculus-needed-for-the-spectral-tail}, \ref{oa:gaussian-regularization-proves-euclidean-schwartz-inversion-and-the-full-l2-plancherel-extension-with-integral}}\end{unitnotes}
@@ -21599,6 +21656,12 @@ products: every locally compact abelian group has almost
 invariant unit vectors in \(L^2(G)\), and these give an invariant mean on \(L^\infty(G)\)
 (Definition 4.1 and the argument after it). A compact group is amenable because
 integration against normalized Haar measure is an invariant mean. A subgroup \(\Lambda\) of an amenable discrete group
+\(\Gamma\) is amenable: choose a set \(R\) of representatives of the right cosets \(\Lambda\backslash\Gamma\), so that every
+\(g\in\Gamma\) is \(\lambda(g)r(g)\) with \(\lambda(g)\in\Lambda\), \(r(g)\in R\), and put \(m_\Lambda(f)=m(f\circ\lambda)\);
+since \(\lambda(hg)=h\lambda(g)\) for \(h\in\Lambda\), this is a left-invariant mean on \(\ell^\infty(\Lambda)\). The statements on
+\(\mathbb F_2\) and \(SO(3)\) are used only in examples: \(\mathbb F_2\) is not amenable
+({[}Bekka--de la Harpe--Valette, Example G.2.4(ii){]}), and \(SO(3)\) contains a free subgroup on two generators (a
+classical observation of Hausdorff), so by the subgroup statement above \(SO(3)\), as a discrete group, is not amenable.
 \end{proof}
 \begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}injective-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}134-\allowbreak{}146}\end{unitnotes}
 \begin{standing}Topological group representations are strongly continuous when the group is locally compact. Discrete amenability is stated separately. Normalizing actions and compact averaging retain their explicit continuity hypotheses.\end{standing}

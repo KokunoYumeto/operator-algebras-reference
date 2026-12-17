@@ -138,6 +138,9 @@ The quotient images of \(S,T\) are invertible, so their product is invertible. I
 Here \(q_T\eta=\eta+T(H)\), \(\overline S(\eta+T(H))=S\eta+ST(H)\), and \(q_S(\zeta+ST(H))=\zeta+S(H)\). These maps are well-defined. Exactness can be checked directly: the image of \(T:\ker(ST)\to\ker S\) is \(\ker S\cap T(H)\), which is the kernel of \(q_T\). If \(S\eta\in ST(H)\), then \(S(\eta-T\xi)=0\) for some \(\xi\), so \(\eta+T(H)\) is the image of a vector in \(\ker S\). Finally, the kernel of the last map is \(S(H)/ST(H)\), the image of \(\overline S\); the last map is onto. Exactness at the first two terms is immediate.
 
 All spaces in (2.2) are finite-dimensional. Applying rank--nullity to each map and cancelling its rank against the next term gives zero for the alternating sum of their dimensions. Rearranging yields
+\[
+\begin{gathered}\dim\ker(ST)-\dim\operatorname{coker}(ST)\\=\dim\ker S-\dim\operatorname{coker}S\\+\dim\ker T-\dim\operatorname{coker}T.\end{gathered}
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}fredholm-\allowbreak{}operators-\allowbreak{}and-\allowbreak{}stable-\allowbreak{}index.\allowbreak{}md:\allowbreak{}93-\allowbreak{}97}
 \unituses{\ref{oa:atkinson-characterization-by-closed-range-and-finite-defects-with-an-inverse-off-the-defect-spaces}}
@@ -4391,6 +4394,11 @@ Evaluation at 1 gives the exact cone extension
 \end{proposition}
 \begin{proof}
 Surjectivity follows by lifting \(d\) to the continuous function \(t\mapsto td\); this is a linear lift, not a claimed homomorphic section. The cone contracts through homomorphisms \(f(t)\mapsto f(st)\), so its \(K_0\) and \(K_1\) vanish by homotopy invariance (Lesson 3, Theorem 4.2 and Lesson 6, Section 3). For the possibly nonunital cone, extend its homotopy to the external unitization by fixing scalars. The resulting unital maps form a point-norm continuous homotopy, so Lesson 3, Theorem 4.2, gives the same induced map at both endpoints. These maps preserve the augmentation kernel; restricting to it gives homotopy invariance of the nonunital group. The extension of the zero map factors through the scalar algebra and is zero on that kernel. Theorem 4.1 consequently makes the cone boundary an isomorphism
+
+\begin{equation*}
+K_1(D)\xrightarrow{\ \cong\ }K_0(SD).
+\tag{6.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{KT-\allowbreak{}OPK/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}OPK-\allowbreak{}07.\allowbreak{}md:\allowbreak{}275-\allowbreak{}292}
 \unituses{\ref{oa:kt-opk-03-point-norm-homotopy}, \ref{oa:kt-opk-06-external-unitization-normalized-components-and-the-ordinary-unital-definition-give}}
@@ -9858,8 +9866,12 @@ by the same expansion, cyclicity and the just-proved curvature identity. Thus ch
 These statements have a compact-support and relative version, which will also be needed. A relative projection pair may be made equal, with its specified comparison, on a collar of the collapsed subcomplex or near infinity. Choose the two connections to agree through that comparison there; extend them using the affine space of connections and a partition. Their difference character is compactly supported (or relative), and (R7) is a compactly supported transgression for any change respecting that comparison. The finite mapping cone of a subcomplex is again a finite polyhedron, so (R5) applies there; collapsing its contractible cone gives the relative group by CF.2 and the actual excision of Lesson 14. On a line, a compact-support projection pair can be made equal outside a compact interval: at infinity it is close to its constant limiting projection, and the close-projection unitary is joined to \(1\) and tapered off there. The same argument works on \(P\times\mathbb R\). Thus this construction applies to the projection definitions of the suspension K-groups as well.
 
 Product connections for a scalar bundle and an \(A\)-module bundle have curvature \(R_E\otimes1+1\otimes R_V\); the summands commute as even forms. Expanding the exponential and taking the trace proves (R3), and proves the corresponding relative and compact-support products. For the planar projection \(q\) of RK.6, the unit frame \(v=(1,z)/\sqrt{1+|z|^2}\), in the coordinate \(z=re^{i\theta}\), gives
+\[
+ \omega=v^*dv=\frac{i r^2}{1+r^2}\,d\theta,\qquad
+ R=d\omega=\frac{2i r}{(1+r^2)^2}\,dr\wedge d\theta.
+\]
 \end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}20.\allowbreak{}md:\allowbreak{}832-\allowbreak{}853}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}20.\allowbreak{}md:\allowbreak{}832-\allowbreak{}857}
 \unitcredit{Thomas Schick, \emph{L²-index, KK-theory, and connections, arXiv:math/0306171, §§5–6, Lemma 5.2, Theorem 5.4 and Proposition 6.7} (2003)}
 \unituses{\ref{oa:kt-kk-20-simplicial-de-rham-comparison}}\end{unitnotes}
 \begin{standing}In tracial comparisons P is a finite polyhedron and A a unital C*-algebra carrying a normalized continuous positive trace. KK uses the full analytic homotopy relation.\end{standing}

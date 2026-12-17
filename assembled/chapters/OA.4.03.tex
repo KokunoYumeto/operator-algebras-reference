@@ -506,6 +506,8 @@ For every real \(a\), both \(g_r\) and \(s^ag_r(s)\) are bounded. If \(\eta\in D
 \end{lemma}
 \begin{proof}
 The first three follow from MF-07 and the spectral adjoint formula; the last is
+\(\langle S\xi,S\eta\rangle=\langle\Delta\eta,\xi\rangle\),
+valid on the power domains already proved. A left Hilbert algebra equipped with an algebraic group of automorphisms satisfying these four conditions is called a \textbf{Tomita algebra}.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}641-\allowbreak{}644}
 \unituses{\ref{oa:modular-analytic-core-provider-67}, \ref{oa:modular-analytic-core-provider-69}, \ref{oa:modular-analytic-core-provider-73}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
@@ -874,6 +876,11 @@ J\xi=\Delta^{1/2}S\xi\quad(\xi\in\mathcal A).
 \end{lemma}
 \begin{proof}
 The middle equality uses the real even function of \(\log\Delta\). The last is defined because \(S\xi\in\mathcal A\subset D(\Delta^{1/2})\) and \(S^2\xi=\xi\). Multiplying spectral functions on this domain yields
+
+\begin{equation*}
+JU_zG_r\xi=U_{\overline z-i/2}G_rS\xi.
+\tag{MF.75}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}978-\allowbreak{}986}
 \unituses{\ref{oa:modular-full-algebra-provider-28}, \ref{oa:modular-full-algebra-provider-29}, \ref{oa:modular-analytic-core-provider-73}, \ref{oa:modular-analytic-core-provider-92}, \ref{oa:maximal-unbounded-spectral-calculus}}\end{unitnotes}
@@ -942,6 +949,16 @@ For \(d=\operatorname{diag}(1,e^\ell)\), use the faithful functional \(\operator
 \end{example}
 \begin{proof}
 \textbf{Solution.} The Hilbert-vector product is \(\xi\eta=\xi d^{-1/2}\eta\). Thus the left matrix for \(\xi\) is \(E_{21}\), with norm one, and the right matrix is \(e^{-\ell/2}E_{21}\). These matrix norms are also the operator norms on Hilbert--Schmidt space: multiplication has the norm upper bound, and a rank-one input using a unit maximizing vector attains it. The modular eigenvalue on \(E_{21}\) is \(e^\ell\). For \(y=\operatorname{Im}z\), it follows that
+
+\begin{equation*}
+\begin{aligned}
+\|\lambda_{U_zG_r\xi}\|
+ &=\exp\!\left(-y\ell-\frac{\ell^2}{4r}\right),\\
+\|R_{U_zG_r\xi}\|
+ &=\exp\!\left(-(y+1/2)\ell-\frac{\ell^2}{4r}\right).
+\end{aligned}
+\tag{MF.82}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}1059-\allowbreak{}1061}\end{unitnotes}
 \begin{standing}ell is real; d=diag(1,exp(ell)); phi=Tr(d times ·) on M2(C); r>0,z=x+iy,xi=E\_\allowbreak{}21.\allowbreak{}\end{standing}
@@ -2145,6 +2162,11 @@ Injectivity of \(C\) makes this well-defined. Its graph is the image of \(u\maps
 \tag{MP2.4}
 \end{equation*}
 Consequently that graph is closed: convergence of both coordinates makes \(u\) Cauchy, so completeness gives the limiting preimage. The domain is dense. Commutation of \(C,D\) proves symmetry, and
+\begin{equation*}
+\langle A(Cu),Cu\rangle=\langle Tu,u\rangle\geq0
+\tag{MP2.5}
+\end{equation*}
+proves positivity.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}polar.\allowbreak{}md:\allowbreak{}72-\allowbreak{}82}
 \unituses{\ref{oa:bounded-modular-polar-provider-15}}\end{unitnotes}
@@ -3006,6 +3028,12 @@ Suppose in addition \(c=aa^*\in M_\varphi\). Then \(c\) is a two-sided multiplie
 \end{lemma}
 \begin{proof}
 Every value is on a finite linear domain. In particular \(xc\in\mathfrak n_\varphi\), and \(b^*x^*xb\) has finite weight by (HS.21). Polarization, or the finite positive spanning property of WG, proves
+
+\begin{equation*}
+b^*yb\in\mathfrak m_\varphi,\qquad
+ \varphi(cy)=\varphi(b^*yb)\quad(y\in\mathfrak m_\varphi).
+\tag{HS.23}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}220-\allowbreak{}231}
 \unituses{\ref{oa:reflected-endpoint-gives-full-right-multiplication-by-b}, \ref{oa:centralizer-change-centralizer-membership-is-equivalent-to-two-sided-preservation-and-cyclicity-on-the-ent}, \ref{oa:reconstruct-cocycle-entire-right-multiplier}}\end{unitnotes}
@@ -3213,6 +3241,12 @@ JZ=Z^*,\qquad U_tZ=\rho^{it}Z\rho^{-it},
 \end{lemma}
 \begin{proof}
 The last equality also follows immediately by taking two matrix adjoints. In particular
+\begin{equation*}
+U_tE_{12}=4^{it}E_{12},\quad
+U_tE_{21}=4^{-it}E_{21},\quad
+U_tE_{11}=E_{11},\quad U_tE_{22}=E_{22}.
+\tag{MC8.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}notes/\allowbreak{}real-\allowbreak{}coercivity/\allowbreak{}bounded-\allowbreak{}modular-\allowbreak{}commutant.\allowbreak{}md:\allowbreak{}291-\allowbreak{}295}
 \unituses{\ref{oa:modular-matrix-model-provider-44}, \ref{oa:bounded-modular-polar-provider-34}, \ref{oa:bounded-modular-polar-provider-40}}\end{unitnotes}
@@ -3760,6 +3794,14 @@ Let \(\varphi\) be a faithful normal semifinite weight with the GNS representati
 \end{lemma}
 \begin{proof}
 They form a one-parameter group of normal \emph{-automorphisms. For each \(x\), the orbit is sigma-strong} continuous: in the GNS representation it is norm bounded and strongly* continuous, and WH-02 transports the intrinsic topology back to \(M\). The bounded-vector extension and WH-11 give
+
+\begin{equation*}
+\sigma_t^\varphi(\mathfrak n_\varphi)=\mathfrak n_\varphi,\qquad
+\Lambda_\varphi(\sigma_t^\varphi(x))
+=\Delta_\varphi^{it}\Lambda_\varphi(x)
+\quad(x\in\mathfrak n_\varphi).
+\tag{MF.32}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}445-\allowbreak{}454}
 \unituses{\ref{oa:modular-full-algebra-provider-55}, \ref{oa:modular-full-algebra-provider-56}, \ref{oa:wh-gns-fullness-2}, \ref{oa:von-neumann-algebra-isomorphisms-transport-order-topologies-and-preduals}}

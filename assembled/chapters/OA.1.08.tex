@@ -137,6 +137,11 @@ Use the inverse Killing form on weights, which is positive definite on their rea
 2\sum_{\alpha>0}F_\alpha E_\alpha.
 \]
 On the highest vector its last sum vanishes; its scalar on the cyclic irreducible is \((\lambda,\lambda)+2(\lambda,\rho)\). On \(V_\mu\), the first two terms are the scalar \((\mu,\mu)+2(\mu,\rho)\). Subtract and take the trace to get
+\[
+\bigl((\lambda,\lambda+2\rho)-(\mu,\mu+2\rho)\bigr)m(\mu)
+=2\sum_{\alpha>0}T_\alpha(\mu),\quad
+T_\alpha(\mu)=\operatorname{Tr}_{V_\mu}(F_\alpha E_\alpha).
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}16.\allowbreak{}md:\allowbreak{}188-\allowbreak{}193}
 \unituses{\ref{oa:enveloping-full-23}, \texttt{ext:\allowbreak{}Pavel Etingof, Lie Groups and Lie Algebras, MIT18.\allowbreak{}745 (2020), Proposition19.\allowbreak{}11 and Lemma19.\allowbreak{}16 through Corollary19.\allowbreak{}20, printed103-\allowbreak{}106}}\end{unitnotes}
@@ -717,6 +722,11 @@ Here is the determinant derivation. For \(B,C\), the Weyl elements are all signe
 =\prod_i(x_{\pi(i)}^{L_i}-x_{\pi(i)}^{-L_i}).
 \]
 The subsequent signed permutation sum is the first determinant in (6.2). For \(D\), only sign choices with \(\prod_i\sigma_i=1\) are allowed. Their sum is
+\[
+\frac12\left\{
+\prod_i(x_{\pi(i)}^{L_i}+x_{\pi(i)}^{-L_i})+
+\prod_i(x_{\pi(i)}^{L_i}-x_{\pi(i)}^{-L_i})\right\}.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}RT-\allowbreak{}LIE/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}LIE-\allowbreak{}16.\allowbreak{}md:\allowbreak{}276-\allowbreak{}282}
 \unituses{\ref{oa:algebraic-character-2}, \ref{oa:algebraic-character-24}, \ref{oa:root-cont-signed-permutation-weyl-groups}}\end{unitnotes}
@@ -5116,6 +5126,10 @@ Choose \(Y\in\mathfrak t\) with \(\alpha(Y)\neq0\) for every root. Set
 The root-system prerequisite supplies simple roots \(\alpha_1,\ldots,\alpha_r\), and every positive root is a nonnegative integer combination of them. The positive cone is pointed: a nonempty positive sum evaluates positively on \(Y\). Hence (2.1) is a partial order. Maximizing \(\lambda(Y)\) is a useful way to find a maximal weight; numerical comparison alone is not this partial order.
 
 A weight is dominant when \(\langle\lambda,\alpha_i^\vee\rangle\geq0\) for every simple root, equivalently for every positive root. Central components are unrestricted by dominance. Put
+\begin{equation*}
+\rho=\frac12\sum_{\alpha\in\Phi^+}\alpha.
+\tag{2.2}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}10.\allowbreak{}md:\allowbreak{}73-\allowbreak{}81}
 \unituses{\ref{oa:finite-root-positive-halfspace-simple-base}, \ref{oa:finite-root-dual-base-for-chamber}}\end{unitnotes}
@@ -8217,6 +8231,11 @@ The signature is \((l+1,l)\) if this is positive, and \((l,l+1)\) if negative. I
 \textbf{Solution.} Invariance means \(B(Av,w)+B(v,Aw)=0\) for \(A=E,H,F\). The \(H\)-identity gives
 \(2(m-i-j)B(e_i,e_j)=0\). Thus only the antidiagonal entries
 \(b_i=B(e_i,e_{m-i})\) can be nonzero. The \(E\)-identity on \((e_i,e_{m+1-i})\) gives
+\begin{equation*}
+i b_{i-1}+(m+1-i)b_i=0,\qquad
+ b_i=\frac{(-1)^i}{\binom mi}\,b_0 .
+\tag{H.5}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}reader/\allowbreak{}courses/\allowbreak{}DG-\allowbreak{}FND/\allowbreak{}src/\allowbreak{}curvature-\allowbreak{}and-\allowbreak{}holonomy-\allowbreak{}groups.\allowbreak{}md:\allowbreak{}2362-\allowbreak{}2362}
 \unituses{\ref{oa:real-module-comparison-169}}\end{unitnotes}
@@ -10631,6 +10650,10 @@ For example substituting \(x=2u\) expresses the integral as
 B\left(k+\tfrac12,\tfrac32\right).
 \]
 The beta integral \(B(a,b)=\int_0^1 v^{a-1}(1-v)^{b-1}\,dv\), its integration-by-parts recurrence, and \(B(\tfrac12,\tfrac32)=\pi/2\) give (4.3). In particular the second, fourth and sixth moments are \(1,2,5\). Also, using the characters \(\chi_m(t_\theta)=\sin((m+1)\theta)/\sin\theta\) established earlier, (4.1) reduces their orthogonality directly to
+\[
+\frac2\pi\int_0^\pi
+\sin((m+1)\theta)\sin((n+1)\theta)\,d\theta=\delta_{mn}.
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}courses/\allowbreak{}representations-\allowbreak{}of-\allowbreak{}compact-\allowbreak{}groups/\allowbreak{}src/\allowbreak{}RT-\allowbreak{}CPT-\allowbreak{}08.\allowbreak{}md:\allowbreak{}163-\allowbreak{}167}
 \unituses{\ref{oa:weyl-int-su2-semicircle-trace}, \ref{oa:harmonic-complete-scalar-calculus-identities}}\end{unitnotes}

@@ -1,7 +1,7 @@
 # The units reworked against their sources and checked
 
 This folder holds the units of the reference that have been reworked against their sources and checked, as the site
-([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)) and the PDF ([`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-17/OA_REFERENCE.pdf), attached to a release) print them.
+([the list](https://kokunoyumeto.github.io/operator-algebras-reference/rework/index.html)) and the PDF ([`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-17b/OA_REFERENCE.pdf), attached to a release) print them.
 
 **The rework.** Since 8 December 2026 a rework run (GPT-6 Astra (OpenAI), ChatGPT Pro mode; run SER_OPERATOR_ALGEBRAS, continued in later sessions) takes the 25,485 units of the
 reference one at a time, in the reading order. For each unit it compares the lessons' text and the text of the integration pass of

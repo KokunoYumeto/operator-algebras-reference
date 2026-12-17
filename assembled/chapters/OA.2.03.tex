@@ -234,6 +234,7 @@ The functional \(\omega_b(x)=\omega(b^*xb)\) is positive and bounded, with
 \end{corollary}
 \begin{proof}
 Conjugate \(a^*a\leq\|a\|^2 1\) by \(b\) in \(A^\dagger\). Both resulting elements belong to \(A\), so positivity of \(\omega\) gives (GNS-4.4). Positivity of \(\omega_b\) follows because \(b^*x^*xb=(xb)^*(xb)\). Theorem 4.1 makes it bounded and gives
+\(\|\omega_b\|=\lim_i\omega(b^*e_i b)=\omega(b^*b)\), since \(e_i b\to b\).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}GNS.\allowbreak{}md:\allowbreak{}180-\allowbreak{}189}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}GNS\#\allowbreak{}3}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}GNS\#\allowbreak{}7}, \ref{oa:the-positive-cone-as-spectra-and-squares}}
@@ -1820,6 +1821,15 @@ For each \(a\in A\) there is exactly one \(\pi_\omega(a)\in B(H_\omega)\) with \
 \end{lemma}
 \begin{proof}
 By (4.1), \(\|\Lambda_\omega(ax)\|^2=\omega(x^*a^*ax)\le\|a\|^2\|\Lambda_\omega(x)\|^2\). So \(\Lambda_\omega(x)\mapsto\Lambda_\omega(ax)\) is well defined on \(\Lambda_\omega(A)\) (if \(\Lambda_\omega(x)=0\), then \(\Lambda_\omega(ax)=0\)), linear, and bounded by \(\|a\|\). It extends uniquely to \(H_\omega\). The identities \(\pi_\omega(ab)=\pi_\omega(a)\pi_\omega(b)\) and linearity in \(a\) hold on \(\Lambda_\omega(A)\), hence everywhere. Finally
+\[
+\begin{gathered}
+\langle\pi_\omega(a)\Lambda_\omega(x),\Lambda_\omega(y)\rangle\\
+=\omega(y^*ax)\\
+=\omega((a^*y)^*x)\\
+=\langle\Lambda_\omega(x),\pi_\omega(a^*)\Lambda_\omega(y)\rangle,
+\end{gathered}
+\]
+and density gives \(\pi_\omega(a)^*=\pi_\omega(a^*)\).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}representations-\allowbreak{}and-\allowbreak{}positive-\allowbreak{}functionals-\allowbreak{}the-\allowbreak{}gns-\allowbreak{}construction-\allowbreak{}and-\allowbreak{}the-\allowbreak{}gelfand-\allowbreak{}naimark.\allowbreak{}md:\allowbreak{}379-\allowbreak{}379}
 \unituses{\ref{oa:the-exact-left-multiplication-estimate-for-an-arbitrary-positive-functional}, \ref{oa:cauchy-sequence-completion-gives-the-canonical-dense-gns-map}, \ref{oa:normed-space-completion-and-extension}}\end{unitnotes}

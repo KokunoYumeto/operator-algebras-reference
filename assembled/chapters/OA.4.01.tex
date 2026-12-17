@@ -127,6 +127,7 @@ H=\bigoplus_{(k,n)\in I}\operatorname{HS}_2,\qquad
 \end{lemma}
 \begin{proof}
 Its inner product is \(\sum\operatorname{Tr}(\eta_{k,n}^*\xi_{k,n})\), linear in the first variable; its squared norm on \(\Lambda(x)\) is exactly \(\varphi(x^*x)\). Finite-coordinate matrix families lie in the finite-weight ideal and give every finite-coordinate Hilbert vector, proving density. Their product as Hilbert vectors is
+\((\xi\eta)_{k,n}=\xi_{k,n}d_{k,n}^{-1/2}\eta_{k,n}\).
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}modular-\allowbreak{}fundamental-\allowbreak{}theorem.\allowbreak{}md:\allowbreak{}853-\allowbreak{}861}
 \unituses{\ref{oa:modular-tail-provider-136}, \ref{oa:modular-tail-provider-138}}\end{unitnotes}
@@ -1579,6 +1580,12 @@ F_\varphi=\{a\in A_+:\varphi(a)<\infty\},\qquad
 Additivity makes \(\varphi\) monotone: if \(0\leq b\leq a\), then
 \(\varphi(a)=\varphi(b)+\varphi(a-b)\).
 Consequently \(F_\varphi\) is a hereditary cone, stable under finite positive sums. The operator inequalities
+
+\begin{equation*}
+(x+y)^*(x+y)\leq2x^*x+2y^*y,\qquad
+x^*a^*ax\leq\|a\|^2x^*x
+\tag{CS.2}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}finite-\allowbreak{}domain-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}9-\allowbreak{}20}
 \unituses{\ref{oa:the-positive-cone-as-spectra-and-squares}}\end{unitnotes}
@@ -2331,6 +2338,11 @@ U\Lambda_\psi(\lambda_\xi)=\xi\qquad(\xi\in\mathcal B_l).
 \end{lemma}
 \begin{proof}
 Equation (WH.18) makes (WH.21) a well-defined isometry. Its range is \(\mathcal B_l\), which contains the dense space \(\mathcal A\). Thus it extends to a surjective isometry. For \(x\in M\), covariance gives
+
+\[
+U\pi_\psi(x)\Lambda_\psi(\lambda_\xi)
+=U\Lambda_\psi(x\lambda_\xi)=x\xi,
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}327-\allowbreak{}334}
 \unituses{\ref{oa:finite-square-roots-recover-exactly-the-full-multiplier-left-ideal}, \ref{oa:the-polar-final-support-proves-the-exact-multiplier-gns-norm}, \ref{oa:polarization-gives-the-exact-multiplier-pairing-on-the-finite-algebra}, \ref{oa:wh-left-interface-28}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}29}, \texttt{OA-\allowbreak{}MOD/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra\#\allowbreak{}30}, \ref{oa:wg-provider-38}}
@@ -2371,6 +2383,8 @@ U\Lambda_\psi(\mathfrak n_\psi\cap\mathfrak n_\psi^*)
 By WH-06 and (WH.9),
 \(\mathfrak n_\psi\cap\mathfrak n_\psi^*=\lambda(\mathcal A_l)\).
 This proves (WH.23). If \(\xi,\eta\in\mathcal A_l\), then
+\(\lambda_\xi\lambda_\eta=\lambda_{\lambda_\xi\eta}\), by covariance; hence the product transports as stated. The equality
+\(\lambda_\xi^*=\lambda_{S\xi}\) transports the involution. Its closure is \(S\), by WH-03.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}hilbert-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}341-\allowbreak{}346}
 \unituses{\ref{oa:finite-square-roots-recover-exactly-the-full-multiplier-left-ideal}, \ref{oa:wh-left-interface-33}, \ref{oa:the-multiplier-gns-map-extends-to-the-exact-onto-hilbert-isometry}}
@@ -4041,6 +4055,11 @@ N_\varphi=\{x\in M:\varphi(x^*x)=0\}\subseteq\mathfrak n_\varphi.
 \end{lemma}
 \begin{proof}
 The inequality shows that a null vector is orthogonal to every element of \(\mathfrak n_\varphi\). Hence sums and scalar multiples of null vectors are null. The estimate from OA-MOD-WG-003 gives
+
+\[
+\varphi((ax)^*(ax))\leq\|a\|^2\varphi(x^*x)=0
+\quad(x\in N_\varphi),
+\]
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}weight-\allowbreak{}gns.\allowbreak{}md:\allowbreak{}178-\allowbreak{}181}
 \unituses{\ref{oa:wg-provider-35}}\end{unitnotes}
@@ -5882,6 +5901,11 @@ Entry extraction is ultraweakly continuous: a vector-series test of one entry is
 \]
 
 Necessity tests a positive Gram matrix. For sufficiency, take the positive square root \(C\) of any positive matrix \(T\in M_n(N)\). It exists by BK01 on the finite direct sum Hilbert space, and its entries belong to \(N\) by polynomial approximation. Since \(T_{ij}=\sum_k C_{ki}^*C_{kj}\), sum the assumed inequalities over the finitely many rows. The finite operator matrix algebra is norm closed: norm convergence gives convergence of each entry, and conversely the sum of entry norms bounds the matrix operator norm. Thus the required calculus applies without a separate matrix-algebra existence theorem. For \(x_1,\ldots,x_n\in\mathfrak n_\varphi\), the matrix
+
+\begin{equation*}
+\big[\Theta_\varphi(x_i^*x_j)\big]_{i,j}
+\tag{PV.10}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}predual-\allowbreak{}valued-\allowbreak{}weight-\allowbreak{}map.\allowbreak{}md:\allowbreak{}135-\allowbreak{}146}
 \unituses{\ref{oa:bounded-hilbert-continuous-calculus-contract}, \ref{oa:positive-predual-functionals-cones-and-norm-closure}}\end{unitnotes}
@@ -5925,6 +5949,11 @@ p_\varphi(a)=\varphi(a).
 \end{equation*}
 
 Indeed, \(a=a-0\) gives one inequality, while \(a=c-d\) with \(c,d\geq0\) gives \(\varphi(a)=\varphi(c)-\varphi(d)\leq\varphi(c)+\varphi(d)\). Therefore (PV.8) and the triangle inequality imply
+
+\begin{equation*}
+\|\Theta_\varphi(h)\|\leq p_\varphi(h).
+\tag{PV.16}
+\end{equation*}
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}predual-\allowbreak{}valued-\allowbreak{}weight-\allowbreak{}map.\allowbreak{}md:\allowbreak{}186-\allowbreak{}194; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}predual-\allowbreak{}valued-\allowbreak{}weight-\allowbreak{}map.\allowbreak{}md:\allowbreak{}204-\allowbreak{}209}
 \unituses{\ref{oa:wg-provider-2}, \ref{oa:wg-provider-4}}\end{unitnotes}
@@ -10308,6 +10337,8 @@ g=\sum_{n\geq1}\frac{2^{-n}}{\sqrt{1+\mu(E_n)}}1_{E_n}.
 \tag{AD.2}
 \end{equation*}
 Then \(g>0\) almost everywhere and \(g\in L^2(\mu)\). The vector \(g\) is cyclic for the multiplication algebra. For \(\xi\in L^2(\mu)\), the functions
+\(a_n=(\xi/g)1_{\{|\xi/g|\leq n\}}\) are bounded and
+\(a_ng\to\xi\) in \(L^2\), by scalar dominated convergence.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}abelian-\allowbreak{}densities-\allowbreak{}and-\allowbreak{}relative-\allowbreak{}kms.\allowbreak{}md:\allowbreak{}38-\allowbreak{}48}
 \unituses{\ref{oa:wg-provider-8}, \ref{oa:abelian-kms-the-multiplication-representation-of-l-on-l2-of-an-arbitrary-finite-space-equals-its-co}}\end{unitnotes}
