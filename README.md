@@ -13,12 +13,12 @@ the review or the rework has made them. Free to use, under CC0 1.0.
 - **On the web:** a page for every section of the 84 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
   reference shows the statement it points to; the search covers the whole text.
-- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-18/OA_REFERENCE.pdf), 18,385 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-18`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-18), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-18b/OA_REFERENCE.pdf), 18,261 pages (125 MB), with the same mathematics as the web pages. Since 18 December 2026 (release `pdf-2026-12-18b`) the PDF prints each unit's sources as citations right after its statement, with a bibliography at the end of each chapter, made by script from the sources the rework read and the credits the review gives; the notes on how each unit was made and checked are no longer printed in the PDF but are on each unit's web page and, word for word, in `OA_PROVENANCE.zip` in the release (the PDF of `pdf-2026-12-18` keeps them). It is attached to the release [`pdf-2026-12-18b`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-18b), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The newest reworked units (14 December 2026, 03:57 UTC):** 2,391 units, with their checks and registers, in the release [units-2026-12-14T0357Z](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/units-2026-12-14T0357Z); see [`units/`](units/README.md).
   The site and the PDF have the 2,187 units reworked by 13 December 2026; the 204 reworked since then are in this release only, not yet
   on the site or in the PDF.
 - **The text:** the lessons' own text of 2 December 2026, except the 2,187 units that the rework described below had reworked against
-  their sources and checked by 13 December 2026; each unit says which it is.
+  their sources and checked by 13 December 2026; each unit's web page says which it is.
 - **Statements a check found false:** the 7 units whose printed text a check found false open with a note, "Not correct as
   printed", that says who made the check and when, what fails with its counterexample, and the correct form; the notes are also in
   [`rework/NOT_CORRECT_AS_PRINTED.tsv`](rework/NOT_CORRECT_AS_PRINTED.tsv).
@@ -97,7 +97,7 @@ A series of volumes written from this reference, each result placed in the human
 
 ## The PDF and the data, in detail
 
-[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-18/OA_REFERENCE.pdf) (18,385 pages, in the release [`pdf-2026-12-18`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-18)) is the reference as far as the review
+[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-18b/OA_REFERENCE.pdf) (18,261 pages, in the release [`pdf-2026-12-18b`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-18b), where each unit's notes are replaced by citations and a bibliography per chapter) is the reference as far as the review
 has reached, with the 2,187 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 December 2026; since 17 December 2026 the 7 units whose printed text a check found false say so at their head): 84 chapters with
 25485 units, 18,909 of them with their proofs, and 3992
 restatements listed under the unit that is their home. It is the review's final return of 29 November 2026 with the reading pass over every lesson of the reference (1074 lesson files) taken in
@@ -130,8 +130,9 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   where the review's statement and proof cuts overlap, the statement keeps its own lines and the proof the rest, and a
   single passage that states and justifies together is printed once, split at the lesson's own proof head where it
   has one (builds before 28 November 2026 printed the overlapping lines twice).
-- **Beside each unit:** its standing assumptions, the credit where the review gives one, its uses (as references to the
-  units of this build), the lesson lines it comes from, and its restatements in other lessons.
+- **Beside each unit:** its standing assumptions and, in the PDF since 18 December 2026, its sources as citations; on its web page also
+  the credit where the review gives one, its uses (as references to the units of this build), the lesson lines it comes from, and its
+  restatements in other lessons.
 - **The review** is in [`review/`](review/): the units with their cuts, kinds, chapters, standing assumptions, proof
   states and credits; the dependency edges; the chapter outlines; the gaps against the standard material; the check
   events; the ledger and report. The review and the reading pass are done by GPT-6 Astra in ChatGPT Pro mode, reading
@@ -176,5 +177,5 @@ cited from the [Stacks project](https://stacks.math.columbia.edu) and our
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs and statements on 17 December 2026, and with the units cut anew at the lessons' sentence
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs and statements on 17 December 2026, and with the units cut anew at the lessons' sentence The citations in the PDF of 18 December 2026 (release pdf-2026-12-18b) were made by script from the review's records, by Claude (Claude Opus 5.5 at effort max).
 boundaries on 18 December 2026.
