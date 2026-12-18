@@ -2023,8 +2023,7 @@ This step uses the unitary invariance of the trace norm. It does not use equivar
 \begin{standing}Use M₂(ℂ) with ordinary trace, the diagonal subalgebra and the coordinate swap, with 0<α<1.\end{standing}
 \begin{example}[{Swapped two-level densities saturate the spectral cutoff estimate}\unittag{0FPE}]\label{oa:swapped-two-level-densities-saturate-the-spectral-cutoff-estimate}
 In \(M_2(\mathbb C)\) use the unnormalized matrix trace, the diagonal algebra \(\mathcal A\), and the unitary that interchanges the two coordinate vectors:
-\end{example}
-\begin{proof}
+
 \begin{equation*}
 \begin{gathered}
 a_\alpha=\begin{pmatrix}1-\alpha&0\\0&1+\alpha\end{pmatrix},\\
@@ -2047,8 +2046,8 @@ At the fixed threshold \(t=1\), the two spectral projections are orthogonal rank
 \end{equation*}
 
 This example even attains equality in the imported integral estimate. It is a finite-dimensional illustration of the cutoff argument; \(M_2(\mathbb C)\) is not a II₁ factor. The theorem uses averaging to find a threshold and makes no claim about a prescribed one.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}hypertraces-\allowbreak{}and-\allowbreak{}folner-\allowbreak{}projections.\allowbreak{}md:\allowbreak{}230-\allowbreak{}242; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}hypertraces-\allowbreak{}and-\allowbreak{}folner-\allowbreak{}projections.\allowbreak{}md:\allowbreak{}253-\allowbreak{}253}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}hypertraces-\allowbreak{}and-\allowbreak{}folner-\allowbreak{}projections.\allowbreak{}md:\allowbreak{}230-\allowbreak{}253}
 \unituses{\texttt{OA-\allowbreak{}SUBFACTORS/\allowbreak{}relative-\allowbreak{}hypertraces-\allowbreak{}and-\allowbreak{}folner-\allowbreak{}projections\#\allowbreak{}N7}}\end{unitnotes}
 \begin{standing}B carries a faithful normal semifinite trace Tr, also semifinite on A⊂B. E:B→A is a normal trace-preserving conditional expectation. M⊂B is a unital II₁ factor with normalized trace τ; its unitaries need not normalize A.\end{standing}
 \begin{lemma}[{Bounded positive trace-one densities are weak-star dense in the state space}\unittag{0FPF}]\label{oa:bounded-positive-trace-one-densities-are-weak-star-dense-in-the-state-space}
@@ -5703,8 +5702,19 @@ Let \(s=\bigwedge_{i=2}^n s_i\), and put \(v_1=p_1\). The trace bound
 \end{equation*}
 
 follows by repeatedly applying the projection parallelogram law to the complements inside \(p_1\). The operators \(d_{il}=v_i s v_l^*\) are exact matrix units in \(F\); their ranges lie in the orthogonal \(p_i\). Their identity has trace \(n\tau(s)\), and
+
+\begin{equation*}
+\begin{aligned}
+\tau(P)&\geq1-2n\delta\\
+&\quad-n(n-1)(2\delta+5D)^2\\
+&\longrightarrow1.
+\end{aligned}
+\tag{57.8}
+\end{equation*}
+
+Choose \(\delta\) sufficiently small. This also makes \(s\ne0\). No missing trace is completed inside a possibly type I finite stage; only the controlled common part is retained.
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}actual-\allowbreak{}supported-\allowbreak{}local-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}53-\allowbreak{}63; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}actual-\allowbreak{}supported-\allowbreak{}local-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}65-\allowbreak{}89}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}actual-\allowbreak{}supported-\allowbreak{}local-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}53-\allowbreak{}100}
 \unituses{\ref{oa:half-threshold-spectral-projection-minimizes-tracial-l2-distance-to-projections}}\end{unitnotes}
 \begin{standing}N⊊M is a proper finite-index II₁ inclusion, with normalized trace. For an actual ordinary tunnel set Aⱼ=Nⱼ′∩M, Bⱼ=Nⱼ′∩N, R=(⋃Aⱼ)″ and S=R∩N. The finite-frame energy uses the physical trace and the stated central support.\end{standing}
 \begin{corollary}[{Almost-unital matrix corners in the intersection of a fixed tunnel level and a later smaller commutant}\unittag{0FSM}]\label{oa:almost-unital-matrix-corners-in-the-intersection-of-a-fixed-tunnel-level-and-a-later-smaller-commutant}
@@ -5754,6 +5764,13 @@ Since \(\|u\|\leq1\), \(\|v_l\|=1\), and \(\|y_i\|\leq L\), its norm is at most 
 \unituses{\ref{oa:bounded-frame-and-unit-support-bounded-frame-properties-for-ordinary-tunnels}, \ref{oa:finite-phase-local-quantization-products-from-commuting-legs-span-the-join-in-l-and-their-expectations-onto-c}, \ref{oa:finite-phase-local-quantization-a-single-arbitrarily-small-projection-gives-simultaneous-relative-l}, \ref{oa:pinching-supported-frames-frame-perturbation}}\end{unitnotes}
 \begin{standing}N⊊M is a proper finite-index II₁ inclusion, with normalized trace. For an actual ordinary tunnel set Aⱼ=Nⱼ′∩M, Bⱼ=Nⱼ′∩N, R=(⋃Aⱼ)″ and S=R∩N. The finite-frame energy uses the physical trace and the stated central support.\end{standing}
 \begin{construction}[{Matrix-unit transport of an orthogonal frame with an exact padding trace}\unittag{0FSO}]\label{oa:matrix-unit-transport-of-an-orthogonal-frame-with-an-exact-padding-trace}
+Choose
+
+\begin{equation*}
+0<\gamma\leq\min(1/4,\varepsilon^2/256).
+\tag{57.13}
+\end{equation*}
+
 By Lemma 57.1 and its application, choose a later \(l\) and matrix units \(d_{il}\in Q\cap B_l\), with identity \(P\) and \(\rho=\tau(P)>1-\gamma\). Their diagonal traces are \(\rho/n\). Choose
 
 \begin{equation*}
@@ -5795,8 +5812,7 @@ s=s_0f_0=V(s^0f)V^*.
 \end{equation*}
 
 In particular \(\|f_0-z_0\|_2<\eta\sqrt{\tau(f_0)}\). The projection \(g\leq s\) is the transported covered part. The remaining \(h=s-g\) is retained, with exact traces
-\end{construction}
-\begin{proof}
+
 \begin{equation*}
 \begin{gathered}
 \tau(g)=nt\tau(q),\\
@@ -5807,8 +5823,8 @@ In particular \(\|f_0-z_0\|_2<\eta\sqrt{\tau(f_0)}\). The projection \(g\leq s\)
 \end{equation*}
 
 For the last identity, \(P\in Q\) and \(f\in Q'\cap M\) give \(\tau(fP)=t\rho\); \(s^0\in N_l\) commutes with \(f,P\in A_l\), giving the additional factor \(\lambda_0\). Omitting \(P\) from the trace of \(s\) would lose precisely this padding.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}actual-\allowbreak{}supported-\allowbreak{}local-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}170-\allowbreak{}210}
+\end{construction}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}actual-\allowbreak{}supported-\allowbreak{}local-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}163-\allowbreak{}221}
 \unituses{\ref{oa:almost-unital-matrix-corners-in-the-intersection-of-a-fixed-tunnel-level-and-a-later-smaller-commutant}, \ref{oa:quantized-frames-complete-in-n-at-the-actual-supported-scale}, \ref{oa:finite-phase-local-quantization-products-from-commuting-legs-span-the-join-in-l-and-their-expectations-onto-c}}\end{unitnotes}
 \begin{standing}N⊊M is a proper finite-index II₁ inclusion, with normalized trace. For an actual ordinary tunnel set Aⱼ=Nⱼ′∩M, Bⱼ=Nⱼ′∩N, R=(⋃Aⱼ)″ and S=R∩N. The finite-frame energy uses the physical trace and the stated central support.\end{standing}
 \begin{lemma}[{Normalized commutator control on the padded transported support}\unittag{0FSP}]\label{oa:normalized-commutator-control-on-the-padded-transported-support}
@@ -7978,14 +7994,11 @@ Call the inclusion \textbf{amenable} when every smooth nondegenerate normal expe
 \unituses{\texttt{OA-\allowbreak{}SUBFACTORS/\allowbreak{}relative-\allowbreak{}hypertraces-\allowbreak{}and-\allowbreak{}folner-\allowbreak{}projections\#\allowbreak{}N11}}\end{unitnotes}
 \begin{standing}N⊂M are II₁ factors of finite index d, λ=d⁻¹. U⊂\_E V is a normal faithful expected nondegenerate representation of the physical inclusion; smoothness means N′∩Mⱼ⊂U′∩Vⱼ at all levels. T is the physical tracial tower completion.\end{standing}
 \begin{lemma}[{Multiplication by a physical cup is injective on the represented smaller algebra}\unittag{0FRT}]\label{oa:multiplication-by-a-physical-cup-is-injective-on-the-represented-smaller-algebra}
-
-\end{lemma}
-\begin{proof}
 Multiplication \(z\mapsto zg\) is injective on \(U\). Indeed, \(zg=0\) implies
 \(ezge=\lambda ze=0\), since \(e\) commutes with \(z\). The original dual expectation has \(E_1(ze)=\lambda z\), so \(z=0\).
 
-For example \(fgugef=gugfef=\lambda gugf\), and \(fegugf=fefgug=\lambda gugf\); all movements of \(f\) here use \([f,V_0]=0\). Multiplication by \(f\) is injective on \(V_0\), since its dual expectation sends \(zf\) to \(\lambda z\). Thus (61.44)--(61.45) imply
-\end{proof}
+Multiplication by \(f\) is injective on \(V_0\), since its dual expectation sends \(zf\) to \(\lambda z\).
+\end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}representations-\allowbreak{}and-\allowbreak{}tower-\allowbreak{}compression.\allowbreak{}md:\allowbreak{}527-\allowbreak{}528; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}representations-\allowbreak{}and-\allowbreak{}tower-\allowbreak{}compression.\allowbreak{}md:\allowbreak{}547-\allowbreak{}547}
 \unituses{\ref{oa:normal-faithful-expected-represented-jones-towers-with-the-physical-cups-and-exact-index}}\end{unitnotes}
 \begin{standing}N⊂M are II₁ factors of finite index d, λ=d⁻¹. U⊂\_E V is a normal faithful expected nondegenerate representation of the physical inclusion; smoothness means N′∩Mⱼ⊂U′∩Vⱼ at all levels. T is the physical tracial tower completion.\end{standing}
@@ -8127,9 +8140,6 @@ For a small \(t>0\), choose \(r\) making (61.61) less than \(t\). For each refer
 \unituses{\ref{oa:relative-tracial-absorption-core-stability}}\end{unitnotes}
 \begin{standing}N⊂M are II₁ factors of finite index d, λ=d⁻¹. U⊂\_E V is a normal faithful expected nondegenerate representation of the physical inclusion; smoothness means N′∩Mⱼ⊂U′∩Vⱼ at all levels. T is the physical tracial tower completion.\end{standing}
 \begin{example}[{Index-four matrix spectator model has the Bell cup and normalized partial-trace dual}\unittag{0FS0}]\label{oa:index-four-matrix-spectator-model-has-the-bell-cup-and-normalized-partial-trace-dual}
-\par\noindent\textbf{Worked example: a matrix tower with a spectator factor}\par 
-\end{example}
-\begin{proof}
 Let \(P\) be a II₁ factor, \(N=P\subset M=\operatorname{Mat}_2(P)\) diagonally, \(U=\operatorname{Mat}_s(P)\), and \(V=\operatorname{Mat}_2(U)\). The expectation takes normalized trace on the first matrix leg; the square is nondegenerate and \([M:N]=4\). A common basis is \(a_{ab}=\sqrt2\,e_{ab}\otimes1\), \(a,b=1,2\). The next stage is
 
 \begin{equation*}
@@ -8142,8 +8152,8 @@ Let \(P\) be a II₁ factor, \(N=P\subset M=\operatorname{Mat}_2(P)\) diagonally
 \end{equation*}
 
 Its cup is the rank-one Bell projection in the two scalar matrix legs, tensored with \(1_U\). The dual expectation is normalized partial trace on the second leg, and sends this cup to \(\tfrac141\). The next basis is \(2a_{ab}e\). These are explicit II₁ models when the spectator is finite; the general theorem allows arbitrary \(U,V\).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}representations-\allowbreak{}and-\allowbreak{}tower-\allowbreak{}compression.\allowbreak{}md:\allowbreak{}855-\allowbreak{}868}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}representations-\allowbreak{}and-\allowbreak{}tower-\allowbreak{}compression.\allowbreak{}md:\allowbreak{}857-\allowbreak{}868}
 \unituses{\ref{oa:normal-faithful-expected-represented-jones-towers-with-the-physical-cups-and-exact-index}}\end{unitnotes}
 
 \section{Scalar cup expectations and tracial tunnel reflection}
@@ -8962,8 +8972,6 @@ For odd \(r\) choose \(t=A\); for even \(r\) choose \(t=AB\). The first two powe
 \begin{standing}The model uses G=S₃×ℤ, labels 1,(12)z,(23), alternating signs and odd/even weights (1/4,1/2,1/4) and (2/5,1/5,2/5). Opposite end inclusions use the ordered charge. All intervals and both half chains are taken in the physical tracial GNS closure.\end{standing}
 \begin{proposition}[{All ordinary and density-modified designated blocked cups exist with trace one hundredth}\unittag{0FI4}]\label{oa:all-ordinary-and-density-modified-designated-blocked-cups-exist-with-trace-one-hundredth}
 Use the original \(d=10\) cups. For every integer \(a\), the normalized blocked cup is
-\end{proposition}
-\begin{proof}
 \begin{equation*}
 Q_a=10e_{a+2}e_{a+1}e_{a+3}e_{a+2}\in M_{a+4},
 \qquad\tau(Q_a)=1/100.
@@ -8992,7 +9000,7 @@ g_ixg_i=E_{M_{-2i-2}}(\kappa_i^{1/2}x\kappa_i^{1/2})g_i
 The modified blocked cups also have parameter \(1/100\) and the corresponding distant commutations. This uses their own canonical density; no composed-density identity is inferred from index equality. In the local four-site matrix model, \(\kappa_i^{1/2}\) is the diagonal \(2^{-\mathbf1_{u=1}+\mathbf1_{v=1}}\) on the first pair. Exact arithmetic checks PG24's projection, physical trace and expectation onto the last pair as \(1/100\).
 
 The target in (65.14) is the actual ordinary \(Q_{2i-2}\), also of physical trace \(1/100\). The lower \(g_i\) lies in the stated domain for every \(m\ge i+1\). All projections, placements and scalar relative expectations therefore exist with their exact required normalization. The failure is the \textbf{pair map itself}. Hence its exact designated cup image, or a vanishing physical \(L^2\) error in that image, cannot be imposed on an unbounded subsequence.
-\end{proof}
+\end{proposition}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}shifted-\allowbreak{}comparisons-\allowbreak{}without-\allowbreak{}coherence.\allowbreak{}md:\allowbreak{}448-\allowbreak{}476}
 \unituses{\ref{oa:the-periodic-balanced-word-chain-is-an-ordinary-index-ten-jones-tower-with-a-generating-tunnel}, \ref{oa:physical-and-finite-module-dual-trace-profiles-of-all-balanced-odd-even-charge-blocks}, \ref{oa:canonical-rescaling-of-jones-cups-the-canonically-rescaled-cups-in-any-prescribed-jones-tunnel-obey-both}, \ref{oa:two-step-cups-and-composed-densities-normalized-four-cup-word}}\end{unitnotes}
 \begin{standing}The model uses G=S₃×ℤ, labels 1,(12)z,(23), alternating signs and odd/even weights (1/4,1/2,1/4) and (2/5,1/5,2/5). Opposite end inclusions use the ordered charge. All intervals and both half chains are taken in the physical tracial GNS closure.\end{standing}
@@ -10472,9 +10480,6 @@ Combining 70.3 for all targets, before selecting a bin, yields
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}joint-\allowbreak{}projection-\allowbreak{}transfer-\allowbreak{}and-\allowbreak{}partition-\allowbreak{}flow.\allowbreak{}md:\allowbreak{}178-\allowbreak{}198}
 \unituses{\ref{oa:joint-projection-transfer-target-mixing}}\end{unitnotes}
 \begin{example}[{A two-block M₂⊕M₂ model exhibits internal flow one, leakage one half and localized defect three despite uncut squared defect one}\unittag{0FL7}]\label{oa:joint-projection-transfer-matrix-flow}
-\par\noindent\textbf{A finite matrix calculation shows both flow terms}\par 
-\end{example}
-\begin{proof}
 Let \(A\) be the block diagonal \(\operatorname{Mat}_2\oplus\operatorname{Mat}_2\) inside \(B=\operatorname{Mat}_4\), with \(\operatorname{Tr}=\operatorname{Tr}_4/2\). Set \(e=\operatorname{diag}(e_{11},e_{11})\). The basis \(1,V\), where \(V\) swaps the two degree-two blocks, has \(d=t=2\), \(g=h=2\), and commutes with \(e\). Its right coefficient expansion is the usual diagonal/off-diagonal block expansion. The corner center measure is \(1/2,1/2\), \(\kappa=1\), and the larger center is scalar. This is a finite matrix model, not an asserted Jones core or type II rounding example.
 
 Take \(p=\operatorname{diag}(I_2,e_{11})\) and the two block-center projections \(z_1,z_2\). Then
@@ -10493,8 +10498,8 @@ dc\mathcal B_p(Z)=\frac32=1+\frac12.
 \end{equation*}
 
 Indeed the two internal cross blocks of \(V\) each have trace norm-square \(1/2\); the only leakage block has norm-square \(1/2\). Also \(\|[p,V]\|_2^2=1\). The localized squared defect sum is 3: the first cut has defect 2 and the second has defect 1. Thus (70.13) reads \(3=1+2\cdot1\).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}joint-\allowbreak{}projection-\allowbreak{}transfer-\allowbreak{}and-\allowbreak{}partition-\allowbreak{}flow.\allowbreak{}md:\allowbreak{}275-\allowbreak{}292}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}joint-\allowbreak{}projection-\allowbreak{}transfer-\allowbreak{}and-\allowbreak{}partition-\allowbreak{}flow.\allowbreak{}md:\allowbreak{}277-\allowbreak{}294}
 \unituses{\ref{oa:joint-projection-transfer-leakage}, \ref{oa:joint-projection-transfer-cut-defect}}\end{unitnotes}
 
 \section{Logarithmic partition bounds for core projections}
@@ -10737,11 +10742,9 @@ The strict inequality (71.21) and Theorem 71.5 give the boundary bound. Equation
 \begin{standing}For a finite-index II₁ inclusion of index d and actual core S⊂R put C=Z(S), F=Z(R), D₀=C∨F. Write P₀ for trace expectation onto F, Pκ(x)=P₀(κx), Qκ for the adjoint weighted transition to C, and T=QκP₀. Both marginals use τ. For a smaller canonical finite-trace projection p its dimension is ζ∈L¹(C)₊ and c=τ(ζ)>0.\end{standing}
 \begin{example}[{A symmetric two-label coupling has average width-one boundary (log 2)/2}\unittag{0FLU}]\label{oa:entropy-and-logarithmic-partition-boundary-a-symmetric-two-label-coupling-has-average-width-one-boundary-log-2}
 In (70.21), \(\zeta=(2,1)\), \(c=3/2\), \(\kappa=1\), and every coupling entry is \(1/4\). Set \(K=1,H=2,w=1\). The inside entropy sum is
-\end{example}
-\begin{proof}
 \(D_*=(\log2)/4\), because \(D(2\mid1)=2\log2-1\) and \(D(1\mid2)=1-\log2\). There is no zero cell loss. The absolute log cost is \(J=3\log2/4\); the average normalized boundary is exactly \((\log2)/2\), since \(\log2<1\). This is the finite matrix model already specified in Lesson 70, not a Jones-core realization.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}entropy-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}partition-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}315-\allowbreak{}315}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}entropy-\allowbreak{}and-\allowbreak{}logarithmic-\allowbreak{}partition-\allowbreak{}boundary.\allowbreak{}md:\allowbreak{}315-\allowbreak{}316}
 \unituses{\ref{oa:entropy-and-logarithmic-partition-boundary-two-central-expectations-define-a-positive-finite-coupling-with}, \ref{oa:entropy-and-logarithmic-partition-boundary-equal-coupling-marginals-control-internal-entropy-including-the-two}, \ref{oa:entropy-and-logarithmic-partition-boundary-a-uniform-shift-separates-two-logarithmic-values-with-their-capped}}\end{unitnotes}
 \begin{standing}For a finite-index II₁ inclusion of index d and actual core S⊂R put C=Z(S), F=Z(R), D₀=C∨F. Write P₀ for trace expectation onto F, Pκ(x)=P₀(κx), Qκ for the adjoint weighted transition to C, and T=QκP₀. Both marginals use τ. For a smaller canonical finite-trace projection p its dimension is ζ∈L¹(C)₊ and c=τ(ζ)>0. The bounded positive part of ζ is in [K,H] on its support, K>0; ζ is zero off that support. W=log(H/K), σ=‖ζ−Tζ‖₁/c, w>0 is log-bin width, and J=‖ζ−P₀ζ‖₁ in the joint abelian algebra. Zero is a separate cell. For applications of rounding use the actual unitary targets, finite common basis of size t, prior coefficient and target commutator controls, integer lower cutoff and trimming hypotheses in 70.4–70.5.\end{standing}
 \begin{example}[{A band from 256 to 1024 with defect at most 10⁻¹² satisfies the explicit rounding budget}\unittag{0FLV}]\label{oa:entropy-and-logarithmic-partition-boundary-a-band-from-256-to-1024-with-defect-at-most-10-satisfies-the}
@@ -11523,8 +11526,7 @@ The first five flag projections are \((1,1,1)\), the next four are \((0,1,1)\), 
 \begin{standing}Finite numerical central models use the stated probability weights for the three atoms or half the ordinary matrix trace on two equal-size summands.\end{standing}
 \begin{example}[{Swapping two unequal-rank blocks separates total defect from each level-set defect}\unittag{0FTT}]\label{oa:swapping-two-unequal-rank-blocks-separates-total-defect-from-each-level-set-defect}
 It is still invalid to split the total Følner estimate into separate estimates on the level sets of \(k\). Here is an exact finite matrix warning. Fix a positive integer \(k\). On \(\mathbb C^{k+1}\oplus\mathbb C^{k+1}\), take the block diagonal algebra, use scalar trace one half of ordinary matrix trace, put \(p=I_{k+1}\oplus(I_k\oplus0)\), and let \(u\) interchange the two blocks. Then
-\end{example}
-\begin{proof}
+
 \begin{equation*}
 \begin{gathered}
 \operatorname{Tr}(p)=(2k+1)/2,\\
@@ -11537,7 +11539,7 @@ It is still invalid to split the total Følner estimate into separate estimates 
 \end{equation*}
 
 Here \(z_1,z_2\) are the two disjoint block-center projections, rather than the nested flag projections. The two localized squared-defect ratios are both 2. They do not inherit the small whole-projection ratio. The example is finite dimensional and is not an actual-core counterexample. Indeed deleting the one extra rank gives the commuting projection \(I_k\oplus I_k\); the example does not refute constant-multiplicity rounding.
-\end{proof}
+\end{example}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}variable-\allowbreak{}integer-\allowbreak{}dimensions-\allowbreak{}and-\allowbreak{}central-\allowbreak{}flags.\allowbreak{}md:\allowbreak{}341-\allowbreak{}354}\end{unitnotes}
 
 \section{Variable-support transport and the first local form}
@@ -13695,8 +13697,7 @@ c_{k,r}\\
 A binomial coefficient with negative lower entry is zero. The weights follow from the path recurrence \(\mu(n+1)=\delta\mu(n)-\mu(n-1)\): its two roots are \(\sqrt2\) and \(1/\sqrt2\), so \(\mu(2r)=2^{r+1}-2^{-r}\). Multiplication by \(\delta^{-2k}=(2/9)^k\) gives 80.20. In particular the weights normalize the listed capacities, as also follows from the two-step trace restriction.
 
 At \(k=2\), take two copies of the outermost projection \(p\), each with ranks \((0,0,1)\). These are canonical representatives; two disjoint physical projections of this trace can be prescribed in a II₁ factor. Their scalar remainder is positive:
-\end{example}
-\begin{proof}
+
 \begin{equation*}
 \begin{gathered}
 \tau(p)=31/81,\\
@@ -13711,18 +13712,13 @@ H_3=(0,2,4,2),\\
 \end{equation*}
 
 The next ranks are obtained using the actual two-step path multiplicities: diagonal multiplicity one at the root and two elsewhere, with multiplicity one between adjacent endpoints. Although the outermost block remains overbooked at every level, its trace is not bounded below. The full cost, including any other overbooked blocks, tends to zero by 80.19. The outermost character from 79.7 assigns value two to the two-copy sum at every level. That norm trace cannot extend normally to the factorial completion, and it does not prevent small cuts measured by the inherited normal trace. This is an abstract trace and rank illustration; no identification with an actual amenable subfactor core is supplied by the example.
-
-\textbf{Exercise 80.3 --- extend the path table.} In Example 80.6 compute the total ranks, the capacities, and the exact cost at \(k=4\). Include every overbooked block.
-
-\textbf{Solution.} Applying the two-step multiplicities to \(H_3=(0,2,4,2)\) gives \(H_4=(2,8,12,8,2)\). The binomial difference formula gives \(c_4=(14,28,20,7,1)\). There is one excess rank at each of \(r=3,4\), and none elsewhere. Their minimal weights are \(254/6561\) and \(511/6561\). Therefore the full cost is \(765/6561=85/729\). Counting only the outermost excess would incorrectly report \(511/6561\). This is below \(127/729\), as Theorem 80.3 requires. The capacity calculations give a finite check; the vanishing limit for all levels follows from factoriality and the proved central limit, not from the first three entries of this table.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}central-\allowbreak{}capacity-\allowbreak{}and-\allowbreak{}small-\allowbreak{}support-\allowbreak{}cuts.\allowbreak{}md:\allowbreak{}278-\allowbreak{}292}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}central-\allowbreak{}capacity-\allowbreak{}and-\allowbreak{}small-\allowbreak{}support-\allowbreak{}cuts.\allowbreak{}md:\allowbreak{}278-\allowbreak{}307}
 \unituses{\ref{oa:path-trace-factoriality-half-line-factor}, \ref{oa:finite-trace-order-and-path-residuals-a-transcendental-factorial-path-representation-has-two-finite-origin}, \ref{oa:central-capacity-and-small-support-cuts-optimal-stage-cost-and-central-limit}}\end{unitnotes}
 \begin{standing}Bⱼ is an increasing chain of finite-dimensional unital algebras generating the finite tracial algebra S. At one common stage fix projections gᵢ, with total ranks H in each block of capacity n and minimal trace w.\end{standing}
 \begin{example}[{Two copies of the second summand in a two-factor AF completion have strictly positive optimal cut cost despite a positive scalar remainder}\unittag{0FFL}]\label{oa:central-capacity-and-small-support-cuts-nonfactor-two-summand-positive-cost}
 In the two-summand AF system of 78.7, take \(B_j=\operatorname{Mat}_{2^j}\oplus\operatorname{Mat}_{2^j}\), with block weights \(\alpha=\sqrt2/2\) and \(1-\alpha\). The completion is a direct sum of two hyperfinite factors. For two copies of \(g=(0,1)\),
-\end{example}
-\begin{proof}
+
 \begin{equation*}
 \begin{gathered}
 T(g_1)+T(g_2)=(0,2),\\
@@ -13734,8 +13730,8 @@ T(g_1)+T(g_2)=(0,2),\\
 \end{equation*}
 
 Physical disjointness in a containing factor and a positive scalar remainder therefore do not establish the central capacity condition. One entire copy can be removed in the second summand to attain the cost, or its removal can be distributed between the two copies. This is again an abstract diagnostic, not a counterexample to Popa's amenable-inclusion theorem. The unrestricted theorem still requires amenability to supply suitably controlled actual local selections, an alternative trace-fiber certificate, or another construction.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}central-\allowbreak{}capacity-\allowbreak{}and-\allowbreak{}small-\allowbreak{}support-\allowbreak{}cuts.\allowbreak{}md:\allowbreak{}309-\allowbreak{}309}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}central-\allowbreak{}capacity-\allowbreak{}and-\allowbreak{}small-\allowbreak{}support-\allowbreak{}cuts.\allowbreak{}md:\allowbreak{}309-\allowbreak{}321}
 \unituses{\ref{oa:central-capacity-and-small-support-cuts-optimal-stage-cost-and-central-limit}, \ref{oa:finite-trace-certificates-reducible-obstruction}}\end{unitnotes}
 \begin{standing}Bⱼ is an increasing chain of finite-dimensional unital algebras generating the finite tracial algebra S. At one common stage fix projections gᵢ, with total ranks H in each block of capacity n and minimal trace w. N⊊M are finite-index II₁ factors. A physical square has individually aligned whole-stage pieces rᵢ with canonical images gᵢ and a remaining fA₀ over ℂf, for A₀=N′∩M.\end{standing}
 \begin{corollary}[{A fixed aligned family admits arbitrarily cheap canonical cuts exactly when its total central trace is at most the central unit}\unittag{0FFM}]\label{oa:central-capacity-and-small-support-cuts-fixed-alignment-small-cuts}
@@ -14216,9 +14212,6 @@ These three facts prove (81.18).
 \unituses{\ref{oa:simultaneous-desired-branch-averaging-is-equivalent-to-a-single-joint-central-density-identity}, \ref{oa:joint-localization-bounds-retain-the-explicit-density-discrepancy-of-the-actual-core}}\end{unitnotes}
 \begin{standing}N⊂M is a finite-index II₁ inclusion, C=N′∩M, d=[M:N], and E\_C preserves normalized trace. Finite averages are convex combinations of N-unitary conjugations.\end{standing}
 \begin{example}[{An index-four tensor inclusion has an exact nonscalar relative norm average}\unittag{0FPY}]\label{oa:an-index-four-tensor-inclusion-has-an-exact-nonscalar-relative-norm-average}
-\par\noindent\textbf{A tensor example of the norm theorem}\par 
-\end{example}
-\begin{proof}
 Let \(Q\) be a II₁ factor and take \(N=Q\otimes1\subset M=Q\overline\otimes M_2(\mathbb C)\), of index \(4\). Then \(C=1\otimes M_2(\mathbb C)\). Choose \(p\in Q\) of trace \(1/k\) and \(b=b^*\in M_2(\mathbb C)\). Orthogonal unitary conjugates \(p_\ell=u_\ell p u_\ell^*\) can be chosen to sum to one. For \(x=p\otimes b\),
 
 \begin{equation*}
@@ -14232,8 +14225,8 @@ E_C(x)=1\otimes b/k,\\
 \end{equation*}
 
 For \(b=\operatorname{diag}(1,-1)\), the original operator has norm one and \(L^2\) norm \(1/\sqrt k\), while its exact average has norm \(1/k\). The nonzero relative-commutant mean remains. This example concerns the norm theorem; it does not prescribe the common-basis operator \(g\) or produce a density mismatch for an actual core.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}norm-\allowbreak{}averaging-\allowbreak{}and-\allowbreak{}central-\allowbreak{}density.\allowbreak{}md:\allowbreak{}294-\allowbreak{}308}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}norm-\allowbreak{}averaging-\allowbreak{}and-\allowbreak{}central-\allowbreak{}density.\allowbreak{}md:\allowbreak{}296-\allowbreak{}308}
 \unituses{\ref{oa:relative-dixmier-averaging-reaches-exactly-the-physical-relative-commutant-expectation}}\end{unitnotes}
 
 \section{Canonical cup and core densities and finite Følner costs}
@@ -16457,7 +16450,7 @@ Here hats denote actual represented-center lifts. The normal restriction to the 
 For completeness, the trace union bound for projections uses no commuting assumption. The bounded polar decomposition of \((1-a)c\), for projections \(a,c\), equates its left support \((a\vee c)-a\) and right support \(c-(a\wedge c)\). Hence
 \(\tau(a\vee c)+\tau(a\wedge c)=\tau(a)+\tau(c)\), and
 \(\tau(a\vee c)\leq\tau(a)+\tau(c)\).
-Induction and normality give the countable union bound. Apply it to \(1-q_j\):
+Induction and normality give the countable union bound.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}singular-\allowbreak{}hypertraces-\allowbreak{}jones-\allowbreak{}ideals-\allowbreak{}and-\allowbreak{}entropy.\allowbreak{}md:\allowbreak{}65-\allowbreak{}68}
 \unituses{\texttt{ext:\allowbreak{}bounded polar decomposition}}\end{unitnotes}
@@ -16484,9 +16477,10 @@ This uses only bounded operators and the continuous right action on \(L^2\).
 \begin{standing}Actual N⊂M and core S⊂R with common basis, A=⟨N,e⟩⊂B=⟨M,e⟩ and compatible M-central ψ restricting to τ; in the singular branch both represented-center restrictions are purely singular. For entropy d>4 and p,q,w,ℓ,Q,P are as in SC.1.\end{standing}
 \begin{lemma}[{Finite basis expansion extends to B over A at a nonfactor core}\unittag{0FQQ}]\label{oa:finite-basis-expansion-extends-to-b-over-a-at-a-nonfactor-core}
 The first part of 58.1, also used in 68.2, gives
+\(b_0=\sum_i a_iE_A(a_i^*b_0)\) for \(b_0\in B\). Its proof does not use factoriality of \(R\).
 \end{lemma}
 \begin{proof}
-\(b_0=\sum_i a_iE_A(a_i^*b_0)\) for \(b_0\in B\). Its proof does not use factoriality of \(R\). Here is that argument at the needed general scope. The normal map
+The normal map
 \(T(b_0)=\sum_i a_iE_A(a_i^*b_0)\)
 fixes \(\sum_i a_iA\) by common-basis orthogonality and \(E_A|_M=E_N\). This module contains one and is stable under left multiplication by \(M\), using the \(M/N\) expansion, and by \(e\), using \(ea_i=a_ie\). It contains every generator word in \(M,e\). Normality and ultraweak density give \(T=\mathrm{id}_B\).
 \end{proof}
@@ -17586,20 +17580,14 @@ In particular the averages \(h_n\) converge in state \(L^2\) to \(H=\Pi(h)\), so
 \begin{standing}Actual finite-index II₁ pair and core with A=⟨N,e⟩⊂B=⟨M,e⟩, common basis, central transfer, canonical expectation, d>4 cost a and compatible M-central ψ with physical trace τ.\end{standing}
 \begin{lemma}[{Dominated compatible restrictions admit a bounded fixed density in the state completion}\unittag{0FGJ}]\label{oa:dominated-compatible-restrictions-admit-a-bounded-fixed-density-in-the-state-completion}
 Suppose first that \(\sigma\leq C\psi\). Its restriction to the original \(U\) has a bounded positive density \(H_\sigma\in\mathfrak U\), \(0\leq H_\sigma\leq C1\), \(\alpha(H_\sigma)=1\), relative to the \textbf{new} normal trace \(\alpha\). Here is the construction without a normality assumption on the original restriction. On the dense original GNS vectors define the positive form
-\end{lemma}
-\begin{proof}
 \[
 F(x\Omega_\alpha,y\Omega_\alpha)=\sigma(\widehat{y^*x}).
 \]
 Domination gives \(0\leq F(x,x)\leq C\|x\Omega_\alpha\|^2\); polarization and Cauchy--Schwarz make it a well-defined bounded positive form. Hilbert-space Riesz representation gives a bounded positive operator between zero and \(C1\). The form commutes with multiplication by the original abelian algebra, hence with its von Neumann closure. The finite tracial commutant theorem M10.1, identity FC1, identifies the commutant of this abelian standard representation with \(\mathfrak U\) itself. The operator is multiplication by \(H_\sigma\). Thus the density exists with exactly the asserted bound.
 
-Apply (LC.3) to the original compatible state \(\sigma\). It gives \(\sigma T=\sigma\) on the smaller center. On \(L^2(\alpha)\) this says \(T^*H_\sigma=H_\sigma\). The fixed-space equality proved in LC.2 makes \(H_\sigma\in\mathfrak F\). Consequently
-\[
-\sigma(a)=\alpha(H_\sigma a)=\alpha(H_\sigma\bar a)
-\geq\lambda_\psi.
-\]
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}compatible-\allowbreak{}states-\allowbreak{}and-\allowbreak{}ergodic-\allowbreak{}cost.\allowbreak{}md:\allowbreak{}225-\allowbreak{}225}
+Apply (LC.3) to the original compatible state \(\sigma\). It gives \(\sigma T=\sigma\) on the smaller center. On \(L^2(\alpha)\) this says \(T^*H_\sigma=H_\sigma\). The fixed-space equality proved in LC.2 makes \(H_\sigma\in\mathfrak F\).
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}averaging-\allowbreak{}compatible-\allowbreak{}states-\allowbreak{}and-\allowbreak{}ergodic-\allowbreak{}cost.\allowbreak{}md:\allowbreak{}225-\allowbreak{}231}
 \unituses{\ref{oa:stationary-markov-transfer-on-the-actual-smaller-center}, \ref{oa:mean-ergodic-projection-for-a-hilbert-space-contraction}, \texttt{ext:\allowbreak{}finite tracial abelian commutant theorem}}\end{unitnotes}
 \begin{standing}Actual finite-index II₁ pair and core with A=⟨N,e⟩⊂B=⟨M,e⟩, common basis, central transfer, canonical expectation, d>4 cost a and compatible M-central ψ with physical trace τ.\end{standing}
 \begin{corollary}[{Global lower cost bounds and bounded-domination spectral endpoints}\unittag{0FGK}]\label{oa:global-lower-cost-bounds-and-bounded-domination-spectral-endpoints}
@@ -20922,9 +20910,6 @@ Replace \(D_{2n}^+\) and \(H_+\) by \(D_{2n}^-\) and \(H_-\) in LF.39--LF.41. Th
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-the-actual-lamplighter-commutants-are-full-endpoint-matrix-blocks}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-parity-of-the-final-origin-lamp-supplies-a-nonconstant}}\end{unitnotes}
 \begin{standing}For the five-label kernel example G=(⊕\_\{ℤ³\}ℤ/2)⋊ℤ³, s=(1,a,t₁,t₂,t₃) where a toggles the origin and t\_j translates. The outer Bernoulli action α acts on the second leg of P=(⊗M₅)⊗(⊗\_G M₂). Set φ\_\allowbreak{}±(x)=diag(α\_\allowbreak{}\{s\_\allowbreak{}i\textasciicircum{}±1\}(x)), M=P, N=φ\_+(P), and build alternate-sign predecessors. The inherited basis labels are uniform.\end{standing}
 \begin{lemma}[{The finite smaller-origin scalar trace fiber is exactly ℤ[1/5]∩[0,1] after each marked prefix}\unittag{0FBY}]\label{oa:general-tail-supports-and-controlled-tunnels-the-finite-smaller-origin-scalar-trace-fiber-is-exactly-1-5-0-1}
-\par\noindent\textbf{LF.14. Exact scalar trace fibers, at every prefix}\par 
-\end{lemma}
-\begin{proof}
 For a length \(r\) finite algebra \(D_r^\pm=\bigoplus_g\operatorname{Mat}_{n_g}\),
 \(\sum_g n_g=5^r\) and every minimal weight is \(5^{-r}\). Thus its projection trace set is exactly
 
@@ -20954,8 +20939,8 @@ f=1-\sum_i r_i\in N_k,
 \end{equation*}
 
 has an \textbf{unconditional exact finite certificate}. This is an actual trace-fiber calculation for this inclusion; factoriality or a unique norm trace is not an input.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}3198-\allowbreak{}3213}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}3200-\allowbreak{}3228}
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-the-actual-lamplighter-commutants-are-full-endpoint-matrix-blocks}, \ref{oa:inner-matching-of-arbitrarily-prescribed-finite-ordinary-tunnel-segments}}\end{unitnotes}
 \begin{standing}For the five-label kernel example G=(⊕\_\{ℤ³\}ℤ/2)⋊ℤ³, s=(1,a,t₁,t₂,t₃) where a toggles the origin and t\_j translates. The outer Bernoulli action α acts on the second leg of P=(⊗M₅)⊗(⊗\_G M₂). Set φ\_\allowbreak{}±(x)=diag(α\_\allowbreak{}\{s\_\allowbreak{}i\textasciicircum{}±1\}(x)), M=P, N=φ\_+(P), and build alternate-sign predecessors. The inherited basis labels are uniform.\end{standing}
 \begin{lemma}[{Two disjoint whole-origin projections with the same fixed rank class can have a strictly positive limiting packing loss}\unittag{0FBZ}]\label{oa:general-tail-supports-and-controlled-tunnels-two-disjoint-whole-origin-projections-with-the-same-fixed-rank}
@@ -21003,16 +20988,13 @@ There is still an exact residual repair retaining both physical supports. Their 
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-the-lamplighter-harmonic-martingales-give-nonfactor-core-centers}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-finite-smaller-origin-scalar-trace-fiber-is-exactly-1-5-0-1}, \ref{oa:central-capacity-and-small-support-cuts-optimal-stage-cost-and-central-limit}}\end{unitnotes}
 \begin{standing}For the five-label kernel example G=(⊕\_\{ℤ³\}ℤ/2)⋊ℤ³, s=(1,a,t₁,t₂,t₃) where a toggles the origin and t\_j translates. The outer Bernoulli action α acts on the second leg of P=(⊗M₅)⊗(⊗\_G M₂). Set φ\_\allowbreak{}±(x)=diag(α\_\allowbreak{}\{s\_\allowbreak{}i\textasciicircum{}±1\}(x)), M=P, N=φ\_+(P), and build alternate-sign predecessors. The inherited basis labels are uniform.\end{standing}
 \begin{lemma}[{The amenable index-25 lamplighter diagonal inclusion admits no generating ordinary tunnel}\unittag{0FC0}]\label{oa:general-tail-supports-and-controlled-tunnels-the-amenable-index-25-lamplighter-diagonal-inclusion-admits-no}
-\par\noindent\textbf{LF.17. No ordinary generating tunnel for this inclusion}\par 
-\end{lemma}
-\begin{proof}
 The center obstruction cannot be removed by choosing another ordinary tunnel. We spell out the compatibility beyond finite invariance. Match two tunnels successively by the actual one-step uniqueness 4.5. After their prefix through \(N_j\) is aligned, the next correcting unitary lies in that same \(N_j\); it commutes with \(N_j'\cap M=A_j\) and every old cup. Therefore the isomorphism between the finite commutants at stage \(j+1\) restricts to the already constructed one at stage \(j\). The inverse maps have the same compatibility.
 
 This constructs a compatible norm-preserving, adjoint-preserving, trace-preserving isomorphism of the increasing algebraic unions. Its \(L^2\) isometry extends to a unitary intertwining their left actions, so it extends to a normal isomorphism of their inherited-trace closures. In particular it transports LF.41's nonscalar center element. No infinite product of correcting unitaries is taken, and no coherent \textbf{spatial} conjugation is asserted. This is the complete finite-compatibility argument isolated in 46.6.
 
 A generating ordinary tunnel would have larger closure \(M\), a factor. This contradicts the transported center. Hence this all-smooth amenable inclusion has \textbf{no generating ordinary tunnel}. It is not strongly amenable in Popa's Definition 3.1.1, since its core is not ergodic. Any statement deducing ergodicity or generation from amenability alone is false. The necessary ergodic-core hypothesis must be retained in the original strong-amenability equivalence; the full equivalence is proved in 61.13--61.20.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}3332-\allowbreak{}3338}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}3334-\allowbreak{}3338}
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-the-index-25-diagonal-kernel-is-amenable-in-every-smooth}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-lamplighter-harmonic-martingales-give-nonfactor-core-centers}, \ref{oa:index-nine-boundary-intrinsic-closure}}\end{unitnotes}
 \begin{standing}For the five-label kernel example G=(⊕\_\{ℤ³\}ℤ/2)⋊ℤ³, s=(1,a,t₁,t₂,t₃) where a toggles the origin and t\_j translates. The outer Bernoulli action α acts on the second leg of P=(⊗M₅)⊗(⊗\_G M₂). Set φ\_\allowbreak{}±(x)=diag(α\_\allowbreak{}\{s\_\allowbreak{}i\textasciicircum{}±1\}(x)), M=P, N=φ\_+(P), and build alternate-sign predecessors. The inherited basis labels are uniform.\end{standing}
 \begin{theorem}[{A fixed 625-element unitary set obstructs common-stage approximation after the first prefix of the index-25 pair}\unittag{0FC1}]\label{oa:general-tail-supports-and-controlled-tunnels-a-fixed-625-element-unitary-set-obstructs-common-stage}
@@ -21704,8 +21686,6 @@ It is faithful as a kernel modulo inner automorphisms. A nonzero \(n\) scales th
 \unituses{\ref{oa:hyperfinite-corner-index-corner-approximation}, \ref{oa:general-tail-supports-and-controlled-tunnels-alternating-five-label-diagonal-endomorphisms-of-the-outer}}\end{unitnotes}
 \begin{standing}For the weighted five-branch model, H⊂G×ℤ has n≡total lamp parity mod 2. Its labels are 1,az,t₁,t₂,t₃, trace character λⁿ, ν=(1,λ,1,1,1), w\_i\textasciicircum{}±=ν\_i\textasciicircum{}±¹/S\_±, S\_±=4+λ\textasciicircum{}±¹ and d=S₊S₋. The stable diagonal factors and coherent finite corner have their actual alternating cups. Unless varying λ explicitly use λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³.\allowbreak{} U=Z(S), V=Z(R), r\_i=E\_V(p\_i), R\_i their coefficient-center images, w\_i=w\_i⁺.\end{standing}
 \begin{lemma}[{Alternating weighted diagonal factors have actual stable basic constructions with Markov constant 1/d}\unittag{0FCH}]\label{oa:general-tail-supports-and-controlled-tunnels-alternating-weighted-diagonal-factors-have-actual-stable-basic}
-\par\noindent\textbf{WM.2. Stable Jones triples with actual weighted cups}\par 
-
 Peeling the first fixed \(Q\)-coordinate identifies \(\mathcal P=\operatorname{Mat}_5\bar\otimes\mathcal P\), compatibly with the action. Define
 
 \begin{equation*}
@@ -21715,8 +21695,7 @@ Peeling the first fixed \(Q\)-coordinate identifies \(\mathcal P=\operatorname{M
 \end{equation*}
 
 The trace scales of these normal factor embeddings are \(S_\epsilon/5\). Their normal trace-preserving expectations, expressed on the input coefficient algebra, are
-\end{lemma}
-\begin{proof}
+
 \begin{equation*}
 \phi_\epsilon^{-1} E_\epsilon([x_{ij}])
 =\sum_i w_i^\epsilon\alpha_{s_i^{-\epsilon}}(x_{ii}).
@@ -21742,8 +21721,8 @@ The triple \(\phi_\epsilon\phi_{-\epsilon}(\mathcal P)\subset\phi_\epsilon(\math
 All coefficients are strictly positive. These products give both full matrix coordinates; the middle diagonal automorphisms are onto and supply all tail coefficients. Thus the middle factor and the cup generate the whole upper factor. These are compression, generation and Markov normalization checks, not an index-only recognition. Faithfulness of the Jones representation follows from the common full corner, or the finite right-ideal proof in 4.2--4.5 after common finite compression.
 
 Put \(\sigma_j=(-1)^{j+1}\), \(\Phi_0=\mathrm{id}\), \(\Phi_r=\phi_{\sigma_1}\cdots\phi_{\sigma_r}\), and \(\mathcal L_r=\Phi_r(\mathcal P)\). This is a stable marked ordinary tunnel. Its \(j\)-th cup is \(\Phi_j(p_{\sigma_{j+1}})\), commuting with \(\mathcal L_{j+2}\).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4169-\allowbreak{}4195; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4205-\allowbreak{}4205}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4171-\allowbreak{}4205}
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-the-parity-constrained-five-label-group-acts-outerly-modulo}, \ref{oa:towers-and-tunnels-the-projection-expectation-e-n-f-1-d-characterizes-downward-jones-projections-and}}\end{unitnotes}
 \begin{standing}For the weighted five-branch model, H⊂G×ℤ has n≡total lamp parity mod 2. Its labels are 1,az,t₁,t₂,t₃, trace character λⁿ, ν=(1,λ,1,1,1), w\_i\textasciicircum{}±=ν\_i\textasciicircum{}±¹/S\_±, S\_±=4+λ\textasciicircum{}±¹ and d=S₊S₋. The stable diagonal factors and coherent finite corner have their actual alternating cups. Unless varying λ explicitly use λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³.\allowbreak{} U=Z(S), V=Z(R), r\_i=E\_V(p\_i), R\_i their coefficient-center images, w\_i=w\_i⁺.\end{standing}
 \begin{lemma}[{Coherent equal-trace compressions realize the stable weighted tower as one actual nonextremal finite-factor tunnel}\unittag{0FCI}]\label{oa:general-tail-supports-and-controlled-tunnels-coherent-equal-trace-compressions-realize-the-stable-weighted}
@@ -21932,9 +21911,6 @@ The second equation tests the first-label conditional expectation in WM.21. The 
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-all-finite-weighted-tunnel-commutants-are-actual-endpoint-blocks}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-projected-alternating-weighted-walks-have-a-uniform-green}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-parity-of-the-final-origin-lamp-supplies-a-nonconstant}}\end{unitnotes}
 \begin{standing}For the weighted five-branch model, H⊂G×ℤ has n≡total lamp parity mod 2. Its labels are 1,az,t₁,t₂,t₃, trace character λⁿ, ν=(1,λ,1,1,1), w\_i\textasciicircum{}±=ν\_i\textasciicircum{}±¹/S\_±, S\_±=4+λ\textasciicircum{}±¹ and d=S₊S₋. The stable diagonal factors and coherent finite corner have their actual alternating cups. Unless varying λ explicitly use λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³.\allowbreak{} U=Z(S), V=Z(R), r\_i=E\_V(p\_i), R\_i their coefficient-center images, w\_i=w\_i⁺.\end{standing}
 \begin{lemma}[{The weighted core commutant consists of five full-center diagonal branches with explicit inherited measures}\unittag{0FCM}]\label{oa:general-tail-supports-and-controlled-tunnels-the-weighted-core-commutant-consists-of-five-full-center-diagonal}
-\par\noindent\textbf{WM.9. The actual core commutant and its center probabilities}\par 
-\end{lemma}
-\begin{proof}
 Write \(U=Z(S)\), \(V=Z(R)\), and \(C_0=S'\cap R\). In the finite word coordinates the smaller algebra is \(1_5\otimes D_n^-\) inside \(D_{n+1}^+\). Its commutant consists of diagonal first labels \(i\) and scalars on each full suffix endpoint block: an off-diagonal first-label entry commuting with a suffix block would require \(s_i g=s_j g\), hence \(i=j\). Expectations and bounded \(L^2\) limits therefore give the whole commutant
 
 \begin{equation*}
@@ -21977,8 +21953,8 @@ These equations, together with WM.12--WM.13 and the bounded trace expectations d
 \end{equation*}
 
 Thus its first-label likelihood on the larger center is genuinely nonconstant.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4410-\allowbreak{}4416; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4422-\allowbreak{}4449}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4412-\allowbreak{}4453}
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-alternating-weighted-diagonal-factors-have-actual-stable-basic}, \ref{oa:general-tail-supports-and-controlled-tunnels-all-finite-weighted-tunnel-commutants-are-actual-endpoint-blocks}, \ref{oa:general-tail-supports-and-controlled-tunnels-an-explicit-rational-trace-character-gives-strictly-positive-lamp}}\end{unitnotes}
 \begin{standing}For the weighted five-branch model, H⊂G×ℤ has n≡total lamp parity mod 2. Its labels are 1,az,t₁,t₂,t₃, trace character λⁿ, ν=(1,λ,1,1,1), w\_i\textasciicircum{}±=ν\_i\textasciicircum{}±¹/S\_±, S\_±=4+λ\textasciicircum{}±¹ and d=S₊S₋. The stable diagonal factors and coherent finite corner have their actual alternating cups. Unless varying λ explicitly use λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³.\allowbreak{} U=Z(S), V=Z(R), r\_i=E\_V(p\_i), R\_i their coefficient-center images, w\_i=w\_i⁺.\end{standing}
 \begin{lemma}[{The true normalized right-module dual density on the weighted core is determined by the inverse branch probabilities}\unittag{0FCN}]\label{oa:general-tail-supports-and-controlled-tunnels-the-true-normalized-right-module-dual-density-on-the-weighted}
@@ -22089,9 +22065,6 @@ These formulas compute the required joint objects through the intrinsic normal c
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-the-weighted-core-commutant-consists-of-five-full-center-diagonal}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-true-normalized-right-module-dual-density-on-the-weighted}, \ref{oa:cup-density-cost-finite-cup-reduction}}\end{unitnotes}
 \begin{standing}For the weighted five-branch model, H⊂G×ℤ has n≡total lamp parity mod 2. Its labels are 1,az,t₁,t₂,t₃, trace character λⁿ, ν=(1,λ,1,1,1), w\_i\textasciicircum{}±=ν\_i\textasciicircum{}±¹/S\_±, S\_±=4+λ\textasciicircum{}±¹ and d=S₊S₋. The stable diagonal factors and coherent finite corner have their actual alternating cups. Unless varying λ explicitly use λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³.\allowbreak{} U=Z(S), V=Z(R), r\_i=E\_V(p\_i), R\_i their coefficient-center images, w\_i=w\_i⁺.\end{standing}
 \begin{example}[{The original joint-cost operator of a fully amenable weighted example has strictly positive inherited trace}\unittag{0FCP}]\label{oa:general-tail-supports-and-controlled-tunnels-the-original-joint-cost-operator-of-a-fully-amenable-weighted}
-\par\noindent\textbf{WM.12. Strictly positive original operator cost}\par 
-\end{example}
-\begin{proof}
 Since \(P_0w=1\) and \(P_0\ell=c_0+(c_1-c_0)r_1\), and the physical weighted mean of \(k_C\) is one,
 
 \begin{equation*}
@@ -22113,8 +22086,8 @@ The larger center witness in WM.29 has norm at most one. Contractivity of normal
 \end{equation*}
 
 Thus \(w\ne\ell\), and the original lifted positive operator \(\mathfrak a\) is nonzero. This refutes an unrestricted deduction of \textbf{operator} joint balance \(w=\ell\), or of equality of the original normal modified core and ambient expectations, from all-smooth amenability. It also proves that the class is outside the scalar, endpoint and generating-core zero-cost cases.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4553-\allowbreak{}4575}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}4555-\allowbreak{}4575}
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-all-smooth-amenability-of-the-stable-weighted-lamplighter}, \ref{oa:general-tail-supports-and-controlled-tunnels-an-explicit-rational-trace-character-gives-strictly-positive-lamp}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-weighted-core-commutant-consists-of-five-full-center-diagonal}, \ref{oa:general-tail-supports-and-controlled-tunnels-the-actual-two-joint-expectations-and-the-two-cost-labels-are}}\end{unitnotes}
 \begin{standing}For the weighted five-branch model, H⊂G×ℤ has n≡total lamp parity mod 2. Its labels are 1,az,t₁,t₂,t₃, trace character λⁿ, ν=(1,λ,1,1,1), w\_i\textasciicircum{}±=ν\_i\textasciicircum{}±¹/S\_±, S\_±=4+λ\textasciicircum{}±¹ and d=S₊S₋. The stable diagonal factors and coherent finite corner have their actual alternating cups. Unless varying λ explicitly use λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³.\allowbreak{} U=Z(S), V=Z(R), r\_i=E\_V(p\_i), R\_i their coefficient-center images, w\_i=w\_i⁺.\end{standing}
 \begin{lemma}[{Final-lamp signs give central self-adjoint unitaries in the two actual cores with explicit branch transformations}\unittag{0FCQ}]\label{oa:general-tail-supports-and-controlled-tunnels-final-lamp-signs-give-central-self-adjoint-unitaries-in-the-two}
@@ -23259,9 +23232,6 @@ This proves the lamp-flip failure for both constructed state families and their 
 \unitalso{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}5744-\allowbreak{}5748}\end{unitnotes}
 \begin{standing}For the weighted five-branch model, H⊂G×ℤ has n≡total lamp parity mod 2. Its labels are 1,az,t₁,t₂,t₃, trace character λⁿ, ν=(1,λ,1,1,1), w\_i\textasciicircum{}±=ν\_i\textasciicircum{}±¹/S\_±, S\_±=4+λ\textasciicircum{}±¹ and d=S₊S₋. The stable diagonal factors and coherent finite corner have their actual alternating cups. Unless varying λ explicitly use λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³.\allowbreak{} U=Z(S), V=Z(R), r\_i=E\_V(p\_i), R\_i their coefficient-center images, w\_i=w\_i⁺.\end{standing}
 \begin{lemma}[{Height-plane lamp parities give a normal equivariant Laurent-series observable in the fixed weighted core with its own two distinct geometric laws}\unittag{0FDE}]\label{oa:general-tail-supports-and-controlled-tunnels-height-plane-lamp-parities-give-a-normal-equivariant-laurent}
-\par\noindent\textbf{NZ.6. A genuine affine observable in the fixed center, and its exact limitation}\par 
-\end{lemma}
-\begin{proof}
 The fixed WM.22 model has its own normal affine observable. This uses the actual central lamps \(L_x\in Z(W)\), their normal laws in the two original measures, and their action E14.9. Under either normal law the actual raw height walk has negative pair drift. Hence it visits any fixed height only finitely many times, has an upper bound on all its heights, and leaves only finitely many lit lamps in any fixed height plane. These are almost-sure consequences of the original independent bounded increments and their strict negative expectation.
 
 For each integer \(r\), the finite products of \(L_x\) over an increasing exhaustion of the plane \(h(x)=r\) therefore converge almost surely and in bounded \(L^2\) to a central self-adjoint unitary \(C_r\). The normal full-center lamp identification makes this a strong limit in \(Z(W)\). If \(b_r=(1-C_r)/2\), its joint spectrum consists normally of bits with \(b_r=0\) above a finite random height. Thus
@@ -23293,8 +23263,8 @@ It does not identify the normal pushforward \(\nu_U\) with NZ.3, and does not id
 This follows by testing the defining normal RN identity on functions of \(X\). Conditional expectation preserves the original positive bounds, but generally
 \(\log\overline D_g\ne E_{\mu_U}(\log D_g\mid X)\).
 Moreover an arbitrary singular invariant state need not commute with this normal conditional expectation. Thus compact-ball escape alone gives no character separation for the full original \(D_g\).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}5900-\allowbreak{}5914; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}5918-\allowbreak{}5928}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}5902-\allowbreak{}5932}
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-final-lamp-signs-give-central-self-adjoint-unitaries-in-the-two}, \ref{oa:general-tail-supports-and-controlled-tunnels-invariant-center-states-and-all-compatible-physical-states-in-the}, \ref{oa:general-tail-supports-and-controlled-tunnels-both-original-normal-center-measures-have-exact-geometric-high}, \ref{oa:general-tail-supports-and-controlled-tunnels-an-explicitly-normalized-weighted-additive-haar-measure-on}, \ref{oa:general-tail-supports-and-controlled-tunnels-an-amenable-nonsingular-action-with-normalized-derivatives-can}}\end{unitnotes}
 
 \section{Weighted diagonal subfactors, endpoint boundaries and compatible states}
@@ -23972,8 +23942,6 @@ rather than a claim about a stationary subalgebra.
 \begin{proposition}[{All five original WM likelihoods and derivatives on the full lamp center}\unittag{0FUV}]\label{oa:all-five-original-wm-likelihoods-and-derivatives-on-the-full-lamp-center}
 The original two normal center measures are now exactly
 \(\mu_U=m_U,\mu_V=m_V\) in these coordinates. For every bounded
-\end{proposition}
-\begin{proof}
 measurable \(F\), conditioning on the actual first physical branch gives
 \begin{equation*}
 \int R_iF\,dm_V
@@ -23994,8 +23962,8 @@ Indeed the identity branch of FWT.27 gives
 \(dm_U/dm_V=R_0/w_0^+\). Nothing in FWT.27 replaces the full
 derivative by its conditional expectation on the height or affine
 observable.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}7661-\allowbreak{}7678}
+\end{proposition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}7661-\allowbreak{}7682}
 \unituses{\ref{oa:the-two-actual-wm-tracial-af-core-centers-are-the-entire-configuration-tail}, \ref{oa:equivalent-full-wm-stationary-configuration-laws-and-quasi-invariant-group-action}}\end{unitnotes}
 \begin{standing}The original fixed WM.22 group H consists of finite F₂ lamps on Z³, a spatial vector and an integer of the lamp parity. The alternating five-label action has one multiplier λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³ and four unit multipliers, with original two phase laws, likelihoods, trace weights and physical group action. In height-cluster assertions use the two T15 conditional families and their actual joint Cesàro cluster.\end{standing}
 \begin{proposition}[{Finite full-endpoint counts approximate all WM branch likelihoods in normal L²}\unittag{0FUW}]\label{oa:finite-full-endpoint-counts-approximate-all-wm-branch-likelihoods-in-normal-l2}
@@ -25023,8 +24991,9 @@ The nonnegative radicand follows from \(\phi_L(H)\ge0\).
 Exactly the same three bounds hold pointwise with
 \(\phi_L(F)\) replaced by \(\mathcal A_L(F)\).
 Thus they control all five full original likelihoods at every finite
+average, without a singular-state passage through normal \(L^2\) limits.
 \end{corollary}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}9215-\allowbreak{}9229}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}9215-\allowbreak{}9230}
 \unituses{\ref{oa:bounded-coboundary-and-reciprocal-tangent-estimates-for-the-five-actual-wm-likelihoods}, \ref{oa:uniform-finite-f-lner-dimension-error-holds-on-the-full-original-center}}\end{unitnotes}
 \begin{standing}The original fixed WM.22 group H consists of finite F₂ lamps on Z³, a spatial vector and an integer of the lamp parity. The alternating five-label action has one multiplier λ=1+2⁻³¹·25⁻¹⁹⁸¹⁵³ and four unit multipliers, with original two phase laws, likelihoods, trace weights and physical group action. In height-cluster assertions use the two T15 conditional families and their actual joint Cesàro cluster.\end{standing}
 \begin{corollary}[{Explicit two-sided roots bound all five finite likelihood means}\unittag{0FVW}]\label{oa:explicit-two-sided-roots-bound-all-five-finite-likelihood-means}
@@ -27198,9 +27167,6 @@ has coefficient sum zero in every orbit and is therefore an integer linear combi
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-exact-permutation-orbit-residual}, \ref{oa:general-tail-supports-and-controlled-tunnels-orbit-occurrence-allocation}}\end{unitnotes}
 \begin{standing}N⊊M are II₁ factors of finite index d with normalized physical trace τ. N=N₀⊃N₁⊃⋯ is a marked ordinary tunnel, A\_j=N\_j′∩M and B\_j=N\_j′∩N. The inherited-trace closures form the core pair S⊂R. In the canonical expected representation e=e\_R, A=⟨N,e⟩⊂B=⟨M,e⟩, Tr(e)=1. At a prescribed prefix Nₖ and stage j, Fⱼᴸ=Nⱼ′∩L for L=M,N,Nₖ. In each row retain both the physical trace τ and the module dimension trace ρⱼᴸ normalized by [L:Nⱼ]. A marked near-cover has separately aligned cells rᵢ=UᵢgᵢUᵢ* with Uᵢ∈Nₖ and old residual fAₖ over fBₖ over ℂf.\end{standing}
 \begin{corollary}[{Every actual marked near-cover can be completed with its whole physical residual at added target error at most 2‖y‖(vτ/h)\textasciicircum{}(1/4) and with separately transported trace data}\unittag{0FNE}]\label{oa:general-tail-supports-and-controlled-tunnels-any-marked-near-cover-has-full-physical-return}
-\par\noindent\textbf{The original whole residual and three marked rows}\par 
-\end{corollary}
-\begin{proof}
 Use the actual source coordinates \(r_i=V_ig_iV_i^*\), \(V_i\in\mathcal U(N_k)\), with orthogonal physical old supports, and \(f=1-\sum_i r_i\). Keep the original continuations and cups as specified above. Define
 
 \begin{equation*}
@@ -27242,8 +27208,8 @@ For the old residual component \(b_y\in fA_k\), choose a norm-preserving lift \(
 \end{equation*}
 
 It uses the actual cuts and exact residual equality just proved; no proximity of \(v\) to one is required. Thus every finite marked near-cover can be completed with arbitrarily small added physical target error.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}11559-\allowbreak{}11588; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}11592-\allowbreak{}11601}
+\end{corollary}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}11561-\allowbreak{}11601}
 \unituses{\ref{oa:general-tail-supports-and-controlled-tunnels-exact-permutation-orbit-residual}, \ref{oa:general-tail-supports-and-controlled-tunnels-sharper-full-marked-physical-return}, \ref{oa:general-tail-supports-and-controlled-tunnels-strict-exchange-physical-completion}}\end{unitnotes}
 \begin{standing}N⊊M are II₁ factors of finite index d with normalized physical trace τ. N=N₀⊃N₁⊃⋯ is a marked ordinary tunnel, A\_j=N\_j′∩M and B\_j=N\_j′∩N. The inherited-trace closures form the core pair S⊂R. In the canonical expected representation e=e\_R, A=⟨N,e⟩⊂B=⟨M,e⟩, Tr(e)=1. At a prescribed prefix Nₖ and stage j, Fⱼᴸ=Nⱼ′∩L for L=M,N,Nₖ. In each row retain both the physical trace τ and the module dimension trace ρⱼᴸ normalized by [L:Nⱼ]. A marked near-cover has separately aligned cells rᵢ=UᵢgᵢUᵢ* with Uᵢ∈Nₖ and old residual fAₖ over fBₖ over ℂf.\end{standing}
 \begin{corollary}[{Any completed full whole-cell family has a unital matrix algebra of arbitrary prescribed order in Nₖ commuting with its upper row}\unittag{0FNF}]\label{oa:general-tail-supports-and-controlled-tunnels-full-return-has-commuting-matrix-of-any-order}
@@ -30297,8 +30263,6 @@ Q_m(g^+)-\lambda\kappa
 \unituses{\ref{oa:actual-tunnel-finite-upper-averaging}, \ref{oa:canonical-rescaling-of-jones-cups-a-normalized-positive-commutant-density-produces-an-actual-cup-implementing}}\end{unitnotes}
 \begin{standing}Ordinary Jones towers and tunnels are for finite-index inclusions of II₁ factors with normalized physical trace, index d and λ=1/d. Expectations between physical finite tracial stages preserve the same trace unless a different density is specified. For P⊂Q⊂R=⟨Q,e⟩, κ is the invertible central density of the normalized module trace on P′∩Q relative to τ\_Q. η(z)=J\_Qz*J\_Q, g=κ¹ᐟ²eκ¹ᐟ² is the canonical modified cup, and the affinity is τ\_Q(√κ). T is the physical upward tracial completion, B\_\{j,m\}=M\_j′∩M\_m, B\_j=M\_j′∩T and D\_j=B\_j′∩T; expectations marked τ use the same physical trace. When generation is required, (∪\_m M\_\{−m\}′∩M)″=M.\end{standing}
 \begin{proposition}[{The finite reflected lower modified-cup error has weighted square norm at least λ²τ((κ−1)²) at every depth}\unittag{0FO5}]\label{oa:actual-tunnel-finite-reflected-error-floor}
-\par\noindent\textbf{ACT.3. The finite reflected lower error has the same positive floor}\par 
-
 Use the coherent faithful normal representations of each finite stage on \(L^2(M)\), and write \(\Theta(x)=Jx^*J\). For the fixed \(i\ge1\) and each \(m\ge i+1\), the exact lower endpoints are
 
 \begin{equation*}
@@ -30322,19 +30286,6 @@ s_m(x)=t_m(\zeta_{m,i}x),\qquad
 
 Let \(g_i^-\) be the canonical lower modified cup for \(M_{-i-1}\subset M_{-i}\). The finite cup identity is \(\Theta(g_i^-)=g^+\), with the upper \(\kappa\) in (ACT.2). It is not the ordinary cup image.
 
-\begin{equation*}
-\begin{aligned}
-t_m(\zeta_{m,i}r_m^2)
-&=\|E_{H_{m,i}}(g^+)-\lambda1\|_2^2\\
-&=\lambda^2\tau((\kappa-1)^2)
-+\|\kappa^{1/2}f_m\kappa^{1/2}\|_2^2.
-\end{aligned}
-\tag{ACT.15}
-\end{equation*}
-
-Every equality in (ACT.15) concerns one finite anti-isomorphism and actual physical expectations. Its weighted left side is bounded below by the fixed positive bias at \textbf{every} nonextremal depth. This makes the proposed implication
-\end{proposition}
-\begin{proof}
 The two physical expectations onto \(K_{m,i}\), computed from \(t_m\) or \(s_m\), agree. Indeed \(Z(F_{m,i})\subset K_{m,i}\), so \(\zeta_{m,i}\in K_{m,i}\). For \(k\in K_{m,i}\), trace pairing and bimodularity give
 
 \[
@@ -30353,6 +30304,7 @@ r_m=E_{K_{m,i}}^{t_m}(g_i^-)-\lambda1.
 \end{equation*}
 
 It is self-adjoint, and the finite trace identity gives
+
 \begin{equation*}
 \begin{aligned}
 t_m(\zeta_{m,i}r_m^2)
@@ -30362,8 +30314,19 @@ t_m(\zeta_{m,i}r_m^2)
 \end{aligned}
 \tag{ACT.15}
 \end{equation*}
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}14923-\allowbreak{}14946; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}14958-\allowbreak{}14977}
+
+Every equality in (ACT.15) concerns one finite anti-isomorphism and actual physical expectations. Its weighted left side is bounded below by the fixed positive bias at \textbf{every} nonextremal depth. This makes the proposed implication
+
+\begin{equation*}
+\|r_m\|_{2,t_m}\to0
+\quad\Longrightarrow\quad
+\|r_m\|_{2,s_m}\to0
+\tag{ACT.16}
+\end{equation*}
+
+false for these particular original modified-cup errors, whenever the original tunnel generates. The conclusion is stronger than a counterexample using unrelated commutative finite algebras. It is also distinct from the positive distance between the two cup projections: (ACT.15) concerns their actual finite relative-commutant expectations.
+\end{proposition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}14925-\allowbreak{}14986}
 \unituses{\ref{oa:actual-tunnel-reflected-modified-cup}, \ref{oa:actual-tunnel-relative-expectation-reflection}, \ref{oa:actual-tunnel-orthogonal-modified-cup-bias}}\end{unitnotes}
 \begin{standing}Ordinary Jones towers and tunnels are for finite-index inclusions of II₁ factors with normalized physical trace, index d and λ=1/d. Expectations between physical finite tracial stages preserve the same trace unless a different density is specified. For P⊂Q⊂R=⟨Q,e⟩, κ is the invertible central density of the normalized module trace on P′∩Q relative to τ\_Q. η(z)=J\_Qz*J\_Q, g=κ¹ᐟ²eκ¹ᐟ² is the canonical modified cup, and the affinity is τ\_Q(√κ). T is the physical upward tracial completion, B\_\{j,m\}=M\_j′∩M\_m, B\_j=M\_j′∩T and D\_j=B\_j′∩T; expectations marked τ use the same physical trace. When generation is required, (∪\_m M\_\{−m\}′∩M)″=M.\end{standing}
 \begin{theorem}[{In every generating nonextremal ordinary tunnel the lower modified-cup errors vanish in physical L² but their reflected L² norms stay bounded away from zero}\unittag{0FO6}]\label{oa:actual-tunnel-lower-error-no-trace-transfer}
@@ -30415,9 +30378,6 @@ First take \(m\ge k\), then let \(k\) grow. This proves \(\|r_m\|_{2,t_m}\to0\),
 \unituses{\ref{oa:actual-tunnel-l-two-algebra-intersection}, \ref{oa:actual-tunnel-finite-reflected-error-floor}, \ref{oa:canonical-rescaling-of-jones-cups-a-normalized-positive-commutant-density-produces-an-actual-cup-implementing}, \ref{oa:canonical-rescaling-of-jones-cups-finite-duality-sends-the-central-trace-density-to-the-reflected-inverse}}\end{unitnotes}
 \begin{standing}Ordinary Jones towers and tunnels are for finite-index inclusions of II₁ factors with normalized physical trace, index d and λ=1/d. Expectations between physical finite tracial stages preserve the same trace unless a different density is specified. For P⊂Q⊂R=⟨Q,e⟩, κ is the invertible central density of the normalized module trace on P′∩Q relative to τ\_Q. η(z)=J\_Qz*J\_Q, g=κ¹ᐟ²eκ¹ᐟ² is the canonical modified cup, and the affinity is τ\_Q(√κ). T is the physical upward tracial completion, B\_\{j,m\}=M\_j′∩M\_m, B\_j=M\_j′∩T and D\_j=B\_j′∩T; expectations marked τ use the same physical trace. When generation is required, (∪\_m M\_\{−m\}′∩M)″=M.\end{standing}
 \begin{theorem}[{Weighted reflected cup errors decrease to the fixed density bias plus the κ-weighted ordinary bicommutant cup variance}\unittag{0FO7}]\label{oa:actual-tunnel-infinite-physical-bias}
-\par\noindent\textbf{ACT.5. The physical infinite limit retains exactly the same bias}\par 
-\end{theorem}
-\begin{proof}
 Put \(B_i=M_i'\cap T\) and \(D_i=B_i'\cap T\). Normal finite-stage expectations show \(B_i=(\bigcup_mV_{m,i})''\). The decreasing physical Haar projections therefore converge in \(L^2(T)\) to \(E_{D_i}\). In particular
 
 \[
@@ -30445,14 +30405,13 @@ Even if the original physical scalar-cup statement holds, the weighted lower err
 (M'\cap T)'\cap T=M
 \tag{ACT.20}
 \end{equation*}
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}15020-\allowbreak{}15043}
+
+under the original strongly amenable/generating hypotheses, without extremality or finite depth. This unit corrects one false analytic step in that full problem. It does not replace (ACT.20) by a conditional criterion or assert a counterexample to (ACT.20).
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}15022-\allowbreak{}15050}
 \unituses{\ref{oa:actual-tunnel-physical-commutant-closure}, \ref{oa:actual-tunnel-physical-haar-limit}, \ref{oa:actual-tunnel-orthogonal-modified-cup-bias}, \ref{oa:actual-tunnel-finite-reflected-error-floor}}\end{unitnotes}
 \begin{standing}Ordinary Jones towers and tunnels are for finite-index inclusions of II₁ factors with normalized physical trace, index d and λ=1/d. Expectations between physical finite tracial stages preserve the same trace unless a different density is specified. For P⊂Q⊂R=⟨Q,e⟩, κ is the invertible central density of the normalized module trace on P′∩Q relative to τ\_Q. η(z)=J\_Qz*J\_Q, g=κ¹ᐟ²eκ¹ᐟ² is the canonical modified cup, and the affinity is τ\_Q(√κ). T is the physical upward tracial completion, B\_\{j,m\}=M\_j′∩M\_m, B\_j=M\_j′∩T and D\_j=B\_j′∩T; expectations marked τ use the same physical trace. When generation is required, (∪\_m M\_\{−m\}′∩M)″=M.\end{standing}
 \begin{corollary}[{At the reindexed two-step target the lower modified-cup squared error has positive physical floor d⁻⁴τ((κ\_blk−1)²)}\unittag{0FO8}]\label{oa:actual-tunnel-actual-blocked-bias}
-\par\noindent\textbf{ACT.6. Exact two-step endpoints and the original source indexing}\par 
-\end{corollary}
-\begin{proof}
 In the original source, \(N_0=N\) and \(N_t=M_{-t-1}\), while the source cup with index \(t\) is the course cup \(e_{t-1}\). Put \(m'=m+1\) and \(i'=i+1\). The written pair
 
 \[
@@ -30495,8 +30454,8 @@ d^{-4}\tau\bigl((\kappa^{\mathrm{blk},+}_i-1)^2\bigr)>0
 \end{equation*}
 
 in every nonextremal case. This conclusion uses the blocked density itself, not an assertion that two-step blocking removes nonextremality. The ordinary upper target remains \(Q_{2i-2}\), rather than \(\widetilde Q_i\).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}15052-\allowbreak{}15095}
+\end{corollary}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}general-\allowbreak{}tail-\allowbreak{}supports-\allowbreak{}and-\allowbreak{}controlled-\allowbreak{}tunnels.\allowbreak{}md:\allowbreak{}15054-\allowbreak{}15095}
 \unituses{\ref{oa:actual-tunnel-blocked-modified-reflection}, \ref{oa:actual-tunnel-blocked-affinity}, \ref{oa:actual-tunnel-finite-reflected-error-floor}, \ref{oa:actual-tunnel-lower-error-no-trace-transfer}}\end{unitnotes}
 \begin{standing}Ordinary Jones towers and tunnels are for finite-index inclusions of II₁ factors with normalized physical trace, index d and λ=1/d. Expectations between physical finite tracial stages preserve the same trace unless a different density is specified. For P⊂Q⊂R=⟨Q,e⟩, κ is the invertible central density of the normalized module trace on P′∩Q relative to τ\_Q. η(z)=J\_Qz*J\_Q, g=κ¹ᐟ²eκ¹ᐟ² is the canonical modified cup, and the affinity is τ\_Q(√κ). T is the physical upward tracial completion, B\_\{j,m\}=M\_j′∩M\_m, B\_j=M\_j′∩T and D\_j=B\_j′∩T; expectations marked τ use the same physical trace. When generation is required, (∪\_m M\_\{−m\}′∩M)″=M.\end{standing}
 \begin{example}[{The physical weighted-spin floor at p=1/4 is 3/64, and the graded index-ten tower has distinct one-step floors 9/1600 and 9/2500 with blocked floor 9/80000}\unittag{0FO9}]\label{oa:actual-tunnel-spin-and-graded-error-floors}

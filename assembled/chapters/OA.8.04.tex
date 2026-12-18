@@ -251,18 +251,23 @@ Summing over \(v\), and using \(Ap=\lambda p\) twice, gives
 \begin{lemma}[{Deleting a leaf gives the characteristic polynomial recurrence and hence the path-polynomial recurrence}\unittag{0F2G}]\label{oa:deleting-a-leaf-gives-the-characteristic-polynomial-recurrence-and-hence-the-path-polynomial-recurrence}
 Write \(P_G(x)=\det(xI-A_G)\), and let \(P_n\) denote the polynomial for the \(n\)-vertex path. Set \(P_0=1\), the determinant of the empty matrix.
 
-\textbf{Leaf recurrence.} If \(\ell\) is a leaf with neighbour \(u\), then
+If \(\ell\) is a leaf with neighbour \(u\), then
 
 \begin{equation*}
 P_G(x)=xP_{G-\ell}(x)-P_{G-\{\ell,u\}}(x).
 \tag{BRE.9}
 \end{equation*}
 
-To prove it, expand the determinant by permutations. A nonzero permutation term either fixes \(\ell\), contributing the first term, or contains the transposition \((\ell,u)\). No longer cycle through \(\ell\) is possible, because it has only one neighbour. The transposition has negative sign, and its two matrix entries are both \(-1\); removing the two vertices gives the second term. This accounts for every nonzero term. For disjoint components the matrix is block diagonal, so their determinant polynomials multiply.
-
 Consequently \(P_1=x\) and
+
+\[
+P_n=xP_{n-1}-P_{n-2}.
+\]
 \end{lemma}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bratteli-\allowbreak{}reflection-\allowbreak{}and-\allowbreak{}the-\allowbreak{}exceptional-\allowbreak{}graph.\allowbreak{}md:\allowbreak{}146-\allowbreak{}157}
+\begin{proof}
+To prove it, expand the determinant by permutations. A nonzero permutation term either fixes \(\ell\), contributing the first term, or contains the transposition \((\ell,u)\). No longer cycle through \(\ell\) is possible, because it has only one neighbour. The transposition has negative sign, and its two matrix entries are both \(-1\); removing the two vertices gives the second term. This accounts for every nonzero term. For disjoint components the matrix is block diagonal, so their determinant polynomials multiply.
+\end{proof}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bratteli-\allowbreak{}reflection-\allowbreak{}and-\allowbreak{}the-\allowbreak{}exceptional-\allowbreak{}graph.\allowbreak{}md:\allowbreak{}146-\allowbreak{}146; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bratteli-\allowbreak{}reflection-\allowbreak{}and-\allowbreak{}the-\allowbreak{}exceptional-\allowbreak{}graph.\allowbreak{}md:\allowbreak{}148-\allowbreak{}153; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}bratteli-\allowbreak{}reflection-\allowbreak{}and-\allowbreak{}the-\allowbreak{}exceptional-\allowbreak{}graph.\allowbreak{}md:\allowbreak{}157-\allowbreak{}161}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XIX §4, Definition 4.8 and graphs on pp. 469 and 492} (2003)}\end{unitnotes}
 \begin{standing}Both trees have chain v₀ through v₆ and extra leaf w; the root is v₀. For T attach w at v₃ (arm lengths 3,3,1), for E attach it at v₄ (arm lengths 4,2,1, rooted E₈). A\_G denotes the ordinary adjacency matrix.\end{standing}
 \begin{proposition}[{Bipartition sizes five plus three versus four plus four independently distinguish the two exceptional-diagram candidates}\unittag{0F2H}]\label{oa:bipartition-sizes-five-plus-three-versus-four-plus-four-independently-distinguish-the-two-exceptional-diagram}
@@ -2415,9 +2420,6 @@ This also verifies that the initial left \(M\)-action is the fixed tower inclusi
 \unituses{\ref{oa:bimodules-and-principal-graphs-the-right-endomorphism-tower-of-alternating-inclusion-fusion-is-the-traced}, \ref{oa:finite-index-fusion-jones-unitary}}\end{unitnotes}
 \begin{standing}N⊂M is a finite-index II₁ inclusion, d=[M:N], X is the standard N–M inclusion bimodule and its conjugate is the standard M–N module. H\_n is the alternating right fusion from the N unit, with right algebra Q\_n=N for even n and M for odd n. A\_k=N′∩M\_k and B\_k=M′∩M\_k. For the dual start at the M unit. K\_n fuses on the right starting with the conjugate of X; L\_n fuses on the left starting with X. P\_n=M for even n and N for odd n. Use completed relative fusion with specified associators and normalized trace.\end{standing}
 \begin{example}[{The matrix amplification inclusion has two-vertex principal graphs with k parallel edges and multiplicities kⁿ}\unittag{0F3J}]\label{oa:bimodules-and-principal-graphs-the-matrix-amplification-inclusion-has-two-vertex-principal-graphs-with-k}
-\par\noindent\textbf{A graph with parallel edges}\par 
-\end{example}
-\begin{proof}
 Take \(N=P\otimes1\subseteq M=P\overline\otimes M_k\), where \(P\) is II₁. Here \(N'\cap M=M_k\), so \(X\) consists of \(k\) copies of one irreducible \(N\)-\(M\) module \(Y\). As an \(N\)-\(N\) module, \(L^2(M)\cong L^2(P)\otimes L^2(M_k)\) is \(k^2\) copies of the unit module. Reciprocity and additivity give
 
 \begin{equation*}
@@ -2430,11 +2432,9 @@ To check the second assertion explicitly, take \(Y=L^2(P)\otimes\mathbb C^{1\tim
 
 No other classes occur. The principal graph has two vertices joined by \(k\) parallel edges. Its adjacency matrix has eigenvalues \(k\) and \(-k\), so its index is \(k^2\), agreeing with module dimension. Its path multiplicities are \(k^n\) at level \(n\), and \(A_{n-1}\cong M_{k^n}\). At \(k=2\), the index is four and the inclusion is reducible; the parallel edges show information lost by drawing an unlabelled single segment.
 
-\textbf{Exercise 19.7 --- advanced.} For \(N=P\otimes1\subseteq M=P\bar\otimes M_k\), describe both graphs in the shared odd convention and compute the endomorphism blocks in the \(L\)-sequence through level three.
-
-\textbf{Solution.} The \(N\)-\(M\) module \(Y\) in (19.10) is the common odd class, and \(X=Y^{\oplus k}\). The original even class is \(1_N\); the dual even class is \(1_M\). The left contractions are \(\overline Y\boxtimes_NY=1_M\) and \(Y\boxtimes_M1_M=Y\), so \(L_0=1_M\), \(L_1=Y^{\oplus k}\), \(L_2=1_M^{\oplus k^2}\) and \(L_3=Y^{\oplus k^3}\). Both rooted graphs have two vertices and \(k\) parallel edges, with their even vertices interpreted in the specified module categories. The bimodule endomorphism blocks are \(\mathbb C,M_k,M_{k^2},M_{k^3}\), respectively; these are the opposite blocks of \(B_0,B_1,B_2,B_3\). Their index is \(k^2\).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}bimodules-\allowbreak{}and-\allowbreak{}principal-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}319-\allowbreak{}325; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}bimodules-\allowbreak{}and-\allowbreak{}principal-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}331-\allowbreak{}331}
+The \(N\)-\(M\) module \(Y\) in (19.10) is the common odd class, and \(X=Y^{\oplus k}\). The original even class is \(1_N\); the dual even class is \(1_M\). The left contractions are \(\overline Y\boxtimes_NY=1_M\) and \(Y\boxtimes_M1_M=Y\), so \(L_0=1_M\), \(L_1=Y^{\oplus k}\), \(L_2=1_M^{\oplus k^2}\) and \(L_3=Y^{\oplus k^3}\). Both rooted graphs have two vertices and \(k\) parallel edges, with their even vertices interpreted in the specified module categories. The bimodule endomorphism blocks are \(\mathbb C,M_k,M_{k^2},M_{k^3}\), respectively; these are the opposite blocks of \(B_0,B_1,B_2,B_3\). Their index is \(k^2\).
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}bimodules-\allowbreak{}and-\allowbreak{}principal-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}321-\allowbreak{}331; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}bimodules-\allowbreak{}and-\allowbreak{}principal-\allowbreak{}graphs.\allowbreak{}md:\allowbreak{}365-\allowbreak{}365}
 \unituses{\ref{oa:bimodules-and-principal-graphs-a-finite-dimensional-bimodule-endomorphism-algebra-decomposes-its-module-into}, \ref{oa:bimodules-and-principal-graphs-fusion-reciprocity-gives-the-principal-graph-multiplicities-and-its-rooted-path}, \ref{oa:bimodules-and-principal-graphs-the-two-alternating-sequences-agree-on-odd-n-m-words-and-identify-individual}}\end{unitnotes}
 
 \section{Rigidity of the standard invariant for a rooted path}
@@ -3115,10 +3115,9 @@ To read its principal graph, the block at an endpoint \(a\) has size equal to th
 \unituses{\ref{oa:connections-and-path-grids-cup-transport-and-row-commutation}}\end{unitnotes}
 \begin{standing}Use the finite connected bipartite rooted graph, positive Perron weights, biunitary cell system and tracial path grid Aₙ,ₘ of lesson 32. The star is the specified even root, N=A₀,∞, M=A₁,∞ and Mₖ=Aₖ₊₁,∞. The full-support compactness square uses a sufficiently late even horizontal level; r is the greatest distance from the root.\end{standing}
 \begin{corollary}[{Leaf-root irreducibility, the below-four root obstruction and the compactness formula for the second row}\unittag{0F6G}]\label{oa:leaf-root-irreducibility-the-below-four-root-obstruction-and-the-compactness-formula-for-the-second-row}
-The second relative-commutant row remains completely determined by the finite grid:
-\end{corollary}
-\begin{proof}
 If the root is a leaf, \(A_{1,0}=\mathbb C\), so the inclusion is irreducible. If a graph of norm less than two had a flat connection at a root with more than one neighbour, (33.6) would give a nontrivial \(N'\cap M\), contradicting the below-four irreducibility theorem of lesson 2. Root choice is therefore part of the assertion.
+
+The second relative-commutant row remains completely determined by the finite grid:
 
 \begin{equation*}
 M'\cap M_k=A_{1,m_0+1}'\cap A_{k+1,m_0}
@@ -3127,7 +3126,7 @@ M'\cap M_k=A_{1,m_0+1}'\cap A_{k+1,m_0}
 \end{equation*}
 
 This is Corollary 31.5. It retains the actual structure needed for classification even when no simpler path description of that row has yet been proved.
-\end{proof}
+\end{corollary}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}flat-\allowbreak{}paths-\allowbreak{}and-\allowbreak{}realization.\allowbreak{}md:\allowbreak{}89-\allowbreak{}99}
 \unituses{\ref{oa:flatness-identifies-the-actual-tower-commutants-recovers-the-rooted-graph-and-computes-depth}, \ref{oa:finite-index-bounds-the-relative-commutant-and-index-below-four-implies-irreducibility}, \ref{oa:compactness-and-relative-commutants-all-higher-relative-commutants-in-the-limit-square-are-the-corresponding}}\end{unitnotes}
 
@@ -4043,8 +4042,7 @@ Kh<m/8,\qquad Kh^2<\delta/8.
 \]
 
 On each component use the same vertices \(s_j=jh\). Let \(P_t\) agree with \(f_t\) at the vertices and be affine on each parameter interval. On {[}\(s_j,s_{j+1}\){]},
-\end{construction}
-\begin{proof}
+
 \[
 P'_t=h^{-1}\int_{s_j}^{s_{j+1}}\partial_s f_t(r)\,dr.
 \]
@@ -4078,8 +4076,8 @@ Set \(r=\min(a/8,d/8)\). Uniform continuity of the original vertex path supplies
 The arrays \(Q_i\) can be chosen with the noncoplanarity conditions required in the next lemma. All their coordinates vary independently in nonempty open balls. Require that no four distinct points from the finite collection of new vertices be coplanar, no three be collinear, and no new vertex be equal to another relevant point. Also require, for each endpoint update, that its new vertex w avoid the affine plane of each noncollinear old neighbor triple appearing in that update. These are finitely many nonzero polynomial exclusions in the new coordinates. A nonzero real polynomial cannot vanish on an open box: induction on its number of variables reduces this fact to the finite number of roots of a nonzero one-variable polynomial. A finite union of their zero sets likewise has empty interior, by applying the same fact to their nonzero product. Thus they can all be avoided inside the chosen balls. An old triple that is identically collinear imposes no plane condition; it is handled directly below. Avoiding the old edge lines is an additional finite polynomial exclusion. Intermediate old triples involving already chosen new vertices are covered by the same finite list, or by the same direct collinear case.
 
 This finite-dimensional selection uses no Sard or transversality theorem. It is a choice of finitely many vertex coordinates satisfying explicitly stated incidence exclusions.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}braids-\allowbreak{}and-\allowbreak{}the-\allowbreak{}jones-\allowbreak{}polynomial.\allowbreak{}md:\allowbreak{}65-\allowbreak{}77; OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}braids-\allowbreak{}and-\allowbreak{}the-\allowbreak{}jones-\allowbreak{}polynomial.\allowbreak{}md:\allowbreak{}91-\allowbreak{}101}
+\end{construction}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}braids-\allowbreak{}and-\allowbreak{}the-\allowbreak{}jones-\allowbreak{}polynomial.\allowbreak{}md:\allowbreak{}65-\allowbreak{}105}
 \unituses{\ref{oa:uniform-stability-of-a-compact-family-of-parametrized-link-embeddings}}\end{unitnotes}
 \begin{standing}Work with a finite disjoint union of oriented smooth parameter circles smoothly embedded in ℝ³ and fixed plane projection. Where derivatives and separations are estimated the link is nonempty. Diagrams are regular with over/under data at transverse double points.\end{standing}
 \begin{corollary}[{Finite sequence of empty spatial faces joining insulated polygonal representatives}\unittag{0F4H}]\label{oa:finite-sequence-of-empty-spatial-faces-joining-insulated-polygonal-representatives}
@@ -4178,9 +4176,6 @@ Here is the elementary local inverse fact being used. If \(D\Psi\) at a point is
 \begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}braids-\allowbreak{}and-\allowbreak{}the-\allowbreak{}jones-\allowbreak{}polynomial.\allowbreak{}md:\allowbreak{}231-\allowbreak{}233}\end{unitnotes}
 \begin{standing}Work with a finite disjoint union of oriented smooth parameter circles smoothly embedded in ℝ³ and fixed plane projection. Where derivatives and separations are estimated the link is nonempty. Diagrams are regular with over/under data at transverse double points.\end{standing}
 \begin{construction}[{Simultaneous fixed-projection general position for a finite triangle sequence}\unittag{0F4M}]\label{oa:simultaneous-fixed-projection-general-position-for-a-finite-triangle-sequence}
-\par\noindent\textbf{Finite coordinate exclusions with the projection held fixed}\par 
-\end{construction}
-\begin{proof}
 In the construction above choose the arrays \(Q_i\) close enough to the endpoints for Lemma 45.0f. Instead of changing the final projection, choose their coordinates in general position relative to the given \(\pi\). There are finitely many coordinates to choose, each in a prescribed nonempty open ball. Require the following finite list of exclusions for the finite triangle sequence and its intermediate polygons:
 
 \begin{itemize}
@@ -4196,8 +4191,8 @@ In the construction above choose the arrays \(Q_i\) close enough to the endpoint
 These conditions are polynomial inequalities after denominators are cleared. A projected line intersection lies on another projected line exactly when the corresponding three line determinants vanish; parallelism and collinearity use 2×2 determinants, spatial coplanarity 3×3 determinants. Only nonincident incidences are excluded. For an incidence not forced by a shared endpoint, the defining polynomial is not identically zero: choose one of its independently variable endpoints off the relevant projected line or plane, or choose a line direction different from the other two directions. The planar coordinates vary in open disks because every vertex varies in an open three-dimensional ball. A shared endpoint is precisely the legitimate incidence omitted from the exclusion. When two lines are the two fixed neighbors of one vertex, their crossing is that vertex and its boundary exclusion reduces to the already listed vertex condition.
 
 The finite-product polynomial argument above therefore selects all the arrays simultaneously. One uses only the \(Q_0\to\)\ldots→\(Q_N\) vertex updates; the two smooth endpoint lifts are joined directly to the roundings of \(Q_0\) and \(Q_N\) by their \(C^1\)-close interpolation. That interpolation is regular after projection by Lemma 45.0f. The optional spatial \(P_0\to Q_0\) and \(P_1\to Q_N\) moves from the spatial construction above are unnecessary, so fixed endpoint parallelisms do not need to satisfy the new polynomial exclusions. The original endpoints are still connected by proved isotopies; they have not been replaced without a bridge.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}braids-\allowbreak{}and-\allowbreak{}the-\allowbreak{}jones-\allowbreak{}polynomial.\allowbreak{}md:\allowbreak{}257-\allowbreak{}267}
+\end{construction}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}SUBFACTORS/\allowbreak{}src/\allowbreak{}braids-\allowbreak{}and-\allowbreak{}the-\allowbreak{}jones-\allowbreak{}polynomial.\allowbreak{}md:\allowbreak{}259-\allowbreak{}267}
 \unituses{\ref{oa:a-small-generic-vertex-displacement-factors-through-two-empty-triangular-faces}, \ref{oa:ambient-planar-stability-of-regular-diagrams-under-smooth-c1-approximation}, \ref{oa:common-finite-polygonal-mesh-tubular-clearance-and-single-vertex-updates}}\end{unitnotes}
 \begin{standing}Work with a finite disjoint union of oriented smooth parameter circles smoothly embedded in ℝ³ and fixed plane projection. Where derivatives and separations are estimated the link is nonempty. Diagrams are regular with over/under data at transverse double points.\end{standing}
 \begin{proposition}[{An empty spatial triangle sweeps out finitely many oriented diagram moves}\unittag{0F4N}]\label{oa:an-empty-spatial-triangle-sweeps-out-finitely-many-oriented-diagram-moves}

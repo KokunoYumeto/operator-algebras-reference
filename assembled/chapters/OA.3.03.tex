@@ -193,8 +193,7 @@ The projection is unique, because it is the identity of that ideal.
 \begin{theorem}[{Closed von Neumann ideals and the central kernel of a bidual extension}\unittag{03XS}]\label{oa:closed-von-neumann-ideals-and-the-central-kernel-of-a-bidual-extension}
 Let \(N\) be a concrete von Neumann algebra and \(I\) an ultraweakly
 closed two-sided *-ideal. For \(b\in I_+\), the elements
-\end{theorem}
-\begin{proof}
+
 \[
  b(b+\varepsilon1)^{-1}\in I,\qquad \varepsilon>0,
 \]
@@ -236,8 +235,8 @@ T(X)=T(zX),\qquad \ker(T|_{zA^{**}})=0.
 \end{equation*}
 
 OA-MOD-UB-02 makes this restriction isometric.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}331-\allowbreak{}332}
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}cstar-\allowbreak{}universal-\allowbreak{}bidual.\allowbreak{}md:\allowbreak{}331-\allowbreak{}374}
 \unituses{\ref{oa:resolvent-cutoffs-put-every-positive-ideal-support-back-in-the-ideal}, \ref{oa:positive-ideal-supports-have-a-supremum-lying-in-the-ideal}, \ref{oa:conjugation-of-the-ideal-supports-proves-centrality-of-their-supremum}, \ref{oa:the-unique-central-support-projection-generates-the-whole-closed-ideal}, \ref{oa:the-normal-extension-kernel-has-an-exact-complementary-central-corner}, \ref{oa:the-complementary-central-restriction-preserves-the-exact-c-star-norm}}\end{unitnotes}
 
 \section{Minimal projections and finite matrix corners}
@@ -1365,7 +1364,10 @@ p_\xi\succsim p_\eta\ \text{ in } M\quad\Longleftrightarrow\quad p'_\xi\succsim 
 \unituses{\ref{oa:projection-cyclic-projections-for-a-vector-and-for-the-commutant}, \ref{oa:projection-in-b-h-dimensions-classify-comparison-and-finite-rank-classifies-finiteness}, \ref{oa:the-scalar-commutant-of-all-bounded-operators}}\end{unitnotes}
 \begin{standing}M=M′′ is a concrete von Neumann algebra on a complex Hilbert space H, with centre Z=M∩M′. Closed spans use square brackets. Inner products are linear first. A factor is nonzero. ∼ and ≼ are Murray–von Neumann equivalence and subequivalence in the named algebra.\end{standing}
 \begin{lemma}[{Schröder–Bernstein for nested projections with equivalent endpoints}\unittag{08AC}]\label{oa:projection-schroderbernstein-for-nested-projections-with-equivalent-endpoints}
-\emph{Step 1.} Let \(e_2\le e_1\le e\) be projections with \(e\sim e_2\). We show \(e\sim e_1\). Let \(w\) implement \(e\sim e_2\). Then \(w=we\) and \(ew=w\), so the powers \(w^n\) have initial projection \(e\), and their final projections \(w^nw^{*n}\) decrease, since \[
+Let \(e_2\le e_1\le e\) be projections with \(e\sim e_2\). We show \(e\sim e_1\).
+\end{lemma}
+\begin{proof}
+Let \(w\) implement \(e\sim e_2\). Then \(w=we\) and \(ew=w\), so the powers \(w^n\) have initial projection \(e\), and their final projections \(w^nw^{*n}\) decrease, since \[
 \begin{gathered}
 w^{n+1}w^{*(n+1)}\\
 =w^n(ww^*)w^{*n}\\
@@ -1373,8 +1375,6 @@ w^{n+1}w^{*(n+1)}\\
 =w^nw^{*n}.
 \end{gathered}
 \] Put \(g=e-e_1\) and \(g_n=w^ngw^{*n}\) for \(n\ge0\). As \(g\le e-e_2=e-ww^*\), we get \(g_n\le w^nw^{*n}-w^{n+1}w^{*(n+1)}\). The right-hand sides are differences of a decreasing sequence, so the \(g_n\) are mutually orthogonal. Put \(G=\sum_ng_n\le e\) and \(t=wG+(e-G)\). Since \(wg_nw^*=g_{n+1}\), the operator \(wG\) maps \(GH\) isometrically onto \(\sum_{n\ge1}g_nH\subseteq GH\), while \(e-G\) is the identity on \((e-G)H\), which is orthogonal to \(GH\). The cross terms in \(t^*t\) and \(tt^*\) vanish, and
-\end{lemma}
-\begin{proof}
 \[
 \begin{gathered}
 t^*t\\
@@ -1386,6 +1386,7 @@ tt^*\\
 =e_1 .
 \end{gathered}
 \]
+So \(e\sim e_1\).
 \end{proof}
 \begin{unitnotes}\unitsource{foundations-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras/\allowbreak{}src/\allowbreak{}projections-\allowbreak{}and-\allowbreak{}types-\allowbreak{}of-\allowbreak{}von-\allowbreak{}neumann-\allowbreak{}algebras.\allowbreak{}md:\allowbreak{}140-\allowbreak{}140}
 \unituses{\ref{oa:projection-equivalence-subequivalence-and-strict-comparison-by-partial-isometries}, \ref{oa:projection-orthogonal-additivity-transitivity-and-central-restriction-of-subequivalence}}\end{unitnotes}
@@ -2273,9 +2274,10 @@ are equivalent, and so are \(1-p\) and \(1-q\). For closed subspaces with projec
 distance to the range of \(P_2\). If \(b\in M\) is injective on the range of a projection \(q\in M\), then \(q\) is
 equivalent to the projection onto the closure of \(bqH\) (polar decomposition of \(bq\)); if \(b\) is bounded below on
 \(qH\), this range is closed. The inverse of an element of \(fMe\) mapping \(eH\) bijectively onto \(fH\) lies in
+\(eMf\).
 \end{proposition}
 \begin{proof}
-\(eMf\). The supports are equivalent through the partial isometry of the polar decomposition, which lies in \(M\) by
+The supports are equivalent through the partial isometry of the polar decomposition, which lies in \(M\) by
 The double commutant theorem, Proposition 7.2; this also gives the statement on \(bq\). The
 parallelogram law is Projections and types of von Neumann algebras, Proposition 4.4. If
 \(\|p-q\|<1\), then \(x=qp+(1-q)(1-p)\) satisfies \(x^*x=1-(p-q)^2\), so it is invertible, and \(|x|\) commutes with \(p\);
@@ -2641,10 +2643,8 @@ The minimal projections generate \(M\) as a von Neumann algebra. For any project
 \begin{standing}A is a nonzero norm-separable C*-algebra acting faithfully on its essential space, and M=A″ may have a unit absent from A. Faithfulness is strict positivity on nonzero positives. Atomicity means every nonzero projection majorizes a minimal projection. V=M** has its normal quotient central projection c, while N=A** has a distinct central quotient projection t for N→M.\end{standing}
 \begin{example}[{Pure states need be dense only in their own subspace to form a faithful mixture}\unittag{087K}]\label{oa:atomic-detection-two-point-mixture}
 For \(A=\mathbb C^2\), all states have the form
-\end{example}
-\begin{proof}
 \(\rho_t(a,b)=ta+(1-t)b\), \(0\leq t\leq1\). Positivity gives the two nonnegative coefficients and norm one makes their sum one. Exactly the endpoints are pure. They do not form a dense subset of the full state interval, although a sequence repeating both is dense in the pure-state subspace. Any mixture giving both endpoints positive mass is faithful. The density hypothesis in PD04 uses the pure-state subspace.
-\end{proof}
+\end{example}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}separable-\allowbreak{}projection-\allowbreak{}detection.\allowbreak{}md:\allowbreak{}305-\allowbreak{}306}
 \unituses{\ref{oa:atomic-detection-faithful-pure-mixture}}\end{unitnotes}
 \begin{standing}A is a nonzero norm-separable C*-algebra acting faithfully on its essential space, and M=A″ may have a unit absent from A. Faithfulness is strict positivity on nonzero positives. Atomicity means every nonzero projection majorizes a minimal projection. V=M** has its normal quotient central projection c, while N=A** has a distinct central quotient projection t for N→M.\end{standing}
@@ -2902,9 +2902,6 @@ Consequently \(\nu(g\cdot E)=0\) if and only if \(\nu(E)=0\). This contradicts t
 \unituses{\ref{oa:pf-no-state-probability}, \ref{oa:pf-diffuse-subalgebra}, \ref{oa:pf-diffuse-representation}}\end{unitnotes}
 \begin{standing}An infinite-\allowbreak{}dimensional von Neumann factor in an arbitrary faithful normal representation has its relative strong unitary topology. Hilbert spaces have norm-Borel structure. All putative quasi-invariant measures are nonzero and sigma-finite.\end{standing}
 \begin{example}[{The rank-one Haar average in M₂ equals I₂/2 and agrees with the four-term Pauli average}\unittag{08CB}]\label{oa:pf-matrix-average}
-\par\noindent\textbf{Solved example: a matrix average}\par 
-\end{example}
-\begin{proof}
 Take \(N=M_2(\mathbb C)\) on \(\mathbb C^2\), \(\xi=(1,0)\), and normalized Haar probability on \(U(2)\). The operator \(T\) commutes with every unitary matrix. Commuting with diagonal phase matrices first makes it diagonal; commuting with the coordinate swap makes its two diagonal entries equal. Also its trace is one, because trace is a continuous linear functional here and every \(P_{u\xi}\) has trace one. Therefore
 
 \begin{equation*}
@@ -2916,14 +2913,11 @@ The same value is obtained by the explicit four-term average of \(P_\xi\) conjug
 \(X=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) and
 \(Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\).
 Two conjugates are \(\operatorname{diag}(1,0)\) and two are \(\operatorname{diag}(0,1)\). Here \(E=\mathbb C^2\), \(c=1/2\), and compression is the original faithful representation.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}2292-\allowbreak{}2304}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}2294-\allowbreak{}2304}
 \unituses{\ref{oa:pf-factor-compact}}\end{unitnotes}
 \begin{standing}An infinite-\allowbreak{}dimensional von Neumann factor in an arbitrary faithful normal representation has its relative strong unitary topology. Hilbert spaces have norm-Borel structure. All putative quasi-invariant measures are nonzero and sigma-finite.\end{standing}
 \begin{example}[{The infinite-dimensional diagonal algebra has compact strong unitary group and an unfaithful finite-dimensional compression}\unittag{08CC}]\label{oa:pf-diagonal-factor-exception}
-\par\noindent\textbf{Solved example: why the factor hypothesis matters}\par 
-\end{example}
-\begin{proof}
 Let \(D=\ell^\infty(\mathbb N)\) act diagonally on \(\ell^2(\mathbb N)\). Its unitary group consists of all sequences \(z=(z_n)\) with \(|z_n|=1\). The strong operator topology is exactly the product topology on \(\mathbb T^{\mathbb N}\). Strong convergence implies coordinate convergence by testing the standard basis. Conversely, for every \(\eta\in\ell^2\), put \(b_r=\sum_{n\le r}|z_n-w_n|^2|\eta_n|^2\) and \(t_r=\sum_{n>r}|\eta_n|^2\). The bound \(|z_n-w_n|\le2\) gives
 
 \begin{equation*}
@@ -2951,8 +2945,8 @@ In this example \(\xi=e_1\) has \(P_{u\xi}=P_{e_1}\) for every diagonal unitary,
 \end{equation*}
 
 Its kernel is the nonzero central ideal of sequences with \(a_1=0\). Compactness has produced a finite-dimensional normal representation, but that representation is not faithful. This pinpoints the factor step in (PF.175). Infinite dimension alone does not exclude a compact strong unitary group or an invariant finite Borel measure on it.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}2306-\allowbreak{}2334}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}plancherel-\allowbreak{}fourier-\allowbreak{}algebra.\allowbreak{}md:\allowbreak{}2308-\allowbreak{}2334}
 \unituses{\ref{oa:pf-factor-compact}}\end{unitnotes}
 \begin{standing}An infinite-\allowbreak{}dimensional von Neumann factor in an arbitrary faithful normal representation has its relative strong unitary topology. Hilbert spaces have norm-Borel structure. All putative quasi-invariant measures are nonzero and sigma-finite.\end{standing}
 \begin{lemma}[{Lebesgue integration on L∞[0,1] preserves bounded increasing net suprema}\unittag{08CD}]\label{oa:pf-finite-integral-normal}
@@ -3022,17 +3016,6 @@ Fix \(i_0\in F\) and partial isometries \(v_i\) with
 
 The isometry \(U_F\) is onto because \(\sum_{i\in F}q_i=z_F\). For \(x\in z_FM\), \(v_i^*xv_j\) is a scalar multiple of \(q_{i_0}\). Consequently \(U_F^*xU_F\) has a bounded scalar matrix on \(\ell^2(F)\), tensored with the identity on \(q_{i_0}H\).
 
-\begin{equation*}
-\begin{aligned}
- z_FM&\cong B(\ell^2(F)),\\
- M&\cong\prod_F B(\ell^2(F)).
- \end{aligned}
-\tag{HE.12}
-\end{equation*}
-
-The product is the bounded von Neumann direct sum: coordinate families have bounded operator norm. To check that every such family occurs, let \(x_F\in z_FM\) and \(\sup_F\|x_F\|=C<\infty\). For each \(v\in H\), orthogonality gives
-\end{unit}
-\begin{proof}
 Here are the boundedness and convergence details. The tensor Hilbert space and bounded tensor norm used in (HE.11) are constructed at the start of HE05. Fix a unit vector \(\eta\in q_{i_0}H\), which exists since this projection is nonzero, and write \(v_i^*xv_j=a_{ij}q_{i_0}\). For finitely supported scalars \(c_j\), orthogonality and (HE.11) give
 
 \[
@@ -3052,6 +3035,16 @@ Indeed the summands are the squared norms of the coordinates of \(U_F^*xU_F(\sum
 
 The compression norms are bounded by \(\|a\|\). Tensoring with the identity preserves that bound and gives convergence first on finite tensor sums, then on every vector by density. Their conjugates by \(U_F\) are finite sums of the matrix units, hence belong to \(z_FM\); their strong limit therefore belongs there too. Thus
 
+\begin{equation*}
+\begin{aligned}
+ z_FM&\cong B(\ell^2(F)),\\
+ M&\cong\prod_F B(\ell^2(F)).
+ \end{aligned}
+\tag{HE.12}
+\end{equation*}
+
+The product is the bounded von Neumann direct sum: coordinate families have bounded operator norm. To check that every such family occurs, let \(x_F\in z_FM\) and \(\sup_F\|x_F\|=C<\infty\). For each \(v\in H\), orthogonality gives
+
 \[
  \begin{aligned}
  &\sum_F\|x_Fz_Fv\|^2\\
@@ -3061,8 +3054,8 @@ The compression norms are bounded by \(\|a\|\). Tensoring with the identity pres
 \]
 
 Finite partial sums of the image vectors are therefore Cauchy and define a bounded operator \(x\) of norm at most \(C\). The corresponding finite operator sums belong to \(M\), and converge strongly to \(x\), so \(x\in M\). Its compression is \(z_Fx=x_F\) for every \(F\). Conversely central compression preserves products and adjoints, and the same orthogonal decomposition shows \(\|x\|=\sup_F\|z_Fx\|\). This proves the asserted algebra isomorphism, including surjectivity and its norm. It is not an algebraic direct sum or a countable-sum assertion. This proves the type I factor decomposition at arbitrary cardinality, including its actual representation multiplicities.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}rank-\allowbreak{}one-\allowbreak{}models.\allowbreak{}md:\allowbreak{}119-\allowbreak{}147; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}rank-\allowbreak{}one-\allowbreak{}models.\allowbreak{}md:\allowbreak{}149-\allowbreak{}171; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}rank-\allowbreak{}one-\allowbreak{}models.\allowbreak{}md:\allowbreak{}193-\allowbreak{}200}
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}full-\allowbreak{}hilbert-\allowbreak{}algebra-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}rank-\allowbreak{}one-\allowbreak{}models.\allowbreak{}md:\allowbreak{}119-\allowbreak{}210}
 \unitcredit{Jesse Peterson, \emph{Notes on von Neumann algebras, Theorem 3.4.3, p. 54} (2013)}
 \unituses{\ref{oa:hilbert-completeness-bounds-multiplication-and-gives-a-nonzero-vector-projection-of-squared-norm-at-least-c}, \ref{oa:every-algebra-projection-in-a-hilbert-complete-left-hilbert-algebra-dominates-a-vector-projection}, \ref{oa:choosing-a-vector-projection-below-twice-the-local-squared-norm-infimum-forces-minimality}, \ref{oa:square-summable-coefficient-arrays-give-the-hilbert-tensor-completion-and-the-exact-tensor-operator-norm}, \ref{oa:bounded-polar-strong-star-regularization}}\end{unitnotes}
 \begin{standing}A is a left Hilbert algebra in H with closed involution S, right algebra A\_r, bounded left multipliers λ\_ξ, and generated von Neumann algebra M. Fullness means A=A″, the left-bounded vectors in D(S). No unit, faithful state or separability is assumed. Where specified A=H as Hilbert spaces. The constant C is a uniform positive bound in ‖ξη‖≤C‖ξ‖‖η‖. A vector projection is a nonzero idempotent e satisfying Se=e; its algebra projection is L\_e.\end{standing}
@@ -4908,16 +4901,20 @@ v_w^*v_w=pw,\qquad v_wv_w^*=qw.
 \unituses{\ref{oa:corner-spectrum-normal-state-covering-cardinal}, \ref{oa:corner-spectrum-local-cardinal-partition}, \ref{oa:a-countably-decomposable-projection-embeds-into-every-properly-infinite-projection-dominating-its-central}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}PC\#\allowbreak{}3}, \ref{oa:arbitrary-orthogonal-partial-isometry-families-have-a-strong-star-sum-implementing-the-summed-equivalences}}\end{unitnotes}
 \begin{standing}M is a nonzero concrete von Neumann algebra, G a locally compact Hausdorff abelian group, and α a point-ultraweakly continuous action by normal unital *-automorphisms. F=M\textasciicircum{}α and Z(M)\textasciicircum{}α=C1. For a nonzero fixed projection e, αᵉ denotes the restriction to eMe. The action spectrum is the character hull of its L¹ annihilator with negative Fourier convention, and Γ is the intersection over all nonzero fixed corners.\end{standing}
 \begin{lemma}[{Nonzero fixed projections have full ambient central support under central ergodicity}\unittag{08DO}]\label{oa:corner-spectrum-central-support-fixed}
+Every nonzero fixed projection is full in \(M\).
+\end{lemma}
+\begin{proof}
+An automorphism transports the least central projection dominating \(e\) to that dominating \(\alpha_t(e)\), by PC2. Hence its nonzero central support is \(\alpha\)-fixed. Central ergodicity makes it the identity:
+
+This fullness is always relative to the ambient algebra, rather than only the fixed algebra:
+
 \begin{equation*}
 0\ne f\in M^\alpha
 \quad\Longrightarrow\quad z_M(f)=1.
 \tag{C5}
 \end{equation*}
-\end{lemma}
-\begin{proof}
-Every nonzero fixed projection is full in \(M\). An automorphism transports the least central projection dominating \(e\) to that dominating \(\alpha_t(e)\), by PC2. Hence its nonzero central support is \(\alpha\)-fixed. Central ergodicity makes it the identity:
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L120.\allowbreak{}md:\allowbreak{}576-\allowbreak{}576; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L120.\allowbreak{}md:\allowbreak{}582-\allowbreak{}585}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L120.\allowbreak{}md:\allowbreak{}576-\allowbreak{}576}
 \unituses{\ref{oa:central-support-is-the-projection-onto-the-coefficient-orbit-and-detects-nonzero-bridges-between-projections}}\end{unitnotes}
 \begin{standing}M is a nonzero concrete von Neumann algebra, G a locally compact Hausdorff abelian group, and α a point-ultraweakly continuous action by normal unital *-automorphisms. F=M\textasciicircum{}α and Z(M)\textasciicircum{}α=C1. For a nonzero fixed projection e, αᵉ denotes the restriction to eMe. The action spectrum is the character hull of its L¹ annihilator with negative Fourier convention, and Γ is the intersection over all nonzero fixed corners.\end{standing}
 \begin{proposition}[{The finite type and local cardinal partition are constant under central ergodicity; full properly infinite fixed p is equivalent to 1 exactly at equality of cardinals}\unittag{08DP}]\label{oa:corner-spectrum-constant-cardinal-for-fixed-projection}
@@ -5297,19 +5294,18 @@ There are no minimal projections in \(R_1\). Here is the finite-factor argument,
 
 \section{Expectation and homogeneous projection families}
 \begin{lemma}[{A faithful normal expectation preserves countable decomposability of projection corners}\unittag{08C1}]\label{oa:a-faithful-normal-expectation-preserves-countable-decomposability-of-projection-corners}
-Suppose \(B\subseteq P\) is a unital inclusion with a faithful normal conditional expectation \(E\), with \(Z(B)\subseteq Z(P)\). If \(r,t\in B\) are properly infinite projections and have the same central support in \(B\), then
-
 A projection \(f\in B\) is countably decomposable in \(B\) if and only if
+it is countably decomposable in \(P\).
 \end{lemma}
 \begin{proof}
 First, a projection \(f\in B\) has a faithful normal state on \(fBf\) exactly when it has one on \(fPf\). In one direction compose the state with the compressed expectation \(x\mapsto fE(x)f\); its faithfulness follows from that of \(E\). In the other direction restrict a faithful normal state. PC7 equates these conditions with countable decomposability of the respective corner.
 
-it is countably decomposable in \(P\). A faithful normal state on \(fBf\)
+A faithful normal state on \(fBf\)
 composed with the compressed expectation gives one on \(fPf\);
 conversely restrict a faithful normal state on \(fPf\).
 Thus the expectation preserves exactly the small projections used below.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L129.\allowbreak{}md:\allowbreak{}210-\allowbreak{}210; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L129.\allowbreak{}md:\allowbreak{}219-\allowbreak{}219; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L129.\allowbreak{}md:\allowbreak{}779-\allowbreak{}783}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L129.\allowbreak{}md:\allowbreak{}779-\allowbreak{}780}
 \unituses{\ref{oa:every-two-nonzero-projections-in-a-countably-decomposable-type-iii-factor-are-equivalent}}\end{unitnotes}
 \begin{theorem}[{An expected inclusion with nested centers reflects ambient equivalence of properly infinite projections of equal inner central support}\unittag{08C2}]\label{oa:an-expected-inclusion-with-nested-centers-reflects-ambient-equivalence-of-properly-infinite-projections-of}
 Suppose \(B\subseteq P\) is a unital inclusion with a faithful normal conditional expectation \(E\), with \(Z(B)\subseteq Z(P)\). If \(r,t\in B\) are properly infinite projections and have the same central support in \(B\), then
@@ -6139,9 +6135,6 @@ U^*MU=B(\ell^2(I))\otimes1_{eH}.
 \unituses{\ref{oa:periodic-car-central-support-contact}, \ref{oa:periodic-car-positive-root-inverse}, \ref{oa:periodic-car-minimal-corners}, \ref{oa:bounded-polar-strong-star-regularization}, \texttt{ext:\allowbreak{}Claire Anantharaman and Sorin Popa, An Introduction to II₁ Factors, author-\allowbreak{}hosted 338-\allowbreak{}page draft, Propositions 2.\allowbreak{}2.\allowbreak{}4, 2.\allowbreak{}4.\allowbreak{}2 and 2.\allowbreak{}4.\allowbreak{}13, Theorem 2.\allowbreak{}4.\allowbreak{}8 and Corollaries 2.\allowbreak{}4.\allowbreak{}9 and 2.\allowbreak{}4.\allowbreak{}14, pp.\allowbreak{} 32–40}}\end{unitnotes}
 \begin{standing}F is a concrete unital von Neumann algebra on an arbitrary Hilbert space. Projection sums over any set are nets of finite subsums. Additional factor or trace hypotheses are stated in the individual result.\end{standing}
 \begin{corollary}[{A factor with faithful normalized trace and a minimal projection is a full finite matrix algebra, so a diffuse unital abelian subalgebra excludes minimal projections}\unittag{08H7}]\label{oa:periodic-car-tracial-alternative}
-\par\noindent\textbf{8.10. The exact finite tracial alternative consumed by CAR Theorem 3.2}\par 
-\end{corollary}
-\begin{proof}
 Assume now that \(M\) is a factor with a faithful normal tracial state \(\tau\), \(\tau(1)=1\). If it has a minimal projection \(e\), Section 8.9 supplies the full family \((e_i)\). Equivalence gives
 \[
 \tau(e_i)=\tau(v_iv_i^*)=\tau(v_i^*v_i)=\tau(e)=a>0.
@@ -6197,8 +6190,8 @@ x=\sum_{i,j}e_ix e_j=\sum_{i,j}x_{ij}E_{ij}.
 Every scalar matrix produces the finite sum on the right in \(F\), so this is surjective onto \(F\), not just an injective coefficient map. It is injective because multiplication by \(v_i^*,v_j\) recovers \(x_{ij}e\), and \(e\ne0\). Multiplication and adjoints agree by (PC40). Its concrete norm and representation are also explicit: the map \(U:\mathbb C^m\otimes eH\to H\), \(U(\delta_i\otimes\eta)=v_i\eta\), is an onto isometry because the ranges \(e_iH\) are orthogonal and sum to \(H\). Under it the finite sum is \([x_{ij}]\otimes1_{eH}\), with precisely the scalar matrix norm by the amplification proof PC02. Hence \(F\cong M_m(\mathbb C)\), with the entire matrix-unit realization established.
 
 A diffuse unital abelian subalgebra cannot lie in \(M_m(\mathbb C)\). Starting from its identity, absence of minimal projections lets one split a nonzero projection into two nonzero orthogonal projections, then repeat; each split increases the finite orthogonal family by one. After finitely many splits it has \(m+1\) nonzero orthogonal projections. Their physical ranges would be \(m+1\) mutually orthogonal nonzero subspaces of \(\mathbb C^m\), which is impossible. All of these are projections in the same abelian algebra; no measure-theoretic atom classification is used.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}1308-\allowbreak{}1320}
+\end{corollary}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}1310-\allowbreak{}1320; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}1621-\allowbreak{}1658}
 \unituses{\ref{oa:periodic-car-minimal-factor}, \texttt{ext:\allowbreak{}Claire Anantharaman and Sorin Popa, An Introduction to II₁ Factors, author-\allowbreak{}hosted 338-\allowbreak{}page draft, Propositions 2.\allowbreak{}2.\allowbreak{}4, 2.\allowbreak{}4.\allowbreak{}2 and 2.\allowbreak{}4.\allowbreak{}13, Theorem 2.\allowbreak{}4.\allowbreak{}8 and Corollaries 2.\allowbreak{}4.\allowbreak{}9 and 2.\allowbreak{}4.\allowbreak{}14, pp.\allowbreak{} 32–40}}\end{unitnotes}
 \begin{standing}F is a concrete unital von Neumann algebra on an arbitrary Hilbert space. Projection sums over any set are nets of finite subsums. Additional factor or trace hypotheses are stated in the individual result.\end{standing}
 \begin{lemma}[{A projection is minimal exactly when its corner is scalar, and every nonzero projection of a factor containing a minimal projection dominates an equivalent copy}\unittag{08H8}]\label{oa:periodic-car-minimal-corners}
@@ -6221,16 +6214,13 @@ Let \(M\) be a factor, \(e\) a minimal projection, and \(p\ne0\) a projection. S
 \unituses{\ref{oa:periodic-car-central-support-contact}, \ref{oa:periodic-car-positive-root-inverse}, \ref{oa:bounded-polar-strong-star-regularization}, \texttt{ext:\allowbreak{}Claire Anantharaman and Sorin Popa, An Introduction to II₁ Factors, author-\allowbreak{}hosted 338-\allowbreak{}page draft, Propositions 2.\allowbreak{}2.\allowbreak{}4, 2.\allowbreak{}4.\allowbreak{}2 and 2.\allowbreak{}4.\allowbreak{}13, Theorem 2.\allowbreak{}4.\allowbreak{}8 and Corollaries 2.\allowbreak{}4.\allowbreak{}9 and 2.\allowbreak{}4.\allowbreak{}14, pp.\allowbreak{} 32–40}}\end{unitnotes}
 \begin{standing}F is a concrete unital von Neumann algebra on an arbitrary Hilbert space. Projection sums over any set are nets of finite subsums. Additional factor or trace hypotheses are stated in the individual result.\end{standing}
 \begin{lemma}[{Every nonzero projection corner of a factor is a factor}\unittag{08H9}]\label{oa:periodic-car-nonzero-factor-corners}
-\par\noindent\textbf{11.3. Why a nonzero corner of a factor is a factor}\par 
-\end{lemma}
-\begin{proof}
 Let \(M\) be a factor, \(0\ne e\in M\), and suppose \(h=h^*\in Z(eMe)\) is nonscalar. Its quadratic values on unit vectors in \(eH\) cannot all agree, by polarization. Choose a real \(t\) between two such values. The positive and negative parts of \(h-te\), obtained by the norm-series square root, have nonzero orthogonal supports \(f,g\leq e\). These supports are central in \(eMe\): corner operators commute with the positive parts, their resolvents and their bounded strong support limits. Hence
 \[
  fMg=f(eMe)g=\{0\}.
 \]
 Section 8.5's factor-contact theorem contradicts this for nonzero \(f,g\). Thus every central selfadjoint is scalar; splitting real and imaginary parts gives \(Z(eMe)=\mathbb Ce\). This is the corner-factor inference used before Section 1's finite trace contradiction.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}1744-\allowbreak{}1750}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}1746-\allowbreak{}1750}
 \unituses{\ref{oa:periodic-car-central-support-contact}, \ref{oa:periodic-car-positive-root-inverse}, \ref{oa:bounded-polar-strong-star-regularization}}\end{unitnotes}
 
 \section{Relative commutants under corner compression}
@@ -7521,15 +7511,12 @@ P_-=\sum_{i\le r}g_{ii}\ \le\ e\ \le\ P_+=\sum_{i\le r+1}g_{ii}.
 \begin{theorem}[{Dixmier averaging in a factor and uniqueness of the tracial state of a II₁ factor}\unittag{08DT}]\label{oa:ii-one-uniqueness-dixmier-trace}
 In a factor \(N\), for every \(x\in N\) the norm-closed convex hull of
 \(\{uxu^*:u\in\mathcal U(N)\}\) meets the scalars. Consequently a II₁ factor has exactly one tracial state, normal or
-\end{theorem}
-\begin{proof}
 not: if \(t\) is a tracial state, \(t\) is constant on that convex hull and continuous, so \(t(x)=\tau(x)\).
 The approximation theorem and this consequence are Traces on von Neumann algebras, Theorem 8.2 and Corollary 8.3. The consequence also follows without the approximation
 theorem from Theorem 5.5 there: every finite trace \(\sigma\), normal or not, satisfies
-\(\sigma(x)=\sigma(T(x))\), and for a factor \(T(x)=\tau(x)1\). The σ-weakly closed version of the approximation theorem is
-Lemma 5.1 there.
-\end{proof}
-\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}79-\allowbreak{}81}
+\(\sigma(x)=\sigma(T(x))\), and for a factor \(T(x)=\tau(x)1\).
+\end{theorem}
+\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}79-\allowbreak{}84}
 \unituses{\texttt{ext:\allowbreak{}Traces on von Neumann algebras, Theorem 8.\allowbreak{}2 and Corollary 8.\allowbreak{}3}, \ref{oa:every-tracial-state-on-a-finite-von-neumann-algebra-factors-through-the-center-valued-trace-including-sing}}\end{unitnotes}
 \begin{lemma}[{Every noncommutative finite von Neumann algebra has a nonzero partial isometry with orthogonal initial and final projections}\unittag{08DU}]\label{oa:ii-one-uniqueness-orthogonal-polar-supports}
 A finite von Neumann algebra \(A\) that is not commutative contains a nonzero partial isometry \(v\) with
@@ -7783,9 +7770,6 @@ Every nonzero central remainder either has a nonzero piece with countably decomp
 \unituses{\texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N2}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N3}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N4}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N6}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N7}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N9}, \ref{oa:finite-free-actions-and-coboundaries-on-a-nonzero-central-cut-a-maximal-infinite-homogeneous-family-absorbs}, \ref{oa:finite-free-actions-and-coboundaries-a-normal-positive-functional-has-a-support-corner-on-which-its}}\end{unitnotes}
 \begin{standing}Projection equivalence and comparison are internal to the indicated von Neumann algebra. Positive sums over arbitrary families are suprema of finite subsums.\end{standing}
 \begin{lemma}[{On a nonzero central cut a maximal infinite homogeneous family absorbs the residual projection}\unittag{08D5}]\label{oa:finite-free-actions-and-coboundaries-on-a-nonzero-central-cut-a-maximal-infinite-homogeneous-family-absorbs}
-\par\noindent\textbf{2.7. Filling homogeneous families after central restriction}\par 
-\end{lemma}
-\begin{proof}
 Work in a corner with unit \(p\). Suppose \((e_i)_{i\in I}\) is an infinite orthogonal family of equivalent projections, each of central support \(p\) in that corner. Extend it by maximality to such a family \((e_j)_{j\in J}\), and put \(q=\sum_{j\in J}e_j\), \(r=p-q\). Central comparison gives a central projection \(z\) with \(rz\precsim e_{j_0}z\) and \(e_{j_0}(p-z)\precsim r(p-z)\). The projection \(z\) cannot be zero: otherwise another copy of \(e_{j_0}\) could be placed in \(r\), contradicting maximality. On this nonzero piece, the infinite family absorbs the residual projection. Map \(rz\) into \(e_{j_0}z\), and map the original family bijectively into the family indexed by \(J\setminus\{j_0\}\). Orthogonal strong sums of the partial isometries give \(pz\precsim qz\). Since \(qz\le pz\), mutual subequivalence gives \(qz\sim pz\). Transporting the family along this equivalence makes it fill \(pz\); its members remain equivalent to \(e_i z\). This transport may move the original members. Applying the argument inside any remaining nonzero central corner and taking a maximal disjoint collection of such corners exhausts \(p\).
 
 We also need a local homogeneous-family construction. Take a nonzero countably decomposable projection \(f\) in a corner \(R\), restrict to its central support \(c\), and extend a prescribed family of orthogonal copies of \(f\) to a maximal one \(g_i\), \(i\in I\). Set \(h=\sum_i g_i\), \(d=c-h\). Central comparison gives a central split on which \(dz\precsim fz\) or \(f(c-z)\precsim d(c-z)\). The first piece can be chosen nonzero: otherwise \(f\precsim d\) would add a copy to the maximal family. All \(g_i z\) are nonzero, because \(f\) has central support \(c\).
@@ -7798,8 +7782,8 @@ z=dz+hz\precsim hz\precsim z.
 \end{equation*}
 
 An equivalence \(z\sim hz\) transfers the entire homogeneous family to one filling \(z\). A prescribed subfamily survives up to equivalence of its sum. If \(I\) is finite or countable, \(z\) is countably decomposable: the residual \(dz\) is subequivalent to the small \(fz\), and normal faithful states on the countably many corners combine with positive summable coefficients. Therefore, if the unit has no nonzero countably decomposable central compression, the index set in this construction must be uncountable, and (K2) removes the residual.
-\end{proof}
-\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries.\allowbreak{}md:\allowbreak{}207-\allowbreak{}209; outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries.\allowbreak{}md:\allowbreak{}577-\allowbreak{}586}
+\end{lemma}
+\begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries.\allowbreak{}md:\allowbreak{}209-\allowbreak{}209; outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries.\allowbreak{}md:\allowbreak{}577-\allowbreak{}586}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras I, Ch. V} (1979)}
 \unituses{\texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N1}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N3}, \texttt{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}finite-\allowbreak{}free-\allowbreak{}actions-\allowbreak{}and-\allowbreak{}coboundaries\#\allowbreak{}N4}}\end{unitnotes}
 
@@ -8924,9 +8908,10 @@ Put \(v=x+y\). Since \(x=Fx=xE\) and \(y=(1-F)y=y(1-E)\), the cross terms \(x^*y
 \begin{lemma}[{Infinite-dimensional finite factors with normal tracial state are II₁ with unique trace and separable predual in separable representation}\unittag{08AY}]\label{oa:the-entropy-of-a-trace-preserving-automorphism-infinite-dimensional-finite-factors-with-normal-tracial-state}
 A factor with a faithful normal tracial state is either isomorphic to some \(M_n\) or of type
 II₁. A II₁ factor has exactly one normal tracial state, so every isomorphism between II₁ factors carries the trace to
-the trace. A von Neumann algebra acting on a separable Hilbert space has separable predual. The first statement
+the trace. A von Neumann algebra acting on a separable Hilbert space has separable predual.
 \end{lemma}
 \begin{proof}
+The first statement
 is Projections and types of von Neumann algebras, Corollaries 7.3 and 10.4; uniqueness of the
 trace is Integration for a trace, Corollary 7.4. For the last statement, the predual is a quotient
 of the trace class (Compact and trace-class operators, Theorem 9.4(a)); finite-rank operators are
@@ -8934,4 +8919,4 @@ dense in the trace class (Corollary 4.4(c) there), and a rank-one operator \(\th
 \(\xi,\eta\) in trace norm, so the finite sums of \(\theta_{\xi,\eta}\) with \(\xi,\eta\) from a countable dense set are
 dense when the Hilbert space is separable.
 \end{proof}
-\begin{unitnotes}\unitsource{entropy-\allowbreak{}of-\allowbreak{}automorphisms/\allowbreak{}src/\allowbreak{}the-\allowbreak{}entropy-\allowbreak{}of-\allowbreak{}a-\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}automorphism.\allowbreak{}md:\allowbreak{}117-\allowbreak{}121}\end{unitnotes}
+\begin{unitnotes}\unitsource{entropy-\allowbreak{}of-\allowbreak{}automorphisms/\allowbreak{}src/\allowbreak{}the-\allowbreak{}entropy-\allowbreak{}of-\allowbreak{}a-\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}automorphism.\allowbreak{}md:\allowbreak{}117-\allowbreak{}119}\end{unitnotes}

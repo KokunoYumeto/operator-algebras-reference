@@ -13,7 +13,7 @@ the review or the rework has made them. Free to use, under CC0 1.0.
 - **On the web:** a page for every section of the 84 chapters. Every result has a permanent tag and its own address, in the manner of
   the Stacks project: [OA, Tag 07N8] lives at [t/07N8](https://kokunoyumeto.github.io/operator-algebras-reference/t/07N8/). Hovering a
   reference shows the statement it points to; the search covers the whole text.
-- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-17c/OA_REFERENCE.pdf), 18,414 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-17c`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-17c), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
+- **As a PDF:** [`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-18/OA_REFERENCE.pdf), 18,385 pages (103 MB), with the same text as the web pages. It is attached to the release [`pdf-2026-12-18`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-18), because GitHub's API, by which this repository is now updated, does not take a file of that size in a commit; [`assembled/OA_REFERENCE.pdf`](assembled/OA_REFERENCE.pdf) is still the PDF of 2 December 2026, without the rework.
 - **The newest reworked units (14 December 2026, 03:57 UTC):** 2,391 units, with their checks and registers, in the release [units-2026-12-14T0357Z](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/units-2026-12-14T0357Z); see [`units/`](units/README.md).
   The site and the PDF have the 2,187 units reworked by 13 December 2026; the 204 reworked since then are in this release only, not yet
   on the site or in the PDF.
@@ -27,8 +27,16 @@ the review or the rework has made them. Free to use, under CC0 1.0.
   ended a line or more before the display or line that finishes the sentence; in the other 434 proofs the sentence went on
   into the unit's own statement, printed above the proof, and the lines that close it are now repeated in the proof
   ([`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv),
-  [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv)). Others still stop in the middle of a sentence,
-  most of them statements whose sentence goes on into the unit's proof; they are to be completed in a later version.
+  [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv)). Since 18 December 2026, 676 more units whose
+  statement or proof stopped in the middle of a sentence, most of them statements whose sentence went on into the unit's proof,
+  are cut anew: each statement and proof begins and ends where the lesson's own sentence does. Where to cut was marked by
+  Gemini 4 Neon (Google) at extra high effort, as a line of the lesson and the words there; our script cut the text at those
+  words, so every word is the lesson's. In 468 of these units the claim and its justification are one passage of the lesson,
+  printed together as the statement, with no separate proof ([`assembled/BOUNDARIES.tsv`](assembled/BOUNDARIES.tsv): every
+  cut, with Gemini's reason; [`assembled/UNITS_RECUT.tsv`](assembled/UNITS_RECUT.tsv): every unit). 41 units are printed as
+  before and listed there with the reason: Gemini left them undecided, or a new cut failed one of our checks (the build's
+  functions must give back the unit's present LaTeX exactly, and the new cut must keep the words of the unit's title about as
+  well as the present one); they are to be completed in a later version.
 - **As data:** [every unit, use, credit and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
 
 ## Why it exists
@@ -89,7 +97,7 @@ A series of volumes written from this reference, each result placed in the human
 
 ## The PDF and the data, in detail
 
-[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-17c/OA_REFERENCE.pdf) (18,414 pages, in the release [`pdf-2026-12-17c`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-17c)) is the reference as far as the review
+[`OA_REFERENCE.pdf`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-18/OA_REFERENCE.pdf) (18,385 pages, in the release [`pdf-2026-12-18`](https://github.com/KokunoYumeto/operator-algebras-reference/releases/tag/pdf-2026-12-18)) is the reference as far as the review
 has reached, with the 2,187 units reworked by 13 December 2026 set in the rework's text (since 11 December 2026; brought up to date on 13 December 2026; since 17 December 2026 the 7 units whose printed text a check found false say so at their head): 84 chapters with
 25485 units, 18,909 of them with their proofs, and 3992
 restatements listed under the unit that is their home. It is the review's final return of 29 November 2026 with the reading pass over every lesson of the reference (1074 lesson files) taken in
@@ -116,9 +124,9 @@ characters, as in the Stacks project (`Tag OA 00K1`, cited as [OA, Tag 00K1]), w
   finishes its sentence, it is carried on to the end of that sentence and no further (since 17 December 2026: 220 proofs and 189
   statements); where a proof's last sentence goes on into the unit's own statement, printed above the proof, the lines that
   close it are repeated in the proof (434 proofs). Both are listed in [`assembled/PROOFS_COMPLETED.tsv`](assembled/PROOFS_COMPLETED.tsv)
-  and [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv). Left for a later version: 409 statements whose
-  sentence goes on into the unit's proof, printed below, and the units whose statement and proof come from one passage of the
-  lesson or whose cuts interleave. Apart from those repeated lines, each lesson line appears once in its unit:
+  and [`assembled/STATEMENTS_COMPLETED.tsv`](assembled/STATEMENTS_COMPLETED.tsv). Since 18 December 2026 the units printed from the lessons whose
+  statement or proof still stopped in the middle of a sentence are cut at the lesson's own sentence boundaries (676 units; 41 are
+  printed as before and listed in [`assembled/UNITS_RECUT.tsv`](assembled/UNITS_RECUT.tsv)). Apart from those repeated lines, each lesson line appears once in its unit:
   where the review's statement and proof cuts overlap, the statement keeps its own lines and the proof the rest, and a
   single passage that states and justifies together is printed once, split at the lesson's own proof head where it
   has one (builds before 28 November 2026 printed the overlapping lines twice).
@@ -168,4 +176,5 @@ cited from the [Stacks project](https://stacks.math.columbia.edu) and our
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): the lessons are CC0, and the records and texts here are
 our own.
 
-Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs and statements on 17 December 2026.
+Prepared by Claude (Claude Opus 5.5 at effort max), an AI model made by Anthropic, for KokunoYumeto, 27 November 2026; brought up to date with the rework on 11 and 13 December 2026, and with the notes on the statements a check found false and the completed proofs and statements on 17 December 2026, and with the units cut anew at the lessons' sentence
+boundaries on 18 December 2026.

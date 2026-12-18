@@ -236,6 +236,8 @@ Thus the two admissible stage errors do not imply that their composite error is 
 \unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding\#\allowbreak{}2}}\end{unitnotes}
 \begin{standing}M has a faithful normal tracial state τ, τ\_m is the normalized matrix trace, and Hilbert norms are the corresponding trace 2-norms. The finite approximation assertions additionally assume injectivity of M. No factoriality or separability assumption.\end{standing}
 \begin{remark}[{Unitary reconstruction gives a disk bound about one for the trace-adjoint pairing, whereas a lower modulus bound alone permits negative real part}\unittag{0D73}]\label{oa:trace-model-rounding-disk-pairing}
+Suppose \(u\) is unitary, \(y\in M_q\) is a contraction, and
+\(\|T(y)-u\|_2<\eta<1\).
 The complex pairing itself lies near one:
 
 \begin{equation*}
@@ -244,13 +246,11 @@ The complex pairing itself lies near one:
 \tag{TRU.15}
 \end{equation*}
 
-\textbf{The complex pairing, page 222.} The displayed lower bound
+The displayed lower bound
 \(|\tau_q(S(u)y^*)|>1-\delta\)
-\end{remark}
-\begin{proof}
 does not by itself imply a lower bound on its real part. For example \(z=-1\) has \(|z|=1\) and \(\operatorname{Re}z=-1\). The preceding approximation actually gives the stronger disk estimate (TRU.15), or its complex conjugate, which supplies the required real part. This repairs the implication without changing the theorem. The Hilbert-operator identity then gives the stronger error estimate (TRU.16).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}191-\allowbreak{}197; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}460-\allowbreak{}462}
+\end{remark}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}189-\allowbreak{}197; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}trace-\allowbreak{}preserving-\allowbreak{}models-\allowbreak{}and-\allowbreak{}unitary-\allowbreak{}rounding.\allowbreak{}md:\allowbreak{}460-\allowbreak{}462}
 \unituses{\ref{oa:trace-model-rounding-adjoint-energy}}\end{unitnotes}
 
 \section{Balanced couplings and matrix approximation}
@@ -616,8 +616,6 @@ The two distances define the same notion of convergence and the same zero-distan
 \begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
 \begin{lemma}[{Four-unitary decomposition approximates arbitrary finite tuples with a fixed norm bound twice each input norm}\unittag{0D5Y}]\label{oa:four-unitary-decomposition-approximates-arbitrary-finite-tuples-with-a-fixed-norm-bound-twice-each-input-norm}
 For arbitrary \(x\in M\), write \(x=a+ib\), with \(a,b\) selfadjoint and
-\end{lemma}
-\begin{proof}
 \(\|a\|,\|b\|\le\|x\|\). If \(a\ne0\), put \(h=a/\|a\|\). Functional calculus gives the unitary
 \(v=h+i(1-h^2)^{1/2}\), since its commuting real and imaginary parts have squares summing to one. Then \(a=\|a\|(v+v^*)/2\). Do the same for \(b\), omitting zero summands.
 Hence \(x\) is a combination of at most four unitaries with coefficient absolute sum at most \(2\|x\|\).
@@ -630,8 +628,8 @@ For a finite set of elements, collect all these unitary summands. If \(L\) is th
 \end{equation*}
 
 The operator bounds remain fixed as the error shrinks.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}395-\allowbreak{}409}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}unitary-\allowbreak{}couplings-\allowbreak{}and-\allowbreak{}finite-\allowbreak{}factor-\allowbreak{}approximation.\allowbreak{}md:\allowbreak{}396-\allowbreak{}408}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVI §1, Theorem 1.19, Lemmas 1.20–21 and the finite-factor deduction of Theorem 1.9, pp. 227–236} (2003)}\end{unitnotes}
 \begin{standing}M has faithful normal tracial state τ, ‖x‖₂²=τ(x*x). Given n≥1 and two unitary n-tuples u,v, a δ-coupling is a finite or countable family (aᵢ) with both positive marginal sums equal to 1 strongly and each summed intertwining energy <δ.\end{standing}
 \begin{example}[{Real signs change the fourth moment already for two equal scalar coupling terms}\unittag{0D5Z}]\label{oa:real-signs-change-the-fourth-moment-already-for-two-equal-scalar-coupling-terms}

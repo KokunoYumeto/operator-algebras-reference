@@ -2824,7 +2824,7 @@ For the application to units, suppose the logarithm homomorphism on the unit gro
 \section{Finite matrix trace duality}
 \begin{standing}M=M\_n(C) acts on the finite Hilbert-Schmidt space by left multiplication, J(A)=A*, the right action is ordinary right multiplication, and the positive cone consists of positive matrices. xi is a positive matrix, d=xi squared, and phi(a)=Tr(d a). The Hilbert-Schmidt inner product is linear in the first entry.\end{standing}
 \begin{lemma}[{Finite matrix trace duality follows from the singular values}\unittag{007G}]\label{oa:finite-trace-dual-norm-is-the-sum-of-singular-values}
-For the last equality, cyclicity of the trace writes the functional as \(y\mapsto\operatorname{Tr}((x d-d x)y)\). Its density has both singular values \(|a^2-b^2|\), so its dual norm is their sum. In finite dimensions this duality follows directly: a singular-value decomposition bounds the trace pairing by that sum for \(\|y\|\le1\), and the adjoint polar partial isometry attains the sum. For \(a\ne b\), the ratio of the left side of (NC.4) to \(\phi(1)^{1/2}\|[x,\xi]\|\) is
+For the last equality, cyclicity of the trace writes the functional as \(y\mapsto\operatorname{Tr}((x d-d x)y)\). Its density has both singular values \(|a^2-b^2|\), so its dual norm is their sum. In finite dimensions this duality follows directly: a singular-value decomposition bounds the trace pairing by that sum for \(\|y\|\le1\), and the adjoint polar partial isometry attains the sum.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}commutator-\allowbreak{}estimates.\allowbreak{}md:\allowbreak{}264-\allowbreak{}264}
 \unituses{\ref{oa:bounded-polar-strong-star-regularization}, \ref{oa:bounded-borel-functional-calculus}}\end{unitnotes}
@@ -3617,17 +3617,8 @@ Directing by finite vector sets and tolerances proves strong approximation of \(
 \section{Natural cone geometry}
 \begin{standing}M is a von Neumann algebra, phi an n.s.f. weight, and its faithful nondegenerate GNS representation is identified with M. H has first-\allowbreak{}variable-\allowbreak{}linear inner product; S=J Delta\textasciicircum{}(1/2) is the actual closed involution of its full left Hilbert algebra. P is the natural cone constructed in SF3; its complex dual tests actual real nonnegative inner products. Reviewed SF51/52/59 provide closedness, convexity, self-duality and pointwise J-fixedness. The actual analytic algebra A0 and its products/\allowbreak{}nondegeneracy are MF7/MF9 inputs, bound to the actually read MF72/73/84/85 components. MF51 gives the specific full-algebra identity JMJ=M prime. The independent central identity is HAP31. Every occurrence of a support projection uses the bounded normal-functional support of CP59/60.\end{standing}
 \begin{lemma}[{Distance minimization in the real fixed space has a unique closest point}\unittag{008A}]\label{oa:distance-minimization-in-the-real-fixed-space-has-a-unique-closest-point}
-Here are the needed projection details. A minimizing sequence for the distance from \(v\) to a nonempty closed convex set is Cauchy, by the parallelogram identity applied to its midpoints. Its limit is the unique closest point \(p\). For the cone \(P\), comparison with \(tp\), \(t\ge0\), gives \(\langle v-p,p\rangle=0\). Comparison with \(p+t\eta\), \(t\ge0,\eta\in P\), gives \(\langle v-p,\eta\rangle\le0\). Thus \(m=p-v\) belongs to the real dual cone in \(H_J\), which is \(P\) by SF-04, and \(p\perp m\). Conversely, if \(v=p-m\) with \(p,m\in P\) orthogonal, then for every \(\eta\in P\),
+A minimizing sequence for the distance from \(v\) to a nonempty closed convex set is Cauchy, by the parallelogram identity applied to its midpoints. Its limit is the unique closest point \(p\).
 \end{lemma}
-\begin{proof}
-\[
- \|v-\eta\|^2=\|p-\eta\|^2+\|m\|^2+2\langle\eta,m\rangle
- \ge\|m\|^2,
-\]
-
-with equality only at \(\eta=p\). This proves uniqueness. Apply (SF.16) to
-\((v+Jv)/2\) and \((v-Jv)/(2i)\) to obtain the spanning assertion.
-\end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}standard-\allowbreak{}form-\allowbreak{}natural-\allowbreak{}cone.\allowbreak{}md:\allowbreak{}293-\allowbreak{}293}
 \unituses{\ref{oa:quarter-power-natural-cone-provider-51}, \ref{oa:quarter-power-natural-cone-provider-52}}\end{unitnotes}
 
@@ -7681,9 +7672,6 @@ Adding and subtracting the intermediate rank-one operator bounds its difference 
 \]
 This tends to zero. Finite sums prove the finite-rank case. Approximating \(k\) in Hilbert--Schmidt norm, while keeping both groups fixed, makes the error uniformly at most that approximation error, for every \(s\). This proves continuity for general \(k\), with constant norm \(\|k\|_{\mathrm{HS}}\).
 \end{lemma}
-\begin{proof}
-Completeness and tagged sums now supply the Hilbert--Schmidt integral. Integrating the domain derivative, then using density of \(\operatorname{Dom}h\) and \(\|T\|\le\|T\|_{\mathrm{HS}}\), proves the whole bounded-operator identity
-\end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}components/\allowbreak{}bogoliubov-\allowbreak{}full-\allowbreak{}generator-\allowbreak{}and-\allowbreak{}scalar-\allowbreak{}inputs.\allowbreak{}md:\allowbreak{}128-\allowbreak{}137}
 \unituses{\texttt{OA-\allowbreak{}APPROX/\allowbreak{}bogoliubov-\allowbreak{}automorphisms-\allowbreak{}and-\allowbreak{}innerness\#\allowbreak{}N2}}\end{unitnotes}
 
@@ -10243,16 +10231,15 @@ The determinant of these two coordinate columns in the ordered pair is \(-2i\), 
 \section{Totally characteristic operators on Sobolev spaces}
 \begin{standing}For Schur estimates K is product-\allowbreak{}measurable, finite and scalar or finite matrix-valued, with row and column norm integrals bounded pointwise by A and B. Input and output measures may be arbitrary unless semifiniteness is specified.\end{standing}
 \begin{lemma}[{Schur row and column bounds define a canonical bounded operator and transposed adjoint on arbitrary measure spaces}\unittag{05ID}]\label{oa:totally-characteristic-operators-schur-row-and-column-bounds-define-a-canonical-bounded-operator-and}
-\par\noindent\textbf{\texorpdfstring{The exact \(L^2\) operator without measure restrictions}{The exact L\^{}2 operator without measure restrictions}}\par 
-
+Let \((X,\mathcal A,\mu)\) and \((Y,\mathcal B,\nu)\) be arbitrary measure spaces. In this section measurable kernels mean \(\mathcal A\otimes\mathcal B\)-measurable, finite complex-valued kernels. Retain the original two constants and both pointwise bounds
 \begin{equation*}
-T_K:L^2(\nu)\longrightarrow L^2(\mu),\qquad
- \langle T_Ku,v\rangle=b_K(u,v),\qquad
- \|T_K\|\leq\sqrt{AB}.
-\tag{SC13}
+\int_Y|K(x,y)|\,d\nu(y)\leq A\quad(x\in X),\qquad
+ \int_X|K(x,y)|\,d\mu(x)\leq B\quad(y\in Y),
+ \qquad 0\leq A,B<\infty .
+\tag{SC1}
 \end{equation*}
-\end{lemma}
-\begin{proof}
+All \(L^2\) spaces use the original measures and their almost-everywhere equivalence classes; inner products are linear in their first argument. We do not assume completeness, sigma-finiteness or semifiniteness of either measure.
+
 Each \(L^2(\nu)\) class has a finite-valued measurable representative \(u\). An infinite value, if allowed in a representative, occurs on a null set and can be changed to zero. Its actual nonzero support is sigma-finite:
 \begin{equation*}
 S_u=\{u\ne0\}=\bigcup_{k\geq1}\{|u|>1/k\},\qquad
@@ -10302,7 +10289,12 @@ Completeness gives a minimizing vector \(z\) in the set. Varying \(z\) by \(tw\)
 \tag{SC12}
 \end{equation*}
 The vector in the second pairing is unique, as its difference from another would pair to zero with itself. Define it to be \(T_Ku\). Sesquilinearity and uniqueness prove that \(T_K\) is linear. Taking \(v=T_Ku\) in (SC9), and treating its zero norm separately, proves
-
+\begin{equation*}
+T_K:L^2(\nu)\longrightarrow L^2(\mu),\qquad
+ \langle T_Ku,v\rangle=b_K(u,v),\qquad
+ \|T_K\|\leq\sqrt{AB}.
+\tag{SC13}
+\end{equation*}
 This operator is defined on the original spaces. Its adjoint retains the literal swapped kernel \(K^*(y,x)=\overline{K(x,y)}\): absolute Fubini on the two supports gives \(b_K(u,v)=\overline{b_{K^*}(v,u)}\), so \(T_K^*=T_{K^*}\). The swapped constants are \(B,A\).
 
 Finally, the same construction works for the finite vector dimensions in this lesson, retaining their order. If \(K(x,y)\in L(\mathbb C^p,\mathbb C^q)\), replace \(|K|\) in (SC1) and (SC9) by its original operator norm and use
@@ -10311,9 +10303,9 @@ Finally, the same construction works for the finite vector dimensions in this le
  \leq\|K(x,y)\|\,|u(y)|_{\mathbb C^p}|v(x)|_{\mathbb C^q}.
 \tag{SC26}
 \end{equation*}
-This gives exactly (SC9), with no dimension factor. Vector-valued \(L^2\) completeness follows by the same norm-sum proof (SC10); the Hilbert representing argument (SC11)--(SC12) applies unchanged. The raw convergence proof bounds the norm of its vector integral by \(J_u\). Define \(F_\mu,N_\mu\) with the original Euclidean vector norm; (SC21)--(SC22) prove the same onto isometry and comparison. The adjoint kernel is exactly \(K(y,x)^*\), reversing the two vector dimensions, as absolute Fubini in (SC8) shows. All subsequent Schur applications thus retain the full scalar or matrix constants and the original Lebesgue integral. \lessonfigure{figures/C62A0D54ED4A-schur_arbitrary_measure-2ffd4901.png}
-\end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}totally-\allowbreak{}characteristic-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}141-\allowbreak{}152; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}totally-\allowbreak{}characteristic-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}191-\allowbreak{}198}
+This gives exactly (SC9), with no dimension factor. Vector-valued \(L^2\) completeness follows by the same norm-sum proof (SC10); the Hilbert representing argument (SC11)--(SC12) applies unchanged. The raw convergence proof bounds the norm of its vector integral by \(J_u\). Define \(F_\mu,N_\mu\) with the original Euclidean vector norm; (SC21)--(SC22) prove the same onto isometry and comparison. The adjoint kernel is exactly \(K(y,x)^*\), reversing the two vector dimensions, as absolute Fubini in (SC8) shows. All subsequent Schur applications thus retain the full scalar or matrix constants and the original Lebesgue integral.
+\end{lemma}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}totally-\allowbreak{}characteristic-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}92-\allowbreak{}99; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}totally-\allowbreak{}characteristic-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}143-\allowbreak{}198; KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}AN-\allowbreak{}03/\allowbreak{}totally-\allowbreak{}characteristic-\allowbreak{}operators.\allowbreak{}md:\allowbreak{}303-\allowbreak{}309}
 \unituses{\ref{oa:totally-characteristic-operators-l-over-any-measure-is-complete-and-represents-bounded-linear-functionals}}\end{unitnotes}
 \begin{standing}For Schur estimates K is product-\allowbreak{}measurable, finite and scalar or finite matrix-valued, with row and column norm integrals bounded pointwise by A and B. Input and output measures may be arbitrary unless semifiniteness is specified.\end{standing}
 \begin{lemma}[{Arbitrary-measure Hilbert completeness, affine Riesz representation and bounded pairings}\unittag{05IE}]\label{oa:totally-characteristic-operators-l-over-any-measure-is-complete-and-represents-bounded-linear-functionals}

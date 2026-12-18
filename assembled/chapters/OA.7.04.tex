@@ -153,15 +153,13 @@ D_r=\{(z,u)\in Z\times\mathbb R:0\leq u<r(z)\},
 \tag{S27}
 \end{equation*}
 The preceding-hit formula supplies the inverse directly:
-\end{theorem}
-\begin{proof}
 \begin{equation*}
 \Psi^{-1}(y)=\bigl(F_{\tau_0(y)}y,\,-\tau_0(y)\bigr).
 \tag{S28}
 \end{equation*}
 Indeed, if \(z=F_{\tau_0(y)}y\), then its next return occurs after
 \(r(z)=\tau_1(y)-\tau_0(y)>-\tau_0(y)\). The proposed inverse therefore lies in \(D_r\) and maps to \(y\). Conversely, when \(0\leq u<r(z)\), the last hit at or before time zero for \(F_uz\) is \(-u\): translating a hit list subtracts \(u\), and there is no hit strictly between \(0\) and \(r(z)\) at \(z\). Formula (S28) recovers \((z,u)\). Both maps are Borel by parameter evaluation and the Borel hitting times, so \(\Psi\) is a Borel isomorphism onto \(\Gamma_1\).
-\end{proof}
+\end{theorem}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}237-\allowbreak{}250}
 \unituses{\ref{oa:borel-ordered-bi-infinite-return-times}, \ref{oa:borel-first-return-automorphism-and-positive-roof}}\end{unitnotes}
 \begin{standing}X is a standard Borel space with a nonzero sigma-finite Borel measure mu. F is a strict jointly Borel real action, and each F\_t preserves the measure class. The flow is properly ergodic: every invariant Borel set is null or conull, and no single real orbit is conull.\end{standing}
@@ -346,7 +344,7 @@ On \(\widehat\Gamma=\mathbb Z\times\Gamma_1\), put
  L(m,y)=(m-1,y).
 \tag{S21}
 \end{equation*}
-Equation (S20) proves the action law for \(\widehat F\), including the inverse at \(-t\); \(n(0,y)=0\) gives the identity. The action commutes with \(L\). Their useful coordinates are the Borel isomorphism
+Equation (S20) proves the action law for \(\widehat F\), including the inverse at \(-t\); \(n(0,y)=0\) gives the identity. The action commutes with \(L\).
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}343-\allowbreak{}349}
 \unituses{\ref{oa:signed-integer-hitting-cocycle}}\end{unitnotes}
@@ -467,19 +465,21 @@ The retained flow is free as well. If a point \(F_uz\) has period \(t>0\), then 
 \section{Suspension subdivision examples}
 \begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow.\end{standing}
 \begin{lemma}[{Irrational circle rotation is probability preserving and ergodic}\unittag{04ZI}]\label{oa:irrational-circle-rotation-fourier-ergodicity}
-Write \(\mathbb T=\mathbb R/\mathbb Z\), let \(m\) be normalized Lebesgue measure, and fix an irrational \(\alpha\in(0,1)\). The complete circle Fourier proof, with period one, gives translation invariance of \(m\) and completeness of \(e_n(x)=e^{2\pi inx}\) in \(L^2(\mathbb T,m)\). The only further analytic inputs are the parameter integration and Tonelli argument and the half-open suspension coordinates in the fundamental-domain construction.
+Write \(\mathbb T=\mathbb R/\mathbb Z\), let \(m\) be normalized Lebesgue measure, and fix an irrational \(\alpha\in(0,1)\).
 
-\par\noindent\textbf{The common properly ergodic flow}\par 
+Put \(Ax=x+\alpha\) on \(\mathbb T\). It preserves \(m\), is invertible and has no periodic point. It is ergodic.
 \end{lemma}
 \begin{proof}
-Put \(Ax=x+\alpha\) on \(\mathbb T\). It preserves \(m\), is invertible and has no periodic point. It is ergodic. Indeed, if \(f\in L^2(m)\) satisfies \(f\circ A=f\), translation invariance gives
+The complete circle Fourier proof, with period one, gives translation invariance of \(m\) and completeness of \(e_n(x)=e^{2\pi inx}\) in \(L^2(\mathbb T,m)\).
+
+Indeed, if \(f\in L^2(m)\) satisfies \(f\circ A=f\), translation invariance gives
 \begin{equation*}
 \widehat{f\circ A}(n)=e^{2\pi in\alpha}\widehat f(n).
 \tag{NU1}
 \end{equation*}
 For \(n\ne0\), irrationality makes the displayed phase different from one, so all nonconstant Fourier coefficients vanish. Completeness makes \(f\) constant. Applying this to invariant-set indicators proves ergodicity, including invariance modulo null sets.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}463-\allowbreak{}472}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}463-\allowbreak{}463; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L38.\allowbreak{}md:\allowbreak{}467-\allowbreak{}467}
 \unituses{\ref{oa:pcc-normalized-circle-fourier-expansion-identifies-the-bochner-space-for-arbitrary-h-with-a}}\end{unitnotes}
 \begin{standing}T=R/Z has Haar probability m; alpha is irrational and A(x)=x+alpha. The common unit-roof space is T times[0,1), with product probability and its exact floor-defined flow. zeta is a root of unity and h is a nonzero bounded measurable eigenfunction.\end{standing}
 \begin{lemma}[{Irrational rotation has only the trivial finite-order bounded eigenvalue}\unittag{04ZJ}]\label{oa:finite-order-eigenvalues-of-irrational-rotation}
@@ -2184,19 +2184,24 @@ Borel sets of positive measure, and their union is \(A\).
 \unituses{\ref{oa:polish-lusin-borel-subsets-and-inversion}, \ref{oa:finite-approximation-of-every-finite-group-graph-family-off-small-sets-gives-increasing-finite-orbit}, \ref{oa:finitely-generated-abelian-orbits-admit-borel-separated-nets-with-at-most-seven-to-the-rank-centers-in-each}, \ref{oa:averaging-radii-gives-finite-borel-partitions-with-small-boundary-for-finitely-generated-abelian-actions}}
 \unitalso{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}208-\allowbreak{}213}\end{unitnotes}
 \begin{lemma}[{Finite approximation of every finite group graph family off small sets gives increasing finite orbit exhaustion on invariant conull units}\unittag{0EIE}]\label{oa:finite-approximation-of-every-finite-group-graph-family-off-small-sets-gives-increasing-finite-orbit}
-\emph{Step 4: a criterion.} Let a countable group \(\Lambda\) act on \((X,\mu)\) by nonsingular Borel automorphisms
+Let a countable group \(\Lambda\) act on \((X,\mu)\) by nonsingular Borel automorphisms
 \(T_\gamma\), with orbit relation \(E\). It is Borel, as the countable union of the graphs of the \(T_\gamma\) (Polish
 spaces and standard Borel spaces, Proposition
 4.1); the saturation
-\end{lemma}
-\begin{proof}
 \([A]_E=\bigcup_\gamma T_\gamma(A)\) of a Borel set is Borel, and null if \(A\) is null. Suppose that for every finite
 \(Q\subseteq\Lambda\) and \(\varepsilon>0\) there is a finite Borel equivalence relation \(F\subseteq E\) with
 \begin{equation*}
 \mu\{x:(x,T_\gamma x)\notin F\text{ for some }\gamma\in Q\}<\varepsilon.
 \tag{7.2}
 \end{equation*}
-Then the conclusion of (b) holds for \(E\). Indeed, enumerate \(\Lambda=\{\gamma_1,\gamma_2,\dots\}\), choose \(F_k\)
+Then the conclusion of (b) holds for \(E\).
+
+In the situation of Step 4, let \(E_1\subseteq E_2\subseteq\cdots\) be Borel equivalence
+relations with union \(E\), each satisfying the conclusion of (b) on a conull Borel set \(Y_k\), with relations
+\(F_{k,1}\subseteq F_{k,2}\subseteq\cdots\). Then \(E\) satisfies the criterion of Step 4.
+\end{lemma}
+\begin{proof}
+Indeed, enumerate \(\Lambda=\{\gamma_1,\gamma_2,\dots\}\), choose \(F_k\)
 for \(Q=\{\gamma_1,\dots,\gamma_k\}\) and \(\varepsilon=2^{-k}\), and let \(B_k\) be the set in (7.2) for \(F_k\). The
 Borel set \(B=\bigcap_m\bigcup_{k\ge m}B_k\) is null, since \(\sum_k\mu(B_k)<\infty\). Put \(X_0=X\setminus[B]_E\)
 and \(R_n=\big(\bigcap_{k\ge n}F_k\big)|_{X_0}\). These are Borel equivalence relations, increasing in \(n\), with
@@ -2204,9 +2209,7 @@ finite classes because \(R_n\subseteq F_n\). For \(x\in X_0\) there is \(k_0\) w
 so \((x,T_{\gamma_i}x)\in F_k\) whenever \(k\ge\max(i,k_0)\), that is, \((x,T_{\gamma_i}x)\in R_n\) for
 \(n=\max(i,k_0)\). Hence \(E|_{X_0}=\bigcup_nR_n\).
 
-\emph{Step 5: increasing unions.} In the situation of Step 4, let \(E_1\subseteq E_2\subseteq\cdots\) be Borel equivalence
-relations with union \(E\), each satisfying the conclusion of (b) on a conull Borel set \(Y_k\), with relations
-\(F_{k,1}\subseteq F_{k,2}\subseteq\cdots\). Then \(E\) satisfies the criterion of Step 4. Indeed,
+Indeed,
 \(Y=X\setminus[\bigcup_k(X\setminus Y_k)]_E\) is an \(E\)-invariant conull Borel set contained in every \(Y_k\). Given
 a finite \(Q\subseteq\Lambda\) and \(\varepsilon>0\), the Borel sets \(\{x\in Y:(x,T_\gamma x)\in E_k\text{ for all
 }\gamma\in Q\}\) increase to \(Y\) as \(k\to\infty\); choose \(k\) for which this set has measure \(>1-\varepsilon/2\).
@@ -2214,23 +2217,29 @@ The sets \(\{x\in Y:(x,T_\gamma x)\in F_{k,m}\text{ for all }\gamma\in Q\}\) inc
 \(m\) for which the measure is \(>1-\varepsilon\). Then \(F_{k,m}|_Y\), extended by equality off \(Y\), satisfies
 (7.2).
 \end{proof}
-\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}1345-\allowbreak{}1369}
+\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}1345-\allowbreak{}1354; type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}1362-\allowbreak{}1364}
 \unitcredit{Andrew Marks, \emph{A short proof of the Connes–Feldman–Weiss theorem, revised 20 March 2023} (2023)}
 \unituses{\texttt{OA-\allowbreak{}MOD/\allowbreak{}groupoid-\allowbreak{}reductions-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}matrix-\allowbreak{}blocks\#\allowbreak{}2}}\end{unitnotes}
 \begin{lemma}[{Finitely generated abelian orbits admit Borel separated nets with at most seven to the rank centers in each triple ball}\unittag{0EIF}]\label{oa:finitely-generated-abelian-orbits-admit-borel-separated-nets-with-at-most-seven-to-the-rank-centers-in-each}
-\emph{Step 6: separated sets.} Let \(G\) be an abelian group generated by \(g_1,\dots,g_d\), \(d\ge1\) (the trivial group
+Let \(G\) be an abelian group generated by \(g_1,\dots,g_d\), \(d\ge1\) (the trivial group
 with \(g_1=e\)), acting on \(X\) by Borel automorphisms \(T_g\). Put \(q(v)=g_1^{v_1}\cdots g_d^{v_d}\) for
 \(v\in\mathbb Z^d\), a surjective homomorphism, and on each orbit let \(\rho(x,y)=\min\{\|v\|_\infty:T_{q(v)}x=y\}\),
 with \(\rho=\infty\) between different orbits. This is a metric on each orbit; the ball
 \(B_r(x)=\{y:\rho(x,y)\le r\}=\{T_{q(v)}x:\|v\|_\infty\le r\}\) has at most \((2r+1)^d\) points; and the relation
-\end{lemma}
-\begin{proof}
 \(\rho\le r\) is a finite union of graphs of Borel maps, hence Borel. No freeness of the action is assumed. Fix an
 integer \(r\ge1\). We construct a Borel set \(S\subseteq X\) with
 \begin{equation*}
 \rho(s,s')>r\quad(s\neq s'\text{ in }S),\qquad B_r(x)\cap S\neq\varnothing\quad(x\in X).
 \tag{7.3}
 \end{equation*}
+
+Moreover,
+\begin{equation*}
+|S\cap B_{3r}(x)|\le7^d.
+\tag{7.4}
+\end{equation*}
+\end{lemma}
+\begin{proof}
 Fix an injective Borel map \(c:X\to\mathcal C\), as in Step 2, and let \(m(x)\) be the least \(m\ge1\) such that the
 first \(m\) coordinates of \(c(x)\) differ from those of \(c(y)\) for every \(y\in B_r(x)\setminus\{x\}\). The condition
 \(m(x)\le m\) is a finite conjunction of Borel conditions, one for each \(v\) with \(\|v\|_\infty\le r\); so
@@ -2241,17 +2250,14 @@ S_1=C_1,\qquad S_j=C_j\setminus\bigcup_{\|v\|_\infty\le r}T_{q(v)}\Big(\bigcup_{
 \]
 Points of one \(S_j\) lie in one class of \(\kappa\), so they are more than \(r\) apart; the recursion keeps later
 points more than \(r\) away from earlier ones; and a point of \(C_j\setminus S_j\) lies within \(r\) of
-\(\bigcup_{i<j}S_i\). This proves (7.3). Moreover,
-\begin{equation*}
-|S\cap B_{3r}(x)|\le7^d.
-\tag{7.4}
-\end{equation*}
+\(\bigcup_{i<j}S_i\). This proves (7.3).
+
 Write each \(s\in S\cap B_{3r}(x)\) as \(T_{q(v_s)}x\) with \(\|v_s\|_\infty\le3r\). Cutting \([-3r,3r]\) into the six
 intervals \([jr,(j+1)r[\), \(-3\le j\le2\), and the point \(\{3r\}\) cuts the cube into \(7^d\) boxes of
 \(\|\cdot\|_\infty\)-diameter at most \(r\). If \(v_s\) and \(v_{s'}\) lie in one box, then
 \(s=T_{q(v_s-v_{s'})}s'\), so \(\rho(s,s')\le r\) and \(s=s'\) by (7.3).
 \end{proof}
-\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}1372-\allowbreak{}1399}
+\begin{unitnotes}\unitsource{type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}1372-\allowbreak{}1381; type-\allowbreak{}iii-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}almost-\allowbreak{}periodic-\allowbreak{}weights-\allowbreak{}and-\allowbreak{}the-\allowbreak{}invariant-\allowbreak{}sd.\allowbreak{}md:\allowbreak{}1392-\allowbreak{}1395}
 \unituses{\ref{oa:polish-lusin-borel-subsets-and-inversion}}\end{unitnotes}
 \begin{lemma}[{Averaging radii gives finite Borel partitions with small boundary for finitely generated abelian actions without a measure-preserving hypothesis}\unittag{0EIG}]\label{oa:averaging-radii-gives-finite-borel-partitions-with-small-boundary-for-finitely-generated-abelian-actions}
 \emph{Step 7: finitely generated abelian groups.} Let \(G\) be as in Step 6, acting by nonsingular Borel automorphisms; we
@@ -2323,8 +2329,6 @@ X=\mathbb R/\mathbb Z,\qquad d\mu(x)=dx,\qquad
 \tag{LFT7.a}
 \end{equation*}
 where \(\mu(X)=1\). Let \(G=\mathbb Z\times C_2\) act by
-\end{example}
-\begin{proof}
 \((n,\varepsilon)x=R^n x\); the \(C_2\)-factor acts trivially. The number \(\alpha\) is irrational: a rational expression \(\sqrt2=p/q\) in lowest terms would make \(p^2=2q^2\), forcing both \(p\) and \(q\) even. Thus \(R^n x=x\) implies \(n=0\). Every stabilizer is exactly \(\{0\}\times C_2\), while every distinct orbit is indexed once by \(n\in\mathbb Z\). Each orbit Hilbert space is \(\ell^2(\mathbb Z)\), with its basis labeled by the distinct points \(R^n x\). Translations preserve \(\mu\), so \(\delta(y,x)=1\).
 
 Here is a full elementary ergodicity proof. First the subgroup
@@ -2359,8 +2363,8 @@ Let \(M\) be the orbit algebra. REL4's entire center theorem now gives \(Z(M)=\m
 \tag{LFT7.e}
 \end{equation*}
 is a trace, and \(\tau_M(1)=1\). Indeed REL5's two complete square-norm identities have the same integrand because \(\delta=1\), giving \(\tau_M(A^*A)=\tau_M(AA^*)\) for every bounded \(A\). Faithfulness and normality are those of the diagonal expectation and integral in REL4--5. In particular \(M\) is a finite factor: if \(v^*v=1\), then \(\tau_M(1-vv^*)=0\), so \(vv^*=1\).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}LFT.\allowbreak{}md:\allowbreak{}841-\allowbreak{}850; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}LFT.\allowbreak{}md:\allowbreak{}867-\allowbreak{}881}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}LFT.\allowbreak{}md:\allowbreak{}841-\allowbreak{}881}
 \unituses{\ref{oa:normalized-gaussian-convolution-is-a-contractive-approximate-identity-on-real-line-l1-and-l2}, \ref{oa:orbits-stabilizers-and-relation-algebras-ergodic-principal-relation-factor}, \ref{oa:diagonal-expectations-and-invariant-measures-integration-of-the-relation-diagonal-against-an-invariant}}\end{unitnotes}
 \begin{standing}For the circle example X=R/Z has Haar probability. Z×C₂ acts by (n,ε)x=x+n(√2−1) modulo one. Write R for translation by √2−1.\end{standing}
 \begin{lemma}[{A bounded nonnegative function of positive mean has divergent forward orbit sum almost everywhere in the rotation model}\unittag{0EHX}]\label{oa:lifted-relation-positive-orbit-sum}

@@ -24,9 +24,65 @@ For a bounded positive normal functional \(\varphi\), \(\varphi(x^*x)\leq\|x\|^2
 \section{Closed halfstrip and full finite domain}
 \begin{standing}M is an arbitrary von Neumann algebra, phi is faithful normal semifinite, and (H,Lambda,J,Delta) is its faithful normal GNS modular representation, with S=J Delta\textasciicircum{}(1/2) the closure of Lambda(x) mapped to Lambda(x*) on n\_phi intersect n\_phi*. No countability, finite weight or boundary norm-continuity assumption is imposed.\end{standing}
 \begin{unit}[{Sharp scalar scale and noncommuting endpoint computations}\unittag{04UC}]\label{oa:halfstrip-section-6}
-\par\noindent\textbf{Sharp scale and a noncommuting endpoint}\par 
+If \(\psi=C\varphi\), the normalized cocycle is \(u_t=C^{it}1\), by PT-04/11. Its continuation is
+
+\begin{equation*}
+u_{t-iy}=C^y C^{it}1,\qquad u_{-i/2}=\sqrt C\,1.
+\tag{HS.30}
+\end{equation*}
+
+Thus (HS.24) is sharp, including \(0<C<1\). The real orbit consists of unitaries, even when its imaginary-time norm is less than one.
+
+\textbf{Two noncommuting densities.} On \(M_2(\mathbb C)\), set
+
+\begin{equation*}
+h=\begin{pmatrix}1&0\\0&4\end{pmatrix},\qquad
+ k=\begin{pmatrix}5&-3\\-3&5\end{pmatrix},\qquad
+ \varphi(x)=\operatorname{Tr}(hx),\quad
+ \psi(x)=\operatorname{Tr}(kx).
+\tag{HS.31}
+\end{equation*}
+
+These are faithful finite normal weights. GC-09, with numerator and denominator interchanged, gives
+
+\begin{equation*}
+u_t=k^{it}h^{-it},\qquad
+ v=u_{-i/2}=k^{1/2}h^{-1/2}
+ =\frac{\sqrt2}{2}
+     \begin{pmatrix}3&-1/2\\ -1&3/2\end{pmatrix}.
+\tag{HS.32}
+\end{equation*}
+
+The least domination constant is
+
+\begin{equation*}
+C_*=\|v\|^2
+ =\left\|\begin{pmatrix}5&-3/2\\ -3/2&5/4\end{pmatrix}\right\|
+ =\frac{25+3\sqrt{41}}8.
+\tag{HS.33}
+\end{equation*}
+
+Indeed \(\psi\leq C\varphi\) on positives is equivalent to \(k\leq Ch\): rank-one positives test the operator order, and finite trace cyclicity proves the converse. Congruence by \(h^{-1/2}\) gives \(v^*v\leq C1\). Its two eigenvalues are \((25\pm3\sqrt{41})/8\), verifying the exact maximum in (HS.33).
+
+The correct endpoint recovers the numerator:
+
+\begin{equation*}
+\varphi(v^*xv)=\operatorname{Tr}(v h v^*x)
+ =\operatorname{Tr}(kx)=\psi(x).
+\tag{HS.34}
+\end{equation*}
+
+The reversed product \(w=h^{-1/2}k^{1/2}=v^*\) gives instead
+
+\begin{equation*}
+w h w^*=
+ \begin{pmatrix}13/2&-15/4\\ -15/4&37/8\end{pmatrix}.
+\tag{HS.35}
+\end{equation*}
+
+At \(x=E_{11}\), the wrong endpoint gives \(13/2\) instead of \(5\). This checks the factor order in (HS.25) without relying on a commuting model.
 \end{unit}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}309-\allowbreak{}309}\end{unitnotes}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}halfstrip-\allowbreak{}domination-\allowbreak{}and-\allowbreak{}endpoints.\allowbreak{}md:\allowbreak{}311-\allowbreak{}367}\end{unitnotes}
 
 \section{Domination and cocycle endpoints}
 \begin{standing}M is an arbitrary von Neumann algebra, phi and psi are faithful normal semifinite, C>0, and u\_t=[D psi:D phi]\_t is the numerator-first normalized cocycle supplied by the balanced-weight construction and its uniqueness theorem.\end{standing}
@@ -1398,13 +1454,8 @@ C)\). There are unitaries \(u_t=(D\varphi_2:D\varphi_1)_t\in M\) with \(\sigma^\
 \sigma^{\varphi_1}_t(x)\otimes e_{21}\). The map \(t\mapsto u_t\) is strongly continuous and \(u_{s+t}=u_s
 \sigma^{\varphi_1}_s(u_t)\). (ii) Conversely, every strongly continuous family of unitaries \(u_t\in M\) with
 \(u_{s+t}=u_s\sigma^{\varphi_1}_s(u_t)\) is \((D\varphi:D\varphi_1)\) for a unique fns weight \(\varphi\). In
+particular, two fns weights with the same cocycle relative to \(\varphi_1\) are equal.
 \end{theorem}
-\begin{proof}
-particular, two fns weights with the same cocycle relative to \(\varphi_1\) are equal. (i) is Supported GNS
-representations and the balanced cocycle, §§GC-03--GC-04 and Comparing supported weights
-and transporting their cuts, §WC-02; (ii) is Reconstructing a weight from a modular
-cocycle, §CX-10. See also {[}Connes 1973{]}.
-\end{proof}
 \begin{unitnotes}\unitsource{noncommutative-\allowbreak{}integration/\allowbreak{}src/\allowbreak{}the-\allowbreak{}spatial-\allowbreak{}derivative.\allowbreak{}md:\allowbreak{}177-\allowbreak{}183}
 \unitcredit{Alain Connes, \emph{Une classification des facteurs de type III, Annales scientifiques de l’École Normale Supérieure 6, 133–252} (1973)}
 \unituses{\ref{oa:the-numerator-first-connes-derivative-is-the-unique-normalized-unitary-family-with-mixed-domain-covariance-and}, \ref{oa:reconstruct-cocycle-inverse-radon-nikodym-cocycle}}
@@ -1414,9 +1465,10 @@ cocycle, §CX-10. See also {[}Connes 1973{]}.
 Let \(\tau\) be an fns trace on \(P\) and \(h\) a
 nonsingular positive self-adjoint operator affiliated with \(P\). The weight \(\tau_h(x)=\lim_{\varepsilon\to0}
 \tau(h_\varepsilon^{1/2}xh_\varepsilon^{1/2})\), \(h_\varepsilon=h(1+\varepsilon h)^{-1}\), is fns, and
+\(\sigma^{\tau_h}_t=\operatorname{Ad}h^{it}\), \((D\tau_{h_2}:D\tau_{h_1})_t=h_2^{it}h_1^{-it}\).
 \end{proposition}
 \begin{proof}
-\(\sigma^{\tau_h}_t=\operatorname{Ad}h^{it}\), \((D\tau_{h_2}:D\tau_{h_1})_t=h_2^{it}h_1^{-it}\). The weight \(\tau_h\) is normal and semifinite with support \(s(h)=1\) by Fixed elements and
+The weight \(\tau_h\) is normal and semifinite with support \(s(h)=1\) by Fixed elements and
 changes of density, §CZ-08; the modular group of \(\tau\) is trivial, so
 \((D\tau_h:D\tau)_t=h^{it}\) by Recognizing a weight by its fixed density, §§PT-04 and
 PT-08, and the chain rule (Changing reference for a weight cocycle,
@@ -3676,9 +3728,10 @@ The positive injective \(h_t=e^{-t\Theta}\) is centrally affiliated, hence affil
 \unituses{\ref{oa:the-numerator-first-connes-derivative-is-the-unique-normalized-unitary-family-with-mixed-domain-covariance-and}, \ref{oa:invariant-density-automorphism-naturality}, \ref{oa:invariant-density-affiliated-group-generator}, \ref{oa:invariant-density-density-normalized-cocycle}, \ref{oa:cocycle-chain-successive-changes-of-reference-multiply-weight-cocycles-with-the-latest-change-on-the}, \ref{oa:reconstruct-cocycle-inverse-radon-nikodym-cocycle}}\end{unitnotes}
 \begin{standing}M is an arbitrary von Neumann algebra. All given weights are faithful normal semifinite. For φ,ψ write α\_t=σ\textasciicircum{}φ\_t, β\_s=σ\textasciicircum{}ψ\_s and u\_s=[Dψ:Dφ]\_s. Weights may take infinite values, including at the identity.\end{standing}
 \begin{corollary}[{A finite reference weight and equality on central positives normalize the central density to one}\unittag{0ALA}]\label{oa:a-finite-reference-weight-and-equality-on-central-positives-normalize-the-central-density-to-one}
-Here is a normalization consequence when \(\rho\) is finite. If, in addition, \(\eta(z)=\rho(z)\) for every central positive \(z\), then \(h=1\). Indeed, if
+Here is a normalization consequence when \(\rho\) is finite. If, in addition, \(\eta(z)=\rho(z)\) for every central positive \(z\), then \(h=1\).
 \end{corollary}
 \begin{proof}
+Indeed, if
 \(p=1_{(1+\delta,\infty)}(h)\ne0\), \(\delta>0\), then
 \(\rho_h(p)\geq(1+\delta)\rho(p)>\rho(p)\). This follows by increasing bounded regularizations and CZ-07's density order. If \(q=1_{[0,1-\delta]}(h)\ne0\), \(0<\delta<1\), then
 \(\rho_h(q)\leq(1-\delta)\rho(q)<\rho(q)\). Faithfulness and finiteness give \(0<\rho(p),\rho(q)<\infty\) when the projections are nonzero. These contradictions exclude all spectrum away from 1. The zero algebra satisfies the assertion trivially. Finite mass is essential in these strict inequalities; two infinite values cannot distinguish a density.
@@ -3714,21 +3767,6 @@ Equivalently, the central generator \(\Theta\) of CM-02 vanishes whenever the co
 \section{Modular invariance and polar moduli of normal functionals}
 \begin{standing}M is a von Neumann algebra. Normal complex functionals are linear, (vω)(x)=ω(xv), and η*(x) is the conjugate of η(x*). Positive functionals are bounded on all of M. In a normalized polar pair η=vω one requires v*v=s(ω).\end{standing}
 \begin{unit}[{For full-support polar pairs equality of the adjoint moduli is equivalent to centralizer membership of the polar unitary}\unittag{0AO5}]\label{oa:for-full-support-polar-pairs-equality-of-the-adjoint-moduli-is-equivalent-to-centralizer-membership-of-the}
-Part (4) of the same programme theorem supplies the adjoint pair.
-With \(\omega_v(x)=\omega(v^*xv)\), it is \((v^*,\omega_v)\), and its
-positive functional has support \(q=vv^*\). Thus the imported identity is
-
-\begin{equation*}
-\eta^*(x)=\omega(v^*x)=\omega_v(xv^*),
- \qquad |\eta^*|(x)=\omega(v^*xv).
-\tag{NF.7}
-\end{equation*}
-
-The initial projection for \(v^*\) is \(q\), exactly as required by the
-\end{unit}
-\begin{proof}
-provider's normalization. We now apply this formula to the centralizer.
-
 If both support projections of \(\eta\) are 1, write \(v=u\), a unitary, and \(\omega=|\eta|\), faithful. Then
 
 \begin{equation*}
@@ -3738,10 +3776,11 @@ If both support projections of \(\eta\) are 1, write \(v=u\), a unitary, and \(\
  \quad\Longleftrightarrow\quad u\in M_\omega.
 \tag{NF.8}
 \end{equation*}
-
-For the second equivalence, replace \(x\) by \(xu^*\) in the conjugation identity to get \(\omega(u^*x)=\omega(xu^*)\) for all \(x\). CZ-05's cyclicity criterion puts \(u^*\), and hence \(u\), in the centralizer. Conversely, cyclicity gives invariance under conjugation by the unitary. Every finite ideal here is all of \(M\), because \(\omega\) is a bounded positive functional. This is an exact centralizer test, rather than a conclusion about two automorphism groups having equal formulas.
+\end{unit}
+\begin{proof}
+For the second equivalence, replace \(x\) by \(xu^*\) in the conjugation identity to get \(\omega(u^*x)=\omega(xu^*)\) for all \(x\). CZ-05's cyclicity criterion puts \(u^*\), and hence \(u\), in the centralizer. Conversely, cyclicity gives invariance under conjugation by the unitary. Every finite ideal here is all of \(M\), because \(\omega\) is a bounded positive functional.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}functional-\allowbreak{}polar-\allowbreak{}decomposition-\allowbreak{}and-\allowbreak{}invariant-\allowbreak{}pairs.\allowbreak{}md:\allowbreak{}75-\allowbreak{}94}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}normal-\allowbreak{}functional-\allowbreak{}polar-\allowbreak{}decomposition-\allowbreak{}and-\allowbreak{}invariant-\allowbreak{}pairs.\allowbreak{}md:\allowbreak{}88-\allowbreak{}96}
 \unituses{\ref{oa:unique-supported-polar-decomposition-of-a-normal-functional}, \ref{oa:centralizer-change-centralizer-membership-is-equivalent-to-two-sided-preservation-and-cyclicity-on-the-ent}}\end{unitnotes}
 \begin{standing}M is a von Neumann algebra. Normal complex functionals are linear, (vω)(x)=ω(xv), and η*(x) is the conjugate of η(x*). Positive functionals are bounded on all of M. In a normalized polar pair η=vω one requires v*v=s(ω). φ,ψ∈M*₊ are normal positive functionals and φ is faithful; σφ is its modular group. No faithfulness is imposed on ψ and the density of an invariant functional may be unbounded.\end{standing}
 \begin{theorem}[{A normal positive functional is invariant under the faithful reference modular group exactly when its two conjugate-sum moduli coincide}\unittag{0AO6}]\label{oa:a-normal-positive-functional-is-invariant-under-the-faithful-reference-modular-group-exactly-when-its-two}
@@ -5632,7 +5671,7 @@ For \(e=1\), the complementary corner vanishes and the theorem reduces to faithf
 \unituses{\ref{oa:extended-positive-faithful-semifinite-weights-on-complementary-corners-assemble-with-both-projections-in}, \ref{oa:spatial-recovery-all-energy-consistency-and-a-bounded-vector-form-core-characterize-spatial-derivatives}, \ref{oa:supported-lift-cutting-the-faithful-reconstruction-by-its-centralizer-projection-recovers-the-prescrib}}\end{unitnotes}
 \begin{standing}M is a von Neumann algebra, φ a normal semifinite faithful weight and e∈M any projection. The σ-strong* continuous partial isometries uₜ have final projection e, initial projection σφₜ(e), and satisfy uₛ₊ₜ=uₛσφₛ(uₜ). Supported imaginary powers vanish on the kernel, including at t=0.\end{standing}
 \begin{lemma}[{The spatial derivative of a centralizer cut is the compressed derivative extended by zero}\unittag{0AOQ}]\label{oa:supported-lift-the-spatial-derivative-of-a-centralizer-cut-is-the-compressed-derivative-extended-by-ze}
-We still have to recover \(u\), rather than merely construct a weight on the correct corner. Fix a faithful concrete representation and an n.s.f. weight \(\kappa\) on its commutant. Let \(A_\rho=d\rho/d\kappa\) and \(A_\varphi=d\varphi/d\kappa\). Because \(A_\rho^{it}\) implements \(\sigma^\rho_t\), equation (PL.4) implies that \(e\) commutes with every \(A_\rho^{it}\), hence reduces \(A_\rho\) and its spectral projections.
+Fix a faithful concrete representation and an n.s.f. weight \(\kappa\) on its commutant. Let \(A_\rho=d\rho/d\kappa\) and \(A_\varphi=d\varphi/d\kappa\). Because \(A_\rho^{it}\) implements \(\sigma^\rho_t\), equation (PL.4) implies that \(e\) commutes with every \(A_\rho^{it}\), hence reduces \(A_\rho\) and its spectral projections.
 
 For a bounded \(\kappa\)-vector \(\xi\), the coefficient map obeys \(R_\kappa(e\xi)=eR_\kappa(\xi)\). Therefore the spatial energies satisfy
 
@@ -5663,7 +5702,7 @@ The space \((1-e)D_\kappa\) is dense in \((1-e)H\): the space \(D_\kappa\) conta
 \tag{PL.6b}
 \end{equation*}
 
-For every \(\xi\in D_\kappa\), (PL.6) and the full bounded-vector energy identity give \(Q_\theta[\xi]=\|B^{1/2}\xi\|^2\), with both sides interpreted as infinity off \(D(B^{1/2})\). Thus the finite bounded-vector domain of \(\theta\) is exactly \(D_\kappa\cap D(B^{1/2})\), and it contains \(\mathcal C\). Closing its initial spatial form therefore gives precisely the closed square-root form of \(B\). The spatial form-core theorem and uniqueness of the represented closed form now prove \(A_\theta=B\), including its full operator and square-root domains. Consequently the supported imaginary powers give
+For every \(\xi\in D_\kappa\), (PL.6) and the full bounded-vector energy identity give \(Q_\theta[\xi]=\|B^{1/2}\xi\|^2\), with both sides interpreted as infinity off \(D(B^{1/2})\). Thus the finite bounded-vector domain of \(\theta\) is exactly \(D_\kappa\cap D(B^{1/2})\), and it contains \(\mathcal C\). Closing its initial spatial form therefore gives precisely the closed square-root form of \(B\). The spatial form-core theorem and uniqueness of the represented closed form now prove \(A_\theta=B\), including its full operator and square-root domains.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}supported-\allowbreak{}cocycle-\allowbreak{}lift.\allowbreak{}md:\allowbreak{}75-\allowbreak{}106}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Chapter VIII, §3, Theorem 3.21} (2003)}
@@ -6988,12 +7027,6 @@ has finite \(\varphi_e\)-weight. The faithful finite-cone calculation gives
 \unituses{\ref{oa:global-countable-sandwich-equality-forces-contractive-analytic-endpoints-with-square-sum-one-and-the-converse}, \ref{oa:halfstrip-section-2}, \ref{oa:halfstrip-section-3}, \ref{oa:compression-by-the-complement-of-the-maximal-null-projection-preserves-every-extended-positive-weight-value}}\end{unitnotes}
 \begin{standing}For a faithful normal semifinite weight φ on M and bounded multipliers aj, ΨA(X)=Σjφ(aj X aj*) is the nonnegative countable sum on all M+. When available bj is the bounded modular endpoint σφ at −i/2 of aj. The inner product is first-linear.\end{standing}
 \begin{proposition}[{For an arbitrary normal weight and active-corner multipliers whole-weight equality requires full finite-domain projection}\unittag{0AM5}]\label{oa:for-an-arbitrary-normal-weight-and-active-corner-multipliers-whole-weight-equality-requires-full-finite-domain}
-The
-standing scalar-weight convention in Takesaki II, printed p.~57,
-includes semifiniteness. The preceding statements display that
-hypothesis explicitly. Here is the separate conclusion when it is
-removed; it must not be obtained merely by renaming the support.
-
 Let now \(\varphi\) be any normal weight. Use the projections of
 WS02--06: \(e\) is the
 finite-domain projection, \(f\leq e\) is the largest null projection,
@@ -7021,15 +7054,6 @@ the printed lemma. Put
 \tag{ACI.4b}
 \end{equation*}
 
-\begin{equation*}
-\begin{gathered}
-\Psi_A(X)=\varphi(X)\\
-\text{whenever }\varphi(X)<\infty.
-\end{gathered}
-\tag{ACI.4c}
-\end{equation*}
-\end{proposition}
-\begin{proof}
 Since \(a_jXa_j^*=a_j(pXp)a_j^*\in(pMp)_+\), restriction gives
 \(\Psi_A(X)=\Psi_p(pXp)\) for every positive \(X\).
 
@@ -7040,6 +7064,14 @@ continuations and their endpoints satisfy
 \(\Psi_p(Y)=\varphi_p(Y)\) whenever \(\varphi_p(Y)<\infty\).
 If \(\varphi(X)<\infty\), (ACI.4a) gives \(X=eXe\) and
 \(\varphi_p(pXp)<\infty\). Therefore
+
+\begin{equation*}
+\begin{gathered}
+\Psi_A(X)=\varphi(X)\\
+\text{whenever }\varphi(X)<\infty.
+\end{gathered}
+\tag{ACI.4c}
+\end{equation*}
 
 Global equality has a further necessary condition. If \(e\ne1\),
 take \(X=1-e\). Then \(\varphi(X)=\infty\) by (ACI.4a), but
@@ -7061,8 +7093,11 @@ Necessity of the corner identity follows by restricting to \(pMp\).
 For sufficiency, \(e=1\) makes (ACI.4a) equal to
 \(\varphi(X)=\varphi_p(pXp)\) for every \(X\geq0\); combine this
 with the formula for \(\Psi_A\). Global equality also gives the
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}countable-\allowbreak{}modular-\allowbreak{}weight-\allowbreak{}identity.\allowbreak{}md:\allowbreak{}161-\allowbreak{}180; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}countable-\allowbreak{}modular-\allowbreak{}weight-\allowbreak{}identity.\allowbreak{}md:\allowbreak{}183-\allowbreak{}209; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}countable-\allowbreak{}modular-\allowbreak{}weight-\allowbreak{}identity.\allowbreak{}md:\allowbreak{}213-\allowbreak{}225}
+corner analytic endpoint condition by the faithful forward proof.
+Neither (ACI.4c) nor that endpoint condition replaces the all-positive
+corner equality in (ACI.4d).
+\end{proposition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}countable-\allowbreak{}modular-\allowbreak{}weight-\allowbreak{}identity.\allowbreak{}md:\allowbreak{}167-\allowbreak{}235}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §4, Lemma 4.20, p. 225 and VIII §3, Lemma 3.18(i)–(ii), pp. 125–126 (corrected implication)} (2003)}
 \unituses{\ref{oa:global-countable-sandwich-equality-forces-contractive-analytic-endpoints-with-square-sum-one-and-the-converse}, \ref{oa:a-normal-weight-has-a-largest-null-projection-which-generates-its-full-null-left-ideal-and-exactly-supports}, \ref{oa:compression-by-the-complement-of-the-maximal-null-projection-preserves-every-extended-positive-weight-value}, \ref{oa:the-effective-support-e-minus-f-of-a-normal-weight-has-a-faithful-normal-semifinite-corner-and-an-exact}}\end{unitnotes}
 \begin{standing}For a faithful normal semifinite weight φ on M and bounded multipliers aj, ΨA(X)=Σjφ(aj X aj*) is the nonnegative countable sum on all M+. When available bj is the bounded modular endpoint σφ at −i/2 of aj. The inner product is first-linear.\end{standing}
@@ -7123,17 +7158,16 @@ the formula to
 \unituses{\ref{oa:modular-full-algebra-provider-6}}\end{unitnotes}
 \begin{standing}For a faithful normal semifinite weight φ on M and bounded multipliers aj, ΨA(X)=Σjφ(aj X aj*) is the nonnegative countable sum on all M+. When available bj is the bounded modular endpoint σφ at −i/2 of aj. The inner product is first-linear. In the rank-one model H=ℓ²(ℕ), D is diagonal with eigenvalues λn=n²+3, QD is its square-root domain, v is the normalized vector with entries proportional to 1/n, and qD(f)=Σλn|fn|². Define QK=QD⊕ℂv with energy qK(f+αv)=qD(f)+4|α|².\allowbreak{}\end{standing}
 \begin{corollary}[{No nonzero finite positive can approximate the rank-one obstruction from below}\unittag{0AM8}]\label{oa:no-nonzero-finite-positive-can-approximate-the-rank-one-obstruction-from-below}
-The mechanism is a proper closed-form extension: the endpoint
-identity tests the common smaller domain \(Q_D\), not the extra
+No nonzero positive finite-
+\(\varphi\) operator lies below \(P_v\), so monotone finite
+cutdowns cannot fill this gap.
 \end{corollary}
 \begin{proof}
-vector \(v\in Q_K\setminus Q_D\). No nonzero positive finite-
-\(\varphi\) operator lies below \(P_v\), so monotone finite
-cutdowns cannot fill this gap. Indeed any \(0\leq Y\leq P_v\)
+Indeed any \(0\leq Y\leq P_v\)
 is \(tP_v\) for some \(0\leq t\leq1\), and its \(\varphi\)-weight
 is infinite if \(t>0\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}countable-\allowbreak{}modular-\allowbreak{}weight-\allowbreak{}identity.\allowbreak{}md:\allowbreak{}461-\allowbreak{}467}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}countable-\allowbreak{}modular-\allowbreak{}weight-\allowbreak{}identity.\allowbreak{}md:\allowbreak{}463-\allowbreak{}465}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §4, Lemma 4.20, p. 225 and VIII §3, Lemma 3.18(i)–(ii), pp. 125–126 (corrected implication)} (2003)}
 \unituses{\ref{oa:a-one-dimensional-enlargement-of-a-diagonal-form-domain-gives-a-proper-positive-closed-extension-with-compact}, \ref{oa:contractive-analytic-rank-one-endpoints-can-sum-strongly-to-identity-while-the-new-weight-changes-an-infinite}}\end{unitnotes}
 

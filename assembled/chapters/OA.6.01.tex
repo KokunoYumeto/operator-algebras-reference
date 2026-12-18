@@ -1850,24 +1850,25 @@ For a finite list, treat the current image of each real and imaginary part succe
 For finite tuples, call \((u_k)\) and \((v_k)\) \textbf{\(\delta\)-related} if one balanced family has
 \(\mathcal E_a(u_k,v_k)<\delta\) for every \(k\).
 This retains the source's normalization. There are useful elementary structural properties:
-\end{proposition}
-\begin{proof}
-\leavevmode
+
 \begin{itemize}
 \tightlist
 \item
-  Adjointing the family reverses the relation with the same energies. The two sums interchange, and
-  \(u(a_i u-v a_i)^*v=a_i^*v-u a_i^*\);
-  adjoints and unitary multiplication preserve the tracial norm.
-\item
-  If \(a_i\) connects \(u\) to \(v\), and \(b_j\) connects \(v\) to \(w\), then \(c_{ji}=b_j a_i\) is balanced and
+  Adjointing the family reverses the relation with the same energies.
 \end{itemize}
+
+If \(a_i\) connects \(u\) to \(v\), and \(b_j\) connects \(v\) to \(w\), then \(c_{ji}=b_j a_i\) is balanced and
 
 \begin{equation*}
 \sqrt{\mathcal E_c(u,w)}
  \le\sqrt{\mathcal E_a(u,v)}+\sqrt{\mathcal E_b(v,w)}.
 \tag{BKC.22}
 \end{equation*}
+\end{proposition}
+\begin{proof}
+The two sums interchange, and
+\(u(a_i u-v a_i)^*v=a_i^*v-u a_i^*\);
+adjoints and unitary multiplication preserve the tracial norm.
 
 Here are the convergence and norm details for the second assertion. Positivity permits interchange of the two sums, giving
 \(\sum c_{ji}^*c_{ji}=\sum_i a_i^*(\sum_jb_j^*b_j)a_i=1\)
@@ -1889,7 +1890,7 @@ For \(Y_j=b_jv-wb_j\), traciality and the other balanced sum give
 \(\sum_{i,j}\|Y_j a_i\|_2^2=\sum_j\|Y_j\|_2^2\).
 All these nonnegative sums converge, by (BKC.20); the Hilbert-space triangle inequality proves (BKC.22).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}balanced-\allowbreak{}kraus-\allowbreak{}completion-\allowbreak{}and-\allowbreak{}coupling-\allowbreak{}energy.\allowbreak{}md:\allowbreak{}350-\allowbreak{}363}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}balanced-\allowbreak{}kraus-\allowbreak{}completion-\allowbreak{}and-\allowbreak{}coupling-\allowbreak{}energy.\allowbreak{}md:\allowbreak{}350-\allowbreak{}354; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}balanced-\allowbreak{}kraus-\allowbreak{}completion-\allowbreak{}and-\allowbreak{}coupling-\allowbreak{}energy.\allowbreak{}md:\allowbreak{}357-\allowbreak{}363}
 \unituses{\ref{oa:kraus-coupling-balanced-unitary-coupling-energy-is-reconstruction-error-squared-plus-the-traced-schwar}}\end{unitnotes}
 \begin{standing}M has a faithful normal tracial state τ, u,v,w are unitaries and the finite or countable Kraus family a satisfies both Σaᵢ*aᵢ=1 and Σaᵢaᵢ*=1. Φ(x)=Σaᵢ*xaᵢ, and the energy is Σ‖aᵢu−vaᵢ‖₂².\end{standing}
 \begin{corollary}[{The least maximum square-root coupling energy defines a pseudometric on finite unitary tuples}\unittag{0CZ2}]\label{oa:kraus-coupling-the-least-maximum-square-root-coupling-energy-defines-a-pseudometric-on-finite-unitary}
@@ -3400,7 +3401,7 @@ The positive operator \(C=S^*S\) is nonzero, compact and commutes with every \(L
 
 Here is the full compact-operator argument. A nonzero compact positive operator has its positive norm as an eigenvalue. Choose unit vectors maximizing its quadratic form. In their separable closed span, choose a countable orthonormal basis and a diagonal subsequence of all coordinates. Finite Parseval bounds give a limit vector of norm at most one. Boundedness and finite-coordinate approximation give weak convergence to it; tests on the orthogonal complement vanish. Compactness, or finite-rank norm approximation, makes the images converge strongly. The limit attains the norm. Its norm is one because \(\|C\|>0\). Positivity of \(\|C\|I-C\) and its square root gives the eigenvector equation. An infinite-dimensional eigenspace for a positive eigenvalue would contain infinitely many orthonormal vectors whose images stay separated, contradicting compactness. Hence \(E\) has finite positive dimension \(d\).
 
-Commutation makes \(E\) invariant under \(L_U,L_V\) and their adjoints. Their restrictions \(U_E,V_E\) are therefore unitaries and retain (NNR8). Ordinary finite-dimensional determinants give
+Commutation makes \(E\) invariant under \(L_U,L_V\) and their adjoints.
 \end{proposition}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}NNR.\allowbreak{}md:\allowbreak{}314-\allowbreak{}323}
 \unituses{\ref{oa:nnr-relative-rigidity-affine-integer-group}, \ref{oa:nnr-hilbert-schmidt-completion-embeds-compactly}, \ref{oa:nnr-projective-hs-conjugation-almost-invariant}}\end{unitnotes}
@@ -6257,8 +6258,6 @@ is closed (B5)(ii) and contains the dense subalgebra spanned by the products \(a
 \begin{example}[{Local matrix expectations on R exhibit semidiscreteness, while L(F₂) is not semidiscrete}\unittag{0D41}]\label{oa:property-gamma-and-the-algebra-generated-by-a-factor-and-its-commutant-local-matrix-expectations-on-r-exhibit}
 Let \(R=\bar\bigotimes_{n\ge1}(M_2(\mathbb C),\operatorname{tr})\) be the
 hyperfinite II₁ factor, and let \(A_n\cong M_{2^n}(\mathbb C)\) be the tensor product of the first \(n\) factors. Then
-\end{example}
-\begin{proof}
 \(R=A_n\bar\otimes R_n\), with \(R_n\) the tensor product of the remaining factors, and the slice map
 \(E_n=\mathrm{id}\otimes\tau_{R_n}\colon R\to A_n\) is unital, completely positive and trace preserving. By the
 Kadison--Schwarz inequality \(E_n(z)^*E_n(z)\le E_n(z^*z)\), so \(\|E_n(z)\|_2\le\|z\|_2\). If \(y\) lies in the union
@@ -6268,8 +6267,8 @@ we get \(\|E_n(x)-x\|_2\le\|E_n(x-y)\|_2+\|y-x\|_2\le2\|x-y\|_2\) for large \(n\
 of (a)⇒(d), \(\|z\hat y\|\le\|z\|_2\|y\|\)). With \(\alpha_n=E_n\) and \(\beta_n\) the inclusion \(A_n\subset R\), \(R\)
 is semidiscrete. By Corollary 6.5, \(R\) has property Γ and \(C^*(R,R')\cong R\otimes_{\min}R'\) is simple. By
 Example 3.3 and Corollary 6.5, the group von Neumann algebra of \(\mathbb F_2\) is not semidiscrete.
-\end{proof}
-\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}property-\allowbreak{}gamma-\allowbreak{}and-\allowbreak{}the-\allowbreak{}algebra-\allowbreak{}generated-\allowbreak{}by-\allowbreak{}a-\allowbreak{}factor-\allowbreak{}and-\allowbreak{}its-\allowbreak{}commutant.\allowbreak{}md:\allowbreak{}827-\allowbreak{}830; injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}property-\allowbreak{}gamma-\allowbreak{}and-\allowbreak{}the-\allowbreak{}algebra-\allowbreak{}generated-\allowbreak{}by-\allowbreak{}a-\allowbreak{}factor-\allowbreak{}and-\allowbreak{}its-\allowbreak{}commutant.\allowbreak{}md:\allowbreak{}835-\allowbreak{}837}
+\end{example}
+\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}property-\allowbreak{}gamma-\allowbreak{}and-\allowbreak{}the-\allowbreak{}algebra-\allowbreak{}generated-\allowbreak{}by-\allowbreak{}a-\allowbreak{}factor-\allowbreak{}and-\allowbreak{}its-\allowbreak{}commutant.\allowbreak{}md:\allowbreak{}827-\allowbreak{}837}
 \unituses{\ref{oa:property-gamma-and-the-algebra-generated-by-a-factor-and-its-commutant-the-two-free-generators-isolate-the}, \ref{oa:property-gamma-and-the-algebra-generated-by-a-factor-and-its-commutant-a-semidiscrete-ii-factor-has-property}}\end{unitnotes}
 \begin{standing}N has faithful normal tracial state τ. On H=L²(N,τ) write Ω=1, Jξ=ξ*, Uᵤξ=uξu*, and Eₜ(h)=1\_(t,∞)(h).\end{standing}
 \begin{lemma}[{Normal finite-rank semidiscreteness bounds commutant multiplication by the spatial norm}\unittag{0D42}]\label{oa:property-gamma-and-the-algebra-generated-by-a-factor-and-its-commutant-normal-finite-rank-semidiscreteness}
@@ -6309,16 +6308,17 @@ A von Neumann algebra \(M\) is \emph{semidiscrete} if there are completely posit
 \(x\in M\). (Semidiscreteness was introduced in {[}Effros--Lance 1977{]} with normal completely positive maps of finite
 rank.) If \(M\subset B(H)\) is
 semidiscrete, then \(\|\sum_ia_ib_i\|\le\|\sum_ia_i\otimes b_i\|_{\min}\) for \(a_i\in M\), \(b_i\in M'\). The factor
+\(R\bar\otimes B(\ell^2)\) is semidiscrete.
 \end{proposition}
 \begin{proof}
-\(R\bar\otimes B(\ell^2)\) is semidiscrete. The inequality is proved in Finite models of a von Neumann algebra,
+The inequality is proved in Finite models of a von Neumann algebra,
 Theorem 2.1, where semidiscreteness is defined as above. And
 \(R\bar\otimes B(\ell^2)\) is semidiscrete: the projections \(1\otimes p_n\), with \(p_n\) of rank \(n\) increasing to \(1\),
 cut it to corners \(R\otimes M_n\), and a corner condition of this kind suffices (Hypertraces and finite injectivity,
 Lemma 6.2); \(R\otimes M_n\) is the closure of an
 increasing union of matrix algebras \(A_k\), and the trace-preserving conditional expectations onto \(A_k\)
 (Integration for a trace, Theorem 9.1), followed by the inclusions, converge to the identity in
-\(\|\cdot\|_2\) on the dense union, hence pointwise σ-weakly. See also {[}Effros--Lance 1977{]}.
+\(\|\cdot\|_2\) on the dense union, hence pointwise σ-weakly.
 \end{proof}
 \begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}approximately-\allowbreak{}inner-\allowbreak{}and-\allowbreak{}centrally-\allowbreak{}trivial-\allowbreak{}automorphisms.\allowbreak{}md:\allowbreak{}156-\allowbreak{}161}
 \unitcredit{Edward G. Effros and E. Christopher Lance, \emph{Tensor products of operator algebras, Adv. Math. 25, 1–34} (1977)}
@@ -7717,9 +7717,7 @@ Under \(y^{\mathrm{op}}\mapsto Jy^*J\), which is isometric for the minimal norm 
 \unitcredit{Edward G. Effros and E. Christopher Lance, \emph{Tensor products of operator algebras, Advances in Mathematics 25, 1–34} (1977); Stanisław L. Woronowicz, \emph{On the purification of factor states, Communications in Mathematical Physics 28, 221–235} (1972)}
 \unituses{\ref{oa:ii-one-uniqueness-purification-definition}, \ref{oa:ii-one-uniqueness-scalar-to-isometry}, \ref{oa:ii-one-uniqueness-spatial-product-retraction}, \texttt{injective-\allowbreak{}factors/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor\#\allowbreak{}34}, \ref{oa:classification-of-injective-factors-for-factors-with-separable-predual-injectivity-afd-property-p-and}}\end{unitnotes}
 \begin{remark}[{The diagonal algebra of an uncountable set satisfies the multiplication bound and has no faithful normal state}\unittag{0D1F}]\label{oa:ii-one-uniqueness-uncountable-diagonal}
-\emph{Remark.} The hypothesis that \(M\) be \(\sigma\)-finite cannot be dropped from Proposition 5.8. Let \(I\) be an
-\end{remark}
-\begin{proof}
+The hypothesis that \(M\) be \(\sigma\)-finite cannot be dropped from Proposition 5.8. Let \(I\) be an
 uncountable set and \(M=\ell^\infty(I)\), acting by multiplication on \(\ell^2(I)\); this is a standard form, and
 \(M'=M\). For finitely many \(x_j,y_j\in M\),
 \[
@@ -7727,10 +7725,9 @@ uncountable set and \(M=\ell^\infty(I)\), acting by multiplication on \(\ell^2(I
 =\Big\|\sum_jx_j\otimes y_j\Big\|_{\min},
 \]
 so (1) holds. But a normal state of \(M\) is given by a probability vector in \(\ell^1(I)\), whose support is
-countable, so \(M\) has no faithful normal state: (2) fails, and (3) holds only vacuously. Proposition 5.7, which uses
-no state, is the form that holds for arbitrary \(M\).
-\end{proof}
-\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}913-\allowbreak{}922}\end{unitnotes}
+countable, so \(M\) has no faithful normal state: (2) fails, and (3) holds only vacuously.
+\end{remark}
+\begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}913-\allowbreak{}921}\end{unitnotes}
 \begin{standing}Unless a result names another representation or class, N is a II₁ factor with separable predual and normalized faithful trace τ. Its standard space is H=L²(N,τ) with inner products linear in the first variable, trace vector \ensuremath{\hat{1}} and conjugation J. Norms with subscript 2 on N use τ. R is the tracial weak closure of the dyadic tower Aₖ=M₂\textasciicircum{}\{⊗k\} with its unital embeddings. A faithful normal concrete representation may act on an arbitrary Hilbert space K. Tr and HS on B(K) denote the ordinary operator trace and Hilbert–Schmidt norm.\end{standing}
 \begin{lemma}[{A tensor product of two finite factors with standard hypertraces has a standard hypertrace}\unittag{0D1G}]\label{oa:ii-one-uniqueness-tensor-hypertraces}
 Let \(N_1\subset B(K_1)\), \(N_2\subset B(K_2)\) be II₁ factors with hypertraces \(\varphi_1,\varphi_2\).
@@ -7858,7 +7855,7 @@ automorphism of \(B(H)\), \(h_+\circ\operatorname{Ad}u-h_-\circ\operatorname{Ad}
 \begin{lemma}[{A weakly dense increasing sequence of finite-dimensional star algebras implies amenability in normal dual-module cohomology}\unittag{0D1J}]\label{oa:ii-one-uniqueness-afd-amenability}
 If a von Neumann algebra has finite-dimensional
 \(*\)-subalgebras \(D_1\subset D_2\subset\cdots\) with weakly dense union, it is amenable in the sense of Definition
-10.1. This is the Johnson--Kadison--Ringrose theorem. {[}Johnson--Kadison--Ringrose 1972{]}
+10.1.
 \end{lemma}
 \begin{unitnotes}\unitsource{injective-\allowbreak{}factors/\allowbreak{}src/\allowbreak{}uniqueness-\allowbreak{}of-\allowbreak{}the-\allowbreak{}injective-\allowbreak{}ii1-\allowbreak{}factor.\allowbreak{}md:\allowbreak{}195-\allowbreak{}197}
 \unitcredit{B. E. Johnson, R. V. Kadison and J. R. Ringrose, \emph{Cohomology of operator algebras III, Bulletin de la Société Mathématique de France 100, 73–96} (1972)}

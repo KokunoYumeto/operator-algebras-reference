@@ -512,9 +512,11 @@ The cohomology of \((C_\lambda^\bullet(A),b)\) is denoted \(H_\lambda^n(A)\). Fo
 \unituses{\ref{oa:the-hochschild-differential-preserves-signed-cyclic-invariants}, \ref{oa:hochschild-cochains-the-two-differentials-and-signed-cyclic-rotation}}\end{unitnotes}
 \begin{standing}k is a commutative ring and A is an associative k-algebra. All duals are algebraic.\end{standing}
 \begin{example}[{Traces on a full matrix algebra over a commutative ring}\unittag{0HUV}]\label{oa:traces-on-a-full-matrix-algebra-over-a-commutative-ring}
-On \(M_r(k)\), every trace is a scalar multiple of the matrix trace. Let \(E_{ij}\) denote the matrix units. For \(i\ne j\),
+On \(M_r(k)\), every trace is a scalar multiple of the matrix trace.
 \end{example}
 \begin{proof}
+Let \(E_{ij}\) denote the matrix units. For \(i\ne j\),
+
 \[
 E_{ij}=[E_{ii},E_{ij}],\qquad
 E_{ii}-E_{jj}=[E_{ij},E_{ji}].
@@ -6841,13 +6843,15 @@ For fixed differentials in its universal two-trace expression, the compact suppo
 \unituses{\ref{oa:smooth-current-closed-currents-give-locally-finite-classes-and-order-zero-integration-currents-detec}, \ref{oa:smooth-current-compact-support-k-classes-and-their-homotopies-admit-smooth-constant-relative-represe}, \ref{oa:smooth-current-geometric-even-and-positively-suspended-odd-chern-forms-represent-the-ordinary-compac}, \ref{oa:n-traces-on-banach-algebras-an-n-trace-pairs-additively-with-relative-k-theory-of-the-same-parit-8}, \ref{oa:n-traces-on-banach-algebras-a-locally-finite-complex-measure-gives-a-rank-two-trace-with-relativ-19}}\end{unitnotes}
 \begin{standing}M is a Hausdorff paracompact smooth manifold without boundary; no orientability or compactness is imposed. Use ordinary compactly supported complex cohomology, locally finite chains and the smooth characteristic simplices of a locally finite smooth triangulation.\end{standing}
 \begin{proposition}[{Paracompact smooth manifolds admit locally finite smooth triangulations with the required closed-simplex charts}\unittag{0HSZ}]\label{oa:smooth-current-paracompact-smooth-manifolds-admit-locally-finite-smooth-triangulations-with-the-requ}
-Let \(M\) be a Hausdorff paracompact smooth manifold without boundary, the differential-geometric convention used by the triangulation construction below. All forms and chains have complex coefficients. Neither compactness nor orientability is assumed. The proof also permits arbitrarily many components: a locally finite relatively compact chart cover has a locally finite intersection graph, and on a connected component that graph is connected and countable by finite graph-distance from one chart. Each component is therefore second countable and has a compact exhaustion. A compact set meets only finitely many open components, so all compact-support constructions below take place in finitely many such exhaustions. A dimension is fixed on each component; a uniform bound across components is unnecessary. Let \(\Omega_c^*(M)\) denote globally smooth compactly supported forms. A degree-\(p\) current is closed when \(C(d\alpha)=0\) for every \(\alpha\in\Omega_c^{p-1}(M)\). Order zero means that on every compact set its value is bounded by a supremum norm of the form coefficients. Choose any smooth Riemannian metric to state that norm; two such norms are equivalent on a fixed compact set.
+Let \(M\) be a Hausdorff paracompact smooth manifold without boundary, the differential-geometric convention used by the triangulation construction below.
 
-The triangulation input used below is precisely a locally finite simplicial complex \(T\) and a homeomorphism \(h:|T|\to M\) whose restriction to each closed simplex extends smoothly to a neighborhood in its affine span, with the restrictions agreeing on faces. B7.1 gives the complete freely accessible smooth-triangulation construction and its precise properties. The de Rham comparison, support arguments and current pairing are proved below.
+Neither compactness nor orientability is assumed.
 
-\par\noindent\textbf{B7.1. A complete free smooth-triangulation construction}\par 
+The triangulation input used below is precisely a locally finite simplicial complex \(T\) and a homeomorphism \(h:|T|\to M\) whose restriction to each closed simplex extends smoothly to a neighborhood in its affine span, with the restrictions agreeing on faces. B7.1 gives the complete freely accessible smooth-triangulation construction and its precise properties.
 \end{proposition}
 \begin{proof}
+The proof also permits arbitrarily many components: a locally finite relatively compact chart cover has a locally finite intersection graph, and on a connected component that graph is connected and countable by finite graph-distance from one chart. Each component is therefore second countable and has a compact exhaustion. A compact set meets only finitely many open components, so all compact-support constructions below take place in finitely many such exhaustions. A dimension is fixed on each component; a uniform bound across components is unnecessary.
+
 The original construction is Hans Freudenthal, \href{https://dwc.knaw.nl/DL/publications/PU00017376.pdf}{\emph{Die Triangulation der differenzierbaren Mannigfaltigkeiten}}, Proceedings of the Royal Netherlands Academy 42 (1939), printed pp.~880--901 / physical PDF pp.~1--11. Its opening theorem permits \(q=\infty\), and explicitly covers open manifolds. Section 6, printed p.~892, specifies the countable smooth chart family; connectedness is unnecessary by its footnote 8. Apply it separately on the components described at the start of this note.
 
 Here are the precise construction features needed here. A precompact locally finite chart refinement arranges that chart \(i\) meets only finitely many later charts; source 6.4 records the bound \(z(i)\). Section 7, p.~893, inductively constructs finite polytopes with smooth simplex maps, contains the previously covered inner chart balls in their interior, and leaves the old complex unchanged wherever the next chart does not meet the incident star. After \(n>z(z(i))\), the finite coface star of the minimal face containing a point of inner chart \(i\) is left unchanged. This is the union of the simplices incident to that face and their faces; it contains the open star of that face, a neighborhood of the point. Later injective maps cannot insert a new simplex into this fixed neighborhood. Thus the final triangulation is locally finite, a conclusion from the stabilization argument rather than from countability alone.
@@ -6866,7 +6870,7 @@ Every resulting simplex and face is the translate of \(1/m\) times one of finite
 
 The complete primary construction therefore supplies exactly the smooth, locally finite triangulation required above. Jacob Lurie's freely accessible \href{https://www.math.ias.edu/~lurie/937notes/937Lecture3.pdf}{Lecture 3} and \href{https://www.math.ias.edu/~lurie/937notes/937Lecture4.pdf}{Lecture 4} give modern corroborating smooth-simplex and compact-chart constructions; their concise noncompact/boundary variants are not substituted for Freudenthal's full induction.
 \end{proof}
-\begin{unitnotes}\unitsource{NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}7-\allowbreak{}9; NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}263-\allowbreak{}267; NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}281-\allowbreak{}281}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}7-\allowbreak{}7; NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}7-\allowbreak{}7; NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}9-\allowbreak{}9}
 \unitcredit{Hans Freudenthal, \emph{Die Triangulation der differenzierbaren Mannigfaltigkeiten} (1939)}
 \unituses{\texttt{ext:\allowbreak{}Freudenthal, Die Triangulation der differenzierbaren Mannigfaltigkeiten, §§6–12, pp.\allowbreak{} 880–901}, \ref{oa:smooth-current-ordered-staircase-subdivisions-of-a-finite-simplicial-complex-have-uniformly-controll}}\end{unitnotes}
 \begin{standing}M is a Hausdorff paracompact smooth manifold without boundary; no orientability or compactness is imposed. Use ordinary compactly supported complex cohomology, locally finite chains and the smooth characteristic simplices of a locally finite smooth triangulation.\end{standing}
@@ -6884,9 +6888,6 @@ Every resulting simplex and face is the translate of \(1/m\) times one of finite
 \begin{unitnotes}\unitsource{NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}271-\allowbreak{}279}\end{unitnotes}
 \begin{standing}M is a Hausdorff paracompact smooth manifold without boundary; no orientability or compactness is imposed. Use ordinary compactly supported complex cohomology, locally finite chains and the smooth characteristic simplices of a locally finite smooth triangulation.\end{standing}
 \begin{lemma}[{The characteristic-simplex map induces the locally finite simplicial-to-singular homology isomorphism}\unittag{0HT1}]\label{oa:smooth-current-the-characteristic-simplex-map-induces-the-locally-finite-simplicial-to-singular-homo}
-\par\noindent\textbf{B7.2. Actual locally finite characteristic-simplex comparison}\par 
-\end{lemma}
-\begin{proof}
 Hatcher's \href{https://pi.math.cornell.edu/~hatcher/AT/ATplain.pdf\#page=128}{Proposition 2.21 and its complete proof}, printed pp.~119--124, gives barycentric subdivision \(S\) and a finite affine homotopy \(T\), with \(\partial T+T\partial=\mathrm{id}-S\). Every output simplex lies in the original simplex image. For a cover and a singular simplex \(\sigma\), let \(m(\sigma)\) be the least depth at which all the geometrically listed affine subdivision cells are cover-small; do not decide this after algebraic cancellation. Compactness of the standard simplex and the mesh contraction give a finite depth, with \(m(\tau)\leq m(\sigma)\) for each face \(\tau\). Put
 \begin{equation*}
 D_m=\sum_{j=0}^{m-1}TS^j,\qquad
@@ -6910,8 +6911,8 @@ H_*^{\mathrm{lf,simp}}(T;\mathbb C)
 \tag{B.28}
 \end{equation*}
 used in B3. Under the smooth triangulation, its actual characteristic simplices are smooth and (B.13) is their ordinary integration current.
-\end{proof}
-\begin{unitnotes}\unitsource{NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}283-\allowbreak{}290; NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}300-\allowbreak{}307}
+\end{lemma}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}smooth-\allowbreak{}manifold-\allowbreak{}current-\allowbreak{}character.\allowbreak{}md:\allowbreak{}285-\allowbreak{}307}
 \unitcredit{Allen Hatcher, \emph{Algebraic Topology, Proposition 2.21 and Theorem 2.27} (2002)}
 \unituses{\texttt{ext:\allowbreak{}Hatcher, Algebraic Topology, Proposition 2.\allowbreak{}21 and Theorem 2.\allowbreak{}27}}\end{unitnotes}
 

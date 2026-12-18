@@ -191,6 +191,23 @@ The resulting inner product is positive definite. The form on the raw tensor pro
 \unituses{\ref{oa:the-standard-bimodule-is-full-and-its-conjugate-is-canonically-isomorphic-to-itself}}\end{unitnotes}
 \begin{standing}All modules are Hilbert spaces with normal unital actions, possibly with kernels; right actions are linear star-\allowbreak{}antirepresentations.\allowbreak{} No cardinality restriction is imposed, and zero modules and algebras are allowed. Inner products are linear in the first variable. L\_A is a chosen standard module, with λ\_A(A)=ρ\_A(A)′. For a right N-module H and left N-module K, X\_H=Hom\_Nop(L\_N,H) and Y\_K=Hom\_N(L\_N,K) consist of bounded intertwiners. Fusion is the completion of the entire coefficient-form radical quotient. Rectangular strong-star convergence means strong convergence of maps and adjoints. Weight coordinates use faithful normal semifinite ψ, L\_N=Hψ, left GNS map Λ and linear opposite GNS map Λ′(x)=JΛ(x*) on nψ*. D(H,ψ) and D′(K,ψ) use the right and left finite-ideal bounds. Only the second diagonal linking weight in the last section may fail faithfulness.\end{standing}
 \begin{unit}[{Weight-bounded vectors realize all fusion coefficients by uniformly bounded strong-star approximation}\unittag{0BCG}]\label{oa:weight-bounded-vectors-realize-all-fusion-coefficients-by-uniformly-bounded-strong-star-approximation}
+Fix an n.s.f. weight \(\psi\), initially using its standard GNS form \(L=H_\psi\), \(\lambda=\pi_\psi\), \(J=J_\psi\). Its actual ideals are
+
+\[
+ \mathfrak n_\psi=\{a:\psi(a^*a)<\infty\},\qquad
+ \mathfrak n_\psi^*=\{x:x^*\in\mathfrak n_\psi\}.
+\]
+
+The linear opposite GNS map is
+
+\begin{equation*}
+\Lambda'_\psi(x)=J_\psi\Lambda_\psi(x^*),\qquad x\in\mathfrak n_\psi^*,
+ \qquad \|\Lambda'_\psi(x)\|^2=\psi(xx^*).
+\tag{FU.15}
+\end{equation*}
+
+Both adjoint and \(J_\psi\) are conjugate-linear, which is why their composition here is linear.
+
 Define \(D(H,\psi)\) to consist of the vectors \(\xi\in H\) for which some finite \(C\) satisfies
 
 \begin{equation*}
@@ -206,9 +223,6 @@ L_\psi(\xi):H_\psi\to H,\qquad
 \tag{FU.17}
 \end{equation*}
 
-For a left module put
-\end{unit}
-\begin{proof}
 The dense domain in (FU.15) is the exact test domain; the inequality proves bounded extension, with its least \(C\) equal to \(\|L_\psi(\xi)\|^2\). Since
 \(\Lambda'_\psi(x)b=\Lambda'_\psi(xb)\) for \(b\in N\), this operator is a right intertwiner. The last identity follows directly by applying \(J_\psi\) to the GNS identity \(\Lambda_\psi(b^*x^*)=\pi_\psi(b^*)\Lambda_\psi(x^*)\). The map \(\xi\mapsto L_\psi(\xi)\) is injective: apply (FU.17) to WG-008's finite positive contractions \(e_i\in\mathfrak n_\psi^*\) and use \(\xi e_i\to\xi\), by normality of the right action.
 
@@ -266,6 +280,18 @@ It follows from (FU.14) that
 
 Therefore the form on \(D(H,\psi)\odot K\) obtained by substituting \(T_i=L_\psi(\xi_i)\) in (FU.10), followed by its exact null quotient and Hilbert completion, maps unitarily \textbf{onto} \(H\boxtimes_NK\). We denote its elementary symbol by \(\xi\otimes_\psi\eta\). This proves the onto assertion by coefficient saturation, not merely by vector-domain density. Vector-domain density also holds: \(T\Lambda_\psi(a)\in D(H,\psi)\) for every \(a\in\mathfrak n_\psi\), and these vectors are total by FU-01 and GNS density.
 
+For a left module put
+
+\[
+ D'(K,\psi)=\{\eta:\exists C<\infty,\
+       \|a\eta\|^2\le C\psi(a^*a)\quad(a\in\mathfrak n_\psi)\},
+\]
+
+\begin{equation*}
+R_\psi(\eta)\Lambda_\psi(a)=a\eta.
+\tag{FU.23}
+\end{equation*}
+
 This bounded extension is a left intertwiner. Conjugation gives its exact relation to the right construction:
 
 \begin{equation*}
@@ -293,8 +319,8 @@ Every bounded left intertwiner \(V:H_\psi\to K\) has the uniformly bounded stron
 This proves both vector density and the left coefficient saturation, with no change in \(\psi\).
 
 For a previously fixed standard bimodule \(L\), precompose all right or left operators in this item with the inverse of the canonical unitary \(H_\psi\to L\). The coefficients are then identified by the same represented element of \(N\). This transports the complete construction; it does not identify GNS vectors or finite ideals belonging to different weights.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}327-\allowbreak{}343; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}372-\allowbreak{}399; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}425-\allowbreak{}437}
+\end{unit}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}310-\allowbreak{}437}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §3, Proposition 3.15 and Definition 3.16} (2003)}
 \unituses{\ref{oa:every-vector-of-a-normal-right-module-lies-in-the-range-of-a-standard-module-partial-isometry}, \ref{oa:uniformly-bounded-strong-star-intertwiner-convergence-implies-convergence-of-each-fusion-symbol}, \ref{oa:the-right-weight-bounded-coordinate-is-an-injective-intertwiner-on-its-exact-opposite-finite-ideal}, \ref{oa:standard-module-right-and-left-bounded-vectors-are-exactly-the-two-transported-weight-gns-ranges}, \ref{oa:wg-provider-8}, \ref{oa:wh-gns-fullness-12}}\end{unitnotes}
 \begin{standing}All modules are Hilbert spaces with normal unital actions, possibly with kernels; right actions are linear star-\allowbreak{}antirepresentations.\allowbreak{} No cardinality restriction is imposed, and zero modules and algebras are allowed. Inner products are linear in the first variable. L\_A is a chosen standard module, with λ\_A(A)=ρ\_A(A)′. For a right N-module H and left N-module K, X\_H=Hom\_Nop(L\_N,H) and Y\_K=Hom\_N(L\_N,K) consist of bounded intertwiners. Fusion is the completion of the entire coefficient-form radical quotient. Rectangular strong-star convergence means strong convergence of maps and adjoints. Weight coordinates use faithful normal semifinite ψ, L\_N=Hψ, left GNS map Λ and linear opposite GNS map Λ′(x)=JΛ(x*) on nψ*. D(H,ψ) and D′(K,ψ) use the right and left finite-ideal bounds. Only the second diagonal linking weight in the last section may fail faithfulness.\end{standing}
@@ -623,11 +649,7 @@ For the second assertion, apply the left net to \(w\in pEq\), then compress by \
 \unituses{\ref{oa:every-vector-of-a-normal-right-module-lies-in-the-range-of-a-standard-module-partial-isometry}, \ref{oa:bounded-monotone-net-strong-supremum}, \ref{oa:positive-inversion-reverses-order}, \ref{oa:support-from-continuous-resolvents}}\end{unitnotes}
 \begin{standing}All modules are Hilbert spaces with normal unital actions, possibly with kernels; right actions are linear star-\allowbreak{}antirepresentations.\allowbreak{} No cardinality restriction is imposed, and zero modules and algebras are allowed. Inner products are linear in the first variable. L\_A is a chosen standard module, with λ\_A(A)=ρ\_A(A)′. For a right N-module H and left N-module K, X\_H=Hom\_Nop(L\_N,H) and Y\_K=Hom\_N(L\_N,K) consist of bounded intertwiners. Fusion is the completion of the entire coefficient-form radical quotient. Rectangular strong-star convergence means strong convergence of maps and adjoints.\end{standing}
 \begin{lemma}[{The full linking algebra realizes standard and outside modules as specified Hilbert-space rectangles}\unittag{0BCM}]\label{oa:the-full-linking-algebra-realizes-standard-and-outside-modules-as-specified-hilbert-space-rectangles}
-For the second assertion, apply the left net to \(w\in pEq\), then compress by \(p\); its finite terms have their second factor in \(eEq\). This proof remains valid when \(pEq=0\).
-
 By SE-03, \(eEe\) is a faithful standard form of \(eRe\). Let
-\end{lemma}
-\begin{proof}
 \(U_e:L\to eEe\) be the canonical unitary from SE-10 for the identification \(\lambda(N)=eRe\). It intertwines both actions and the conjugations. On the dense set of finite sums in \(H\) prescribe
 
 \begin{equation*}
@@ -663,8 +685,8 @@ Conjugation interchanges the left and right actions, so this is also
 the conjugate-bimodule compatibility of the canonical embedding
 \(L\oplus H\subset E\). It makes the \(J\)-extension in the
 two-summand linking construction explicit.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}198-\allowbreak{}217; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}219-\allowbreak{}232}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}200-\allowbreak{}235}
 \unituses{\ref{oa:every-vector-of-a-normal-right-module-lies-in-the-range-of-a-standard-module-partial-isometry}, \ref{oa:the-standard-projection-of-the-three-summand-linking-algebra-is-full-and-supplies-bounded-corner-cutoffs}, \ref{oa:every-projection-has-a-faithful-standard-cone-corner}, \ref{oa:arbitrary-standard-forms-have-a-unique-canonical-equivalence}}\end{unitnotes}
 \begin{standing}All modules are Hilbert spaces with normal unital actions, possibly with kernels; right actions are linear star-\allowbreak{}antirepresentations.\allowbreak{} No cardinality restriction is imposed, and zero modules and algebras are allowed. Inner products are linear in the first variable. L\_A is a chosen standard module, with λ\_A(A)=ρ\_A(A)′. For a right N-module H and left N-module K, X\_H=Hom\_Nop(L\_N,H) and Y\_K=Hom\_N(L\_N,K) consist of bounded intertwiners. Fusion is the completion of the entire coefficient-form radical quotient. Rectangular strong-star convergence means strong convergence of maps and adjoints.\end{standing}
 \begin{lemma}[{All rectangular module intertwiners are uniquely represented by their linking-algebra corners}\unittag{0BCN}]\label{oa:all-rectangular-module-intertwiners-are-uniquely-represented-by-their-linking-algebra-corners}
@@ -3823,8 +3845,6 @@ For \(H_M\) and \({}_M K\), consider the two maps
 \]
 
 Take \(T\in X_H^M\), \(a\in M\), \(\eta\in K\). The core vectors
-\end{theorem}
-\begin{proof}
 \((C_T\lambda_M(a))\otimes\eta\) are dense by (F.16), because
 \(X_{L_M}^M=\lambda_M(M)\). Applying \(r_H\boxtimes1_K\) gives
 \((T\lambda_M(a))\otimes\eta\), since \(r_HC_T=T\). Applying first the associator and then \(1_H\boxtimes l_K\) gives
@@ -3837,7 +3857,7 @@ Take \(T\in X_H^M\), \(a\in M\), \(\eta\in K\). The core vectors
 \end{equation*}
 
 This proves the triangle with the actual unit formulas, without replacing them by unspecified equivalences.
-\end{proof}
+\end{theorem}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}1589-\allowbreak{}1606}
 \unituses{\ref{oa:positive-intertwiner-coefficients-define-fusion-by-the-quotient-of-the-full-radical}, \ref{oa:standard-bimodules-are-natural-two-sided-fusion-units-and-fusion-distributes-over-arbitrary-hilbert-sums}, \ref{oa:creation-operators-provide-uniformly-bounded-saturation-in-a-subsequent-fusion-product}, \ref{oa:intertwiner-balancing-and-the-elementary-product-norm-bound-descend-through-the-full-fusion-radical}}\end{unitnotes}
 
@@ -5149,8 +5169,7 @@ Consequently the linear unitary
 \end{equation*}
 
 identifies \(H_{12}\) with the conjugate of the supported module \(qH\). It is linear and unitary because it composes two antiunitaries with \(U_H\), and (LW.9) proves its onto assertion. Its precise algebras are \(N\) on the left and \(M_q=qMq\) on the right. For \(b\in N\), \(a\in M_q\), use the conjugate action from FU-01:
-\end{lemma}
-\begin{proof}
+
 \begin{equation*}
 \begin{gathered}
  b(C_{qH}\xi)a=C_{qH}(a^*\xi b^*),\\
@@ -5164,8 +5183,8 @@ identifies \(H_{12}\) with the conjugate of the supported module \(qH\). It is l
 The last equality follows from the standard right action \(J_Ra^*J_R\) and commutation of left and right actions. Thus this is the required \(N\)-\(M_q\) bimodule unitary, proving clause (ii). All actions are the inherited normal unital corner actions, with corner units \(e,q\); kernels are permitted on either represented module.
 
 The auxiliary choice \(\varphi_0\) changes neither statement nor GNS map. CL-03 proves independence of the faithful centralizing completion on every vector of the full supported domain in (LW.5). Canonical standard-form comparisons preserve \(J_R\), the left and right corner projections, and \(U_e,U_H\), by SE-10 and FU-01. They therefore preserve (LW.7--11). This is independence of the actual maps, not just equality of Hilbert-space dimensions.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}3215-\allowbreak{}3228; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}3230-\allowbreak{}3252}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}3215-\allowbreak{}3266}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §3, Lemma 3.5} (2003)}
 \unituses{\ref{oa:conjugating-a-bimodule-reverses-its-actions-and-preserves-their-kernels-and-normality}, \ref{oa:completing-a-nonfaithful-second-linking-weight-gives-full-supported-gns-columns-for-both-weights}, \ref{oa:the-four-linking-gns-blocks-retain-the-whole-original-module-as-their-lower-first-block}}\end{unitnotes}
 
@@ -5180,23 +5199,6 @@ Take \(N=M_2(\mathbb C)\), \(D=\operatorname{diag}(1,4)\), and \(\psi(a)=\operat
  \quad \sigma_z^\psi(b)=D^{iz}bD^{-iz}.
 \]
 
-Takesaki II, printed p.~187 / PDF p.~207, gives the standard GNS right action with the negative-half parameter; its IX.3, Corollary 3.18(iii), printed p.~203 / PDF p.~223, prints a positive-half vector-balancing parameter. Under the right action (BD.1), the latter fails by this finite calculation.
-
-The proof above establishes the corrected relation on its full endpoint domain \(D(\sigma^\psi_{-i/2})\). The printed clause assumes \(b\in D(\sigma^\psi_{+i/2})\); correcting the formula therefore changes both its multiplier and its domain.
-
-\par\noindent\textbf{A matrix calculation fixes the half-modular sign}\par 
-
-Let \(N=M_2(\mathbb C)\), \(d=\operatorname{diag}(1,4)\), and
-\(\psi(a)=\operatorname{Tr}(da)\). Use the standard Hilbert--Schmidt form
-
-\[
- \Lambda_\psi(a)=a\sqrt d,\qquad JX=X^*,\qquad
- \lambda(a)X=aX,\qquad \rho(b)X=Xb .
-\]
-
-The GNS involution on this finite-dimensional space satisfies
-\end{example}
-\begin{proof}
 All finite ideals and analytic domains are the entire finite-dimensional algebra. Let \(\xi=D^{1/2}\), \(b=E_{12}\), and \(\eta=e_2\in\mathbb C^2\). Then
 
 \[
@@ -5208,6 +5210,17 @@ All finite ideals and analytic domains are the entire finite-dimensional algebra
 The defining fusion form directly makes
 \(V(\Lambda_\psi(a)\otimes_\psi\eta)=a\eta\) a unitary onto \(\mathbb C^2\): its finite-sum pairing is the ordinary pairing of the corresponding sums \(a\eta\), and \(a=1\) gives onto. Thus the left side of (BD.6) maps to \(\frac12e_1\), its negative-half right side also maps to \(\frac12e_1\), and the positive-half replacement maps to \(2e_1\). This checks the general proof's sign independently of any infinite-domain limit.
 
+Takesaki II, printed p.~187 / PDF p.~207, gives the standard GNS right action with the negative-half parameter; its IX.3, Corollary 3.18(iii), printed p.~203 / PDF p.~223, prints a positive-half vector-balancing parameter. Under the right action (BD.1), the latter fails by this finite calculation.
+
+Let \(N=M_2(\mathbb C)\), \(d=\operatorname{diag}(1,4)\), and
+\(\psi(a)=\operatorname{Tr}(da)\). Use the standard Hilbert--Schmidt form
+
+\[
+ \Lambda_\psi(a)=a\sqrt d,\qquad JX=X^*,\qquad
+ \lambda(a)X=aX,\qquad \rho(b)X=Xb .
+\]
+
+The GNS involution on this finite-dimensional space satisfies
 \(S(a\sqrt d)=a^*\sqrt d\). Direct substitution into its polar decomposition gives
 \(\Delta X=dXd^{-1}\), and hence
 \(\sigma_z^\psi(b)=d^{iz}bd^{-iz}\) for every complex \(z\). Every domain is the full relevant finite-dimensional space.
@@ -5245,8 +5258,8 @@ On the other hand,
 Since \(V(\xi\otimes_\psi\zeta)=\zeta\), the negative half-modular balancing formula gives \(\tfrac12e_1\), while the positive sign gives \(2e_1\). The two vectors differ. This verifies the sign under the stated right action and disproves the printed positive sign in Corollary 3.18(iii). The full endpoint-domain proof for the corrected negative sign is provided separately; this finite computation does not replace it.
 
 \textbf{Finite modular-sign check.} For \(d=\operatorname{diag}(1,4)\), \(\xi=\sqrt d\), \(b=E_{12}\), and \(\eta=e_2\), (FE.6) gives \(V((\xi b)\otimes_\psi\eta)=\tfrac12e_1\). The negative-half expression agrees; the printed positive-half expression gives \(2e_1\). The general endpoint-domain proof is (BD.4--6). The same results are treated in Takesaki II, IX.3, Corollary 3.18(iii) (printed p.~203).
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}1962-\allowbreak{}1983; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}2725-\allowbreak{}2772}
+\end{example}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}1962-\allowbreak{}1981; OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}relative-\allowbreak{}tensor-\allowbreak{}products.\allowbreak{}md:\allowbreak{}2727-\allowbreak{}2772}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, IX §3, Corollary 3.18(iii)} (2003)}
 \unituses{\ref{oa:weight-labelled-fusion-balances-on-the-full-negative-imaginary-half-time-domain}, \ref{oa:both-standard-fusion-units-have-exact-weight-coordinate-formulas-on-their-full-bounded-vector-domains}}\end{unitnotes}
 \begin{standing}All modules are Hilbert spaces with normal unital actions, possibly with kernels; right actions are linear star-\allowbreak{}antirepresentations.\allowbreak{} No cardinality restriction is imposed, and zero modules and algebras are allowed. Inner products are linear in the first variable. L\_A is a chosen standard module, with λ\_A(A)=ρ\_A(A)′. For a right N-module H and left N-module K, X\_H=Hom\_Nop(L\_N,H) and Y\_K=Hom\_N(L\_N,K) consist of bounded intertwiners. Fusion is the completion of the entire coefficient-form radical quotient. Rectangular strong-star convergence means strong convergence of maps and adjoints. Weight coordinates use faithful normal semifinite ψ, L\_N=Hψ, left GNS map Λ and linear opposite GNS map Λ′(x)=JΛ(x*) on nψ*. D(H,ψ) and D′(K,ψ) use the right and left finite-ideal bounds. Only the second diagonal linking weight in the last section may fail faithfulness.\end{standing}

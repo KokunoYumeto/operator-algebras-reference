@@ -847,8 +847,6 @@ The second supremum runs over commuting representations on one Hilbert space; de
 \begin{standing}A and B are C*-algebras without separability or unit assumptions. A⊙B denotes the algebraic tensor product, min the spatial norm from separate representations and max the supremum for representations with commuting ranges. Hilbert inner products are linear in the first variable.\end{standing}
 \begin{proposition}[{The Banach projective tensor completion of C*-algebras is an involutive Banach algebra}\unittag{07L0}]\label{oa:tensor-norms-projective-banach-algebra}
 The rightmost norm in (2.2), denoted by \(\|\cdot\|_\gamma\), also makes the algebraic tensor product an involutive normed algebra. Indeed, if \(x=\sum_i a_i\otimes b_i\) and \(y=\sum_j c_j\otimes d_j\), then
-\end{proposition}
-\begin{proof}
 \[
 \|xy\|_\gamma\le
 \sum_{i,j}\|a_ic_j\|\|b_id_j\|
@@ -856,8 +854,8 @@ The rightmost norm in (2.2), denoted by \(\|\cdot\|_\gamma\), also makes the alg
 \Big(\sum_j\|c_j\|\|d_j\|\Big).
 \]
 Taking the infimum over the two presentations gives submultiplicativity. Applying the isometric involutions of the factors to a presentation gives \(\|x^*\|_\gamma\le\|x\|_\gamma\), and applying this twice gives equality. The lower bound by \(\|x\|_{\min}\) makes \(\gamma\) a norm. Both operations therefore extend continuously to its completion, an involutive Banach algebra.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}tensor-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}independent-\allowbreak{}systems.\allowbreak{}md:\allowbreak{}87-\allowbreak{}87}
+\end{proposition}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}tensor-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}independent-\allowbreak{}systems.\allowbreak{}md:\allowbreak{}87-\allowbreak{}94}
 \unituses{\ref{oa:tensor-norms-cross-norm-bounds}}\end{unitnotes}
 \begin{standing}A and B are C*-algebras without separability or unit assumptions. A⊙B denotes the algebraic tensor product, min the spatial norm from separate representations and max the supremum for representations with commuting ranges. Hilbert inner products are linear in the first variable.\end{standing}
 \begin{corollary}[{The maximal completion maps onto the minimal completion by a C*-quotient}\unittag{07L1}]\label{oa:tensor-norms-maximal-spatial-quotient}
@@ -2361,7 +2359,7 @@ Its minimum follows from an exact identity:
 K(c)-\frac{27d^2}{4}
 =\frac{(2c-3d)^2(c+3d)}{4(c-d)}\ge0.
 \]
-Equality holds at \(c=3d/2=3\sqrt3/4\). This choice gives bounded cost \(27M/16\), residual cost \(2M/3\), and budget \(81/16\). It minimizes this particular bound family, not all possible lift constructions. Choose
+Equality holds at \(c=3d/2=3\sqrt3/4\). This choice gives bounded cost \(27M/16\), residual cost \(2M/3\), and budget \(81/16\). It minimizes this particular bound family, not all possible lift constructions.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}symmetric-\allowbreak{}tensor-\allowbreak{}norms-\allowbreak{}and-\allowbreak{}rademacher-\allowbreak{}truncation.\allowbreak{}md:\allowbreak{}338-\allowbreak{}347}\end{unitnotes}
 \begin{standing}A and B are arbitrary complex C*-algebras, including zero and nonunital algebras. For x in either factor set q(x)=(x*x+xx*)/2. The symmetric tensor cost σ is the infimum of ‖Σq(xⱼ)‖½‖Σq(yⱼ)‖½ over finite decompositions. π denotes the projective norm, πℝ its real selfadjoint counterpart.\end{standing}
@@ -3389,24 +3387,22 @@ Thus it is complete by entrywise convergence, and its operations and C*-identity
 \unituses{\ref{oa:tensor-positivity-nuclearity-faithful-spatial-pairs-determine-the-minimal-norm-independently-of}, \ref{oa:tensor-positivity-nuclearity-the-maximal-tensor-norm-realizes-commuting-actions-and-surjects-onto-the-spatial}, \ref{oa:takesaki-spatial-minimality-through-pure-state-annihilators}, \ref{oa:kzero-limit-elementary-seminorm}}
 \unitalso{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}05.\allowbreak{}md:\allowbreak{}212-\allowbreak{}217}\end{unitnotes}
 \begin{lemma}[{Every finite operator-subsystem inclusion tensor is spatially positive in A⊙E*}\unittag{07M9}]\label{oa:extension-absorption-inclusion-tensor}
-\par\noindent\textbf{N.4. Spatial positivity and the canonical inclusion tensor}\par 
-\end{lemma}
-\begin{proof}
-For concretely represented operator systems \(S,T\), the spatial positive cone on \(S\odot T\) is the cone from \(B(H\otimes K)\). It is equivalently detected by every pair of unital completely positive maps \(u:S\to M_k\), \(v:T\to M_m\). One direction follows from the matrix-target extension in N.2: extend \(u,v\) to their generated C*-algebras, apply the already written Stinespring theorem to both extensions, and compress their spatial tensor product. A representation of a C*-algebra tensored with another is contractive for the minimal norm, by Lemma 2.0b, so this compression preserves spatial positivity. In the other direction, the compressions of the original inclusions to arbitrary finite-dimensional subspaces are unital completely positive. Any vector with finitely many elementary tensor summands lies in the tensor product of two such subspaces. Testing these vectors, which are dense, detects positivity. This also proves independence of the chosen concrete complete order embeddings and inclusion into the spatial tensor product of larger systems.
-
 Now let \(E\subset A\) be a finite-dimensional operator subsystem of a unital C*-algebra. For a basis \(x_1,\ldots,x_d\) and its dual basis \(f_1,\ldots,f_d\), put
 \begin{equation*}
 z_E=\sum_{\ell=1}^d x_\ell\otimes f_\ell\in A\odot E^*.
 \tag{N.4}
 \end{equation*}
-This is basis-independent: it corresponds to the inclusion \(E\to A\). It is spatially positive. Indeed, for unital completely positive \(u:A\to M_k\) and \(v:E^*\to M_m\), write
+This is basis-independent: it corresponds to the inclusion \(E\to A\). It is spatially positive.
+\end{lemma}
+\begin{proof}
+Indeed, for unital completely positive \(u:A\to M_k\) and \(v:E^*\to M_m\), write
 \(v(f)_{ij}=f(y_{ij})\). By the complete order identification \(E=E^{**}\) proved in N.3, \([y_{ij}]\in M_m(E)^+\). Therefore, up to swapping the two matrix factors,
 \[
 (u\otimes v)(z_E)=[u(y_{ij})]\geq0.
 \]
 N.4's positivity test proves the assertion.
 \end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}496-\allowbreak{}505}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}KK/\allowbreak{}KT-\allowbreak{}KK-\allowbreak{}02.\allowbreak{}md:\allowbreak{}500-\allowbreak{}505}
 \unituses{\ref{oa:extension-absorption-matrix-target-extension}, \ref{oa:extension-absorption-dual-system}, \ref{oa:extension-absorption-ordinary-tensor}}\end{unitnotes}
 \begin{lemma}[{States of the Archimedean finite positive tensor cone admit a commuting representation and ucp commutant factor}\unittag{07MA}]\label{oa:extension-absorption-positive-cone-states}
 \par\noindent\textbf{N.5. The finite positive tensor cone and its separating states}\par 

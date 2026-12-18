@@ -282,13 +282,10 @@ Restrict to multiplication operators: \(\lambda_sM_f\lambda_s^*=M_{L_sf}\). The 
 \begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}amenability-\allowbreak{}and-\allowbreak{}modular-\allowbreak{}averaging.\allowbreak{}md:\allowbreak{}212-\allowbreak{}287}\end{unitnotes}
 \begin{standing}G is an arbitrary locally compact Hausdorff group with a fixed left Haar measure; no second countability, sigma compactness, separability, or unimodularity is assumed. L\_s f(t)=f(s\textasciicircum{}-1 t), R\_s f(t)=f(ts), and (k*f)(t)=integral k(u)f(u\textasciicircum{}-1 t)du. L-infinity means the completed local Haar multiplier algebra, canonically L1(G)*. Integrals and products localize to countably many sigma-compact open cosets; arbitrary global Borel representatives are not assumed. The modular convention is integral f(ts)dt=Delta(s)\textasciicircum{}-\allowbreak{}1 integral f(t)dt; all convergence assertions use nets unless explicitly finite-\allowbreak{}dimensional.\allowbreak{}\end{standing}
 \begin{lemma}[{Absorption of an arbitrary unitary representation by the regular one}\unittag{04WC}]\label{oa:absorption-of-an-arbitrary-unitary-representation-by-the-regular-one}
-For a strongly continuous unitary representation \(\pi\) on \(K\), the unitary \(WF(t)=\pi(t)^{-1}F(t)\) on \(L^2(G;K)\) conjugates \(\lambda_s\otimes\pi(s)\) to \(\lambda_s\otimes1\). Compress with \(J_iv=\xi_i\otimes v\). For \(f\in L^1(G)\), the compression of the integrated representation differs from \(\pi(f)\) by at most
+For a strongly continuous unitary representation \(\pi\) on \(K\), the unitary \(WF(t)=\pi(t)^{-1}F(t)\) on \(L^2(G;K)\) conjugates \(\lambda_s\otimes\pi(s)\) to \(\lambda_s\otimes1\).
 \end{lemma}
 \begin{proof}
-\begin{equation*}
-\int_G |f(s)|\,|1-\langle\lambda_s\xi_i,\xi_i\rangle|\,ds.
-\tag{5.2}
-\end{equation*}
+The tensor unitary used in Theorem 5.1 also requires no separable representation space: first apply it to finite sums of scalar compactly supported functions times Hilbert-space vectors. On compact supports, the strongly continuous vector orbits have separable metric range and are Bochner measurable. The isometric formula and density extend it to the full tensor Hilbert space. All convergence is by nets and compact sets.
 \end{proof}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}ERGODIC/\allowbreak{}src/\allowbreak{}haar-\allowbreak{}averages-\allowbreak{}and-\allowbreak{}compact-\allowbreak{}translation-\allowbreak{}control.\allowbreak{}md:\allowbreak{}284-\allowbreak{}284}
 \unituses{\ref{oa:compactly-supported-functions-are-dense-in-completed-haar-lp}, \ref{oa:compact-vector-orbits-give-bochner-measurable-fields-without-separability}}
@@ -1941,16 +1938,14 @@ For actual operator convergence, let \(Q_F=\sum_{s\in F}P_s^*P_s\), with \(F\) r
  \qquad \|Q_FTQ_F\|\leq\|T\|.
 \]
 These compressions tend strongly to \(T\), and their adjoints tend strongly to \(T^*\). To verify the first assertion on a vector \(\xi\), use
-\end{lemma}
-\begin{proof}
 \[
  \|Q_FTQ_F\xi-T\xi\|
  \leq\|T\|\,\|Q_F\xi-\xi\|
        +\|(Q_F-1)T\xi\|\longrightarrow0;
 \]
 the same estimate applies to \(T^*\). This bounded two-coordinate limit supplies reconstruction, independently of a regrouping by group element. The compressions need not lie in the commutant; its generation by \(\pi'(A')\) and \(w(G)\) is the separate existing E9 theorem. Unordered Fourier partial sums need not converge strongly: already the scalar \(G=\mathbb Z\) case has the unbounded partial sums proved in Example 2.2 of the coefficient lesson.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}orbit-\allowbreak{}representations-\allowbreak{}and-\allowbreak{}orthogonal-\allowbreak{}state-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}163-\allowbreak{}185}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}src/\allowbreak{}orbit-\allowbreak{}representations-\allowbreak{}and-\allowbreak{}orthogonal-\allowbreak{}state-\allowbreak{}measures.\allowbreak{}md:\allowbreak{}163-\allowbreak{}191}
 \unituses{\ref{oa:operator-matrices-on-arbitrary-hilbert-direct-sums}, \texttt{OA-\allowbreak{}FOUND-\allowbreak{}REMAINDER/\allowbreak{}owned-\allowbreak{}4\#\allowbreak{}1}}\end{unitnotes}
 \begin{standing}A countable discrete group G acts freely by homeomorphisms on nonempty compact metrizable X with quasi-invariant Borel probability μ. Y=supp μ, H=L²(Y,μ), D=L∞(Y,μ), α\_g f(y)=f(g⁻¹y). Work in the represented regular model on ℓ²(G;H), with S its commutant, R=S′ and C generated in S by continuous coefficients and the right regular implementers. J\_e embeds H at the identity coordinate, ξ₀=J\_e1, F(x)=J\_e*xJ\_e, and φ is the restriction to C of the vector state at ξ₀. At y in Y, ω\_y is evaluation at y of the continuous representative of F(x). No point evaluation on an arbitrary L∞ class is used.\end{standing}
 \begin{lemma}[{Support points embed continuously as a closed family of pure states}\unittag{0BW2}]\label{oa:orbit-point-support-points-embed-continuously-as-a-closed-family-of-pure-states}
@@ -3058,9 +3053,6 @@ Each integral is a finite linear combination of the \(P_q\eta\). Orthogonality a
 \unituses{\ref{oa:pcc-normalized-circle-fourier-expansion-identifies-the-bochner-space-for-arbitrary-h-with-a}}\end{unitnotes}
 \begin{standing}M has a faithful normal state ρ, N=M⋊θℤ in its regular representation, U aU*=θ(a), γ\_z(U)=zU and E is the zeroth Fourier coefficient. Lift φ\_j to ψ\_j=φ\_j E. For degree removal θ is approximately inner for pointwise norm convergence on M\_*.\end{standing}
 \begin{lemma}[{All integer powers of an approximately inner automorphism remain approximately inner in the predual topology}\unittag{0BUA}]\label{oa:all-integer-powers-of-an-approximately-inner-automorphism-remain-approximately-inner-in-the-predual-topology}
-\par\noindent\textbf{6. Removing a degree by approximate innerness}\par 
-\end{lemma}
-\begin{proof}
 For an automorphism \(\alpha\), write \(\alpha_*\varphi=\varphi\circ\alpha^{-1}\). This is an isometry of \(M_*\). Composition and inversion are continuous for pointwise predual norm convergence. Explicitly,
 
 \begin{equation*}
@@ -3075,8 +3067,8 @@ For an automorphism \(\alpha\), write \(\alpha_*\varphi=\varphi\circ\alpha^{-1}\
 \end{equation*}
 
 Consequently every integer power of an approximately inner \(\theta\) is approximately inner.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}approximate-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}absorption-\allowbreak{}descent.\allowbreak{}md:\allowbreak{}278-\allowbreak{}293}
+\end{lemma}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}MOD/\allowbreak{}src/\allowbreak{}approximate-\allowbreak{}innerness-\allowbreak{}and-\allowbreak{}absorption-\allowbreak{}descent.\allowbreak{}md:\allowbreak{}280-\allowbreak{}293}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras III, XVIII §4, Lemma 4.20, pp. 391–393} (2003)}\end{unitnotes}
 \begin{standing}0<λ<1, c=√λ and Rλ is the constant two-by-two Powers product with its specified weights. For positive tests φ\_j with cone vectors ξ\_j write D\_M(y)=Σφ\_j(y*y) and Q\_M(y)=Σ‖ξ\_j y−c y ξ\_j‖². Right multiplication is ξa=Ja*Jξ. M has a faithful normal state ρ, N=M⋊θℤ in its regular representation, U aU*=θ(a), γ\_z(U)=zU and E is the zeroth Fourier coefficient. Lift φ\_j to ψ\_j=φ\_j E. For degree removal θ is approximately inner for pointwise norm convergence on M\_*.\end{standing}
 \begin{lemma}[{An opposite-degree normalizer removes a Fourier degree with exactly preserved mass and vanishing additive residual error}\unittag{0BUB}]\label{oa:an-opposite-degree-normalizer-removes-a-fourier-degree-with-exactly-preserved-mass-and-vanishing-additive}
@@ -4441,8 +4433,6 @@ On \(K_e\) there is a unique nondegenerate covariant pair integrating to \(\Phi|
 \tag{3.1}
 \end{equation*}
 These formulas are well defined and bounded before being extended to \(K_e\).
-
-\par\noindent\textbf{Recovering the group action}\par 
 \end{unit}
 \begin{proof}
 The identity
@@ -4454,7 +4444,7 @@ follows by writing the convolution integral and putting \(q=rs\): the factor \(\
 \(\|(U_s-U_r)\Phi(F)\xi\|\leq\|T_sF-T_rF\|_1\|\xi\|\)
 and the norm continuity of \(T_sF\) prove strong continuity on generators and hence everywhere. Since \(T_sM_a=M_{\alpha_s(a)}T_s\), (2.1) holds on that domain and then on \(K_e\).
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L25.\allowbreak{}md:\allowbreak{}120-\allowbreak{}128; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L25.\allowbreak{}md:\allowbreak{}146-\allowbreak{}155}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L25.\allowbreak{}md:\allowbreak{}120-\allowbreak{}128}
 \unitcredit{Siegfried Echterhoff, \emph{Crossed products and the Mackey-Rieffel-Green machine, arXiv:1006.4975, §§3.2 and 4} (2010)}
 \unituses{\ref{oa:twisted-bochner-convolution-and-modular-involution-give-a-complete-coefficient-algebra}, \ref{oa:coefficient-multiplication-and-twisted-translation-are-bounded-on-twisted-l-one-and-translation-is-norm}}\end{unitnotes}
 \begin{standing}G is locally compact Hausdorff with left Haar measure and ∫f(ts)dt=Δ(s)⁻¹∫f. A is a possibly nonunital complex C*-algebra, and α:G→Aut(A) is point-norm continuous. Hilbert inner products are linear in their first argument. Neither separability nor unimodularity is assumed.\end{standing}
@@ -4980,7 +4970,7 @@ The unitaries \(\Delta_\phi^{ir}\) commute with \(S\), as follows first on \(M\O
  (T^*\eta)_r=\Delta_\phi^{-ir}S^*\eta_{-r},\qquad
  D(T^*)=\{\eta:\eta_r\in D(S^*),\ \sum_r\|S^*\eta_r\|^2<\infty\}.
 \]
-Conversely these conditions make the coordinate adjoint identities summable by the square-sum Cauchy--Schwarz inequality, so they suffice for the full adjoint domain. Equivalently \(W\xi\) has coordinates \((W\xi)_r=\Delta_\phi^{-ir}\xi_{-r}\); \(W\) is a selfadjoint unitary, and \(T=W(\bigoplus S)\). The above domain commutations allow cancellation of \(W\) in \(T^*T=(\bigoplus S^*)W^*W(\bigoplus S)\), with its exact product domain. Thus
+Conversely these conditions make the coordinate adjoint identities summable by the square-sum Cauchy--Schwarz inequality, so they suffice for the full adjoint domain. Equivalently \(W\xi\) has coordinates \((W\xi)_r=\Delta_\phi^{-ir}\xi_{-r}\); \(W\) is a selfadjoint unitary, and \(T=W(\bigoplus S)\). The above domain commutations allow cancellation of \(W\) in \(T^*T=(\bigoplus S^*)W^*W(\bigoplus S)\), with its exact product domain.
 \end{lemma}
 \begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}GM.\allowbreak{}md:\allowbreak{}242-\allowbreak{}258}
 \unitcredit{Alain Connes, Uffe Haagerup and Erling Størmer, \emph{Diameters of state spaces of type III factors, Lecture Notes in Mathematics 1132, pp. 91–116, Theorem 3.1} (1985)}
@@ -6708,12 +6698,8 @@ M\rtimes_\alpha G\cong
 \tag{S5}
 \end{equation*}
 Here \(\mathcal R(H_y)\) is generated by the \textbf{left} regular representation on \(L^2(H_y,\kappa_y)\), where \(\kappa_y\) has mass one. The direct integral on the right will be defined concretely by countable measurable Hilbert coordinates. Both the measurable algebra and the isomorphism onto it are constructed below. No countability assumption is imposed on the set of subgroup values \(\{H_y:y\in S\}\).
-
-\par\noindent\textbf{The full normal isomorphism}\par 
 \end{theorem}
 \begin{proof}
-\par\noindent\textbf{Returning to the abstract abelian action}\par 
-
 Let \(\theta:M\to L^\infty(\Gamma,\mu)\) be the normal equivariant isomorphism supplied by the proper-model theorem, with the bounded-cone hypothesis transported by L72. Compose \(\theta\) with the faithful normal coefficient representation used in (B3). The resulting representation of \(M\) is faithful and normal, and its regular coefficients are exactly \(\Pi(\vartheta\theta(a))\), while its group generators are the same \(\Lambda_g\). The representation-independence proof NR4 consequently supplies the normal crossed-product isomorphism, with normal inverse,
 \begin{equation*}
 M\rtimes_\alpha G
@@ -6751,7 +6737,7 @@ The same construction preserves the scalar base: \(b\circ q\) maps to the operat
 
 The proof keeps the second-countable locally compact group, the separable-predual abelian algebra, and the stated bounded-average integrability hypothesis throughout. Compactness is imposed on the stabilizers, not on \(G\). No unimodularity or commutativity of \(G\) is used. If the original algebra is zero, the crossed product and the corresponding empty direct integral are zero; the probability-model construction above is needed only for the nonzero case.
 \end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L74.\allowbreak{}md:\allowbreak{}10-\allowbreak{}48; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L74.\allowbreak{}md:\allowbreak{}518-\allowbreak{}527; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L74.\allowbreak{}md:\allowbreak{}964-\allowbreak{}978}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L74.\allowbreak{}md:\allowbreak{}10-\allowbreak{}48}
 \unitcredit{Masamichi Takesaki, \emph{Theory of Operator Algebras II, Theorem X.4.17} (2003)}
 \unituses{\ref{oa:continuous-measured-model-theorem}, \ref{oa:nreg-faithful-normal-unital-representations-yield-a-unique-normal-generator-preserving-isomo}, \ref{oa:the-scalar-fixed-coefficient-algebra-is-normally-the-full-measured-coset-algebra-equivariantly-for-the-left}, \ref{oa:the-measured-coset-crossed-product-is-exactly-the-measurable-field-algebra-commuting-with-the-varying-right}, \ref{oa:in-quotient-coordinates-the-full-varying-stabilizer-fixed-algebra-is-the-direct-integral-of-the-left-group}}\end{unitnotes}
 \begin{standing}S is a countable disjoint union of locally compact second-countable pieces with base probability ν. Each H\_y is compact; on each piece these subgroups vary continuously for the Hausdorff metric within one compact ambient set. Γ consists of the cosets [y,g], p(y,g)=[y,g]. Dense Borel stabilizer selectors and a Borel section σ(z) are specified. Full-support orbit-kernel probability μ has conditionals μ\_y equivalent to quotient Haar m\_y=p(y,·)\_*dg. H₀=L²(G,dg) is separable; R\_\allowbreak{}G(h)ξ(s)=ΔG(h)¹ᐟ²ξ(sh).\allowbreak{} κ\_y is the Haar probability of H\_y. K\_y=L²(G/H\_y,m\_y), L\_y=L²(H\_y,κ\_y). R(H\_y) denotes the von Neumann algebra generated by left translations. The reference probabilities use one fixed bounded strictly positive Haar density w of mass one and the common positive finite Radon–Nikodym density r.\end{standing}
@@ -6865,9 +6851,6 @@ The quotient base records the two orbits; the two characters of the first stabil
 \section{Center of a crossed product and the full Connes spectrum}
 \begin{standing}G is LCA with locally determined Haar measure; β\_s f(r)=f(r−s) acts on L∞(G).\end{standing}
 \begin{theorem}[{The regular crossed product of Haar translations on L∞(G) is normally isomorphic to B(L²(G))}\unittag{0BNX}]\label{oa:connes-factor-translation-crossing}
-\par\noindent\textbf{A complete regular translation model}\par 
-\end{theorem}
-\begin{proof}
 Put \(K=L^2(G)\) and \(M_0=L^\infty(G)\), using the complete locally determined Haar convention of L24. For finite exponents the canonical comparison with outer regular Radon Haar is exactly the proved one; it does not identify the two raw null ideals. The full ND multiplication proof gives a faithful normal representation \(f\mapsto M_f\) on \(K\), whose predual pairings are exactly \(\int fg\) for \(g\in L^1(G)\). Its range is a maximal abelian von Neumann algebra.
 
 Define \(\beta_s f(r)=f(r-s)\). On \(K\), this is \(L_sM_fL_s^*\). Thus it preserves the multiplier algebra, has normal inverse \(\beta_{-s}\), and is a normal action. L24 proves strong continuity of \(L_s\) on all of \(K\). A vector coefficient of \(L_sM_fL_s^*\) is continuous by splitting its two changing vectors; CP6's summable series and uniform tail bound give continuity for every normal functional. Hence \(\beta\) is point-ultraweakly continuous, and AT1 gives its stated strong-star orbit topology. This works for arbitrary \(G\), without a countable exhaustion.
@@ -6920,8 +6903,8 @@ M_0\rtimes_\beta G\cong B(L^2(G))
 \tag{TR6}
 \end{equation*}
 on the whole algebras. NR4 supplies the same named crossing in any other faithful normal coefficient representation. No hidden spatial multiplicity or merely algebraic inverse remains.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L116.\allowbreak{}md:\allowbreak{}261-\allowbreak{}275; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L116.\allowbreak{}md:\allowbreak{}278-\allowbreak{}285; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L116.\allowbreak{}md:\allowbreak{}299-\allowbreak{}305; OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L116.\allowbreak{}md:\allowbreak{}310-\allowbreak{}326}
+\end{theorem}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}FLOW/\allowbreak{}src/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}L116.\allowbreak{}md:\allowbreak{}263-\allowbreak{}326}
 \unituses{\texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}ND\#\allowbreak{}2}, \ref{oa:haar-multiplication-is-a-maximal-abelian-algebra-whose-concrete-normal-predual-is-isometrically-l1-for-every}, \ref{oa:nreg-the-faithful-unital-regular-coefficient-representation-is-normal-and-covariant-and-its}, \ref{oa:nreg-faithful-normal-unital-representations-yield-a-unique-normal-generator-preserving-isomo}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}HR\#\allowbreak{}6}, \texttt{OA-\allowbreak{}FLOW/\allowbreak{}OA-\allowbreak{}FLOW-\allowbreak{}HR\#\allowbreak{}8}, \ref{oa:connes-factor-amplified-center}}\end{unitnotes}
 
 \section{Fixed corners, cancellation and the Connes spectrum}
@@ -8965,13 +8948,15 @@ Commuting \(z\) past this nonzero block gives \(c_n=c_m\). Thus all the scalars 
 \unituses{\ref{oa:periodic-car-ii1-centralizer}, \ref{oa:periodic-car-fourier-corner}, \ref{oa:periodic-car-all-degrees}, \ref{oa:periodic-car-fejer-modes}}\end{unitnotes}
 \begin{standing}The CAR algebra on a separable infinite-\allowbreak{}dimensional complex one-particle space has covariance pI, 0<p<1 and p≠1/2. In its pointed GNS model M is the countable product of M₂ with density ρ=diag(1−p,p), cyclic vector Ω and product state φ. Aₙ is the head matrix algebra, Dₙ its occupation diagonal, D their generated algebra. σ is the product modular action, N its fixed algebra, r=(1−p)/p, ω=|log r|, P=2π/ω and λ=min(r,r⁻¹). B=M⋊σ(ℝ/Pℤ), C=M⋊σℝ in the regular realization, with translations f(s)↦f(s−t); qₙ is the eⁱⁿωˢ Fourier projection.\end{standing}
 \begin{construction}[{The period-circle regular representation is faithful normal and periodic averaging is a normal retraction onto the fixed algebra}\unittag{0BYQ}]\label{oa:periodic-car-regular-average}
+Because \(\sigma_P=\operatorname{id}\), the action descends to
+\[
+G_P=\mathbb R/P\mathbb Z.
+\]
 Use its regular crossed product
 \[
 B=M\rtimes_\sigma G_P
 \]
 on \(L^2([0,P),H)\), where \(H\) is the product GNS space. With addition taken modulo \(P\),
-\end{construction}
-\begin{proof}
 \begin{equation*}
 \begin{aligned}
 (\pi(x)f)(s)&=\sigma_{-s}(x)f(s),\\
@@ -8979,7 +8964,6 @@ on \(L^2([0,P),H)\), where \(H\) is the product GNS space. With addition taken m
 \end{aligned}
 \tag{12}
 \end{equation*}
-\#\#\# Normality of the concrete regular model and its average
 
 In one Hilbert--Schmidt coordinate define \(U_t(a)=\rho^{it}a\rho^{-it}\). It is unitary and fixes \(\rho^{1/2}\). Its finite tensor action on finite-support vectors extends by the norm-one bound to the pointed completion. Strong continuity holds first on finite-support vectors and then on all vectors by density. It implements the coordinate action, and \(U_P=1\) follows on the same dense subspace from the density ratio in (4). Section 1 identifies \(U_t=\Delta_\phi^{it}\) using the complete weighted coefficient domains and the full closed graph, so this is the modular action used in the regular model.
 
@@ -8995,8 +8979,8 @@ The average \(\mathcal E(x)=P^{-1}\int_0^P\sigma_t(x)\,dt\) can be defined by we
 \le\|\xi-\xi'\|\,\|\eta\|+\|\xi'\|\,\|\eta-\eta'\|
 \]
 makes this a norm-continuous predual curve. Its integral is a norm limit of normal finite sums. Finite sums of restricted vector functionals are norm dense in the concrete predual; the contractive bound passes the conclusion to every normal functional. Hence \(\mathcal E\) is normal. No exchange of an arbitrary increasing net with an uncountable integral is needed.
-\end{proof}
-\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}645-\allowbreak{}671}
+\end{construction}
+\begin{unitnotes}\unitsource{OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}641-\allowbreak{}655; OA-\allowbreak{}APPROX/\allowbreak{}src/\allowbreak{}constant-\allowbreak{}car-\allowbreak{}states-\allowbreak{}and-\allowbreak{}the-\allowbreak{}periodic-\allowbreak{}core.\allowbreak{}md:\allowbreak{}658-\allowbreak{}671}
 \unituses{\ref{oa:periodic-car-tomita-word-domains}, \ref{oa:the-concrete-predual-weak-star-topology-is-inherited-ultraweak-topology}}\end{unitnotes}
 
 \section{Finite outer crossed products and their normal realizations}
@@ -10143,7 +10127,7 @@ The first term tends to zero by hypothesis. The second tends to zero by normal-f
 \unituses{\ref{oa:inner-approximations-compatible-with-a-crossed-product-coefficient-functionals-from-all-integer-fourier}}\end{unitnotes}
 \begin{standing}N has separable predual, θ∈Aut(N), P=N⋊θℤ with crossing L, and β commutes with θ. Write \ensuremath{\hat{β}} for the normal extension fixing L.\end{standing}
 \begin{lemma}[{Coefficient functionals from all integer Fourier degrees of the crossed product have norm-dense span}\unittag{0BYZ}]\label{oa:inner-approximations-compatible-with-a-crossed-product-coefficient-functionals-from-all-integer-fourier}
-Let \(E_N:P\to N\) be the canonical expectation and define \(C_k(x)=E_N(xL^{-k})\). The normal functionals \(\eta C_k\), with \(\eta\in N_*\) and \(k\in\mathbb Z\), have norm-dense linear span in \(P_*\): an element annihilating all of them has every Fourier coefficient zero, hence is zero in the regular representation. Predual Hahn--Banach separation proves the density. Bimodularity gives
+Let \(E_N:P\to N\) be the canonical expectation and define \(C_k(x)=E_N(xL^{-k})\). The normal functionals \(\eta C_k\), with \(\eta\in N_*\) and \(k\in\mathbb Z\), have norm-dense linear span in \(P_*\): an element annihilating all of them has every Fourier coefficient zero, hence is zero in the regular representation. Predual Hahn--Banach separation proves the density.
 \end{lemma}
 \begin{unitnotes}\unitsource{outer-\allowbreak{}conjugacy-\allowbreak{}and-\allowbreak{}afd-\allowbreak{}classification/\allowbreak{}src/\allowbreak{}inner-\allowbreak{}approximations-\allowbreak{}compatible-\allowbreak{}with-\allowbreak{}a-\allowbreak{}crossed-\allowbreak{}product.\allowbreak{}md:\allowbreak{}79-\allowbreak{}79}\end{unitnotes}
 
@@ -11801,16 +11785,15 @@ Let \(X\) be nonempty compact Hausdorff and \(h:X\to X\) a homeomorphism. Set \(
 \end{equation*}
 
 A representation is exactly a unital representation of \(C(X)\) with a unitary satisfying this relation. For instance, on the orbit of \(x\in X\), the formulas
-\end{example}
-\begin{proof}
+
 \[
 [\pi_x(a)\xi](m)=a(h^m x)\xi(m),\qquad
 [U\xi](m)=\xi(m-1)
 \]
 
 give covariance on \(\ell^2(\mathbb Z)\). For \(h(z)=\omega z\) on the circle and the coordinate unitary \(v(z)=z\), the relation is \(uvu^*=\overline\omega v\), equivalently \(vu=\omega uv\). This checks the sign fixed by (1.2).
-\end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}01.\allowbreak{}md:\allowbreak{}347-\allowbreak{}355}
+\end{example}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}01.\allowbreak{}md:\allowbreak{}347-\allowbreak{}362}
 \unituses{\ref{oa:kt-cp-01-the-full-crossed-product-has-faithful-coefficient-multipliers-and-a-strictly-conti}, \ref{oa:kt-cp-01-nondegenerate-homomorphisms-from-the-full-crossed-product-into-a-multiplier-algebr}, \ref{oa:kt-cp-01-with-nonzero-coefficients-the-full-crossed-product-is-unital-exactly-for-discrete}}\end{unitnotes}
 \begin{standing}G is a locally compact Hausdorff group with left Haar measure and ∫h(rs)dr=Δ(s)⁻¹∫h(r)dr.\allowbreak{} A is a C*-algebra with a point-norm continuous action α of G. No separability or unimodularity assumption is made. Covariant pairs have nondegenerate coefficient representation and strongly continuous group representation, or strictly continuous unitaries for multiplier-algebra targets. Hilbert-module targets may have arbitrary generating cardinality.\end{standing}
 \begin{theorem}[{Discrete translation gives all compact operators on ℓ²(G), including uncountable groups}\unittag{0BTT}]\label{oa:kt-cp-01-discrete-translation-gives-all-compact-operators-on-g-including-uncountable-groups}
@@ -12771,10 +12754,13 @@ Thus the expander-embedding hypothesis implies nonexactness of the reduced group
 \unituses{\ref{oa:kt-cp-02-fixed-group-fourier-coefficients-separate-the-spatial-tensor-product-bcr-for-every-c-al-n22}}\end{unitnotes}
 \begin{standing}The expanding family has sizes tending to infinity, degrees between 998 and 1000, diverging girth, bounded diameter/girth and a fixed symmetric label alphabet. M is the matrix product and J its norm-vanishing direct sum.\end{standing}
 \begin{lemma}[{Fixed group Fourier coefficients separate the spatial tensor product B⊗Cᵣ*(Γ) for every C*-algebra B}\unittag{0BXD}]\label{oa:kt-cp-02-fixed-group-fourier-coefficients-separate-the-spatial-tensor-product-bcr-for-every-c-al-n22}
-Put \(q:M\to M/J\). Every coefficient of \((q\otimes\operatorname{id})(P)\) is zero. These coefficients separate elements of the spatial tensor product, with no exactness assumption. To verify that fact for any C*-algebra \(B\), represent \(B\) faithfully on \(H\) and use the regular representation in the other factor. The matrix block of an element \(z\in B\otimes_{\min}C_r^*(\Gamma)\), from column \(v\) to row \(u\) of \(\ell^2(\Gamma)\), is
-\(\rho((\operatorname{id}_B\otimes\omega_{uv^{-1}})(z))\). The identity holds on finite tensors and extends by norm continuity. If every coefficient vanishes, every matrix block vanishes, and the finite-coordinate vectors show that the faithfully represented operator is zero. Consequently
+These coefficients separate elements of the spatial tensor product, with no exactness assumption.
 \end{lemma}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}02.\allowbreak{}md:\allowbreak{}703-\allowbreak{}704}\end{unitnotes}
+\begin{proof}
+To verify that fact for any C*-algebra \(B\), represent \(B\) faithfully on \(H\) and use the regular representation in the other factor. The matrix block of an element \(z\in B\otimes_{\min}C_r^*(\Gamma)\), from column \(v\) to row \(u\) of \(\ell^2(\Gamma)\), is
+\(\rho((\operatorname{id}_B\otimes\omega_{uv^{-1}})(z))\). The identity holds on finite tensors and extends by norm continuity. If every coefficient vanishes, every matrix block vanishes, and the finite-coordinate vectors show that the faithfully represented operator is zero.
+\end{proof}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}02.\allowbreak{}md:\allowbreak{}703-\allowbreak{}703}\end{unitnotes}
 \begin{standing}The expanding family has sizes tending to infinity, degrees between 998 and 1000, diverging girth, bounded diameter/girth and a fixed symmetric label alphabet. M is the matrix product and J its norm-vanishing direct sum.\end{standing}
 \begin{corollary}[{The expander tensor obstruction persists under weak vertex maps whose largest fibre is o(n)}\unittag{0BXE}]\label{oa:kt-cp-02-the-expander-tensor-obstruction-persists-under-weak-vertex-maps-whose-largest-fibre-is-n23}
 The same calculation works for weak vertex maps whose largest fibre size \(m_k\) satisfies \(m_k/n_k\to0\), provided edge differences still belong to one finite \(S\). The \(a_{s,k}\)'s now need not be partial permutation matrices, but their absolute row and column sums are at most one, so they still give bounded sequences in \(M\). The matrices in (2T.5) are sums of disjoint all-ones rectangular blocks, one for each pair of group-value fibres related by \(t\). Their norm is at most \(m_k/n_k\). Formula (2T.3) does not require injectivity, so all the remaining arguments are unchanged. This includes the weaker type of expander placement used in the original Gromov construction.
@@ -13357,15 +13343,6 @@ V_t^*pV_r=\rho\!\left(\alpha_{t^{-1}}(a_{tr^{-1}})\right).
 \tag{2}
 \end{equation*}
 
-\begin{equation*}
-V_t^*xV_r
-=\rho\!\left(\alpha_{t^{-1}}(a_{tr^{-1}}(x))\right).
-\tag{6}
-\end{equation*}
-
-In particular,
-\end{lemma}
-\begin{proof}
 Indeed, \(u_g\) takes the \(r\) coordinate to the \(gr\) coordinate, so it contributes to row \(t\) precisely when \(g=tr^{-1}\). This order matters when the group is nonabelian.
 
 All matrix entries extend continuously from polynomials. Thus
@@ -13375,8 +13352,8 @@ V_t^*xV_r
 =\rho\!\left(\alpha_{t^{-1}}(a_{tr^{-1}}(x))\right).
 \tag{6}
 \end{equation*}
-\end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}03.\allowbreak{}md:\allowbreak{}24-\allowbreak{}31; KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}03.\allowbreak{}md:\allowbreak{}58-\allowbreak{}66}
+\end{lemma}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}03.\allowbreak{}md:\allowbreak{}24-\allowbreak{}31; KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}03.\allowbreak{}md:\allowbreak{}58-\allowbreak{}64}
 \unituses{\texttt{KT-\allowbreak{}CP/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}02\#\allowbreak{}1}}\end{unitnotes}
 \begin{standing}Γ is discrete, A may be nonunital and B=A⋊α,rΓ. Group unitaries act in the multiplier algebra.\end{standing}
 \begin{corollary}[{The full diagonal expectation is faithful exactly when the regular quotient is injective}\unittag{0BQG}]\label{oa:the-full-diagonal-expectation-is-faithful-exactly-when-the-regular-quotient-is-injective}
@@ -14128,8 +14105,9 @@ The flow is free: a return requires \(t\in\mathbb Z\) and \(\theta t\in\mathbb Z
 \begin{standing}A and B are C*-algebras with point-norm continuous actions. They may be nonunital and nonseparable. The acting groups ℤ, ℝ and the circle are amenable, so full and reduced norms agree. The implementing convention is uau*=α(a). The Fourier transform is ∫g(t)e²πⁱᵗξdt and a flow is implemented by Uₜ=e²πⁱᵗᴰ. The circle is ℝ/ℤ with normalized Haar measure.\end{standing}
 \begin{theorem}[{An integer action with period dividing n has a mapping-torus model over its cyclic quotient action}\unittag{0BUT}]\label{oa:kt-cp-05-an-integer-action-with-period-dividing-n-has-a-mapping-torus-model-over-its-cyclic}
 Suppose an integer action \(\beta\) on \(B\) satisfies \(\beta_n=\operatorname{id}\) for some positive integer \(n\). Construct and prove a mapping-torus description of \(B\rtimes_\beta\mathbb Z\).
-
-\textbf{Solution.} Set \(C=B\rtimes_\beta(\mathbb Z/n\mathbb Z)\), and write \(v\) for its canonical generator, so \(v^n=1\) in \(M(C)\). The dual generator \(\sigma\) fixes \(B\) and sends \(v\) to \(e^{2\pi i/n}v\). Define a family of covariant pairs by \(b\mapsto i_B(b)\), \(u\mapsto e^{2\pi is/n}v\). On polynomials its integrated map is
+\end{theorem}
+\begin{proof}
+Set \(C=B\rtimes_\beta(\mathbb Z/n\mathbb Z)\), and write \(v\) for its canonical generator, so \(v^n=1\) in \(M(C)\). The dual generator \(\sigma\) fixes \(B\) and sends \(v\) to \(e^{2\pi i/n}v\). Define a family of covariant pairs by \(b\mapsto i_B(b)\), \(u\mapsto e^{2\pi is/n}v\). On polynomials its integrated map is
 
 \begin{equation*}
 \Phi\left(\sum_m b_mu^m\right)(s)
@@ -14139,8 +14117,6 @@ Suppose an integer action \(\beta\) on \(B\) satisfies \(\beta_n=\operatorname{i
 \end{equation*}
 
 It has the endpoint relation \(\Phi(x)(s+1)=\sigma(\Phi(x)(s))\). To prove its norm, use a faithful \(\rho\) and the regular representation on \(\ell^2(\mathbb Z,H)\). The unitary transform
-\end{theorem}
-\begin{proof}
 \[
 (Z\xi)(s,j)=\sum_k e^{2\pi iks}\xi(j+nk),
 \quad j=0,\ldots,n-1,
@@ -14153,7 +14129,7 @@ and the coefficient action is \(\rho(\beta_{-j}b)\). These are the faithful fini
 
 At any \(s_0\), the monomials \(bu^j\) map to scalar multiples of \(bv^j\). The latter span the finite-group crossed product densely, so evaluation is onto by closed range. The central multiplier \(u^n\) maps to \(e^{2\pi is}1\). Its functional calculus supplies every scalar multiplier on the parameter circle. The partition-of-unity approximation in the last paragraph of Theorem 5.3 therefore proves surjectivity onto \(M_\sigma\). This includes \(n=1\), when the action is trivial, \(C=B\), and the mapping torus is \(C(\mathbb T,B)\).
 \end{proof}
-\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}05.\allowbreak{}md:\allowbreak{}307-\allowbreak{}318}
+\begin{unitnotes}\unitsource{KT-\allowbreak{}CP/\allowbreak{}src/\allowbreak{}KT-\allowbreak{}CP-\allowbreak{}05.\allowbreak{}md:\allowbreak{}307-\allowbreak{}307}
 \unituses{\ref{oa:kt-cp-05-a-unital-integer-action-crossed-product-is-universal-for-a-unital-coefficient-alge}, \ref{oa:kt-cp-05-crossing-by-a-period-one-real-flow-gives-the-mapping-torus-of-the-dual-shift-of-th}, \ref{oa:kt-cp-01-a-finite-group-full-crossed-product-embeds-isometrically-in-the-finite-coefficient}, \ref{oa:ha-plancherel-arbitrary-lca}}\end{unitnotes}
 
 \section{Abelian crossed products and dual actions}
@@ -14760,7 +14736,7 @@ in norm. Hence its norm in every covariant representation is bounded by the supr
 \unitalso{KT-\allowbreak{}CP/\allowbreak{}prerequisites/\allowbreak{}src/\allowbreak{}NCG-\allowbreak{}CYCLIC/\allowbreak{}pseudodifferential-\allowbreak{}calculus-\allowbreak{}for-\allowbreak{}actions-\allowbreak{}of-\allowbreak{}rn.\allowbreak{}md:\allowbreak{}324-\allowbreak{}338}\end{unitnotes}
 \begin{standing}The nonunital version uses external unitization A⁺ and its split scalar quotient, with no separability assumption.\end{standing}
 \begin{lemma}[{The crossed product of the unitization splits over the scalar group algebra with the coefficient crossed product as its kernel}\unittag{0BQ3}]\label{oa:pseudodifferential-calculus-for-actions-of-rn-the-crossed-product-of-the-unitization-splits-over-the-scalar}
-The inclusion of coefficient kernels gives an isometric embedding \(B_A\subset B_{A^+}\). Indeed, every nondegenerate covariant representation \((\pi,U)\) of \(A\) extends by \(\pi^+(a+\lambda1)=\pi(a)+\lambda I\), so the ambient full crossed-product norm is at least the coefficient-\(A\) norm. Conversely, a covariant representation of \(A^+\), restricted to the invariant subspace \(\overline{\pi(A)H}\), is a nondegenerate covariant representation of \(A\). An \(A\)-valued kernel acts as zero on its orthogonal complement. This proves the reverse norm inequality. Multiplication of kernels makes the image a closed two-sided ideal.
+The inclusion of coefficient kernels gives an isometric embedding \(B_A\subset B_{A^+}\).
 
 The equivariant quotient \(q\) induces \(q_B:B_{A^+}\to B_{\mathbb C}\). Its scalar coefficient section \(s_B\) is the integrated map induced by \(\lambda\mapsto\lambda1\), and \(q_Bs_B=\mathrm{id}\). In particular \(s_B\) is isometric. The sequence
 \begin{equation*}
@@ -14769,15 +14745,18 @@ The equivariant quotient \(q\) induces \(q_B:B_{A^+}\to B_{\mathbb C}\). Its sca
  \longrightarrow0,\qquad q_Bs_B=\mathrm{id},
 \tag{7.U3}
 \end{equation*}
-is exact. To verify its kernel directly, take \(z\in\ker q_B\) and approximate it by integrated smooth coefficient kernels \(z_j\), using Proposition 1.1 for \(A^+\). Then \(z_j-s_Bq_B(z_j)\) has an \(A\)-valued kernel and
+is exact.
 \end{lemma}
 \begin{proof}
+Indeed, every nondegenerate covariant representation \((\pi,U)\) of \(A\) extends by \(\pi^+(a+\lambda1)=\pi(a)+\lambda I\), so the ambient full crossed-product norm is at least the coefficient-\(A\) norm. Conversely, a covariant representation of \(A^+\), restricted to the invariant subspace \(\overline{\pi(A)H}\), is a nondegenerate covariant representation of \(A\). An \(A\)-valued kernel acts as zero on its orthogonal complement. This proves the reverse norm inequality. Multiplication of kernels makes the image a closed two-sided ideal.
+
+To verify its kernel directly, take \(z\in\ker q_B\) and approximate it by integrated smooth coefficient kernels \(z_j\), using Proposition 1.1 for \(A^+\). Then \(z_j-s_Bq_B(z_j)\) has an \(A\)-valued kernel and
 \[
  \|z-(z_j-s_Bq_B(z_j))\|\le2\|z-z_j\|\longrightarrow0.
 \]
 Hence \(z\in B_A\). The full and regular Euclidean crossed-product norms agree by the regular-representation argument in Theorem 5.2, so this is also the ideal sequence for that realization.
 \end{proof}
-\begin{unitnotes}\unitsource{NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}pseudodifferential-\allowbreak{}calculus-\allowbreak{}for-\allowbreak{}actions-\allowbreak{}of-\allowbreak{}rn.\allowbreak{}md:\allowbreak{}682-\allowbreak{}691}
+\begin{unitnotes}\unitsource{NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}pseudodifferential-\allowbreak{}calculus-\allowbreak{}for-\allowbreak{}actions-\allowbreak{}of-\allowbreak{}rn.\allowbreak{}md:\allowbreak{}682-\allowbreak{}682; NCG-\allowbreak{}CYCLIC/\allowbreak{}public/\allowbreak{}src/\allowbreak{}pseudodifferential-\allowbreak{}calculus-\allowbreak{}for-\allowbreak{}actions-\allowbreak{}of-\allowbreak{}rn.\allowbreak{}md:\allowbreak{}684-\allowbreak{}691}
 \unituses{\ref{oa:pseudodifferential-calculus-for-actions-of-rn-twisted-schwartz-kernels-form-a-dense-fr-chet-star-algebra-in}, \ref{oa:pseudodifferential-calculus-for-actions-of-rn-dilated-compact-windows-show-that-regular-representations-detect}}\end{unitnotes}
 \begin{standing}M is compact smooth and Ψ a diffeomorphism for the integer crossed-form calculus. The algebraic sums have finitely many Fourier powers and coefficients in smooth forms.\end{standing}
 \begin{lemma}[{Failure of inverse closure persists for every nonzero Fourier power in a finite diffeomorphism crossed product}\unittag{0BQ4}]\label{oa:pseudodifferential-calculus-for-actions-of-rn-failure-of-inverse-closure-persists-for-every-nonzero-fourier}
