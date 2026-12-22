@@ -1,5 +1,9 @@
 # Operator Algebras: a free reference
 
+**Draft.** This is working material, not a finished book. In 4,431 of its 19,555 theorems, propositions, lemmas and corollaries the statement and
+its argument still run together, or the proof is missing. Remarks left over from the lessons stand in some of the texts. It is being
+rewritten into books in which every result has a clear statement and its proof.
+
 **Read it here: [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/)**
 
 The standard mathematics of operator algebras in one place, with proofs and references: Banach and Hilbert spaces and spectral theory, C\*-algebras and their representations, von Neumann algebras, weights and modular theory, crossed products and dynamics, approximation and the classification of factors, groupoids and orbit equivalence, subfactors and index, K-theory and KK-theory, noncommutative geometry. 25,608 entries (theorems,
