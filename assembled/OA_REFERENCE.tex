@@ -1,5 +1,3 @@
-% OA reference: assembled by build_reference.py from the reviewed units of the run's newest checkpoint. The
-% text of every unit is the CC0 lesson text of the open mathematics courses; the chapter introductions are the run's.
 \documentclass[11pt,oneside]{book}
 \usepackage[T5,T2A,T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -34,27 +32,29 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newenvironment{chapterintro}{\par\itshape}{\par\medskip}
-\newenvironment{standing}{\par\smallskip\noindent\footnotesize\raggedright\textbf{Standing assumptions.} }{\par}
-\newenvironment{unitnotes}{\par\footnotesize\raggedright\noindent}{\par\medskip}
-\newcommand{\unitsource}[1]{\textbf{Source:} lesson #1.\ }
-\newcommand{\unitcredit}[1]{\textbf{Credit:} #1.\ }
-\newcommand{\unituses}[1]{\textbf{Uses:} #1.\ }
-\newcommand{\unitalso}[1]{\textbf{Also stated in:} #1.\ }
-\newcommand{\unitrework}[2]{\textbf{Reworked and checked} (#1). Outcome: #2.\ }
-\newcommand{\unitseries}[1]{\textbf{In the series:} #1.\ }
-\newcommand{\unitliterature}[1]{\textbf{Literature:} #1\ }
-\newcommand{\unitread}[1]{\textbf{Sources read:} #1.\ }
-\newcommand{\unitotherrun}[2]{\textbf{Also accepted in another run:} run #1 (checkpoint #2), in other words; the version shown is the governing run's, the other is kept in the repository (rework/RUN9\_ALTERNATIVES.jsonl).\ }
-\newcommand{\unitnotyet}{\textbf{Not yet reworked:} the lessons' text of 2 December 2026.\ }
-\newcommand{\unitnotcorrect}[1]{{\normalfont\textbf{Not correct as printed} #1}\par}
-\newcommand{\unitpass}[1]{\textbf{In the series}, as the integration pass (4 to 7 December 2026) decided, not yet reviewed in the rework: #1\ }
 \newcommand{\unittag}[1]{; \href{https://kokunoyumeto.github.io/operator-algebras-reference/t/#1/}{Tag~OA~#1}}
-\title{Operator algebras\\[1ex]\large A reference assembled from the open mathematics courses}
-\author{The lessons' own text, cut and organized;\\ 2,187 units reworked against their sources and checked (CC0 1.0)}
-\date{Working state of 2 December 2026, with the units reworked and checked by 13 December 2026;\\ the 7 units whose printed text a check found false say so at their head (17 December 2026)}
+\newcommand{\unitrefs}[1]{\par\smallskip{\small\raggedright\noindent\textit{References:} #1\par}\smallskip}
+% ---- reader format (repair_line, 21 Dec 2026): settings, links between units, names of sections ----
+\newcounter{setting}[chapter]
+\renewcommand{\thesetting}{\arabic{setting}}
+\makeatletter\@ifundefined{theHsetting}{\newcommand{\theHsetting}{\thechapter.S\arabic{setting}}}{\renewcommand{\theHsetting}{\thechapter.S\arabic{setting}}}\makeatother
+\newlist{settinglist}{itemize}{1}
+\setlist[settinglist]{label=\textbullet,leftmargin=1.4em,labelsep=0.5em,itemsep=1pt,parsep=0pt,topsep=2pt}
+\newenvironment{setting}[1]{\par\medskip\begingroup\small\raggedright\noindent\refstepcounter{setting}\label{#1}\textbf{Setting \thesetting.}\begin{settinglist}}{\end{settinglist}\endgroup\par\smallskip}
+\newcommand{\settingref}[1]{\hyperref[#1]{Setting~\ref*{#1}}}
+\newcommand{\insetting}[1]{\textup{\footnotesize[\settingref{#1}]}\enspace\ignorespaces}
+\newcommand{\unitlink}[2]{\hyperref[#1]{#2}}
+\newcommand{\unitnumber}[2]{\hyperref[#1]{#2~\ref*{#1}}}
+\newcommand{\sectionnumber}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\chapternumber}[1]{\hyperref[#1]{Chapter~\ref*{#1}}}
+% labels keep number and place only, not the title: tens of thousands of titles would fill TeX's memory
+\makeatletter\AtBeginDocument{\renewcommand{\NR@gettitle}[1]{}\gdef\@currentlabelname{}}\makeatother
+\newcommand{\unitnotcorrect}[1]{{\normalfont\textbf{Not correct as stated} #1}\par}
+\hypersetup{pdftitle={Operator Algebras},pdfauthor={AI-written: GPT-6 Astra, Claude},pdfsubject={A free reference with proofs, CC0 1.0}}
 \begin{document}
 \frontmatter
-\maketitle
+\begin{titlepage}\centering\vspace*{0.22\textheight}{\Huge\bfseries Operator Algebras\par}\vspace{2.2em}{\Large A free reference with proofs\par}\vfill{\large Edition of 22 December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
+\input{about}
 \tableofcontents
 \mainmatter
 \part{Analytic preliminaries}

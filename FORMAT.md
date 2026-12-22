@@ -1,56 +1,51 @@
-# The format of the reference
+# The format of our references
 
-The references on operator algebras (`OA`) and on linear PDE and microlocal analysis (`MA`) share one format, close to
-the Stacks project's.
+For the references on operator algebras (OA) and on linear PDE and microlocal analysis (MA), and for every later one (algebraic geometry,
+the Langlands programme, the other courses). In force since 22 December 2026; it replaces the chapter standard of 19 December 2026.
 
-## The text
+## One entry
 
-The reference holds its text. `chapters/<code>.tex` holds one chapter of the skeleton in the Stacks project's LaTeX
-conventions: sections, and in them the units in order, each with its `\label`, its statement and its proof, cut from
-the lessons and copied as they stand, with the assumptions the unit takes from its lesson's context recorded beside it.
-References to other results point to their units, results outside the reference keep their citations, and each unit
-carries its credit. The lesson a unit came from is recorded in its record, as provenance.
+1. **Head:** the kind (theorem, lemma, definition, example, exercise, …), a number, a title in plain words, the tag. The title says what the
+   result is, as a mathematician would say it, with formulas set as mathematics.
+2. **Setting:** the assumptions the entry shares with others, as a numbered Setting of its chapter, printed once, one assumption a line. The
+   entry names it: [Setting 12]. A Setting that adds to the one before it says "Everything in Setting 11" and lists what is added.
+3. **Statement and proof**, complete, in LaTeX.
+4. **References:** where the literature states or proves it, with the place. Our own lessons and other AI-written texts are never a reference.
+5. **Links:** "Theorem 12.7" always leads to the result and prints its present kind and number. An equation of another entry is linked by its
+   own label.
 
-## Units and tags
+On the web an entry also shows what it uses, what uses it, and one closed line with the origin of its text and its checks. Nothing else about
+how the text was produced stands beside the mathematics.
 
-- A **unit** is one result with its proof (or a definition, example, construction or remark), as the Stacks project
-  makes units. Each has a **label**, a slug of our own (`tomita-takesaki-theorem`), never a book's numbering.
-- A **tag** is four characters from `0-9A-Z`, opaque, permanent and never reused, written `OA:0042` in data and
-  `Tag OA 0042` on pages. Tags are minted last, after merging, so that a duplicate never takes a tag. A removed unit
-  keeps its tag, marked obsolete. The tag file `tags` has one line `TAG,label` per unit, as the Stacks project's
-  `tags/tags`.
-- Our namespaces never collide with others: the Stacks project's tags are cited as `stacks:01H8`, Kerodon's as
-  `kerodon:XXXX`.
+## A chapter, a volume, a reference
 
-## The statement records of the sweep (`records/statements.jsonl`)
+- A chapter opens with two or three sentences on what it contains. Sections have headings in plain words. The bibliography closes the chapter.
+- Chapters are grouped in parts. **One part is one volume**, with its own front page, contents and links, so that it can be read alone. Chapter
+  numbers run through all volumes, so that a number means the same everywhere. A reference to another volume prints the number and leads to
+  the entry's page on the web.
+- The front page of every volume says what the reference is, how to find and cite an entry, how the text was made, how far it was checked, and
+  the licence.
+- **The tag is the identity of an entry.** It never changes and is never given to another entry. Numbers may change between editions.
 
-One JSON object per statement found in a lesson: its pre-mint `key` (`<course>/<file-stem>#<n>`), the lesson and its
-public place (`public_source`, `public_line`, `public_sha256`, and `anchor`, saying whether the line was carried over
-unchanged or found again in a lesson changed since the sweep), the label as written, its `kind`, title, an excerpt, the
-hash of the statement, whether a proof follows, the chapter it was placed in by script, and the identifiers other lessons
-cite it by. Links between lessons point at the same files in the public snapshot.
+## On GitHub and on Hexagon
 
-## Edges (`records/edges.jsonl`, `records/edges_resolved.jsonl`)
+- GitHub: the site, the whole book as one PDF, one PDF for each volume, the LaTeX source, the data.
+- Hexagon: **one post for each volume**, and one short guide for each subject with an index of its volumes. That is about twenty posts for OA and
+  MA together, in place of 148 chapters or two files too large to build. A part of more than about 2,600 pages is split where its chapters
+  divide it naturally (OA part I: functional analysis; spectral theory; measure and integration; groups and harmonic analysis. OA part X:
+  foliations apart). Title: subject, part, "a free reference with proofs". The abstract says that the text is AI-written, that it collects
+  known mathematics, and how far it was checked. Before a first post the moderators' rules are read again.
 
-`{from, rel, to, evidence, status, by}`: from the using statement to the used one; `rel` is `uses`, `uses-unit`,
-`same-as-candidate` or `generalizes`; `to` is a statement key, a lesson, a Stacks or Kerodon tag, a literature citation
-(`ext:`), or an unresolved reference with its reason (`records/unresolved_after.jsonl`); `evidence` says how the edge was
-found (an explicit id, a link with a label, a label in the same file, a citation, ... and `model` for a use found by
-reading).
+## Language
 
-## Units (the judgment pass)
+- Plain words. No words about the process (reviewed, reworked, pinned, retained, source-bound, provider, component, scope), no words that only
+  insist (actual, genuine, exact, full, original) where they carry no mathematical meaning.
+- Mathematics is set as mathematics everywhere, titles and assumptions included. No typed substitutes (x*, <=, C-star, L2, int, sum), no Unicode
+  symbols in place of LaTeX.
 
-Each unit record adds to its statement: `label`; `chapter`, `section` and `order`; `statement_at` and `proof_at` (the
-exact cut, as public path and line range); `duplicate_of` and `also_at` (one home per result); `uses` (read in the
-proof, implicit uses included); `standing` (the assumptions the unit takes from its lesson, written out); `proof`
-(complete, conditional, later-in-text, provider-elsewhere, statement-only, not-applicable); `credit` (author, work,
-year, statement) with `credit_basis` (`lesson` or `literature`); `status` and `by` (the model with its effort and run).
-Every check of a proof is a check event: statement, date, who (model, effort, run), type (targeted proof check,
-independent re-proof, computation or formal certificate, used and rechecked, carried without fault found, refuted with
-the refined statement), outcome.
+## Adding a subject
 
-## What the reference is measured by
-
-Coverage of the field's standard material; complete and checked proofs; navigation, every statement with its tag and
-its dependencies; and the original authors credited at each result. How far it goes beyond the literature is not the
-measure: new results come after the standard material is complete.
+A new subject needs one file of entries with the fields label, kind, chapter, section, setting (a list of sentences), title, statement, proof,
+references, and the outline of parts and chapters. The stations in this folder do the rest: repair of formulas and wording, links, Settings,
+chapters, volumes, web pages. What a script cannot decide goes to small batches for an agent, and every answer passes an automatic check that
+the mathematics is sign for sign the same. A reading of the mathematics itself is a separate, later step.
