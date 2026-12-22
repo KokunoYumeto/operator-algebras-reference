@@ -5,157 +5,33 @@
 A trace on an algebra gives numerical invariants of its K-theory. The chapter treats pairings with \(K_0\), winding numbers and determinants of unitary loops, the range of the trace on crossed products by the integers, and invariance under Morita equivalence.
 \end{chapterintro}
 
-\section{Trace winding of unitary loops}\label{oa:OA.9.02:s1}
+\begin{mainresults}
+\item \unitlink{oa:kt-opk-03-trace-pairing}{Unnormalized traces on \(K_{0}\)} \mainref{oa:kt-opk-03-trace-pairing}
+\item \unitlink{oa:traces-kzero-bounded-relative}{Pairing of bounded positive traces with relative \(K_{0}\)} \mainref{oa:traces-kzero-bounded-relative}
+\item \unitlink{oa:traces-kzero-af-states}{Tracial states of AF algebras and states of the ordered \(K_{0}\)} \mainref{oa:traces-kzero-af-states}
+\item \unitlink{oa:traces-kzero-finite-order}{\(K_{0}\) of a stably finite algebra as an ordered group} \mainref{oa:traces-kzero-finite-order}
+\item \unitlink{oa:morita-invariance-of-k-theory-and-correspondence-maps-morita-trace-normalization}{Transport of traces under Morita equivalence} \mainref{oa:morita-invariance-of-k-theory-and-correspondence-maps-morita-trace-normalization}
+\item \unitlink{oa:traces-kzero-fedosov}{Calderón–Fedosov index formula} \mainref{oa:traces-kzero-fedosov}
+\item \unitlink{oa:normalized-trace-winding-identifies-the-norm-topological-unitary-fundamental-group-of-a-type-ii-factor-with}{Trace winding and the unitary fundamental group of a type \(\mathrm{II}_{1}\) factor} \mainref{oa:normalized-trace-winding-identifies-the-norm-topological-unitary-fundamental-group-of-a-type-ii-factor-with}
+\item \unitlink{oa:kt-opk-14-periods-of-stable-based-invertible-loops-are-exactly-the-trace-image-of-k}{Periods of invertible loops and the trace image of \(K_{0}\)} \mainref{oa:kt-opk-14-periods-of-stable-based-invertible-loops-are-exactly-the-trace-image-of-k}
+\item \unitlink{oa:kt-opk-14-the-path-determinant-is-a-homomorphism-modulo-actual-k-periods-and-is-real-on-the}{The path determinant modulo \(K_{0}\) periods} \mainref{oa:kt-opk-14-the-path-determinant-is-a-homomorphism-modulo-actual-k-periods-and-is-real-on-the}
+\item \unitlink{oa:kt-opk-14-the-universal-stable-trace-determinant-maps-onto-the-universal-trace-space-modulo}{The universal stable trace determinant} \mainref{oa:kt-opk-14-the-universal-stable-trace-determinant-maps-onto-the-universal-trace-space-modulo}
+\item \unitlink{oa:kt-opk-14-the-positive-fuglede-kadison-determinant-is-multiplicative-on-every-stable-inverti}{Multiplicativity of the Fuglede–Kadison determinant} \mainref{oa:kt-opk-14-the-positive-fuglede-kadison-determinant-is-multiplicative-on-every-stable-inverti}
+\item \unitlink{oa:kt-opk-19-pimsner-trace-range}{Range of the trace on a crossed product by the integers} \mainref{oa:kt-opk-19-pimsner-trace-range}
+\item \unitlink{oa:kt-opk-19-green-thom-numerical}{Trace pairing through the Green–Thom isomorphism} \mainref{oa:kt-opk-19-green-thom-numerical}
+\item \unitlink{oa:invertibility-modulo-compacts-characterizes-fredholm-operators-with-locally-constant-index-unchanged-by-co}{Fredholm operators and invertibility modulo compacts} \mainref{oa:invertibility-modulo-compacts-characterizes-fredholm-operators-with-locally-constant-index-unchanged-by-co}
+\item \unitlink{oa:k-theory-of-the-leaf-space-the-noncompact-measured-solvable-symbol-formula-and-full-trace-image-hold-in-every}{Trace image for measured solvable foliations} \mainref{oa:k-theory-of-the-leaf-space-the-noncompact-measured-solvable-symbol-formula-and-full-trace-image-hold-in-every}
+\end{mainresults}
+
+\section{Pairing traces with \(K_0\) and Morita invariance}\label{oa:OA.9.02:g1}
+
+\subsection{Unnormalized traces on unital K₀}\label{oa:OA.9.02:s3}
 \begin{setting}{oa:OA.9.02:e1}
-\item \(M\) is an arbitrary type \(\mathrm{II}_1\) factor with normalized normal trace \(\tau\).
-\item All unitary groups and function spaces use operator-norm topology.
-\item Matrix trace \(\tau_m=\operatorname{Tr}_m\otimes \tau\) is unnormalized.
-\item The based loop for a projection \(e\) is \(\ell_e(t)=1-e+\exp(2\pi it)e\).
-\end{setting}
-\begin{lemma}[{The trace winding integral descends to a stabilized additive invariant of norm-continuous based unitary loops}\unittag{0GCJ}]\label{oa:the-trace-winding-integral-descends-to-a-stabilized-additive-invariant-of-norm-continuous-based-unitary-loops}
-\insetting{oa:OA.9.02:e1}
-For a piecewise continuously differentiable based unitary loop \(u\), define
-
-\begin{equation*}
-W_\tau(u)=\frac{1}{2\pi i}
-\int_0^1\tau(u(t)^*u'(t))\,dt.
-\tag{6.1}
-\end{equation*}
-
-It is real, since differentiating \(u^*u=1\) makes \(u^*u'\) skew-adjoint and a positive functional satisfies \(\tau(x^*)=\overline{\tau(x)}\).
-
-\textbf{Lemma.} Formula (6.1) extends to a well-defined homomorphism on the fundamental group of norm-continuous loops. It is unchanged by stabilization when matrix traces are unnormalized.
-\end{lemma}
-\begin{proof}
-Every continuous unitary loop has a piecewise smooth representative. Subdivide it until successive values are sufficiently close. Join them by
-\(u(t_j)\exp(s\log(u(t_j)^*u(t_{j+1})))\).
-The logarithm is the convergent power-series logarithm near the identity; it is skew-adjoint on nearby unitaries. These joins approximate the original path uniformly. Any two uniformly close unitary paths with the same endpoint values are homotopic relative to those endpoints by
-
-\begin{equation*}
-H(s,t)=u(t)\exp\bigl(s\log(u(t)^*v(t))\bigr).
-\tag{6.2}
-\end{equation*}
-
-This also shows that different sufficiently fine polygonal replacements have the same homotopy class.
-
-For piecewise continuously differentiable \(u,v\) close enough for \unitlink{oa:every-continuous-based-unitary-loop-has-a-piecewise-smooth-representative-and-close-representatives-are}{(6.2)}, that homotopy is smooth in \(s\) and piecewise continuously differentiable in \(t\), with continuous mixed derivatives on each piece. Differentiation and the trace identity give
-
-\[
-\partial_s\tau(H^{-1}\partial_tH)
-=\partial_t\tau(H^{-1}\partial_sH).
-\]
-
-Indeed the difference of the two sides is the trace of the commutator of \(H^{-1}\partial_tH\) and \(H^{-1}\partial_sH\). Integrate on the finitely many pieces in \(t\). Interior boundary terms cancel by continuity, and the endpoint terms vanish because \(H(s,0)=H(s,1)=1\). Hence \(W_\tau(u)=W_\tau(v)\).
-
-Now take an arbitrary continuous based homotopy between two piecewise differentiable loops. Uniform continuity gives finitely many nearby time slices. Replace the intermediate slices by sufficiently close piecewise smooth loops, leaving the first and last unchanged. Consecutive replacements are close enough for \unitlink{oa:every-continuous-based-unitary-loop-has-a-piecewise-smooth-representative-and-close-representatives-are}{(6.2)}, so the preceding calculation proves equality of the integrals. It proves independence of the representative for any continuous loop as well.
-
-For products, the identity
-\((uv)^{-1}(uv)'=v^{-1}u^{-1}u'v+v^{-1}v'\)
-and cyclicity of the trace give additivity. Section 5 identifies this with the fundamental-group operation. Adding an identity block contributes zero to the integral, proving the stabilization assertion.
-\end{proof}
-
-\begin{theorem}[{Normalized trace winding identifies the norm-topological unitary fundamental group of a type \(\mathrm{II}_1\) factor with \(\mathbb R\)}\unittag{0GCK}]\label{oa:normalized-trace-winding-identifies-the-norm-topological-unitary-fundamental-group-of-a-type-ii-factor-with}
-\insetting{oa:OA.9.02:e1}
-For every type \(\mathrm{II}_1\) factor, the map
-
-\[
-W_\tau:\pi_1(U(M),1)\longrightarrow\mathbb R
-\]
-
-is an isomorphism. In particular a norm-continuous based loop is null-homotopic if and only if its trace winding is zero.
-\end{theorem}
-\begin{proof}
-For a projection \(e\in M_m(M)\), direct differentiation gives
-
-\[
-W_{\tau_m}(\ell_e)=\tau_m(e).
-\]
-
-Thus the stable winding homomorphism, composed with the Bott map, is precisely the trace isomorphism \(K_0(M)\to\mathbb R\) proved in Section 5. Both Bott periodicity and the unstabilized-to-stable map \unitlink{oa:a-type-ii-factor-has-the-same-unitary-fundamental-group-as-all-its-matrix-stabilizations}{(4.1)} are isomorphisms, so the same is true of \(W_\tau\).
-\end{proof}
-
-\begin{unit}[{The scalar circle injects on fundamental groups and projection loops are homotopic exactly for equivalent projections}\unittag{0GCL}]\label{oa:the-scalar-circle-injects-on-fundamental-groups-and-projection-loops-are-homotopic-exactly-for-equivalent}
-\insetting{oa:OA.9.02:e1}
-A projection of trace \(r\in[0,1]\) gives a loop of winding \(r\). Every real number is obtained by concatenating finitely many such loops and their reverses. The scalar loop \(e^{2\pi it}1\) has winding \(1\); the scalar circle therefore injects on fundamental groups as \(\mathbb Z\subset\mathbb R\).
-
-For projections \(p,q\in M\), the pointwise loop \(\ell_p\ell_q^{-1}\) is null-homotopic exactly when \(\tau(p)=\tau(q)\). The projections need not commute: additivity of the winding integral only uses cyclicity of the trace. By comparison, the condition is also exactly \(p\sim q\).
-\end{unit}
-
-\begin{lemma}[{Every continuous based unitary loop has a piecewise smooth representative and close representatives are relatively homotopic}\unittag{0GCM}]\label{oa:every-continuous-based-unitary-loop-has-a-piecewise-smooth-representative-and-close-representatives-are}
-\insetting{oa:OA.9.02:e1}
-
-\end{lemma}
-\begin{proof}
-Every continuous unitary loop has a piecewise smooth representative. Subdivide it until successive values are sufficiently close. Join them by
-\(u(t_j)\exp(s\log(u(t_j)^*u(t_{j+1})))\).
-The logarithm is the convergent power-series logarithm near the identity; it is skew-adjoint on nearby unitaries. These joins approximate the original path uniformly. Any two uniformly close unitary paths with the same endpoint values are homotopic relative to those endpoints by
-
-\begin{equation*}
-H(s,t)=u(t)\exp\bigl(s\log(u(t)^*v(t))\bigr).
-\tag{6.2}
-\end{equation*}
-
-This also shows that different sufficiently fine polygonal replacements have the same homotopy class.
-\end{proof}
-
-\begin{example}[{The three-by-three corner identification divides unnormalized matrix winding by three}\unittag{0GCN}]\label{oa:the-three-by-three-corner-identification-divides-unnormalized-matrix-winding-by-three}
-\insetting{oa:OA.9.02:e1}
-In the three-by-three corner decomposition of Section 4, with \(\tau_N=3\tau|_N\), cyclicity gives
-
-\[
-\tau(\Phi(a))=
-\frac13(\operatorname{Tr}_3\otimes\tau_N)(a).
-\]
-
-Indeed off-diagonal entries have trace zero because \(v_j^*v_i=0\) for \(i\ne j\), and the trace of a diagonal entry is \(\tau(a_{ii})\). Consequently winding in \(M\) is one third of the unnormalized matrix winding over \(N\). Using a normalized matrix trace during stabilization would lose this factor.
-\end{example}
-
-
-\section{Traces under Morita transport}\label{oa:OA.9.02:s2}
-\begin{setting}{oa:OA.9.02:e2}
-\item Algebras may be nonunital.
-\item \(K_{0}\) uses relative projection differences in forced unitizations, \(K_{1}\) normalized stable unitaries, and \(s_D(d)=d\otimes e_{11}\) is the canonical stability map.
-\item A compact \(A\)--\(B\) correspondence is a right Hilbert \(B\)-module \(E\) with left homomorphism \(\varphi:A\to K(E)\), possibly degenerate.
-\item Unless an embedding is supplied, countable generation of \(E_B\) gives an isometric standard-module embedding.
-\end{setting}
-\begin{proposition}[{A trace induced by a finite Parseval frame is frame independent and transports the \(K_{0}\) pairing by the right-module trace dimension when proportional to the left trace}\unittag{0GCO}]\label{oa:morita-invariance-of-k-theory-and-correspondence-maps-morita-trace-normalization}
-\insetting{oa:OA.9.02:e2}
-Let \(A,B\) be unital and \(X\) an imprimitivity module. Let \(\tau_B\) be a tracial state. For a finite Parseval frame \((\eta_j)\) of \(X_B\), define
-\begin{equation*}
-\tau_X(a)=\sum_j\tau_B(\langle\eta_j,a\eta_j\rangle_B).
-\tag{7.5}
-\end{equation*}
-This trace is independent of the frame. If \(\tau_X=c\tau_A\), then
-\begin{equation*}
-\begin{gathered}
-\tau_{B*}(T_X z)=c\tau_{A*}(z),\\
-z\in K_0(A).
-\end{gathered}
-\tag{7.6}
-\end{equation*}
-\end{proposition}
-\begin{proof}
-For a rank-one operator, the frame identity and the tracial property give
-\begin{equation*}
-\begin{aligned}
-&\sum_j\tau_B(\langle\eta_j,x\rangle\langle y,\eta_j\rangle)\\
-&\quad=\tau_B(\langle y,x\rangle).
-\end{aligned}
-\tag{7.7}
-\end{equation*}
-Thus (7.5) on compact operators is frame independent. The rank-one product identity and cyclicity of \(\tau_B\) show \(\tau_X(kl)=\tau_X(lk)\) for finite ranks; continuity extends this to compacts. It is positive by (7.5). The left algebra is that compact algebra, so this is a trace on \(A\). For a projection \(p\in M_n(A)\), the trace dimension of \(pX^n\) is the matrix trace of \(\tau_X\) on \(p\), by using the frame in each coordinate and projecting it. If \(\tau_X=c\tau_A\), this is \(c\tau_A^{(n)}(p)\). Apply \unitnumber{oa:morita-invariance-of-k-theory-and-correspondence-maps-morita-action-on-projectives}{Theorem} and take differences to prove (7.6).
-\end{proof}
-
-\unitrefs{\cite[{II.7.6.9–13 and V.1}]{OA.9.02:Bla06a}}
-
-
-\section{Unnormalized traces on unital K₀}\label{oa:OA.9.02:s3}
-\begin{setting}{oa:OA.9.02:e3}
 \item \(A\) and \(B\) are unital complex Banach algebras; homomorphisms between them may be nonunital.
 \item Matrices stabilize by zero padding, and \(C^*\)-algebras may use projections and partial isometries.
 \end{setting}
 \begin{proposition}[{Unnormalized matrix traces extend every tracial linear functional to \(K_{0}\), with nonnegative projection values for positive traces}\unittag{0GCP}]\label{oa:kt-opk-03-trace-pairing}
-\insetting{oa:OA.9.02:e3}
+\insetting{oa:OA.9.02:e1}
 A tracial linear functional induces a homomorphism
 \[
 \tau_*:K_0(A)\longrightarrow\mathbb C,
@@ -163,6 +39,7 @@ A tracial linear functional induces a homomorphism
 \]
 No continuity assumption on \(\tau\) is needed for this algebraic statement. If \(A\) is a \(C^*\)-algebra and \(\tau\) is positive, the values are real and the values on projection classes are nonnegative.
 \end{proposition}
+\unitrefs{\cite[{§6.9, pp. 40–42, traces and states on ordered K₀; §5.5, relative projection classes in the external unitization}]{OA.9.02:Bla98}; \cite[{§1, Lemma 1 and the determinant construction, pp. 242–246, logarithmic path integral, products, local logarithm and projection loops}]{OA.9.02:HS84}}
 \begin{proof}
 For rectangular \(x\in M_{r,s}(A)\) and \(y\in M_{s,r}(A)\),
 \[
@@ -172,13 +49,12 @@ For rectangular \(x\in M_{r,s}(A)\) and \(y\in M_{s,r}(A)\),
 Thus algebraically equivalent idempotents have the same value. Zero padding does not change the sum, and a block sum adds the values. The resulting monoid map \(V(A)\to\mathbb C\) therefore extends uniquely by \unitnumber{oa:kt-opk-03-group-completion}{Theorem}. Positivity makes projection values nonnegative real numbers, so their differences are real.
 \end{proof}
 
-
-\section{Trace pairings and numerical indices}\label{oa:OA.9.02:s4}
-\begin{setting}{oa:OA.9.02:e4}
+\subsection{Trace pairings and numerical indices}\label{oa:OA.9.02:s4}
+\begin{setting}{oa:OA.9.02:e2}
 \item \(A\) is a \(C^*\)-algebra; projection matrices use the ordinary, unnormalized matrix trace and relative \(K_{0}\) is computed in the external unitization.
 \end{setting}
 \begin{theorem}[{Bounded positive traces pair naturally with relative \(K_{0}\) by one finite difference, positively on projections and normalized at a unital state}\unittag{0GC8}]\label{oa:traces-kzero-bounded-relative}
-\insetting{oa:OA.9.02:e4}
+\insetting{oa:OA.9.02:e2}
 There is a homomorphism
 
 \begin{equation*}
@@ -188,6 +64,7 @@ There is a homomorphism
 
 For unital \(A\), it sends \([p]-[q]\) to \(\tau_n(p)-\tau_m(q)\). For every \(A\), it is nonnegative on classes represented by projections over \(A\). If \(A\) is unital and \(\tau(1)=1\), then \(\tau_*[1]=1\).
 \end{theorem}
+\unitrefs{\cite[{§6.9, pp. 40–42, traces and states on ordered K₀; §5.5, relative projection classes in the external unitization}]{OA.9.02:Bla98}}
 \begin{proof}
 If \(v^*v=p\) and \(vv^*=q\), the rectangular version of (1.2) gives equal values for \(p,q\). Thus the value is constant on stable Murray--von Neumann classes. It is also constant on projection homotopies: sufficiently close projections are unitarily equivalent, by \sectionnumber{oa:OA.9.01:s8}, and a compact parameter interval has a finite subdivision into such close pairs. Additivity therefore gives a monoid homomorphism on \(V(A)\), which extends uniquely to its Grothendieck group when \(A\) is unital.
 
@@ -221,7 +98,7 @@ The corner map \(a\mapsto\operatorname{diag}(a,0)\) preserves the value. A norma
 \end{proof}
 
 \begin{theorem}[{Stable finiteness gives a proper \(K_{0}\) cone in a unital \(C^*\)-algebra, with {[}1{]} an order unit}\unittag{0GC9}]\label{oa:traces-kzero-finite-order}
-\insetting{oa:OA.9.02:e4}
+\insetting{oa:OA.9.02:e2}
 If \(A\) is unital and stably finite, then
 
 \begin{equation*}
@@ -259,7 +136,7 @@ These bounds prove the order-unit assertion.
 \end{proof}
 
 \begin{theorem}[{Tracial states of a unital sequential AF algebra correspond affinely and bijectively to states of its scaled ordered \(K_{0}\)}\unittag{0GCA}]\label{oa:traces-kzero-af-states}
-\insetting{oa:OA.9.02:e4}
+\insetting{oa:OA.9.02:e2}
 The map from \(T(A)\) to \(S(K_0(A),K_0(A)^+,[1])\),
 
 \begin{equation*}
@@ -367,6 +244,7 @@ Let \(P_+\) project onto the nonnegative Fourier modes in \(L^2(\mathbb T)\). Fo
 \tag{4.11}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{§1.9, pp. 53–57, Toeplitz trace formula for the Hardy projection and smooth circle symbols}]{OA.9.02:Eme24}}
 \begin{proof}
 Orient the circle by increasing \(\theta\) in \(z=e^{i\theta}\), and write \(e_j(z)=z^j\). For an integer \(k\), \([P_+,M_{z^k}]\) has rank \(|k|\) and trace norm \(|k|\). Its nonzero actions cross the boundary between negative and nonnegative modes, with sign positive for \(k>0\) and negative for \(k<0\). The trace of \(M_{z^l}[P_+,M_{z^k}]\) is zero unless \(l=-k\), and is \(k\) in that case: exactly \(|k|\) basis vectors return to themselves, with that sign. The smooth Fourier series \(f=\sum f_kz^k\), \(g=\sum g_lz^l\) have \(\sum|k f_k|<\infty\) and \(\sum|g_l|<\infty\). Thus both the operator series and its trace converge absolutely in trace norm, giving \(\sum_k k f_kg_{-k}\). Termwise differentiation and integration give the right side of (4.11). \(\square\)
 
@@ -385,13 +263,13 @@ k_f(e^{i\theta},e^{i\theta})\\
 For a Laurent monomial this follows from its finite Fourier-mode action; smooth Fourier convergence gives the formula generally. The factor \(w\) and the angular sign are fixed by the check \(f=z\).
 \end{proof}
 
-\begin{setting}{oa:OA.9.02:e5}
+\begin{setting}{oa:OA.9.02:e3}
 \item \(A\) is a \(C^*\)-algebra; projection matrices use the ordinary, unnormalized matrix trace and relative \(K_{0}\) is computed in the external unitization. \(\tau\) is a positive tracial weight.
 \item Its square-finite domain is \(N_\tau\) and its finite linear domain is \(\mathcal M_\tau\).
 \item Density and lower semicontinuity are imposed where stated.
 \end{setting}
 \begin{theorem}[{A dense matrix-holomorphically closed finite-trace subalgebra gives a positive \(K_{0}\) pairing with the original finite projection values}\unittag{0GCD}]\label{oa:traces-kzero-domain-criterion}
-\insetting{oa:OA.9.02:e5}
+\insetting{oa:OA.9.02:e3}
 Suppose a norm-dense \(*\)-subalgebra \(B\subset A\) lies in \(\mathcal M_\tau\). Assume that every \(M_n(B^+)\) is stable under holomorphic functional calculus inside \(M_n(A^+)\). Then there is a finite real-valued homomorphism \(\tau_*:K_0(A)\to\mathbb R\), given on finite-domain relative projections by
 
 \begin{equation*}
@@ -404,6 +282,7 @@ e\in M_n(B^+),\quad P=\epsilon_n(e).
 
 It is positive on \(K_0(A)^+\) and agrees with the weight on finite-trace projections over \(A\).
 \end{theorem}
+\unitrefs{\cite[{§4, Theorem 4.2, Lemma 4.11, formula (4.1) and Proposition 4.12, author v4 pp. 7–12, arbitrary densely defined traces, projection finiteness and regularization}]{OA.9.02:Tho22a}; \cite[{Matrix-local theorem, pp. 581–589, matrix algebras over dense holomorphically closed Fréchet subalgebras}]{OA.9.02:Sch92}}
 \begin{proof}
 First find enough representatives. Approximate the selfadjoint matrix \(e-P\) of an ambient relative projection by a selfadjoint matrix over \(B\). Keep the scalar part exactly \(P\). A sufficiently close approximation has spectrum in two disjoint neighborhoods of zero and one. The Riesz projection around the neighborhood of one belongs to \(M_n(B^+)\) by the assumed calculus, has scalar part \(P\), and is arbitrarily close to \(e\). Close-projection equivalence from \sectionnumber{oa:OA.9.01:s8} gives the same ambient \(K\)-class. Thus every class has a representative as in (5.3).
 
@@ -435,7 +314,7 @@ For a projection over \(A\), do the approximation with scalar part zero. Its equ
 \end{proof}
 
 \begin{corollary}[{Every densely defined lower semicontinuous positive trace pairs with \(K_{0}\), giving finite weight to every matrix projection}\unittag{0GCE}]\label{oa:traces-kzero-dense-weight-pairing}
-\insetting{oa:OA.9.02:e5}
+\insetting{oa:OA.9.02:e3}
 A densely defined lower semicontinuous positive trace weight on \(A\) gives a finite real-valued positive homomorphism
 
 \begin{equation*}
@@ -445,6 +324,7 @@ A densely defined lower semicontinuous positive trace weight on \(A\) gives a fi
 
 Every matrix projection over \(A\) has finite weight, and this homomorphism takes its class to that weight. For a finite-domain relative representative it takes \([e]-[P]\) to \(\tau_n(e-P)\), using one finite difference.
 \end{corollary}
+\unitrefs{\cite[{§4, Theorem 4.2, Lemma 4.11, formula (4.1) and Proposition 4.12, author v4 pp. 7–12, arbitrary densely defined traces, projection finiteness and regularization}]{OA.9.02:Tho22a}}
 \begin{proof}
 Put \(B=\mathcal M_\tau\). \unitnumber{oa:traces-kzero-trace-ideals}{Lemma} makes it a dense two-sided \(*\)-ideal, and \unitnumber{oa:traces-kzero-coefficient-completion}{Lemma} gives the complete norm \(\|b\|+\tau(|b|)\) with bounded multiplication by ambient elements. The coefficient-completion proof uses no action; equivalently apply it with the trivial action, whose graph-continuity condition is automatic. Thus this conclusion holds for every trace in the corollary.
 
@@ -465,14 +345,14 @@ To check the asserted finiteness for every projection \(p\in M_n(A)\), choose \(
 \end{proof}
 
 \begin{example}[{The positive cone of \(K_{0}(C_{0}(\mathbb R^{2}))\) is zero although the group is \(\mathbb Z\)}\unittag{0GCF}]\label{oa:traces-kzero-plane-cone}
-\insetting{oa:OA.9.02:e4}
+\insetting{oa:OA.9.02:e2}
 The unital qualification matters. For \(A=C_0(\mathbb R^2)\), the group is \(\mathbb Z\) by \sectionnumber{oa:OA.9.01:s17}, but there is no nonzero matrix projection over \(A\): its continuous rank is constant on the connected plane, while vanishing at infinity makes that rank zero outside a compact set. Thus \(K_0(A)^+=0\), which does not generate the group. This is the distinction in {[}Blackadar 1998, §6.3.1{]}.
 \end{example}
 \unitrefs{\cite[{Lecture 14, Proposition 14.11}]{OA.9.02:Roe17}}
 
 
 \begin{example}[{The UHF algebra of type \(n^\infty\) has one trace with projection range \(\mathbb Z[1/n]\cap [0,1]\), stable positive range \(\mathbb Z[1/n]_{+}\) and group range \(\mathbb Z[1/n]\)}\unittag{0GCG}]\label{oa:traces-kzero-uhf-trace-range}
-\insetting{oa:OA.9.02:e4}
+\insetting{oa:OA.9.02:e2}
 For \(A_n=\varinjlim(M_{n^k},x\mapsto x\otimes1_n)\), \(n\geq2\), normalized traces are compatible and are the only possible stage restrictions of a tracial state. The trace is therefore unique. \unitnumber{oa:kzero-limit-uhf-ranks}{Proposition} identifies its ordered \(K\)-group with \((\mathbb Z[1/n],\mathbb Z[1/n]_+,1)\), and its pairing is the inclusion into \(\mathbb R\). The trace values of projections \emph{in \(A_n\)} are exactly
 
 \begin{equation*}
@@ -480,6 +360,7 @@ For \(A_n=\varinjlim(M_{n^k},x\mapsto x\otimes1_n)\), \(n\geq2\), normalized tra
 \tag{3.4}
 \end{equation*}
 \end{example}
+\unitrefs{\cite[{§7.3–7.4, ordered direct limits of finite-dimensional algebras and examples; §6.9 on tracial states of ordered K₀}]{OA.9.02:Bla98}}
 \begin{proof}
 For necessity, positivity applied to \(p\) and \(1-p\) gives both bounds. For sufficiency, \(r/n^k\) in this interval is realized by a rank-\(r\) projection in \(M_{n^k}\). Matrix projections over \(A_n\) instead realize every nonnegative element of \(\mathbb Z[1/n]\).
 
@@ -489,7 +370,7 @@ For necessity, positivity applied to \(p\) and \(1-p\) gives both bounds. For su
 \end{proof}
 
 \begin{example}[{Probability-measure traces on continuous functions pair with virtual bundles by integrated rank and can give identical states on connected spaces}\unittag{0GCH}]\label{oa:traces-kzero-integrated-rank}
-\insetting{oa:OA.9.02:e4}
+\insetting{oa:OA.9.02:e2}
 Finally, for compact \(X\) and a probability measure \(\mu\), let \(\tau(f)=\int_Xf\,d\mu\). Under the bundle--projection correspondence,
 
 \begin{equation*}
@@ -500,19 +381,169 @@ Finally, for compact \(X\) and a probability measure \(\mu\), let \(\tau(f)=\int
 \tag{3.5}
 \end{equation*}
 \end{example}
+\unitrefs{\cite[{§6.9, pp. 40–42, traces and states on ordered K₀; §5.5, relative projection classes in the external unitization}]{OA.9.02:Bla98}; \cite[{§1.1, fiberwise maps, direct sums and pullbacks; §1.2, pp. 14–24, complements, homotopy and classification; §2.1, Grothendieck groups}]{OA.9.02:Hat17a}}
 \begin{proof}
 This follows because the ordinary matrix trace of an orthogonal projection equals its rank at each point. On connected \(X\), the integrand is constant; the pairing is the virtual rank and vanishes on reduced \(K\)-theory. Distinct probability measures on the circle give distinct traces but the same rank state. The AF bijection is therefore a special result, not a general injectivity assertion.
 \end{proof}
 
 \begin{example}[{Ordinary rank gives the compact-ideal \(K_{0}\) pairing but cannot extend to \(K_{0}\) of all bounded operators}\unittag{0GCI}]\label{oa:traces-kzero-rank-descent}
-\insetting{oa:OA.9.02:e4}
+\insetting{oa:OA.9.02:e2}
 For \(A=\mathcal K(H)\), ordinary \(\operatorname{Tr}\) is unbounded, but finite-rank operators give a dense domain satisfying the criterion. A finite collection of their ranges and adjoint ranges lies in a common finite-dimensional subspace. Relative matrix functional calculus acts on that finite block and the unchanged scalar block on its orthogonal complement, so its nonscalar part remains finite rank. The pairing on \(K_0(\mathcal K)=\mathbb Z\) is rank, by the stability theorem for \(K_0\).
 
 In contrast, ordinary trace on \(\mathcal L(\ell^2(\mathbb N))\) cannot give a homomorphism on its full \(K_0\) agreeing with rank-one projections. The unilateral shift gives \(1\sim1-p\), where \(p\) has rank one, so \([p]=0\) in that group while \(\operatorname{Tr}(p)=1\). Its finite-trace ideal has norm closure \(\mathcal K\), not all of \(\mathcal L\). This example shows exactly why a finite defect computation must be accompanied by a valid descent domain. Formula \unitlink{oa:traces-kzero-domain-criterion}{(5.3)} evaluates a finite difference; it never subtracts two infinite weights.
 \end{example}
+\unitrefs{\cite[{§6.9, pp. 40–42, traces and states on ordered K₀; §5.5, relative projection classes in the external unitization}]{OA.9.02:Bla98}; \cite[{§12.2, Propositions 12.2.1–12.2.2 and Corollary 12.2.3, pp. 106–108, stable multipliers, corona and the boundary isomorphisms}]{OA.9.02:Bla98}}
 
+\subsection{Traces under Morita transport}\label{oa:OA.9.02:s2}
+\begin{setting}{oa:OA.9.02:e4}
+\item Algebras may be nonunital.
+\item \(K_{0}\) uses relative projection differences in forced unitizations, \(K_{1}\) normalized stable unitaries, and \(s_D(d)=d\otimes e_{11}\) is the canonical stability map.
+\item A compact \(A\)--\(B\) correspondence is a right Hilbert \(B\)-module \(E\) with left homomorphism \(\varphi:A\to K(E)\), possibly degenerate.
+\item Unless an embedding is supplied, countable generation of \(E_B\) gives an isometric standard-module embedding.
+\end{setting}
+\begin{proposition}[{A trace induced by a finite Parseval frame is frame independent and transports the \(K_{0}\) pairing by the right-module trace dimension when proportional to the left trace}\unittag{0GCO}]\label{oa:morita-invariance-of-k-theory-and-correspondence-maps-morita-trace-normalization}
+\insetting{oa:OA.9.02:e4}
+Let \(A,B\) be unital and \(X\) an imprimitivity module. Let \(\tau_B\) be a tracial state. For a finite Parseval frame \((\eta_j)\) of \(X_B\), define
+\begin{equation*}
+\tau_X(a)=\sum_j\tau_B(\langle\eta_j,a\eta_j\rangle_B).
+\tag{7.5}
+\end{equation*}
+This trace is independent of the frame. If \(\tau_X=c\tau_A\), then
+\begin{equation*}
+\begin{gathered}
+\tau_{B*}(T_X z)=c\tau_{A*}(z),\\
+z\in K_0(A).
+\end{gathered}
+\tag{7.6}
+\end{equation*}
+\end{proposition}
+\begin{proof}
+For a rank-one operator, the frame identity and the tracial property give
+\begin{equation*}
+\begin{aligned}
+&\sum_j\tau_B(\langle\eta_j,x\rangle\langle y,\eta_j\rangle)\\
+&\quad=\tau_B(\langle y,x\rangle).
+\end{aligned}
+\tag{7.7}
+\end{equation*}
+Thus (7.5) on compact operators is frame independent. The rank-one product identity and cyclicity of \(\tau_B\) show \(\tau_X(kl)=\tau_X(lk)\) for finite ranks; continuity extends this to compacts. It is positive by (7.5). The left algebra is that compact algebra, so this is a trace on \(A\). For a projection \(p\in M_n(A)\), the trace dimension of \(pX^n\) is the matrix trace of \(\tau_X\) on \(p\), by using the frame in each coordinate and projecting it. If \(\tau_X=c\tau_A\), this is \(c\tau_A^{(n)}(p)\). Apply \unitnumber{oa:morita-invariance-of-k-theory-and-correspondence-maps-morita-action-on-projectives}{Theorem} and take differences to prove (7.6).
+\end{proof}
 
-\section{Logarithmic trace determinants and odd pairings}\label{oa:OA.9.02:s5}
+\unitrefs{\cite[{II.7.6.9–13 and V.1}]{OA.9.02:Bla06a}}
+
+\section{Winding numbers and determinants}\label{oa:OA.9.02:g2}
+
+\subsection{Trace winding of unitary loops}\label{oa:OA.9.02:s1}
+\begin{setting}{oa:OA.9.02:e5}
+\item \(M\) is an arbitrary type \(\mathrm{II}_1\) factor with normalized normal trace \(\tau\).
+\item All unitary groups and function spaces use operator-norm topology.
+\item Matrix trace \(\tau_m=\operatorname{Tr}_m\otimes \tau\) is unnormalized.
+\item The based loop for a projection \(e\) is \(\ell_e(t)=1-e+\exp(2\pi it)e\).
+\end{setting}
+\begin{lemma}[{The trace winding integral descends to a stabilized additive invariant of norm-continuous based unitary loops}\unittag{0GCJ}]\label{oa:the-trace-winding-integral-descends-to-a-stabilized-additive-invariant-of-norm-continuous-based-unitary-loops}
+\insetting{oa:OA.9.02:e5}
+For a piecewise continuously differentiable based unitary loop \(u\), define
+
+\begin{equation*}
+W_\tau(u)=\frac{1}{2\pi i}
+\int_0^1\tau(u(t)^*u'(t))\,dt.
+\tag{6.1}
+\end{equation*}
+
+It is real, since differentiating \(u^*u=1\) makes \(u^*u'\) skew-adjoint and a positive functional satisfies \(\tau(x^*)=\overline{\tau(x)}\).
+
+\textbf{Lemma.} Formula (6.1) extends to a well-defined homomorphism on the fundamental group of norm-continuous loops. It is unchanged by stabilization when matrix traces are unnormalized.
+\end{lemma}
+\unitrefs{\cite[{§5.5 of author version, p. 17, the norm-unitary fundamental group of a II₁ factor and matrix stabilization}]{OA.9.02:Har13}; \cite[{§1, Lemma 1 and the determinant construction, pp. 242–246, logarithmic path integral, products, local logarithm and projection loops}]{OA.9.02:HS84}}
+\begin{proof}
+Every continuous unitary loop has a piecewise smooth representative. Subdivide it until successive values are sufficiently close. Join them by
+\(u(t_j)\exp(s\log(u(t_j)^*u(t_{j+1})))\).
+The logarithm is the convergent power-series logarithm near the identity; it is skew-adjoint on nearby unitaries. These joins approximate the original path uniformly. Any two uniformly close unitary paths with the same endpoint values are homotopic relative to those endpoints by
+
+\begin{equation*}
+H(s,t)=u(t)\exp\bigl(s\log(u(t)^*v(t))\bigr).
+\tag{6.2}
+\end{equation*}
+
+This also shows that different sufficiently fine polygonal replacements have the same homotopy class.
+
+For piecewise continuously differentiable \(u,v\) close enough for \unitlink{oa:every-continuous-based-unitary-loop-has-a-piecewise-smooth-representative-and-close-representatives-are}{(6.2)}, that homotopy is smooth in \(s\) and piecewise continuously differentiable in \(t\), with continuous mixed derivatives on each piece. Differentiation and the trace identity give
+
+\[
+\partial_s\tau(H^{-1}\partial_tH)
+=\partial_t\tau(H^{-1}\partial_sH).
+\]
+
+Indeed the difference of the two sides is the trace of the commutator of \(H^{-1}\partial_tH\) and \(H^{-1}\partial_sH\). Integrate on the finitely many pieces in \(t\). Interior boundary terms cancel by continuity, and the endpoint terms vanish because \(H(s,0)=H(s,1)=1\). Hence \(W_\tau(u)=W_\tau(v)\).
+
+Now take an arbitrary continuous based homotopy between two piecewise differentiable loops. Uniform continuity gives finitely many nearby time slices. Replace the intermediate slices by sufficiently close piecewise smooth loops, leaving the first and last unchanged. Consecutive replacements are close enough for \unitlink{oa:every-continuous-based-unitary-loop-has-a-piecewise-smooth-representative-and-close-representatives-are}{(6.2)}, so the preceding calculation proves equality of the integrals. It proves independence of the representative for any continuous loop as well.
+
+For products, the identity
+\((uv)^{-1}(uv)'=v^{-1}u^{-1}u'v+v^{-1}v'\)
+and cyclicity of the trace give additivity. Section 5 identifies this with the fundamental-group operation. Adding an identity block contributes zero to the integral, proving the stabilization assertion.
+\end{proof}
+
+\begin{theorem}[{Normalized trace winding identifies the norm-topological unitary fundamental group of a type \(\mathrm{II}_1\) factor with \(\mathbb R\)}\unittag{0GCK}]\label{oa:normalized-trace-winding-identifies-the-norm-topological-unitary-fundamental-group-of-a-type-ii-factor-with}
+\insetting{oa:OA.9.02:e5}
+For every type \(\mathrm{II}_1\) factor, the map
+
+\[
+W_\tau:\pi_1(U(M),1)\longrightarrow\mathbb R
+\]
+
+is an isomorphism. In particular a norm-continuous based loop is null-homotopic if and only if its trace winding is zero.
+\end{theorem}
+\unitrefs{\cite[{§5.5 of author version, p. 17, the norm-unitary fundamental group of a II₁ factor and matrix stabilization}]{OA.9.02:Har13}; \cite[{§§9.1–9.2, Theorem 9.2.1 and discussion 9.2.10, pp. 64–67, projection loops and Bott periodicity}]{OA.9.02:Bla98}}
+\begin{proof}
+For a projection \(e\in M_m(M)\), direct differentiation gives
+
+\[
+W_{\tau_m}(\ell_e)=\tau_m(e).
+\]
+
+Thus the stable winding homomorphism, composed with the Bott map, is precisely the trace isomorphism \(K_0(M)\to\mathbb R\) proved in Section 5. Both Bott periodicity and the unstabilized-to-stable map \unitlink{oa:a-type-ii-factor-has-the-same-unitary-fundamental-group-as-all-its-matrix-stabilizations}{(4.1)} are isomorphisms, so the same is true of \(W_\tau\).
+\end{proof}
+
+\begin{unit}[{The scalar circle injects on fundamental groups and projection loops are homotopic exactly for equivalent projections}\unittag{0GCL}]\label{oa:the-scalar-circle-injects-on-fundamental-groups-and-projection-loops-are-homotopic-exactly-for-equivalent}
+\insetting{oa:OA.9.02:e5}
+A projection of trace \(r\in[0,1]\) gives a loop of winding \(r\). Every real number is obtained by concatenating finitely many such loops and their reverses. The scalar loop \(e^{2\pi it}1\) has winding \(1\); the scalar circle therefore injects on fundamental groups as \(\mathbb Z\subset\mathbb R\).
+
+For projections \(p,q\in M\), the pointwise loop \(\ell_p\ell_q^{-1}\) is null-homotopic exactly when \(\tau(p)=\tau(q)\). The projections need not commute: additivity of the winding integral only uses cyclicity of the trace. By comparison, the condition is also exactly \(p\sim q\).
+\end{unit}
+\unitrefs{\cite[{§5.5 of author version, p. 17, the norm-unitary fundamental group of a II₁ factor and matrix stabilization}]{OA.9.02:Har13}; \cite[{V §§1–2, comparison and continuous dimensions for finite factors}]{OA.9.02:Tak79}}
+
+\begin{lemma}[{Every continuous based unitary loop has a piecewise smooth representative and close representatives are relatively homotopic}\unittag{0GCM}]\label{oa:every-continuous-based-unitary-loop-has-a-piecewise-smooth-representative-and-close-representatives-are}
+\insetting{oa:OA.9.02:e5}
+
+\end{lemma}
+\unitrefs{\cite[{§1, Lemma 1 and the determinant construction, pp. 242–246, logarithmic path integral, products, local logarithm and projection loops}]{OA.9.02:HS84}}
+\begin{proof}
+Every continuous unitary loop has a piecewise smooth representative. Subdivide it until successive values are sufficiently close. Join them by
+\(u(t_j)\exp(s\log(u(t_j)^*u(t_{j+1})))\).
+The logarithm is the convergent power-series logarithm near the identity; it is skew-adjoint on nearby unitaries. These joins approximate the original path uniformly. Any two uniformly close unitary paths with the same endpoint values are homotopic relative to those endpoints by
+
+\begin{equation*}
+H(s,t)=u(t)\exp\bigl(s\log(u(t)^*v(t))\bigr).
+\tag{6.2}
+\end{equation*}
+
+This also shows that different sufficiently fine polygonal replacements have the same homotopy class.
+\end{proof}
+
+\begin{example}[{The three-by-three corner identification divides unnormalized matrix winding by three}\unittag{0GCN}]\label{oa:the-three-by-three-corner-identification-divides-unnormalized-matrix-winding-by-three}
+\insetting{oa:OA.9.02:e5}
+In the three-by-three corner decomposition of Section 4, with \(\tau_N=3\tau|_N\), cyclicity gives
+
+\[
+\tau(\Phi(a))=
+\frac13(\operatorname{Tr}_3\otimes\tau_N)(a).
+\]
+
+Indeed off-diagonal entries have trace zero because \(v_j^*v_i=0\) for \(i\ne j\), and the trace of a diagonal entry is \(\tau(a_{ii})\). Consequently winding in \(M\) is one third of the unnormalized matrix winding over \(N\). Using a normalized matrix trace during stabilization would lose this factor.
+\end{example}
+\unitrefs{\cite[{§5.5 of author version, p. 17, the norm-unitary fundamental group of a II₁ factor and matrix stabilization}]{OA.9.02:Har13}; \cite[{V §§1–2, normalized corner trace and equivalence of equal-trace projections}]{OA.9.02:Tak79}}
+
+\subsection{Logarithmic trace determinants and odd pairings}\label{oa:OA.9.02:s5}
 \begin{setting}{oa:OA.9.02:e6}
 \item \(A\) is a complex \(C^*\)-algebra.
 \item Use stable finite matrices with unnormalized diagonal trace sums, exterior unitization with scalar part one for invertibles and trace zero on its new unit.
@@ -535,6 +566,7 @@ For a sufficiently differentiable two-parameter family \(\xi(s,t)\) of invertibl
 
 where \(Y=\xi_s\xi^{-1}\). In particular the integral is invariant under homotopies which keep both endpoints fixed.
 \end{lemma}
+\unitrefs{\cite[{§1, Lemma 1 and the determinant construction, pp. 242–246, logarithmic path integral, products, local logarithm and projection loops}]{OA.9.02:HS84}}
 \begin{proof}
 Put \(X=\xi_t\xi^{-1}\). Differentiating the inverse gives
 
@@ -1069,6 +1101,7 @@ This distinction is essential. If the selected subalgebra contained only \(p,q\)
 \begin{lemma}[{A circle-valued character of an abelian subgroup extends over the whole abelian group}\unittag{0GB6}]\label{oa:kt-opk-14-a-circle-valued-character-of-an-abelian-subgroup-extends-over-the-whole-abelian-gr}
 A homomorphism from a subgroup of an abelian group to \(\mathbb T\) extends to the whole group.
 \end{lemma}
+\unitrefs{\cite[{§II.3–II.10, pp. 40–45, determinants associated to traces, integral periods and all-component extension}]{OA.9.02:Exe87}}
 \begin{proof}
 Order extensions on intermediate subgroups by inclusion. Unions along chains give an upper bound, so Zorn supplies a maximal extension \(\chi:L\to\mathbb T\). If \(x\) lies outside \(L\), the integers \(k\) with \(kx\in L\) form a subgroup of \(\mathbb Z\). If it is zero, choose any \(z\in\mathbb T\) and set \(\chi'(a+kx)=\chi(a)z^k\). If it is \(m\mathbb Z\), \(m>0\), choose an \(m\)-th root \(z\) of \(\chi(mx)\) and use the same rule. It is well defined: an equality \(a+kx=b+\ell x\) makes \(k-\ell=jm\), \(b-a=jmx\), and hence \(\chi(b)=\chi(a)z^{k-\ell}\). In the zero-subgroup case an equality forces \(k=\ell\), \(a=b\). Both rules give a homomorphism on the strictly larger subgroup \(L+\mathbb Zx\), contradicting maximality.
 \end{proof}
@@ -1298,6 +1331,7 @@ The same invariance holds for continuous homotopies between piecewise smooth pat
 \insetting{oa:OA.9.02:e7}
 Write \(GL_\infty(A)_0\) for the stable identity component, using normalized scalar parts in the nonunital case. Each element has a piecewise smooth path from the identity. For example subdivide a continuous path until each consecutive multiplicative increment is within distance less than one of the identity; its convergent logarithm gives an exponential path for that increment. Concatenate these finitely many paths.
 \end{lemma}
+\unitrefs{\cite[{Lemma 3(a), proof, pp. 247–248, exponential subdivision in the normalized identity component}]{OA.9.02:HS84}}
 
 \begin{corollary}[{The determinant of a finite product of exponentials is the sum of exponent traces modulo periods}\unittag{0GBF}]\label{oa:kt-opk-14-the-determinant-of-a-finite-product-of-exponentials-is-the-sum-of-exponent-traces}
 \insetting{oa:OA.9.02:e6}
@@ -1311,6 +1345,7 @@ For any finite collection \(x_k\in M_n(A)\), not necessarily selfadjoint,
 \tag{2.2}
 \end{equation*}
 \end{corollary}
+\unitrefs{\cite[{§1, Lemma 1 and the determinant construction, pp. 242–246, logarithmic path integral, products, local logarithm and projection loops}]{OA.9.02:HS84}}
 \begin{proof}
 Use the exponential paths and their constant logarithmic derivatives, then \unitlink{oa:kt-opk-14-the-logarithmic-trace-integral-adds-under-path-products-concatenation-and-diagonal}{(1.2)}. Selfadjoint \(x_k\) give unitary exponentials and real values. Positivity of the trace does not make the determinant of every invertible real: for \(r\in\mathbb R\), \(\exp(r)1\) has integral \(r\tau(1)/(2\pi i)\), which is imaginary when nonzero. The real assertion in \unitnumber{oa:kt-opk-14-the-path-determinant-is-a-homomorphism-modulo-actual-k-periods-and-is-real-on-the}{Theorem} has a unitary hypothesis.
 \end{proof}
@@ -1325,6 +1360,7 @@ Use the exponential paths and their constant logarithmic derivatives, then \unit
 \tag{2.4}
 \end{equation*}
 \end{example}
+\unitrefs{\cite[{§1, Lemma 1 and the determinant construction, pp. 242–246, logarithmic path integral, products, local logarithm and projection loops}]{OA.9.02:HS84}}
 \begin{proof}
 On \(M_n(\mathbb C)\), take first \(\tau=\operatorname{Tr}_n\). Minimal projections have value one, so \(H_\tau=\mathbb Z\). For a matrix path, differentiating its ordinary determinant gives \((\det\xi)'/\det\xi=\operatorname{Tr}(\xi'\xi^{-1})\). This identity follows by differentiating the determinant's multilinear column formula and multiplying by \(\xi^{-1}\), or the same cofactor expansion. Integrating along the path therefore gives
 
@@ -1362,16 +1398,19 @@ For \(A=C(\mathbb T)\) and probability measure \(\mu\), the \(K\)-pairing is ran
 
 Lebesgue measure is the standard example. For real \(f\) the function is unitary. A determinant is a coset; we quotient by the group \(H_\tau\), without replacing it by its closure or choosing a preferred real lift.
 \end{example}
+\unitrefs{\cite[{§1, Lemma 1 and the determinant construction, pp. 242–246, logarithmic path integral, products, local logarithm and projection loops}]{OA.9.02:HS84}; \cite[{§6.9, pp. 40–42, traces and states on ordered K₀; §5.5, relative projection classes in the external unitization}]{OA.9.02:Bla98}}
 
 \begin{lemma}[{The universal trace quotient factors every bounded tracial linear map without increasing its norm}\unittag{0GBI}]\label{oa:kt-opk-14-the-universal-trace-quotient-factors-every-bounded-tracial-linear-map-without-incr}
 \insetting{oa:OA.9.02:e7}
 Let \(C_A\) be the norm-closed complex linear span of the additive commutators \(ab-ba\) in \(A\), and put \(E_A=A/C_A\). This is a quotient Banach space, not generally an algebra: \(C_A\) need not be an ideal. Denote the quotient map by \(T_A\). Every bounded tracial \(t:A\to F\) vanishes on \(C_A\), so there is a unique bounded linear \(\lambda:E_A\to F\) with \(t=\lambda T_A\). The quotient norm gives \(\|\lambda\|=\|t\|\).
 \end{lemma}
+\unitrefs{\cite[{§2, pp. 246–252, universal trace, Lemma 3, Proposition 4 and Propositions 6 and 6 bis, exact and closed commutator conditions}]{OA.9.02:HS84}}
 
 \begin{lemma}[{The kernel of the universal matrix trace equals the closed linear span of matrix additive commutators}\unittag{0GBJ}]\label{oa:kt-opk-14-the-kernel-of-the-universal-matrix-trace-equals-the-closed-linear-span-of-matrix-a}
 \insetting{oa:OA.9.02:e7}
 
 \end{lemma}
+\unitrefs{\cite[{§2, pp. 246–252, universal trace, Lemma 3, Proposition 4 and Propositions 6 and 6 bis, exact and closed commutator conditions}]{OA.9.02:HS84}}
 \begin{proof}
 A homomorphism to an abelian group kills every multiplicative commutator, proving the first inclusion. Let \(C_N\) be the norm-closed complex linear span of the additive commutators of elements of \(M_N(A)\). We identify the matrix trace kernel:
 
@@ -1420,6 +1459,7 @@ J(P_B)\subset P_A.
 
 The construction preserves the \textbf{chosen period equality}. It does not claim \(J\) is injective or that one countable subalgebra carries the entire possibly uncountable period subgroup of \(A\). Neither stronger claim is needed for Proposition 13.
 \end{lemma}
+\unitrefs{\cite[{§2, pp. 246–252, universal trace, Lemma 3, Proposition 4 and Propositions 6 and 6 bis, exact and closed commutator conditions}]{OA.9.02:HS84}}
 \begin{proof}
 There is a natural linear map \(J:E_B\to E_A\), because \(C_B\subset C_A\). It satisfies
 \[
@@ -1435,6 +1475,7 @@ J(P_B)\subset P_A.
 \insetting{oa:OA.9.02:e7}
 For the normalized trace on \(M_2(\mathbb C)\), a rank-one projection has trace \(1/2\), so \unitlink{oa:kt-opk-14-a-normalized-trace-has-an-all-component-stable-circle-determinant-exactly-for-inte}{(2.14)} cannot hold even on the identity component. The quotient determinant into \(\mathbb R/(\tfrac12\mathbb Z)\) is still defined. The period subgroup and the chosen normalization determine which circle target is available. In the CAR example, \(H=\mathbb Z[1/2]\), so the same obstruction applies.
 \end{example}
+\unitrefs{\cite[{§II.3–II.10, pp. 40–45, determinants associated to traces, integral periods and all-component extension}]{OA.9.02:Exe87}}
 \begin{proof}
 For any projection \(p\), \(e^{2\pi ip}=1\) and the normalization force \(e^{2\pi i\tau(p)}=1\). Projection differences generate \(K_0(A)\), proving \(H\subseteq\mathbb Z\). The opposite containment follows from \(\tau(1)=1\).
 \end{proof}
@@ -1467,8 +1508,9 @@ In the unital case one can simply lift a projection \(p\) by a selfadjoint \(b\)
 
 \unitrefs{\cite[{§10.10, pp. 84–85}]{OA.9.02:Bla98}}
 
+\section{Crossed products by the integers and the range of the trace}\label{oa:OA.9.02:g3}
 
-\section{Rotation determinants and integer crossed-product trace ranges}\label{oa:OA.9.02:s6}
+\label{oa:OA.9.02:s6}
 \begin{setting}{oa:OA.9.02:e9}
 \item \(A\) is unital, \(\alpha\) is an automorphism preserving a tracial state \(\tau\), and \(B=A\rtimes_\alpha\mathbb Z\) with \(uau^*=\alpha(a)\).
 \item Matrix traces are unnormalized, \(H=\tau_*K_0(A)\) and quotient groups use \(H\) itself without closure.
@@ -1477,6 +1519,7 @@ In the unital case one can simply lift a projection \(p\) by a selfadjoint \(b\)
 \insetting{oa:OA.9.02:e9}
 The state \(\widehat\tau=\tau E\) is a trace extending \(\tau\). Every tracial state on \(B\) restricts to an invariant tracial state on \(A\). If \(\tau\) is faithful, so is \(\widehat\tau\).
 \end{proposition}
+\unitrefs{\cite[{§10.10.1–10.10.3, pp. 84–85, determinant for an ideal class, its boundary value and its precise period quotient}]{OA.9.02:Bla98}}
 \begin{proof}
 Positivity and normalization follow from the average. On monomials \(au^m,bu^n\), the traces of their two products are zero unless \(m+n=0\). When \(n=-m\), invariance and cyclicity give
 
@@ -1492,6 +1535,7 @@ Thus the trace identity holds on Laurent polynomials; density and boundedness ex
 \insetting{oa:OA.9.02:e9}
 If \(\rho\) is any tracial state on \(B\) restricting to \(\tau\), then \(\rho_* =\widehat\tau_*\) on \(K_0(B)\).
 \end{theorem}
+\unitrefs{\cite[{§10.10.1–10.10.3, pp. 84–85, determinant for an ideal class, its boundary value and its precise period quotient}]{OA.9.02:Bla98}}
 \begin{proof}
 For a projection \(p\in M_n(B)\), the path \(s\mapsto\beta_s(p)\), \(0\leq s\leq t\), consists of projections. Thus \([\beta_t(p)]=[p]\) in \(K_0(B)\). A trace pairing is constant on that class by \unitnumber{oa:traces-kzero-bounded-relative}{Theorem}. Consequently
 
@@ -1730,6 +1774,7 @@ The isomorphism
 
 satisfies \(\widehat\tau_*\Psi[w]=\Gamma_\tau(w)\).
 \end{proposition}
+\unitrefs{\cite[{Thom isomorphism and trace corollary for a one-parameter action, pp. 31–55; signs evaluated on translation and the positive exponential}]{OA.9.02:Con81}; \cite[{§V, especially V.11–V.13, pp. 52–63, determinant on a mapping torus, rotation and integrality of the crossed product}]{OA.9.02:Exe87}; \cite[{§§2–3, imprimitivity module and equivalence of induced crossed products; specialize to the closed subgroup ℤ\(\subset\)ℝ and normalize the fundamental interval to length one}]{OA.9.02:Gre78}}
 \begin{proof}
 Every \(K\)-class has a unitary representative smooth for \(\sigma\), by orbit convolution and matrix functional calculus, as in \sectionnumber{oa:OA.9.01:s21}, \unitnumber{oa:kt-opk-15-smooth-action-density}{Theorem}. Such a representative is a smooth twisted path in \(r\). Insert \(\delta w=-w'\) into (3.1), then use \unitlink{oa:kt-opk-19-induced-translation-torus}{(3.2)} and \unitlink{oa:kt-opk-19-green-dual-trace}{(3.3)}:
 
@@ -1764,6 +1809,7 @@ Set \(G=\widehat\tau_*(K_0(B))\). Then
 
 is exact. The first map is inclusion and \(\pi(g)=g+H\).
 \end{theorem}
+\unitrefs{\cite[{§1, Theorem 3 and its application to circle homeomorphisms, range formula for the reduced free-group crossed product, specialized to one generator}]{OA.9.02:Pim85}; \cite[{§10.10.4–10.10.6, pp. 85–86, exact trace-range sequence and the specializations to commutative algebras}]{OA.9.02:Bla98}; \cite[{§V, especially V.11–V.13, pp. 52–63, determinant on a mapping torus, rotation and integrality of the crossed product}]{OA.9.02:Exe87}}
 \begin{proof}
 The inclusion \(\iota\) preserves the trace, so \(H\subset G\). \unitnumber{oa:kt-opk-19-green-thom-numerical}{Proposition} identifies
 
@@ -1907,6 +1953,7 @@ H=\left\{\int_X h\,d\nu:h\in C(X,\mathbb Z)\right\},
 
 and \(G/H\) is the image under \unitlink{oa:kt-opk-19-fixed-class-rotation}{(2.1)} of the \(\alpha\)-fixed components in \(\mathcal H^1(X)\). Thus scalar unitaries alone determine the additional range.
 \end{theorem}
+\unitrefs{\cite[{§10.10.4–10.10.6, pp. 85–86, exact trace-range sequence and the specializations to commutative algebras}]{OA.9.02:Bla98}; \cite[{§VI, pp. 63–69, commutative algebras, determinant and scalar unitary components}]{OA.9.02:Exe87}}
 \begin{proof}
 A matrix projection has a continuous integer-valued rank, and its trace pairing is the integral of that rank, by \sectionnumber{oa:OA.9.02:s4}. Conversely every continuous integer-valued \(h\) has finite image and clopen level sets. The positive and negative parts are rank functions of diagonal projections formed from those clopen characteristic functions. Their difference realizes \(\int h\), proving (5.1).
 
@@ -1936,6 +1983,7 @@ Every scalar unitary is \(z=\exp(2\pi i h)\), \(h\) real. Its relative product i
 \begin{example}[{The scalar trivial action has distinct trace extensions on \(C(S^{1})\) with identical projection-rank pairings}\unittag{0GC3}]\label{oa:kt-opk-19-unequal-traces-equal-k}
 Equality of \(K\)-pairings is weaker than equality of traces. For the trivial action on \(A=\mathbb C\), the crossed product is \(C(S^1)\). All probability measures give trace extensions of the scalar state, and all pair with a projection by its constant rank.
 \end{example}
+\unitrefs{\cite[{§10.10.1–10.10.3, pp. 84–85, determinant for an ideal class, its boundary value and its precise period quotient}]{OA.9.02:Bla98}}
 \begin{proof}
 \emph{Solution.} Gauge automorphisms are joined to identity by the gauge path. For any projection \(p\), its gauge translates have the same stable class. Thus every trace extension \(\rho\) gives them the same number \(\rho_n(p)\). Average these numbers. Boundedness of \(\rho_n\) moves it through the integral, giving \(\rho_n(E_n(p))\). This expectation lies in \(M_n(A)\), where \(\rho_n=\tau_n\), so the result is \(\widehat\tau_n(p)\). Differences give equality on all \(K_{0}\). For \(A=\mathbb C\), \(\alpha=1\), evaluation at two distinct points of \(S^1\) gives two different trace states on \(C(S^1)\). Both restrict to the scalar state and both evaluate projection classes by rank. This proves the general agreement and the precise limitation on what it says about the traces.
 \end{proof}
@@ -1963,6 +2011,7 @@ has the action
 \tag{2.6}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{§III, pp. 45–49, characters of K₁, the obstruction to an invariant determinant and change of the chosen determinant}]{OA.9.02:Exe87}}
 \begin{proof}
 Every \(D\) is \(G\)-invariant on \(U_\infty(A)_0\): factor an element there into selfadjoint exponentials, apply \(g\), and use \(\tau g=\tau\) in (2.5). Therefore
 
@@ -2018,8 +2067,9 @@ There is a sign distinction in comparing the source's mapping-torus formula to �
 
 \unitrefs{\cite[{Thm. V.11}]{OA.9.02:Exe87}}
 
+\section{Fredholm index, corona algebras and lifting}\label{oa:OA.9.02:g4}
 
-\section{Fredholm obstructions, multiplier and corona algebras, Busby reconstruction and lifting}\label{oa:OA.9.02:s7}
+\label{oa:OA.9.02:s7}
 \begin{setting}{oa:OA.9.02:e15}
 \item The unilateral shift \(S\) on \(\ell^{2}(\mathbb N_{0})\) has defect \(p_{0}\) and its Fredholm index is defined as kernel dimension minus cokernel dimension.
 \end{setting}
@@ -2031,6 +2081,7 @@ For a bounded operator \(T\) on a Hilbert space, invertibility modulo compact op
 \]
 The index is locally constant on the Fredholm operators and is unchanged by a compact perturbation.
 \end{lemma}
+\unitrefs{\cite[{I.8.3.2–I.8.3.9, pp. 39–41, Fredholm defects, Atkinson theorem and index stability; Blackadar uses kernel minus cokernel}]{OA.9.02:Bla17b}}
 \begin{proof}
 Suppose \(RT=1+k\) and \(TR=1+l\), with \(k,l\) compact. Compression of the first identity to \(\ker T\) makes its identity compact, so that kernel is finite dimensional. Applying the same argument to \(T^*\) makes \(\ker T^*\) finite dimensional. On \((\ker T)^\perp\), the operator \(T\) is bounded below. Otherwise there would be unit vectors \(x_j\) in that subspace with \(Tx_j\to0\). Compactness gives a convergent subsequence of \(kx_j\), and \(x_j=RTx_j-kx_j\) then converges in norm to a unit vector in both \(\ker T\) and its orthogonal complement, a contradiction. A bounded-below operator has closed range. Its orthogonal cokernel is \(\ker T^*\).
 
@@ -2053,6 +2104,7 @@ The preceding criterion and index invariance also hold for a bounded map between
 =\operatorname{index}T+\operatorname{index}S.
 \]
 \end{lemma}
+\unitrefs{\cite[{I.8.3.2–I.8.3.9, pp. 39–41, Fredholm defects, Atkinson theorem and index stability; Blackadar uses kernel minus cokernel}]{OA.9.02:Bla17b}}
 \begin{proof}
 Every step of \unitnumber{oa:invertibility-modulo-compacts-characterizes-fredholm-operators-with-locally-constant-index-unchanged-by-co}{Lemma} uses a domain, a target, and the two typed parametrix identities. It applies unchanged with distinct Hilbert spaces: the inverse on the kernel complement takes the closed range in the target back to that complement in the domain. Kernels and orthogonal cokernels of a direct sum are the corresponding direct sums, proving the first addition rule.
 
@@ -2075,6 +2127,7 @@ For exactness at \(\ker(TS)\), the kernel of its restriction of \(S\) is \(\ker 
 \insetting{oa:OA.9.02:e15}
 For \(\lambda\notin X\), the operator \(T-\lambda\) is Fredholm. Its index is constant on each connected component of \(\mathbb C\setminus X\), because Fredholm index is locally constant. For the shift, \(X=S^1\), the index is \(-1\) inside the circle and zero outside. These integers will become the basic invariants in Brown--Douglas--Fillmore theory.
 \end{corollary}
+\unitrefs{\cite[{I.8.3.2–I.8.3.9, pp. 39–41, Fredholm defects, Atkinson theorem and index stability; Blackadar uses kernel minus cokernel}]{OA.9.02:Bla17b}}
 \begin{proof}
 The spectrum of \(q(S)\) is the whole circle. To see the only nontrivial inclusion, fix \(|\lambda|=1\) and set
 
@@ -2099,8 +2152,9 @@ The first block is a map between the two fixed finite-dimensional defect spaces.
 If \(k\) is compact, every \(T+tk\), \(0\leq t\leq1\), has the same invertible quotient image. The equivalence just proved makes this a Fredholm path. Local constancy on the connected interval proves compact-perturbation invariance.
 \end{proof}
 
+\section{Foliations, holonomy groupoids and geometric cycles}\label{oa:OA.9.02:g5}
 
-\section{Geometric cycles on homotopy quotients and characteristic pairings}\label{oa:OA.9.02:s8}
+\subsection{Geometric cycles on homotopy quotients and characteristic pairings}\label{oa:OA.9.02:s8}
 \begin{setting}{oa:OA.9.02:e16}
 \item \(\Gamma\) is any discrete group acting smoothly on \(V\).
 \item Use ordinary compact-cycle-supported Bott-spectrum \(K\)-homology of \((\mathcal D_\tau ,S\tau)\), \(\tau=(E\Gamma\times TV)/\Gamma\), reduced crossed products and the geometric Chern character.
@@ -2109,12 +2163,12 @@ If \(k\) is compact, every \(T+tk\), \(0\leq t\leq1\), has the same invertible q
 \insetting{oa:OA.9.02:e16}
 Let \(\mu:G\to K\) be a homomorphism of abelian groups. An additive \(\ell:G\to\mathbb C\) is the restriction of an additive \(\varphi:K\to\mathbb C\) along \(\mu\) if and only if \(\ell\) vanishes on \(\ker\mu\).
 \end{lemma}
+\unitrefs{\cite[{§II.3–II.10, pp. 40–45, determinants associated to traces, integral periods and all-component extension}]{OA.9.02:Exe87}}
 \begin{proof}
 Necessity follows by applying \(\varphi\) to zero. Conversely define \(\ell'(\mu x)=\ell(x)\); kernel vanishing makes this well defined on \(\operatorname{im}\mu\). It kills torsion, since \(\mathbb C\) has no additive torsion. Rationalize the inclusion \(\operatorname{im}\mu\subset K\). Localization at the nonzero integers is exact, so \((\operatorname{im}\mu)\otimes\mathbb Q\) is a subspace of \(K\otimes\mathbb Q\), and \(\ell'\) extends to a rational-linear map on that subspace by \(\ell'(a/m)=\ell'(a)/m\). Choose a basis of the subspace, extend it to a basis of the ambient rational vector space, and assign value zero on the added basis vectors. Restrict the resulting rational-linear functional along \(K\to K\otimes\mathbb Q\). This is the required additive \(\varphi\). The basis extension is the usual vector-space basis theorem.
 \end{proof}
 
-
-\section{K-theory, orientations and assembly of the holonomy groupoid}\label{oa:OA.9.02:s9}
+\subsection{K-theory, orientations and assembly of the holonomy groupoid}\label{oa:OA.9.02:s9}
 \begin{setting}{oa:OA.9.02:e17}
 \item \(V\) is a second-countable smooth foliated manifold, \(G\) its full holonomy groupoid and \(A=C^*r(G)\) its reduced \(C^*\)-algebra.
 \item A map to its leaf space includes smooth local lifts and arrow transition cocycles.
@@ -2139,6 +2193,7 @@ x\in K_c^{d\bmod2}(V)
 
 \textbf{Corollary (the complete compact trace-image formula).} Under the hypotheses of Theorem 8.16, let \(\Lambda\) be a locally finite invariant transverse measure. Then formula (20) holds, with the parity there stated.
 \end{corollary}
+\unitrefs{\cite[{§12, Theorem 5 and its Corollary, author reprint pp. 35–36; §§3–4, Ruelle–Sullivan current and the measured foliation index theorem}]{OA.9.02:Con82}}
 \begin{proof}
 The ordered fundamental fields identify \(F\) with \(V\times\mathfrak h\). Thus \(\operatorname{Td}(F\otimes\mathbb C)=1\). By \unitnumber{oa:k-theory-of-the-leaf-space-the-full-compact-solvable-longitudinal-symbol-index-is-the-zero-to-one-evaluation}{Theorem} every class of \(K_0(A)\) is a full relative-symbol index. The all-symbol measured theorem, \unitnumber{oa:measured-index-measured-characteristic-formula-for-every-relative-longitudinal-symbol}{Theorem} of \sectionnumber{oa:OA.10.04:s38}, gives
 \begin{equation*}
@@ -2196,6 +2251,7 @@ x\in K_c^{d\bmod2}(V)\}.
 \end{equation*}
 Every value on the right is finite. Nonzero invariant transverse measure on noncompact \(V\) need not force \(H\) to be unimodular.
 \end{theorem}
+\unitrefs{\cite[{§12, Theorem 5 and its Corollary, author reprint pp. 35–36; §§3–4, Ruelle–Sullivan current and the measured foliation index theorem}]{OA.9.02:Con82}}
 \begin{proof}
 Even rank is \unitnumber{oa:k-theory-of-the-leaf-space-the-full-relative-measured-longitudinal-formula-holds-in-even-rank-on-the-noncompa}{Theorem}. If \(d\) is odd, apply its even-rank product assertion to \(\alpha\boxtimes\kappa\). The explicit circle character computation (44)--(45) in \sectionnumber{oa:OA.10.04:s38} uses only a compact cotangent cutoff and therefore retains its compact-base support here:
 \[
@@ -2255,14 +2311,24 @@ The analytic isomorphism follows from \unitnumber{oa:k-theory-of-the-leaf-space-
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Bla06a}
+\begin{thebibliography}{Tho22a}
 \bibitem[Bla06a]{OA.9.02:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
+\bibitem[Bla17b]{OA.9.02:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla98]{OA.9.02:Bla98} Bruce Blackadar, \emph{K-Theory for Operator Algebras}, 1998.
+\bibitem[Con81]{OA.9.02:Con81} Alain Connes, \emph{An analogue of the Thom isomorphism for crossed products of a C*-algebra by an action of R}, 1981.
 \bibitem[Con82]{OA.9.02:Con82} Alain Connes, \emph{A survey of foliations and operator algebras}, 1982.
+\bibitem[Eme24]{OA.9.02:Eme24} Heath Emerson, \emph{An Introduction to C*-Algebras and Noncommutative Geometry}, 2024.
 \bibitem[Exe87]{OA.9.02:Exe87} Ruy Exel, \emph{Rotation numbers for automorphisms of C*-algebras}, Pacific J, 1987.
 \bibitem[FK52]{OA.9.02:FK52} Bent Fuglede and Richard V. Kadison, \emph{Determinant theory in finite factors}, Annals of Mathematics 55, 1952.
+\bibitem[Gre78]{OA.9.02:Gre78} Philip Green, \emph{The local structure of twisted covariance algebras}, 1978.
+\bibitem[Har13]{OA.9.02:Har13} Pierre de la Harpe, \emph{Fuglede–Kadison determinant: theme and variations}, PNAS 110, 15864–15877, 2013.
+\bibitem[Hat17a]{OA.9.02:Hat17a} Allen Hatcher, \emph{Vector Bundles and K-Theory}, version 2.2, 2017.
 \bibitem[HS84]{OA.9.02:HS84} Pierre de la Harpe and Georges Skandalis, \emph{Déterminant associé à une trace sur une algèbre de Banach}, Annales de l’Institut Fourier 34(1), 1984.
+\bibitem[Pim85]{OA.9.02:Pim85} Mihai V. Pimsner, \emph{Ranges of traces on K₀ of reduced crossed products by free groups}, Operator Algebras and their Connections with Topology and Ergodic Theory, Lecture Notes in Mathematics 1132, 1985.
 \bibitem[Pim98]{OA.9.02:Pim98} Mihai Pimsner, \emph{Trace-range theorem attributed in Blackadar}, K-Theory for Operator Algebras, 1998.
 \bibitem[Roe17]{OA.9.02:Roe17} John Roe, \emph{Lectures on K-Theory and Operator Algebras}, 2017.
+\bibitem[Sch92]{OA.9.02:Sch92} Larry B. Schweitzer, \emph{A Short Proof that \(M_n\)(A) is local if A is local and Fréchet}, 1992.
+\bibitem[Tak79]{OA.9.02:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
+\bibitem[Tho22a]{OA.9.02:Tho22a} Klaus Thomsen, \emph{On weights, traces and K-theory}, arXiv:2211.03172, 2022.
 \end{thebibliography}
 \endgroup

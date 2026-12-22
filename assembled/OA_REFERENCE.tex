@@ -49,8 +49,13 @@
 \newcommand{\chapternumber}[1]{\hyperref[#1]{Chapter~\ref*{#1}}}
 % labels keep number and place only, not the title: tens of thousands of titles would fill TeX's memory
 \makeatletter\AtBeginDocument{\renewcommand{\NR@gettitle}[1]{}\gdef\@currentlabelname{}}\makeatother
+\newcommand{\unitbackground}[1]{\par\smallskip{\small\raggedright\noindent\textit{Background:} #1\par}\smallskip}
+\newlist{mainlist}{itemize}{1}\setlist[mainlist]{label=\textbullet,leftmargin=1.4em,labelsep=0.5em,itemsep=1pt,parsep=0pt,topsep=2pt}
+\newenvironment{mainresults}{\par\medskip\begingroup\raggedright\noindent\textbf{Main results}\begin{mainlist}}{\end{mainlist}\endgroup\par\medskip}
+\newcommand{\mainref}[1]{(\ref*{#1})}
 \newcommand{\unitnotcorrect}[1]{{\normalfont\textbf{Not correct as stated} #1}\par}
 \hypersetup{pdftitle={Operator Algebras},pdfauthor={AI-written: GPT-6 Astra, Claude},pdfsubject={A free reference with proofs, CC0 1.0}}
+\setcounter{tocdepth}{1}
 \begin{document}
 \frontmatter
 \begin{titlepage}\centering\vspace*{0.22\textheight}{\Huge\bfseries Operator Algebras\par}\vspace{2.2em}{\Large A free reference with proofs\par}\vfill{\large Edition of 22 December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}

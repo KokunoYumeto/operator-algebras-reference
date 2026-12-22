@@ -5,15 +5,213 @@
 The bicentralizer of a state consists of the elements that commute asymptotically with every sequence that centralizes the state. The chapter develops averaging methods and spectral estimates for it, and studies its hypercentral and asymptotic versions.
 \end{chapterintro}
 
-\section{Scalar averaging for the bicentralizer}\label{oa:OA.6.07:s1}
+\begin{mainresults}
+\item \unitlink{oa:the-bicentralizer-commutes-with-the-state-centralizer-and-their-intersection-is-central-in-the-centralizer}{The bicentralizer commutes with the state centralizer} \mainref{oa:the-bicentralizer-commutes-with-the-state-centralizer-and-their-intersection-is-central-in-the-centralizer}
+\item \unitlink{oa:bicentralizer-average-unitary-test}{Characterization of the bicentralizer by small-defect unitaries} \mainref{oa:bicentralizer-average-unitary-test}
+\item \unitlink{oa:bicentralizer-average-orbit-singleton}{Characterization of the bicentralizer by convex orbits} \mainref{oa:bicentralizer-average-orbit-singleton}
+\item \unitlink{oa:bicentralizer-average-orbit-minimizer}{Bicentralizer elements in limiting convex orbits} \mainref{oa:bicentralizer-average-orbit-minimizer}
+\item \unitlink{oa:bicentralizer-average-operator-scalar-average}{Scalar averaging criterion for a trivial bicentralizer} \mainref{oa:bicentralizer-average-operator-scalar-average}
+\item \unitlink{oa:bicentralizer-average-dual-average-rigidity}{Averaging of normal states and rigidity of commuting functionals} \mainref{oa:bicentralizer-average-dual-average-rigidity}
+\item \unitlink{oa:the-one-space-and-split-integral-coefficient-representations-have-equal-norms-and-the-same-kernel}{Norm equality for integral coefficient representations} \mainref{oa:the-one-space-and-split-integral-coefficient-representations-have-equal-norms-and-the-same-kernel}
+\item \unitlink{oa:partition-bicent-dominant-centralizer-scalar-averaging-universal-bicentralizer-triviality-and-existence}{Dominant-centralizer criteria for trivial bicentralizers} \mainref{oa:partition-bicent-dominant-centralizer-scalar-averaging-universal-bicentralizer-triviality-and-existence}
+\item \unitlink{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}{The bicentralizer lies in the centre of its centralizer} \mainref{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}
+\item \unitlink{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}{Expected subalgebras of the bicentralizer} \mainref{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}
+\item \unitlink{oa:ultraproduct-support-bicentralizer}{Hypercentral commutant and the bicentralizer} \mainref{oa:ultraproduct-support-bicentralizer}
+\item \unitlink{oa:bc-fibres-the-factors-in-the-central-decomposition-of-a-separable-self-bicentralizing-algebra-equ}{Central decomposition of self-bicentralizing algebras} \mainref{oa:bc-fibres-the-factors-in-the-central-decomposition-of-a-separable-self-bicentralizing-algebra-equ}
+\end{mainresults}
+
+\section{The bicentralizer and its relation to the centralizer}\label{oa:OA.6.07:g1}
+
+\label{oa:OA.6.07:s6}
 \begin{setting}{oa:OA.6.07:e1}
+\item \(M\) is a nonzero von Neumann algebra with faithful normal state \(\varphi\), cyclic separating state vector \(\xi\) and state norm \(\|x\xi \|\).
+\item \(\mathrm{AC}(\varphi)\) consists of bounded sequences with predual \(\varphi\)-commutator tending to zero.
+\item \(B_\varphi\) consists of elements commuting in state norm with every such sequence.
+\end{setting}
+\begin{unit}[{The asymptotic bicentralizer is a strongly closed *-algebra invariant under every modular automorphism}\unittag{0DWS}]\label{oa:the-asymptotic-bicentralizer-is-a-strongly-closed-star-algebra-invariant-under-every-modular-automorphism}
+\insetting{oa:OA.6.07:e1}
+We now prove that \(B_\varphi\) is a von Neumann subalgebra. It contains one and is a linear space. For \(a,b\in B_\varphi\) and \((x_n)\in\mathrm{AC}(\varphi)\),
+
+\[
+ [ab,x_n]=a[b,x_n]+[a,x_n]b.
+\]
+
+The first term tends to zero on \(\xi\). The uniformly bounded operators \([a,x_n]\) tend strongly to zero by QA01, so the second tends to zero on \(\xi\) as well. Thus \(ab\in B_\varphi\). Taking adjoints is an ultraweakly continuous real-linear involution and preserves convex hulls. Hence \(C_\delta(a)^*=C_\delta(a^*)\) and \(C(a)^*=C(a^*)\). Equation (BSI.3) proves closure under adjoints.
+
+Suppose \(a\) belongs to the strong closure of \(B_\varphi\). For \(\varepsilon>0\), choose \(b\in B_\varphi\) with \(\|a-b\|_\varphi<\varepsilon\). For any unitary sequence \((u_n)\in\mathrm{AC}(\varphi)\), put \(c=a-b\). Then
+
+Letting \(\varepsilon\downarrow0\), the unitary test gives \(a\in B_\varphi\). This proves strong closure, without imposing a common norm bound on a net approximating \(a\). The unital strong-closed star algebra is therefore a von Neumann algebra.
+
+Let \(\sigma_t=\sigma_t^\varphi\). State invariance and the module conventions give
+
+\begin{equation*}
+[\sigma_t(x),\varphi]=[x,\varphi]\circ\sigma_{-t},
+ \qquad
+ \|\sigma_t(x)\|_\varphi=\|x\|_\varphi.
+\tag{BSI.5}
+\end{equation*}
+
+Thus \(\sigma_t\) carries \(\mathrm{AC}(\varphi)\) onto itself. For \(a\in B_\varphi\), apply its test to \((\sigma_{-t}(x_n))\) and then (BSI.5) to obtain \(\sigma_t(a)\in B_\varphi\). Applying the same argument at \(-t\) proves \(\sigma_t(B_\varphi)=B_\varphi\).
+\end{unit}
+\unitrefs{\cite[{XVIII §3, Corollary 3.2 pp. 330–331, von Neumann algebra globally invariant under the modular group}]{OA.6.07:Tak03b}; \cite[{§3, Proposition 3.3, ultrapower relative commutant}]{OA.6.07:HI17}}
+\begin{proof}
+\begin{equation*}
+\|u_n^*c u_n\|_\varphi^2
+ =\varphi(u_n^*c^*c u_n)\longrightarrow\varphi(c^*c),
+\tag{BSI.4}
+\end{equation*}
+
+because the error is at most \(\|c\|^2\|u_n\varphi u_n^*-\varphi\|\). The triangle inequality and the test for \(b\) give
+
+\[
+ \limsup_n\|u_n^*a u_n-a\|_\varphi
+       \le2\|a-b\|_\varphi<2\varepsilon.
+\]
+\end{proof}
+
+\begin{setting}{oa:OA.6.07:e2}
+\item Everything in \settingref{oa:OA.6.07:e1}.
+\item \(M\) is further a type \(\mathrm{III}_1\) factor with separable predual.
+\item \(A=B_\varphi  \cap M_\varphi\).
+\item For the injective application \(M\) admits a unital completely positive retraction in a faithful normal representation.
+\end{setting}
+\begin{unit}[{The centralizer intersection contains no two nonzero orthogonal projections of the same state mass}\unittag{0DWT}]\label{oa:the-centralizer-intersection-contains-no-two-nonzero-orthogonal-projections-of-the-same-state-mass}
+\insetting{oa:OA.6.07:e2}
+From now through Section 3, assume that \(M\) is a type \(\mathrm{III}_1\) factor with separable predual. Every constant sequence from \(M_\varphi\) lies in \(\mathrm{AC}(\varphi)\). Equation (BSI.1) and separation of \(\xi\) therefore imply
+
+\begin{equation*}
+A:=B_\varphi\cap M_\varphi\subset Z(M_\varphi).
+\tag{BSI.6}
+\end{equation*}
+
+In particular \(A\) is an abelian von Neumann algebra.
+\end{unit}
+\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
+
+\begin{proof}
+Suppose that nonzero orthogonal projections \(e,f\in A\) satisfy \(\varphi(e)=\varphi(f)=c>0\). PC8 supplies \(w\in M\) with \(w^*w=e\), \(ww^*=f\). The corner \(eMe\) is still type \(\mathrm{III}_1\) with separable predual, by CT1--2. The two states on it
+
+\[
+ \alpha(x)=c^{-1}\varphi(x),\qquad
+ \beta(x)=c^{-1}\varphi(w x w^*)
+\]
+
+are faithful and normal. HC's unitary homogeneity supplies unitaries \(v_n\in eMe\) such that \(\|\beta\circ\operatorname{Ad}v_n-\alpha\|\to0\). Set \(w_n=w v_n\). Then
+
+\begin{equation*}
+w_n^*w_n=e,\qquad w_nw_n^*=f,
+ \qquad
+ \varepsilon_n:=\|\varphi(w_n\,\cdot\,w_n^*)|_{eMe}
+                         -\varphi|_{eMe}\|\longrightarrow0.
+\tag{BSI.7}
+\end{equation*}
+
+Put \(r=1-e-f\) and \(s_n=w_n+w_n^*+r\). The three supports show that \(s_n=s_n^*\) and \(s_n^2=1\). Because \(e,f,r\) are in \(M_\varphi\), the state has no mixed block terms: for distinct such projections \(p,q\), \(\varphi(pxq)=\varphi(qpx)=0\). Conjugation by \(s_n\) swaps the \(e\) and \(f\) blocks and fixes the \(r\) block. The error on \(eMe\) is \(\varepsilon_n\); the error on \(fMf\) is the same, transported by the isomorphism \(x\mapsto w_nxw_n^*\). Compression has norm one, so
+
+\begin{equation*}
+\|s_n\varphi s_n-\varphi\|\le2\varepsilon_n\longrightarrow0.
+\tag{BSI.8}
+\end{equation*}
+
+Thus \((s_n)\in\mathrm{AC}(\varphi)\). However,
+
+\begin{equation*}
+[s_n,e]=w_n-w_n^*,\qquad
+ [s_n,e]^*[s_n,e]=e+f,\qquad
+ \|[s_n,e]\|_\varphi^2=2c>0.
+\tag{BSI.9}
+\end{equation*}
+
+This contradicts \(e\in B_\varphi\). There is no such pair of nonzero orthogonal projections. Adding the residual \(r\) made the test sequence unitary on all of \(M\); no unitary extension of an unmatched complement was assumed.
+\end{proof}
+
+\begin{unit}[{The centralizer intersection is countably atomic and disjoint nonempty atom subsets have unequal total state mass}\unittag{0DWU}]\label{oa:the-centralizer-intersection-is-countably-atomic-and-disjoint-nonempty-atom-subsets-have-unequal-total-state}
+\insetting{oa:OA.6.07:e2}
+Apply this to \(A\) from \unitlink{oa:the-bicentralizer-commutes-with-the-state-centralizer-and-their-intersection-is-central-in-the-centralizer}{(BSI.6)} and \(\rho=\varphi|_A\). Distinct minimal nonzero projections in an abelian algebra are orthogonal: their product is a subprojection of each, hence is either zero or both. They form a countable family \((p_i)\), since their positive state values sum to at most one. Its strong sum is a projection \(p\). If \(r=1-p\ne0\), this residual contains no minimal projection. Equation \unitlink{oa:an-atomless-corner-with-faithful-normal-finite-measure-has-a-subprojection-of-every-intermediate-prescribed}{(BSI.10)}, with \(t=\varphi(r)/2\), gives two nonzero orthogonal projections of equal value, contradicting Section 2. Thus \(\sum_i p_i=1\).
+
+For completeness, \(p_iA p_i=\mathbb Cp_i\). Otherwise a nonscalar selfadjoint element in that corner would have a proper nonzero spectral projection, contradicting minimality. Every \(a\in A\) consequently has the unique form \(a=\sum_i a_i p_i\), with \(\sup_i|a_i|=\|a\|\). Conversely each bounded scalar family defines such a strong sum in \(A\); its finite sums are uniformly bounded and the projection tails tend strongly to zero. Hence \(A\cong\ell^\infty(I)\), proving atomicity. Its state is
+
+\begin{equation*}
+\varphi\left(\sum_i a_i p_i\right)=\sum_i c_i a_i,
+ \qquad c_i=\varphi(p_i)>0,\quad\sum_i c_i=1.
+\tag{BSI.11}
+\end{equation*}
+
+Section 2 says more than distinct individual weights: two disjoint nonempty subsets of the atoms cannot have equal sums of their \(c_i\)'s. This includes infinite subsets, by normality.
+\end{unit}
+\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
+
+\begin{proof}
+We supply the measure-splitting argument needed to turn Section 2 into atomicity. Let \(D\) be an abelian von Neumann algebra with faithful normal finite positive functional \(\rho\), and suppose a nonzero projection \(r\in D\) contains no minimal nonzero projection.
+
+Every nonzero \(q\le r\) contains nonzero projections of arbitrarily small positive \(\rho\)-value. Indeed split \(q\) into two nonzero orthogonal subprojections; retain one with value at most \(\rho(q)/2\), and repeat. None of the retained projections is minimal, so this iteration continues.
+
+For \(0<t<\rho(r)\), order the projections \(p\le r\) satisfying \(\rho(p)\le t\) by inclusion. A chain has an upper bound: its increasing projection supremum remains under \(r\), and normality gives value at most \(t\). Choose a maximal such \(p\). If \(\rho(p)<t\), then \(r-p\ne0\), and the preceding construction gives a nonzero \(q\le r-p\) with \(\rho(q)\le t-\rho(p)\). The projection \(p+q\) contradicts maximality. Therefore
+
+\begin{equation*}
+\text{for every }0<t<\rho(r),\quad
+ \text{some }p\le r\text{ satisfies }\rho(p)=t.
+\tag{BSI.10}
+\end{equation*}
+\end{proof}
+
+\begin{unit}[{An injective separable-predual type \(\mathrm{III}_1\) factor has trivial bicentralizers and norm-dense faithful states with irreducible centralizer}\unittag{0DWV}]\label{oa:an-injective-separable-predual-type-iii-factor-has-trivial-bicentralizers-and-norm-dense-faithful-states-with}
+\insetting{oa:OA.6.07:e2}
+The relative-commutant theorem RCC5 applies to exactly the trace-scaling presentation \unitlink{oa:the-actual-dominant-centralizer-of-an-injective-separable-predual-type-iii-factor-is-the-injective}{(BSI.16)}. It states
+
+\begin{equation*}
+N'\cap(N\rtimes_\theta\mathbb R)=Z(N)=\mathbb C1.
+\tag{BSI.19}
+\end{equation*}
+\end{unit}
+\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
+
+\begin{proof}
+Its proof uses the normal coefficient embedding throughout, so the relative commutant here is that of the specified centralizer in \(M\).
+
+For \(x\in M\), apply the averages of Section 5 to the finite-dimensional sequence in Section 6. Every conjugate stays in \(M\), and \(M\) is ultraweakly closed in \(B(H)\). The limit therefore lies in \(N'\cap M\), not merely in the ambient commutant. Equation (BSI.19) makes it scalar. Thus the dominant-weight averaging condition holds for \(\Phi\).
+
+PDC08 now proves both conclusions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every faithful normal state \(\varphi\) on \(M\) has \(B_\varphi=\mathbb C1\).
+\item
+  Faithful normal states with irreducible centralizer are norm dense in the full normal state space of \(M\).
+\end{enumerate}
+
+The dominant-weight comparison already included in PDC also makes scalar averaging hold for every faithful dominant weight. The density assertion includes approximation of nonfaithful normal states. We have used injectivity only to obtain injectivity of the dominant centralizer and its finite-dimensional approximations; all intervening averaging and commutation arguments have been given explicitly.
+\end{proof}
+
+\begin{lemma}[{The bicentralizer commutes with the state centralizer and their intersection is central in the centralizer}\unittag{0DWW}]\label{oa:the-bicentralizer-commutes-with-the-state-centralizer-and-their-intersection-is-central-in-the-centralizer}
+\insetting{oa:OA.6.07:e1}
+From now through Section 3, assume that \(M\) is a type \(\mathrm{III}_1\) factor with separable predual. Every constant sequence from \(M_\varphi\) lies in \(\mathrm{AC}(\varphi)\). Equation (BSI.1) and separation of \(\xi\) therefore imply
+
+\begin{equation*}
+A:=B_\varphi\cap M_\varphi\subset Z(M_\varphi).
+\tag{BSI.6}
+\end{equation*}
+
+In particular \(A\) is an abelian von Neumann algebra.
+\end{lemma}
+\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
+
+
+\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
+
+\section{Averaging criteria for the bicentralizer}\label{oa:OA.6.07:g2}
+
+\label{oa:OA.6.07:s1}
+\begin{setting}{oa:OA.6.07:e3}
 \item \(M\) nonzero with a faithful normal state \(\varphi\), its standard form and cyclic separating cone unit vector \(\xi\).
 \item \(\mathcal U_\delta\) consists of unitaries with \(d\varphi (u)=\|u\varphi-\varphi u\|<\delta\).
 \item Operator convex hulls use the ultraweak topology; predual convex hulls use norm.
 \item No factoriality or separability is assumed.
 \end{setting}
 \begin{lemma}[{Bicentralizer membership is uniform \(\varphi\)-norm invariance under conjugation by small-defect unitaries}\unittag{0DWF}]\label{oa:bicentralizer-average-unitary-test}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 The \emph{asymptotic centralizer} and \emph{bicentralizer} are
 
 \begin{equation*}
@@ -35,6 +233,7 @@ The \emph{asymptotic centralizer} and \emph{bicentralizer} are
 \tag{6}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{XVIII §3 Lemma 3.1, Corollary 3.2 and Proposition 3.4, pp. 329–333}]{OA.6.07:Tak03b}; \cite[{§1 Lemma 1.2 and Proposition 1.3, pp. 98–101}]{OA.6.07:Haa87}}
 \begin{proof}
 If (6) fails, choose \(\varepsilon>0\) and \(u_n\in\mathcal U_{1/n}\) with
 \(\|u_n^*au_n-a\|_\varphi\ge\varepsilon\).
@@ -48,7 +247,7 @@ This contradicts (3). Conversely, (6) makes the commutators vanish for every uni
 \end{proof}
 
 \begin{lemma}[{An element is in the bicentralizer exactly when its limiting ultraweak closed convex orbit is the singleton consisting of that element}\unittag{0DWG}]\label{oa:bicentralizer-average-orbit-singleton}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 For \(a\in M\) and \(\delta>0\), let
 
 \begin{equation*}
@@ -80,7 +279,7 @@ Expanding the Hilbert norm of \(a_n\xi-a\xi\) proves norm convergence. This hold
 \end{proof}
 
 \begin{proposition}[{Every limiting small-defect convex orbit contains a bicentralizer element}\unittag{0DWH}]\label{oa:bicentralizer-average-orbit-minimizer}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 For each \(a\in M\), the set \(C(a)\) contains an element of \(\mathrm B(\varphi)\).
 \end{proposition}
 \unitrefs{\cite[{XVIII.3 Proposition 3.4, pp.331–333}]{OA.6.07:Tak03b}}
@@ -92,7 +291,7 @@ By (10), \(C(b)\subset C(a)\). By (11), every \(c\in C(b)\) has \(\|c\xi\|\le\|b
 \end{proof}
 
 \begin{corollary}[{Triviality of the bicentralizer is equivalent to the scalar operator averaging criterion with prescribed scalar \(\varphi (a)\)}\unittag{0DWI}]\label{oa:bicentralizer-average-operator-scalar-average}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 The following conditions are equivalent:
 
 \begin{equation*}
@@ -115,7 +314,7 @@ Assume (b). For a fixed \(a\), the nonempty compact sets \(C_\delta(a)\cap\mathb
 \end{proof}
 
 \begin{theorem}[{Scalar operator averaging, norm-closed predual averaging to \(\psi (1)\varphi\), and rigidity of asymptotically commuting functionals are equivalent}\unittag{0DWJ}]\label{oa:bicentralizer-average-dual-average-rigidity}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 Each condition in (12) is equivalent to each of the following conditions:
 
 \begin{enumerate}
@@ -205,7 +404,7 @@ Equivalently, the closed convex set in (13) may be required merely to meet \(\ma
 \end{proof}
 
 \begin{theorem}[{One finite convex combination of small-defect inner automorphisms simultaneously approximates the prescribed scalar limit of finitely many normal functionals}\unittag{0DWK}]\label{oa:bicentralizer-average-simultaneous-finite-averages}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 Assume \(\mathrm B(\varphi)=\mathbb C1\).
 
 \textbf{Theorem.} Given \(\psi_1,\ldots,\psi_m\in M_*\), \(\delta>0\) and \(\varepsilon>0\), there are unitaries \(u_1,\ldots,u_r\in\mathcal U_\delta\) and numbers \(\lambda_j\ge0\), \(\sum_j\lambda_j=1\), such that
@@ -264,7 +463,7 @@ This proves (19). Its adjoint map on \(M\) is an average of \(\operatorname{Ad}(
 \end{proof}
 
 \begin{lemma}[{A small state defect bounds modular displacement of \(u^*\xi\) by \(4\max(1,|t|)\) times the square root of its defect}\unittag{0DWL}]\label{oa:bicentralizer-average-modular-time-bound}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 For \(u\in\mathcal U(M)\) and \(t\in\mathbb R\),
 
 \begin{equation*}
@@ -273,6 +472,7 @@ For \(u\in\mathcal U(M)\) and \(t\in\mathbb R\),
 \tag{25}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{XVIII §4 Lemma 4.13, pp. 381–383, product moments and modular unitaries}]{OA.6.07:Tak03b}}
 \begin{proof}
 The vector \(u^*\xi\) belongs to the Tomita domain, and
 \(\Delta^{1/2}u^*\xi=\xi u^*\).
@@ -301,7 +501,7 @@ Apply the spectral calculus with \(s=\Delta^{1/2}\), square and integrate agains
 \end{proof}
 
 \begin{theorem}[{Trivial bicentralizer gives normal states on \(B(H)\) approximating product moments and modular invariance uniformly on every compact time interval}\unittag{0DWM}]\label{oa:bicentralizer-average-product-moment-states}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 Suppose \(\mathrm B(\varphi)=\mathbb C1\). For every finite family \(a_1,\ldots,a_m\in M\), \(b_1,\ldots,b_m\in M'\), and every \(T\ge0\), \(\varepsilon>0\), there is a normal state \(\Psi\) on \(B(H)\) such that
 
 \begin{equation*}
@@ -313,6 +513,7 @@ Suppose \(\mathrm B(\varphi)=\mathbb C1\). For every finite family \(a_1,\ldots,
 \tag{28}
 \end{equation*}
 \end{theorem}
+\unitrefs{\cite[{XVIII §4 Lemma 4.13, pp. 381–383, product moments and modular unitaries}]{OA.6.07:Tak03b}; \cite[{XVIII §3 Lemma 3.1, Corollary 3.2 and Proposition 3.4, pp. 329–333}]{OA.6.07:Tak03b}}
 \begin{proof}
 Choose \(\delta>0\) with
 \(4\max(1,T)\sqrt\delta<\varepsilon\), and put
@@ -368,7 +569,7 @@ This proves the second line.
 \end{proof}
 
 \begin{unit}[{The four Pauli unitaries give exact simultaneous scalar averaging and product moments in the normalized trace standard form of \(M_{2}\)}\unittag{0DWN}]\label{oa:bicentralizer-average-pauli-average}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 Take \(M=M_2(\mathbb C)\), \(\varphi=\tau=\operatorname{Tr}/2\), and use the Hilbert space \(L^2(M,\tau)\) with \(\xi=1\). Every unitary has zero state defect. The four unitaries
 
 \[
@@ -401,7 +602,7 @@ This follows directly from (31) and (33). Also \(\Delta_\tau=1\), so \(\Psi(\Del
 \end{proof}
 
 \begin{lemma}[{The bounded asymptotic centralizer is a unital \(C^*\) sequence algebra with a subadditive adjoint-symmetric unitary defect}\unittag{0DWO}]\label{oa:bicentralizer-average-asymptotic-cstar}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 Set
 
 \begin{equation*}
@@ -425,6 +626,7 @@ The \emph{asymptotic centralizer} and \emph{bicentralizer} are
 \tag{3}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{§1 Lemma 1.2 and Proposition 1.3, pp. 98–101}]{OA.6.07:Haa87}; \cite[{§3.2 Lemma 3.13 and Proposition 3.15; §4.4 Propositions 4.29, 4.35 and Lemma 4.36}]{OA.6.07:AH14}}
 \begin{proof}
 The module identities give
 
@@ -460,7 +662,7 @@ Applying this inside \(\mathrm{AC}(\varphi)\) proves the assertion with unitarie
 \end{proof}
 
 \begin{lemma}[{The limiting convex small-defect orbit is nonempty compact and its members have the same \(\varphi\)-value as the original point}\unittag{0DWP}]\label{oa:bicentralizer-average-convex-orbit-value}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 For \(a\in M\) and \(\delta>0\), let
 
 \begin{equation*}
@@ -472,6 +674,7 @@ C(a)=\bigcap_{\delta>0}C_\delta(a).
 \tag{7}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{XVIII §3 Lemma 3.1, Corollary 3.2 and Proposition 3.4, pp. 329–333}]{OA.6.07:Tak03b}; \cite[{§1 Lemma 1.2 and Proposition 1.3, pp. 98–101}]{OA.6.07:Haa87}}
 \begin{proof}
 Every \(C_\delta(a)\) is a nonempty ultraweakly compact convex subset of the ball of radius \(\|a\|\). They are nested as \(\delta\) decreases, so compactness makes \(C(a)\) nonempty and compact too.
 
@@ -490,7 +693,7 @@ By continuity and convexity, this inequality holds on \(C_\delta(a)\). Therefore
 \end{proof}
 
 \begin{lemma}[{Iteration of small-defect averaging adds defect budgets and does not increase the limiting GNS norm}\unittag{0DWQ}]\label{oa:bicentralizer-average-orbit-composition}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 Two further facts will be used repeatedly. First, for \(b\in C_s(a)\),
 
 \begin{equation*}
@@ -498,6 +701,7 @@ C_t(b)\subset C_{s+t}(a).
 \tag{9}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{XVIII §3 Lemma 3.1, Corollary 3.2 and Proposition 3.4, pp. 329–333}]{OA.6.07:Tak03b}; \cite[{§1 Lemma 1.2 and Proposition 1.3, pp. 98–101}]{OA.6.07:Haa87}}
 \begin{proof}
 For \(v\in\mathcal U_t\), conjugation \(b\mapsto v^*bv\) is ultraweakly continuous. The conjugate of \(u^*au\), with \(u\in\mathcal U_s\), is \((uv)^*a(uv)\); its defect is less than \(s+t\) by (2). Taking both closed convex hulls proves (9). In particular,
 
@@ -523,9 +727,10 @@ The closed Hilbert ball is weakly closed, so the same bound holds for \(c\in C_t
 \end{proof}
 
 \begin{corollary}[{Small-defect inner averages converge pointwise in predual norm to \(\psi \mapsto \psi (1)\varphi\), sequentially for separable predual}\unittag{0DWR}]\label{oa:bicentralizer-average-predual-average-net}
-\insetting{oa:OA.6.07:e1}
+\insetting{oa:OA.6.07:e3}
 Pointwise norm convergence on the predual in (24) is the property established here; no unproved strong convergence of \(T_i(a)\) is used below.
 \end{corollary}
+\unitrefs{\cite[{XVIII §3 Lemma 3.1, Corollary 3.2 and Proposition 3.4, pp. 329–333}]{OA.6.07:Tak03b}; \cite[{§1 Lemma 1.2 and Proposition 1.3, pp. 98–101}]{OA.6.07:Haa87}}
 \begin{proof}
 Directing finite subsets of \(M_*\) by inclusion and taking tolerances and defect budgets to zero gives a net of finite inner averages \(T_i\) such that
 
@@ -543,9 +748,10 @@ with every unitary used at index \(i\) having defect below that index's budget. 
 \]
 \end{proof}
 
+\section{Modular integral algebras and coefficient comparison}\label{oa:OA.6.07:g3}
 
-\section{Modular integral algebras and coefficient comparison}\label{oa:OA.6.07:s2}
-\begin{setting}{oa:OA.6.07:e2}
+\label{oa:OA.6.07:s2}
+\begin{setting}{oa:OA.6.07:e4}
 \item \(M\) acts in standard form with faithful state \(\varphi\), cyclic separating unit vector \(\xi\) and modular unitary \(U_t\). \(\chi\) is its commutant vector state, \(K=H\otimes H\), \(\Omega=\xi \otimes \xi\) and \(V_t=U_t\otimes U_t\).
 \item Assume multiplication \(M\odot M'\to B(H)\) is min-norm contractive and \(B(\varphi)=\mathbb C1\).
 \item \(S\) is a locally compact separable metric space with finite positive Radon measure \(\mu\).
@@ -553,7 +759,7 @@ with every unitary used at index \(i\) having defect below that index's budget. 
 \item Integral pairs use \(a(s)\in M\) and \(b(s)\in M'\).
 \end{setting}
 \begin{unit}[{Paired product and tensor integrals form a unital *-algebra with cyclic coordinate representations}\unittag{0DVO}]\label{oa:paired-product-and-tensor-integrals-form-a-unital-star-algebra-with-cyclic-coordinate-representations}
-\insetting{oa:OA.6.07:e2}
+\insetting{oa:OA.6.07:e4}
 For bounded strong\(^*\) continuous maps \(a:S\to M\), \(b:S\to M'\), form the pair
 
 \begin{equation*}
@@ -564,6 +770,7 @@ For bounded strong\(^*\) continuous maps \(a:S\to M\), \(b:S\to M'\), form the p
 \tag{6}
 \end{equation*}
 \end{unit}
+\unitrefs{\cite[{XVIII §4 Lemmas 4.14–4.15, pp. 384–386; two representations and first-leg automorphism}]{OA.6.07:Tak03b}}
 \begin{proof}
 Both integrands are bounded strong\(^*\) continuous. For products on one Hilbert space this follows by inserting and subtracting a term with one factor fixed. For tensor products it first follows on elementary vectors and then on all vectors by the uniform operator bounds; apply the same argument to the adjoints.
 
@@ -590,7 +797,7 @@ The vector \(\xi\) is cyclic for \(C_0\), since \(M\subset C_0\). The vector \(\
 \end{proof}
 
 \begin{unit}[{Two modular moment approximations extend from finite products to finitely many integral pairs with controlled marginals}\unittag{0DVP}]\label{oa:two-modular-moment-approximations-extend-from-finite-products-to-finitely-many-integral-pairs-with-controlled}
-\insetting{oa:OA.6.07:e2}
+\insetting{oa:OA.6.07:e4}
 We need the following strengthened form of the two earlier approximations. Given finitely many pairs \(a_j\in M,b_j\in M'\), a time bound \(T\), and any positive error and marginal tolerances, we can choose:
 
 \begin{itemize}
@@ -688,12 +895,12 @@ gives
 The vectors \(p_0(f)v_0\) are dense, so (12) proves the operator norm bound.
 \end{proof}
 
-\begin{setting}{oa:OA.6.07:e3}
-\item Everything in \settingref{oa:OA.6.07:e2}.
+\begin{setting}{oa:OA.6.07:e5}
+\item Everything in \settingref{oa:OA.6.07:e4}.
 \item \(C\) and \(\hat C\) are the respective norm closures of one-space product integrals and split tensor integrals; \(\eta\) identifies them. \(\alpha=\operatorname{Ad}U\), \(A\Delta\) is its norm-continuous subalgebra, and \(B\) and \(\hat B\) are norm closures of the integrated covariant representations with coefficients in \(C_c(\mathbb R,A\Delta)\).
 \end{setting}
 \begin{unit}[{Smoothing preserves the modular coefficient algebra and transports a modular automorphism acting on the first factor alone}\unittag{0DVR}]\label{oa:smoothing-preserves-the-modular-coefficient-algebra-and-transports-a-modular-automorphism-acting-on-the-first}
-\insetting{oa:OA.6.07:e3}
+\insetting{oa:OA.6.07:e5}
 The action \(\alpha_t\) preserves \(C_0\) and \(C\): in (6), conjugate both maps by \(U_t\). Its tensor counterpart is \(\widehat\alpha_t=\operatorname{Ad}(V_t)\), and (14) gives
 
 \begin{equation*}
@@ -766,13 +973,13 @@ Fix \(\tau\in\mathbb R\), and put \(W_\tau=U_\tau\otimes1\). Conjugation by \(W_
 Since \(W_\tau\) commutes with every \(V_t\), this automorphism commutes with \(\alpha\) and preserves \(A_\Delta\). The argument works for every real \(\tau\).
 \end{proof}
 
-\begin{setting}{oa:OA.6.07:e4}
+\begin{setting}{oa:OA.6.07:e6}
 \item \(M\) acts in standard form with faithful state \(\varphi\), cyclic separating unit vector \(\xi\) and modular unitary \(U_t\). \(\chi\) is its commutant vector state, \(K=H\otimes H\), \(\Omega=\xi \otimes \xi\) and \(V_t=U_t\otimes U_t\).
 \item Assume multiplication \(M\odot M'\to B(H)\) is min-norm contractive and \(B(\varphi)=\mathbb C1\).
 \item \(C\) and \(\hat C\) are the respective norm closures of one-space product integrals and split tensor integrals; \(\eta\) identifies them. \(\alpha=\operatorname{Ad}U\), \(A\Delta\) is its norm-continuous subalgebra, and \(B\) and \(\hat B\) are norm closures of the integrated covariant representations with coefficients in \(C_c(\mathbb R,A\Delta)\).
 \end{setting}
 \begin{unit}[{The paired integrated covariant operators form a *-algebra with two cyclic representations}\unittag{0DVS}]\label{oa:the-paired-integrated-covariant-operators-form-a-star-algebra-with-two-cyclic-representations}
-\insetting{oa:OA.6.07:e4}
+\insetting{oa:OA.6.07:e6}
 \par\noindent\textbf{6. The integrated covariant algebras}\par 
 
 For \(y\in C_c(\mathbb R,A_\Delta)\), set
@@ -831,7 +1038,7 @@ because \(U_t\xi=\xi\) and \(V_t\Omega=\Omega\). By (20), the displayed coordina
 \end{proof}
 
 \begin{unit}[{The first-factor modular automorphism extends to integrated coefficients and fixes the scalar modular integrals}\unittag{0DVT}]\label{oa:the-first-factor-modular-automorphism-extends-to-integrated-coefficients-and-fixes-the-scalar-modular}
-\insetting{oa:OA.6.07:e4}
+\insetting{oa:OA.6.07:e6}
 Conjugation by \(W_\tau=U_\tau\otimes1\) preserves \(\widehat B\). Indeed, it commutes with \(V_t\), and (21) gives
 
 \begin{equation*}
@@ -865,7 +1072,7 @@ Under the two hypotheses (2), formulas (18), (21), and (33) prove the smoothing 
 \end{proof}
 
 \begin{unit}[{A tracial matrix algebra gives isometric integral models of different representation multiplicities}\unittag{0DVU}]\label{oa:a-tracial-matrix-algebra-gives-isometric-integral-models-of-different-representation-multiplicities}
-\insetting{oa:OA.6.07:e4}
+\insetting{oa:OA.6.07:e6}
 Take \(M=M_n(\mathbb C)\) in its trace standard form on \(H=L^2(M,\operatorname{Tr}/n)\). Then \(\Delta=1\). Matrix units show that the left and right actions generate all of \(B(H)\): the map \(L_{E_{ij}}R_{E_{kl}}\) sends \(E_{pq}\) to \(\delta_{jp}\delta_{qk}E_{il}\). As the four indices vary, these are the matrix units between the basis vectors of \(H\). Thus \(C=B(H)\), and \(A_\Delta=C\).
 
 The bicentralizer is scalar in this case. Every constant sequence in \(M\) is asymptotically central for the trace, so a bicentralizer element commutes with every element of \(M\), hence is scalar; conversely scalars satisfy the defining condition. The multiplication bound follows from the earlier semidiscrete result in QV01, applied to this finite-dimensional algebra. The conclusions above therefore apply.
@@ -876,7 +1083,7 @@ Since \(U_t=1\), choosing \(y(t)=h(t)c\) with \(\int h=1\) shows \(B=C\). Both \
 
 
 \begin{lemma}[{Norm control of both marginals bounds the oscillation of product moments by two vector seminorms}\unittag{0DVV}]\label{oa:norm-control-of-both-marginals-bounds-the-oscillation-of-product-moments-by-two-vector-seminorms}
-\insetting{oa:OA.6.07:e2}
+\insetting{oa:OA.6.07:e4}
 We explain why these assertions remain valid when the finite tests are pairs in \(\mathcal E\). Suppose a state \(\rho\) on either displayed operator algebra has its two marginals within \(\eta\) of \(\varphi,\chi\). If \(\|a(s)\|\le A\), \(\|b(s)\|\le B\), then Cauchy--Schwarz, with the commuting actions placed in the indicated representation, gives
 
 \begin{equation*}
@@ -892,9 +1099,10 @@ We explain why these assertions remain valid when the finite tests are pairs in 
 In the tensor representation, each product in this formula means the corresponding tensor product. To obtain (9), split the difference into two terms, apply the state Cauchy--Schwarz inequality, and use
 \(\rho_1(dd^*)\le\varphi(dd^*)+\eta\|d\|^2\), followed by \(\sqrt{x+y}\le\sqrt x+\sqrt y\). Each difference has norm at most twice the bound on its factor. The two target vector states, \(\omega_\xi\) and \(\omega_\Omega\), satisfy the same bound with \(\eta=0\).
 \end{lemma}
+\unitrefs{\cite[{XVIII §4 Lemma 4.13, pp. 381–383, product moments and modular unitaries}]{OA.6.07:Tak03b}; \cite[{XVIII §4 Lemmas 4.14–4.15, pp. 384–386; two representations and first-leg automorphism}]{OA.6.07:Tak03b}}
 
 \begin{theorem}[{The one-space and split integral coefficient representations have equal norms and the same kernel}\unittag{0DVW}]\label{oa:the-one-space-and-split-integral-coefficient-representations-have-equal-norms-and-the-same-kernel}
-\insetting{oa:OA.6.07:e2}
+\insetting{oa:OA.6.07:e4}
 Apply (10), let the scalar error decrease to zero, and bound each approximating vector or state evaluation by the operator norm. This proves (11) for \((p_0,p_1,v_0)=(\pi_0,\pi_1,\xi)\). The other approximation proves it for \((\pi_1,\pi_0,\Omega)\). The cyclicity established in Section 2 gives
 
 \begin{equation*}
@@ -918,7 +1126,7 @@ Both the well-definedness and the boundedness have been proved before extending 
 
 
 \begin{lemma}[{Smoothed coefficients correspond under the integral isometry and remain cyclic in both representations}\unittag{0DVX}]\label{oa:smoothed-coefficients-correspond-under-the-integral-isometry-and-remain-cyclic-in-both-representations}
-\insetting{oa:OA.6.07:e3}
+\insetting{oa:OA.6.07:e5}
 There is a useful compatibility that must not be inferred from normality of \(\eta\), since no such normality has been asserted:
 
 \begin{equation*}
@@ -942,7 +1150,7 @@ Here one first approximates the dense cyclic orbits of \(C_0\) and \(C_1\), and 
 
 
 \begin{theorem}[{The integrated covariant representations have equal norms and canonically isomorphic norm closures}\unittag{0DVY}]\label{oa:the-integrated-covariant-representations-have-equal-norms-and-canonically-isomorphic-norm-closures}
-\insetting{oa:OA.6.07:e4}
+\insetting{oa:OA.6.07:e6}
 The approximations of Section 3 extend from \(C_0\) to any finite collection in \(C\). Approximate each coefficient in norm by \(C_0\), use (13) for the same norm control on the tensor side, and bound state evaluations by the norm. The time and marginal requirements can be retained throughout.
 
 For a unit vector \(\zeta\) with \(\|V_t\zeta-\zeta\|<\delta\),
@@ -1001,7 +1209,7 @@ This proves the integrated correspondence rather than merely postulating it from
 
 
 \begin{lemma}[{Compact-time modular near invariance controls insertion of the modular unitary in scalar moments}\unittag{0DVZ}]\label{oa:compact-time-modular-near-invariance-controls-insertion-of-the-modular-unitary-in-scalar-moments}
-\insetting{oa:OA.6.07:e4}
+\insetting{oa:OA.6.07:e6}
 For a unit vector \(\zeta\) with \(\|V_t\zeta-\zeta\|<\delta\),
 
 \begin{equation*}
@@ -1029,58 +1237,17 @@ since that positive expectation is \(2-2\operatorname{Re}\Psi(U_t)\).
 
 \unitrefs{\cite[{XVIII §4, Lemmas 4.14–4.15, pp. 384–386}]{OA.6.07:Tak03b}}
 
+\section{Spectral estimates and dominant-centralizer averaging}\label{oa:OA.6.07:g4}
 
-\section{Central sequences for the dual action of a modular crossing}\label{oa:OA.6.07:s3}
-\begin{setting}{oa:OA.6.07:e5}
-\item \(A\) denotes an arbitrary von Neumann algebra with faithful normal state \(\rho\) in its standard representation.
-\item Sequences in the strong* tests are uniformly bounded.
-\end{setting}
-\begin{unit}[{Multiplication by a bounded sequence centralizing one faithful state preserves bounded strongly* null sequences on either side}\unittag{0DVN}]\label{oa:dual-central-sequence-moving-multiplier}
-\insetting{oa:OA.6.07:e5}
-Suppose \(a_n\) is uniformly bounded and centralizes just this state:
-
-\[
-\|\rho a_n-a_n\rho\|\longrightarrow0.
-\]
-
-Only centrality relative to the one faithful state was used. An arbitrary moving bounded multiplier would not justify the same inference.
-\end{unit}
-\begin{proof}
-AI04 gives
-
-\begin{equation*}
-a_n\Omega-\Omega a_n\longrightarrow0.
-\tag{CDS.7}
-\end{equation*}
-
-If \(r_n\to0\) strongly\(^*\) and \(r_n\) is bounded, then
-
-\begin{equation*}
-\|r_na_n\Omega\|
-\le\|r_n\|\|a_n\Omega-\Omega a_n\|
-  +\|a_n\|\|r_n\Omega\|\longrightarrow0.
-\tag{CDS.8}
-\end{equation*}
-
-Its adjoint is \(a_n^*r_n^*\), which is bounded directly on \(\Omega\). The adjoint sequence \(a_n^*\) centralizes \(\rho\) as well. Applying (CDS.8) to the adjoint products proves
-
-\begin{equation*}
-r_na_n\longrightarrow0,\qquad a_nr_n\longrightarrow0
-\quad\hbox{strongly*}.
-\tag{CDS.9}
-\end{equation*}
-\end{proof}
-
-
-\section{Narrow modular frequencies and vector displacement}\label{oa:OA.6.07:s4}
-\begin{setting}{oa:OA.6.07:e6}
+\subsection{Narrow modular frequencies and vector displacement}\label{oa:OA.6.07:s4}
+\begin{setting}{oa:OA.6.07:e7}
 \item \(M\) is a separable-predual type \(\mathrm{III}_1\) factor in standard form.
 \item All weights are faithful normal semifinite on the full positive cone.
 \item For one dominant weight \(\Phi\) every ultraweak closed convex \(M\Phi\)-unitary orbit intersects the scalars.
 \item Infinite multiplicity means properly infinite centralizer.
 \end{setting}
 \begin{unit}[{At each infinite-multiplicity weight a scalar lies in every ultraweak closed convex orbit generated by unitaries of arbitrarily small modular band}\unittag{0DW0}]\label{oa:narrow-modular-narrow-averaging}
-\insetting{oa:OA.6.07:e6}
+\insetting{oa:OA.6.07:e7}
 For every weight \(\rho\) of infinite multiplicity, \(x\in M\), and \(r>0\),
 
 \begin{equation*}
@@ -1090,6 +1257,7 @@ For every weight \(\rho\) of infinite multiplicity, \(x\in M\), and \(r>0\),
 \tag{MSD.5}
 \end{equation*}
 \end{unit}
+\unitrefs{\cite[{§2, Lemma 2.6; the symmetric modular band is closed under adjoints}]{OA.6.07:Haa87}; \cite[{XVIII §3 Lemma 3.8, pp. 334–335}]{OA.6.07:Tak03b}}
 \begin{proof}
 IAP3--5 supplies a bounded selfadjoint \(h\in M_\rho\), with \(\|h\|<r/2\), such that
 
@@ -1117,7 +1285,7 @@ Every frequency lies in \([-2\|h\|,2\|h\|]\subset[-r,r]\). Hence each tested int
 \end{proof}
 
 \begin{unit}[{A narrow-band isometric column detects at least half the squared GNS norm of every state-centred operator by commutators}\unittag{0DW1}]\label{oa:narrow-modular-displacement-column}
-\insetting{oa:OA.6.07:e6}
+\insetting{oa:OA.6.07:e7}
 Let \(\varphi\) be a faithful normal state, \(\xi=\xi_\varphi\), and \(x\in M\) satisfy \(\varphi(x)=0\). For every \(r>0\) there is a sequence \((a_i)\subset M_\varphi(r)\) with
 
 \begin{equation*}
@@ -1155,14 +1323,14 @@ Choose one \(u\) with \(\|[X,u]\Gamma\|^2\ge\|x\xi\|^2/2\), and set \(a_i=u_{i1}
 in Hilbert norm. Squaring the norm in this orthogonal sum proves (MSD.7).
 \end{proof}
 
-\begin{setting}{oa:OA.6.07:e7}
+\begin{setting}{oa:OA.6.07:e8}
 \item \(M\) is a separable-predual type \(\mathrm{III}_1\) factor in standard form.
 \item All weights are faithful normal semifinite on the full positive cone.
 \item For one dominant weight \(\Phi\) every ultraweak closed convex \(M\Phi\)-unitary orbit intersects the scalars.
 \item Infinite multiplicity means properly infinite centralizer. \(\xi\) is a cyclic separating cone unit vector, \(\eta\) is a \(J\)-real unit vector orthogonal to \(\xi\), and right multiplication is \(\eta a=Ja^*J\eta\).
 \end{setting}
 \begin{unit}[{A single operator has mass below eight times its \(\eta\)-commutator squared while its \(\xi\)-commutator is arbitrarily small relative to its \(\eta\)-commutator}\unittag{0DW2}]\label{oa:narrow-modular-one-witness}
-\insetting{oa:OA.6.07:e7}
+\insetting{oa:OA.6.07:e8}
 Let \(\xi\in P\) be a cyclic separating unit vector, and let \(\eta\in H\) be a \(J\)-real unit vector perpendicular to \(\xi\). For every \(\delta>0\) there is an operator \(a\) with
 
 \begin{equation*}
@@ -1233,7 +1401,7 @@ and \(\|[v,\xi]\|^2\le2\varphi(p)<\delta_0\psi(p)/8<\delta_0D^2\). The estimate 
 \end{proof}
 
 \begin{unit}[{A self-adjoint displacement witness has mass bounded by 32 times its \(\eta\)-commutator squared with arbitrarily small relative \(\xi\)-error}\unittag{0DW3}]\label{oa:narrow-modular-selfadjoint}
-\insetting{oa:OA.6.07:e7}
+\insetting{oa:OA.6.07:e8}
 Under the preceding vector hypotheses, for every \(\delta>0\) there is \(b=b^*\) such that
 
 \begin{equation*}
@@ -1277,7 +1445,7 @@ One of these two selfadjoint operators satisfies the strict termwise inequality.
 \end{proof}
 
 \begin{unit}[{A nonzero projection has mass below 128 times its \(\eta\)-commutator squared with \(\xi\)-commutator cost below any positive multiple of the \(\eta\)-cost}\unittag{0DW4}]\label{oa:narrow-modular-projection}
-\insetting{oa:OA.6.07:e7}
+\insetting{oa:OA.6.07:e8}
 For the same \(\xi,\eta\) and any \(\delta>0\), there is a nonzero projection \(p\) with
 
 \begin{equation*}
@@ -1293,7 +1461,7 @@ Apply \unitlink{oa:narrow-modular-selfadjoint}{(MSD.9)} with tolerance \(\delta^
 \end{proof}
 
 \begin{lemma}[{Scalar centralizer averaging for one dominant weight transfers to all dominant weights and along normal isomorphisms}\unittag{0DW5}]\label{oa:narrow-modular-dominant-transport}
-\insetting{oa:OA.6.07:e6}
+\insetting{oa:OA.6.07:e7}
 Let \(M\) be a type \(\mathrm{III}_1\) factor with separable predual, acting in standard form \((M,H,J,P)\). Inner products are linear in the first variable and \(\eta a=Ja^*J\eta\). A weight means a faithful normal semifinite weight on the entire positive cone. Infinite multiplicity means that its centralizer is properly infinite. A dominant weight has infinite multiplicity and is unitarily equivalent to each of its positive scalar multiples. The earlier DS5 proves that any two faithful dominant weights on this algebra are unitarily equivalent, retaining equality also at infinite values.
 
 Our hypothesis is the following property for one dominant weight \(\Phi\):
@@ -1311,9 +1479,8 @@ Our hypothesis is the following property for one dominant weight \(\Phi\):
 Dominant-weight uniqueness transports this property to every dominant weight. Indeed the implementing inner automorphism carries the two centralizers, their unitary groups and ultraweak convex hulls onto one another. The same argument transports the property under a normal star isomorphism of algebras. Replacing every unitary by its adjoint makes the displayed convention identical to conjugation in the opposite direction.
 \end{proof}
 
-
-\section{Projection displacement and dominant-centralizer averaging}\label{oa:OA.6.07:s5}
-\begin{setting}{oa:OA.6.07:e8}
+\subsection{Projection displacement and dominant-centralizer averaging}\label{oa:OA.6.07:s5}
+\begin{setting}{oa:OA.6.07:e9}
 \item \(M\) is a type \(\mathrm{III}_1\) factor with separable predual in standard form, \(\xi\) a cyclic separating unit cone vector for \(\varphi\).
 \item The right action is \(\zeta a=Ja^*J\zeta\) and \([a,\zeta]=a\zeta-\zeta a\).
 \item \(C_N(x)\) is the ultraweakly closed convex hull of its conjugates by \(\mathcal U(N)\).
@@ -1322,7 +1489,7 @@ Dominant-weight uniqueness transports this property to every dominant weight. In
 \item This property transfers to all dominant weights and normal copies of \(M\).
 \end{setting}
 \begin{unit}[{For a \(J\)-real unit target distinct from the two reference signs a nonzero projection gives an angle-dependent displacement bound}\unittag{0DW6}]\label{oa:partition-bicent-for-a-j-real-unit-target-distinct-from-the-two-reference-signs-a-nonzero-projection-giv}
-\insetting{oa:OA.6.07:e8}
+\insetting{oa:OA.6.07:e9}
 Let \(\eta\) be a \(J\)-real unit vector other than \(\xi\) and \(-\xi\). Its inner product with \(\xi\) is real. Define \(0<\theta<\pi\) by \(\langle\eta,\xi\rangle=\cos\theta\), and write
 
 \[
@@ -1341,6 +1508,7 @@ Let \(\eta\) be a \(J\)-real unit vector other than \(\xi\) and \(-\xi\). Its in
 
 Both inequalities retain their force when the angle is close to either endpoint; the first constant records the resulting loss.
 \end{unit}
+\unitrefs{\cite[{§2, Lemma 2.14, reduction via the orthogonal component of the target}]{OA.6.07:Haa87}}
 \begin{proof}
 For \(0<\delta<1\), apply MSD06 to \(\xi,\zeta\) with tolerance \(\delta_1=\delta\sin^2\theta/4\). Its nonzero projection \(q\) satisfies
 
@@ -1369,7 +1537,7 @@ Cauchy--Schwarz applied to \(q\eta=\cos\theta\,q\xi+\sin\theta\,q\zeta\) yields 
 \end{proof}
 
 \begin{unit}[{A projection partition can preserve the reference up to \(\delta\) while removing at least \(2^{-18}\) of the squared target norm}\unittag{0DW7}]\label{oa:partition-bicent-a-projection-partition-can-preserve-the-reference-up-to-while-removing-at-least-218-of}
-\insetting{oa:OA.6.07:e8}
+\insetting{oa:OA.6.07:e9}
 Now assume \(J\eta=\eta\), \(\eta\perp\xi\), and \(\|\eta\|=1\). We will construct a finite or countable partition \((e_i)\) of the identity such that
 
 \begin{equation*}
@@ -1457,7 +1625,7 @@ The first inequality and admissibility of \(F\) imply the remaining admissibilit
 \end{proof}
 
 \begin{unit}[{A nonzero projection can almost commute with the reference while displacing every orthogonal target by a uniform squared-norm fraction}\unittag{0DW8}]\label{oa:partition-bicent-a-nonzero-projection-can-almost-commute-with-the-reference-while-displacing-every-ortho}
-\insetting{oa:OA.6.07:e8}
+\insetting{oa:OA.6.07:e9}
 For an arbitrary \(\eta\perp\xi\), decompose
 
 \[
@@ -1519,7 +1687,7 @@ This uses a finite probability space only.
 \end{proof}
 
 \begin{unit}[{Dominant-centralizer scalar averaging makes every faithful-state bicentralizer trivial}\unittag{0DW9}]\label{oa:partition-bicent-dominant-centralizer-scalar-averaging-makes-every-faithful-state-bicentralizer-trivial}
-\insetting{oa:OA.6.07:e8}
+\insetting{oa:OA.6.07:e9}
 Let \(a\in B_\varphi\), put \(a_0=a-\varphi(a)1\), and let \(\eta=a_0\xi\perp\xi\). Apply \unitlink{oa:partition-bicent-a-nonzero-projection-can-almost-commute-with-the-reference-while-displacing-every-ortho}{(PDC.11)} with \(\delta=n^{-2}\) to obtain projections \(q_n\). NC21 gives
 
 \[
@@ -1537,14 +1705,14 @@ Consequently \(\|[q_n,\eta]\|\to0\). Its uniform lower bound in \unitlink{oa:par
 \unitrefs{\cite[{XVIII §3, Theorem 3.6 and Lemmas 3.14–3.16, pp. 334, 343–350, 360}]{OA.6.07:Tak03b}}
 
 
-\begin{setting}{oa:OA.6.07:e9}
+\begin{setting}{oa:OA.6.07:e10}
 \item \(M\) is a type \(\mathrm{III}_1\) factor with separable predual in standard form, \(\xi\) a cyclic separating unit cone vector for \(\varphi\).
 \item The right action is \(\zeta a=Ja^*J\zeta\) and \([a,\zeta]=a\zeta-\zeta a\).
 \item \(C_N(x)\) is the ultraweakly closed convex hull of its conjugates by \(\mathcal U(N)\).
 \item A dominant weight is normal semifinite faithful, with properly infinite centralizer, unitarily equivalent to all its positive scalar multiples.
 \end{setting}
 \begin{unit}[{State-preserving unitary conjugations have a relative-commutant representative in each ultraweak orbit hull}\unittag{0DWA}]\label{oa:partition-bicent-state-preserving-unitary-conjugations-have-a-relative-commutant-representative-in-each}
-\insetting{oa:OA.6.07:e9}
+\insetting{oa:OA.6.07:e10}
 We first give a useful state version. Let \(Q\) be a von Neumann algebra with faithful normal state \(\vartheta\), and let \(N\subset Q\) be a unital von Neumann subalgebra whose unitary conjugations preserve \(\vartheta\). Then
 
 \begin{equation*}
@@ -1560,12 +1728,12 @@ Here is the full argument. The set \(C_N(x)\) is ultraweakly compact, as in QA02
 It therefore fixes \(b\). Unitaries span \(N\), giving \(b\in N'\cap Q\). This proves (PDC.12).
 \end{proof}
 
-\begin{setting}{oa:OA.6.07:e10}
-\item Everything in \settingref{oa:OA.6.07:e9}.
+\begin{setting}{oa:OA.6.07:e11}
+\item Everything in \settingref{oa:OA.6.07:e10}.
 \item For the reverse implication assume some faithful normal state \(\varphi\) on \(M\) has irreducible centralizer \(N\), meaning \(N'\cap M=\mathbb C1\).
 \end{setting}
 \begin{unit}[{A stabilized exponential trace density gives an explicit dominant weight with semifinite factorial centralizer}\unittag{0DWB}]\label{oa:partition-bicent-a-stabilized-exponential-trace-density-gives-an-explicit-dominant-weight-with-semifinit}
-\insetting{oa:OA.6.07:e10}
+\insetting{oa:OA.6.07:e11}
 Assume now that some faithful normal state \(\varphi\) on \(M\) has irreducible centralizer \(N=M_\varphi\), so \(N'\cap M=\mathbb C1\). Put
 
 \[
@@ -1574,6 +1742,7 @@ Assume now that some faithful normal state \(\varphi\) on \(M\) has irreducible 
  \Omega=\varphi\otimes\operatorname{Tr}_K.
 \]
 \end{unit}
+\unitrefs{\cite[{XVIII §3, proof of Theorem 3.6(iii)\(\Rightarrow\)(i), p. 360; stabilize by the weight whose imaginary powers implement translations}]{OA.6.07:Tak03b}}
 \begin{proof}
 TW2--5 constructs this weight on the entire positive cone, proves it faithful normal semifinite, and gives \(\sigma_t^\Omega=\sigma_t^\varphi\otimes\operatorname{id}\). Let \(Q_0\) be multiplication by \(q\) on \(L^2(\mathbb R)\), and set \(h=1_M\otimes e^{Q_0}\otimes1\). This is a positive injective selfadjoint operator affiliated with the centralizer of \(\Omega\). The precise unbounded-density construction CZ2 is
 
@@ -1616,7 +1785,7 @@ We also need a semifinite trace on \(Q_\Psi\), not a finite restriction of \(\Ps
 \end{proof}
 
 \begin{unit}[{An irreducible faithful-state centralizer gives dominant-weight scalar averaging}\unittag{0DWC}]\label{oa:partition-bicent-an-irreducible-faithful-state-centralizer-gives-dominant-weight-scalar-averaging}
-\insetting{oa:OA.6.07:e10}
+\insetting{oa:OA.6.07:e11}
 Fix \(x\in Q\), and let \(C=C_{Q_\Psi}(x)\). This compact convex set is invariant under every conjugation by \(\mathcal U(Q_\Psi)\). In particular if \(z\in C\), every ultraweak convex average of such conjugates of \(z\) still belongs to \(C\).
 
 First average into the second tensor factor. Fix an orthonormal basis of \(K\), choose strictly positive weights \(w_j\) with sum one, and define
@@ -1641,7 +1810,7 @@ Finally \(Q_\Psi\) is a semifinite factor by Section 6. The state \(\vartheta\) 
 
 
 \begin{lemma}[{Adjoining a subprojection changes the discarded partition energy by the squared corner commutator}\unittag{0DWD}]\label{oa:partition-bicent-adjoining-a-subprojection-changes-the-discarded-partition-energy-by-the-squared-corner}
-\insetting{oa:OA.6.07:e8}
+\insetting{oa:OA.6.07:e9}
 We check exactly what adjoining \(q\) does, rather than estimate unrelated residuals. Put \(r=p-q\), \(\zeta'=p\zeta p\). The two new off-diagonal blocks are \(q\zeta r\) and \(r\zeta q\), orthogonal to each other and to all old off-diagonal blocks. Hence
 
 \begin{equation*}
@@ -1669,7 +1838,7 @@ The equality follows by orthogonal decomposition of the difference of the nested
 \end{proof}
 
 \begin{theorem}[{Dominant-centralizer scalar averaging, universal bicentralizer triviality and existence of an irreducible state centralizer are equivalent}\unittag{0DWE}]\label{oa:partition-bicent-dominant-centralizer-scalar-averaging-universal-bicentralizer-triviality-and-existence}
-\insetting{oa:OA.6.07:e9}
+\insetting{oa:OA.6.07:e10}
 We have now proved that the following three conditions are equivalent for a type \(\mathrm{III}_1\) factor with separable predual:
 
 \begin{enumerate}
@@ -1725,195 +1894,331 @@ Condition 1 is independent of the chosen dominant weight by DS5. Sections 1--4 p
 
 \unitrefs{\cite[{XVIII §3, Theorem 3.6 and Lemmas 3.14–3.16, pp. 334, 343–350, 360}]{OA.6.07:Tak03b}}
 
+\section{Hypercentral sequences and central decomposition}\label{oa:OA.6.07:g5}
 
-\section{Structure of the asymptotic bicentralizer}\label{oa:OA.6.07:s6}
-\begin{setting}{oa:OA.6.07:e11}
-\item \(M\) is a nonzero von Neumann algebra with faithful normal state \(\varphi\), cyclic separating state vector \(\xi\) and state norm \(\|x\xi \|\).
-\item \(\mathrm{AC}(\varphi)\) consists of bounded sequences with predual \(\varphi\)-commutator tending to zero.
-\item \(B_\varphi\) consists of elements commuting in state norm with every such sequence.
-\end{setting}
-\begin{unit}[{The asymptotic bicentralizer is a strongly closed *-algebra invariant under every modular automorphism}\unittag{0DWS}]\label{oa:the-asymptotic-bicentralizer-is-a-strongly-closed-star-algebra-invariant-under-every-modular-automorphism}
-\insetting{oa:OA.6.07:e11}
-We now prove that \(B_\varphi\) is a von Neumann subalgebra. It contains one and is a linear space. For \(a,b\in B_\varphi\) and \((x_n)\in\mathrm{AC}(\varphi)\),
-
-\[
- [ab,x_n]=a[b,x_n]+[a,x_n]b.
-\]
-
-The first term tends to zero on \(\xi\). The uniformly bounded operators \([a,x_n]\) tend strongly to zero by QA01, so the second tends to zero on \(\xi\) as well. Thus \(ab\in B_\varphi\). Taking adjoints is an ultraweakly continuous real-linear involution and preserves convex hulls. Hence \(C_\delta(a)^*=C_\delta(a^*)\) and \(C(a)^*=C(a^*)\). Equation (BSI.3) proves closure under adjoints.
-
-Suppose \(a\) belongs to the strong closure of \(B_\varphi\). For \(\varepsilon>0\), choose \(b\in B_\varphi\) with \(\|a-b\|_\varphi<\varepsilon\). For any unitary sequence \((u_n)\in\mathrm{AC}(\varphi)\), put \(c=a-b\). Then
-
-Letting \(\varepsilon\downarrow0\), the unitary test gives \(a\in B_\varphi\). This proves strong closure, without imposing a common norm bound on a net approximating \(a\). The unital strong-closed star algebra is therefore a von Neumann algebra.
-
-Let \(\sigma_t=\sigma_t^\varphi\). State invariance and the module conventions give
-
-\begin{equation*}
-[\sigma_t(x),\varphi]=[x,\varphi]\circ\sigma_{-t},
- \qquad
- \|\sigma_t(x)\|_\varphi=\|x\|_\varphi.
-\tag{BSI.5}
-\end{equation*}
-
-Thus \(\sigma_t\) carries \(\mathrm{AC}(\varphi)\) onto itself. For \(a\in B_\varphi\), apply its test to \((\sigma_{-t}(x_n))\) and then (BSI.5) to obtain \(\sigma_t(a)\in B_\varphi\). Applying the same argument at \(-t\) proves \(\sigma_t(B_\varphi)=B_\varphi\).
-\end{unit}
-\begin{proof}
-\begin{equation*}
-\|u_n^*c u_n\|_\varphi^2
- =\varphi(u_n^*c^*c u_n)\longrightarrow\varphi(c^*c),
-\tag{BSI.4}
-\end{equation*}
-
-because the error is at most \(\|c\|^2\|u_n\varphi u_n^*-\varphi\|\). The triangle inequality and the test for \(b\) give
-
-\[
- \limsup_n\|u_n^*a u_n-a\|_\varphi
-       \le2\|a-b\|_\varphi<2\varepsilon.
-\]
-\end{proof}
-
+\subsection{Bicentralizers and hypercentral sequences without separability of the test algebra}\label{oa:OA.6.07:s8}
 \begin{setting}{oa:OA.6.07:e12}
-\item Everything in \settingref{oa:OA.6.07:e11}.
-\item \(M\) is further a type \(\mathrm{III}_1\) factor with separable predual.
-\item \(A=B_\varphi  \cap M_\varphi\).
-\item For the injective application \(M\) admits a unital completely positive retraction in a faithful normal representation.
+\item \(N\) is a von Neumann algebra with faithful normal state \(\theta\).
+\item \(B(N,\theta)\) tests bounded sequences with predual state-commutator norm tending to zero, using the symmetric seminorm squared \(\theta(x^*x)+\theta(xx^*)\).
+\item \(B=B(N,\theta)\) and \(\rho=\theta|_B\).
 \end{setting}
-\begin{unit}[{The centralizer intersection contains no two nonzero orthogonal projections of the same state mass}\unittag{0DWT}]\label{oa:the-centralizer-intersection-contains-no-two-nonzero-orthogonal-projections-of-the-same-state-mass}
+\begin{theorem}[{The bicentralizer of any faithful normal state lies in the centre of its centralizer}\unittag{0DVC}]\label{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}
 \insetting{oa:OA.6.07:e12}
-From now through Section 3, assume that \(M\) is a type \(\mathrm{III}_1\) factor with separable predual. Every constant sequence from \(M_\varphi\) lies in \(\mathrm{AC}(\varphi)\). Equation (BSI.1) and separation of \(\xi\) therefore imply
+For every \((N,\theta)\) as above,
 
 \begin{equation*}
-A:=B_\varphi\cap M_\varphi\subset Z(M_\varphi).
-\tag{BSI.6}
+\mathrm B(N,\theta)\subseteq Z(N_\theta).
+\tag{BHG.3}
 \end{equation*}
 
-In particular \(A\) is an abelian von Neumann algebra.
-\end{unit}
-\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
-
+In particular the bicentralizer is abelian. There is no assertion here that it always equals \(Z(N_\theta)\). In the particular central-sequence situation of Section 07, the extra reverse inclusion follows from HUC.
+\end{theorem}
+\unitrefs{\cite[{§3, Proposition 3.4 and Theorem 3.5, self-bicentrality and the factor dichotomy}]{OA.6.07:HI17}}
 \begin{proof}
-Suppose that nonzero orthogonal projections \(e,f\in A\) satisfy \(\varphi(e)=\varphi(f)=c>0\). PC8 supplies \(w\in M\) with \(w^*w=e\), \(ww^*=f\). The corner \(eMe\) is still type \(\mathrm{III}_1\) with separable predual, by CT1--2. The two states on it
+First suppose \(C_*\) is separable and \(\mathrm B(C,\chi)=C\). By Sections 05--06, almost every factor fibre has scalar state centralizer and is its own bicentralizer. Each fibre has separable predual because it acts on a separable Hilbert space. If such a fibre is not scalar, the bicentralizer theorem makes it a type \(\mathrm{III}_1\) factor. The structure theorem for the bicentralizer then says
 
 \[
- \alpha(x)=c^{-1}\varphi(x),\qquad
- \beta(x)=c^{-1}\varphi(w x w^*)
+\mathrm B(C_t,\chi_t)=\mathbb C1,
 \]
 
-are faithful and normal. HC's unitary homogeneity supplies unitaries \(v_n\in eMe\) such that \(\|\beta\circ\operatorname{Ad}v_n-\alpha\|\to0\). Set \(w_n=w v_n\). Then
+contradicting \(\mathrm B(C_t,\chi_t)=C_t\ne\mathbb C1\). Thus almost every fibre is scalar, and \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.10)} shows that \(C\) is abelian.
 
-\begin{equation*}
-w_n^*w_n=e,\qquad w_nw_n^*=f,
- \qquad
- \varepsilon_n:=\|\varphi(w_n\,\cdot\,w_n^*)|_{eMe}
-                         -\varphi|_{eMe}\|\longrightarrow0.
-\tag{BSI.7}
-\end{equation*}
+Now take arbitrary \((N,\theta)\) and \(a\in B=\mathrm B(N,\theta)\). Section 03 supplies an expected separable \(C\subseteq B\) containing \(a\), with \(\mathrm B(C,\rho|_C)=C\). The preceding paragraph makes \(C\) abelian. The modular group of a faithful normal state on an abelian algebra is trivial: in its GNS representation, \(\|c\xi\|=\|c^*\xi\|\), so the closed Tomita map is an antiunitary involution and its modular operator is the identity. Modular restriction for the state-preserving expectation therefore gives \(\sigma_t^\rho(a)=a\). Applying the same restriction to the expectation \(N\to B\) gives \(\sigma_t^\theta(a)=a\). Hence \(a\in N_\theta\).
 
-Put \(r=1-e-f\) and \(s_n=w_n+w_n^*+r\). The three supports show that \(s_n=s_n^*\) and \(s_n^2=1\). Because \(e,f,r\) are in \(M_\varphi\), the state has no mixed block terms: for distinct such projections \(p,q\), \(\varphi(pxq)=\varphi(qpx)=0\). Conjugation by \(s_n\) swaps the \(e\) and \(f\) blocks and fixes the \(r\) block. The error on \(eMe\) is \(\varepsilon_n\); the error on \(fMf\) is the same, transported by the isomorphism \(x\mapsto w_nxw_n^*\). Compression has norm one, so
-
-\begin{equation*}
-\|s_n\varphi s_n-\varphi\|\le2\varepsilon_n\longrightarrow0.
-\tag{BSI.8}
-\end{equation*}
-
-Thus \((s_n)\in\mathrm{AC}(\varphi)\). However,
-
-\begin{equation*}
-[s_n,e]=w_n-w_n^*,\qquad
- [s_n,e]^*[s_n,e]=e+f,\qquad
- \|[s_n,e]\|_\varphi^2=2c>0.
-\tag{BSI.9}
-\end{equation*}
-
-This contradicts \(e\in B_\varphi\). There is no such pair of nonzero orthogonal projections. Adding the residual \(r\) made the test sequence unitary on all of \(M\); no unitary extension of an unmatched complement was assumed.
+Constant centralizer tests also give \(B\subseteq(N_\theta)'\cap N\). Combining the two inclusions proves (BHG.3).
 \end{proof}
 
-\begin{unit}[{The centralizer intersection is countably atomic and disjoint nonempty atom subsets have unequal total state mass}\unittag{0DWU}]\label{oa:the-centralizer-intersection-is-countably-atomic-and-disjoint-nonempty-atom-subsets-have-unequal-total-state}
+\begin{unit}[{A state-preserving expectation preserves exactly the functional norm of a state commutator from its range}\unittag{0DVD}]\label{oa:bc-fibres-a-state-preserving-expectation-preserves-exactly-the-functional-norm-of-a-state-commuta}
 \insetting{oa:OA.6.07:e12}
-Apply this to \(A\) from \unitlink{oa:the-bicentralizer-commutes-with-the-state-centralizer-and-their-intersection-is-central-in-the-centralizer}{(BSI.6)} and \(\rho=\varphi|_A\). Distinct minimal nonzero projections in an abelian algebra are orthogonal: their product is a subprojection of each, hence is either zero or both. They form a countable family \((p_i)\), since their positive state values sum to at most one. Its strong sum is a projection \(p\). If \(r=1-p\ne0\), this residual contains no minimal projection. Equation \unitlink{oa:an-atomless-corner-with-faithful-normal-finite-measure-has-a-subprojection-of-every-intermediate-prescribed}{(BSI.10)}, with \(t=\varphi(r)/2\), gives two nonzero orthogonal projections of equal value, contradicting Section 2. Thus \(\sum_i p_i=1\).
-
-For completeness, \(p_iA p_i=\mathbb Cp_i\). Otherwise a nonscalar selfadjoint element in that corner would have a proper nonzero spectral projection, contradicting minimality. Every \(a\in A\) consequently has the unique form \(a=\sum_i a_i p_i\), with \(\sup_i|a_i|=\|a\|\). Conversely each bounded scalar family defines such a strong sum in \(A\); its finite sums are uniformly bounded and the projection tails tend strongly to zero. Hence \(A\cong\ell^\infty(I)\), proving atomicity. Its state is
+Let \(E:N\to P\) be a \(\theta\)-preserving conditional expectation, and put \(\theta_P=\theta|_P\). For \(x\in P\), bimodularity gives
 
 \begin{equation*}
-\varphi\left(\sum_i a_i p_i\right)=\sum_i c_i a_i,
- \qquad c_i=\varphi(p_i)>0,\quad\sum_i c_i=1.
-\tag{BSI.11}
+x\theta-\theta x=(x\theta_P-\theta_Px)\circ E.
+\tag{BHG.4}
 \end{equation*}
 
-Section 2 says more than distinct individual weights: two disjoint nonempty subsets of the atoms cannot have equal sums of their \(c_i\)'s. This includes infinite subsets, by normality.
+\begin{equation*}
+\|x\theta-\theta x\|=
+\|x\theta_P-\theta_Px\|.
+\tag{BHG.5}
+\end{equation*}
+
+The symmetric seminorms also agree on \(P\).
 \end{unit}
-\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
-
+\unitrefs{\cite[{§3, Proposition 3.4 and its proof, state-commutator functional equality through the state-preserving expectation}]{OA.6.07:HI17}}
 \begin{proof}
-We supply the measure-splitting argument needed to turn Section 2 into atomicity. Let \(D\) be an abelian von Neumann algebra with faithful normal finite positive functional \(\rho\), and suppose a nonzero projection \(r\in D\) contains no minimal nonzero projection.
-
-Every nonzero \(q\le r\) contains nonzero projections of arbitrarily small positive \(\rho\)-value. Indeed split \(q\) into two nonzero orthogonal subprojections; retain one with value at most \(\rho(q)/2\), and repeat. None of the retained projections is minimal, so this iteration continues.
-
-For \(0<t<\rho(r)\), order the projections \(p\le r\) satisfying \(\rho(p)\le t\) by inclusion. A chain has an upper bound: its increasing projection supremum remains under \(r\), and normality gives value at most \(t\). Choose a maximal such \(p\). If \(\rho(p)<t\), then \(r-p\ne0\), and the preceding construction gives a nonzero \(q\le r-p\) with \(\rho(q)\le t-\rho(p)\). The projection \(p+q\) contradicts maximality. Therefore
+Indeed, both sides evaluated at \(a\in N\) are
+\(\theta_P(E(a)x-xE(a))\). A positive unital conditional expectation is contractive, so (BHG.4) gives one norm inequality. Restricting to \(P\) gives the other. Hence
 
 \begin{equation*}
-\text{for every }0<t<\rho(r),\quad
- \text{some }p\le r\text{ satisfies }\rho(p)=t.
-\tag{BSI.10}
+\|x\theta-\theta x\|=
+\|x\theta_P-\theta_Px\|.
+\tag{BHG.5}
 \end{equation*}
 \end{proof}
 
-\begin{unit}[{An injective separable-predual type \(\mathrm{III}_1\) factor has trivial bicentralizers and norm-dense faithful states with irreducible centralizer}\unittag{0DWV}]\label{oa:an-injective-separable-predual-type-iii-factor-has-trivial-bicentralizers-and-norm-dense-faithful-states-with}
+\begin{proposition}[{Expected subalgebras of the bicentralizer equal their own restricted-state bicentralizers}\unittag{0DVE}]\label{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}
 \insetting{oa:OA.6.07:e12}
-The relative-commutant theorem RCC5 applies to exactly the trace-scaling presentation \unitlink{oa:the-actual-dominant-centralizer-of-an-injective-separable-predual-type-iii-factor-is-the-injective}{(BSI.16)}. It states
+\begin{equation*}
+\mathrm B(C,\rho|_C)=C.
+\tag{BHG.7}
+\end{equation*}
+
+This implication needs the expectation. Merely being a subalgebra does not give the functional-norm equality \unitlink{oa:bc-fibres-a-state-preserving-expectation-preserves-exactly-the-functional-norm-of-a-state-commuta}{(BHG.5)}.
+\end{proposition}
+\unitrefs{\cite[{§3, Proposition 3.4 and its proof, state-commutator functional equality through the state-preserving expectation}]{OA.6.07:HI17}}
+\begin{proof}
+Put \(B=\mathrm B(N,\theta)\) and \(\rho=\theta|_B\). The structure theorem quoted in Section 01 supplies a \(\theta\)-preserving expectation onto \(B\). Formula \unitlink{oa:bc-fibres-a-state-preserving-expectation-preserves-exactly-the-functional-norm-of-a-state-commuta}{(BHG.5)} gives a short proof of its idempotence assertion. If a bounded sequence \(x_k\in B\) centralizes \(\rho\) asymptotically, it centralizes \(\theta\) asymptotically in \(N\). Every \(a\in B\) therefore satisfies \(\|[a,x_k]\|_\rho^\#\to0\). Thus
 
 \begin{equation*}
-N'\cap(N\rtimes_\theta\mathbb R)=Z(N)=\mathbb C1.
-\tag{BSI.19}
+\mathrm B(B,\rho)=B.
+\tag{BHG.6}
 \end{equation*}
-\end{unit}
-\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
 
-\begin{proof}
-Its proof uses the normal coefficient embedding throughout, so the relative commutant here is that of the specified centralizer in \(M\).
-
-For \(x\in M\), apply the averages of Section 5 to the finite-dimensional sequence in Section 6. Every conjugate stays in \(M\), and \(M\) is ultraweakly closed in \(B(H)\). The limit therefore lies in \(N'\cap M\), not merely in the ambient commutant. Equation (BSI.19) makes it scalar. Thus the dominant-weight averaging condition holds for \(\Phi\).
-
-PDC08 now proves both conclusions:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Every faithful normal state \(\varphi\) on \(M\) has \(B_\varphi=\mathbb C1\).
-\item
-  Faithful normal states with irreducible centralizer are norm dense in the full normal state space of \(M\).
-\end{enumerate}
-
-The dominant-weight comparison already included in PDC also makes scalar averaging hold for every faithful dominant weight. The density assertion includes approximation of nonfaithful normal states. We have used injectivity only to obtain injectivity of the dominant centralizer and its finite-dimensional approximations; all intervening averaging and commutation arguments have been given explicitly.
+More generally, if \(C\subseteq B\) admits a \(\rho\)-preserving expectation, the same argument, first lifting its test sequences to \(B\), proves
+\begin{equation*}
+\mathrm B(C,\rho|_C)=C.
+\tag{BHG.7}
+\end{equation*}
 \end{proof}
 
-\begin{lemma}[{The bicentralizer commutes with the state centralizer and their intersection is central in the centralizer}\unittag{0DWW}]\label{oa:the-bicentralizer-commutes-with-the-state-centralizer-and-their-intersection-is-central-in-the-centralizer}
-\insetting{oa:OA.6.07:e11}
-From now through Section 3, assume that \(M\) is a type \(\mathrm{III}_1\) factor with separable predual. Every constant sequence from \(M_\varphi\) lies in \(\mathrm{AC}(\varphi)\). Equation (BSI.1) and separation of \(\xi\) therefore imply
-
-\begin{equation*}
-A:=B_\varphi\cap M_\varphi\subset Z(M_\varphi).
-\tag{BSI.6}
-\end{equation*}
-
-In particular \(A\) is an abelian von Neumann algebra.
-\end{lemma}
-\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
-
-
-\unitrefs{\cite[{XVIII §3, Lemmas 3.1, 3.3, Corollaries 3.2, 3.7 and Proposition 3.4, pp. 329–334}]{OA.6.07:Tak03b}}
-
-
-\section{The support corner, ultrapower functional norms and hypercentral tests}\label{oa:OA.6.07:s7}
 \begin{setting}{oa:OA.6.07:e13}
+\item \(C\) has separable predual, \(\chi\) is a faithful normal state and \(B(C,\chi)=C\).
+\item Use the central factor disintegration over a standard probability base with normalized faithful fibre states \(\chi_t\).
+\end{setting}
+\begin{lemma}[{An algebra equal to its bicentralizer has state centralizer equal to its centre}\unittag{0DVF}]\label{oa:bc-fibres-an-algebra-equal-to-its-bicentralizer-has-state-centralizer-equal-to-its-centre}
+\insetting{oa:OA.6.07:e13}
+Constant sequences in the centralizer are permissible tests. Therefore any algebra \((C,\chi)\) satisfying \(\mathrm B(C,\chi)=C\) satisfies
+
+\begin{equation*}
+C_\chi=Z(C).
+\tag{BHG.8}
+\end{equation*}
+\end{lemma}
+\unitrefs{\cite[{§3, Propositions 3.3–3.4, commutation with constant sequences and self-bicentrality}]{OA.6.07:HI17}}
+\begin{proof}
+The inclusion from left to right follows by testing each \(a\in C\) against a constant element of \(C_\chi\). The reverse inclusion follows directly from the centralizer definition.
+\end{proof}
+
+\begin{lemma}[{Each bicentralizer element lies in a separable expected subalgebra equal to its own bicentralizer}\unittag{0DVG}]\label{oa:bc-fibres-each-bicentralizer-element-lies-in-a-separable-expected-subalgebra-equal-to-its-own-bic}
+\insetting{oa:OA.6.07:e12}
+For every \(a\in B\), there is a unital subalgebra \(C\subseteq B\), containing \(a\), with separable predual and a \(\rho\)-preserving faithful normal expectation from \(B\) onto \(C\). It satisfies \unitlink{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}{(BHG.7)}.
+\end{lemma}
+\unitrefs{\cite[{§3, Propositions 3.3–3.4, relative-commutant realization, the state-preserving expectation and self-bicentrality}]{OA.6.07:HI17}}
+\begin{proof}
+Set
+
+\begin{equation*}
+C=\{\sigma_q^\rho(a):q\in\mathbb Q\}''
+\quad\text{inside }B,
+\tag{BHG.9}
+\end{equation*}
+
+with the unit and adjoints included when taking the generated algebra. Every real modular translate of a generator is a strong\(^*\) limit of rational translates, since modular time is strongly\(^*\) continuous on bounded orbits. Thus it belongs to \(C\). Normality of each automorphism extends this to the algebra generated by those elements, and applying negative time proves \(\sigma_t^\rho(C)=C\). The modular expectation theorem supplies the stated expectation.
+
+Here is the separability argument, rather than an assumption about \(B_*\). In the faithful GNS representation for \(\rho\), let
+\(H_C=\overline{C\xi_\rho}\). The norm-closed unital \(C^*\) algebra generated by the countable set in (BHG.9) is norm separable: rational complex star polynomials form a countable norm-dense set. Kaplansky density shows that its vectors applied to \(\xi_\rho\) are dense in \(H_C\). Hence \(H_C\) is separable. The representation of \(C\) on \(H_C\) is faithful, because \(c\xi_\rho=0\) implies \(\rho(c^*c)=0\), and normal by the faithful-state GNS construction. Its concrete predual is a quotient of the trace class on \(H_C\). The trace class is separable: finite matrices with rational complex entries in a fixed countable orthonormal basis are dense, first by finite-rank approximation and then by finite-dimensional approximation. Thus \(C_*\) is separable. Finally \unitlink{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}{(BHG.7)} follows from Section 02.
+\end{proof}
+
+\begin{unit}[{Normalized faithful fibre states admit countably many measurable strong-star dense contraction tests}\unittag{0DVH}]\label{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}
+\insetting{oa:OA.6.07:e13}
+\[
+f_y(t)=\|y_t\chi_t-\chi_t y_t\|.
+\]
+\end{unit}
+\unitrefs{\cite[{IV §8, Theorem 8.2 (Borel choice), Theorem 8.18 (decomposable algebra and its commutant), Theorem 8.21 (existence of disintegration)}]{OA.6.07:Tak79}}
+\begin{proof}
+Let \(C\) have separable predual, let \(\chi\) be a faithful normal state, and suppose \(\mathrm B(C,\chi)=C\). Its faithful GNS representation is separable. Here is the predual argument if this has not already been supplied by Section 03. Evaluations on a norm-dense countable family in \(C_*\) metrize the weak\(^*\) topology of the operator unit ball. Diagonal subsequences of these bounded scalar evaluations have limits defining bounded linear functionals on \(C_*\); predual duality represents each such limit by a contraction of \(C\). Thus this metric ball is compact and has a countable weak\(^*\)-dense set. Rational convex combinations give strong\(^*\) density in the GNS representation by the real Hilbert-space separation argument below, since its vector coefficients are normal. Applying these contractions to the cyclic vector proves separability of the GNS Hilbert space.
+
+Apply the central decomposition theorem from Section 01 in this representation. After discarding a null set, write
+
+\begin{equation*}
+C=\int_X^\oplus C_t\,d\nu(t),\qquad
+Z(C)=L^\infty(X,\nu),\qquad
+\chi(c)=\int_X\chi_t(c_t)\,d\nu(t),
+\tag{BHG.10}
+\end{equation*}
+
+where \(\nu\) is a probability measure on a standard base, every \(C_t\) acts on a separable Hilbert space and is a nonzero factor, and every \(\chi_t\) is a faithful normal state.
+
+For clarity, the state normalization follows from the vector statement of that theorem. Decompose the cyclic separating GNS vector as \(\xi_t\). It remains cyclic and separating almost everywhere. Its squared norm \(w(t)=\|\xi_t\|^2\) is positive almost everywhere. Replace the original base measure \(\mu\) by \(d\nu=w\,d\mu\), and use the unit vectors \(\eta_t=w(t)^{-1/2}\xi_t\). Their vector states are \(\chi_t\), and integration gives (BHG.10). The equivalent measures have the same null sets and the same essentially bounded operator fields. This change can be implemented on the Hilbert integral by multiplication by \(w^{-1/2}\).
+
+We require a countable family of measurable contractions \(d_j(t)\) which is strong\(^*\) dense in the unit ball of every \(C_t\) on one conull set. DC-03 supplies countably many measurable contractions weak-operator dense in those balls. Close this family under finite rational convex combinations. It stays countable, measurable and contractive. Its values are strong\(^*\) dense, as follows.
+
+Fix a fibre, a contraction \(x\), finitely many vectors \(v_1,\ldots,v_m\), and map a contraction \(y\) to
+
+\begin{equation*}
+\bigl(yv_1,\ldots,yv_m,y^*v_1,\ldots,y^*v_m\bigr)
+\tag{BHG.11}
+\end{equation*}
+
+in a real Hilbert space. Weak operator approximation gives weak approximation of this tuple. The weak closure and norm closure of a convex set in a Hilbert space coincide: if a point lies outside the norm closure, the nearest-point separation argument, or Hahn--Banach, separates it by a continuous real linear functional, which is weakly continuous. Consequently finite convex combinations approximate (BHG.11) in norm. Rational approximations of their coefficients retain this approximation and the convex-combination bound. This proves strong\(^*\) density. We include zero in the family.
+
+Every \(d_j=\int d_j(t)\) belongs to \(C\). For a measurable contraction field \(y_t\), put
+
+This function is measurable because
+
+\begin{equation*}
+f_y(t)=\sup_j
+\bigl|\chi_t(d_j(t)y_t-y_t d_j(t))\bigr|.
+\tag{BHG.12}
+\end{equation*}
+
+The supremum is correct by strong\(^*\) density and continuity of a normal functional on bounded strong\(^*\) convergent sequences. Each scalar term is a measurable vector coefficient.
+
+The following continuity is also needed when selecting witnesses. In one fibre, with unit vector \(\eta\) for \(\chi_t\),
+
+\begin{equation*}
+\|u\chi_t\|\leq\|u\eta\|,\qquad
+\|\chi_tu\|\leq\|u^*\eta\|.
+\tag{BHG.13}
+\end{equation*}
+
+These inequalities follow by evaluating on an arbitrary contraction and using Cauchy--Schwarz. Thus \(y\mapsto\|y\chi_t-\chi_ty\|\) is continuous on the operator unit ball in the strong\(^*\) topology. For fixed \(a\), the function \(y\mapsto\|[a,y]\|_{\chi_t}^\#\) is continuous there too: both the product and its adjoint act continuously on each fixed vector when the operators are uniformly bounded.
+\end{proof}
+
+\begin{lemma}[{The centralizer of the normalized factor state is scalar almost everywhere in a self-bicentralizing separable algebra}\unittag{0DVI}]\label{oa:bc-fibres-the-centralizer-of-the-normalized-factor-state-is-scalar-almost-everywhere-in-a-self-bi}
+\insetting{oa:OA.6.07:e13}
+In \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.10)}, \((C_t)_{\chi_t}=\mathbb C1\) for almost every \(t\).
+\end{lemma}
+\unitrefs{\cite[{IV §8, Theorem 8.2 (Borel choice), Theorem 8.18 (decomposable algebra and its commutant), Theorem 8.21 (existence of disintegration)}]{OA.6.07:Tak79}}
+\begin{proof}
+Equation \unitlink{oa:bc-fibres-an-algebra-equal-to-its-bicentralizer-has-state-centralizer-equal-to-its-centre}{(BHG.8)} gives \(C_\chi=Z(C)\). We pass this equality to the fibres by measurable closed equations.
+
+For each \(t\), the operator unit ball of \((C_t)_{\chi_t}\) is described by the equations defining membership of the unit ball of \(C_t\), together with
+
+\begin{equation*}
+\chi_t(y d_j(t)-d_j(t)y)=0\qquad(j\geq1).
+\tag{BHG.14}
+\end{equation*}
+
+The membership equations are the countably many commutation equations with the measurable commutant generators supplied by DC-03. Use the ambient compact weak operator ball of \(B(\ell^2)\), and impose the measurable fibre-support projection as in that proof if dimensions vary. For fixed \(t\), every equation is weak-operator continuous in \(y\): the terms in (BHG.14) are finite vector coefficients of \(y\). For fixed \(y\), they are measurable in \(t\). They determine the centralizer because the \(d_j(t)\) are strong\(^*\) dense and the functional in their place is normal. The zero operator supplies a point in every solution set.
+
+DC-02 therefore gives measurable contractions \(s_l(t)\) weak-operator dense in the unit ball of \((C_t)_{\chi_t}\). Their integrals \(s_l\) belong to \(C_\chi\): for every \(b\in C\), integrate the fibre identities \(\chi_t(s_l(t)b_t)=\chi_t(b_t s_l(t))\). Thus \(s_l\in Z(C)\). Under the central decomposition, this means that \(s_l(t)\) is scalar almost everywhere. There are only countably many \(l\), so all these statements hold on one conull set. The scalar unit ball is weak-operator closed. Density of the selectors now implies that the entire unit ball of \((C_t)_{\chi_t}\) is scalar on that set. The unit belongs to the centralizer, proving equality.
+\end{proof}
+
+\begin{lemma}[{The factors in the central decomposition of a separable self-bicentralizing algebra equal their own bicentralizers almost everywhere}\unittag{0DVJ}]\label{oa:bc-fibres-the-factors-in-the-central-decomposition-of-a-separable-self-bicentralizing-algebra-equ}
+\insetting{oa:OA.6.07:e13}
+In \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.10)}, \(\mathrm B(C_t,\chi_t)=C_t\) for almost every \(t\).
+\end{lemma}
+\unitrefs{\cite[{§3, Propositions 3.2–3.4, sequence criteria and self-bicentrality}]{OA.6.07:HI17}}
+\begin{proof}
+Let \(d_j\) be the family from Section 04. For positive integers \(j,r\), define the measurable functions
+
+\begin{equation*}
+f_r(t)=\|d_r(t)\chi_t-\chi_t d_r(t)\|,
+\qquad
+g_{jr}(t)=\|[d_j(t),d_r(t)]\|_{\chi_t}^\#.
+\tag{BHG.15}
+\end{equation*}
+
+Measurability of the first is \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.12)}, and that of the second follows from the vector-state formula. For positive rational \(\varepsilon\), define
+
+\begin{equation*}
+E_{j,\varepsilon}
+=\bigcap_{k\geq1}\ \bigcup_{r\geq1}
+\{t:f_r(t)<1/k,\ g_{jr}(t)>\varepsilon\}.
+\tag{BHG.16}
+\end{equation*}
+
+These sets are measurable. If \(d_j(t)\) fails to belong to \(\mathrm B(C_t,\chi_t)\), a subsequence of bounded witnesses, scaled to contractions, has commutator seminorm bounded below by a positive number while its state-commutator norms tend to zero. For each \(k\), choose one witness with state error strictly below \(1/(2k)\), and approximate it strongly\(^*\) by a member of the family \(d_r(t)\). By the continuity in \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.13)}, this gives both strict inequalities in (BHG.16), for one fixed positive rational \(\varepsilon\) smaller than the commutator lower bound. Hence that fibre lies in some \(E_{j,\varepsilon}\).
+
+Suppose \(E=E_{j,\varepsilon}\) has positive measure. For each \(k\) and \(t\in E\), choose the least integer \(r=r_k(t)\) satisfying the two inequalities in (BHG.16). Least-index choice from countably many measurable tests is measurable. Put
+
+\begin{equation*}
+y_k(t)=
+\begin{cases}
+d_{r_k(t)}(t),&t\in E,\\
+0,&t\notin E.
+\end{cases}
+\tag{BHG.17}
+\end{equation*}
+
+Each field is measurable and contractive, so it defines \(y_k\in C\). For every contraction \(b\in C\), disintegration gives
+
+\begin{equation*}
+\begin{aligned}
+|(y_k\chi-\chi y_k)(b)|
+&\leq\int_E f_{r_k(t)}(t)\,d\nu(t)\\
+&\leq 1/k.
+\end{aligned}
+\tag{BHG.18}
+\end{equation*}
+
+Thus \(\|y_k\chi-\chi y_k\|\to0\). On the other hand,
+
+\begin{equation*}
+\|[d_j,y_k]\|_\chi^{\#\,2}
+=\int_E g_{j,r_k(t)}(t)^2\,d\nu(t)
+\geq\varepsilon^2\nu(E)>0.
+\tag{BHG.19}
+\end{equation*}
+
+This contradicts \(d_j\in C=\mathrm B(C,\chi)\). Therefore every \(E_{j,\varepsilon}\) has measure zero.
+
+The index set of pairs \((j,\varepsilon)\) is countable. Outside their union, every \(d_j(t)\) belongs to \(\mathrm B(C_t,\chi_t)\). The latter is a von Neumann algebra by the bicentralizer structure theorem, and the \(d_j(t)\) are strong\(^*\) dense in the full unit ball of \(C_t\). Hence it equals \(C_t\). This proves the lemma.
+\end{proof}
+
+\begin{setting}{oa:OA.6.07:e14}
+\item \(M\) has separable predual, \(\varphi\) is a faithful normal state and \(\omega\) is a free ultrafilter on \(\mathbb N\).
+\item \(Q=M^\omega\), \(A=M'\cap Q\), \(\psi=\varphi^\omega|_A\) and \(F=M_\omega\).
+\end{setting}
+\begin{corollary}[{The commutant of the asymptotic centralizer inside the ultrapower relative commutant equals its centre}\unittag{0DVK}]\label{oa:bc-fibres-the-commutant-of-the-asymptotic-centralizer-inside-the-ultrapower-relative-commutant-eq}
+\insetting{oa:OA.6.07:e14}
+Let \(M\) have separable predual and a faithful normal state \(\varphi\), and fix a free ultrafilter \(\omega\) on \(\mathbb N\). In the notation of HUC, put
+
+\[
+Q=M^\omega,\qquad A=M'\cap Q,\qquad
+\psi=\varphi^\omega|_A,\qquad F=M_\omega.
+\]
+
+Then
+
+\begin{equation*}
+F'\cap A=Z(F).
+\tag{BHG.20}
+\end{equation*}
+\end{corollary}
+\unitrefs{\cite[{§4.4, Proposition 4.35, centralizer of the Golodets state on the relative commutant}]{OA.6.07:AH14}}
+\begin{proof}
+HUC-06 and HUC-07 give \(A_\psi=F\) and \(F'\cap A=\mathrm B(A,\psi)\). The state \(\psi\) is faithful and normal; its algebra need not be separable. Apply \unitlink{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}{(BHG.3)} to get
+
+\[
+F'\cap A=\mathrm B(A,\psi)\subseteq Z(A_\psi)=Z(F).
+\]
+
+The reverse inclusion holds because \(F\subseteq A\). This proves (BHG.20). The quotient identities of NHC-02 now give the equality of its weaker-input and predual-centralizing hypercentral sequence spaces. In particular a bounded fixed-operator-central sequence which asymptotically commutes with every predual-centralizing sequence is itself predual centralizing. \(\square\)
+
+The separability of \(M_*\) is used in HUC's coordinate diagonal. Separability of \(A_*\) is neither asserted nor required. The type \(\mathrm{III}_1\) theorem is applied only after passing to separable factor fibres.
+\end{proof}
+
+\begin{unit}[{In an abelian algebra with faithful normal state the bicentralizer and state centralizer equal the whole algebra}\unittag{0DVL}]\label{oa:bc-fibres-in-an-abelian-algebra-with-faithful-normal-state-the-bicentralizer-and-state-centralize}
+\insetting{oa:OA.6.07:e12}
+Let \(N\) be any abelian von Neumann algebra with a faithful normal state. Determine its bicentralizer and verify \unitlink{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}{(BHG.3)}.
+\end{unit}
+\unitrefs{\cite[{§3, definitions before Proposition 3.2, ordinary-sequence bicentralizer and centralizer}]{OA.6.07:HI17}}
+\begin{proof}
+\emph{Solution.} Every commutator of algebra elements is zero. Every element therefore passes every test in (BHG.2), so \(\mathrm B(N,\theta)=N\). Commutativity also gives \(N_\theta=N\) and \(Z(N_\theta)=N\). The algebra need not have separable predual. For a specified element, Section 03 uses only its countably generated subalgebra, which in this case is simply the abelian algebra generated by that element and its adjoint.
+\end{proof}
+
+\begin{example}[{The bicentralizer of a two-level matrix state with distinct positive eigenvalues is the diagonal algebra}\unittag{0DVM}]\label{oa:bc-fibres-the-bicentralizer-of-a-two-level-matrix-state-with-distinct-positive-eigenvalues-is-the}
+\insetting{oa:OA.6.07:e12}
+Let \(N=M_2(\mathbb C)\) and \(\theta(x)=\operatorname{Tr}(\operatorname{diag}(s,t)x)\), with \(s,t>0\), \(s+t=1\), and \(s\ne t\). Compute \(\mathrm B(N,\theta)\).
+\end{example}
+\unitrefs{\cite[{§3, definitions before Proposition 3.2, applied in finite dimensions}]{OA.6.07:HI17}}
+\begin{proof}
+\emph{Solution.} Its centralizer is the diagonal algebra \(D\). Constant tests from \(D\) force \(\mathrm B(N,\theta)\subseteq D'\cap M_2=D\). Conversely, if a bounded sequence centralizes \(\theta\) asymptotically, its off-diagonal entries tend to zero. Indeed its commutator with the density matrix has trace norm tending to zero, and each off-diagonal entry is multiplied by the nonzero scalar \(s-t\) or its negative. Thus its commutator with any fixed diagonal matrix tends to zero in operator norm. Every diagonal matrix belongs to the bicentralizer, giving \(\mathrm B(N,\theta)=D=Z(N_\theta)\). The bicentralizer is abelian but is not the center \(\mathbb C1\) of the ambient factor.
+\end{proof}
+
+\subsection{The support corner, ultrapower functional norms and hypercentral tests}\label{oa:OA.6.07:s7}
+\begin{setting}{oa:OA.6.07:e15}
 \item \((M_{n},\varphi_{n})\) are von Neumann algebras with faithful normal states; \(\omega\) is a free ultrafilter on \(\mathbb N\).
 \item \(B\) is the bounded product, \(L\) the left state-null ideal, \(I=L\cap L^*\), \(N\) its two-sided normalizer, \(Q=N/I\).
 \item \(R\) is the represented product bicommutant on the GNS Hilbert ultraproduct and \(p\) the support of its cyclic vector state.
 \item Take the constant sequence \((M,\varphi)\); \(A=M'\cap M^\omega\), \(\psi=\varphi^\omega|A\) and \(F=M_\omega\) is the predual asymptotic centralizer.
 \end{setting}
 \begin{theorem}[{For separable \(M_*\) the weak-input hypercentral commutant \(F'\cap A\) equals the ordinary-sequence bicentralizer \(B(A,\psi)\); equal input conventions hold exactly when it is contained in \(F\)}\unittag{0DWX}]\label{oa:ultraproduct-support-bicentralizer}
-\insetting{oa:OA.6.07:e13}
+\insetting{oa:OA.6.07:e15}
 Assume from now on that \(M_*\) is separable. The algebras \(A\) and \(F\) need not have separable predual. For \(a\in A\), put
 
 \[
@@ -1950,6 +2255,7 @@ Consequently the two hypercentral input conventions of NHC-02 agree exactly when
 \tag{HUC.22}
 \end{equation*}
 \end{theorem}
+\unitrefs{\cite[{§4.4, Propositions 4.29, 4.35 and Lemma 4.36, centralizer of the Golodets state on A=M′∩M\textasciicircum{}ω}]{OA.6.07:AH14}}
 \begin{proof}
 Constant sequences \(Y_k=Y\in A_\psi=F\) show immediately that \(\mathrm B(A,\psi)\subseteq F'\cap A\).
 
@@ -2010,314 +2316,58 @@ Finally \(Z(F)\subseteq F'\cap A\), and intersecting \(F'\cap A\) with \(A_\psi=
 Thus a general proof of the inclusion in (HUC.22) would settle the hypercentral identity. Neither \unitlink{oa:ultraproduct-support-centralizer}{(HUC.17)} nor (HUC.21) alone asserts that inclusion.
 \end{proof}
 
+\section{Central sequences under the dual modular action}\label{oa:OA.6.07:g6}
 
-\section{Bicentralizers and hypercentral sequences without separability of the test algebra}\label{oa:OA.6.07:s8}
-\begin{setting}{oa:OA.6.07:e14}
-\item \(N\) is a von Neumann algebra with faithful normal state \(\theta\).
-\item \(B(N,\theta)\) tests bounded sequences with predual state-commutator norm tending to zero, using the symmetric seminorm squared \(\theta(x^*x)+\theta(xx^*)\).
-\item \(B=B(N,\theta)\) and \(\rho=\theta|_B\).
-\end{setting}
-\begin{theorem}[{The bicentralizer of any faithful normal state lies in the centre of its centralizer}\unittag{0DVC}]\label{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}
-\insetting{oa:OA.6.07:e14}
-For every \((N,\theta)\) as above,
-
-\begin{equation*}
-\mathrm B(N,\theta)\subseteq Z(N_\theta).
-\tag{BHG.3}
-\end{equation*}
-
-In particular the bicentralizer is abelian. There is no assertion here that it always equals \(Z(N_\theta)\). In the particular central-sequence situation of Section 07, the extra reverse inclusion follows from HUC.
-\end{theorem}
-\begin{proof}
-First suppose \(C_*\) is separable and \(\mathrm B(C,\chi)=C\). By Sections 05--06, almost every factor fibre has scalar state centralizer and is its own bicentralizer. Each fibre has separable predual because it acts on a separable Hilbert space. If such a fibre is not scalar, the bicentralizer theorem makes it a type \(\mathrm{III}_1\) factor. The structure theorem for the bicentralizer then says
-
-\[
-\mathrm B(C_t,\chi_t)=\mathbb C1,
-\]
-
-contradicting \(\mathrm B(C_t,\chi_t)=C_t\ne\mathbb C1\). Thus almost every fibre is scalar, and \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.10)} shows that \(C\) is abelian.
-
-Now take arbitrary \((N,\theta)\) and \(a\in B=\mathrm B(N,\theta)\). Section 03 supplies an expected separable \(C\subseteq B\) containing \(a\), with \(\mathrm B(C,\rho|_C)=C\). The preceding paragraph makes \(C\) abelian. The modular group of a faithful normal state on an abelian algebra is trivial: in its GNS representation, \(\|c\xi\|=\|c^*\xi\|\), so the closed Tomita map is an antiunitary involution and its modular operator is the identity. Modular restriction for the state-preserving expectation therefore gives \(\sigma_t^\rho(a)=a\). Applying the same restriction to the expectation \(N\to B\) gives \(\sigma_t^\theta(a)=a\). Hence \(a\in N_\theta\).
-
-Constant centralizer tests also give \(B\subseteq(N_\theta)'\cap N\). Combining the two inclusions proves (BHG.3).
-\end{proof}
-
-\begin{unit}[{A state-preserving expectation preserves exactly the functional norm of a state commutator from its range}\unittag{0DVD}]\label{oa:bc-fibres-a-state-preserving-expectation-preserves-exactly-the-functional-norm-of-a-state-commuta}
-\insetting{oa:OA.6.07:e14}
-Let \(E:N\to P\) be a \(\theta\)-preserving conditional expectation, and put \(\theta_P=\theta|_P\). For \(x\in P\), bimodularity gives
-
-\begin{equation*}
-x\theta-\theta x=(x\theta_P-\theta_Px)\circ E.
-\tag{BHG.4}
-\end{equation*}
-
-\begin{equation*}
-\|x\theta-\theta x\|=
-\|x\theta_P-\theta_Px\|.
-\tag{BHG.5}
-\end{equation*}
-
-The symmetric seminorms also agree on \(P\).
-\end{unit}
-\begin{proof}
-Indeed, both sides evaluated at \(a\in N\) are
-\(\theta_P(E(a)x-xE(a))\). A positive unital conditional expectation is contractive, so (BHG.4) gives one norm inequality. Restricting to \(P\) gives the other. Hence
-
-\begin{equation*}
-\|x\theta-\theta x\|=
-\|x\theta_P-\theta_Px\|.
-\tag{BHG.5}
-\end{equation*}
-\end{proof}
-
-\begin{proposition}[{Expected subalgebras of the bicentralizer equal their own restricted-state bicentralizers}\unittag{0DVE}]\label{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}
-\insetting{oa:OA.6.07:e14}
-\begin{equation*}
-\mathrm B(C,\rho|_C)=C.
-\tag{BHG.7}
-\end{equation*}
-
-This implication needs the expectation. Merely being a subalgebra does not give the functional-norm equality \unitlink{oa:bc-fibres-a-state-preserving-expectation-preserves-exactly-the-functional-norm-of-a-state-commuta}{(BHG.5)}.
-\end{proposition}
-\begin{proof}
-Put \(B=\mathrm B(N,\theta)\) and \(\rho=\theta|_B\). The structure theorem quoted in Section 01 supplies a \(\theta\)-preserving expectation onto \(B\). Formula \unitlink{oa:bc-fibres-a-state-preserving-expectation-preserves-exactly-the-functional-norm-of-a-state-commuta}{(BHG.5)} gives a short proof of its idempotence assertion. If a bounded sequence \(x_k\in B\) centralizes \(\rho\) asymptotically, it centralizes \(\theta\) asymptotically in \(N\). Every \(a\in B\) therefore satisfies \(\|[a,x_k]\|_\rho^\#\to0\). Thus
-
-\begin{equation*}
-\mathrm B(B,\rho)=B.
-\tag{BHG.6}
-\end{equation*}
-
-More generally, if \(C\subseteq B\) admits a \(\rho\)-preserving expectation, the same argument, first lifting its test sequences to \(B\), proves
-\begin{equation*}
-\mathrm B(C,\rho|_C)=C.
-\tag{BHG.7}
-\end{equation*}
-\end{proof}
-
-\begin{setting}{oa:OA.6.07:e15}
-\item \(C\) has separable predual, \(\chi\) is a faithful normal state and \(B(C,\chi)=C\).
-\item Use the central factor disintegration over a standard probability base with normalized faithful fibre states \(\chi_t\).
-\end{setting}
-\begin{lemma}[{An algebra equal to its bicentralizer has state centralizer equal to its centre}\unittag{0DVF}]\label{oa:bc-fibres-an-algebra-equal-to-its-bicentralizer-has-state-centralizer-equal-to-its-centre}
-\insetting{oa:OA.6.07:e15}
-Constant sequences in the centralizer are permissible tests. Therefore any algebra \((C,\chi)\) satisfying \(\mathrm B(C,\chi)=C\) satisfies
-
-\begin{equation*}
-C_\chi=Z(C).
-\tag{BHG.8}
-\end{equation*}
-\end{lemma}
-\begin{proof}
-The inclusion from left to right follows by testing each \(a\in C\) against a constant element of \(C_\chi\). The reverse inclusion follows directly from the centralizer definition.
-\end{proof}
-
-\begin{lemma}[{Each bicentralizer element lies in a separable expected subalgebra equal to its own bicentralizer}\unittag{0DVG}]\label{oa:bc-fibres-each-bicentralizer-element-lies-in-a-separable-expected-subalgebra-equal-to-its-own-bic}
-\insetting{oa:OA.6.07:e14}
-For every \(a\in B\), there is a unital subalgebra \(C\subseteq B\), containing \(a\), with separable predual and a \(\rho\)-preserving faithful normal expectation from \(B\) onto \(C\). It satisfies \unitlink{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}{(BHG.7)}.
-\end{lemma}
-\begin{proof}
-Set
-
-\begin{equation*}
-C=\{\sigma_q^\rho(a):q\in\mathbb Q\}''
-\quad\text{inside }B,
-\tag{BHG.9}
-\end{equation*}
-
-with the unit and adjoints included when taking the generated algebra. Every real modular translate of a generator is a strong\(^*\) limit of rational translates, since modular time is strongly\(^*\) continuous on bounded orbits. Thus it belongs to \(C\). Normality of each automorphism extends this to the algebra generated by those elements, and applying negative time proves \(\sigma_t^\rho(C)=C\). The modular expectation theorem supplies the stated expectation.
-
-Here is the separability argument, rather than an assumption about \(B_*\). In the faithful GNS representation for \(\rho\), let
-\(H_C=\overline{C\xi_\rho}\). The norm-closed unital \(C^*\) algebra generated by the countable set in (BHG.9) is norm separable: rational complex star polynomials form a countable norm-dense set. Kaplansky density shows that its vectors applied to \(\xi_\rho\) are dense in \(H_C\). Hence \(H_C\) is separable. The representation of \(C\) on \(H_C\) is faithful, because \(c\xi_\rho=0\) implies \(\rho(c^*c)=0\), and normal by the faithful-state GNS construction. Its concrete predual is a quotient of the trace class on \(H_C\). The trace class is separable: finite matrices with rational complex entries in a fixed countable orthonormal basis are dense, first by finite-rank approximation and then by finite-dimensional approximation. Thus \(C_*\) is separable. Finally \unitlink{oa:bc-fibres-expected-subalgebras-of-the-bicentralizer-equal-their-own-restricted-state-bicentralize}{(BHG.7)} follows from Section 02.
-\end{proof}
-
-\begin{unit}[{Normalized faithful fibre states admit countably many measurable strong-star dense contraction tests}\unittag{0DVH}]\label{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}
-\insetting{oa:OA.6.07:e15}
-\[
-f_y(t)=\|y_t\chi_t-\chi_t y_t\|.
-\]
-\end{unit}
-\begin{proof}
-Let \(C\) have separable predual, let \(\chi\) be a faithful normal state, and suppose \(\mathrm B(C,\chi)=C\). Its faithful GNS representation is separable. Here is the predual argument if this has not already been supplied by Section 03. Evaluations on a norm-dense countable family in \(C_*\) metrize the weak\(^*\) topology of the operator unit ball. Diagonal subsequences of these bounded scalar evaluations have limits defining bounded linear functionals on \(C_*\); predual duality represents each such limit by a contraction of \(C\). Thus this metric ball is compact and has a countable weak\(^*\)-dense set. Rational convex combinations give strong\(^*\) density in the GNS representation by the real Hilbert-space separation argument below, since its vector coefficients are normal. Applying these contractions to the cyclic vector proves separability of the GNS Hilbert space.
-
-Apply the central decomposition theorem from Section 01 in this representation. After discarding a null set, write
-
-\begin{equation*}
-C=\int_X^\oplus C_t\,d\nu(t),\qquad
-Z(C)=L^\infty(X,\nu),\qquad
-\chi(c)=\int_X\chi_t(c_t)\,d\nu(t),
-\tag{BHG.10}
-\end{equation*}
-
-where \(\nu\) is a probability measure on a standard base, every \(C_t\) acts on a separable Hilbert space and is a nonzero factor, and every \(\chi_t\) is a faithful normal state.
-
-For clarity, the state normalization follows from the vector statement of that theorem. Decompose the cyclic separating GNS vector as \(\xi_t\). It remains cyclic and separating almost everywhere. Its squared norm \(w(t)=\|\xi_t\|^2\) is positive almost everywhere. Replace the original base measure \(\mu\) by \(d\nu=w\,d\mu\), and use the unit vectors \(\eta_t=w(t)^{-1/2}\xi_t\). Their vector states are \(\chi_t\), and integration gives (BHG.10). The equivalent measures have the same null sets and the same essentially bounded operator fields. This change can be implemented on the Hilbert integral by multiplication by \(w^{-1/2}\).
-
-We require a countable family of measurable contractions \(d_j(t)\) which is strong\(^*\) dense in the unit ball of every \(C_t\) on one conull set. DC-03 supplies countably many measurable contractions weak-operator dense in those balls. Close this family under finite rational convex combinations. It stays countable, measurable and contractive. Its values are strong\(^*\) dense, as follows.
-
-Fix a fibre, a contraction \(x\), finitely many vectors \(v_1,\ldots,v_m\), and map a contraction \(y\) to
-
-\begin{equation*}
-\bigl(yv_1,\ldots,yv_m,y^*v_1,\ldots,y^*v_m\bigr)
-\tag{BHG.11}
-\end{equation*}
-
-in a real Hilbert space. Weak operator approximation gives weak approximation of this tuple. The weak closure and norm closure of a convex set in a Hilbert space coincide: if a point lies outside the norm closure, the nearest-point separation argument, or Hahn--Banach, separates it by a continuous real linear functional, which is weakly continuous. Consequently finite convex combinations approximate (BHG.11) in norm. Rational approximations of their coefficients retain this approximation and the convex-combination bound. This proves strong\(^*\) density. We include zero in the family.
-
-Every \(d_j=\int d_j(t)\) belongs to \(C\). For a measurable contraction field \(y_t\), put
-
-This function is measurable because
-
-\begin{equation*}
-f_y(t)=\sup_j
-\bigl|\chi_t(d_j(t)y_t-y_t d_j(t))\bigr|.
-\tag{BHG.12}
-\end{equation*}
-
-The supremum is correct by strong\(^*\) density and continuity of a normal functional on bounded strong\(^*\) convergent sequences. Each scalar term is a measurable vector coefficient.
-
-The following continuity is also needed when selecting witnesses. In one fibre, with unit vector \(\eta\) for \(\chi_t\),
-
-\begin{equation*}
-\|u\chi_t\|\leq\|u\eta\|,\qquad
-\|\chi_tu\|\leq\|u^*\eta\|.
-\tag{BHG.13}
-\end{equation*}
-
-These inequalities follow by evaluating on an arbitrary contraction and using Cauchy--Schwarz. Thus \(y\mapsto\|y\chi_t-\chi_ty\|\) is continuous on the operator unit ball in the strong\(^*\) topology. For fixed \(a\), the function \(y\mapsto\|[a,y]\|_{\chi_t}^\#\) is continuous there too: both the product and its adjoint act continuously on each fixed vector when the operators are uniformly bounded.
-\end{proof}
-
-\begin{lemma}[{The centralizer of the normalized factor state is scalar almost everywhere in a self-bicentralizing separable algebra}\unittag{0DVI}]\label{oa:bc-fibres-the-centralizer-of-the-normalized-factor-state-is-scalar-almost-everywhere-in-a-self-bi}
-\insetting{oa:OA.6.07:e15}
-In \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.10)}, \((C_t)_{\chi_t}=\mathbb C1\) for almost every \(t\).
-\end{lemma}
-\begin{proof}
-Equation \unitlink{oa:bc-fibres-an-algebra-equal-to-its-bicentralizer-has-state-centralizer-equal-to-its-centre}{(BHG.8)} gives \(C_\chi=Z(C)\). We pass this equality to the fibres by measurable closed equations.
-
-For each \(t\), the operator unit ball of \((C_t)_{\chi_t}\) is described by the equations defining membership of the unit ball of \(C_t\), together with
-
-\begin{equation*}
-\chi_t(y d_j(t)-d_j(t)y)=0\qquad(j\geq1).
-\tag{BHG.14}
-\end{equation*}
-
-The membership equations are the countably many commutation equations with the measurable commutant generators supplied by DC-03. Use the ambient compact weak operator ball of \(B(\ell^2)\), and impose the measurable fibre-support projection as in that proof if dimensions vary. For fixed \(t\), every equation is weak-operator continuous in \(y\): the terms in (BHG.14) are finite vector coefficients of \(y\). For fixed \(y\), they are measurable in \(t\). They determine the centralizer because the \(d_j(t)\) are strong\(^*\) dense and the functional in their place is normal. The zero operator supplies a point in every solution set.
-
-DC-02 therefore gives measurable contractions \(s_l(t)\) weak-operator dense in the unit ball of \((C_t)_{\chi_t}\). Their integrals \(s_l\) belong to \(C_\chi\): for every \(b\in C\), integrate the fibre identities \(\chi_t(s_l(t)b_t)=\chi_t(b_t s_l(t))\). Thus \(s_l\in Z(C)\). Under the central decomposition, this means that \(s_l(t)\) is scalar almost everywhere. There are only countably many \(l\), so all these statements hold on one conull set. The scalar unit ball is weak-operator closed. Density of the selectors now implies that the entire unit ball of \((C_t)_{\chi_t}\) is scalar on that set. The unit belongs to the centralizer, proving equality.
-\end{proof}
-
-\begin{lemma}[{The factors in the central decomposition of a separable self-bicentralizing algebra equal their own bicentralizers almost everywhere}\unittag{0DVJ}]\label{oa:bc-fibres-the-factors-in-the-central-decomposition-of-a-separable-self-bicentralizing-algebra-equ}
-\insetting{oa:OA.6.07:e15}
-In \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.10)}, \(\mathrm B(C_t,\chi_t)=C_t\) for almost every \(t\).
-\end{lemma}
-\begin{proof}
-Let \(d_j\) be the family from Section 04. For positive integers \(j,r\), define the measurable functions
-
-\begin{equation*}
-f_r(t)=\|d_r(t)\chi_t-\chi_t d_r(t)\|,
-\qquad
-g_{jr}(t)=\|[d_j(t),d_r(t)]\|_{\chi_t}^\#.
-\tag{BHG.15}
-\end{equation*}
-
-Measurability of the first is \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.12)}, and that of the second follows from the vector-state formula. For positive rational \(\varepsilon\), define
-
-\begin{equation*}
-E_{j,\varepsilon}
-=\bigcap_{k\geq1}\ \bigcup_{r\geq1}
-\{t:f_r(t)<1/k,\ g_{jr}(t)>\varepsilon\}.
-\tag{BHG.16}
-\end{equation*}
-
-These sets are measurable. If \(d_j(t)\) fails to belong to \(\mathrm B(C_t,\chi_t)\), a subsequence of bounded witnesses, scaled to contractions, has commutator seminorm bounded below by a positive number while its state-commutator norms tend to zero. For each \(k\), choose one witness with state error strictly below \(1/(2k)\), and approximate it strongly\(^*\) by a member of the family \(d_r(t)\). By the continuity in \unitlink{oa:bc-fibres-normalized-faithful-fibre-states-admit-countably-many-measurable-strong-star-dense-cont}{(BHG.13)}, this gives both strict inequalities in (BHG.16), for one fixed positive rational \(\varepsilon\) smaller than the commutator lower bound. Hence that fibre lies in some \(E_{j,\varepsilon}\).
-
-Suppose \(E=E_{j,\varepsilon}\) has positive measure. For each \(k\) and \(t\in E\), choose the least integer \(r=r_k(t)\) satisfying the two inequalities in (BHG.16). Least-index choice from countably many measurable tests is measurable. Put
-
-\begin{equation*}
-y_k(t)=
-\begin{cases}
-d_{r_k(t)}(t),&t\in E,\\
-0,&t\notin E.
-\end{cases}
-\tag{BHG.17}
-\end{equation*}
-
-Each field is measurable and contractive, so it defines \(y_k\in C\). For every contraction \(b\in C\), disintegration gives
-
-\begin{equation*}
-\begin{aligned}
-|(y_k\chi-\chi y_k)(b)|
-&\leq\int_E f_{r_k(t)}(t)\,d\nu(t)\\
-&\leq 1/k.
-\end{aligned}
-\tag{BHG.18}
-\end{equation*}
-
-Thus \(\|y_k\chi-\chi y_k\|\to0\). On the other hand,
-
-\begin{equation*}
-\|[d_j,y_k]\|_\chi^{\#\,2}
-=\int_E g_{j,r_k(t)}(t)^2\,d\nu(t)
-\geq\varepsilon^2\nu(E)>0.
-\tag{BHG.19}
-\end{equation*}
-
-This contradicts \(d_j\in C=\mathrm B(C,\chi)\). Therefore every \(E_{j,\varepsilon}\) has measure zero.
-
-The index set of pairs \((j,\varepsilon)\) is countable. Outside their union, every \(d_j(t)\) belongs to \(\mathrm B(C_t,\chi_t)\). The latter is a von Neumann algebra by the bicentralizer structure theorem, and the \(d_j(t)\) are strong\(^*\) dense in the full unit ball of \(C_t\). Hence it equals \(C_t\). This proves the lemma.
-\end{proof}
-
+\label{oa:OA.6.07:s3}
 \begin{setting}{oa:OA.6.07:e16}
-\item \(M\) has separable predual, \(\varphi\) is a faithful normal state and \(\omega\) is a free ultrafilter on \(\mathbb N\).
-\item \(Q=M^\omega\), \(A=M'\cap Q\), \(\psi=\varphi^\omega|_A\) and \(F=M_\omega\).
+\item \(A\) denotes an arbitrary von Neumann algebra with faithful normal state \(\rho\) in its standard representation.
+\item Sequences in the strong* tests are uniformly bounded.
 \end{setting}
-\begin{corollary}[{The commutant of the asymptotic centralizer inside the ultrapower relative commutant equals its centre}\unittag{0DVK}]\label{oa:bc-fibres-the-commutant-of-the-asymptotic-centralizer-inside-the-ultrapower-relative-commutant-eq}
+\begin{unit}[{Multiplication by a bounded sequence centralizing one faithful state preserves bounded strongly* null sequences on either side}\unittag{0DVN}]\label{oa:dual-central-sequence-moving-multiplier}
 \insetting{oa:OA.6.07:e16}
-Let \(M\) have separable predual and a faithful normal state \(\varphi\), and fix a free ultrafilter \(\omega\) on \(\mathbb N\). In the notation of HUC, put
+Suppose \(a_n\) is uniformly bounded and centralizes just this state:
 
 \[
-Q=M^\omega,\qquad A=M'\cap Q,\qquad
-\psi=\varphi^\omega|_A,\qquad F=M_\omega.
+\|\rho a_n-a_n\rho\|\longrightarrow0.
 \]
 
-Then
+Only centrality relative to the one faithful state was used. An arbitrary moving bounded multiplier would not justify the same inference.
+\end{unit}
+\unitrefs{\cite[{§3.2 Lemma 3.13 and Proposition 3.15; §4.4 Propositions 4.29, 4.35 and Lemma 4.36}]{OA.6.07:AH14}; \cite[{XVIII §4 proof of Theorem 4.16, p. 396}]{OA.6.07:Tak03b}}
+\begin{proof}
+AI04 gives
 
 \begin{equation*}
-F'\cap A=Z(F).
-\tag{BHG.20}
+a_n\Omega-\Omega a_n\longrightarrow0.
+\tag{CDS.7}
 \end{equation*}
-\end{corollary}
-\begin{proof}
-HUC-06 and HUC-07 give \(A_\psi=F\) and \(F'\cap A=\mathrm B(A,\psi)\). The state \(\psi\) is faithful and normal; its algebra need not be separable. Apply \unitlink{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}{(BHG.3)} to get
 
-\[
-F'\cap A=\mathrm B(A,\psi)\subseteq Z(A_\psi)=Z(F).
-\]
+If \(r_n\to0\) strongly\(^*\) and \(r_n\) is bounded, then
 
-The reverse inclusion holds because \(F\subseteq A\). This proves (BHG.20). The quotient identities of NHC-02 now give the equality of its weaker-input and predual-centralizing hypercentral sequence spaces. In particular a bounded fixed-operator-central sequence which asymptotically commutes with every predual-centralizing sequence is itself predual centralizing. \(\square\)
+\begin{equation*}
+\|r_na_n\Omega\|
+\le\|r_n\|\|a_n\Omega-\Omega a_n\|
+  +\|a_n\|\|r_n\Omega\|\longrightarrow0.
+\tag{CDS.8}
+\end{equation*}
 
-The separability of \(M_*\) is used in HUC's coordinate diagonal. Separability of \(A_*\) is neither asserted nor required. The type \(\mathrm{III}_1\) theorem is applied only after passing to separable factor fibres.
-\end{proof}
+Its adjoint is \(a_n^*r_n^*\), which is bounded directly on \(\Omega\). The adjoint sequence \(a_n^*\) centralizes \(\rho\) as well. Applying (CDS.8) to the adjoint products proves
 
-\begin{unit}[{In an abelian algebra with faithful normal state the bicentralizer and state centralizer equal the whole algebra}\unittag{0DVL}]\label{oa:bc-fibres-in-an-abelian-algebra-with-faithful-normal-state-the-bicentralizer-and-state-centralize}
-\insetting{oa:OA.6.07:e14}
-Let \(N\) be any abelian von Neumann algebra with a faithful normal state. Determine its bicentralizer and verify \unitlink{oa:bc-fibres-the-bicentralizer-of-any-faithful-normal-state-lies-in-the-centre-of-its-centralizer}{(BHG.3)}.
-\end{unit}
-\begin{proof}
-\emph{Solution.} Every commutator of algebra elements is zero. Every element therefore passes every test in (BHG.2), so \(\mathrm B(N,\theta)=N\). Commutativity also gives \(N_\theta=N\) and \(Z(N_\theta)=N\). The algebra need not have separable predual. For a specified element, Section 03 uses only its countably generated subalgebra, which in this case is simply the abelian algebra generated by that element and its adjoint.
-\end{proof}
-
-\begin{example}[{The bicentralizer of a two-level matrix state with distinct positive eigenvalues is the diagonal algebra}\unittag{0DVM}]\label{oa:bc-fibres-the-bicentralizer-of-a-two-level-matrix-state-with-distinct-positive-eigenvalues-is-the}
-\insetting{oa:OA.6.07:e14}
-Let \(N=M_2(\mathbb C)\) and \(\theta(x)=\operatorname{Tr}(\operatorname{diag}(s,t)x)\), with \(s,t>0\), \(s+t=1\), and \(s\ne t\). Compute \(\mathrm B(N,\theta)\).
-\end{example}
-\begin{proof}
-\emph{Solution.} Its centralizer is the diagonal algebra \(D\). Constant tests from \(D\) force \(\mathrm B(N,\theta)\subseteq D'\cap M_2=D\). Conversely, if a bounded sequence centralizes \(\theta\) asymptotically, its off-diagonal entries tend to zero. Indeed its commutator with the density matrix has trace norm tending to zero, and each off-diagonal entry is multiplied by the nonzero scalar \(s-t\) or its negative. Thus its commutator with any fixed diagonal matrix tends to zero in operator norm. Every diagonal matrix belongs to the bicentralizer, giving \(\mathrm B(N,\theta)=D=Z(N_\theta)\). The bicentralizer is abelian but is not the center \(\mathbb C1\) of the ambient factor.
+\begin{equation*}
+r_na_n\longrightarrow0,\qquad a_nr_n\longrightarrow0
+\quad\hbox{strongly*}.
+\tag{CDS.9}
+\end{equation*}
 \end{proof}
 
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak03b}
+\bibitem[AH14]{OA.6.07:AH14} Hiroshi Ando and Uffe Haagerup, \emph{Ultraproducts of von Neumann algebras}, Journal of Functional Analysis 266, 2014.
+\bibitem[Haa87]{OA.6.07:Haa87} Uffe Haagerup, \emph{Connes’ bicentralizer problem and uniqueness of the injective factor of type III₁}, Acta Mathematica 158, 1987.
+\bibitem[HI17]{OA.6.07:HI17} Cyril Houdayer and Yusuke Isono, \emph{Unique prime factorization and bicentralizer problem for a class of type III factors}, Advances in Mathematics 305, 402–455, 2017.
 \bibitem[Tak03b]{OA.6.07:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
+\bibitem[Tak79]{OA.6.07:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
 \end{thebibliography}
 \endgroup

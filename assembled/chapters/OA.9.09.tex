@@ -5,30 +5,34 @@
 A Fredholm module represents a class in the K-homology of an algebra and pairs with its K-theory by an index. The chapter treats even and odd pairings, unbounded modules, Fredholm complexes, and examples on the circle and from reduced group \(C^*\)-algebras.
 \end{chapterintro}
 
-\section{Graphs, functional calculus and localization of regular operators}\label{oa:OA.9.09:s1}
+\begin{mainresults}
+\item \unitlink{oa:kt-kk-03-even-and-odd-analytic-fredholm-modules-degeneracy-operator-homotopy-and-their-equi}{Even and odd Fredholm modules} \mainref{oa:kt-kk-03-even-and-odd-analytic-fredholm-modules-degeneracy-operator-homotopy-and-their-equi}
+\item \unitlink{oa:kt-kk-03-fredholm-cycles-modulo-operator-homotopy-and-degenerate-summands-form-abelian-k-ho}{The analytic \(K\)-homology groups} \mainref{oa:kt-kk-03-fredholm-cycles-modulo-operator-homotopy-and-degenerate-summands-form-abelian-k-ho}
+\item \unitlink{oa:kt-kk-03-class-level-identification-of-odd-analytic-k-homology-kk-a-and-invertible-extensio}{Odd \(K\)-homology, \(KK^1\) and extensions} \mainref{oa:kt-kk-03-class-level-identification-of-odd-analytic-k-homology-kk-a-and-invertible-extensio}
+\item \unitlink{oa:kt-kk-03-after-adding-a-zero-representation-summand-every-fredholm-cycle-normalizes-continu}{Normalization of Fredholm cycles to self-adjoint involutions} \mainref{oa:kt-kk-03-after-adding-a-zero-representation-summand-every-fredholm-cycle-normalizes-continu}
+\item \unitlink{oa:kt-kk-03-the-bounded-transform-of-a-compact-resolvent-operator-with-a-dense-bounded-commuta}{Fredholm modules from operators with compact resolvent} \mainref{oa:kt-kk-03-the-bounded-transform-of-a-compact-resolvent-operator-with-a-dense-bounded-commuta}
+\item \unitlink{oa:kt-kk-04-even-pairing}{The even index pairing} \mainref{oa:kt-kk-04-even-pairing}
+\item \unitlink{oa:kt-kk-04-odd-pairing}{The odd index pairing} \mainref{oa:kt-kk-04-odd-pairing}
+\item \unitlink{oa:kt-kk-04-relative-pairing}{Index pairings for nonunital algebras} \mainref{oa:kt-kk-04-relative-pairing}
+\item \unitlink{oa:kt-kk-04-twisting-index}{Pairing with the Dirac class as a twisted Dirac index} \mainref{oa:kt-kk-04-twisting-index}
+\item \unitlink{oa:the-local-index-formula-the-index-of-a-pair-of-projections-equals-the-trace-of-a-trace-class-odd-23}{Index of a pair of projections} \mainref{oa:the-local-index-formula-the-index-of-a-pair-of-projections-equals-the-trace-of-a-trace-class-odd-23}
+\item \unitlink{oa:ktcp-0961-trace-class-powers-of-the-two-parametrix-errors-give-fredholmness-8}{The index as a difference of traces of parametrix errors} \mainref{oa:ktcp-0961-trace-class-powers-of-the-two-parametrix-errors-give-fredholmness-8}
+\item \unitlink{oa:ktcp-0961-a-bounded-finite-hilbert-complex-is-fredholm-exactly-when-its-eve-10}{Fredholm criterion for a finite Hilbert complex} \mainref{oa:ktcp-0961-a-bounded-finite-hilbert-complex-is-fredholm-exactly-when-its-eve-10}
+\item \unitlink{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}{Index of a tensor product of Fredholm complexes} \mainref{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}
+\item \unitlink{oa:kt-kk-11-a-positive-order-elliptic-pseudodifferential-operator-has-a-two-sided-parametrix-a}{Parametrices and domains of elliptic pseudodifferential operators} \mainref{oa:kt-kk-11-a-positive-order-elliptic-pseudodifferential-operator-has-a-two-sided-parametrix-a}
+\item \unitlink{oa:kt-kk-03-formally-self-adjoint-elliptic-first-order-operators-on-closed-manifolds-close-on}{Fredholm modules of first-order elliptic operators} \mainref{oa:kt-kk-03-formally-self-adjoint-elliptic-first-order-operators-on-closed-manifolds-close-on}
+\item \unitlink{oa:kt-kk-03-the-circle-hardy-k-homology-class-has-infinite-order}{The circle Hardy class has infinite order} \mainref{oa:kt-kk-03-the-circle-hardy-k-homology-class-has-infinite-order}
+\end{mainresults}
+
+\section{Fredholm modules and analytic \(K\)-homology}\label{oa:OA.9.09:g1}
+
+\subsection{Fredholm modules and their index tests}\label{oa:OA.9.09:s2}
 \begin{setting}{oa:OA.9.09:e1}
-\item \(E\) is a right Hilbert module over an arbitrary \(C^*\)-algebra \(A\); its inner product is linear in the second variable.
-\item Densely defined operators are \(A\)-linear with dense right-module domains.
-\item \(L(E)\) and \(K(E)\) are the adjointable and compact module maps.
-\end{setting}
-\begin{corollary}[{Compact resolvent makes the bounded transform Fredholm with zero ungraded index and Fredholm off-diagonal part in the graded case}\unittag{0H81}]\label{oa:module-regular-fredholm-defect}
-\insetting{oa:OA.9.09:e1}
-When these conditions hold, \(1-F_D^2\) is compact, so \(F_D\) is Fredholm with itself as a parametrix. Its ungraded endomorphism index is zero: \(F_D+i(1-F_D^2)\) is an invertible compact perturbation, since \(s+i(1-s^2)\) has no zero on \([-1,1]\). In the graded case the useful even index comes instead from the off-diagonal component: if
-\[
-E=E^+\oplus E^-,\qquad
-F_D=\begin{pmatrix}0&(F_D^+)^*\\F_D^+&0\end{pmatrix},
-\]
-then the two diagonal compact defects show that \(F_D^+:E^+\to E^-\) is Fredholm. For countably generated modules its index is the Fredholm-triple class.
-\end{corollary}
-
-
-\section{Fredholm modules and their index tests}\label{oa:OA.9.09:s2}
-\begin{setting}{oa:OA.9.09:e2}
 \item \(A\) is separable and complex; the Hilbert spaces are separable, representations may be degenerate, and parity and compactness are taken in the Hilbert-space sense.
 \item Cycle equivalence is generated by operator homotopies, unitary equivalence and adjoining or discarding degenerate cycles.
 \end{setting}
 \begin{lemma}[{Locally compact operators form an ideal of pseudolocal operators and the Fredholm cycle defects exactly specify a quotient involution}\unittag{0H7J}]\label{oa:kt-kk-03-locally-compact-operators-form-an-ideal-of-pseudolocal-operators-and-the-fredholm}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 For a fixed representation put
 
 \begin{equation*}
@@ -45,6 +49,7 @@ For a fixed representation put
 
 \(\mathcal D_\pi\) is a unital \(C^*\)-algebra and \(\mathcal J_\pi\) is a closed two-sided \(*\)-ideal in it. For \(T\in\mathcal D_\pi\), membership in \(\mathcal J_\pi\) is equivalent to compactness of \(\pi(a)T\) for all \(a\). The cycle conditions say exactly that the image of \(F\) in \(\mathcal D_\pi/\mathcal J_\pi\) is a self-adjoint involution.
 \end{lemma}
+\unitrefs{\cite[{Definition 17.1.1, Proposition 17.1.3 and §§17.5.1–3, pp. 143–147, 153–154, Fredholm modules and locally compact defects}]{OA.9.09:Bla98}; \cite[{§17.2, Definitions 17.2.1–3 and Proposition 17.2.7, pp. 147–149; Proposition 17.3.3, pp. 149–150}]{OA.9.09:Bla98}}
 \begin{proof}
 For each \(a\), the commutator map \(T\mapsto[T,\pi(a)]\) is norm-continuous and the compact ideal is norm closed. The intersection of its inverse images is therefore closed. The identity belongs to it, and the identities
 \([ST,\pi(a)]=S[T,\pi(a)]+[S,\pi(a)]T\) and
@@ -59,7 +64,7 @@ is compact as well. These calculations prove exactly the closed two-sided \(*\)-
 \end{proof}
 
 \begin{proposition}[{Locally compact differences between cycle operators give straight-line operator homotopies}\unittag{0H7K}]\label{oa:kt-kk-03-locally-compact-differences-between-cycle-operators-give-straight-line-operator-ho}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 If \(F,F'\) are cycle operators for the same representation and parity, and \((F'-F)\pi(a)\) is compact for every \(a\), then the segment
 \(F_t=(1-t)F+tF'\) is an operator homotopy. In particular an ordinary compact perturbation gives an operator homotopy.
 \end{proposition}
@@ -76,7 +81,7 @@ Every term on the right belongs to \(\mathcal J_\pi\), using the ideal property 
 \end{proof}
 
 \begin{proposition}[{After adding a zero-representation summand every Fredholm cycle normalizes continuously to an exact self-adjoint involution}\unittag{0H7L}]\label{oa:kt-kk-03-after-adding-a-zero-representation-summand-every-fredholm-cycle-normalizes-continu}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 Every even or odd module is equivalent to one with \(F=F^*\) and \(F^2=1\). The construction can be performed continuously on a norm-continuous family of cycle operators.
 \end{proposition}
 \unitrefs{\cite[{§§17.1–17.5, 17.11}]{OA.9.09:Bla98}}
@@ -104,7 +109,7 @@ For a norm-continuous original family the self-adjoint parts are uniformly bound
 \end{proof}
 
 \begin{theorem}[{Fredholm cycles modulo operator homotopy and degenerate summands form abelian \(K\)-homology groups}\unittag{0H7M}]\label{oa:kt-kk-03-fredholm-cycles-modulo-operator-homotopy-and-degenerate-summands-form-abelian-k-ho}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 Direct sum makes \(K^0(A)\) and \(K^1(A)\) abelian groups. An inverse of an odd cycle is \((H,\pi,-F)\). An inverse of an even cycle is \((H^{\mathrm{op}},\pi,-F)\), where \(H^{\mathrm{op}}\) has the opposite grading.
 \end{theorem}
 \unitrefs{\cite[{§§17.1–17.5, 17.11}]{OA.9.09:Bla98}}
@@ -133,7 +138,7 @@ Its product with the representation is compact. The commutator has diagonal bloc
 \end{proof}
 
 \begin{proposition}[{Representations pulled back along \(*\)-homomorphisms act contravariantly on analytic \(K\)-homology}\unittag{0H7N}]\label{oa:kt-kk-03-representations-pulled-back-along-homomorphisms-act-contravariantly-on-analytic-k}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 \par\noindent\textbf{Proposition 3.2. Contravariance}\par 
 
 \(A\) \(*\)-homomorphism \(\alpha:A\to B\) induces
@@ -153,7 +158,7 @@ Each compact condition over \(A\) is the corresponding condition over \(B\), eva
 \end{proof}
 
 \begin{theorem}[{The bounded transform of a compact-resolvent operator with a dense bounded-commutator domain gives a Fredholm module}\unittag{0H7O}]\label{oa:kt-kk-03-the-bounded-transform-of-a-compact-resolvent-operator-with-a-dense-bounded-commuta}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 Let \(D\) be self-adjoint on \(H\), with \((1+D^2)^{-1}\) compact. Suppose a dense \(*\)-subalgebra \(\mathcal A\subset A\) satisfies
 \begin{equation*}
 \pi(a)\operatorname{Dom}D\subset\operatorname{Dom}D
@@ -202,13 +207,13 @@ It is norm-continuous in \(s\), and this bound is integrable. Thus its integral 
 In the graded case \(\Gamma D\Gamma=-D\) with its domain retained. Functional calculus therefore gives \(\Gamma F\Gamma=-F\), since the scalar function in (4.2) is odd. This proves the required parity and completes the proof.
 \end{proof}
 
-\begin{setting}{oa:OA.9.09:e3}
-\item Everything in \settingref{oa:OA.9.09:e2}.
+\begin{setting}{oa:OA.9.09:e2}
+\item Everything in \settingref{oa:OA.9.09:e1}.
 \item \(M\) is a closed smooth manifold with a smooth positive density and \(E\) is a finite-rank smooth Hermitian bundle.
 \item Operators and graph norms use the resulting \(L^{2}\) space.
 \end{setting}
 \begin{corollary}[{Formally self-adjoint elliptic first-order operators on closed manifolds close on \(H^{1}\) and define bounded Fredholm modules}\unittag{0H7P}]\label{oa:kt-kk-03-formally-self-adjoint-elliptic-first-order-operators-on-closed-manifolds-close-on}
-\insetting{oa:OA.9.09:e3}
+\insetting{oa:OA.9.09:e2}
 Let \(M\) be a closed smooth manifold and \(E\) a Hermitian vector bundle. If a first-order elliptic differential operator \(D\) is formally self-adjoint on smooth sections, its closure on \(L^2(M,E)\) has domain \(H^1(M,E)\), is self-adjoint, and its bounded transform defines a module over \(C(M)\). A bundle grading for which \(D\) is odd makes the module even.
 \end{corollary}
 \unitrefs{\cite[{§§17.1–17.5, 17.11}]{OA.9.09:Bla98}}
@@ -235,7 +240,7 @@ Multiplication by a smooth function preserves \(H^1\) by \unitnumber{oa:kt-kk-03
 \end{proof}
 
 \begin{lemma}[{Compression by a fixed unitary defines an integer homomorphism on odd analytic \(K\)-homology}\unittag{0H7Q}]\label{oa:kt-kk-03-compression-by-a-fixed-unitary-defines-an-integer-homomorphism-on-odd-analytic-k-h}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 Here we need only a fixed unitary in a unital algebra. The full matrix-stable, bilinear pairing is proved next.
 
 \par\noindent\textbf{Lemma 7.1. A unitary tests an odd \(K\)-homology class}\par 
@@ -268,7 +273,7 @@ If the starting \(F\) is already an exact involution, its normalization is \(\op
 \end{proof}
 
 \begin{definition}[{Even and odd analytic Fredholm modules, degeneracy, operator homotopy and their equivalence relations}\unittag{0H7R}]\label{oa:kt-kk-03-even-and-odd-analytic-fredholm-modules-degeneracy-operator-homotopy-and-their-equi}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 An \textbf{odd Fredholm module} over \(A\) is a triple \((H,\pi,F)\), where \(\pi:A\to\mathcal B(H)\) is a \(*\)-representation and \(F\) is bounded, such that, for every \(a\in A\),
 
 \begin{equation*}
@@ -303,21 +308,21 @@ We quotient cycles by the equivalence relation generated by unitary equivalence,
 
 
 \begin{lemma}[{Over a unital algebra a Fredholm module may be reduced to its unital representation summand}\unittag{0H7S}]\label{oa:kt-kk-03-over-a-unital-algebra-a-fredholm-module-may-be-reduced-to-its-unital-representatio}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 When \(A\) is unital, one may also remove a degenerate part of its representation. Put \(p=\pi(1)\). The off-diagonal blocks of \(F\) relative to \(pH\oplus(1-p)H\) are compact, because \([F,p]\) is compact. Delete them by \unitnumber{oa:kt-kk-03-locally-compact-differences-between-cycle-operators-give-straight-line-operator-ho}{Proposition}. The remaining zero-representation part is degenerate, and the part on \(pH\) has a unital representation. The grading respects this decomposition for even cycles. This reduction does not require a nondegeneracy convention at the start.
 \end{lemma}
 \unitrefs{\cite[{§§17.1–17.5, 17.11}]{OA.9.09:Bla98}}
 
 
 \begin{lemma}[{A different continuous normalizing function gives the same compact-resolvent Fredholm class}\unittag{0H7T}]\label{oa:kt-kk-03-a-different-continuous-normalizing-function-gives-the-same-compact-resolvent-fredh}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 Any continuous real normalizing function \(\chi\), with \(\chi(t)\to\pm1\) as \(t\to\pm\infty\), gives the same class, provided it is odd when a grading is present. The difference from \(t/\sqrt{1+t^2}\) vanishes at infinity. A continuous function of \(D\) vanishing at infinity is compact: truncate it to a bounded spectral interval, whose spectral projection is finite rank because \((1+D^2)^{-1}\) is compact, and estimate the remaining norm by its supremum. Thus the two transforms differ by a compact operator, and \unitnumber{oa:kt-kk-03-locally-compact-differences-between-cycle-operators-give-straight-line-operator-ho}{Proposition} applies.
 \end{lemma}
 \unitrefs{\cite[{§§17.1–17.5, 17.11}]{OA.9.09:Bla98}}
 
 
 \begin{example}[{The circle Hardy module represents the bounded-transform class of the angular derivative and tests at \(-1\) on the coordinate}\unittag{0H7U}]\label{oa:kt-kk-03-the-circle-hardy-module-represents-the-bounded-transform-class-of-the-angular-deri}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 Put \(H=L^2(S^1)\), with normalized angular measure, and let \(e_n(z)=z^n\), \(n\in\mathbb Z\). Let \(\pi(f)\) be multiplication by \(f\), and let \(P\) project onto the closed span of \(e_n\) for \(n\geq0\). Then
 \begin{equation*}
 F=2P-1
@@ -340,7 +345,7 @@ Compressing \(\pi(z)\) to \(PH\) gives the unilateral shift \(Se_n=e_{n+1}\), \(
 \end{proof}
 
 \begin{example}[{The flat two-torus Dirac operator produces an even cycle whose trivial-line index vanishes}\unittag{0H7V}]\label{oa:kt-kk-03-the-flat-two-torus-dirac-operator-produces-an-even-cycle-whose-trivial-line-index}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 \par\noindent\textbf{A Dirac operator on the two-dimensional torus}\par 
 
 Let \(T^2=(\mathbb R/2\pi\mathbb Z)^2\), take
@@ -356,6 +361,7 @@ Use the Pauli matrices
 \tag{5.3}
 \end{equation*}
 \end{example}
+\unitrefs{\cite[{§17.11, Example 17.11.2 and Proposition 17.11.3, pp. 163–165, bounded transform of a Baaj–Julg cycle}]{OA.9.09:Bla98}; \cite[{§5.4, Proposition 5.18, pp. 49–50, even Fredholm compression}]{OA.9.09:BW07}}
 \begin{proof}
 They are self-adjoint, square to one, and anticommute. On the Fourier mode \(e^{i(nx+my)}v\), \(D\) acts by the self-adjoint matrix \(n\sigma_1+m\sigma_2\), whose square is \((n^2+m^2)1\). Consequently the closure is self-adjoint with domain
 \[
@@ -375,7 +381,7 @@ Both \(F_+\) and its adjoint have the one-dimensional constant-mode kernel. On t
 \end{proof}
 
 \begin{example}[{Finite-dimensional odd cycles vanish, while even scalar finite-dimensional cycles carry the dimension difference}\unittag{0H7W}]\label{oa:kt-kk-03-finite-dimensional-odd-cycles-vanish-while-even-scalar-finite-dimensional-cycles-c}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 If \(H\) is finite dimensional, every defect is compact, so every representation and bounded operator of the appropriate parity is a cycle. Such a cycle need not be degenerate: \(F=0\) and a nonzero representation give \(\pi(a)(F^2-1)=-\pi(a)\).
 
 Over \(A=\mathbb C\), an even finite-dimensional example is \(H_+=\mathbb C^r\), \(H_-=\mathbb C^s\), scalar representation and \(F=0\). Its eventual even index test is \(r-s\). A pair with \(r=s=1\) is zero already here: the path
@@ -385,9 +391,10 @@ Over \(A=\mathbb C\), an even finite-dimensional example is \(H_+=\mathbb C^r\),
 \]
 has only finite-dimensional defects and ends at a commuting self-adjoint exchange unitary. In contrast an odd finite-dimensional cycle is always zero. Replace \(F\) along a segment by \(1\); all defects remain compact, and the endpoint commutes with the representation and is a self-adjoint unitary. This parity difference explains why a single finite-dimensional graded representation can encode an even index, whereas odd index information needs an infinite-dimensional space.
 \end{example}
+\unitrefs{\cite[{Definition 17.1.1, Proposition 17.1.3 and §§17.5.1–3, pp. 143–147, 153–154, Fredholm modules and locally compact defects}]{OA.9.09:Bla98}; \cite[{§5.4, Proposition 5.18, pp. 49–50, even Fredholm compression}]{OA.9.09:BW07}}
 
 \begin{theorem}[{Class-level identification of odd analytic \(K\)-homology, \(KK^1(A,\mathbb C)\) and invertible extension classes}\unittag{0H7X}]\label{oa:kt-kk-03-class-level-identification-of-odd-analytic-k-homology-kk-a-and-invertible-extensio}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 The full class-level statement is
 \begin{equation*}
 K^1(A)\ \cong\ KK^1(A,\mathbb C)\
@@ -398,9 +405,10 @@ where the last group is the subgroup of invertible elements in the ordinary stab
 
 Formula (6.3) retains its full separable-algebra statement, but is not established by the two constructions above. A complete proof still has to show that compression respects all class relations, that changes of dilation and normalization give the same class, that the constructions are inverse on classes, and that Hilbert-module homotopy gives exactly the analytic equivalence relation. The constructions here use no planar classification theorem. For nuclear \(A\), one proves independently that every extension is semisplit, so every extension has the cycle representative constructed in \unitnumber{oa:kt-kk-03-every-semisplit-extension-by-compacts-over-a-separable-algebra-is-the-positive-com}{Proposition}; this alone does not prove (6.3).
 \end{theorem}
+\unitrefs{\cite[{Theorem 18.5.3 and Corollary 18.5.4, p. 177, agreement of operator homotopy and homotopy and invertible extensions}]{OA.9.09:Bla98}; \cite[{Definition 17.1.1, Proposition 17.1.3 and §§17.5.1–3, pp. 143–147, 153–154, Fredholm modules and locally compact defects}]{OA.9.09:Bla98}; \cite[{§8.3.2 and Theorem 9.3.1, the index boundary for a partial-isometry lift}]{OA.9.09:Bla98}}
 
 \begin{corollary}[{The circle Hardy \(K\)-homology class has infinite order}\unittag{0H7Y}]\label{oa:kt-kk-03-the-circle-hardy-k-homology-class-has-infinite-order}
-\insetting{oa:OA.9.09:e2}
+\insetting{oa:OA.9.09:e1}
 Applying the lemma to the Hardy module and \(u=z\), \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/KT-KK/KT-KK-03.html}{(5.2)} gives \(I_z=-1\). In particular its class has infinite order. This detects the class directly in the equivalence relation used here, without assuming the later class-level extension isomorphism.
 \end{corollary}
 \unitrefs{\cite[{§§17.1–17.5, 17.11}]{OA.9.09:Bla98}}
@@ -409,8 +417,26 @@ Applying the lemma to the Hardy module and \(u=z\), \href{https://kokunoyumeto.g
 \textbf{Solution 8.4.} Lemma 7.1 gives a homomorphism \(I_z\) on \(K^1(C(S^1))\). For the Hardy class \(h\), its value is \(-1\), so \(I_z(nh)=-n\). If \(nh=0\), this forces \(n=0\); hence \(h\) has infinite order. The replacement \(-F\) represents its inverse by \unitnumber{oa:kt-kk-03-fredholm-cycles-modulo-operator-homotopy-and-degenerate-summands-form-abelian-k-ho}{Theorem}. Directly, its positive projection is \(1-P\). Compression of multiplication by \(z\) to the negative Fourier modes kills \(e_{-1}\), sends \(e_{-j}\) to \(e_{-(j-1)}\) for \(j\geq2\), and is surjective on that negative subspace. Its index is \(+1\), agreeing with the inverse class and fixing the sign.
 \end{proof}
 
+\subsection{Graphs, functional calculus and localization of regular operators}\label{oa:OA.9.09:s1}
+\begin{setting}{oa:OA.9.09:e3}
+\item \(E\) is a right Hilbert module over an arbitrary \(C^*\)-algebra \(A\); its inner product is linear in the second variable.
+\item Densely defined operators are \(A\)-linear with dense right-module domains.
+\item \(L(E)\) and \(K(E)\) are the adjointable and compact module maps.
+\end{setting}
+\begin{corollary}[{Compact resolvent makes the bounded transform Fredholm with zero ungraded index and Fredholm off-diagonal part in the graded case}\unittag{0H81}]\label{oa:module-regular-fredholm-defect}
+\insetting{oa:OA.9.09:e3}
+When these conditions hold, \(1-F_D^2\) is compact, so \(F_D\) is Fredholm with itself as a parametrix. Its ungraded endomorphism index is zero: \(F_D+i(1-F_D^2)\) is an invertible compact perturbation, since \(s+i(1-s^2)\) has no zero on \([-1,1]\). In the graded case the useful even index comes instead from the off-diagonal component: if
+\[
+E=E^+\oplus E^-,\qquad
+F_D=\begin{pmatrix}0&(F_D^+)^*\\F_D^+&0\end{pmatrix},
+\]
+then the two diagonal compact defects show that \(F_D^+:E^+\to E^-\) is Fredholm. For countably generated modules its index is the Fredholm-triple class.
+\end{corollary}
+\unitrefs{\cite[{§17.11, Example 17.11.2 and Proposition 17.11.3, pp. 163–165, bounded transform of a Baaj–Julg cycle}]{OA.9.09:Bla98}; \cite[{Definition 17.1.1, Proposition 17.1.3 and §§17.5.1–3, pp. 143–147, 153–154, Fredholm modules and locally compact defects}]{OA.9.09:Bla98}}
 
-\section{Analytic Fredholm pairings and index formulas}\label{oa:OA.9.09:s3}
+\section{The index pairing with \(K\)-theory}\label{oa:OA.9.09:g2}
+
+\subsection{Analytic Fredholm pairings and index formulas}\label{oa:OA.9.09:s3}
 \begin{setting}{oa:OA.9.09:e4}
 \item \(A\) is separable, Fredholm cycles act on Hilbert spaces and the represented projection compresses the positive-to-negative block in even degree.
 \item In odd degree the positive spectral projection belongs to an exact normalized involution.
@@ -420,6 +446,7 @@ Applying the lemma to the Hardy module and \(u=z\), \href{https://kokunoyumeto.g
 \(T_p\) is Fredholm, with inverse modulo compacts
 \(S_p=P_+F_-^{(n)}|_{P_-H_-^n}\). Its index is unchanged by the normalization.
 \end{lemma}
+\unitrefs{\cite[{Definition 17.1.1, Proposition 17.1.3 and §§17.5.1–3, pp. 143–147, 153–154, Fredholm modules and locally compact defects}]{OA.9.09:Bla98}; \cite[{§5.4, Proposition 5.18, pp. 49–50, even Fredholm compression}]{OA.9.09:BW07}}
 \begin{proof}
 Suppress the amplification notation. The off-diagonal blocks of \([F,\pi(p)]\) give
 \[
@@ -664,6 +691,7 @@ Then \(T\) is Fredholm. For every integer \(m\geq q\),
 \tag{7.4}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{Theorem 6.26, pp. 37–39 of v2, scalar coefficient case of the Calderón–Fedosov index formula}]{OA.9.09:PS16}}
 \begin{proof}
 First we obtain the closed range and the bounded inverse needed in the trace calculation. On \(\ker T\), the compact operator \(A_T\) acts as the identity. An infinite orthonormal family there would have no convergent image subsequence, so \(\ker T\) is finite dimensional. The same argument with \(B_T\) proves that \(\ker T^*\) is finite dimensional.
 
@@ -721,10 +749,12 @@ The trace difference is constant. At \(t=0\), its two powers are the finite-rank
 \insetting{oa:OA.9.09:e4}
 For a unital representation, testing \(p=1\) gives \(\operatorname{index}F_+\). A finite-dimensional scalar cycle with graded dimensions \(r,s\) therefore gives \(r-s\).
 \end{corollary}
+\unitrefs{\cite[{§5.4, Proposition 5.18, pp. 49–50, even Fredholm compression}]{OA.9.09:BW07}; \cite[{Definition 17.1.1, Proposition 17.1.3 and §§17.5.1–3, pp. 143–147, 153–154, Fredholm modules and locally compact defects}]{OA.9.09:Bla98}}
 
 \begin{lemma}[{Minus the index of the map from the scalar projection range to the projection range defines a rank homomorphism on \(\mathcal K_{0}\) of the compact unitization}\unittag{0H6T}]\label{oa:kt-kk-04-relative-rank-functional}
 A compact projection has finite-dimensional range: an infinite orthonormal family in its range would contradict compactness of its image of the unit ball. Two finite-rank projections of equal rank are Murray--von Neumann equivalent by any isometry between their ranges, extended by zero. The implementing operator is finite rank. Thus their classes equal the appropriate multiple of a fixed rank-one class.
 \end{lemma}
+\unitrefs{\cite[{Proposition 3.1 and Theorem 4.1, pp. 225–229, the index of a projection pair}]{OA.9.09:ASS94a}; \cite[{§5.6, stability and K₀ of the compacts}]{OA.9.09:Bla98}}
 \begin{proof}
 We must also account for all relative projections and show that no extra relation kills that class. Represent \(M_n(\mathcal K(L)^+)\) on \(L^n\), and for a projection \(p\) denote its scalar projection by \(p_0\). The difference \(p-p_0\) is compact. The map
 \[
@@ -753,6 +783,7 @@ Choose such an \(\alpha\) with \(\|q_\alpha-p\|<1\). These close projections are
 \begin{lemma}[{A smooth Hermitian bundle on a closed manifold embeds smoothly and isometrically in a finite trivial bundle, with smooth orthogonal range projection}\unittag{0H6U}]\label{oa:kt-kk-04-smooth-bundle-projection}
 
 \end{lemma}
+\unitrefs{\cite[{§5.1, vector bundles and projection classes via Swan’s theorem}]{OA.9.09:Bla98}; \cite[{§5.4, Proposition 5.18, pp. 49–50, even Fredholm compression}]{OA.9.09:BW07}}
 \begin{proof}
 The spinor Dirac operator has the local expression \(D=\sum_j c(e_j)\nabla^S_{e_j}\), where \(c(e_j)^*=-c(e_j)\), \(c(\xi)^2=-|\xi|^2\), and the spinor connection is Hermitian and compatible with Clifford multiplication. Its principal symbol is \(ic(\xi)\), whose square is \(|\xi|^2\), proving ellipticity. Integration by parts on the closed manifold makes its formal adjoint equal to itself: the connection differentiates \(c(e_j)\) as \(c(\nabla_{e_j}e_j)\), and the zero-order correction is
 \(c(\sum_j\nabla_{e_j}e_j+\sum_j\operatorname{div}(e_j)e_j)=0\),
@@ -789,14 +820,470 @@ Testing the identity projection gives zero, since the two constant-mode kernels 
 
 \unitrefs{\cite[{§§1.2 and 4.2}]{OA.9.09:Ros10}}
 
-
-\section{Unbounded Kasparov modules and products}\label{oa:OA.9.09:s4}
+\subsection{Fredholm module compression and phase index pairings}\label{oa:OA.9.09:s11}
 \begin{setting}{oa:OA.9.09:e5}
+\item The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent \(D\), and \([D,a]\) extends boundedly.
+\item Initially \(D\) is invertible, \(F=\operatorname{sgn} D\) and \(P=(1+F)/2\) is its positive projection.
+\end{setting}
+\begin{lemma}[{Bounded first commutators with an invertible compact-resolvent operator yield compact phase commutators}\unittag{0H7G}]\label{oa:the-local-index-formula-bounded-first-commutators-with-an-invertible-compact-resolvent-operator-1}
+\insetting{oa:OA.9.09:e5}
+The commutator \([F,a]\) is compact. In particular, bounded first commutators with \(D\), rather than all the higher regularity conditions, suffice for this Fredholm mechanism.
+\end{lemma}
+\unitrefs{\cite[{§17.11, Example 17.11.2 and Proposition 17.11.3, pp. 163–165, bounded transform of a Baaj–Julg cycle}]{OA.9.09:Bla98}}
+\begin{proof}
+If \(|D|\geq cI\), functional calculus gives the strong integral
+
+\[
+F=\frac2\pi\int_0^\infty D(D^2+t^2)^{-1}\,dt.
+\]
+
+The integral defining \(F\) itself need not converge in operator norm at infinity. Its commutator does. Set \(R_\pm(t)=(D\pm it)^{-1}\). Since
+
+\[
+D(D^2+t^2)^{-1}=\tfrac12(R_+(t)+R_-(t)),\qquad
+[R_\pm(t),a]=-R_\pm(t)[D,a]R_\pm(t),
+\]
+
+the commutator integrand has norm at most
+
+\begin{equation*}
+\frac{\|[D,a]\|}{c^2+t^2}.
+\tag{1.2}
+\end{equation*}
+
+This is integrable on the positive half-line. Every \(R_\pm(t)\) is compact, including at \(t=0\), because \(D\) has compact resolvent and is invertible. Thus every commutator integrand is compact; its norm integral is compact as well. To identify that integral with \([F,a]\), truncate the integrals defining \(F\). Scalar functional calculus makes the truncations uniformly bounded and strongly convergent to \(F\). Their commutators converge strongly to \([F,a]\) and in norm to the compact integral just constructed, so the two limits agree.
+\end{proof}
+
+\begin{proposition}[{Positive spectral compression of a domain-preserving unitary is Fredholm}\unittag{0H7H}]\label{oa:the-local-index-formula-positive-spectral-compression-of-a-domain-preserving-unitary-is-fredholm-2}
+\insetting{oa:OA.9.09:e5}
+If \(U\) is unitary and satisfies the preceding domain and bounded-commutator conditions, then
+
+\begin{equation*}
+T_U=PUP:PH\longrightarrow PH
+\tag{1.3}
+\end{equation*}
+
+is Fredholm.
+\end{proposition}
+\unitrefs{\cite[{§17.11, Example 17.11.2 and Proposition 17.11.3, pp. 163–165, bounded transform of a Baaj–Julg cycle}]{OA.9.09:Bla98}; \cite[{§5.4, Proposition 5.17, pp. 48–49, odd Fredholm compression}]{OA.9.09:BW07}}
+\begin{proof}
+\unitnumber{oa:the-local-index-formula-bounded-first-commutators-with-an-invertible-compact-resolvent-operator-1}{Lemma} gives \([P,U]\) compact. The abstract compression criterion applies with orthogonal projection \(P\), unitary \(U\), and candidate parametrix \(PU^*P\). Its two errors are
+
+\(PU[P,U^*]P\) and \(PU^*[P,U]P\), hence compact. For example,
+
+\(PUPU^*P-P=PU(PU^*-U^*P)P\). The Fredholm parametrix theorem in the prerequisite gives the conclusion. All of its boundedness and compactness conditions have been identified here.
+\end{proof}
+
+\begin{lemma}[{The index of a pair of projections equals the trace of a trace-class odd power of their difference}\unittag{0H7I}]\label{oa:the-local-index-formula-the-index-of-a-pair-of-projections-equals-the-trace-of-a-trace-class-odd-23}
+\insetting{oa:OA.9.09:e5}
+Let \(P,Q\) be orthogonal projections, with \(P-Q\) compact and \((P-Q)^{2j+1}\) trace class. Then \(QP:PH\to QH\) is Fredholm and
+
+\begin{equation*}
+\operatorname{Index}(QP)=\operatorname{Tr}(P-Q)^{2j+1}.
+\tag{10.1}
+\end{equation*}
+\end{lemma}
+\unitrefs{\cite[{Proposition 3.1 and Theorem 4.1, pp. 225–229, the index of a projection pair}]{OA.9.09:ASS94a}}
+\begin{proof}
+The map \(PQ:QH\to PH\) is a parametrix: both product errors are compact multiples of \(P-Q\). Put \(A=P-Q\) and \(B=P+Q-1\). Multiplication gives
+
+\begin{equation*}
+AB=-BA,\qquad B^2=1-A^2.
+\tag{10.2}
+\end{equation*}
+
+The compact selfadjoint \(A\) has finite-dimensional nonzero eigenspaces. On the eigenspace of \(\lambda\), with \(0<|\lambda|<1\), \(B\) is an isomorphism onto the eigenspace of \(-\lambda\), since \(B^2=1-\lambda^2\). Their contributions to the trace of the odd power cancel. Trace-classness makes the eigenvalue sum absolutely convergent. The zero eigenspace contributes zero.
+
+The \(+1\) eigenspace is \(PH\cap\ker Q\). Indeed \(Ah=h\) implies
+
+\[
+\|Ph\|^2-\|Qh\|^2=\|h\|^2,
+\]
+
+forcing \(Ph=h,Qh=0\); the converse is immediate. Similarly the \(-1\) eigenspace is \(QH\cap\ker P\). They are respectively the kernel and the adjoint kernel of \(QP\). Their dimension difference is its index, and it is precisely the remaining trace.
+\end{proof}
+
+\section{Fredholm operators and Fredholm complexes}\label{oa:OA.9.09:g3}
+
+\subsection{Cotangent Dirac classes, symbol quantization and the embedding index}\label{oa:OA.9.09:s5}
+\begin{lemma}[{Fredholm index is locally constant by invertible block elimination}\unittag{0H77}]\label{oa:kt-kk-15-fredholm-index-is-locally-constant-by-invertible-block-elimination}
+Here is the elementary index constancy used for this path. For a Fredholm map \(A:H_+\to H_-\), decompose the spaces as \(\ker A\oplus(\ker A)^\perp\) and \((\operatorname{ran}A)^\perp\oplus\operatorname{ran}A\). Its last block is a bounded isomorphism. A sufficiently small perturbation retains an invertible last block. Multiplication by invertible triangular block operators removes its other off-diagonal blocks and leaves a map between the two finite-dimensional defect spaces. The index of that finite map is their dimension difference, independently of its rank. Thus the index is locally constant on the Fredholm operators, and compactness of the path interval makes it constant along the path. The index-pairing proof identifies the scalar pairing of the displayed off-diagonal cycle with \(\operatorname{index}T=\operatorname{index}P\).
+\end{lemma}
+\unitrefs{\cite[{§3.2, Fredholm operators, compact perturbations and the index; §8.3.2, abstract index}]{OA.9.09:Bla98}}
+
+\subsection{Fredholm complexes and parity indices}\label{oa:OA.9.09:s6}
+\begin{setting}{oa:OA.9.09:e6}
+\item Hilbert spaces are complex, arbitrary-dimensional, possibly nonseparable or zero, with inner products linear in the first variable.
+\item Nonnegative sums are suprema of finite subsums.
+\item Operators without stated domains are bounded. \(\mathcal S_2\) denotes square-summable basis images; the rectangular trace norm is the supremum of finite absolute diagonal sums over paired orthonormal systems.
+\item For a finite bounded complex set \(D=d+d^*\), \(A=D\) restricted from even to odd, and \(\mathcal K_j=\ker d_j\cap\ker d_{j-1}^*\).
+\item A Fredholm complex requires closed differential ranges and finite cohomology.
+\item In the tensor construction \(A_i:H_i^0\to H_i^1\) are bounded Fredholm maps, and the tensor product has its Hilbert completion.
+\end{setting}
+\begin{corollary}[{Closed differential ranges turn the reduced supertrace into the ordinary cohomological trace formula}\unittag{0H78}]\label{oa:ktcp-0961-closed-differential-ranges-turn-the-reduced-supertrace-into-the-o-7}
+\insetting{oa:OA.9.09:e6}
+If every \(d_j\) is bounded with closed range, then \(B_j=\operatorname{ran}d_{j-1}\), so \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T24)} holds on the ordinary cohomology \(\ker d_j/\operatorname{ran}d_{j-1}\). There is also a proof requiring only bounded trace transport: \(C_j:Q_j\to B_{j+1}\) is then a bounded bijection of Hilbert spaces, with bounded inverse by the Banach-space tools. Use \unitlink{oa:ktcp-0961-the-diagonal-trace-is-basis-independent-additive-across-invariant-n1}{(T16)} in place of Section 5 in the preceding proof. This identifies the weaker prerequisites of the bounded corollary.
+\end{corollary}
+\unitrefs{\cite[{§1, Lemma 1.2 and following Fredholm-complex discussion, weak Hodge decomposition with closures}]{OA.9.09:BL92}}
+
+\begin{theorem}[{Trace-class powers of the two parametrix errors give Fredholmness and the index as their trace difference}\unittag{0H79}]\label{oa:ktcp-0961-trace-class-powers-of-the-two-parametrix-errors-give-fredholmness-8}
+\insetting{oa:OA.9.09:e6}
+Let \(T:H\to K\) and \(S:K\to H\) be bounded. Put
+
+\[
+E_H=I_H-ST,\qquad E_K=I_K-TS.
+\]
+
+If \(E_H^N\) and \(E_K^N\) are trace class for some integer \(N\geq1\), then \(T\) is Fredholm and
+
+\begin{equation*}
+\operatorname{ind}T
+=\operatorname{Tr}_H(E_H^N)-\operatorname{Tr}_K(E_K^N).
+\tag{T28}
+\end{equation*}
+
+There is no hypothesis that \(E_H,E_K\) themselves are compact.
+\end{theorem}
+\unitrefs{\cite[{Theorem 6.26, pp. 37–39 of v2, scalar coefficient case of the Calderón–Fedosov index formula}]{OA.9.09:PS16}; \cite[{§8.3.2, parametrix index}]{OA.9.09:Bla98}}
+\begin{proof}
+First suppose \(N=1\). Trace-class errors are compact, so the two-sided parametrix criterion in Section 5 of \unitlink{oa:OA.1.01:s87}{Finite defects under perturbation} makes \(T\) Fredholm. Let \(N_T=\ker T\), \(M=N_T^\perp\), and \(V=TH\), a closed subspace of \(K\). The restriction \(T_0:M\to V\) is a bounded bijection with bounded inverse. Direct multiplication gives
+
+\[
+TE_H=E_KT.
+\]
+
+The first error preserves \(N_T\), and equals the identity there. Its induced map on \(H/N_T\cong M\) is \(P_ME_H|_M\). The second error preserves \(V\), and the displayed identity intertwines these two maps by \(T_0\). Thus bounded similarity and trace additivity give
+
+\[
+\operatorname{Tr}_H E_H
+=\dim N_T+\operatorname{Tr}_V(E_K|_V).
+\]
+
+Because \(I_K-E_K=TS\) has range in \(V\), the induced map of \(E_K\) on \(K/V\) is the identity. A second application of trace additivity gives
+
+\[
+\operatorname{Tr}_K E_K
+=\operatorname{Tr}_V(E_K|_V)+\dim(K/V).
+\]
+
+Subtracting proves (T28) when \(N=1\).
+
+For general \(N\), define the bounded operator
+
+\begin{equation*}
+S_N=S\sum_{k=0}^{N-1}E_K^k.
+\tag{T29}
+\end{equation*}
+
+The relations \(TE_H=E_KT\) imply \(E_K^kT=TE_H^k\) by induction. Hence geometric telescoping gives both identities
+
+\begin{equation*}
+TS_N=(I_K-E_K)\sum_{k=0}^{N-1}E_K^k=I_K-E_K^N,\qquad
+S_NT=(I_H-E_H)\sum_{k=0}^{N-1}E_H^k=I_H-E_H^N.
+\tag{T30}
+\end{equation*}
+
+These errors are trace class by hypothesis. Applying the case \(N=1\) to the pair \(T,S_N\) proves Fredholmness and (T28). The finite polynomial construction is what permits noncompact original errors.
+\end{proof}
+
+\begin{theorem}[{A bounded finite Hilbert complex is Fredholm exactly when its even-to-odd parity operator is Fredholm}\unittag{0H7A}]\label{oa:ktcp-0961-a-bounded-finite-hilbert-complex-is-fredholm-exactly-when-its-eve-10}
+\insetting{oa:OA.9.09:e6}
+Let \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T21)} now be a \textbf{bounded} finite complex, without initially assuming closed ranges. On the Hilbert direct sum \(\mathscr H=\bigoplus_{j=0}^mH_j\), let \(d\) have components \(d_j:H_j\to H_{j+1}\). Then \(d^2=0\), and \(D=d+d^*\) interchanges the even and odd summands. Write
+
+\[
+A=D|_{\mathscr H^{\mathrm{even}}}:
+\mathscr H^{\mathrm{even}}\longrightarrow\mathscr H^{\mathrm{odd}}.
+\]
+
+\textbf{Theorem.} The bounded complex is Fredholm if and only if \(A\) is Fredholm. When this holds,
+
+\begin{equation*}
+\ker A=\bigoplus_{j\ \mathrm{even}}\mathcal K_j,\quad
+\ker A^*=\bigoplus_{j\ \mathrm{odd}}\mathcal K_j,\quad
+\operatorname{ind}A=\chi(H_\bullet,d).
+\tag{T35}
+\end{equation*}
+\end{theorem}
+\unitrefs{\cite[{Theorem B.4 (one-space antecedent)}]{OA.9.09:Bal24}}
+
+\begin{proof}
+Its adjoint is \(D|_{\mathscr H^{\mathrm{odd}}}\). Orthogonality of consecutive ranges gives
+
+\begin{equation*}
+\|Du\|^2=\sum_{j=0}^m
+\left(\|d_ju_j\|^2+\|d_{j-1}^*u_j\|^2\right).
+\tag{T33}
+\end{equation*}
+
+Indeed the cross term at a given component has the form \(\langle d_ju_j,d_{j+1}^*u_{j+2}\rangle=\langle d_{j+1}d_ju_j,u_{j+2}\rangle=0\). Thus
+
+\begin{equation*}
+\ker D=\bigoplus_j\mathcal K_j,\qquad
+\mathcal K_j=\ker d_j\cap\ker d_{j-1}^*.
+\tag{T34}
+\end{equation*}
+
+Orthogonal projection identifies \(\mathcal K_j\) with the reduced cohomology in \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T22)}, because \(Z_j=B_j\oplus\mathcal K_j\).
+
+\textbf{Proof.} Suppose first the complex is Fredholm. All ranges and adjoint ranges are closed by the lemma, and
+
+\begin{equation*}
+H_j=\operatorname{ran}d_{j-1}\ \oplus\ \mathcal K_j\
+\oplus\ \operatorname{ran}d_j^*
+\tag{T36}
+\end{equation*}
+
+is an orthogonal decomposition. To check orthogonality, the first range lies in \(\ker d_j\), while the last is its orthogonal complement; within the kernel, \(\mathcal K_j\) is the orthogonal complement of the first range. The first and last summands are controlled by \unitlink{oa:ktcp-0961-a-hilbert-operator-and-its-adjoint-have-closed-ranges-together-wi-9}{(T31)} for \(d_{j-1}^*\) and \(d_j\), respectively. Moreover \(d_j\) vanishes on the first summand and \(d_{j-1}^*\) vanishes on the last. Consequently, for some \(c_j>0\),
+
+\begin{equation*}
+\|d_jx\|^2+\|d_{j-1}^*x\|^2\geq c_j^2\|x\|^2
+\qquad(x\perp\mathcal K_j).
+\tag{T37}
+\end{equation*}
+
+There are finitely many degrees, so choose a common positive lower bound \(c\). Equations \unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T33)}--\unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T34)} give a lower bound for \(A\) off its kernel and for \(A^*\) off its kernel. Their ranges are closed. Their kernels are the even and odd sums in (T35), finite-dimensional by the Fredholm-complex assumption. The cokernel of \(A\) is isomorphic to \(\ker A^*\), so \(A\) is Fredholm and its index is (T35).
+
+Conversely, suppose \(A\) is Fredholm. The lemma gives closed range of \(A^*\), and identifies its kernel with the finite-dimensional cokernel of \(A\). Thus \unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T34)} makes every \(\mathcal K_j\) finite-dimensional. The bounded-inverse estimates for \(A,A^*\) combine into \(\|u\|\leq C\|Du\|\) when \(u\perp\ker D\). Apply this to a vector supported in degree \(j\), with \(x\perp\ker d_j\). It is orthogonal to \(\mathcal K_j\). Since \(\operatorname{ran}d_{j-1}\subset\ker d_j\), also \(d_{j-1}^*x=0\). Formula \unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T33)} therefore gives
+
+\[
+\|x\|\leq C\|d_jx\|\qquad(x\perp\ker d_j).
+\]
+
+The lemma proves that every \(d_j\) has closed range. Hence its ordinary cohomology is represented by the already finite-dimensional \(\mathcal K_j\). This proves that the complex is Fredholm and completes the equivalence.
+\end{proof}
+
+\begin{theorem}[{The tensor product of two one-step Fredholm complexes is Fredholm with product index and explicit parity kernels}\unittag{0H7B}]\label{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}
+\insetting{oa:OA.9.09:e6}
+Let
+\(A_1:H_1^0\to H_1^1\) and \(A_2:H_2^0\to H_2^1\)
+be Fredholm maps. Form the two-step complex
+
+\[
+G_0=H_1^0\widehat\otimes H_2^0,\qquad
+G_1=(H_1^1\widehat\otimes H_2^0)\oplus
+    (H_1^0\widehat\otimes H_2^1),\qquad
+G_2=H_1^1\widehat\otimes H_2^1,
+\]
+
+\begin{equation*}
+d_0x=((A_1\otimes I)x,(I\otimes A_2)x),\qquad
+d_1(y,z)=-(I\otimes A_2)y+(A_1\otimes I)z.
+\tag{T40}
+\end{equation*}
+
+The tensor identities make \(d_1d_0=0\). The even-to-odd operator is
+
+\begin{equation*}
+\mathcal A=
+\begin{pmatrix}
+A_1\otimes I&-I\otimes A_2^*\\
+I\otimes A_2&A_1^*\otimes I
+\end{pmatrix}:G_0\oplus G_2\longrightarrow G_1.
+\tag{T41}
+\end{equation*}
+
+Every identity operator here acts on the tensor factor required by its block. For example, the top right block maps \(H_1^1\widehat\otimes H_2^1\) into \(H_1^1\widehat\otimes H_2^0\).
+
+\textbf{Theorem.} This complex is Fredholm, and
+
+\begin{equation*}
+\operatorname{ind}\mathcal A
+=(\operatorname{ind}A_1)(\operatorname{ind}A_2).
+\tag{T42}
+\end{equation*}
+
+More precisely,
+
+\begin{equation*}
+\begin{aligned}
+\ker\mathcal A
+&=(\ker A_1\widehat\otimes\ker A_2)
+\oplus(\ker A_1^*\widehat\otimes\ker A_2^*),\\
+\ker\mathcal A^*
+&=(\ker A_1^*\widehat\otimes\ker A_2)
+\oplus(\ker A_1\widehat\otimes\ker A_2^*).
+\end{aligned}
+\tag{T43}
+\end{equation*}
+\end{theorem}
+\unitrefs{\cite[{§1, Lemma 1.2 and following Fredholm-complex discussion, weak Hodge decomposition with closures}]{OA.9.09:BL92}; \cite[{§18.8, ring structure and the Fredholm product in KK(ℂ,ℂ)}]{OA.9.09:Bla98}}
+\begin{proof}
+The complex norm identity gives, for \((x,z)\in G_0\oplus G_2\),
+
+\begin{equation*}
+\begin{aligned}
+\|\mathcal A(x,z)\|^2={}&
+\|(A_1\otimes I)x\|^2+\|(I\otimes A_2)x\|^2\\
+&+\|(I\otimes A_2^*)z\|^2+\|(A_1^*\otimes I)z\|^2.
+\end{aligned}
+\tag{T44}
+\end{equation*}
+
+For clarity about coercivity in a tensor product, let \(C:E\to E'\), \(F:L\to L'\) have closed ranges, with lower bounds \(a,b>0\) on their kernel complements. Let \(P,Q\) project onto \(\ker C,\ker F\). Expansion in an orthonormal basis of the unchanged factor gives
+
+\[
+\|(C\otimes I)w\|\geq a\|((I-P)\otimes I)w\|,\qquad
+\|(I\otimes F)w\|\geq b\|(I\otimes(I-Q))w\|.
+\]
+
+These inequalities follow first for finite sums and then for their Hilbert limits. The four orthogonal subspaces obtained from \(P,I-P\) and \(Q,I-Q\) show
+
+\[
+\|((I-P)\otimes I)w\|^2+\|(I\otimes(I-Q))w\|^2
+\geq\|(I-P\otimes Q)w\|^2.
+\]
+
+Therefore
+
+\begin{equation*}
+\|(C\otimes I)w\|^2+\|(I\otimes F)w\|^2
+\geq\min(a,b)^2\|(I-P\otimes Q)w\|^2.
+\tag{T45}
+\end{equation*}
+
+In particular the simultaneous kernel is exactly
+\(\ker C\widehat\otimes\ker F\). Use \unitlink{oa:ktcp-0961-closed-range-factors-give-a-quantitative-common-lower-bound-on-th-n12}{(T45)} in the first and second rows of (T44), with \((C,F)=(A_1,A_2)\) and \((A_1^*,A_2^*)\). The adjoints have closed ranges by Section 8. This proves the first formula in (T43) and a positive lower bound for \(\mathcal A\) on its kernel complement. Its range is closed.
+
+For \((y,w)\in G_1\), the other parity of the same complex identity is
+
+\[
+\begin{aligned}
+\|\mathcal A^*(y,w)\|^2={}&
+\|(A_1^*\otimes I)y\|^2+\|(I\otimes A_2)y\|^2\\
+&+\|(A_1\otimes I)w\|^2+\|(I\otimes A_2^*)w\|^2.
+\end{aligned}
+\]
+
+Apply \unitlink{oa:ktcp-0961-closed-range-factors-give-a-quantitative-common-lower-bound-on-th-n12}{(T45)} with \((A_1^*,A_2)\) and \((A_1,A_2^*)\). It gives the second kernel formula and closed range of \(\mathcal A^*\). All four factor kernels are finite-dimensional, so these tensor kernels are finite-dimensional. Thus \(\mathcal A\) is Fredholm. Put \(a_j=\dim\ker A_j\), \(b_j=\dim\ker A_j^*=\dim\operatorname{coker}A_j\). Formula (T43) gives
+
+\[
+\operatorname{ind}\mathcal A
+=a_1a_2+b_1b_2-b_1a_2-a_1b_2
+=(a_1-b_1)(a_2-b_2),
+\]
+
+which is (T42). Finally Section 8 makes the underlying two-step complex Fredholm.
+\end{proof}
+
+\begin{lemma}[{Restricting a closed complex differential to the cycle complement gives a dense-range graph intertwiner of quotient and boundary operators}\unittag{0H7C}]\label{oa:ktcp-0961-restricting-a-closed-complex-differential-to-the-cycle-complement-n8}
+\insetting{oa:OA.9.09:e6}
+To identify the last trace, restrict the differential:
+
+\[
+C_j=d_j|_{D(d_j)\cap Q_j}:Q_j\supset D(C_j)\longrightarrow B_{j+1}.
+\]
+\end{lemma}
+\unitrefs{\cite[{§1, Lemma 1.2 and following Fredholm-complex discussion, weak Hodge decomposition with closures}]{OA.9.09:BL92}; \cite[{III §6, contour projections for isolated spectrum and their intertwining}]{OA.9.09:Kat95}}
+\begin{proof}
+This is closed, injective, densely defined and has dense range. Closedness follows by restricting the closed graph to the closed source and target subspaces. For density of its domain, note that \(Z_j\subset D(d_j)\), so \(P_{Q_j}D(d_j)\subset D(d_j)\cap Q_j\); projecting a dense subset of \(H_j\) gives a dense subset of \(Q_j\). Removing the \(Z_j\) component does not change \(d_jx\), hence \(\operatorname{ran}C_j=\operatorname{ran}d_j\), dense in \(B_{j+1}\).
+
+The quotient compression is \(R_j^Q=P_{Q_j}R_j|_{Q_j}\). For \(x\in D(C_j)\), domain invariance and subtraction of the kernel component show \(R_j^Qx\in D(C_j)\), and
+
+\[
+C_jR_j^Qx=d_jR_jx
+=R_{j+1}d_jx=(R_{j+1}|_{B_{j+1}})C_jx.
+\]
+
+Thus the unbounded trace transport theorem applies, giving
+
+\begin{equation*}
+\operatorname{Tr}_{Q_j}R_j^Q
+=\operatorname{Tr}_{B_{j+1}}(R_{j+1}|_{B_{j+1}}).
+\tag{T26}
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[{A finite polynomial in parametrix errors upgrades both defects to their Nth powers simultaneously}\unittag{0H7D}]\label{oa:ktcp-0961-a-finite-polynomial-in-parametrix-errors-upgrades-both-defects-to-n9}
+\insetting{oa:OA.9.09:e6}
+For general \(N\), define the bounded operator
+
+\begin{equation*}
+S_N=S\sum_{k=0}^{N-1}E_K^k.
+\tag{T29}
+\end{equation*}
+
+The relations \(TE_H=E_KT\) imply \(E_K^kT=TE_H^k\) by induction. Hence geometric telescoping gives both identities
+
+\begin{equation*}
+TS_N=(I_K-E_K)\sum_{k=0}^{N-1}E_K^k=I_K-E_K^N,\qquad
+S_NT=(I_H-E_H)\sum_{k=0}^{N-1}E_H^k=I_H-E_H^N.
+\tag{T30}
+\end{equation*}
+\end{lemma}
+\unitrefs{\cite[{§8.3, algebraic formulas for correcting a parametrix and the abstract boundary}]{OA.9.09:Bla98}; \cite[{Theorem 6.26, pp. 37–39 of v2, scalar coefficient case of the Calderón–Fedosov index formula}]{OA.9.09:PS16}}
+\begin{proof}
+These errors are trace class by hypothesis. Applying the case \(N=1\) to the pair \(T,S_N\) proves Fredholmness and \unitlink{oa:ktcp-0961-trace-class-powers-of-the-two-parametrix-errors-give-fredholmness-8}{(T28)}. The finite polynomial construction is what permits noncompact original errors.
+\end{proof}
+
+\begin{lemma}[{The parity energy and harmonic vectors identify reduced cohomology before any closed-range assumption}\unittag{0H7E}]\label{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}
+\insetting{oa:OA.9.09:e6}
+Let \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T21)} now be a \textbf{bounded} finite complex, without initially assuming closed ranges. On the Hilbert direct sum \(\mathscr H=\bigoplus_{j=0}^mH_j\), let \(d\) have components \(d_j:H_j\to H_{j+1}\). Then \(d^2=0\), and \(D=d+d^*\) interchanges the even and odd summands. Write
+
+\[
+A=D|_{\mathscr H^{\mathrm{even}}}:
+\mathscr H^{\mathrm{even}}\longrightarrow\mathscr H^{\mathrm{odd}}.
+\]
+\end{lemma}
+\unitrefs{\cite[{§1, Lemma 1.2 and following Fredholm-complex discussion, weak Hodge decomposition with closures}]{OA.9.09:BL92}}
+\begin{proof}
+Its adjoint is \(D|_{\mathscr H^{\mathrm{odd}}}\). Orthogonality of consecutive ranges gives
+
+\begin{equation*}
+\|Du\|^2=\sum_{j=0}^m
+\left(\|d_ju_j\|^2+\|d_{j-1}^*u_j\|^2\right).
+\tag{T33}
+\end{equation*}
+
+Indeed the cross term at a given component has the form \(\langle d_ju_j,d_{j+1}^*u_{j+2}\rangle=\langle d_{j+1}d_ju_j,u_{j+2}\rangle=0\). Thus
+
+\begin{equation*}
+\ker D=\bigoplus_j\mathcal K_j,\qquad
+\mathcal K_j=\ker d_j\cap\ker d_{j-1}^*.
+\tag{T34}
+\end{equation*}
+
+Orthogonal projection identifies \(\mathcal K_j\) with the reduced cohomology in \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T22)}, because \(Z_j=B_j\oplus\mathcal K_j\).
+\end{proof}
+
+\begin{lemma}[{Closed-range factors give a quantitative common lower bound on the complement of the tensor-product kernel}\unittag{0H7F}]\label{oa:ktcp-0961-closed-range-factors-give-a-quantitative-common-lower-bound-on-th-n12}
+\insetting{oa:OA.9.09:e6}
+For clarity about coercivity in a tensor product, let \(C:E\to E'\), \(F:L\to L'\) have closed ranges, with lower bounds \(a,b>0\) on their kernel complements. Let \(P,Q\) project onto \(\ker C,\ker F\). Expansion in an orthonormal basis of the unchanged factor gives
+
+\[
+\|(C\otimes I)w\|\geq a\|((I-P)\otimes I)w\|,\qquad
+\|(I\otimes F)w\|\geq b\|(I\otimes(I-Q))w\|.
+\]
+
+These inequalities follow first for finite sums and then for their Hilbert limits. The four orthogonal subspaces obtained from \(P,I-P\) and \(Q,I-Q\) show
+
+\[
+\|((I-P)\otimes I)w\|^2+\|(I\otimes(I-Q))w\|^2
+\geq\|(I-P\otimes Q)w\|^2.
+\]
+
+Therefore
+
+\begin{equation*}
+\|(C\otimes I)w\|^2+\|(I\otimes F)w\|^2
+\geq\min(a,b)^2\|(I-P\otimes Q)w\|^2.
+\tag{T45}
+\end{equation*}
+\end{lemma}
+\unitrefs{\cite[{§1, Lemma 1.2 and following Fredholm-complex discussion, weak Hodge decomposition with closures}]{OA.9.09:BL92}; \cite[{IV §1, positivity of spatial tensor products and tensoring operator inequalities}]{OA.9.09:Tak79}}
+\begin{proof}
+In particular the simultaneous kernel is exactly
+\(\ker C\widehat\otimes\ker F\). Use (T45) in the first and second rows of \unitlink{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}{(T44)}, with \((C,F)=(A_1,A_2)\) and \((A_1^*,A_2^*)\). The adjoints have closed ranges by Section 8. This proves the first formula in \unitlink{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}{(T43)} and a positive lower bound for \(\mathcal A\) on its kernel complement. Its range is closed.
+\end{proof}
+
+\section{Elliptic operators and unbounded cycles}\label{oa:OA.9.09:g4}
+
+\subsection{Unbounded Kasparov modules and products}\label{oa:OA.9.09:s4}
+\begin{setting}{oa:OA.9.09:e7}
 \item The manifold is closed with a smooth positive density and finite rank Hermitian bundles.
 \item Symbols are of type (1,0) in finite buffered charts and quantization uses the positive exponential phase.
 \end{setting}
 \begin{lemma}[{Type (1,0) symbols have real-order Sobolev bounds, complete composition and adjoint expansions and a smooth-kernel ideal}\unittag{0H84}]\label{oa:kt-kk-11-type-1-0-symbols-have-real-order-sobolev-bounds-complete-composition-and-adjoint-e}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 Let \(M\) be closed, with finite-rank Hermitian bundles and a smooth positive density. Operators in \(\Psi^m\) act boundedly \(H^{s+m}\to H^s\) for every real \(s\). In particular \(\Psi^0\) acts boundedly on \(L^2\). In compatible coordinates,
 \begin{equation*}
 a\# b-\sum_{|\alpha|<N}
@@ -811,6 +1298,7 @@ when \(a\in S^m_{1,0}\), \(b\in S^n_{1,0}\). The formal adjoint has order \(m\),
 \tag{4.5}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{§18.1, Theorems 18.1.6–8, 18.1.11 and coordinate invariance in 18.1.17, pp. 69–86}]{OA.9.09:Hor07}}
 \begin{proof}
 We use the unitary normalization
 \(\widehat u(\xi)=(2\pi)^{-d/2}\int e^{-ix\cdot\xi}u(x)\,dx\)
@@ -910,7 +1398,7 @@ Fourier inversion and dominated differentiation therefore give continuous deriva
 \end{proof}
 
 \begin{lemma}[{A positive-order elliptic pseudodifferential operator has a two-sided parametrix and identical minimal, maximal and Sobolev domains}\unittag{0H85}]\label{oa:kt-kk-11-a-positive-order-elliptic-pseudodifferential-operator-has-a-two-sided-parametrix-a}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 An elliptic \(P\in\Psi^m(V^0,V^1)\), \(m>0\), on a closed manifold has a two-sided parametrix \(Q\in\Psi^{-m}(V^1,V^0)\):
 \begin{equation*}
 PQ=1-R_1,\qquad QP=1-R_0,
@@ -982,11 +1470,11 @@ and smooth density gives \(f=0\). Smooth \(H^m\) approximation and its bounded \
 Testing the Hilbert adjoint identity on every smooth section says exactly that \(P^{\dagger}v\) is an \(L^2\) distribution. The formal adjoint has symbol \(p^*+S^{m-1}\) by \unitlink{oa:kt-kk-11-coordinate-changes-and-formal-adjoints-preserve-symbol-order-and-transform-the-pri}{(4.11)}; the inverse bound for \(p^*\) and a Neumann series make it elliptic. Applying the already proved maximal-domain assertion to it puts \(v\) in \(H^m(V^1)\). Conversely approximation of an \(H^m\) vector passes the formal adjoint identity to the graph closure. Thus the adjoint of the closure is precisely the closed \(P^{\dagger}\) on \(H^m(V^1)\).
 \end{proof}
 
-\begin{setting}{oa:OA.9.09:e6}
+\begin{setting}{oa:OA.9.09:e8}
 \item An unbounded cycle has a countably generated graded coefficient module, a graded action, an odd self-adjoint regular operator, compact source-localized resolvent square and bounded commutators on a dense, domain-preserving graded \(*\)-subalgebra.
 \end{setting}
 \begin{lemma}[{The circle differentiation cycle pairs with the positive coordinate by index minus one}\unittag{0H86}]\label{oa:kt-kk-11-the-circle-differentiation-cycle-pairs-with-the-positive-coordinate-by-index-minus}
-\insetting{oa:OA.9.09:e6}
+\insetting{oa:OA.9.09:e8}
 Its bounded transform has Fourier eigenvalues \(n/\sqrt{1+n^2}\). It differs compactly from \(r=2P-1\), where \(P\) selects \(n\geq0\), because the diagonal difference tends to zero in both directions. Its compression pairing with the positive coordinate unitary is therefore the unilateral-shift index \(-1\).
 \end{lemma}
 \unitrefs{\cite[{chapters 7–8}]{OA.9.09:Gru08}}
@@ -996,7 +1484,7 @@ Its bounded transform has Fourier eigenvalues \(n/\sqrt{1+n^2}\). It differs com
 \end{proof}
 
 \begin{lemma}[{A compactly supported type (1,0) symbol satisfies a finite-seminorm real Sobolev bound}\unittag{0H87}]\label{oa:kt-kk-11-a-compactly-supported-type-1-0-symbol-satisfies-a-finite-seminorm-real-sobolev-bou}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 For a left symbol compactly supported in \(x\), integration by parts in \(x\) gives, for any prescribed \(L\),
 \[
 \|\widehat a(\eta-\xi,\xi)\|
@@ -1013,9 +1501,10 @@ We used the elementary inequality
 \(\langle v+w\rangle^r\le 2^{|r|/2}\langle v\rangle^r\langle w\rangle^{|r|}\),
 valid for every real \(r\); for negative \(r\) apply the positive inequality to \(v=(v+w)-w\) and invert. Choosing \(L>d+|s|\) makes both kernel integrals bounded. If these bounds are \(A,B\), Cauchy--Schwarz with measure \(\|K(\eta,\xi)\|\,d\xi\), followed by Fubini, gives \(\|Ku\|_2^2\le AB\|u\|_2^2\). Thus (4.6) proves the local Sobolev assertion with a finite seminorm bound.
 \end{lemma}
+\unitrefs{\cite[{§18.1, Theorems 18.1.6–8, 18.1.11 and coordinate invariance in 18.1.17, pp. 69–86}]{OA.9.09:Hor07}}
 
 \begin{lemma}[{An amplitude with compact base support has a left-symbol expansion with full differentiated remainder bounds}\unittag{0H88}]\label{oa:kt-kk-11-an-amplitude-with-compact-base-support-has-a-left-symbol-expansion-with-full-diffe}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 
 \end{lemma}
 \unitrefs{\cite[{chapters 7–8}]{OA.9.09:Gru08}}
@@ -1052,7 +1541,7 @@ D_y^\alpha\partial_\xi^\alpha A(x,y,\xi)\big|_{y=x}
 \end{proof}
 
 \begin{lemma}[{Coordinate changes and formal adjoints preserve symbol order and transform the principal symbol intrinsically}\unittag{0H89}]\label{oa:kt-kk-11-coordinate-changes-and-formal-adjoints-preserve-symbol-order-and-transform-the-pri}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 
 \end{lemma}
 \unitrefs{\cite[{chapters 7–8}]{OA.9.09:Gru08}}
@@ -1075,7 +1564,7 @@ with remainder of order \(m-N\) after \(N\) terms. In these unitary density coor
 \end{proof}
 
 \begin{lemma}[{Real-order localized Sobolev norms are independent up to equivalence of frames and charts}\unittag{0H8A}]\label{oa:kt-kk-11-real-order-localized-sobolev-norms-are-independent-up-to-equivalence-of-frames-and}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 For completeness, the real-order global Sobolev comparison uses only the same chart bounds and elementary interpolation. A compactly supported coordinate pullback and frame change is bounded on nonnegative integer Sobolev spaces by the chain rule and change of variables. Its transpose has the same form, with a smooth Jacobian factor, so duality gives every negative integer order. The Fourier weighted spaces interpolate between consecutive integer orders. To verify this assertion, set \(r(z)=(1-z)r_0+zr_1\), \(\Lambda=\langle D\rangle\), and for vectors with compact Fourier support apply the three-lines estimate to
 \(\langle\Lambda^{r(z)}T\Lambda^{-r(z)}f,h\rangle\).
 First put bounded frequency projections on both sides of \(T\). This scalar function is then holomorphic and bounded on the closed strip. On each boundary line the imaginary powers are unitary, so the bounds are the two endpoint operator bounds times \(\|f\|_2\|h\|_2\). The three-lines estimate follows by applying the maximum-modulus principle on a rectangle to the normalized function times \(M_0^{z-1}M_1^{-z}e^{\varepsilon z^2}\), then increasing the rectangle's height and letting \(\varepsilon\downarrow0\). If an endpoint bound is zero, first replace it by a positive bound and then take its limit. The maximum-modulus and analytic-continuation inputs are proved in Cauchy's theorem for cycles and its consequences*, \unitnumber{oa:holomorphy-taylor-expansion-cauchy-estimates}{Theorem}, \unitlink{oa:maximum-modulus-boundary-closed-disc}{\ref*{oa:maximum-modulus-boundary-closed-disc}}--\unitlink{oa:identity-theorem-accumulating-zeros}{\ref*{oa:identity-theorem-accumulating-zeros}}: the disk mean-value identity forces any interior modulus maximum to be locally constant, and the identity theorem propagates this to the rectangle. For a compact-frequency input, Fatou's inequality for the output Fourier norm removes its increasing frequency projections; density then removes the input projections. This gives the intermediate operator bound \(M_0^{1-\theta}M_1^\theta\), and proves boundedness of each compact coordinate change for every real order.
@@ -1086,7 +1575,7 @@ Choose finitely many smooth real cutoffs \(\chi_j\), supported inside bundle cha
 
 
 \begin{lemma}[{Smooth kernels coincide locally with rapidly decreasing symbols and form a two-sided ideal}\unittag{0H8B}]\label{oa:kt-kk-11-smooth-kernels-coincide-locally-with-rapidly-decreasing-symbols-and-form-a-two-sid}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 A symbol in every negative order has a smooth kernel, since any kernel derivative is absolutely integrable in frequency after taking a sufficiently negative order. Conversely a compact smooth coordinate kernel has a rapidly decreasing left symbol, by Fourier integration by parts. Such a kernel maps every Sobolev order to every other one. To pass from those bounds to smoothness, if \(s>k+d/2\), Cauchy--Schwarz gives
 \[
 \int |\xi|^k|\widehat u(\xi)|\,d\xi
@@ -1099,7 +1588,7 @@ Fourier inversion and dominated differentiation therefore give continuous deriva
 
 
 \begin{lemma}[{Frequency cutoffs asymptotically sum a sequence of symbols of descending orders}\unittag{0H8C}]\label{oa:kt-kk-11-frequency-cutoffs-asymptotically-sum-a-sequence-of-symbols-of-descending-orders}
-\insetting{oa:OA.9.09:e5}
+\insetting{oa:OA.9.09:e7}
 We give the summation, without presuming convergence of a geometric series of operators. Fix a smooth \(\chi\), zero near zero and one outside a larger ball. Choose increasing radii \(R_j\to\infty\) so that, for the first \(j\) derivative seminorms, \(\chi(\xi/R_j)q_j\) has seminorm at most \(2^{-j}\) when measured in order \(-m-j/2\). This is possible because \(q_j\) has the stronger order \(-m-j\); on the cutoff's support its extra weight is at most a constant times \(R_j^{-j/2}\). Derivatives of the cutoff have the same weighted gain. The series
 \begin{equation*}
 q=q_0+\sum_{j\ge1}\chi(\xi/R_j)q_j
@@ -1112,13 +1601,13 @@ Equations \unitlink{oa:kt-kk-11-type-1-0-symbols-have-real-order-sobolev-bounds-
 \unitrefs{\cite[{chapters 7–8}]{OA.9.09:Gru08}}
 
 
-\begin{setting}{oa:OA.9.09:e7}
+\begin{setting}{oa:OA.9.09:e9}
 \item An unbounded cycle has a countably generated graded coefficient module, a graded action, an odd self-adjoint regular operator, compact source-localized resolvent square and bounded commutators on a dense, domain-preserving graded \(*\)-subalgebra.
 \item For products \(E=E_{1}\otimes_B E_{2}\), \(S\) is the regular closure of \(D_{1}\otimes 1\).
 \item Where the bounded product theorem is invoked \(A\) is separable and \(B\) \(\sigma\)-unital; the final coefficient may be arbitrary.
 \end{setting}
 \begin{example}[{The two unbounded circle cycles multiply to the Pauli-matrix torus operator with signed second coordinate and scalar index zero}\unittag{0H8D}]\label{oa:kt-kk-11-the-two-unbounded-circle-cycles-multiply-to-the-pauli-matrix-torus-operator-with-s}
-\insetting{oa:OA.9.09:e7}
+\insetting{oa:OA.9.09:e9}
 Construct an even unbounded cycle on the torus from two circle Dirac operators. Prove its domain, compactness and commutator assertions, verify the product conditions in Kucerovsky's criterion, and compare its Clifford orientation with the earlier bounded product.
 
 \textbf{Solution to 7.4.} Use the ordered right Clifford model, \sectionnumber{oa:OA.9.13:s3} \unitnumber{oa:the-ordered-external-product-of-the-two-odd-circle-cycles-has-pauli-numerator-n-1-m-2-and-denominator-1-n2}{Proposition}, with generators \(-\sigma_2,\sigma_1\) and grading \(\Gamma=\sigma_3\). On
@@ -1157,388 +1646,7 @@ For the dense elementary creation vectors, the maps are \(J_nM_g\sigma_1^r\), wi
 \((n\sigma_1-m\sigma_2)/\sqrt{1+n^2+m^2}\), the earlier circle-by-circle bounded product, \sectionnumber{oa:OA.9.13:s3} \unitnumber{oa:the-ordered-external-product-of-the-two-odd-circle-cycles-has-pauli-numerator-n-1-m-2-and-denominator-1-n2}{Proposition}. The zero mode has one vector of each parity and every other matrix is invertible. Its scalar index is zero.
 \end{proof}
 
-
-\section{Cotangent Dirac classes, symbol quantization and the embedding index}\label{oa:OA.9.09:s5}
-\begin{lemma}[{Fredholm index is locally constant by invertible block elimination}\unittag{0H77}]\label{oa:kt-kk-15-fredholm-index-is-locally-constant-by-invertible-block-elimination}
-Here is the elementary index constancy used for this path. For a Fredholm map \(A:H_+\to H_-\), decompose the spaces as \(\ker A\oplus(\ker A)^\perp\) and \((\operatorname{ran}A)^\perp\oplus\operatorname{ran}A\). Its last block is a bounded isomorphism. A sufficiently small perturbation retains an invertible last block. Multiplication by invertible triangular block operators removes its other off-diagonal blocks and leaves a map between the two finite-dimensional defect spaces. The index of that finite map is their dimension difference, independently of its rank. Thus the index is locally constant on the Fredholm operators, and compactness of the path interval makes it constant along the path. The index-pairing proof identifies the scalar pairing of the displayed off-diagonal cycle with \(\operatorname{index}T=\operatorname{index}P\).
-\end{lemma}
-
-
-\section{Fredholm complexes and parity indices}\label{oa:OA.9.09:s6}
-\begin{setting}{oa:OA.9.09:e8}
-\item Hilbert spaces are complex, arbitrary-dimensional, possibly nonseparable or zero, with inner products linear in the first variable.
-\item Nonnegative sums are suprema of finite subsums.
-\item Operators without stated domains are bounded. \(\mathcal S_2\) denotes square-summable basis images; the rectangular trace norm is the supremum of finite absolute diagonal sums over paired orthonormal systems.
-\item For a finite bounded complex set \(D=d+d^*\), \(A=D\) restricted from even to odd, and \(\mathcal K_j=\ker d_j\cap\ker d_{j-1}^*\).
-\item A Fredholm complex requires closed differential ranges and finite cohomology.
-\item In the tensor construction \(A_i:H_i^0\to H_i^1\) are bounded Fredholm maps, and the tensor product has its Hilbert completion.
-\end{setting}
-\begin{corollary}[{Closed differential ranges turn the reduced supertrace into the ordinary cohomological trace formula}\unittag{0H78}]\label{oa:ktcp-0961-closed-differential-ranges-turn-the-reduced-supertrace-into-the-o-7}
-\insetting{oa:OA.9.09:e8}
-If every \(d_j\) is bounded with closed range, then \(B_j=\operatorname{ran}d_{j-1}\), so \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T24)} holds on the ordinary cohomology \(\ker d_j/\operatorname{ran}d_{j-1}\). There is also a proof requiring only bounded trace transport: \(C_j:Q_j\to B_{j+1}\) is then a bounded bijection of Hilbert spaces, with bounded inverse by the Banach-space tools. Use \unitlink{oa:ktcp-0961-the-diagonal-trace-is-basis-independent-additive-across-invariant-n1}{(T16)} in place of Section 5 in the preceding proof. This identifies the weaker prerequisites of the bounded corollary.
-\end{corollary}
-
-\begin{theorem}[{Trace-class powers of the two parametrix errors give Fredholmness and the index as their trace difference}\unittag{0H79}]\label{oa:ktcp-0961-trace-class-powers-of-the-two-parametrix-errors-give-fredholmness-8}
-\insetting{oa:OA.9.09:e8}
-Let \(T:H\to K\) and \(S:K\to H\) be bounded. Put
-
-\[
-E_H=I_H-ST,\qquad E_K=I_K-TS.
-\]
-
-If \(E_H^N\) and \(E_K^N\) are trace class for some integer \(N\geq1\), then \(T\) is Fredholm and
-
-\begin{equation*}
-\operatorname{ind}T
-=\operatorname{Tr}_H(E_H^N)-\operatorname{Tr}_K(E_K^N).
-\tag{T28}
-\end{equation*}
-
-There is no hypothesis that \(E_H,E_K\) themselves are compact.
-\end{theorem}
-\begin{proof}
-First suppose \(N=1\). Trace-class errors are compact, so the two-sided parametrix criterion in Section 5 of \unitlink{oa:OA.1.01:s87}{Finite defects under perturbation} makes \(T\) Fredholm. Let \(N_T=\ker T\), \(M=N_T^\perp\), and \(V=TH\), a closed subspace of \(K\). The restriction \(T_0:M\to V\) is a bounded bijection with bounded inverse. Direct multiplication gives
-
-\[
-TE_H=E_KT.
-\]
-
-The first error preserves \(N_T\), and equals the identity there. Its induced map on \(H/N_T\cong M\) is \(P_ME_H|_M\). The second error preserves \(V\), and the displayed identity intertwines these two maps by \(T_0\). Thus bounded similarity and trace additivity give
-
-\[
-\operatorname{Tr}_H E_H
-=\dim N_T+\operatorname{Tr}_V(E_K|_V).
-\]
-
-Because \(I_K-E_K=TS\) has range in \(V\), the induced map of \(E_K\) on \(K/V\) is the identity. A second application of trace additivity gives
-
-\[
-\operatorname{Tr}_K E_K
-=\operatorname{Tr}_V(E_K|_V)+\dim(K/V).
-\]
-
-Subtracting proves (T28) when \(N=1\).
-
-For general \(N\), define the bounded operator
-
-\begin{equation*}
-S_N=S\sum_{k=0}^{N-1}E_K^k.
-\tag{T29}
-\end{equation*}
-
-The relations \(TE_H=E_KT\) imply \(E_K^kT=TE_H^k\) by induction. Hence geometric telescoping gives both identities
-
-\begin{equation*}
-TS_N=(I_K-E_K)\sum_{k=0}^{N-1}E_K^k=I_K-E_K^N,\qquad
-S_NT=(I_H-E_H)\sum_{k=0}^{N-1}E_H^k=I_H-E_H^N.
-\tag{T30}
-\end{equation*}
-
-These errors are trace class by hypothesis. Applying the case \(N=1\) to the pair \(T,S_N\) proves Fredholmness and (T28). The finite polynomial construction is what permits noncompact original errors.
-\end{proof}
-
-\begin{theorem}[{A bounded finite Hilbert complex is Fredholm exactly when its even-to-odd parity operator is Fredholm}\unittag{0H7A}]\label{oa:ktcp-0961-a-bounded-finite-hilbert-complex-is-fredholm-exactly-when-its-eve-10}
-\insetting{oa:OA.9.09:e8}
-Let \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T21)} now be a \textbf{bounded} finite complex, without initially assuming closed ranges. On the Hilbert direct sum \(\mathscr H=\bigoplus_{j=0}^mH_j\), let \(d\) have components \(d_j:H_j\to H_{j+1}\). Then \(d^2=0\), and \(D=d+d^*\) interchanges the even and odd summands. Write
-
-\[
-A=D|_{\mathscr H^{\mathrm{even}}}:
-\mathscr H^{\mathrm{even}}\longrightarrow\mathscr H^{\mathrm{odd}}.
-\]
-
-\textbf{Theorem.} The bounded complex is Fredholm if and only if \(A\) is Fredholm. When this holds,
-
-\begin{equation*}
-\ker A=\bigoplus_{j\ \mathrm{even}}\mathcal K_j,\quad
-\ker A^*=\bigoplus_{j\ \mathrm{odd}}\mathcal K_j,\quad
-\operatorname{ind}A=\chi(H_\bullet,d).
-\tag{T35}
-\end{equation*}
-\end{theorem}
-\unitrefs{\cite[{Theorem B.4 (one-space antecedent)}]{OA.9.09:Bal24}}
-
-\begin{proof}
-Its adjoint is \(D|_{\mathscr H^{\mathrm{odd}}}\). Orthogonality of consecutive ranges gives
-
-\begin{equation*}
-\|Du\|^2=\sum_{j=0}^m
-\left(\|d_ju_j\|^2+\|d_{j-1}^*u_j\|^2\right).
-\tag{T33}
-\end{equation*}
-
-Indeed the cross term at a given component has the form \(\langle d_ju_j,d_{j+1}^*u_{j+2}\rangle=\langle d_{j+1}d_ju_j,u_{j+2}\rangle=0\). Thus
-
-\begin{equation*}
-\ker D=\bigoplus_j\mathcal K_j,\qquad
-\mathcal K_j=\ker d_j\cap\ker d_{j-1}^*.
-\tag{T34}
-\end{equation*}
-
-Orthogonal projection identifies \(\mathcal K_j\) with the reduced cohomology in \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T22)}, because \(Z_j=B_j\oplus\mathcal K_j\).
-
-\textbf{Proof.} Suppose first the complex is Fredholm. All ranges and adjoint ranges are closed by the lemma, and
-
-\begin{equation*}
-H_j=\operatorname{ran}d_{j-1}\ \oplus\ \mathcal K_j\
-\oplus\ \operatorname{ran}d_j^*
-\tag{T36}
-\end{equation*}
-
-is an orthogonal decomposition. To check orthogonality, the first range lies in \(\ker d_j\), while the last is its orthogonal complement; within the kernel, \(\mathcal K_j\) is the orthogonal complement of the first range. The first and last summands are controlled by \unitlink{oa:ktcp-0961-a-hilbert-operator-and-its-adjoint-have-closed-ranges-together-wi-9}{(T31)} for \(d_{j-1}^*\) and \(d_j\), respectively. Moreover \(d_j\) vanishes on the first summand and \(d_{j-1}^*\) vanishes on the last. Consequently, for some \(c_j>0\),
-
-\begin{equation*}
-\|d_jx\|^2+\|d_{j-1}^*x\|^2\geq c_j^2\|x\|^2
-\qquad(x\perp\mathcal K_j).
-\tag{T37}
-\end{equation*}
-
-There are finitely many degrees, so choose a common positive lower bound \(c\). Equations \unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T33)}--\unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T34)} give a lower bound for \(A\) off its kernel and for \(A^*\) off its kernel. Their ranges are closed. Their kernels are the even and odd sums in (T35), finite-dimensional by the Fredholm-complex assumption. The cokernel of \(A\) is isomorphic to \(\ker A^*\), so \(A\) is Fredholm and its index is (T35).
-
-Conversely, suppose \(A\) is Fredholm. The lemma gives closed range of \(A^*\), and identifies its kernel with the finite-dimensional cokernel of \(A\). Thus \unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T34)} makes every \(\mathcal K_j\) finite-dimensional. The bounded-inverse estimates for \(A,A^*\) combine into \(\|u\|\leq C\|Du\|\) when \(u\perp\ker D\). Apply this to a vector supported in degree \(j\), with \(x\perp\ker d_j\). It is orthogonal to \(\mathcal K_j\). Since \(\operatorname{ran}d_{j-1}\subset\ker d_j\), also \(d_{j-1}^*x=0\). Formula \unitlink{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}{(T33)} therefore gives
-
-\[
-\|x\|\leq C\|d_jx\|\qquad(x\perp\ker d_j).
-\]
-
-The lemma proves that every \(d_j\) has closed range. Hence its ordinary cohomology is represented by the already finite-dimensional \(\mathcal K_j\). This proves that the complex is Fredholm and completes the equivalence.
-\end{proof}
-
-\begin{theorem}[{The tensor product of two one-step Fredholm complexes is Fredholm with product index and explicit parity kernels}\unittag{0H7B}]\label{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}
-\insetting{oa:OA.9.09:e8}
-Let
-\(A_1:H_1^0\to H_1^1\) and \(A_2:H_2^0\to H_2^1\)
-be Fredholm maps. Form the two-step complex
-
-\[
-G_0=H_1^0\widehat\otimes H_2^0,\qquad
-G_1=(H_1^1\widehat\otimes H_2^0)\oplus
-    (H_1^0\widehat\otimes H_2^1),\qquad
-G_2=H_1^1\widehat\otimes H_2^1,
-\]
-
-\begin{equation*}
-d_0x=((A_1\otimes I)x,(I\otimes A_2)x),\qquad
-d_1(y,z)=-(I\otimes A_2)y+(A_1\otimes I)z.
-\tag{T40}
-\end{equation*}
-
-The tensor identities make \(d_1d_0=0\). The even-to-odd operator is
-
-\begin{equation*}
-\mathcal A=
-\begin{pmatrix}
-A_1\otimes I&-I\otimes A_2^*\\
-I\otimes A_2&A_1^*\otimes I
-\end{pmatrix}:G_0\oplus G_2\longrightarrow G_1.
-\tag{T41}
-\end{equation*}
-
-Every identity operator here acts on the tensor factor required by its block. For example, the top right block maps \(H_1^1\widehat\otimes H_2^1\) into \(H_1^1\widehat\otimes H_2^0\).
-
-\textbf{Theorem.} This complex is Fredholm, and
-
-\begin{equation*}
-\operatorname{ind}\mathcal A
-=(\operatorname{ind}A_1)(\operatorname{ind}A_2).
-\tag{T42}
-\end{equation*}
-
-More precisely,
-
-\begin{equation*}
-\begin{aligned}
-\ker\mathcal A
-&=(\ker A_1\widehat\otimes\ker A_2)
-\oplus(\ker A_1^*\widehat\otimes\ker A_2^*),\\
-\ker\mathcal A^*
-&=(\ker A_1^*\widehat\otimes\ker A_2)
-\oplus(\ker A_1\widehat\otimes\ker A_2^*).
-\end{aligned}
-\tag{T43}
-\end{equation*}
-\end{theorem}
-\begin{proof}
-The complex norm identity gives, for \((x,z)\in G_0\oplus G_2\),
-
-\begin{equation*}
-\begin{aligned}
-\|\mathcal A(x,z)\|^2={}&
-\|(A_1\otimes I)x\|^2+\|(I\otimes A_2)x\|^2\\
-&+\|(I\otimes A_2^*)z\|^2+\|(A_1^*\otimes I)z\|^2.
-\end{aligned}
-\tag{T44}
-\end{equation*}
-
-For clarity about coercivity in a tensor product, let \(C:E\to E'\), \(F:L\to L'\) have closed ranges, with lower bounds \(a,b>0\) on their kernel complements. Let \(P,Q\) project onto \(\ker C,\ker F\). Expansion in an orthonormal basis of the unchanged factor gives
-
-\[
-\|(C\otimes I)w\|\geq a\|((I-P)\otimes I)w\|,\qquad
-\|(I\otimes F)w\|\geq b\|(I\otimes(I-Q))w\|.
-\]
-
-These inequalities follow first for finite sums and then for their Hilbert limits. The four orthogonal subspaces obtained from \(P,I-P\) and \(Q,I-Q\) show
-
-\[
-\|((I-P)\otimes I)w\|^2+\|(I\otimes(I-Q))w\|^2
-\geq\|(I-P\otimes Q)w\|^2.
-\]
-
-Therefore
-
-\begin{equation*}
-\|(C\otimes I)w\|^2+\|(I\otimes F)w\|^2
-\geq\min(a,b)^2\|(I-P\otimes Q)w\|^2.
-\tag{T45}
-\end{equation*}
-
-In particular the simultaneous kernel is exactly
-\(\ker C\widehat\otimes\ker F\). Use \unitlink{oa:ktcp-0961-closed-range-factors-give-a-quantitative-common-lower-bound-on-th-n12}{(T45)} in the first and second rows of (T44), with \((C,F)=(A_1,A_2)\) and \((A_1^*,A_2^*)\). The adjoints have closed ranges by Section 8. This proves the first formula in (T43) and a positive lower bound for \(\mathcal A\) on its kernel complement. Its range is closed.
-
-For \((y,w)\in G_1\), the other parity of the same complex identity is
-
-\[
-\begin{aligned}
-\|\mathcal A^*(y,w)\|^2={}&
-\|(A_1^*\otimes I)y\|^2+\|(I\otimes A_2)y\|^2\\
-&+\|(A_1\otimes I)w\|^2+\|(I\otimes A_2^*)w\|^2.
-\end{aligned}
-\]
-
-Apply \unitlink{oa:ktcp-0961-closed-range-factors-give-a-quantitative-common-lower-bound-on-th-n12}{(T45)} with \((A_1^*,A_2)\) and \((A_1,A_2^*)\). It gives the second kernel formula and closed range of \(\mathcal A^*\). All four factor kernels are finite-dimensional, so these tensor kernels are finite-dimensional. Thus \(\mathcal A\) is Fredholm. Put \(a_j=\dim\ker A_j\), \(b_j=\dim\ker A_j^*=\dim\operatorname{coker}A_j\). Formula (T43) gives
-
-\[
-\operatorname{ind}\mathcal A
-=a_1a_2+b_1b_2-b_1a_2-a_1b_2
-=(a_1-b_1)(a_2-b_2),
-\]
-
-which is (T42). Finally Section 8 makes the underlying two-step complex Fredholm.
-\end{proof}
-
-\begin{lemma}[{Restricting a closed complex differential to the cycle complement gives a dense-range graph intertwiner of quotient and boundary operators}\unittag{0H7C}]\label{oa:ktcp-0961-restricting-a-closed-complex-differential-to-the-cycle-complement-n8}
-\insetting{oa:OA.9.09:e8}
-To identify the last trace, restrict the differential:
-
-\[
-C_j=d_j|_{D(d_j)\cap Q_j}:Q_j\supset D(C_j)\longrightarrow B_{j+1}.
-\]
-\end{lemma}
-\begin{proof}
-This is closed, injective, densely defined and has dense range. Closedness follows by restricting the closed graph to the closed source and target subspaces. For density of its domain, note that \(Z_j\subset D(d_j)\), so \(P_{Q_j}D(d_j)\subset D(d_j)\cap Q_j\); projecting a dense subset of \(H_j\) gives a dense subset of \(Q_j\). Removing the \(Z_j\) component does not change \(d_jx\), hence \(\operatorname{ran}C_j=\operatorname{ran}d_j\), dense in \(B_{j+1}\).
-
-The quotient compression is \(R_j^Q=P_{Q_j}R_j|_{Q_j}\). For \(x\in D(C_j)\), domain invariance and subtraction of the kernel component show \(R_j^Qx\in D(C_j)\), and
-
-\[
-C_jR_j^Qx=d_jR_jx
-=R_{j+1}d_jx=(R_{j+1}|_{B_{j+1}})C_jx.
-\]
-
-Thus the unbounded trace transport theorem applies, giving
-
-\begin{equation*}
-\operatorname{Tr}_{Q_j}R_j^Q
-=\operatorname{Tr}_{B_{j+1}}(R_{j+1}|_{B_{j+1}}).
-\tag{T26}
-\end{equation*}
-\end{proof}
-
-\begin{lemma}[{A finite polynomial in parametrix errors upgrades both defects to their Nth powers simultaneously}\unittag{0H7D}]\label{oa:ktcp-0961-a-finite-polynomial-in-parametrix-errors-upgrades-both-defects-to-n9}
-\insetting{oa:OA.9.09:e8}
-For general \(N\), define the bounded operator
-
-\begin{equation*}
-S_N=S\sum_{k=0}^{N-1}E_K^k.
-\tag{T29}
-\end{equation*}
-
-The relations \(TE_H=E_KT\) imply \(E_K^kT=TE_H^k\) by induction. Hence geometric telescoping gives both identities
-
-\begin{equation*}
-TS_N=(I_K-E_K)\sum_{k=0}^{N-1}E_K^k=I_K-E_K^N,\qquad
-S_NT=(I_H-E_H)\sum_{k=0}^{N-1}E_H^k=I_H-E_H^N.
-\tag{T30}
-\end{equation*}
-\end{lemma}
-\begin{proof}
-These errors are trace class by hypothesis. Applying the case \(N=1\) to the pair \(T,S_N\) proves Fredholmness and \unitlink{oa:ktcp-0961-trace-class-powers-of-the-two-parametrix-errors-give-fredholmness-8}{(T28)}. The finite polynomial construction is what permits noncompact original errors.
-\end{proof}
-
-\begin{lemma}[{The parity energy and harmonic vectors identify reduced cohomology before any closed-range assumption}\unittag{0H7E}]\label{oa:ktcp-0961-the-parity-energy-and-harmonic-vectors-identify-reduced-cohomolog-n10}
-\insetting{oa:OA.9.09:e8}
-Let \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T21)} now be a \textbf{bounded} finite complex, without initially assuming closed ranges. On the Hilbert direct sum \(\mathscr H=\bigoplus_{j=0}^mH_j\), let \(d\) have components \(d_j:H_j\to H_{j+1}\). Then \(d^2=0\), and \(D=d+d^*\) interchanges the even and odd summands. Write
-
-\[
-A=D|_{\mathscr H^{\mathrm{even}}}:
-\mathscr H^{\mathrm{even}}\longrightarrow\mathscr H^{\mathrm{odd}}.
-\]
-\end{lemma}
-\begin{proof}
-Its adjoint is \(D|_{\mathscr H^{\mathrm{odd}}}\). Orthogonality of consecutive ranges gives
-
-\begin{equation*}
-\|Du\|^2=\sum_{j=0}^m
-\left(\|d_ju_j\|^2+\|d_{j-1}^*u_j\|^2\right).
-\tag{T33}
-\end{equation*}
-
-Indeed the cross term at a given component has the form \(\langle d_ju_j,d_{j+1}^*u_{j+2}\rangle=\langle d_{j+1}d_ju_j,u_{j+2}\rangle=0\). Thus
-
-\begin{equation*}
-\ker D=\bigoplus_j\mathcal K_j,\qquad
-\mathcal K_j=\ker d_j\cap\ker d_{j-1}^*.
-\tag{T34}
-\end{equation*}
-
-Orthogonal projection identifies \(\mathcal K_j\) with the reduced cohomology in \unitlink{oa:ktcp-0961-a-trace-class-map-of-a-closed-hilbert-complex-has-supertrace-equa-6}{(T22)}, because \(Z_j=B_j\oplus\mathcal K_j\).
-\end{proof}
-
-\begin{lemma}[{Closed-range factors give a quantitative common lower bound on the complement of the tensor-product kernel}\unittag{0H7F}]\label{oa:ktcp-0961-closed-range-factors-give-a-quantitative-common-lower-bound-on-th-n12}
-\insetting{oa:OA.9.09:e8}
-For clarity about coercivity in a tensor product, let \(C:E\to E'\), \(F:L\to L'\) have closed ranges, with lower bounds \(a,b>0\) on their kernel complements. Let \(P,Q\) project onto \(\ker C,\ker F\). Expansion in an orthonormal basis of the unchanged factor gives
-
-\[
-\|(C\otimes I)w\|\geq a\|((I-P)\otimes I)w\|,\qquad
-\|(I\otimes F)w\|\geq b\|(I\otimes(I-Q))w\|.
-\]
-
-These inequalities follow first for finite sums and then for their Hilbert limits. The four orthogonal subspaces obtained from \(P,I-P\) and \(Q,I-Q\) show
-
-\[
-\|((I-P)\otimes I)w\|^2+\|(I\otimes(I-Q))w\|^2
-\geq\|(I-P\otimes Q)w\|^2.
-\]
-
-Therefore
-
-\begin{equation*}
-\|(C\otimes I)w\|^2+\|(I\otimes F)w\|^2
-\geq\min(a,b)^2\|(I-P\otimes Q)w\|^2.
-\tag{T45}
-\end{equation*}
-\end{lemma}
-\begin{proof}
-In particular the simultaneous kernel is exactly
-\(\ker C\widehat\otimes\ker F\). Use (T45) in the first and second rows of \unitlink{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}{(T44)}, with \((C,F)=(A_1,A_2)\) and \((A_1^*,A_2^*)\). The adjoints have closed ranges by Section 8. This proves the first formula in \unitlink{oa:ktcp-0961-the-tensor-product-of-two-one-step-fredholm-complexes-is-fredholm-11}{(T43)} and a positive lower bound for \(\mathcal A\) on its kernel complement. Its range is closed.
-\end{proof}
-
-
-\section{Principal symbols, deformation and crossed-product indices}\label{oa:OA.9.09:s7}
-\begin{setting}{oa:OA.9.09:e9}
-\item \(A\) is unital with a pointwise norm-continuous action \(\alpha\) of \(\mathbb R^{n}\), \(n\ge 1\).
-\item Smooth coefficients are in \(A^\infty\).
-\item Left quantization uses negative dual frequency for regular translation.
-\item \(B=A\rtimes_\alpha\mathbb R^n\) is full; \(E\) is the multiplier-norm closure of classical order-zero operators with smooth principal limit.
-\end{setting}
-\begin{example}[{A scalar radial multiplier has a strict translated boundary limit at positive infinity while its norm difference stays two}\unittag{0H82}]\label{oa:pseudodifferential-calculus-for-actions-of-rn-a-scalar-radial-multiplier-has-a-strict-translated-n3}
-\insetting{oa:OA.9.09:e9}
-For the trivial action on \(A=\mathbb C\), Fourier transformation identifies \(B\) with \(C_0(\mathbb R^n)\). \unitnumber{oa:pseudodifferential-calculus-for-actions-of-rn-the-principal-symbol-of-the-completed-action-calculus-is-the}{Theorem} identifies \(E\) with the continuous functions on the radial compactification, whose boundary is \(S^{n-1}\). A frequency function extends to that boundary precisely when it has a uniform directional limit; smooth such functions are dense. For \(n=1\) there are two endpoints, with independent limits at \(-\infty\) and \(+\infty\).
-
-The limit in \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/KT-CP/prerequisites/NCG-CYCLIC/pseudodifferential-calculus-for-actions-of-rn.html}{(6.2)} need not hold in multiplier norm. In the one-dimensional scalar example, take \(\rho(\xi)=\xi/\sqrt{1+\xi^2}\). Then \(\rho(\xi+R)\to1\) on compact sets and strictly as multipliers of \(C_0(\mathbb R)\), but
-\(\sup_\xi|\rho(\xi+R)-1|=2\) for every \(R\). Strict convergence tests an element vanishing at infinity; the multiplier norm tests all frequencies at once.
-\end{example}
-
-
-\section{The Bott oscillator}\label{oa:OA.9.09:s8}
+\subsection{The Bott oscillator}\label{oa:OA.9.09:s8}
 \begin{setting}{oa:OA.9.09:e10}
 \item Euclidean dimensions \(n,m\) are positive.
 \item Fourier transformation has phase \(-ix\cdot\xi\) and inverse factor \((2\pi)^{-n}\).
@@ -1551,72 +1659,15 @@ The limit in \href{https://kokunoyumeto.github.io/open-math-courses-public/cours
 \insetting{oa:OA.9.09:e10}
 If \(u\in\mathcal S'(\mathbb R^n)\otimes\Lambda^e\) and \(Pu=0\), then \(u=c\,e^{-|x|^2/2}\) for a constant \(c\), regarded as a form of degree \(0\). In particular \(u\) is a Schwartz function.
 \end{proposition}
+\unitrefs{\cite[{§2, Schwartz functions in the Hermite basis}]{OA.9.09:MW15}}
 \begin{proof}
 \(\mathcal D^2u=\mathcal D(Pu)=0\). The operator \(\sum_jA_j^\dagger A_j+2\mathcal N\) is its own transpose on \(\mathcal S\otimes\Lambda\) and multiplies \(h_\alpha e_J\) by \(2|\alpha|+2|J|\) (\unitnumber{oa:hermite-functions-tempered-distributions-and-the-schwartz-kernel-theorem-the-normalized-tensor-hermite-1}{Proposition}(2) and \(\mathcal Ne_J=|J|e_J\)). Writing \(u=\sum_Ju_Je_J\), we get \((2|\alpha|+2|J|)\,u_J(h_\alpha)=0\) for all \(\alpha\) and \(J\). So \(u_J(h_\alpha)=0\) unless \(\alpha=0\) and \(J=\emptyset\), and by \unitnumber{oa:hermite-functions-tempered-distributions-and-the-schwartz-kernel-theorem-polynomial-growth-hermite-seq-5}{Theorem}, \(u_\emptyset=c_0h_0\) and the other \(u_J\) vanish.
 \end{proof}
 
+\section{Cycles for reduced group \(C^*\)-algebras}\label{oa:OA.9.09:g5}
 
-\section{Geometric cycles on homotopy quotients and characteristic pairings}\label{oa:OA.9.09:s9}
+\label{oa:OA.9.09:s10}
 \begin{setting}{oa:OA.9.09:e11}
-\item \(\Gamma\) is any discrete group acting smoothly on \(V\).
-\item Use ordinary compact-cycle-supported Bott-spectrum \(K\)-homology of \((D\tau,S\tau)\), \(\tau=(E\Gamma\times TV)/\Gamma\), reduced crossed products and the geometric Chern character.
-\end{setting}
-\begin{definition}[{The tangent-twisted geometric \(K\)-homology group of a homotopy quotient}\unittag{0H7Z}]\label{oa:geo-unit-the-tangent-twisted-geometric-k-homology-group-of-a-homotopy-quotient}
-\insetting{oa:OA.9.09:e11}
-The geometric group is
-
-\begin{equation*}
-\mathcal G_i(V,\Gamma)=K_i(D\tau,S\tau),\qquad i\in\mathbb Z/2.
-\tag{1.2}
-\end{equation*}
-
-Here \(K\)-homology is ordinary homology with the Bott spectrum. On a CW-pair it is the direct limit over finite subpairs. On another topological pair we mean the corresponding theory on a CW replacement. In particular, every class has compact cycle support. We do not replace (1.2) by locally finite homology of the entire homotopy quotient.
-
-This convention matters twice. A class uses only finitely many homological degrees, even if \(B\Gamma\) has infinite dimension. Also, vanishing of its rational character detects torsion in the integral group.
-\end{definition}
-
-\begin{setting}{oa:OA.9.09:e12}
-\item Everything in \settingref{oa:OA.9.09:e11}.
-\item For characteristic formulas \(V\) and its action are oriented; Spin-c structures on relative tangent sums carry their full determinant lines and ordered orientations.
-\end{setting}
-\begin{lemma}[{Rational Thom-contracted Chern character detects torsion of geometric cycles}\unittag{0H80}]\label{oa:geo-unit-rational-thom-contracted-chern-character-detects-torsion-of-geometric-cycles}
-\insetting{oa:OA.9.09:e12}
-Suppose \(V\) and its action are oriented. Let \(U\) be the positive cohomological Thom class of \(\tau\). The maps
-
-\begin{equation*}
-\operatorname{ch}_*:K_i(D\tau,S\tau)\longrightarrow
-       \bigoplus_{k\in\mathbb Z}H_{i+2k}(D\tau,S\tau;\mathbb Q),
- \qquad
- \Phi(z)=p_*(U\cap z)
-\tag{1.3}
-\end{equation*}
-
-give a rational isomorphism
-
-\begin{equation*}
-\mathcal G_i(V,\Gamma)\otimes\mathbb Q
-   \xrightarrow{\ \Phi\operatorname{ch}_*\ }
-   \bigoplus_k H_{i-n+2k}(X;\mathbb Q).
-\tag{1.4}
-\end{equation*}
-
-Consequently \(\Phi\operatorname{ch}_*(x)=0\) implies that some positive integer kills \(x\).
-\end{lemma}
-\unitrefs{\cite{OA.9.09:Con86}}
-
-\begin{proof}
-Normalize the homological Chern character by sending the positive Bott generator of a relative even-dimensional cell to its ordinary orientation generator. On a point its rationalization is the identity in even degree and both odd groups vanish. Suspension gives the same assertion on every relative cell. For a finite CW-pair, attach one cell at a time. The long exact sequence of the attachment, on each parity, compares \(K\)-homology with the direct sum of the rational homology sequences in that parity. Naturality of the character gives a commuting comparison; the relative-cell isomorphism and the induction hypothesis give the middle isomorphism by the five lemma. This proves the assertion on finite pairs.
-
-Every class and every relation in the CW theory lies in a finite subpair. Tensoring with \(\mathbb Q\), singular homology and the direct sum in (1.3) commute with this directed limit. The finite-pair isomorphisms therefore give the character isomorphism for the full pair. The cohomological Thom theorem, or its dual cellular proof on trivializing patches, identifies \(\Phi\) with the homological Thom isomorphism; it decreases degree by \(n\). This proves (1.4).
-
-For an abelian group \(G\), localization gives \(G\otimes\mathbb Q=S^{-1}G\), where \(S\) is the set of nonzero integers. The element \(x/1\) is zero precisely when \(sx=0\) for some \(s\in S\). Apply this to \(G=\mathcal G_i(V,\Gamma)\). No finite generation of the full group is needed.
-\end{proof}
-
-\unitrefs{\cite{OA.9.09:Con86}}
-
-
-\section{Analytic K-homology and reduced group \(C^*\)-algebras}\label{oa:OA.9.09:s10}
-\begin{setting}{oa:OA.9.09:e13}
 \item The specified complete transversal \(T\) of the foliation carries its effective étale holonomy groupoid, with the full prescribed inverse Spin-c coefficient, original orientation and final right Clifford factor.
 \item A physical cycle uses the normalized counting/plaque equivalence and the positive transverse disk.
 \item Maximal and reduced completions are distinguished.
@@ -1625,7 +1676,7 @@ For an abelian group \(G\), localization gives \(G\otimes\mathbb Q=S^{-1}G\), wh
 \item The index-one hypothesis is an even scalar class on \(C^*_r(\Gamma)\) pairing \(+1\) with its unit, or use the proper-action case as specified.
 \end{setting}
 \begin{construction}[{An index-one even reduced group cycle admits a compact-resolvent operator with bounded generator commutators}\unittag{0H6W}]\label{oa:fol-leaf-an-index-one-even-reduced-group-cycle-admits-a-compact-resolvent-operator-with-bounded-generator-c}
-\insetting{oa:OA.9.09:e13}
+\insetting{oa:OA.9.09:e11}
 This proves the candidate number-operator construction, rather than presuming it. Start from an essential unital even bounded representative of GG.1. Replace its odd Fredholm operator by its sign, zero on its finite kernel, through a compact perturbation. Add only finitely many ZERO-SOURCE partners to pair the kernel, with opposite parity. The enlarged graded Hilbert space has
 
 \begin{equation*}
@@ -1634,6 +1685,7 @@ F=F^*,\quad F^2=1,\quad F\text{ odd},\quad
 \tag{GG.9}
 \end{equation*}
 \end{construction}
+\unitrefs{\cite[{§3, Theorem 3.4, unbounded lift for a prescribed countably generated graded dense *-algebra}]{OA.9.09:Kaa20}; \cite[{Theorem 17.11.4 and Lemma 17.11.5, pp. 165–166, Baaj–Julg unbounded lift}]{OA.9.09:Bla98}}
 \begin{proof}
 Enumerate \(P\), all \(\phi (\lambda _\gamma )\) and their adjoints as even bounded operators \(T_j\). Enumerate a dense family of graded \(F\)-paired basis vectors as well. Construct increasing finite-dimensional graded \(F\)-reducing spaces \(E_n\), with orthogonal projections \(p_n\), satisfying
 
@@ -1704,14 +1756,14 @@ V_\gamma\operatorname{Dom}D_\kappa
 No uniform bound over \(\Gamma\) is needed. Every compact arrow test has finitely many \(\Gamma\) labels.
 \end{proof}
 
-\begin{setting}{oa:OA.9.09:e14}
+\begin{setting}{oa:OA.9.09:e12}
 \item The specified complete transversal \(T\) of the foliation carries its effective étale holonomy groupoid, with the full prescribed inverse Spin-c coefficient, original orientation and final right Clifford factor.
 \item A physical cycle uses the normalized counting/plaque equivalence and the positive transverse disk.
 \item Maximal and reduced completions are distinguished.
 \item In the mapping torus of \(h(\theta)=\theta+\sin (\theta)/2\) use the original oriented circle transversal, its derivative lift to the rank-one metalinear-complex group, half-density Koopman implementation, \(D=i\partial \theta\), and the original final right \(Cl_1\).
 \end{setting}
 \begin{proposition}[{The inverse circle Hardy phase commutes modulo compact operators with smooth multipliers and the suspension return}\unittag{0H6X}]\label{oa:fol-leaf-the-inverse-circle-hardy-phase-commutes-modulo-compact-operators-with-smooth-multipliers-and-the-s}
-\insetting{oa:OA.9.09:e14}
+\insetting{oa:OA.9.09:e12}
 Let \(H=L^2(T,dtheta)\) with normalized Fourier basis \(e_n\), and let \(P\) project onto the modes \(n<=0\). Put
 
 \begin{equation*}
@@ -1732,6 +1784,7 @@ Multiplication represents \(C(T)\). The half-density holonomy unitary is
 
 Change of variables proves unitarity and \(U_h M_f U_h^*=M_{f circ h^{-1}}\).
 \end{proposition}
+\unitrefs{\cite[{§18.1, Theorems 18.1.6–8, 18.1.11 and coordinate invariance in 18.1.17, pp. 69–86}]{OA.9.09:Hor07}; \cite[{Exercise 9.4.2 and §24.1, pp. 249–250, the Hardy compression and the winding convention}]{OA.9.09:Bla98}}
 \begin{proof}
 Here is a direct compactness proof, requiring no invariant metric or external Egorov proof. Define the circle Hilbert transform by its Fourier multipliers \(-i sign(n)\) (zero at \(n=0\)). Its principal-value kernel is \((2pi)^(-1) cot((x-y)/2)\), and \(F=-i HilbertTransform+P_0\). For smooth \(f\) the commutator kernel is the cotangent kernel times \(f(y)-f(x)\). The diagonal singularity cancels, leaving a bounded kernel, hence a Hilbert--Schmidt operator. P0 contributes a finite-rank term. Therefore \([F,M_f]\) is compact.
 
@@ -1747,7 +1800,7 @@ For \(y=x+t\), write \(a=phi'(x)>0\), \(b=phi''(x)\). The square root is \(a+bt/
 \end{proof}
 
 \begin{example}[{Compression of the winding-one circle unitary and the physical oscillatory limit give the positive original disk index}\unittag{0H6Y}]\label{oa:fol-leaf-compression-of-the-winding-one-circle-unitary-and-the-physical-oscillatory-limit-give-the-positive}
-\insetting{oa:OA.9.09:e14}
+\insetting{oa:OA.9.09:e12}
 On the positive circle, \(u(theta)=exp(i theta)\) represents winding +1. The compression \(P M_u P\) on the modes \(n<=0\) has one-dimensional kernel (e0), no cokernel and index +1. Thus the scalar odd pairing with NRA.4 is +1. A positive winding-one unitary supported in any original positive open interval disk \(U\) is homotopic to \(u\): subtracting the two degree-one real phase lifts gives a periodic real function, and interpolating that function gives the homotopy. Open extension therefore gives the \textbf{same original} positive disk pairing, not a newly selected auxiliary Bott class.
 
 Let \(E_Z\) be the full original suspension correspondence from \(A_{\rm graph}=C_r^*(V,F)\) to B. Induce on the literal \(E_Z tensor_B H\). A countable Parseval frame gives the range projection \(P_Z\) in \(ell^2 tensor H\); define
@@ -1761,8 +1814,9 @@ This uses the entire graph correspondence. For every creation column \(T_\xi\), 
 
 The graph phase has normal geometry. For a smooth compact packet \(v\) where \(f'>=delta>0\), twice integrating its Fourier coefficient for \(k<=0\) by parts gives a bound \(C/(t+|k|)^2\) for \(e^(itf)v\), uniformly for \(t\ge 1\). The differentiated reciprocal factors obey this bound because \(tf'-k>=delta t+|k|\), while each numerator derivative contributes at most t. Summing the squares over \(k\le 0\) gives \(O(t^{-3})\). Thus \(F e^(itf)v+e^(itf)v ->0\) in L2. For \(f'<=-delta\), the reversed Fourier estimate gives \(F e^(itf)v-e^(itf)v ->0\). Compact packets are weakly null by one integration by parts against smooth tests followed by \(L^2\) density. The compact creation error consequently vanishes on them. NRA.10 therefore has the original \(q=1\) inverse normal Clifford phase on every physical graph column, in the precise bounded-phase sense used by DJ.31a.
 \end{example}
+\unitbackground{\cite[{§18.3, connection on the interior tensor product, and §18.7, functoriality of the Kasparov product}]{OA.9.09:Bla98}; \cite[{Exercise 9.4.2 and §24.1, pp. 249–250, the Hardy compression and the winding convention}]{OA.9.09:Bla98}; \cite[{II §§9–10 and III §7, p. 278, tangent-twisted K-homology of torsion-free étale groupoids and the transverse class}]{OA.9.09:Con94}}
 
-\begin{setting}{oa:OA.9.09:e15}
+\begin{setting}{oa:OA.9.09:e13}
 \item The specified complete transversal \(T\) of the foliation carries its effective étale holonomy groupoid, with the full prescribed inverse Spin-c coefficient, original orientation and final right Clifford factor.
 \item A physical cycle uses the normalized counting/plaque equivalence and the positive transverse disk.
 \item Maximal and reduced completions are distinguished.
@@ -1770,7 +1824,7 @@ The graph phase has normal geometry. For a smooth compact packet \(v\) where \(f
 \item Use its connected mapping-torus suspension, positive-diagonal derivative lift, half-density action, original degree two, Pauli normal Dirac and grading \(\sigma_{3}\).
 \end{setting}
 \begin{lemma}[{A noncritical oscillatory torus phase recovers the normalized Clifford direction strongly}\unittag{0H6Z}]\label{oa:fol-leaf-a-noncritical-oscillatory-torus-phase-recovers-the-normalized-clifford-direction-strongly}
-\insetting{oa:OA.9.09:e15}
+\insetting{oa:OA.9.09:e13}
 Define the ordinary flat transverse Dirac operator and bounded phase by
 
 \begin{equation*}
@@ -1780,6 +1834,7 @@ D=-i\sigma_1\partial_\theta-i\sigma_2\partial_y,
 \tag{AP.4}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{§18.1, Theorems 18.1.6–8, 18.1.11 and coordinate invariance in 18.1.17, pp. 69–86}]{OA.9.09:Hor07}; \cite[{§17.11, Example 17.11.2 and Proposition 17.11.3, pp. 163–165, bounded transform of a Baaj–Julg cycle}]{OA.9.09:Bla98}}
 \begin{proof}
 The Fourier basis proves self-adjointness on exactly that weighted square-summable domain, \(D^2=-\partial_\theta^2-\partial_y^2\), and compactness of \((1+D^2)^{-1}\). \(F\) is odd, self-adjoint and \(F^2-1\) is compact. The purpose of the next argument is to test its holonomy covariance, not merely its compact resolvent.
 
@@ -1810,7 +1865,7 @@ E_N^* F E_N w\longrightarrow
 All domains and cutoffs in this argument are those of the original torus operator. No global symbol theorem or completed auxiliary space is needed.
 \end{proof}
 
-\begin{setting}{oa:OA.9.09:e16}
+\begin{setting}{oa:OA.9.09:e14}
 \item The specified complete transversal \(T\) of the foliation carries its effective étale holonomy groupoid, with the full prescribed inverse Spin-c coefficient, original orientation and final right Clifford factor.
 \item A physical cycle uses the normalized counting/plaque equivalence and the positive transverse disk.
 \item Maximal and reduced completions are distinguished.
@@ -1819,7 +1874,7 @@ All domains and cutoffs in this argument are those of the original torus operato
 \item Central balanced tensor powers are always over the same original source.
 \end{setting}
 \begin{theorem}[{The inverse weight and sandwiched normal operator have a self-adjoint joint sum on their exact intersection}\unittag{0H70}]\label{oa:fol-leaf-the-inverse-weight-and-sandwiched-normal-operator-have-a-self-adjoint-joint-sum-on-their-exact-int}
-\insetting{oa:OA.9.09:e16}
+\insetting{oa:OA.9.09:e14}
 On \(H_E\) the multiplication inverse \(L=h^{-1}\) has exact domain
 
 \begin{equation*}
@@ -1841,6 +1896,7 @@ Use an even auxiliary pair with grading \(\sigma_3\), and let \(\sigma_1\) excha
 
 The total grading is the auxiliary grading times the prescribed normal grading. The ordered Clifford coefficient remains on the right.
 \end{theorem}
+\unitrefs{\cite[{Theorem 2.6, self-adjoint sum on intersection and equivalence of graph norms}]{OA.9.09:LM19}; \cite[{VI §2, first representation theorem, §2.1 and Theorem 2.1, closed semibounded forms}]{OA.9.09:Kat95}}
 \begin{proof}
 There is a useful exact cancellation. Put \(L_\varepsilon=(h+\varepsilon)^{-1}|_{H_E}\). The matrix function is ambient smooth and bounded. On the full completed \(C\)-domain,
 
@@ -1884,7 +1940,7 @@ For \(R_z=(\mathcal D_h-z)^{-1}\), (NG.15) gives the explicit useful estimate
 \end{proof}
 
 \begin{lemma}[{The joint square has the closed sum-form operator domain with bounded mixed correction}\unittag{0H71}]\label{oa:fol-leaf-the-joint-square-has-the-closed-sum-form-operator-domain-with-bounded-mixed-correction}
-\insetting{oa:OA.9.09:e16}
+\insetting{oa:OA.9.09:e14}
 Let \(Q=(\operatorname{Dom}L\cap\operatorname{Dom}C)^{\oplus2}\) and \(K_0=-p[N,h]p\). The latter is bounded and skew-adjoint by NG.13. For the standard Pauli convention \(\sigma_1\sigma_3=-i\sigma_2\), set
 
 \begin{equation*}
@@ -1896,6 +1952,7 @@ B=i\sigma_2K_0=B^*,\qquad \|B\|\le K,
 \tag{NG.16a}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{VI §2, first representation theorem, §2.1 and Theorem 2.1, closed semibounded forms}]{OA.9.09:Kat95}; \cite[{Theorem 2.6, self-adjoint sum on intersection and equivalence of graph norms}]{OA.9.09:LM19}}
 \begin{proof}
 This is the polarized bounded mixed-form identity obtained from NG.13. The densely defined form \(q_0(u,v)=\langle Lu,Lv\rangle+\langle Cu,Cv\rangle\) on \(Q\) is closed because \(L\) and \(C\) are closed and its form norm is the intersection graph norm. Its associated positive operator S is specified exactly by
 
@@ -1929,14 +1986,14 @@ No equality with \(\operatorname{Dom}L^2\cap\operatorname{Dom}C^2\) is inferred 
 Indeed applying the inverse twice is equivalent to writing its input as \(h(h\xi)\); the same argument holds for \(b_r\). The full module inverse-square domain requires \(\xi_r\in\operatorname{Ran}b_r^2\) and norm convergence in \(R\) of \(\sum_r\langle L_r^2\xi_r,L_r^2\xi_r\rangle\), as distinct from the scalar localization domain.
 \end{proof}
 
-\begin{setting}{oa:OA.9.09:e17}
+\begin{setting}{oa:OA.9.09:e15}
 \item The specified complete transversal \(T\) of the foliation carries its effective étale holonomy groupoid, with the full prescribed inverse Spin-c coefficient, original orientation and final right Clifford factor.
 \item A physical cycle uses the normalized counting/plaque equivalence and the positive transverse disk.
 \item Maximal and reduced completions are distinguished.
 \item Use the connected \(q=3\) warped torus suspension with order-two half translation, split \(L/W\) Hermitian connections, both rank seams, and the original inverse line. \(\lambda\) is its positive invariant completing speed; every central tensor sector and the full normal vacuum are retained.
 \end{setting}
 \begin{lemma}[{Gapped joint operators with close commuting mass multipliers have uniformly close signs}\unittag{0H72}]\label{oa:fol-leaf-gapped-joint-operators-with-close-commuting-mass-multipliers-have-uniformly-close-signs}
-\insetting{oa:OA.9.09:e17}
+\insetting{oa:OA.9.09:e15}
 Here is the precise theorem used by JCR.7--JCN.22. Let \(L\ge 0\) be self-adjoint, let \(J=\sigma_{1}\) be a self-adjoint unitary commuting with \(L\), and let \(d_{0},d_{1}\) be bounded positive self-adjoint multipliers commuting with \(L\) and \(J\). Assume \(d_i\ge aI\) with \(a>0\), \(e=d_1-d_0\) has norm at most \(\varepsilon\), and the self-adjoint operators
 
 \begin{equation*}
@@ -1963,6 +2020,7 @@ L\le a^{-1}(A_i^2+K)^{1/2}
 \tag{JCR.3}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{§2, square-root-scaled weak Sylvester equations; §3, applications to spectral subspaces}]{OA.9.09:GV07}; \cite[{VI §2, first representation theorem, §2.1 and Theorem 2.1, closed semibounded forms}]{OA.9.09:Kat95}}
 \begin{proof}
 as closed forms. Indeed \(d_i\) commutes with \(L\), so JCR.2 gives \(a^2L^2\le A_i^2+K\); square-root order gives the first inequality. The second is scalar functional calculus of \(|A_i|\), and the third uses its gap. Thus \(L^{1/2}|A_i|^{-1/2}\) is bounded with norm at most \(\sqrt k\). Since \(J\) and \(e\) commute with \(L\), the mixed relative form
 
@@ -2018,7 +2076,7 @@ In this construction all \(d_t\) and their approximants have \(a\le d_t\le A\) a
 This gives the lemma's uniform gap, on the entire positive sum, including every comparison below. It is an ordinary quantitative choice, not an added orientation or holonomy hypothesis.
 \end{proof}
 
-\begin{setting}{oa:OA.9.09:e18}
+\begin{setting}{oa:OA.9.09:e16}
 \item The specified complete transversal \(T\) of the foliation carries its effective étale holonomy groupoid, with the full prescribed inverse Spin-c coefficient, original orientation and final right Clifford factor.
 \item A physical cycle uses the normalized counting/plaque equivalence and the positive transverse disk.
 \item Maximal and reduced completions are distinguished.
@@ -2026,7 +2084,7 @@ This gives the lemma's uniform gap, on the entire positive sum, including every 
 \item For the receiving algebra assume either a measurable normalized range-fibre Reiter field converging uniformly on compact tests, or an effective global free-group presentation.
 \end{setting}
 \begin{lemma}[{Compact sandwiching a bounded physical phase gives a self-adjoint unbounded representative with exact spectral domain}\unittag{0H73}]\label{oa:fol-leaf-compact-sandwiching-a-bounded-physical-phase-gives-a-self-adjoint-unbounded-representative-with-ex}
-\insetting{oa:OA.9.09:e18}
+\insetting{oa:OA.9.09:e16}
 There is an explicit closed self-adjoint representative of this completed phase. First take the standard localized normalization to an odd self-adjoint contraction, with the same creation phase; the normalization follows by odd functional calculus because the tested square defects are compact. Choose an even positive compact \(K\), \(0<K<1/2\), with dense range and zero kernel on this finite-coefficient Hilbert space. A concrete choice is a norm-convergent positive sum of rank-one maps from a dense homogeneous frame, with positive summable coefficients. It is right Clifford linear; its scalar realization is compact. Set
 
 \[
@@ -2041,11 +2099,12 @@ There is an explicit closed self-adjoint representative of this completed phase.
 \tag{MRP.13}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{§17.11, Example 17.11.2 and Proposition 17.11.3, pp. 163–165, bounded transform of a Baaj–Julg cycle}]{OA.9.09:Bla98}; \cite[{§17.11, bounded and unbounded Kasparov pictures}]{OA.9.09:Bla98}}
 \begin{proof}
 Because \(K\) is injective, \(\|(1-K)^{1/2}u\|<\|u\|\) for every nonzero scalar vector. Thus \(F'\) has no eigenvector at either endpoint \(\pm1\). Its spectral measure gives the displayed dense domain, a self-adjoint odd operator and spectral-cutoff graph core. Its normalized bounded transform is exactly \(F'\). The difference \(F'-F_G\) is compact, so all source defects, creation phase and disk class are unchanged. Its localized resolvents are compact: each resolvent is a continuous function of \(F'\) vanishing at both endpoints; approximate that function uniformly by \((1-t^2)h(t)\), and use the compact source square defect. This proves a source domain and localized resolvents on the completed graph, without an unjustified unbounded corner argument. It does not assert a finite-order local differential formula for this reconstructed representative.
 \end{proof}
 
-\begin{setting}{oa:OA.9.09:e19}
+\begin{setting}{oa:OA.9.09:e17}
 \item The specified complete transversal \(T\) of the foliation carries its effective étale holonomy groupoid, with the full prescribed inverse Spin-c coefficient, original orientation and final right Clifford factor.
 \item A physical cycle uses the normalized counting/plaque equivalence and the positive transverse disk.
 \item Maximal and reduced completions are distinguished.
@@ -2054,7 +2113,7 @@ Because \(K\) is injective, \(\|(1-K)^{1/2}u\|<\|u\|\) for every nonzero scalar 
 \item Use the orientation-preserving full derivative lift and source-counting norm of the germ groupoid.
 \end{setting}
 \begin{theorem}[{The nonzero flat-germ reduced character is nullhomotopic through source representations}\unittag{0H74}]\label{oa:fol-leaf-the-nonzero-flat-germ-reduced-character-is-nullhomotopic-through-actual-source-representations}
-\insetting{oa:OA.9.09:e19}
+\insetting{oa:OA.9.09:e17}
 Let \(A=C_r^*(\mathcal H)\) be the germ algebra of Section 11CJ, with its original counting norm. At every negative source point the regular representation has one unit arrow and is a scalar character \(\lambda_x\). At zero the bounded character \(\varepsilon_0\) is the negative-side limit; its coefficient formula does not replace the zero isotropy \(F_2\) by a unit groupoid.
 
 For the interval parameter \(t\), set
@@ -2066,6 +2125,7 @@ x(t)=-\frac{t}{1-t}\quad(0<t<1),\qquad
 \tag{ECH.1}
 \end{equation*}
 \end{theorem}
+\unitbackground{\cite[{§19.8.1, homotopy invariance of KK and Proposition 18.7.1, functoriality}]{OA.9.09:Bla98}; \cite[{II §§9–10 and III §7, p. 278, tangent-twisted K-homology of torsion-free étale groupoids and the transverse class}]{OA.9.09:Con94}}
 \begin{proof}
 This is a family of star homomorphisms to \(\mathbb C\), including the zero homomorphism. If a core kernel is written in the finite global word-bisection form justified before \unitlink{oa:fol-leaf-the-negative-unit-fibre-characters-limit-to-a-nonzero-character-on-the-actual-reduced-flat-germ-al}{(FGJ.13)}, then
 
@@ -2125,7 +2185,7 @@ for every correctly typed \(z\in KK(B,A)\) and \(\kappa\in KK(\mathbb C,D)\), wi
 \end{proof}
 
 \begin{lemma}[{Point evaluation on a positive-dimensional open disk is nullhomotopic}\unittag{0H75}]\label{oa:fol-leaf-point-evaluation-on-a-positive-dimensional-open-disk-is-nullhomotopic}
-\insetting{oa:OA.9.09:e19}
+\insetting{oa:OA.9.09:e17}
 There is a related local statement in every positive original dimension. Let \(U\) be a normal disk, \(q>0\), and let \(e_p:C_0(U)\to\mathbb C\) be evaluation at a point \(p\in U\). Choose a chart \(\psi:U\to\mathbb R^q\). If the given chart has image the radius-\(r\) ball, compose it with \(z\mapsto z/(r^2-|z|^2)\). Its radial map \(\rho\mapsto\rho/(r^2-\rho^2)\) increases from zero to infinity with positive derivative; its smooth inverse is \(y\mapsto2r^2y/(1+\sqrt{1+4r^2|y|^2})\), including at zero. Thus this supplies a whole-disk chart rather than an inclusion of a smaller disk. Fix a unit coordinate vector \(e_1\). The path
 
 \begin{equation*}
@@ -2144,107 +2204,118 @@ leaves every compact subset of \(U\) as \(t\uparrow1\). For each \(f\in C_0(U)\)
 
 for every correctly typed subsequent scalar-to-coefficient class. This conclusion applies to the original disk. It does not replace \(q\) by zero, reverse its orientation or remove its inverse line. The path is a homotopy of evaluation representations, not a comparison of the required inverse Dirac class with a point evaluation. The full inverse of Theorem 7.17 still has the positive disk pairing \(+1\).
 \end{lemma}
+\unitrefs{\cite[{§19.8.1, homotopy invariance of KK}]{OA.9.09:Bla98}; \cite[{II §§9–10 and III §7, p. 278, tangent-twisted K-homology of torsion-free étale groupoids and the transverse class}]{OA.9.09:Con94}}
 
 \begin{theorem}[{A Kasparov cycle supported on finitely many transverse disk points has zero entire restricted class}\unittag{0H76}]\label{oa:fol-leaf-a-kasparov-cycle-supported-on-finitely-many-transverse-disk-points-has-zero-entire-restricted-clas}
-\insetting{oa:OA.9.09:e19}
+\insetting{oa:OA.9.09:e17}
 Suppose the restriction of a bounded scalar or finite-Clifford Kasparov cycle to \(C_0(U)\) is nondegenerate and has left action supported on finitely many points of the positive-dimensional original disk. Then this entire restricted \(KK\)-class is zero. It cannot be the required whole inverse normal class.
 \end{theorem}
+\unitrefs{\cite[{§18.3, connection on the interior tensor product, and §18.7, functoriality of the Kasparov product}]{OA.9.09:Bla98}; \cite[{§17.2, Definitions 17.2.1–3 and Proposition 17.2.7, pp. 147–149; Proposition 17.3.3, pp. 149–150}]{OA.9.09:Bla98}}
 \begin{proof}
 Its unit-space representation decomposes as \(H=\bigoplus_{i=1}^r H_i\), with \(f\) acting by \(f(p_i)\) on \(H_i\), after combining equal points. The projections \(P_i\) are even and commute with the retained right coefficient. Choose smooth compactly supported \(f_i\) with \(f_i(p_j)=\delta_{ij}\), using disjoint small disk neighbourhoods and bumps. Then \(\pi(f_i)=P_i\), so \([F,P_i]\) is compact. Replace \(F\) by \(\sum_iP_iFP_i\); the difference is a finite sum of compact off-diagonal blocks. Its straight-line interpolation is a cycle homotopy: the source defects change by compact operators, and all norms remain bounded. If a self-adjointness normalization is needed, replace \(F\) by its self-adjoint part using its compact self-adjointness defects on these finitely many projections first.
 
 On each block the algebra acts by a scalar evaluation. The block square and self-adjointness defects are compact because they are the compressions of the tested defects for \(f_i\). Thus that block is precisely the product of the evaluation homomorphism class \([e_{p_i}]\) with its scalar-source Fredholm cycle, including its full grading and right coefficient. Equation \unitlink{oa:fol-leaf-point-evaluation-on-a-positive-dimensional-open-disk-is-nullhomotopic}{(ECH.10)} makes each block zero. The finite direct sum is zero. No finite-dimensionality of the blocks themselves is assumed. If there is a zero left-action summand, the same projection commutator argument removes its compact off-diagonal terms and leaves a degenerate summand.
 \end{proof}
 
+\section{Crossed-product indices and geometric cycles}\label{oa:OA.9.09:g6}
 
-\section{Fredholm module compression and phase index pairings}\label{oa:OA.9.09:s11}
-\begin{setting}{oa:OA.9.09:e20}
-\item The represented unital algebra acts by bounded operators preserving the domain of the selfadjoint compact-resolvent \(D\), and \([D,a]\) extends boundedly.
-\item Initially \(D\) is invertible, \(F=\operatorname{sgn} D\) and \(P=(1+F)/2\) is its positive projection.
+\subsection{Principal symbols, deformation and crossed-product indices}\label{oa:OA.9.09:s7}
+\begin{setting}{oa:OA.9.09:e18}
+\item \(A\) is unital with a pointwise norm-continuous action \(\alpha\) of \(\mathbb R^{n}\), \(n\ge 1\).
+\item Smooth coefficients are in \(A^\infty\).
+\item Left quantization uses negative dual frequency for regular translation.
+\item \(B=A\rtimes_\alpha\mathbb R^n\) is full; \(E\) is the multiplier-norm closure of classical order-zero operators with smooth principal limit.
 \end{setting}
-\begin{lemma}[{Bounded first commutators with an invertible compact-resolvent operator yield compact phase commutators}\unittag{0H7G}]\label{oa:the-local-index-formula-bounded-first-commutators-with-an-invertible-compact-resolvent-operator-1}
-\insetting{oa:OA.9.09:e20}
-The commutator \([F,a]\) is compact. In particular, bounded first commutators with \(D\), rather than all the higher regularity conditions, suffice for this Fredholm mechanism.
-\end{lemma}
-\begin{proof}
-If \(|D|\geq cI\), functional calculus gives the strong integral
+\begin{example}[{A scalar radial multiplier has a strict translated boundary limit at positive infinity while its norm difference stays two}\unittag{0H82}]\label{oa:pseudodifferential-calculus-for-actions-of-rn-a-scalar-radial-multiplier-has-a-strict-translated-n3}
+\insetting{oa:OA.9.09:e18}
+For the trivial action on \(A=\mathbb C\), Fourier transformation identifies \(B\) with \(C_0(\mathbb R^n)\). \unitnumber{oa:pseudodifferential-calculus-for-actions-of-rn-the-principal-symbol-of-the-completed-action-calculus-is-the}{Theorem} identifies \(E\) with the continuous functions on the radial compactification, whose boundary is \(S^{n-1}\). A frequency function extends to that boundary precisely when it has a uniform directional limit; smooth such functions are dense. For \(n=1\) there are two endpoints, with independent limits at \(-\infty\) and \(+\infty\).
 
-\[
-F=\frac2\pi\int_0^\infty D(D^2+t^2)^{-1}\,dt.
-\]
+The limit in \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/KT-CP/prerequisites/NCG-CYCLIC/pseudodifferential-calculus-for-actions-of-rn.html}{(6.2)} need not hold in multiplier norm. In the one-dimensional scalar example, take \(\rho(\xi)=\xi/\sqrt{1+\xi^2}\). Then \(\rho(\xi+R)\to1\) on compact sets and strictly as multipliers of \(C_0(\mathbb R)\), but
+\(\sup_\xi|\rho(\xi+R)-1|=2\) for every \(R\). Strict convergence tests an element vanishing at infinity; the multiplier norm tests all frequencies at once.
+\end{example}
+\unitrefs{\cite[{II.7.3, multipliers, strict topology and commutative multiplier algebras}]{OA.9.09:Bla17b}}
 
-The integral defining \(F\) itself need not converge in operator norm at infinity. Its commutator does. Set \(R_\pm(t)=(D\pm it)^{-1}\). Since
-
-\[
-D(D^2+t^2)^{-1}=\tfrac12(R_+(t)+R_-(t)),\qquad
-[R_\pm(t),a]=-R_\pm(t)[D,a]R_\pm(t),
-\]
-
-the commutator integrand has norm at most
+\subsection{Geometric cycles on homotopy quotients and characteristic pairings}\label{oa:OA.9.09:s9}
+\begin{setting}{oa:OA.9.09:e19}
+\item \(\Gamma\) is any discrete group acting smoothly on \(V\).
+\item Use ordinary compact-cycle-supported Bott-spectrum \(K\)-homology of \((D\tau,S\tau)\), \(\tau=(E\Gamma\times TV)/\Gamma\), reduced crossed products and the geometric Chern character.
+\end{setting}
+\begin{definition}[{The tangent-twisted geometric \(K\)-homology group of a homotopy quotient}\unittag{0H7Z}]\label{oa:geo-unit-the-tangent-twisted-geometric-k-homology-group-of-a-homotopy-quotient}
+\insetting{oa:OA.9.09:e19}
+The geometric group is
 
 \begin{equation*}
-\frac{\|[D,a]\|}{c^2+t^2}.
+\mathcal G_i(V,\Gamma)=K_i(D\tau,S\tau),\qquad i\in\mathbb Z/2.
 \tag{1.2}
 \end{equation*}
 
-This is integrable on the positive half-line. Every \(R_\pm(t)\) is compact, including at \(t=0\), because \(D\) has compact resolvent and is invertible. Thus every commutator integrand is compact; its norm integral is compact as well. To identify that integral with \([F,a]\), truncate the integrals defining \(F\). Scalar functional calculus makes the truncations uniformly bounded and strongly convergent to \(F\). Their commutators converge strongly to \([F,a]\) and in norm to the compact integral just constructed, so the two limits agree.
-\end{proof}
+Here \(K\)-homology is ordinary homology with the Bott spectrum. On a CW-pair it is the direct limit over finite subpairs. On another topological pair we mean the corresponding theory on a CW replacement. In particular, every class has compact cycle support. We do not replace (1.2) by locally finite homology of the entire homotopy quotient.
 
-\begin{proposition}[{Positive spectral compression of a domain-preserving unitary is Fredholm}\unittag{0H7H}]\label{oa:the-local-index-formula-positive-spectral-compression-of-a-domain-preserving-unitary-is-fredholm-2}
+This convention matters twice. A class uses only finitely many homological degrees, even if \(B\Gamma\) has infinite dimension. Also, vanishing of its rational character detects torsion in the integral group.
+\end{definition}
+\unitrefs{\cite[{II §§9–10 and III §7, p. 278, tangent-twisted K-homology of torsion-free étale groupoids and the transverse class}]{OA.9.09:Con94}}
+
+\begin{setting}{oa:OA.9.09:e20}
+\item Everything in \settingref{oa:OA.9.09:e19}.
+\item For characteristic formulas \(V\) and its action are oriented; Spin-c structures on relative tangent sums carry their full determinant lines and ordered orientations.
+\end{setting}
+\begin{lemma}[{Rational Thom-contracted Chern character detects torsion of geometric cycles}\unittag{0H80}]\label{oa:geo-unit-rational-thom-contracted-chern-character-detects-torsion-of-geometric-cycles}
 \insetting{oa:OA.9.09:e20}
-If \(U\) is unitary and satisfies the preceding domain and bounded-commutator conditions, then
+Suppose \(V\) and its action are oriented. Let \(U\) be the positive cohomological Thom class of \(\tau\). The maps
 
 \begin{equation*}
-T_U=PUP:PH\longrightarrow PH
+\operatorname{ch}_*:K_i(D\tau,S\tau)\longrightarrow
+       \bigoplus_{k\in\mathbb Z}H_{i+2k}(D\tau,S\tau;\mathbb Q),
+ \qquad
+ \Phi(z)=p_*(U\cap z)
 \tag{1.3}
 \end{equation*}
 
-is Fredholm.
-\end{proposition}
-\begin{proof}
-\unitnumber{oa:the-local-index-formula-bounded-first-commutators-with-an-invertible-compact-resolvent-operator-1}{Lemma} gives \([P,U]\) compact. The abstract compression criterion applies with orthogonal projection \(P\), unitary \(U\), and candidate parametrix \(PU^*P\). Its two errors are
-
-\(PU[P,U^*]P\) and \(PU^*[P,U]P\), hence compact. For example,
-
-\(PUPU^*P-P=PU(PU^*-U^*P)P\). The Fredholm parametrix theorem in the prerequisite gives the conclusion. All of its boundedness and compactness conditions have been identified here.
-\end{proof}
-
-\begin{lemma}[{The index of a pair of projections equals the trace of a trace-class odd power of their difference}\unittag{0H7I}]\label{oa:the-local-index-formula-the-index-of-a-pair-of-projections-equals-the-trace-of-a-trace-class-odd-23}
-\insetting{oa:OA.9.09:e20}
-Let \(P,Q\) be orthogonal projections, with \(P-Q\) compact and \((P-Q)^{2j+1}\) trace class. Then \(QP:PH\to QH\) is Fredholm and
+give a rational isomorphism
 
 \begin{equation*}
-\operatorname{Index}(QP)=\operatorname{Tr}(P-Q)^{2j+1}.
-\tag{10.1}
+\mathcal G_i(V,\Gamma)\otimes\mathbb Q
+   \xrightarrow{\ \Phi\operatorname{ch}_*\ }
+   \bigoplus_k H_{i-n+2k}(X;\mathbb Q).
+\tag{1.4}
 \end{equation*}
+
+Consequently \(\Phi\operatorname{ch}_*(x)=0\) implies that some positive integer kills \(x\).
 \end{lemma}
+\unitrefs{\cite{OA.9.09:Con86}}
+
 \begin{proof}
-The map \(PQ:QH\to PH\) is a parametrix: both product errors are compact multiples of \(P-Q\). Put \(A=P-Q\) and \(B=P+Q-1\). Multiplication gives
+Normalize the homological Chern character by sending the positive Bott generator of a relative even-dimensional cell to its ordinary orientation generator. On a point its rationalization is the identity in even degree and both odd groups vanish. Suspension gives the same assertion on every relative cell. For a finite CW-pair, attach one cell at a time. The long exact sequence of the attachment, on each parity, compares \(K\)-homology with the direct sum of the rational homology sequences in that parity. Naturality of the character gives a commuting comparison; the relative-cell isomorphism and the induction hypothesis give the middle isomorphism by the five lemma. This proves the assertion on finite pairs.
 
-\begin{equation*}
-AB=-BA,\qquad B^2=1-A^2.
-\tag{10.2}
-\end{equation*}
+Every class and every relation in the CW theory lies in a finite subpair. Tensoring with \(\mathbb Q\), singular homology and the direct sum in (1.3) commute with this directed limit. The finite-pair isomorphisms therefore give the character isomorphism for the full pair. The cohomological Thom theorem, or its dual cellular proof on trivializing patches, identifies \(\Phi\) with the homological Thom isomorphism; it decreases degree by \(n\). This proves (1.4).
 
-The compact selfadjoint \(A\) has finite-dimensional nonzero eigenspaces. On the eigenspace of \(\lambda\), with \(0<|\lambda|<1\), \(B\) is an isomorphism onto the eigenspace of \(-\lambda\), since \(B^2=1-\lambda^2\). Their contributions to the trace of the odd power cancel. Trace-classness makes the eigenvalue sum absolutely convergent. The zero eigenspace contributes zero.
-
-The \(+1\) eigenspace is \(PH\cap\ker Q\). Indeed \(Ah=h\) implies
-
-\[
-\|Ph\|^2-\|Qh\|^2=\|h\|^2,
-\]
-
-forcing \(Ph=h,Qh=0\); the converse is immediate. Similarly the \(-1\) eigenspace is \(QH\cap\ker P\). They are respectively the kernel and the adjoint kernel of \(QP\). Their dimension difference is its index, and it is precisely the remaining trace.
+For an abelian group \(G\), localization gives \(G\otimes\mathbb Q=S^{-1}G\), where \(S\) is the set of nonzero integers. The element \(x/1\) is zero precisely when \(sx=0\) for some \(s\in S\). Apply this to \(G=\mathcal G_i(V,\Gamma)\). No finite generation of the full group is needed.
 \end{proof}
+
+\unitrefs{\cite{OA.9.09:Con86}}
 
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Bal24}
+\begin{thebibliography}{Bla17b}
+\bibitem[ASS94a]{OA.9.09:ASS94a} Joseph E. Avron, Ruedi Seiler and Barry Simon, \emph{The Index of a Pair of Projections}, J. Funct. Anal. 120 (1994), 220–237.
 \bibitem[Bal24]{OA.9.09:Bal24} Guillaume Bal, \emph{Lecture Notes on Topological Insulators}, 2024.
 \bibitem[BB11]{OA.9.09:BB11} Christian Bär and Werner Ballmann, \emph{Boundary Value Problems for Elliptic Differential Operators of First Order}, arXiv:1101.1196, 2011.
+\bibitem[BL92]{OA.9.09:BL92} Jochen Brüning and Matthias Lesch, \emph{Hilbert complexes}, Journal of Functional Analysis 108, 88–132, 1992.
+\bibitem[Bla17b]{OA.9.09:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla98]{OA.9.09:Bla98} Bruce Blackadar, \emph{K-Theory for Operator Algebras}, 1998.
+\bibitem[BW07]{OA.9.09:BW07} Jacek Brodzki and notes by Paweł Witkowski, \emph{Equivariant KK-theory and noncommutative index theory}, Lecture notes, April 2007, 2007.
 \bibitem[Con86]{OA.9.09:Con86} Alain Connes, \emph{Cyclic cohomology and the transverse fundamental class of a foliation}, 1986.
+\bibitem[Con94]{OA.9.09:Con94} Alain Connes, \emph{Noncommutative Geometry}, 1994.
 \bibitem[Gru08]{OA.9.09:Gru08} Gerd Grubb, \emph{Distributions and Operators}, revised lecture notes, 2008.
+\bibitem[GV07]{OA.9.09:GV07} Luka Grubišić and Krešimir Veselić, \emph{On weakly formulated Sylvester equations and applications}, Integral Equations and Operator Theory 58, 2007.
+\bibitem[Hor07]{OA.9.09:Hor07} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III: Pseudo-Differential Operators}, 2007.
+\bibitem[Kaa20]{OA.9.09:Kaa20} Jens Kaad, \emph{On the Unbounded Picture of KK-Theory}, arXiv:1901.05161v3, 2020.
+\bibitem[Kat95]{OA.9.09:Kat95} Tosio Kato, \emph{Perturbation Theory for Linear Operators}, 1995.
+\bibitem[LM19]{OA.9.09:LM19} Matthias Lesch and Bram Mesland, \emph{Sums of regular self-adjoint operators in Hilbert C*-modules}, arXiv v2, 2019.
+\bibitem[MW15]{OA.9.09:MW15} Michael Keyl, Jukka Kiukas and Reinhard F. Werner, \emph{Schwartz operators}, 2015 preprint, 2016 article.
+\bibitem[PS16]{OA.9.09:PS16} Emil Prodan and Hermann Schulz-Baldes, \emph{Generalized Connes-Chern characters in KK-theory with an application to weak invariants of topological insulators}, arXiv:1606.08897, 2016.
 \bibitem[Ros10]{OA.9.09:Ros10} Jonathan Rosenberg, \emph{Examples and Applications of Noncommutative Geometry and K-Theory}, 2010.
+\bibitem[Tak79]{OA.9.09:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
 \end{thebibliography}
 \endgroup

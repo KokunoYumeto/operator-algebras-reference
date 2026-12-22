@@ -5,8 +5,368 @@
 States that satisfy the KMS condition describe the equilibrium of a \(C^*\)-dynamical system. The chapter treats the simplex of KMS states, its extreme points, disjointness and dominated states, and works out finite systems and one-dimensional lattices with their entropy.
 \end{chapterintro}
 
-\section{Finite-dimensional KMS examples}\label{oa:OA.4.11:s1}
+\begin{mainresults}
+\item \unitlink{oa:bounded-functional-strip-condition}{KMS condition on the closed strip and modular states} \mainref{oa:bounded-functional-strip-condition}
+\item \unitlink{oa:strong-cstar-kms-entire-core-test}{Strip condition and the identity on a core of entire elements} \mainref{oa:strong-cstar-kms-entire-core-test}
+\item \unitlink{oa:strip-condition-implies-invariance}{Invariance of KMS functionals} \mainref{oa:strip-condition-implies-invariance}
+\item \unitlink{oa:kms-states-and-thermal-time-the-time-reversed-modular-group-obeys-the-physical-kms-strip-at-inverse-temperatur}{Reversed modular time and the physical KMS condition} \mainref{oa:kms-states-and-thermal-time-the-time-reversed-modular-group-obeys-the-physical-kms-strip-at-inverse-temperatur}
+\item \unitlink{oa:kms-geometry-the-kms-states-form-a-possibly-empty-weak-star-compact-convex-subset-of-the-state-space}{Convexity and compactness of the set of KMS states} \mainref{oa:kms-geometry-the-kms-states-form-a-possibly-empty-weak-star-compact-convex-subset-of-the-state-space}
+\item \unitlink{oa:kms-geometry-a-dominated-kms-functional-extends-with-both-strip-boundaries-to-the-gns-von-neumann-al}{Extension of dominated KMS functionals to the GNS von Neumann algebra} \mainref{oa:kms-geometry-a-dominated-kms-functional-extends-with-both-strip-boundaries-to-the-gns-von-neumann-al}
+\item \unitlink{oa:kms-geometry-a-kms-state-is-extreme-in-the-equilibrium-state-set-exactly-when-its-gns-algebra-is-a-f}{Extreme KMS states are the factor KMS states} \mainref{oa:kms-geometry-a-kms-state-is-extreme-in-the-equilibrium-state-set-exactly-when-its-gns-algebra-is-a-f}
+\item \unitlink{oa:central-densities-give-a-common-finite-refinement-of-any-two-kms-convex-decompositions}{Common refinement of convex decompositions of KMS states} \mainref{oa:central-densities-give-a-common-finite-refinement-of-any-two-kms-convex-decompositions}
+\item \unitlink{oa:lattice-shift-kms-limit}{Weak-star limits of KMS states} \mainref{oa:lattice-shift-kms-limit}
+\item \unitlink{oa:lattice-shift-local-dynamics}{Dynamics of one-dimensional finite-range interactions} \mainref{oa:lattice-shift-local-dynamics}
+\item \unitlink{oa:lattice-shift-gibbs-kms}{Thermodynamic limits of local Gibbs states are KMS} \mainref{oa:lattice-shift-gibbs-kms}
+\item \unitlink{oa:lattice-shift-uniqueness}{Uniqueness of the KMS state in one dimension} \mainref{oa:lattice-shift-uniqueness}
+\item \unitlink{oa:lattice-shift-uniform-tail-clustering}{Uniform clustering of the unique KMS state} \mainref{oa:lattice-shift-uniform-tail-clustering}
+\item \unitlink{oa:lattice-shift-cut-information}{Faithfulness and the mutual information bound across a cut} \mainref{oa:lattice-shift-cut-information}
+\item \unitlink{oa:lattice-shift-fermi-kms}{Quasi-free CAR states as KMS states} \mainref{oa:lattice-shift-fermi-kms}
+\end{mainresults}
+
+\section{The KMS condition}\label{oa:OA.4.11:g1}
+
+\subsection{Strip conditions and analytic tests}\label{oa:OA.4.11:s2}
 \begin{setting}{oa:OA.4.11:e1}
+\item Scalars are complex.
+\item Hilbert inner products are linear in their first variable.
+\item Hilbert spaces and von Neumann algebras carry no separability assumption.
+\item Every unbounded operator retains its domain.
+\item \(A\) is a \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms, and \(\omega\) is a bounded linear functional.
+\item The strip has height 1.
+\end{setting}
+\begin{definition}[{The closed-strip boundary condition and modular states}\unittag{04VR}]\label{oa:bounded-functional-strip-condition}
+\insetting{oa:OA.4.11:e1}
+Let \(A\) be a \(C^*\)-algebra, \(\sigma\) a group of \(*\)-automorphisms of \(A\), and \(\omega\) a bounded linear functional on \(A\). The pair \((x,y)\in A\times A\) satisfies the \emph{strip condition} if some function \(F_{x,y}\), bounded and continuous on \(\mathbb S(1)\) and holomorphic inside, satisfies
+\begin{equation*}
+F_{x,y}(t)=\omega(\sigma_t(x)y),\qquad F_{x,y}(t+i)=\omega(y\sigma_t(x))\qquad(t\in\mathbb R).
+\tag{10.1}
+\end{equation*}
+By boundary uniqueness there is at most one such function. A state satisfies the \emph{modular condition} if it is \(\sigma\)-invariant and every pair satisfies the strip condition.
+\end{definition}
+\unitrefs{\cite[{VIII §1, Definition 1.1, p. 92 and two-point function terminology p. 95; state case and its scalar boundary predicate}]{OA.4.11:Tak03a}}
+
+\begin{setting}{oa:OA.4.11:e2}
+\item Scalars are complex.
+\item Hilbert inner products are linear in their first variable.
+\item Hilbert spaces and von Neumann algebras carry no separability assumption.
+\item Every unbounded operator retains its domain.
+\end{setting}
+\begin{lemma}[{A bounded-functional strip continuation has at most one value function}\unittag{04VS}]\label{oa:bounded-functional-strip-uniqueness}
+\insetting{oa:OA.4.11:e2}
+By boundary uniqueness there is at most one such function. A state satisfies the \emph{modular condition} if it is \(\sigma\)-invariant and every pair satisfies the strip condition.
+\end{lemma}
+\unitrefs{\cite{OA.4.11:HHW67}}
+
+
+\begin{setting}{oa:OA.4.11:e3}
+\item Everything in \settingref{oa:OA.4.11:e2}.
+\item \(A\) is unital, \(\sigma\) is any real group of star automorphisms, \(\omega\) is bounded linear, and every pair \((x,1)\) has the defined closed-strip function.
+\end{setting}
+\begin{theorem}[{The strip condition against the unit makes a bounded functional invariant}\unittag{04VT}]\label{oa:strip-condition-implies-invariance}
+\insetting{oa:OA.4.11:e3}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Invariance is automatic.}) Let \(A\) be unital, \(\sigma\) any group of \(*\)-automorphisms, and \(\omega\) a bounded linear functional such that every pair \((x,1)\) satisfies the strip condition. Then \(\omega\circ\sigma_t=\omega\) for all \(t\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite[{§2.2, proof of Lemma 2.12, p. 17, scalar equal-edge argument requiring only the pair with the identity}]{OA.4.11:Hia20a}}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\tightlist
+\item
+  Fix \(x\) and let \(F=F_{x,1}\). Since \(\sigma_t(1)=1\), \(F(t)=\omega(\sigma_t(x))=F(t+i)\). Define \(G(z)=F(z-ni)\) for \(n\le\operatorname{Im}z\le n+1\), \(n\in\mathbb Z\). The definitions agree on the lines \(\operatorname{Im}z=n\), so \(G\) is continuous on \(\mathbb C\), holomorphic off those lines, and holomorphic everywhere by the Morera argument across a line (Section 1). It is bounded, since \(F\) is. By Liouville's theorem \(G\) is constant, so \(\omega(\sigma_t(x))=G(t)=G(0)=\omega(x)\). No continuity of \(\sigma\) and no positivity of \(\omega\) was used.
+\end{enumerate}
+\end{proof}
+
+\begin{setting}{oa:OA.4.11:e4}
+\item Scalars are complex.
+\item Hilbert inner products are linear in their first variable.
+\item Hilbert spaces and von Neumann algebras carry no separability assumption.
+\item Every unbounded operator retains its domain.
+\item \(A\) is a unital \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms with norm-continuous real orbits, and \(A_\infty\) is its algebra of norm-entire elements.
+\item The closed strip \(S(1)\) has imaginary part between 0 and 1.
+\item \(\omega\) is bounded linear; the analytic identity is \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(y\) in \(A\).
+\item The tested core is a norm-dense real-time-invariant linear subspace of \(A_\infty\).
+\end{setting}
+\begin{theorem}[{The bounded-functional strip condition is equivalent to its entire-element identity on a dense invariant core}\unittag{04VU}]\label{oa:strong-cstar-kms-entire-core-test}
+\insetting{oa:OA.4.11:e4}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (\emph{Analytic form.}) Let \(A\) be unital and \(\sigma\) strongly continuous. For a bounded linear functional \(\omega\) the following are equivalent:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \tightlist
+    \item
+      every pair satisfies the strip condition;
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{1}
+    \tightlist
+    \item
+      \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(x\in A_\infty\) and \(y\in A\);
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{2}
+    \tightlist
+    \item
+      \begin{enumerate}
+      \def\labelenumiii{(\roman{enumiii})}
+      \setcounter{enumiii}{1}
+      \tightlist
+      \item
+        holds for all \(x\) in a norm-dense subspace \(\mathcal D_1\subseteq A_\infty\) with \(\sigma_t(\mathcal D_1)\subseteq\mathcal D_1\) for real \(t\), and all \(y\in A\).
+      \end{enumerate}
+    \end{enumerate}
+  \end{itemize}
+
+  Then \(|F_{x,y}|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\), and \(\omega\) is \(\sigma\)-invariant.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite[{Theorem 24, pp. 16–17, including the proof by reflection and uniform boundary estimates}]{OA.4.11:MBP17}}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  (i)\(\Rightarrow\)(ii): for \(x\in A_\infty\), \(z\mapsto\omega(\sigma_z(x)y)\) is continuous on \(\mathbb S(1)\), holomorphic inside and equal to \(F_{x,y}\) on the real line. By boundary uniqueness it equals \(F_{x,y}\), and at \(z=i\) it gives \(\omega(\sigma_i(x)y)=F_{x,y}(i)=\omega(yx)\). (ii)\(\Rightarrow\)(iii) is trivial.
+\end{enumerate}
+
+(iii)\(\Rightarrow\)(i): for \(x\in\mathcal D_1\), put \(G_x(z)=\omega(\sigma_z(x)y)\). It is continuous and holomorphic, because \(z\mapsto\sigma_z(x)\) is norm-entire, and it is bounded on \(\mathbb S(1)\) because \(\|\sigma_{s+iu}(x)\|=\|\sigma_{iu}(x)\|\) is bounded for \(0\le u\le1\). Its boundary values are \(G_x(t)=\omega(\sigma_t(x)y)\) and, by (iii) applied to \(\sigma_t(x)\in\mathcal D_1\), \(G_x(t+i)=\omega(\sigma_i(\sigma_t(x))y)=\omega(y\sigma_t(x))\). For general \(x\), choose \(x_n\in\mathcal D_1\) with \(x_n\to x\). On both boundary lines \(|G_{x_n}-G_{x_m}|\le\|\omega\|\,\|x_n-x_m\|\,\|y\|\), because each \(\sigma_t\) is isometric. By the bounded-strip maximum principle, \(G_{x_n}\) converges uniformly on \(\mathbb S(1)\); the limit is bounded, continuous, holomorphic inside, and has the boundary values \unitlink{oa:bounded-functional-strip-condition}{(10.1)}. The bound on \(F_{x,y}\) follows from the maximum principle, since both boundary values are at most \(\|\omega\|\|x\|\|y\|\) in modulus. Invariance follows from (1).
+\end{proof}
+
+\begin{setting}{oa:OA.4.11:e5}
+\item Scalars are complex.
+\item Hilbert inner products are linear in their first variable.
+\item Hilbert spaces and von Neumann algebras carry no separability assumption.
+\item Every unbounded operator retains its domain.
+\item \(A\) is a unital \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms with norm-continuous real orbits, and \(A_\infty\) is its algebra of norm-entire elements.
+\item The closed strip \(S(1)\) has imaginary part between 0 and 1.
+\end{setting}
+\begin{theorem}[{Modular states form a convex weak-star compact set}\unittag{04VV}]\label{oa:modular-states-convex-weak-star-compact}
+\insetting{oa:OA.4.11:e5}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  (\emph{The set of modular states.}) Let \(A\) be unital and \(\sigma\) strongly continuous. The set \(K\) of states that satisfy the modular condition is convex and weak*-compact. It may be empty.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite[{VIII §1, Exercise 3, p. 96}]{OA.4.11:Tak03a}; \cite[{Theorem 37(1), pp. 22–23}]{OA.4.11:MBP17}}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{(\arabic{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  By (1) and (2), \(K\) is the set of states \(\omega\) with \(\omega(\sigma_i(x)y-yx)=0\) for all \(x\in A_\infty\) and \(y\in A\). Each of these conditions is linear and weak*-closed. The state space of a unital \(C^*\)-algebra is convex and weak*-compact: since states have norm one, it is a weak*-closed subset of the unit ball of \(A^*\), which is weak*-compact by the Banach--Alaoglu theorem. \unitnumber{oa:bounded-periodic-strip-functions-constant}{Lemma} gives an empty \(K\). \(\square\)
+\end{enumerate}
+\end{proof}
+
+\begin{unit}[{Bounded KMS functionals: invariance, analytic core tests and compactness}\unittag{04VW}]\label{oa:bounded-functional-kms-clauses-navigation}
+\insetting{oa:OA.4.11:e2}
+\leavevmode
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  (\emph{Invariance is automatic.}) Let \(A\) be unital, \(\sigma\) any group of \(*\)-automorphisms, and \(\omega\) a bounded linear functional such that every pair \((x,1)\) satisfies the strip condition. Then \(\omega\circ\sigma_t=\omega\) for all \(t\).
+\item
+  (\emph{Analytic form.}) Let \(A\) be unital and \(\sigma\) strongly continuous. For a bounded linear functional \(\omega\) the following are equivalent:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \tightlist
+    \item
+      every pair satisfies the strip condition;
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{1}
+    \tightlist
+    \item
+      \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(x\in A_\infty\) and \(y\in A\);
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\roman{enumii})}
+    \setcounter{enumii}{2}
+    \tightlist
+    \item
+      \begin{enumerate}
+      \def\labelenumiii{(\roman{enumiii})}
+      \setcounter{enumiii}{1}
+      \tightlist
+      \item
+        holds for all \(x\) in a norm-dense subspace \(\mathcal D_1\subseteq A_\infty\) with \(\sigma_t(\mathcal D_1)\subseteq\mathcal D_1\) for real \(t\), and all \(y\in A\).
+      \end{enumerate}
+    \end{enumerate}
+  \end{itemize}
+
+  Then \(|F_{x,y}|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\), and \(\omega\) is \(\sigma\)-invariant.
+\item
+  (\emph{The set of modular states.}) Let \(A\) be unital and \(\sigma\) strongly continuous. The set \(K\) of states that satisfy the modular condition is convex and weak*-compact. It may be empty.
+\end{enumerate}
+\end{unit}
+
+\begin{setting}{oa:OA.4.11:e6}
+\item Everything in \settingref{oa:OA.4.11:e2}.
+\item \(A\) is a unital \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms with norm-continuous real orbits, and \(A_\infty\) is its algebra of norm-entire elements.
+\item The closed strip \(S(1)\) has imaginary part between 0 and 1.
+\item \(A=C(\mathbb R/2\pi\mathbb Z)\) and \(\sigma_tf(\theta)=f(\theta-t)\).
+\end{setting}
+\begin{example}[{The circle rotation system has no state satisfying the modular strip condition}\unittag{04VX}]\label{oa:circle-rotation-has-no-modular-state}
+\insetting{oa:OA.4.11:e6}
+Let \(A=C(\mathbb T)\), \(\mathbb T=\mathbb R/2\pi\mathbb Z\), with the norm-continuous rotations \(\sigma_t(f)(\theta)=f(\theta-t)\). For a state \(\omega\) with the modular condition, commutativity gives \(F_{x,y}(t+i)=\omega(y\sigma_t(x))=\omega(\sigma_t(x)y)=F_{x,y}(t)\), and the periodicity argument in the proof of \unitnumber{oa:bounded-functional-kms-clauses-navigation}{Statement}(1) makes \(F_{x,y}\) constant. With \(x(\theta)=e^{i\theta}\) and \(y=\bar x\), \(\sigma_t(x)y\) is the constant \(e^{-it}\), so \(\omega(\sigma_t(x)y)=e^{-it}\) is not constant. So \(K=\emptyset\) in \unitnumber{oa:bounded-functional-kms-clauses-navigation}{Statement}(3).
+\end{example}
+\unitrefs{\cite[{§2.2, proof of Lemma 2.12, p. 17, equal-edge constancy applied to a nonconstant character}]{OA.4.11:Hia20a}}
+
+\subsection{KMS equilibrium, reversed modular time and physical calibration}\label{oa:OA.4.11:s6}
+\begin{setting}{oa:OA.4.11:e7}
+\item \(M\) is a von Neumann algebra and \(\varphi\) is faithful normal, or a faithful normal semifinite weight where indicated.
+\item The modular strip has height one and the physical orientation is \(\tau_{s}=\sigma_{-s}\).
+\item For Gibbs densities \(\beta>0\) and \(\operatorname{Tr}(\exp (-\beta H))\) is finite; physical time uses \(\exp(itH/\hbar)\).
+\item Static clock comparisons use positive lapse and the chosen normalization of Killing time.
+\end{setting}
+\begin{proposition}[{The exact Gibbs rescaling}\unittag{0BFG}]\label{oa:kms-states-and-thermal-time-the-exact-gibbs-rescaling}
+\insetting{oa:OA.4.11:e7}
+With physical evolution
+
+\[
+\alpha_t(x)=e^{itH/\hbar}xe^{-itH/\hbar},
+\]
+
+the reversed modular flow is
+
+\begin{equation*}
+\tau_s^{\varphi_h}(x)=h^{-is}xh^{is}
+=e^{i\beta sH}xe^{-i\beta sH}
+=\alpha_{\beta\hbar s}(x).
+\tag{2.1}
+\end{equation*}
+
+Thus physical time along this flow is \(t=\beta\hbar s\). In units \(\hbar=1\), it is \(t=\beta s\).
+\end{proposition}
+\unitrefs{\cite[{§4.1, equation (44), arXiv version p. 18, Gibbs time rescaling in natural units}]{OA.4.11:CR94}; \cite[{VIII §1, Exercise 2, p. 96, with uniqueness in Theorem 1.2, pp. 92–95}]{OA.4.11:Tak03a}}
+\begin{proof}
+Example 10.2 of Analytic elements and strip arguments proves the modular strip condition on \(B(\mathcal H)\) for \(\operatorname{Ad}h^{is}\). The faithful normal uniqueness theorem recalled in Section 1 therefore identifies it with \(\sigma_s^{\varphi_h}\). Reversing \(s\) gives the first equality in (2.1). Spectral calculus gives
+\(h^{-is}=Z(\beta)^{is}e^{i\beta sH}\); its scalar factor cancels in conjugation. Comparing exponents with \(\alpha_t\) proves the final equality. No commutator of unbounded operators is needed.
+\end{proof}
+
+\begin{setting}{oa:OA.4.11:e8}
+\item \(M\) is a von Neumann algebra and \(\varphi\) is faithful normal, or a faithful normal semifinite weight where indicated.
+\item The modular strip has height one and the physical orientation is \(\tau_{s}=\sigma_{-s}\).
+\end{setting}
+\begin{lemma}[{The time-reversed modular group obeys the physical KMS strip at inverse temperature one}\unittag{0BFH}]\label{oa:kms-states-and-thermal-time-the-time-reversed-modular-group-obeys-the-physical-kms-strip-at-inverse-temperatur}
+\insetting{oa:OA.4.11:e8}
+Let \(M\) be a von Neumann algebra and \(\varphi\) a faithful normal state. In its GNS representation, the state vector \(\Omega_\varphi\) is cyclic and separating. On the dense subspace \(M\Omega_\varphi\), set
+
+\[
+S_0(x\Omega_\varphi)=x^*\Omega_\varphi.
+\]
+
+The Tomita construction closes this antilinear operator and takes its polar decomposition
+\(S=J\Delta_\varphi^{1/2}\). The modular fundamental theorem in the linked prerequisite gives
+
+\begin{equation*}
+\sigma_s^\varphi(x)=\Delta_\varphi^{is}x\Delta_\varphi^{-is}.
+\tag{1.1}
+\end{equation*}
+
+This is a group of normal \(*\)-automorphisms, continuous in the pointwise sigma-strong\(^*\) topology, and it preserves \(\varphi\).
+
+The KMS characterization in the linked prerequisite supplies its exact uniqueness statement: it is the unique automorphism group preserving \(\varphi\) for which every \(x,y\in M\) has a bounded continuous function on \(0\le\operatorname{Im}z\le1\), holomorphic inside, with
+
+\begin{equation*}
+F_{x,y}(t)=\varphi(\sigma_t^\varphi(x)y),\qquad
+F_{x,y}(t+i)=\varphi(y\sigma_t^\varphi(x)).
+\tag{1.2}
+\end{equation*}
+
+For the physical orientation of time, define the reversed modular flow
+
+\begin{equation*}
+\tau_s^\varphi=\sigma_{-s}^\varphi.
+\tag{1.3}
+\end{equation*}
+\end{lemma}
+\unitrefs{\cite{OA.4.11:CR94}}
+
+\begin{proof}
+The proof there applies to faithful normal semifinite weights; a state is finite, so its finite left ideal and finite \(*\)-algebra are all of \(M\). This is the precise specialization needed here.
+
+It satisfies the physical KMS condition at dimensionless inverse temperature one. To verify the sign, use the function in (1.2) for the pair \(y,x\), and set \(G(z)=F_{y,x}(i-z)\). Its lower boundary is \(\varphi(x\tau_t^\varphi(y))\), and its upper boundary is \(\varphi(\tau_t^\varphi(y)x)\). This is the physical strip convention used in The Bost--Connes Hecke algebra.
+\end{proof}
+
+\begin{example}[{Two-level phase calibration of reversed modular time}\unittag{0BFI}]\label{oa:kms-states-and-thermal-time-two-level-phase-calibration-of-reversed-modular-time}
+\insetting{oa:OA.4.11:e7}
+For a two-level Hamiltonian \(H=\operatorname{diag}(0,\epsilon)\), \(\epsilon>0\),
+
+\[
+\tau_s^{\varphi_h}(E_{12})=e^{-i\beta\epsilon s}E_{12},
+\qquad
+\alpha_t(E_{12})=e^{-i\epsilon t/\hbar}E_{12}.
+\]
+
+The phase comparison measures the scale \(\beta\hbar\). Normalizing the density has no effect on the flow.
+\end{example}
+\unitrefs{\cite{OA.4.11:Hia21}}
+
+\subsection{The Bost–Connes Hecke algebra and its adelic realization}\label{oa:OA.4.11:s7}
+\begin{setting}{oa:OA.4.11:e9}
+\item For a discrete Hecke pair \(H\subset G\) use bi-invariant finite double-coset functions, the regular action on \(\ell^2(H\backslash G)\) and \(d=R/L\).
+\item Inner products are linear in the first variable.
+\item The physical KMS strip has upper boundary at \(+i\beta\).
+\end{setting}
+\begin{lemma}[{Entire-element test for the positive-height physical KMS strip}\unittag{0BFS}]\label{oa:the-bost-connes-hecke-algebra-entire-element-test-for-the-positive-height-physical-kms-strip}
+\insetting{oa:OA.4.11:e9}
+Our \textbf{physical KMS convention} at \(\beta>0\) is
+
+\begin{equation*}
+F_{a,b}(t)=\omega(a\alpha_t(b)),\qquad
+F_{a,b}(t+i\beta)=\omega(\alpha_t(b)a),
+\tag{2.3}
+\end{equation*}
+
+with \(F\) bounded and continuous on the closed strip and holomorphic inside. The analytic criterion we use is
+
+\begin{equation*}
+\omega(ab)=\omega(b\alpha_{i\beta}(a))
+\tag{2.4}
+\end{equation*}
+\end{lemma}
+\unitrefs{\cite[{VIII §1, Exercise 2, p. 96, with uniqueness in Theorem 1.2, pp. 92–95}]{OA.4.11:Tak03a}; \cite[{Theorem 24, pp. 16–17, including the proof by reflection and uniform boundary estimates}]{OA.4.11:MBP17}}
+\begin{proof}
+on a norm-dense invariant algebra of entire elements, with \(b\) arbitrary. It follows from Theorem 10.3 of \emph{Analytic elements and strip arguments}: apply that theorem to the group \(s\mapsto\alpha_{-\beta s}\). Its analytic identity becomes \(\omega(\alpha_{-i\beta}(x)y)=\omega(yx)\); substitute \(x=\alpha_{i\beta}(a)\). Rescaling and reversing the strip converts its boundary condition into (2.3). This convention makes a Hamiltonian flow \(\alpha_t=\operatorname{Ad}e^{itK}\) have density proportional to \(e^{-\beta K}\).
+\end{proof}
+
+\subsection{Finite-dimensional KMS examples}\label{oa:OA.4.11:s1}
+\begin{setting}{oa:OA.4.11:e10}
 \item Scalars are complex.
 \item Hilbert inner products are linear in their first variable.
 \item Hilbert spaces and von Neumann algebras carry no separability assumption.
@@ -16,14 +376,15 @@ States that satisfy the KMS condition describe the equilibrium of a \(C^*\)-dyna
 \item \(A=M_2(\mathbb C)\), \(\rho=\operatorname{diag}(p,1-p)\), \(0<p<1\), \(\omega=\operatorname{Tr}(\rho\,\cdot)\), and \(\sigma_t=\operatorname{Ad}\exp(itK)\) with \(K\) self-adjoint.
 \end{setting}
 \begin{exercise}[{The two-dimensional faithful density determines the self-adjoint generator modulo scalars}\unittag{04VQ}]\label{oa:two-by-two-modular-state-generators}
-\insetting{oa:OA.4.11:e1}
+\insetting{oa:OA.4.11:e10}
 Let \(\omega=\operatorname{Tr}(\rho\,\cdot)\) with \(\rho=\operatorname{diag}(p,1-p)\), \(0<p<1\). Using Section 10, find all groups \(\sigma_t=\operatorname{Ad}e^{itK}\), \(K\) self-adjoint, for which \(\omega\) satisfies the modular condition.
 \end{exercise}
+\unitrefs{\cite[{VIII §1, Exercise 2, p. 96, with uniqueness in Theorem 1.2, pp. 92–95}]{OA.4.11:Tak03a}}
 \begin{proof}
 \emph{Solution.} By Theorem 10.3(1), \(\omega\) is \(\sigma\)-invariant, that is, \(e^{-itK}\rho e^{itK}=\rho\) for all \(t\), so \(K\) commutes with \(\rho\). If \(p\ne1/2\), then \(K=\operatorname{diag}(\kappa_1,\kappa_2)\) and \(\sigma_z(e_{12})=e^{iz(\kappa_1-\kappa_2)}e_{12}\). Condition (ii) of \unitnumber{oa:bounded-functional-kms-clauses-navigation}{Statement}(2) with \(x=e_{12}\), \(y=e_{21}\) reads \(e^{-(\kappa_1-\kappa_2)}p=\omega(e_{22})=1-p\), so \(\kappa_1-\kappa_2=\log\frac p{1-p}\). The remaining matrix units give the same condition or trivial ones, so \(\sigma_t=\operatorname{Ad}\rho^{it}\), the modular group, in agreement with the KMS characterization of the modular group (Section 1). If \(p=1/2\), then \(\omega\) is a trace and (ii) says \(\omega((\sigma_i(x)-x)y)=0\) for all \(y\), so \(\sigma_i(x)=x\) for all \(x\); then \(e^{\kappa_1-\kappa_2}=1\) for the eigenvalues of \(K\), \(K\) is scalar, and \(\sigma\) is trivial.
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e2}
+\begin{setting}{oa:OA.4.11:e11}
 \item \(A\) is a nonzero unital \(C^*\)-algebra and \(\alpha\) a pointwise norm-continuous one-parameter automorphism group.
 \item \(K_\beta\) is the KMS state set in the upper-strip convention for \(\gamma_t=\alpha_{\beta t}\), with invariance under \(\gamma\) only.
 \item The real inverse temperature \(\beta\) can vanish or be negative.
@@ -33,7 +394,7 @@ Let \(\omega=\operatorname{Tr}(\rho\,\cdot)\) with \(\rho=\operatorname{diag}(p,
 \item Measures on a nonmetrizable simplex use regular Borel probabilities and the Choquet order.
 \end{setting}
 \begin{unit}[{A matrix Gibbs family has equivalent GNS representations at distinct inverse temperatures}\unittag{0BFF}]\label{oa:a-matrix-gibbs-family-has-equivalent-gns-representations-at-distinct-inverse-temperatures}
-\insetting{oa:OA.4.11:e2}
+\insetting{oa:OA.4.11:e11}
 Let \(A=M_2(\mathbb C)\), \(D=\operatorname{diag}(1,2)\), and \(\alpha_t(a)=D^{it}aD^{-it}\). For every real \(\beta\), set
 
 \begin{equation*}
@@ -51,232 +412,16 @@ The faithful finite-dimensional modular computation in \(A\) block model with in
 
 \unitrefs{\cite[{Exercise VIII.2(3), p. 106}]{OA.4.11:Tak03a}}
 
+\section{Dominated states, extreme points and the KMS simplex}\label{oa:OA.4.11:g2}
 
-\section{Strip conditions and analytic tests}\label{oa:OA.4.11:s2}
-\begin{setting}{oa:OA.4.11:e3}
-\item Scalars are complex.
-\item Hilbert inner products are linear in their first variable.
-\item Hilbert spaces and von Neumann algebras carry no separability assumption.
-\item Every unbounded operator retains its domain.
-\item \(A\) is a \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms, and \(\omega\) is a bounded linear functional.
-\item The strip has height 1.
-\end{setting}
-\begin{definition}[{The closed-strip boundary condition and modular states}\unittag{04VR}]\label{oa:bounded-functional-strip-condition}
-\insetting{oa:OA.4.11:e3}
-Let \(A\) be a \(C^*\)-algebra, \(\sigma\) a group of \(*\)-automorphisms of \(A\), and \(\omega\) a bounded linear functional on \(A\). The pair \((x,y)\in A\times A\) satisfies the \emph{strip condition} if some function \(F_{x,y}\), bounded and continuous on \(\mathbb S(1)\) and holomorphic inside, satisfies
-\begin{equation*}
-F_{x,y}(t)=\omega(\sigma_t(x)y),\qquad F_{x,y}(t+i)=\omega(y\sigma_t(x))\qquad(t\in\mathbb R).
-\tag{10.1}
-\end{equation*}
-By boundary uniqueness there is at most one such function. A state satisfies the \emph{modular condition} if it is \(\sigma\)-invariant and every pair satisfies the strip condition.
-\end{definition}
-
-\begin{setting}{oa:OA.4.11:e4}
-\item Scalars are complex.
-\item Hilbert inner products are linear in their first variable.
-\item Hilbert spaces and von Neumann algebras carry no separability assumption.
-\item Every unbounded operator retains its domain.
-\end{setting}
-\begin{lemma}[{A bounded-functional strip continuation has at most one value function}\unittag{04VS}]\label{oa:bounded-functional-strip-uniqueness}
-\insetting{oa:OA.4.11:e4}
-By boundary uniqueness there is at most one such function. A state satisfies the \emph{modular condition} if it is \(\sigma\)-invariant and every pair satisfies the strip condition.
-\end{lemma}
-\unitrefs{\cite{OA.4.11:HHW67}}
-
-
-\begin{setting}{oa:OA.4.11:e5}
-\item Everything in \settingref{oa:OA.4.11:e4}.
-\item \(A\) is unital, \(\sigma\) is any real group of star automorphisms, \(\omega\) is bounded linear, and every pair \((x,1)\) has the defined closed-strip function.
-\end{setting}
-\begin{theorem}[{The strip condition against the unit makes a bounded functional invariant}\unittag{04VT}]\label{oa:strip-condition-implies-invariance}
-\insetting{oa:OA.4.11:e5}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  (\emph{Invariance is automatic.}) Let \(A\) be unital, \(\sigma\) any group of \(*\)-automorphisms, and \(\omega\) a bounded linear functional such that every pair \((x,1)\) satisfies the strip condition. Then \(\omega\circ\sigma_t=\omega\) for all \(t\).
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{(\arabic{enumi})}
-\tightlist
-\item
-  Fix \(x\) and let \(F=F_{x,1}\). Since \(\sigma_t(1)=1\), \(F(t)=\omega(\sigma_t(x))=F(t+i)\). Define \(G(z)=F(z-ni)\) for \(n\le\operatorname{Im}z\le n+1\), \(n\in\mathbb Z\). The definitions agree on the lines \(\operatorname{Im}z=n\), so \(G\) is continuous on \(\mathbb C\), holomorphic off those lines, and holomorphic everywhere by the Morera argument across a line (Section 1). It is bounded, since \(F\) is. By Liouville's theorem \(G\) is constant, so \(\omega(\sigma_t(x))=G(t)=G(0)=\omega(x)\). No continuity of \(\sigma\) and no positivity of \(\omega\) was used.
-\end{enumerate}
-\end{proof}
-
-\begin{setting}{oa:OA.4.11:e6}
-\item Scalars are complex.
-\item Hilbert inner products are linear in their first variable.
-\item Hilbert spaces and von Neumann algebras carry no separability assumption.
-\item Every unbounded operator retains its domain.
-\item \(A\) is a unital \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms with norm-continuous real orbits, and \(A_\infty\) is its algebra of norm-entire elements.
-\item The closed strip \(S(1)\) has imaginary part between 0 and 1.
-\item \(\omega\) is bounded linear; the analytic identity is \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(y\) in \(A\).
-\item The tested core is a norm-dense real-time-invariant linear subspace of \(A_\infty\).
-\end{setting}
-\begin{theorem}[{The bounded-functional strip condition is equivalent to its entire-element identity on a dense invariant core}\unittag{04VU}]\label{oa:strong-cstar-kms-entire-core-test}
-\insetting{oa:OA.4.11:e6}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  (\emph{Analytic form.}) Let \(A\) be unital and \(\sigma\) strongly continuous. For a bounded linear functional \(\omega\) the following are equivalent:
-
-  \begin{itemize}
-  \tightlist
-  \item
-    \begin{enumerate}
-    \def\labelenumii{(\roman{enumii})}
-    \tightlist
-    \item
-      every pair satisfies the strip condition;
-    \end{enumerate}
-  \item
-    \begin{enumerate}
-    \def\labelenumii{(\roman{enumii})}
-    \setcounter{enumii}{1}
-    \tightlist
-    \item
-      \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(x\in A_\infty\) and \(y\in A\);
-    \end{enumerate}
-  \item
-    \begin{enumerate}
-    \def\labelenumii{(\roman{enumii})}
-    \setcounter{enumii}{2}
-    \tightlist
-    \item
-      \begin{enumerate}
-      \def\labelenumiii{(\roman{enumiii})}
-      \setcounter{enumiii}{1}
-      \tightlist
-      \item
-        holds for all \(x\) in a norm-dense subspace \(\mathcal D_1\subseteq A_\infty\) with \(\sigma_t(\mathcal D_1)\subseteq\mathcal D_1\) for real \(t\), and all \(y\in A\).
-      \end{enumerate}
-    \end{enumerate}
-  \end{itemize}
-
-  Then \(|F_{x,y}|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\), and \(\omega\) is \(\sigma\)-invariant.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{(\arabic{enumi})}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  (i)\(\Rightarrow\)(ii): for \(x\in A_\infty\), \(z\mapsto\omega(\sigma_z(x)y)\) is continuous on \(\mathbb S(1)\), holomorphic inside and equal to \(F_{x,y}\) on the real line. By boundary uniqueness it equals \(F_{x,y}\), and at \(z=i\) it gives \(\omega(\sigma_i(x)y)=F_{x,y}(i)=\omega(yx)\). (ii)\(\Rightarrow\)(iii) is trivial.
-\end{enumerate}
-
-(iii)\(\Rightarrow\)(i): for \(x\in\mathcal D_1\), put \(G_x(z)=\omega(\sigma_z(x)y)\). It is continuous and holomorphic, because \(z\mapsto\sigma_z(x)\) is norm-entire, and it is bounded on \(\mathbb S(1)\) because \(\|\sigma_{s+iu}(x)\|=\|\sigma_{iu}(x)\|\) is bounded for \(0\le u\le1\). Its boundary values are \(G_x(t)=\omega(\sigma_t(x)y)\) and, by (iii) applied to \(\sigma_t(x)\in\mathcal D_1\), \(G_x(t+i)=\omega(\sigma_i(\sigma_t(x))y)=\omega(y\sigma_t(x))\). For general \(x\), choose \(x_n\in\mathcal D_1\) with \(x_n\to x\). On both boundary lines \(|G_{x_n}-G_{x_m}|\le\|\omega\|\,\|x_n-x_m\|\,\|y\|\), because each \(\sigma_t\) is isometric. By the bounded-strip maximum principle, \(G_{x_n}\) converges uniformly on \(\mathbb S(1)\); the limit is bounded, continuous, holomorphic inside, and has the boundary values \unitlink{oa:bounded-functional-strip-condition}{(10.1)}. The bound on \(F_{x,y}\) follows from the maximum principle, since both boundary values are at most \(\|\omega\|\|x\|\|y\|\) in modulus. Invariance follows from (1).
-\end{proof}
-
-\begin{setting}{oa:OA.4.11:e7}
-\item Scalars are complex.
-\item Hilbert inner products are linear in their first variable.
-\item Hilbert spaces and von Neumann algebras carry no separability assumption.
-\item Every unbounded operator retains its domain.
-\item \(A\) is a unital \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms with norm-continuous real orbits, and \(A_\infty\) is its algebra of norm-entire elements.
-\item The closed strip \(S(1)\) has imaginary part between 0 and 1.
-\end{setting}
-\begin{theorem}[{Modular states form a convex weak-star compact set}\unittag{04VV}]\label{oa:modular-states-convex-weak-star-compact}
-\insetting{oa:OA.4.11:e7}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{2}
-\tightlist
-\item
-  (\emph{The set of modular states.}) Let \(A\) be unital and \(\sigma\) strongly continuous. The set \(K\) of states that satisfy the modular condition is convex and weak*-compact. It may be empty.
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{(\arabic{enumi})}
-\setcounter{enumi}{2}
-\tightlist
-\item
-  By (1) and (2), \(K\) is the set of states \(\omega\) with \(\omega(\sigma_i(x)y-yx)=0\) for all \(x\in A_\infty\) and \(y\in A\). Each of these conditions is linear and weak*-closed. The state space of a unital \(C^*\)-algebra is convex and weak*-compact: since states have norm one, it is a weak*-closed subset of the unit ball of \(A^*\), which is weak*-compact by the Banach--Alaoglu theorem. \unitnumber{oa:bounded-periodic-strip-functions-constant}{Lemma} gives an empty \(K\). \(\square\)
-\end{enumerate}
-\end{proof}
-
-\begin{unit}[{Bounded KMS functionals: invariance, analytic core tests and compactness}\unittag{04VW}]\label{oa:bounded-functional-kms-clauses-navigation}
-\insetting{oa:OA.4.11:e4}
-\leavevmode
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  (\emph{Invariance is automatic.}) Let \(A\) be unital, \(\sigma\) any group of \(*\)-automorphisms, and \(\omega\) a bounded linear functional such that every pair \((x,1)\) satisfies the strip condition. Then \(\omega\circ\sigma_t=\omega\) for all \(t\).
-\item
-  (\emph{Analytic form.}) Let \(A\) be unital and \(\sigma\) strongly continuous. For a bounded linear functional \(\omega\) the following are equivalent:
-
-  \begin{itemize}
-  \tightlist
-  \item
-    \begin{enumerate}
-    \def\labelenumii{(\roman{enumii})}
-    \tightlist
-    \item
-      every pair satisfies the strip condition;
-    \end{enumerate}
-  \item
-    \begin{enumerate}
-    \def\labelenumii{(\roman{enumii})}
-    \setcounter{enumii}{1}
-    \tightlist
-    \item
-      \(\omega(\sigma_i(x)y)=\omega(yx)\) for all \(x\in A_\infty\) and \(y\in A\);
-    \end{enumerate}
-  \item
-    \begin{enumerate}
-    \def\labelenumii{(\roman{enumii})}
-    \setcounter{enumii}{2}
-    \tightlist
-    \item
-      \begin{enumerate}
-      \def\labelenumiii{(\roman{enumiii})}
-      \setcounter{enumiii}{1}
-      \tightlist
-      \item
-        holds for all \(x\) in a norm-dense subspace \(\mathcal D_1\subseteq A_\infty\) with \(\sigma_t(\mathcal D_1)\subseteq\mathcal D_1\) for real \(t\), and all \(y\in A\).
-      \end{enumerate}
-    \end{enumerate}
-  \end{itemize}
-
-  Then \(|F_{x,y}|\le\|\omega\|\,\|x\|\,\|y\|\) on \(\mathbb S(1)\), and \(\omega\) is \(\sigma\)-invariant.
-\item
-  (\emph{The set of modular states.}) Let \(A\) be unital and \(\sigma\) strongly continuous. The set \(K\) of states that satisfy the modular condition is convex and weak*-compact. It may be empty.
-\end{enumerate}
-\end{unit}
-
-\begin{setting}{oa:OA.4.11:e8}
-\item Everything in \settingref{oa:OA.4.11:e4}.
-\item \(A\) is a unital \(C^*\)-algebra, \(\sigma\) is a group of star automorphisms with norm-continuous real orbits, and \(A_\infty\) is its algebra of norm-entire elements.
-\item The closed strip \(S(1)\) has imaginary part between 0 and 1.
-\item \(A=C(\mathbb R/2\pi\mathbb Z)\) and \(\sigma_tf(\theta)=f(\theta-t)\).
-\end{setting}
-\begin{example}[{The circle rotation system has no state satisfying the modular strip condition}\unittag{04VX}]\label{oa:circle-rotation-has-no-modular-state}
-\insetting{oa:OA.4.11:e8}
-Let \(A=C(\mathbb T)\), \(\mathbb T=\mathbb R/2\pi\mathbb Z\), with the norm-continuous rotations \(\sigma_t(f)(\theta)=f(\theta-t)\). For a state \(\omega\) with the modular condition, commutativity gives \(F_{x,y}(t+i)=\omega(y\sigma_t(x))=\omega(\sigma_t(x)y)=F_{x,y}(t)\), and the periodicity argument in the proof of \unitnumber{oa:bounded-functional-kms-clauses-navigation}{Statement}(1) makes \(F_{x,y}\) constant. With \(x(\theta)=e^{i\theta}\) and \(y=\bar x\), \(\sigma_t(x)y\) is the constant \(e^{-it}\), so \(\omega(\sigma_t(x)y)=e^{-it}\) is not constant. So \(K=\emptyset\) in \unitnumber{oa:bounded-functional-kms-clauses-navigation}{Statement}(3).
-\end{example}
-
-
-\section{Dominated KMS states and factorial extremality}\label{oa:OA.4.11:s3}
-\begin{setting}{oa:OA.4.11:e9}
+\subsection{Dominated KMS states and factorial extremality}\label{oa:OA.4.11:s3}
+\begin{setting}{oa:OA.4.11:e12}
 \item \(A\) is a nonzero unital \(C^*\)-algebra with a pointwise norm-continuous real action \(\alpha\).
 \item \(K_\alpha\) consists of invariant states with bounded continuous functions on \(0\le\operatorname{Im}z\le 1\), holomorphic inside, with edges \(\omega (\alpha_{t}(a)b)\) and \(\omega (b\alpha_{t}(a))\).
 \item No separability is assumed.
 \end{setting}
 \begin{unit}[{Gaussian orbit smoothings give a norm-dense translation-stable supply of entire modular strip tests}\unittag{0BF3}]\label{oa:kms-geometry-gaussian-orbit-smoothings-give-a-norm-dense-translation-stable-supply-of-entire-modular}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 For \(r>0\), form a Bochner norm integral
 
 \begin{equation*}
@@ -294,6 +439,7 @@ a_r(z)=\int_{\mathbb R}g_r(t-z)\alpha_t(a)\,dt.
 
 Notation such as \(\alpha_i(a_r)\) means \(a_r(i)\). It does not assert that the automorphism \(\alpha_i\) exists on arbitrary elements of \(A\). If \(\tau_t\) denotes physical time with the convention that the lower edge is \(\omega(b\tau_t(a))\) and the upper edge interchanges those factors at height \(\beta>0\), then the modular flow used here is \(\alpha_t=\tau_{-\beta t}\), exactly as in KM-07.
 \end{unit}
+\unitrefs{\cite[{Proposition 25 and its proof, pp. 16–17, Gaussian continuation of norm-continuous orbits and norm approximation}]{OA.4.11:MBP17}}
 \begin{proof}
 The scalar identity
 
@@ -316,7 +462,7 @@ For the limit, split the integral of \(\alpha_t(a)-a\) into a small interval abo
 \end{proof}
 
 \begin{unit}[{Invariant positive functionals satisfy the full KMS strip condition exactly when they satisfy all Gaussian test equations}\unittag{0BF4}]\label{oa:kms-geometry-invariant-positive-functionals-satisfy-the-full-kms-strip-condition-exactly-when-they-s}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 An \(\alpha\)-invariant state \(\omega\) lies in \(K_\alpha\) if and only if the following identity holds for every \(a,b\in A\) and \(r>0\):
 
 \begin{equation*}
@@ -352,7 +498,7 @@ The functions converge uniformly on the entire closed strip. Their limit is boun
 \end{proof}
 
 \begin{theorem}[{The KMS states form a possibly empty weak-star compact convex subset of the state space}\unittag{0BF5}]\label{oa:kms-geometry-the-kms-states-form-a-possibly-empty-weak-star-compact-convex-subset-of-the-state-space}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 \(K_\alpha\) is a weak-star closed convex subset of the state space \(S(A)\), and hence is weak-star compact. It may be empty.
 \end{theorem}
 \unitrefs{\cite[{Theorem 24 and Proposition 25, printed pp. 16–17, 2017 course notes}]{OA.4.11:LMU17}}
@@ -373,13 +519,13 @@ The first equation holds for every \(a\in A\), \(t\in\mathbb R\), and the second
 One can also see convexity directly. If \(\omega_1,\omega_2\in K_\alpha\) and \(0\leq s\leq1\), the invariant state \(s\omega_1+(1-s)\omega_2\) has strip function \(sF^{\omega_1}_{a,b}+(1-s)F^{\omega_2}_{a,b}\). For closedness, however, (KG.11) avoids choosing a convergent subnet of separately supplied strip functions.
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e10}
-\item Everything in \settingref{oa:OA.4.11:e9}.
+\begin{setting}{oa:OA.4.11:e13}
+\item Everything in \settingref{oa:OA.4.11:e12}.
 \item For \(\omega \in K_\alpha\) take its cyclic GNS triple \((H,\pi,\Omega)\), \(M=\pi(A)''\) and \(\varphi (x)=\langle x\Omega,\Omega \rangle\).
 \item A dominated positive functional satisfies \(0\le \nu \le c\omega\) for finite \(c\).
 \end{setting}
 \begin{lemma}[{A dominated KMS functional extends with both strip boundaries to the GNS von Neumann algebra}\unittag{0BF6}]\label{oa:kms-geometry-a-dominated-kms-functional-extends-with-both-strip-boundaries-to-the-gns-von-neumann-al}
-\insetting{oa:OA.4.11:e10}
+\insetting{oa:OA.4.11:e13}
 If \(\nu\) is invariant and has the modular KMS boundary for \(\alpha\), then \(\widetilde\nu\) has that boundary for \(\sigma^\varphi\) on all of \(M\).
 \end{lemma}
 \unitrefs{\cite[{Theorem 24 and Proposition 25, printed pp. 16–17, 2017 course notes}]{OA.4.11:LMU17}; \cite[{VIII §1, Exercises 3–4}]{OA.4.11:Tak03a}}
@@ -440,7 +586,7 @@ Invariance removed \(t\) from the two energy factors in these bounds. Strong\(^*
 \end{proof}
 
 \begin{theorem}[{A KMS state is extreme in the equilibrium state set exactly when its GNS algebra is a factor}\unittag{0BF7}]\label{oa:kms-geometry-a-kms-state-is-extreme-in-the-equilibrium-state-set-exactly-when-its-gns-algebra-is-a-f}
-\insetting{oa:OA.4.11:e10}
+\insetting{oa:OA.4.11:e13}
 A state is \textbf{primary} if its GNS von Neumann algebra is a factor, that is, if its center consists of scalar multiples of the identity. A point \(\omega\) of a convex set is extreme if every decomposition
 
 \begin{equation*}
@@ -460,6 +606,7 @@ has \(\omega_1=\omega_2=\omega\).
 \tag{KG.29}
 \end{equation*}
 \end{theorem}
+\unitrefs{\cite[{VIII §1, Exercise 4, p. 96}]{OA.4.11:Tak03a}; \cite[{Theorem 37(1)–(4), pp. 22–23, extension to the weak closure, factoriality and central invariance}]{OA.4.11:MBP17}}
 \begin{proof}
 Set \(M,\varphi\) as in KG-04. A nontrivial center has a projection \(p\) with \(0<p<I\): choose a nonscalar central self-adjoint element and a proper nonzero spectral cut. Faithfulness gives \(s=\varphi(p)\in(0,1)\). Define states on \(A\) by
 
@@ -488,7 +635,7 @@ KG-04 extends both states to normal KMS states on \(M\). KG-05 writes their exte
 \end{proof}
 
 \begin{unit}[{A mixed two-level Gibbs state is extreme among KMS states although its diagonal pure summands fail the boundary}\unittag{0BF8}]\label{oa:kms-geometry-a-mixed-two-level-gibbs-state-is-extreme-among-kms-states-although-its-diagonal-pure-su}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 Let \(A=M_2(\mathbb C)\), choose \(D=\operatorname{diag}(1/3,2/3)\), and put
 
 \begin{equation*}
@@ -519,7 +666,7 @@ The first diagonal vector state instead gives the two sides \(2\) and \(0\); the
 \end{proof}
 
 \begin{lemma}[{The null ideal of a KMS state is its GNS representation kernel and the quotient has the faithful modular extension}\unittag{0BF9}]\label{oa:kms-geometry-the-null-ideal-of-a-kms-state-is-its-gns-representation-kernel-and-the-quotient-has-the}
-\insetting{oa:OA.4.11:e10}
+\insetting{oa:OA.4.11:e13}
 Inner products are linear in the first variable. The original state \(\omega\) can be nonfaithful, so we first construct the faithful quotient required by The \(C^*\)-to-von-Neumann modular extension theorem. Its GNS null set is
 
 \[
@@ -533,6 +680,7 @@ Inner products are linear in the first variable. The original state \(\omega\) c
 
 The implementing unitaries \(U_t=\Delta_\varphi^{it}\) are strongly continuous.
 \end{lemma}
+\unitrefs{\cite[{VIII §1, Proposition 1.5, pp. 95–96, applied after passage to the faithful quotient}]{OA.4.11:Tak03a}; \cite[{Theorem 37(1)–(4), pp. 22–23, extension to the weak closure, factoriality and central invariance}]{OA.4.11:MBP17}}
 \begin{proof}
 It is a norm-closed left ideal: linearity of the GNS map proves closure under addition, its norm is at most \(\|x\|\), and
 \(\omega((ax)^*(ax))\leq\|a\|^2\omega(x^*x)\) proves the left-ideal property.
@@ -566,7 +714,7 @@ Apply KL-07 to this faithful quotient, whose finite domain is the whole quotient
 \end{proof}
 
 \begin{lemma}[{A positive functional dominated by a cyclic vector state has a unique dominated normal extension to its GNS algebra}\unittag{0BFA}]\label{oa:kms-geometry-a-positive-functional-dominated-by-a-cyclic-vector-state-has-a-unique-dominated-normal}
-\insetting{oa:OA.4.11:e10}
+\insetting{oa:OA.4.11:e13}
 Let \(\nu\) be a positive functional on \(A\) with
 
 \begin{equation*}
@@ -574,6 +722,7 @@ Let \(\nu\) be a positive functional on \(A\) with
 \tag{KG.14}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{II.6.4.5 and Proposition II.6.4.6, p. 115, cyclic vector extension and commutant order interval}]{OA.4.11:Bla17b}}
 \begin{proof}
 The bounded-form proof in The commutant correspondence, applied to the cyclic GNS algebra \(\pi(A)\), gives a unique \(T\in\pi(A)'=M'\) with \(0\leq T\leq cI\) and
 
@@ -596,7 +745,7 @@ This is normal, positive and agrees with \(\nu\) on \(\pi(A)\). Since \(T\) comm
 \end{proof}
 
 \begin{example}[{Central block weights give the equilibrium mixture of two matrix-factor states}\unittag{0BFB}]\label{oa:kms-geometry-central-block-weights-give-the-equilibrium-mixture-of-two-matrix-factor-states}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 Let \(A=M_2(\mathbb C)\oplus M_2(\mathbb C)\), take two faithful states with modular flows on their respective blocks, and let \(\alpha\) act blockwise. For \(0<s<1\), the state
 
 \begin{equation*}
@@ -609,9 +758,10 @@ Let \(A=M_2(\mathbb C)\oplus M_2(\mathbb C)\), take two faithful states with mod
 
 has both blocks in its GNS algebra. The central projection \(p=(I,0)\) has mass \(s\); \unitlink{oa:kms-geometry-a-kms-state-is-extreme-in-the-equilibrium-state-set-exactly-when-its-gns-algebra-is-a-f}{(KG.30)} gives exactly the two block states. A central density \(d=(d_1I,d_2I)\), \(d_j\geq0\), gives a normalized dominated KMS state precisely when \(sd_1+(1-s)d_2=1\).
 \end{example}
+\unitrefs{\cite[{VIII §1, Exercise 2, p. 96, with uniqueness in Theorem 1.2, pp. 92–95}]{OA.4.11:Tak03a}; \cite[{Theorem 37(3) and its proof with a central projection, pp. 22–23}]{OA.4.11:MBP17}}
 
 \begin{example}[{An invariant dominated matrix state can fail the modular KMS boundary}\unittag{0BFC}]\label{oa:kms-geometry-an-invariant-dominated-matrix-state-can-fail-the-modular-kms-boundary}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 In Model1, set \(H=\operatorname{diag}(2,1/2)\) and \(\rho(a)=\operatorname{Tr}(DHa)\). Its mass is one, it is \(\alpha\)-invariant, and \(0\leq\rho\leq2\omega_D\). But its density \(H\) is nonscalar in the factor. The analytic test from \unitlink{oa:kms-geometry-a-mixed-two-level-gibbs-state-is-extreme-among-kms-states-although-its-diagonal-pure-su}{(KG.33)} gives
 
 \begin{equation*}
@@ -624,21 +774,23 @@ In Model1, set \(H=\operatorname{diag}(2,1/2)\) and \(\rho(a)=\operatorname{Tr}(
 
 Thus \(\rho\) fails the KMS condition. KG-05 uses the boundary condition as well as invariance.
 \end{example}
+\unitrefs{\cite[{VIII §1, Exercise 2, p. 96, with uniqueness in Theorem 1.2, pp. 92–95}]{OA.4.11:Tak03a}; \cite[{Theorem 24, pp. 16–17, including the proof by reflection and uniform boundary estimates}]{OA.4.11:MBP17}}
 
 \begin{example}[{The identity dynamics on the bounded operators of a countably infinite Hilbert space has no KMS state}\unittag{0BFD}]\label{oa:kms-geometry-the-identity-dynamics-on-the-bounded-operators-of-a-countably-infinite-hilbert-space-ha}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 Let \(A=B(\ell^2(\mathbb N_0))\) and \(\alpha_t=\mathrm{id}\). A KMS state would satisfy \(\omega(ab)=\omega(ba)\) by \unitlink{oa:kms-geometry-invariant-positive-functionals-satisfy-the-full-kms-strip-condition-exactly-when-they-s}{(KG.8)}, so would be tracial. Choose the two isometries sending \(e_j\) to \(e_{2j}\) and \(e_{2j+1}\). Their range projections are orthogonal and sum to \(I\). A tracial state gives each range projection the same mass as its initial projection \(I\), namely one. Additivity would give \(\omega(I)=2\), contradicting normalization. Hence \(K_\alpha=\varnothing\) in this example.
 \end{example}
+\unitrefs{\cite[{II.6.8.1–2, p. 128, trace identity on equivalent initial and final projections combined with the two isometries}]{OA.4.11:Bla17b}}
 
 \begin{example}[{A nonfaithful scalar summand state gives a faithful KMS quotient}\unittag{0BFE}]\label{oa:kms-geometry-a-nonfaithful-scalar-summand-state-gives-a-faithful-kms-quotient}
-\insetting{oa:OA.4.11:e9}
+\insetting{oa:OA.4.11:e12}
 Take \(A=\mathbb C\oplus\mathbb C\), identity time, and \(\omega(a,b)=a\). This state satisfies KMS by commutativity but vanishes on the nonzero positive element \((0,1)\). Its GNS kernel is \(0\oplus\mathbb C\); the quotient is \(\mathbb C\) with its faithful scalar state, and its GNS von Neumann algebra is the same \(\mathbb C\). The original-state faithfulness hypothesis of the extension theorem is satisfied on this quotient. This example also shows why the quotient step in KG-04 is necessary.
 \end{example}
+\unitrefs{\cite[{II.6.8.3(i), p. 129, commutative traces}]{OA.4.11:Bla17b}; \cite[{VIII §1, Proposition 1.5, pp. 95–96, applied after passage to the faithful quotient}]{OA.4.11:Tak03a}}
 
-
-\section{KMS simplices and disjointness}\label{oa:OA.4.11:s4}
+\subsection{KMS simplices and disjointness}\label{oa:OA.4.11:s4}
 \begin{unit}[{KMS state spaces are Choquet simplices with disjoint primary extreme representations}\unittag{0BFJ}]\label{oa:kms-state-spaces-are-choquet-simplices-with-disjoint-primary-extreme-representations}
-\insetting{oa:OA.4.11:e2}
+\insetting{oa:OA.4.11:e11}
 Let \(A\) be a nonzero unital \(C^*\)-algebra, and let \(\alpha_t\) be a pointwise norm-continuous one-parameter group of automorphisms. For each real \(\beta\), set
 
 \begin{equation*}
@@ -665,6 +817,7 @@ By The KMS set is weak-star compact and convex, \(K_\beta\) is weak-star compact
 
 For metrizable \(K_\beta\), the first statement says that each point has a unique regular Borel representing measure concentrated on the extreme boundary. In particular this applies when \(A\) is separable. We justify that last metrizability assertion in KS-04.
 \end{unit}
+\unitrefs{\cite[{VIII §2, Exercise 3(a)–(c), p. 106, modular group t↦α\_\{βt\}}]{OA.4.11:Tak03a}; \cite[{p. 40, application of Corollary 4 to the compact KMS set of a point-norm continuous action}]{OA.4.11:Tak70a}}
 \begin{proof}
 For \(\omega\in K_\beta\), Domination transfers the boundary to the GNS algebra proves that the vector state on \(M_\omega\) is faithful and normal, even when \(\omega\) is not faithful on \(A\). Its pullback is the canonical normal extension \(\widehat\omega\) to \(N\): the two extensions agree on \(A\), so normality and density identify them. Therefore \(\widehat\omega\) vanishes on \(N(1-e_\omega)\) and is faithful on \(Ne_\omega\).
 
@@ -807,7 +960,7 @@ KS-05 now supplies a nonzero finite projection in \(R\), contradicting that \(R\
 \end{proof}
 
 \begin{unit}[{Distinct extreme KMS states have orthogonal central supports and disjoint primary representations}\unittag{0BFK}]\label{oa:distinct-extreme-kms-states-have-orthogonal-central-supports-and-disjoint-primary-representations}
-\insetting{oa:OA.4.11:e2}
+\insetting{oa:OA.4.11:e11}
 Extreme equilibrium states are exactly primary states proves that an equilibrium state is extreme in \(K_\beta\) exactly when its GNS algebra is a factor. By \unitlink{oa:an-equilibrium-state-has-central-bidual-support-and-orthogonal-supports-give-disjoint-gns-representations}{(KS.2)}, an extreme state's \(e_\omega\) is therefore a minimal nonzero central projection of \(N\). Indeed a nontrivial central subprojection would give one in the factor \(Ne_\omega\). Conversely a nonscalar self-adjoint element in the center has a proper nonzero spectral projection, so having no such projections forces a scalar center.
 
 Let \(\varphi,\psi\) be extreme in the same \(K_\beta\). Two minimal central projections are either equal or orthogonal: their product is a central subprojection of each. Suppose they are equal to \(e\). The state
@@ -819,7 +972,7 @@ Thus distinct extreme states have \(e_\varphi e_\psi=0\). KS-02 gives disjointne
 
 
 \begin{unit}[{Central density refinements give unique maximal representing measures for equilibrium states}\unittag{0BFL}]\label{oa:central-density-refinements-give-unique-maximal-representing-measures-for-equilibrium-states}
-\insetting{oa:OA.4.11:e2}
+\insetting{oa:OA.4.11:e11}
 Fix \(\omega\in K_\beta\), and realize it as a faithful normal state \(\rho\) on \(M=M_\omega\) by KG-04. Consider two finite convex decompositions
 
 \begin{equation*}
@@ -868,14 +1021,14 @@ Boundary concentration without metrizability proves that \(\mu_\omega(B)=0\) for
 If \(K_\beta\) is metrizable, CB-04 proves that its boundary is a \(G_\delta\) and that a regular Borel probability is maximal exactly when it is concentrated there. Hence in this case there is a unique representing boundary probability in that ordinary Borel sense.
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e11}
+\begin{setting}{oa:OA.4.11:e14}
 \item \(N=A^{**}\).
 \item For a state \(\omega\) let \(\pi_\omega\) be its GNS representation, \(M_\omega=\pi_\omega(A)''\), and \(e_\omega\) the central support summand of its normal extension.
 \item Type III means absence of any nonzero finite projection.
 \item Measures on a nonmetrizable simplex use regular Borel probabilities and the Choquet order.
 \end{setting}
 \begin{lemma}[{A faithful normal semifinite weight with trivial modular group forces a nonzero finite projection}\unittag{0BFM}]\label{oa:a-faithful-normal-semifinite-weight-with-trivial-modular-group-forces-a-nonzero-finite-projection}
-\insetting{oa:OA.4.11:e11}
+\insetting{oa:OA.4.11:e14}
 A nonzero von Neumann algebra admitting a faithful normal semifinite weight with trivial modular group cannot be type III.
 \end{lemma}
 \unitrefs{\cite[{Exercise VIII.2(3), p. 106}]{OA.4.11:Tak03a}}
@@ -908,7 +1061,7 @@ The same argument shows directly that a nonzero corner carrying a faithful norma
 \end{proof}
 
 \begin{unit}[{Type III KMS representations are disjoint from all KMS representations at different inverse temperatures}\unittag{0BFN}]\label{oa:type-iii-kms-representations-are-disjoint-from-all-kms-representations-at-different-inverse-temperatures}
-\insetting{oa:OA.4.11:e2}
+\insetting{oa:OA.4.11:e11}
 The argument includes negative inverse temperatures and either sign of \(\delta\). It uses powers of an affiliated operator with their full spectral domains. It does not identify two weights merely because their modular groups are related, nor infer semifiniteness of the new weight without the construction theorem.
 \end{unit}
 \unitrefs{\cite[{Exercise VIII.2(3), p. 106}]{OA.4.11:Tak03a}}
@@ -979,20 +1132,20 @@ Set \(k=h^{-1/\delta}\) by spectral calculus. It is positive, injective and self
 KS-05 now supplies a nonzero finite projection in \(R\), contradicting that \(R\) is a nonzero central corner of the type III algebra \(M_\varphi\). Therefore \(e=0\). KS-02 proves that the original GNS representations are disjoint.
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e12}
+\begin{setting}{oa:OA.4.11:e15}
 \item \(A\) is a nonzero unital \(C^*\)-algebra and \(\alpha\) a pointwise norm-continuous one-parameter automorphism group.
 \item \(K_\beta\) is the KMS state set in the upper-strip convention for \(\gamma_t=\alpha_{\beta t}\), with invariance under \(\gamma\) only.
 \item The real inverse temperature \(\beta\) can vanish or be negative.
 \end{setting}
 \begin{remark}[{Zero inverse temperature imposes the trace condition and no underlying dynamical invariance}\unittag{0BFO}]\label{oa:zero-inverse-temperature-imposes-the-trace-condition-and-no-underlying-dynamical-invariance}
-\insetting{oa:OA.4.11:e12}
+\insetting{oa:OA.4.11:e15}
 The set on the right uses the modular upper-strip convention of Fix the strip and build its analytic tests and Replace the strip by exact linear equations. Invariance under \(\gamma^\beta\) is included. If \(\beta\ne0\), it is equivalent to invariance under \(\alpha\). If \(\beta=0\), invariance under the identity group imposes no extra invariance under \(\alpha\); the boundary condition is precisely the trace identity. This exceptional value is zero \textbf{inverse} temperature.
 \end{remark}
 \unitrefs{\cite[{Exercise VIII.2(3), p. 106}]{OA.4.11:Tak03a}}
 
 
 \begin{lemma}[{Central densities give a common finite refinement of any two KMS convex decompositions}\unittag{0BFP}]\label{oa:central-densities-give-a-common-finite-refinement-of-any-two-kms-convex-decompositions}
-\insetting{oa:OA.4.11:e2}
+\insetting{oa:OA.4.11:e11}
 Fix \(\omega\in K_\beta\), and realize it as a faithful normal state \(\rho\) on \(M=M_\omega\) by KG-04. Consider two finite convex decompositions
 
 \begin{equation*}
@@ -1036,7 +1189,7 @@ The converse in KG-05 proves its KMS boundary. If \(r_{ij}=0\), positivity and t
 \end{proof}
 
 \begin{lemma}[{A separable observable algebra metrizes its KMS state space by countably many evaluations}\unittag{0BFQ}]\label{oa:a-separable-observable-algebra-metrizes-its-kms-state-space-by-countably-many-evaluations}
-\insetting{oa:OA.4.11:e12}
+\insetting{oa:OA.4.11:e15}
 When \(A\) is separable, choose a sequence \(a_n\) dense in its unit ball. Evaluation on this sequence separates states: equality on the dense sequence extends to all of \(A\) by their common norm bound one. On the state space define
 
 \begin{equation*}
@@ -1055,7 +1208,7 @@ The series is uniformly convergent since each difference is at most two. It defi
 
 
 \begin{corollary}[{A nonzero central corner of a type III von Neumann algebra remains type III}\unittag{0BFR}]\label{oa:a-nonzero-central-corner-of-a-type-iii-von-neumann-algebra-remains-type-iii}
-\insetting{oa:OA.4.11:e11}
+\insetting{oa:OA.4.11:e14}
 The same argument shows directly that a nonzero corner carrying a faithful normal tracial state has finite identity. A projection finite in a corner is finite in the ambient algebra: any partial isometry witnessing infiniteness of that projection has both supports below it and hence lies in that corner. In particular a nonzero central corner of a type III algebra remains type III.
 \end{corollary}
 \unitrefs{\cite[{Exercise VIII.2(3), p. 106}]{OA.4.11:Tak03a}}
@@ -1063,8 +1216,9 @@ The same argument shows directly that a nonzero corner carrying a faithful norma
 
 \unitrefs{\cite[{Exercise VIII.2(3), p. 106}]{OA.4.11:Tak03a}}
 
+\section{Equilibrium states of one-dimensional lattice systems}\label{oa:OA.4.11:g3}
 
-\section{Thermal states and entropy of one-dimensional lattice shifts}\label{oa:OA.4.11:s5}
+\label{oa:OA.4.11:s5}
 \begin{lemma}[{A dense real-time-invariant core of entire elements tests the KMS condition at positive inverse temperature}\unittag{0BFT}]\label{oa:lattice-shift-analytic-kms}
 A \((\gamma,\beta)\)-KMS state \(\omega\) is \(\gamma\)-invariant,
 and \(\omega(x\gamma_{i\beta}(y))=\omega(yx)\) for all \(x\in B\) and all entire \(y\).
@@ -1079,6 +1233,7 @@ and \(\omega(x\gamma_{i\beta}(y))=\omega(yx)\) for all \(x\in B\) and all entire
   \(y\in\mathcal D\), then \(\omega\) is \((\gamma,\beta)\)-KMS, and \(|F_{x,y}|\le\|x\|\|y\|\) on \(S_\beta\).
 \end{enumerate}
 \end{lemma}
+\unitrefs{\cite[{Theorem 24, pp. 16–17, including the proof by reflection and uniform boundary estimates}]{OA.4.11:MBP17}}
 \begin{proof}
 \leavevmode
 \begin{enumerate}
@@ -1105,6 +1260,7 @@ Let \(\operatorname{tr}\) be a tracial state of \(B\), \(H=H^*\in B\), and
 \(\omega_H(x)=\operatorname{tr}(e^{-\beta H}x)/\operatorname{tr}(e^{-\beta H})\). Then \(\omega_H\) is a
 \((\gamma,\beta)\)-KMS state for \(\gamma_t=\operatorname{Ad}e^{itH}\).
 \end{lemma}
+\unitrefs{\cite[{Corollary 29 and finite-volume example, pp. 18–19, Gibbs weights; the same trace calculation permits any trace state}]{OA.4.11:MBP17}}
 \begin{proof}
 Put \(E=e^{-\beta H}\). Since \(E\ge e^{-\beta\|H\|}1\), \(\operatorname{tr}(E)>0\), and
 \(\operatorname{tr}(Ex)=\operatorname{tr}(E^{1/2}xE^{1/2})\ge0\) for \(x\ge0\); so \(\omega_H\) is a state. Every \(y\) is
@@ -1119,6 +1275,7 @@ automorphism groups of \(B\), and \(\gamma\) another, such that \(\gamma^\lambda
 uniformly for \(t\) in compact sets, for every \(x\in B\). If \(\omega_\lambda\) is \((\gamma^\lambda,\beta)\)-KMS and
 \(\omega_\lambda\to\omega\) weak*, then \(\omega\) is \((\gamma,\beta)\)-KMS.
 \end{lemma}
+\unitrefs{\cite[{Proposition 25 and its proof, pp. 16–17, Gaussian continuation of norm-continuous orbits and norm approximation}]{OA.4.11:MBP17}}
 \begin{proof}
 For \(r>0\) and \(x\in B\) let \(g_r(u)=\sqrt{r/\pi}\,e^{-ru^2}\),
 \[
@@ -1143,6 +1300,7 @@ Let \(\tau\) be a strongly continuous one-parameter automorphism group of a
 \(\mathcal N=\{a\in A:\varphi(a^*a)=0\}\) is the kernel of the GNS representation \(\pi_\varphi\), and the conclusions of
 (B5) hold.
 \end{proposition}
+\unitrefs{\cite[{VIII §1, Proposition 1.5, pp. 95–96, applied after passage to the faithful quotient}]{OA.4.11:Tak03a}}
 \begin{proof}
 The entire elements are norm dense (Analytic elements and strip arguments, \unitnumber{oa:weak-gaussian-averages-navigation}{Proposition}(4) and Theorem
 5.2(6)), and \(\varphi\) is
@@ -1165,13 +1323,13 @@ gives a faithful normal state on \(\pi_\varphi(A)''\) that agrees with \(\varphi
 \(\mathcal N=0\).
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e13}
+\begin{setting}{oa:OA.4.11:e16}
 \item \(A\) is the two-sided quasi-local spin chain with \(q\ge 2\) levels at each integer site, \(\theta\) shifts one site, and \(\varphi\) is a translation-invariant state.
 \item Entropies use natural logarithms and the canonical matrix trace.
 \item A self-adjoint interaction \(\Phi\) on \([0,r]\) is translated to \(\Phi_{j}\), with norm \(g\); \(H_\Lambda\) sums terms supported inside \(\Lambda\). \(\beta>0\), \(\tau\) denotes the thermodynamic dynamics, \(\varphi_\beta\) its equilibrium state.
 \end{setting}
 \begin{lemma}[{One-dimensional finite-range complex-time commutators admit volume-uniform growth and factorial localization bounds}\unittag{0BFX}]\label{oa:lattice-shift-factorial-locality}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 Let \(x\in A(I)\), where \(I=[a,b]\) is an interval with \(\ell\) points, and
 \(I^{(m)}=[a-rm,b+rm]\). For every finite \(\mathcal S\) and \(R\ge0\),
 \begin{equation*}
@@ -1184,6 +1342,7 @@ If two finite sets \(\mathcal S,\mathcal T\) contain the same indices \(j\) with
 \tag{0.4}
 \end{equation*}
 \end{lemma}
+\unitrefs{\cite[{Theorem 2.3 and §2.2.1, pp. 937–939; factorial locality for one-dimensional finite-range interactions, using an interaction-tail norm}]{OA.4.11:PP23}}
 \begin{proof}
 Expanding \(e^{z\operatorname{ad}(iH_{\mathcal S})}\),
 \begin{equation*}
@@ -1210,7 +1369,7 @@ no growth steps and only \(k=0\) occurs.
 \end{proof}
 
 \begin{theorem}[{Finite-range one-dimensional dynamics converges in norm, has entire local observables and admits retained-term half-chain limits}\unittag{0BFY}]\label{oa:lattice-shift-local-dynamics}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 For every \(x\in A\) the limit
 \(\tau_t(x)=\lim_{L\to\infty}e^{itH_{\Lambda_L}}xe^{-itH_{\Lambda_L}}\) exists in norm, uniformly for \(t\) in compact
 sets. The maps \(\tau_t\) form a strongly continuous one-parameter group of automorphisms of \(A\), and
@@ -1249,7 +1408,7 @@ the right side tends to \(\tau_t(\theta(x))\).
 \end{proof}
 
 \begin{theorem}[{Every weak-star thermodynamic limit of local Gibbs states tensored with the exterior trace is KMS}\unittag{0BFZ}]\label{oa:lattice-shift-gibbs-kms}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 For \(\beta>0\), every weak* limit point of the states
 \(\varphi_L\) of (B6) is a \((\tau,\beta)\)-KMS state.
 \end{theorem}
@@ -1292,11 +1451,11 @@ So \(\mathcal J\) is well defined and isometric on the dense subspace of classes
 \(a=X^{1/2}\).
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e14}
+\begin{setting}{oa:OA.4.11:e17}
 \item A self-adjoint interaction \(\Phi\) on \([0,r]\) is translated to \(\Phi_{j}\), with norm \(g\); \(H_\Lambda\) sums terms supported inside \(\Lambda\). \(\beta>0\), \(\tau\) denotes the thermodynamic dynamics, \(\varphi_\beta\) its equilibrium state.
 \end{setting}
 \begin{proposition}[{An entire bounded Hamiltonian perturbation has an invertible analytic cocycle and carries KMS states to uniformly comparable KMS states}\unittag{0BG1}]\label{oa:lattice-shift-bounded-perturbation}
-\insetting{oa:OA.4.11:e14}
+\insetting{oa:OA.4.11:e17}
 Let \(\alpha\) be a strongly continuous one-parameter automorphism group
 of a unital \(C^*\)-algebra \(B\), let \(W=W^*\) be entire, and \(M_R=\sup_{|z|\le R}\|\alpha_z(W)\|\).
 
@@ -1318,6 +1477,7 @@ of a unital \(C^*\)-algebra \(B\), let \(W=W^*\) be entire, and \(M_R=\sup_{|z|\
 is the limit of \(e^{it(H+W)}xe^{-it(H+W)}\) over the finite-volume Hamiltonians \(H\) defining \(\alpha\).
 \end{enumerate}
 \end{proposition}
+\unitrefs{\cite[{Theorem 2.3 and §2.2.1, pp. 937–939; factorial locality for one-dimensional finite-range interactions, using an interaction-tail norm}]{OA.4.11:PP23}}
 \begin{proof}
 \leavevmode
 \begin{enumerate}
@@ -1364,7 +1524,7 @@ converges, and the factorial bounds dominate the tails. So \(U_H\to U\) uniforml
 \end{proof}
 
 \begin{theorem}[{A one-dimensional finite-range interaction has a unique KMS state at each \(\beta>0\) with uniform interval Gibbs comparison}\unittag{0BG2}]\label{oa:lattice-shift-uniqueness}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 For every \(\beta>0\) there is exactly one \((\tau,\beta)\)-KMS state
 \(\varphi_\beta\). The states \(\varphi_L\) of (B6) converge to it weak*, and \(\varphi_\beta\circ\theta=\varphi_\beta\).
 Moreover, with \(C_\beta=\exp\bigl(4\beta rgB_{\beta/2}(r+1)\bigr)\) and \(\gamma_I\) the Gibbs state
@@ -1399,7 +1559,7 @@ equal to \(\varphi_\beta\).
 \end{proof}
 
 \begin{proposition}[{The two decoupled half-chains have unique KMS states and an invertible boundary perturbation of their product recovers the chain KMS state}\unittag{0BG3}]\label{oa:lattice-shift-half-gibbs}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 For each half-line \(D\in\{D_-,D_+\}\), the group \(\alpha^\pm\) of \unitnumber{oa:lattice-shift-local-dynamics}{Theorem}(c) has exactly one \((\alpha^\pm,\beta)\)-KMS state \(\omega_\pm\). Let \(W_0=\sum_{j\le0<j+r}\Phi_j\), a sum of at
 most \(r\) terms, and \(\alpha^0=\tau^{-W_0}\). Then \(\alpha^0_t(ab)=\alpha^-_t(a)\alpha^+_t(b)\) for \(a\in A(D_-)\),
 \(b\in A(D_+)\); the product state \(\psi=\omega_-\otimes\omega_+\) is \((\alpha^0,\beta)\)-KMS; and there is an invertible
@@ -1434,7 +1594,7 @@ and \(W_0\).
 \end{proof}
 
 \begin{lemma}[{Half-chain KMS states uniformly decorrelate a fixed observable from all distant tail contractions}\unittag{0BG4}]\label{oa:lattice-shift-fixed-tail}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 Let \(\omega\) be \(\omega_-\) or \(\omega_+\), and let \(T_p\) be
 \(A((-\infty,-p])\) or \(A([p,\infty))\) accordingly. For every \(a\) in the half-line algebra,
 \begin{equation*}
@@ -1462,11 +1622,12 @@ contractions.
 \end{proof}
 
 \begin{theorem}[{The unique one-dimensional finite-range KMS state clusters uniformly between distant half-lines}\unittag{0BG5}]\label{oa:lattice-shift-uniform-tail-clustering}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 For every \(\beta>0\) and \(\eta>0\) there is \(p\in\mathbb N\) such
 that \(|\varphi_\beta(Q_1Q_2)-\varphi_\beta(Q_1)\varphi_\beta(Q_2)|\le\eta\|Q_1\|\|Q_2\|\) for all
 \(Q_1\in A((-\infty,-p])\) and \(Q_2\in A([p,\infty))\).
 \end{theorem}
+\unitrefs{\cite[{Theorem 4.1(ii), pp. 946–947, uniform exponential clustering of unit observables in separated half-lines; finite range allows every β>0}]{OA.4.11:PP23}}
 \begin{proof}
 Take \(E\) and \(\psi\) as in \unitlink{oa:lattice-shift-half-gibbs}{(0.8)}, and \(d=\psi(E^*E)>0\). For a local \(F\) put \(\varepsilon_F=\|E-F\|\),
 \(a_F=\varepsilon_F(\|E\|+\|F\|)\) and \(d_F=\psi(F^*F)\). For \(\|X\|\le1\),
@@ -1491,11 +1652,11 @@ With \(\ell=\omega_-(Q_1)\), \(v=\omega_+(Q_2)\) and \(e_p=\sum_j\bigl(m^-_p(a_j
 covariance for \(\varphi_\beta\) is less than \(3\eta/6+3\eta/6=\eta\). For general \(Q_1,Q_2\) normalize.
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e15}
+\begin{setting}{oa:OA.4.11:e18}
 \item For CAR(K), creation is linear, annihilation conjugate-linear, and the Hilbert inner product is linear in the first variable. \(\omega_T\) has gauge-invariant determinant moments with covariance \(T\).
 \end{setting}
 \begin{proposition}[{Finite-mode quasi-free CAR states with strictly interior covariance are Gibbs states of the logarithmic second quantization}\unittag{0BG6}]\label{oa:lattice-shift-finite-fermi-gibbs}
-\insetting{oa:OA.4.11:e15}
+\insetting{oa:OA.4.11:e18}
 Let \(\dim K_1=d<\infty\) and \(0<T_1<1\), with an orthonormal eigenbasis
 \(e_1,\dots,e_d\) and eigenvalues \(p_j\). Then the density of \(\omega_{T_1}\) on \(\mathrm{CAR}(K_1)\cong M_{2^d}(\mathbb C)\)
 is \(e^{-d\Gamma(h_1)}/\operatorname{Tr}e^{-d\Gamma(h_1)}\), \(h_1=\log(T_1^{-1}-1)\). Consequently, for a self-adjoint
@@ -1530,7 +1691,7 @@ and the state is the Gibbs state of \(H=d\Gamma(k)\) at \(\beta=1\), which is KM
 \end{proof}
 
 \begin{theorem}[{A CAR quasi-free state whose covariance stays away from zero and one is KMS for its logarithmic Bogoliubov group on any Hilbert space}\unittag{0BG7}]\label{oa:lattice-shift-fermi-kms}
-\insetting{oa:OA.4.11:e15}
+\insetting{oa:OA.4.11:e18}
 Let \(\delta\le T\le1-\delta\) for some \(\delta>0\) and \(h=\log(T^{-1}-1)\). Then
 \(\alpha_t(a^*(f))=a^*(e^{ith}f)\) defines a strongly continuous one-parameter automorphism group of \(\mathrm{CAR}(K)\),
 and \(\omega_T\) is an \((\alpha,1)\)-KMS state. No separability of \(K\) is needed.
@@ -1594,7 +1755,7 @@ bracket equals \((\omega_1\otimes\omega_2)(W)-\omega(W)\).
 \end{proof}
 
 \begin{theorem}[{Finite-range spin-chain equilibrium states are faithful and have cut mutual information bounded by \(2\beta r\|\Phi \|\)}\unittag{0BG9}]\label{oa:lattice-shift-cut-information}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 For every \(\beta>0\), the state \(\varphi_\beta\) satisfies (F), and for every \(a\in\mathbb Z\) and
 all finite \(\Lambda_1\subset(-\infty,a]\), \(\Lambda_2\subset[a+1,\infty)\),
 \[
@@ -1624,7 +1785,7 @@ take \(g=0\) and \(\ell_0\ge2\beta r\|\Phi\|/c\). \(\square\)
 \end{proof}
 
 \begin{lemma}[{Commuting finite-range dynamics on a local block is exactly conjugation by its touching terms at all complex times}\unittag{0BGA}]\label{oa:lattice-shift-commuting-local-dynamics}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 Let \(\Lambda_0\) be a finite interval and \(\mathcal J\) a finite set of
 indices containing \(\mathcal J_0=\{j:[j,j+r]\cap\Lambda_0\neq\emptyset\}\); put \(H_{\mathcal J}=\sum_{j\in
 \mathcal J}\Phi_j\). Then \(\tau_t(x)=e^{itH_{\mathcal J}}xe^{-itH_{\mathcal J}}\) for \(x\in A(\Lambda_0)\). Hence
@@ -1647,7 +1808,7 @@ H_{\mathcal J}}\), which is entire in \(t\), with value \(e^{\beta H_{\mathcal J
 \end{proof}
 
 \begin{proposition}[{For commuting interactions each block density factors into a deep Gibbs factor and a commuting positive invertible edge operator}\unittag{0BGB}]\label{oa:lattice-shift-edge-density}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 Let \(\widehat J=[a,b]\) be a finite interval,
 \(C=[a+2r,b-2r]\) its core and \(E=\widehat J\setminus C\) its two edges (strips of width at most \(2r\)). Let
 \(\mathcal D=\{j:[j,j+r]\subset[a+r,b-r]\}\) and \(H_{\mathrm{deep}}=\sum_{j\in\mathcal D}\Phi_j\). The density
@@ -1659,6 +1820,7 @@ where \(K\in A(E)\) is positive, invertible, and commutes with every \(\Phi_j\) 
 Consequently \(e^{\beta H_{\widehat J}/2}\rho\,e^{\beta H_{\widehat J}/2}=e^{\beta(H_{\widehat J}-H_{\mathrm{deep}})}K\)
 lies in \(A(E)\): the block density is the Gibbs factor of the block times an operator carried by its two edges.
 \end{proposition}
+\unitrefs{\cite[{Theorem 3 proof, pp. 3–4, partition into two commuting shielded Hamiltonians; Apply that partition to the deep terms and the remainder}]{OA.4.11:BP12a}}
 \begin{proof}
 If \([j,j+r]\not\subset[a+r,b-r]\), then either \(j\le a+r-1\), so \([j,j+r]\subset(-\infty,a+2r-1]\),
 or \(j+r\ge b-r+1\), so \([j,j+r]\subset[b-2r+1,\infty)\); in both cases \([j,j+r]\) misses \(C\). Take \(L\) large
@@ -1681,13 +1843,13 @@ commutes with those \(\Phi_j\), and is invertible because \(\rho\) is (F). Final
 it lies in \(A(E)\), and all the operators involved commute.
 \end{proof}
 
-\begin{setting}{oa:OA.4.11:e16}
-\item Everything in \settingref{oa:OA.4.11:e13}.
+\begin{setting}{oa:OA.4.11:e19}
+\item Everything in \settingref{oa:OA.4.11:e16}.
 \item For the lower bound \(J=[0,n-1]\), enlarged by \(N\) sites on each side to Ĵ. \(\psi\) is the restricted state, \(L=n+2N\), successive enlarged blocks start L+gap apart.
 \item \(F\) means \(\xi\) separates \(M\), ML means the two opposite imaginary modular half-translates approximate identity on the core with arbitrarily small relative collar and unbounded core lengths, and MI bounds block-to-distant-future mutual information per site by arbitrarily small constants with a fixed gap.
 \end{setting}
 \begin{theorem}[{A collar of width \(2r\) gives exact modular locality for every commuting finite-range spin-chain Gibbs state}\unittag{0BGC}]\label{oa:lattice-shift-exact-modular-locality}
-\insetting{oa:OA.4.11:e16}
+\insetting{oa:OA.4.11:e19}
 Let \(n\ge1\), \(N\ge2r\), and \(J,\widehat J,\psi\) as in \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/entropy-of-automorphisms/entropy-of-lattice-translations-in-quantum-spin-chains.html}{(2.2)}, with
 \(\varphi=\varphi_\beta\). For every \(Q\in A(J)\), \(\sigma^\psi_{-i/2}(Q)\) is in the domain of
 \(\sigma^\varphi_{i/2}\) and
@@ -1695,6 +1857,7 @@ Let \(n\ge1\), \(N\ge2r\), and \(J,\widehat J,\psi\) as in \href{https://kokunoy
 \sigma^\varphi_{i/2}\bigl(\sigma^\psi_{-i/2}(Q)\bigr)=Q .
 \]
 \end{theorem}
+\unitrefs{\cite[{VIII §1, Exercise 2, p. 96, with uniqueness in Theorem 1.2, pp. 92–95}]{OA.4.11:Tak03a}}
 \begin{proof}
 With \(a=-N\), \(b=n-1+N\), the core \(C=[2r-N,n-1+N-2r]\) contains \(J\). By \unitnumber{oa:lattice-shift-edge-density}{Proposition},
 \(\rho^{1/2}=e^{-\beta H_{\mathrm{deep}}/2}K^{1/2}\) (commuting positive factors), and \(K^{\pm1/2}\in A(E)\)
@@ -1713,7 +1876,7 @@ we^{-\beta H_{\mathcal J_0}/2}=Q\).
 \end{proof}
 
 \begin{remark}[{For noncommuting finite-range interactions the modular locality domain holds automatically, while the quantitative bound is left open}\unittag{0BGD}]\label{oa:lattice-shift-noncommuting-domain}
-\insetting{oa:OA.4.11:e13}
+\insetting{oa:OA.4.11:e16}
 For a general finite-range interaction the block density no longer
 splits as in \unitnumber{oa:lattice-shift-edge-density}{Proposition}. The expected picture is that at high temperature
 \(\log\rho+\beta H_{\widehat J}\) is concentrated near the two edges up to small errors, which would give (ML) with
@@ -1721,6 +1884,7 @@ splits as in \unitnumber{oa:lattice-shift-edge-density}{Proposition}. The expect
 
 analogous estimate completely for quasi-free fermions, at every temperature.
 \end{remark}
+\unitrefs{\cite[{Theorem 2.3 and §2.2.1, pp. 937–939; factorial locality for one-dimensional finite-range interactions, using an interaction-tail norm}]{OA.4.11:PP23}; \cite[{VIII §1, Proposition 1.5, pp. 95–96, applied after passage to the faithful quotient}]{OA.4.11:Tak03a}}
 \begin{proof}
 high-temperature expansion of \(\log\rho\), which is not carried out here. What is easy is the domain
 statement: in one dimension every local element is entire for \(\tau\) (\unitnumber{oa:lattice-shift-local-dynamics}{Theorem}(b)), so \(\sigma^\psi_{-i/2}(Q)\)
@@ -1729,7 +1893,7 @@ analogous estimate completely for quasi-free fermions, at every temperature.
 \end{proof}
 
 \begin{lemma}[{Second quantization of a trace-class map implements the exponential generator and inverse adjoint on CAR creators and annihilators}\unittag{0BGE}]\label{oa:lattice-shift-trace-class-implementation}
-\insetting{oa:OA.4.11:e15}
+\insetting{oa:OA.4.11:e18}
 For trace-class \(X\) and \(f\in K\),
 \[
 e^{d\Gamma(X)}a^*(f)e^{-d\Gamma(X)}=a^*(e^Xf),\qquad e^{d\Gamma(X)}a(f)e^{-d\Gamma(X)}=a\bigl(e^{-X^*}f\bigr),
@@ -1737,6 +1901,7 @@ e^{d\Gamma(X)}a^*(f)e^{-d\Gamma(X)}=a^*(e^Xf),\qquad e^{d\Gamma(X)}a(f)e^{-d\Gam
 and for every \(Q\in\mathrm{CAR}(K)\),
 \(\|e^{d\Gamma(X)}Qe^{-d\Gamma(X)}-Q\|\le(e^{2\|X\|_1}-1)\|Q\|\).
 \end{lemma}
+\unitrefs{\cite[{§5.5, Theorem 15, preprint p. 21; second quantization on finite-particle vectors, specialized to the CAR}]{OA.4.11:Der06}}
 \begin{proof}
 From \(\{a(v),a^*(f)\}=\langle f,v\rangle\) we get \([a^*(u)a(v),a^*(f)]=\langle f,v\rangle a^*(u)\), so
 \([d\Gamma(X),a^*(f)]=a^*(Xf)\). Taking adjoints in the same identity for \(X^*\),
@@ -1748,7 +1913,7 @@ coefficients \(1/k!\) are real, so the antilinearity of \(a\) does no harm) give
 \end{proof}
 
 \begin{theorem}[{A smooth uniformly interior fermionic covariance gives modular locality with a collar independent of the core length}\unittag{0BGF}]\label{oa:lattice-shift-fermi-modular-locality}
-\insetting{oa:OA.4.11:e15}
+\insetting{oa:OA.4.11:e18}
 There is a constant \(C\) depending only on \(t\) such that
 the following holds. Let \(n\ge1\), \(N\ge1\), \(J=[0,n-1]\), \(\widehat J=[-N,n-1+N]\), and suppose
 \(CN^{-1/2}\le1/14\). Then for every \(Q\in\mathrm{CAR}(J)\) the element \(\sigma^\psi_{-i/2}(Q)\) is in the domain of
@@ -1759,6 +1924,7 @@ the following holds. Let \(n\ge1\), \(N\ge1\), \(J=[0,n-1]\), \(\widehat J=[-N,n
 In particular, for every \(\varepsilon>0\) there is \(N_0\), independent of \(n\), such that \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/entropy-of-automorphisms/entropy-of-lattice-translations-in-quantum-spin-chains.html}{(2.3)} holds on
 \(\mathrm{CAR}(J)\) for all \(n\) and all \(N\ge N_0\).
 \end{theorem}
+\unitrefs{\cite[{Equations (6)–(12), pp. 1–2 of the preprint, one-body energies and Gaussian block density}]{OA.4.11:Pes03}; \cite[{§10, Theorem 43(6), (13), arXiv:math-ph/0511030 pp. 47–49, the modular operator and the CAR dynamics; γ=exp(−h), χ=(1+exp h)⁻¹}]{OA.4.11:Der06}}
 \begin{proof}
 \emph{Step 1: the two analytic continuations on generators.} By Lemma 8.1 with \(X=-h_{\widehat J}/2\), the map
 \(\sigma^\psi_{-i/2}=\operatorname{Ad}\rho^{1/2}=\operatorname{Ad}e^{-d\Gamma(h_{\widehat J})/2}\) is multiplicative
@@ -1794,7 +1960,7 @@ agrees with \(\Gamma\) on the generators; both maps are linear and multiplicativ
 \end{proof}
 
 \begin{remark}[{The bulk-to-block one-particle modular discrepancy is uniformly \(O(N^{-1/2})\) in trace norm for smooth quasi-free covariances}\unittag{0BGG}]\label{oa:lattice-shift-one-particle-difference}
-\insetting{oa:OA.4.11:e15}
+\insetting{oa:OA.4.11:e18}
 The one-particle statement behind \unitnumber{oa:lattice-shift-fermi-modular-locality}{Theorem}, that \(e^{h/2}e^{-h_{\widehat J}/2}-1\) restricted to
 \(\ell^2(J)\) is small in trace norm when \(J\) is far from the complement of \(\widehat J\), is the fermionic form of
 \unitnumber{oa:lattice-shift-edge-density}{Proposition}: the modular Hamiltonian of a block differs from that of the whole chain only near the edges of the
@@ -1803,6 +1969,7 @@ temperature. On the CAR algebra the local algebras of disjoint intervals anticom
 commuting, so Section 5 does not apply verbatim to the translation of \(\mathrm{CAR}(\ell^2(\mathbb Z))\); the
 entropy of quasi-free shifts has been computed by other means {[}Størmer--Voiculescu 1990{]}.
 \end{remark}
+\unitrefs{\cite[{Equations (6)–(12), pp. 1–2 of the preprint, one-body energies and Gaussian block density}]{OA.4.11:Pes03}; \cite[{§10, Theorem 43(6), (13), arXiv:math-ph/0511030 pp. 47–49, the modular operator and the CAR dynamics; γ=exp(−h), χ=(1+exp h)⁻¹}]{OA.4.11:Der06}}
 \begin{proof}
 \emph{Step 2: the one-particle estimate.} For \(f,g\in\ell^2(J)\),
 \(\langle Rf,Sg\rangle=\langle G(T)F(T)G(T_{\widehat J})f,F(T_{\widehat J})g\rangle=\langle f,g\rangle\). Since
@@ -1815,7 +1982,7 @@ entropy of quasi-free shifts has been computed by other means {[}Størmer--Voicu
 \end{proof}
 
 \begin{construction}[{Fermionic second quantization extends rank-one products contractively from trace class to the CAR algebra}\unittag{0BGH}]\label{oa:lattice-shift-trace-class-map}
-\insetting{oa:OA.4.11:e15}
+\insetting{oa:OA.4.11:e18}
 Let \(K\) be a Hilbert space and \(\mathrm{CAR}(K)\) as in (B9). For a trace-class operator \(X\) on \(K\) with
 Schmidt decomposition \(X=\sum_is_i\langle\,\cdot\,,v_i\rangle u_i\) (\(s_i\ge0\), \(\sum_is_i=\|X\|_1\),
 orthonormal families \((u_i),(v_i)\)) put
@@ -1823,6 +1990,7 @@ orthonormal families \((u_i),(v_i)\)) put
 d\Gamma(X)=\sum_is_i\,a^*(u_i)a(v_i)\in\mathrm{CAR}(K);
 \]
 \end{construction}
+\unitrefs{\cite[{§5.5, Theorem 15, preprint p. 21; second quantization on finite-particle vectors, specialized to the CAR}]{OA.4.11:Der06}}
 \begin{proof}
 the series converges in norm and \(\|d\Gamma(X)\|\le\|X\|_1\), since \(\|a^*(u)a(v)\|\le\|u\|\|v\|\). Since
 \((u,v)\mapsto a^*(u)a(v)\) is linear in \(u\), antilinear in \(v\) and bounded, \(d\Gamma\) is the continuous linear
@@ -1835,6 +2003,7 @@ Let \(D_1=D_2=M_2(\mathbb C)\), \(H=J_0\,\sigma^z\otimes\sigma^z\) with
 \(J_0\in\mathbb R\), and \(\omega\) the Gibbs state at inverse temperature \(\beta\). Compute
 \(\mathrm I_\omega(D_1:D_2)\) and verify the bound \(2\beta|J_0|\) of \unitnumber{oa:lattice-shift-gibbs-information}{Lemma} directly.
 \end{example}
+\unitrefs{\cite[{Equation (3) on p. 2 of the preprint, energy cost for the product of the marginals}]{OA.4.11:WVHC08}}
 \begin{proof}
 \emph{Solution.} \(\omega\) is diagonal in the product basis, with probability
 \(p=(1+e^{2\beta J_0})^{-1}\) split equally between the two aligned configurations and \(1-p\) between the two
@@ -1845,138 +2014,26 @@ and \(\|W\|=|J_0|\). For small \(\beta\) the mutual information is of order \((\
 bound.
 \end{proof}
 
-
-\section{KMS equilibrium, reversed modular time and physical calibration}\label{oa:OA.4.11:s6}
-\begin{setting}{oa:OA.4.11:e17}
-\item \(M\) is a von Neumann algebra and \(\varphi\) is faithful normal, or a faithful normal semifinite weight where indicated.
-\item The modular strip has height one and the physical orientation is \(\tau_{s}=\sigma_{-s}\).
-\item For Gibbs densities \(\beta>0\) and \(\operatorname{Tr}(\exp (-\beta H))\) is finite; physical time uses \(\exp(itH/\hbar)\).
-\item Static clock comparisons use positive lapse and the chosen normalization of Killing time.
-\end{setting}
-\begin{proposition}[{The exact Gibbs rescaling}\unittag{0BFG}]\label{oa:kms-states-and-thermal-time-the-exact-gibbs-rescaling}
-\insetting{oa:OA.4.11:e17}
-With physical evolution
-
-\[
-\alpha_t(x)=e^{itH/\hbar}xe^{-itH/\hbar},
-\]
-
-the reversed modular flow is
-
-\begin{equation*}
-\tau_s^{\varphi_h}(x)=h^{-is}xh^{is}
-=e^{i\beta sH}xe^{-i\beta sH}
-=\alpha_{\beta\hbar s}(x).
-\tag{2.1}
-\end{equation*}
-
-Thus physical time along this flow is \(t=\beta\hbar s\). In units \(\hbar=1\), it is \(t=\beta s\).
-\end{proposition}
-\begin{proof}
-Example 10.2 of Analytic elements and strip arguments proves the modular strip condition on \(B(\mathcal H)\) for \(\operatorname{Ad}h^{is}\). The faithful normal uniqueness theorem recalled in Section 1 therefore identifies it with \(\sigma_s^{\varphi_h}\). Reversing \(s\) gives the first equality in (2.1). Spectral calculus gives
-\(h^{-is}=Z(\beta)^{is}e^{i\beta sH}\); its scalar factor cancels in conjugation. Comparing exponents with \(\alpha_t\) proves the final equality. No commutator of unbounded operators is needed.
-\end{proof}
-
-\begin{setting}{oa:OA.4.11:e18}
-\item \(M\) is a von Neumann algebra and \(\varphi\) is faithful normal, or a faithful normal semifinite weight where indicated.
-\item The modular strip has height one and the physical orientation is \(\tau_{s}=\sigma_{-s}\).
-\end{setting}
-\begin{lemma}[{The time-reversed modular group obeys the physical KMS strip at inverse temperature one}\unittag{0BFH}]\label{oa:kms-states-and-thermal-time-the-time-reversed-modular-group-obeys-the-physical-kms-strip-at-inverse-temperatur}
-\insetting{oa:OA.4.11:e18}
-Let \(M\) be a von Neumann algebra and \(\varphi\) a faithful normal state. In its GNS representation, the state vector \(\Omega_\varphi\) is cyclic and separating. On the dense subspace \(M\Omega_\varphi\), set
-
-\[
-S_0(x\Omega_\varphi)=x^*\Omega_\varphi.
-\]
-
-The Tomita construction closes this antilinear operator and takes its polar decomposition
-\(S=J\Delta_\varphi^{1/2}\). The modular fundamental theorem in the linked prerequisite gives
-
-\begin{equation*}
-\sigma_s^\varphi(x)=\Delta_\varphi^{is}x\Delta_\varphi^{-is}.
-\tag{1.1}
-\end{equation*}
-
-This is a group of normal \(*\)-automorphisms, continuous in the pointwise sigma-strong\(^*\) topology, and it preserves \(\varphi\).
-
-The KMS characterization in the linked prerequisite supplies its exact uniqueness statement: it is the unique automorphism group preserving \(\varphi\) for which every \(x,y\in M\) has a bounded continuous function on \(0\le\operatorname{Im}z\le1\), holomorphic inside, with
-
-\begin{equation*}
-F_{x,y}(t)=\varphi(\sigma_t^\varphi(x)y),\qquad
-F_{x,y}(t+i)=\varphi(y\sigma_t^\varphi(x)).
-\tag{1.2}
-\end{equation*}
-
-For the physical orientation of time, define the reversed modular flow
-
-\begin{equation*}
-\tau_s^\varphi=\sigma_{-s}^\varphi.
-\tag{1.3}
-\end{equation*}
-\end{lemma}
-\unitrefs{\cite{OA.4.11:CR94}}
-
-\begin{proof}
-The proof there applies to faithful normal semifinite weights; a state is finite, so its finite left ideal and finite \(*\)-algebra are all of \(M\). This is the precise specialization needed here.
-
-It satisfies the physical KMS condition at dimensionless inverse temperature one. To verify the sign, use the function in (1.2) for the pair \(y,x\), and set \(G(z)=F_{y,x}(i-z)\). Its lower boundary is \(\varphi(x\tau_t^\varphi(y))\), and its upper boundary is \(\varphi(\tau_t^\varphi(y)x)\). This is the physical strip convention used in The Bost--Connes Hecke algebra.
-\end{proof}
-
-\begin{example}[{Two-level phase calibration of reversed modular time}\unittag{0BFI}]\label{oa:kms-states-and-thermal-time-two-level-phase-calibration-of-reversed-modular-time}
-\insetting{oa:OA.4.11:e17}
-For a two-level Hamiltonian \(H=\operatorname{diag}(0,\epsilon)\), \(\epsilon>0\),
-
-\[
-\tau_s^{\varphi_h}(E_{12})=e^{-i\beta\epsilon s}E_{12},
-\qquad
-\alpha_t(E_{12})=e^{-i\epsilon t/\hbar}E_{12}.
-\]
-
-The phase comparison measures the scale \(\beta\hbar\). Normalizing the density has no effect on the flow.
-\end{example}
-\unitrefs{\cite{OA.4.11:Hia21}}
-
-
-
-\section{The Bost–Connes Hecke algebra and its adelic realization}\label{oa:OA.4.11:s7}
-\begin{setting}{oa:OA.4.11:e19}
-\item For a discrete Hecke pair \(H\subset G\) use bi-invariant finite double-coset functions, the regular action on \(\ell^2(H\backslash G)\) and \(d=R/L\).
-\item Inner products are linear in the first variable.
-\item The physical KMS strip has upper boundary at \(+i\beta\).
-\end{setting}
-\begin{lemma}[{Entire-element test for the positive-height physical KMS strip}\unittag{0BFS}]\label{oa:the-bost-connes-hecke-algebra-entire-element-test-for-the-positive-height-physical-kms-strip}
-\insetting{oa:OA.4.11:e19}
-Our \textbf{physical KMS convention} at \(\beta>0\) is
-
-\begin{equation*}
-F_{a,b}(t)=\omega(a\alpha_t(b)),\qquad
-F_{a,b}(t+i\beta)=\omega(\alpha_t(b)a),
-\tag{2.3}
-\end{equation*}
-
-with \(F\) bounded and continuous on the closed strip and holomorphic inside. The analytic criterion we use is
-
-\begin{equation*}
-\omega(ab)=\omega(b\alpha_{i\beta}(a))
-\tag{2.4}
-\end{equation*}
-\end{lemma}
-\begin{proof}
-on a norm-dense invariant algebra of entire elements, with \(b\) arbitrary. It follows from Theorem 10.3 of \emph{Analytic elements and strip arguments}: apply that theorem to the group \(s\mapsto\alpha_{-\beta s}\). Its analytic identity becomes \(\omega(\alpha_{-i\beta}(x)y)=\omega(yx)\); substitute \(x=\alpha_{i\beta}(a)\). Rescaling and reversing the strip converts its boundary condition into (2.3). This convention makes a Hamiltonian flow \(\alpha_t=\operatorname{Ad}e^{itK}\) have density proportional to \(e^{-\beta K}\).
-\end{proof}
-
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Tak03a}
+\begin{thebibliography}{WVHC08}
 \bibitem[Ara69]{OA.4.11:Ara69} Huzihiro Araki, \emph{Gibbs states of a one dimensional quantum lattice}, Communications in Mathematical Physics 14, 1969.
+\bibitem[Bla17b]{OA.4.11:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
+\bibitem[BP12a]{OA.4.11:BP12a} Winton Brown and David Poulin, \emph{Quantum Markov Networks and Commuting Hamiltonians}, Author preprint, arXiv:1206.0755, 2012.
 \bibitem[CR94]{OA.4.11:CR94} Alain Connes and Carlo Rovelli, \emph{Von Neumann algebra automorphisms and time–thermodynamics relation in generally covariant quantum theories}, 1994.
 \bibitem[Der06]{OA.4.11:Der06} Jan Dereziński, \emph{Introduction to representations of the canonical commutation and anticommutation relations}, 2006.
 \bibitem[HHW67]{OA.4.11:HHW67} Rudolf Haag, Nicolaas M. Hugenholtz, Marinus Winnink, \emph{On the equilibrium states in quantum statistical mechanics}, 1967.
+\bibitem[Hia20a]{OA.4.11:Hia20a} Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras}, 2020.
 \bibitem[Hia21]{OA.4.11:Hia21} Fumio Hiai, \emph{Concise Lectures on Selected Topics of von Neumann Algebras}, 2021.
 \bibitem[LMU17]{OA.4.11:LMU17} LMU Mathematical Statistical Physics course, \emph{Equilibrium: KMS states}, 2017.
+\bibitem[MBP17]{OA.4.11:MBP17} LMU München, Mathematical Statistical Physics course (S. Bachmann and B. Paredes), \emph{Equilibrium: KMS states, Chapter 3}, Mathematical Statistical Physics, summer semester 2017, 2017.
 \bibitem[Naa17]{OA.4.11:Naa17} Pieter Naaijkens, \emph{Quantum Spin Systems on Infinite Lattices}, 2017.
+\bibitem[Pes03]{OA.4.11:Pes03} Ingo Peschel, \emph{Calculation of reduced density matrices from correlation functions}, Journal of Physics A 36, L205–L208, arXiv:cond-mat/0212631, 2003.
+\bibitem[PP23]{OA.4.11:PP23} David Pérez-García and Antonio Pérez-Hernández, \emph{Locality Estimates for Complex Time Evolution in 1D}, Communications in Mathematical Physics 399, 929–970, 2023.
 \bibitem[Tak03a]{OA.4.11:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
+\bibitem[Tak70a]{OA.4.11:Tak70a} Masamichi Takesaki, \emph{Disjointness of the KMS-states of different temperatures}, Communications in Mathematical Physics 17, 33–41, 1970.
 \bibitem[WVH+08]{OA.4.11:WVH+08} Michael M. Wolf, Frank Verstraete, Matthew B. Hastings and J. Ignacio Cirac, \emph{Area laws in quantum systems: mutual information and correlations}, Physical Review Letters 100, 2008.
+\bibitem[WVHC08]{OA.4.11:WVHC08} Michael M. Wolf, Frank Verstraete, Matthew B. Hastings and J. Ignacio Cirac, \emph{Area laws in quantum systems: mutual information and correlations}, Physical Review Letters 100, 070502, 2008.
 \end{thebibliography}
 \endgroup
