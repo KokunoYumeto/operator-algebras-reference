@@ -27,6 +27,9 @@ In its standard form a von Neumann algebra acts on a Hilbert space that carries 
 \item \unitlink{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}{The Hilbert–Schmidt standard form in finite dimensions} \mainref{oa:finite-hilbert-schmidt-model-verifies-the-standard-form-axioms}
 \item \unitlink{oa:fixed-centre-decomposition-integral-natural-cone}{The natural cone as a direct integral of fibre cones} \mainref{oa:fixed-centre-decomposition-integral-natural-cone}
 \item \unitlink{oa:a-varying-normal-isomorphism-has-borel-canonical-unitaries-exactly-when-its-images-of-dense-contraction}{Borel dependence of canonical implementing unitaries} \mainref{oa:a-varying-normal-isomorphism-has-borel-canonical-unitaries-exactly-when-its-images-of-dense-contraction}
+\item \unitlink{oa:alberti-theorem-on-the-transition-probability}{Alberti's theorem on the transition probability} \mainref{oa:alberti-theorem-on-the-transition-probability}
+\item \unitlink{oa:the-bures-distance-is-a-metric-for-the-norm-topology}{Bures metric on the normal positive functionals} \mainref{oa:the-bures-distance-is-a-metric-for-the-norm-topology}
+\item \unitlink{oa:fidelity-of-densities-with-respect-to-a-trace}{Uhlmann's formula for the transition probability} \mainref{oa:fidelity-of-densities-with-respect-to-a-trace}
 \end{mainresults}
 
 \section{Construction of the natural cone and its self-duality}\label{oa:OA.4.05:g1}
@@ -4160,6 +4163,134 @@ By Fact 2.6, \(\pi\) is \(\sigma\)-weakly continuous, so \(\psi=\omega_{\xi_2}\c
 
 Define \(U\) on \(M_2\xi_2=\pi(M_1)\xi_2\) by \(U\pi(x)\xi_2=x\zeta_0\). It is well defined and isometric, since \(\|x\zeta_0\|^2=\psi(x^*x)=\|\pi(x)\xi_2\|^2\). Its domain is dense in \(H_2\) and its range is dense in \(H_1\), so \(U\) extends to a unitary \(H_2\to H_1\). For \(x,y\in M_1\), \(U\pi(y)\pi(x)\xi_2=yx\zeta_0=yU\pi(x)\xi_2\). So \(U\pi(y)=yU\), that is, \(\pi(y)=U^*yU\).
 \end{proof}
+
+\section{Transition probability}\label{oa:OA.4.05:n-transition}
+
+If two states of \(B(H)\) are given by unit vectors \(\xi\) and \(\eta\), then \(|\langle\xi,\eta\rangle|^2\) is the probability to find the system in the second state when it has been prepared in the first. In this section we define such a number for any two normal positive functionals of a von Neumann algebra. It
+measures how far they can be distinguished, and it leads to a metric on the positive part of the predual.
+
+Let \(M\) be a von Neumann algebra, and let \(\varphi,\psi\in M_*^+\). All representations in this section map the unit of \(M\) to the unit. In a normal representation of \(M\) on a Hilbert space \(K\) we denote by \(S_K(\varphi)\) the set of all vectors \(\xi\in K\) with \(\varphi(x)=\langle x\xi,\xi\rangle\) for \(x\in M\). There are representations in which it is not empty, for instance the
+standard form (\unitnumber{oa:normal-positive-functionals-have-unique-axiomatic-cone-representatives}{Theorem}).
+
+\begin{definition}[{Fidelity, transition probability and Bures distance of normal functionals}\unittag{0JPV}]\label{oa:transition-probability-fidelity-and-bures-distance}
+The \emph{fidelity} of \(\varphi\) and \(\psi\) is the number
+\[
+F(\varphi,\psi)=\sup\{|\langle\xi,\eta\rangle|:\xi\in S_K(\varphi),\ \eta\in S_K(\psi)\},
+\]
+where the supremum is over all normal representations \(K\) of \(M\). The \emph{transition probability} is \(P(\varphi,\psi)=F(\varphi,\psi)^2\), and the \emph{Bures distance} is \(d(\varphi,\psi)=\inf\|\xi-\eta\|\), with the infimum over the same vectors.
+\end{definition}
+\unitrefs{\cite{OA.4.05:Bur69}; \cite{OA.4.05:Uhl76}}
+
+Multiplying \(\xi\) by a number of absolute value one we can make \(\langle\xi,\eta\rangle\ge0\). So
+\[
+d(\varphi,\psi)^2=\varphi(1)+\psi(1)-2F(\varphi,\psi).\tag{1}
+\]
+
+\begin{theorem}[{Fidelity as a norm on the commutant and as the infimum of \(\varphi(a)\psi(a^{-1})\) (Alberti)}\unittag{0JPW}]\label{oa:alberti-theorem-on-the-transition-probability}
+Let \(\varphi,\psi\in M_*^+\), and let \(\xi\in S_K(\varphi)\) and \(\eta\in S_K(\psi)\) be any representing vectors in the same representation \(K\).
+\begin{enumerate}
+\item[(a)] \(F(\varphi,\psi)\) is the norm of the functional \(x'\mapsto\langle x'\xi,\eta\rangle\) on the commutant \(M'\) of \(M\) in \(B(K)\).
+\item[(b)] There is a vector \(\xi_1\in S_{K\oplus K}(\varphi)\) with \(\langle\xi_1,\eta\oplus0\rangle=F(\varphi,\psi)\).
+\item[(c)] \(F(\varphi,\psi)^2=\inf\varphi(a)\psi(a^{-1})\), where \(a\) runs through the positive invertible elements of \(M\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.4.05:Alb83}}
+
+The proof uses a description by functionals on \(M\). Let \(C(\varphi,\psi)\) be the set of all bounded linear functionals \(f\) on \(M\) with
+\[
+|f(y^*x)|^2\le\varphi(x^*x)\,\psi(y^*y)\qquad(x,y\in M).\tag{2}
+\]
+
+\begin{lemma}[{Functionals dominated by \(\varphi\) and \(\psi\) come from contractions in the commutant}\unittag{0JPX}]\label{oa:functionals-dominated-by-two-normal-functionals}
+With \(\xi,\eta\) as in the theorem, \(C(\varphi,\psi)\) is the set of all functionals \(f(x)=\langle a'x\xi,\eta\rangle\) with \(a'\in M'\) and \(\|a'\|\le1\). For each of them there is a vector \(\xi_1\in S_{K\oplus K}(\varphi)\) with \(f(x)=\langle x\xi_1,\eta\oplus0\rangle\) for all \(x\in M\).
+\end{lemma}
+\begin{proof}
+Functionals of this form satisfy (2), since \(f(y^*x)=\langle a'x\xi,y\eta\rangle\). Conversely let \(f\in C(\varphi,\psi)\). By (2) there is a contraction \(a'\) from the closure of \(M\xi\) to the closure of \(M\eta\) with \(\langle a'x\xi,y\eta\rangle=f(y^*x)\). We extend it by zero to \(K\). For \(z\in M\) we have
+\(\langle a'zx\xi,y\eta\rangle=f(y^*zx)=\langle a'x\xi,z^*y\eta\rangle\), so \(a'\in M'\).
+
+The matrix with the columns \((a',(1-a'^*a')^{1/2})\) and \(((1-a'a'^*)^{1/2},-a'^*)\) is a unitary \(u'\) in \(M_2(M')\), which is the commutant of \(M\) on \(K\oplus K\). So \(\xi_1=u'(\xi\oplus0)=a'\xi\oplus(1-a'^*a')^{1/2}\xi\) represents \(\varphi\), and \(\langle x\xi_1,\eta\oplus0\rangle=\langle a'x\xi,\eta\rangle\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:alberti-theorem-on-the-transition-probability}{Theorem}]
+Let \(m\) be the maximum of \(|f(1)|\) for \(f\in C(\varphi,\psi)\). It exists because this set is \(\sigma(M^*,M)\)-compact. If \(\xi_0\) and \(\eta_0\) are representing vectors in any representation, then \(f(x)=\langle x\xi_0,\eta_0\rangle\) belongs to \(C(\varphi,\psi)\). So \(F(\varphi,\psi)\le m\). By the lemma \(m\) is the
+norm of the functional in (a), and for \(f\) with \(f(1)=m\) the vector \(\xi_1\) satisfies \(\langle\xi_1,\eta\oplus0\rangle=m\). This proves (a) and (b).
+
+(c) Let \(f\in C(\varphi,\psi)\). For \(x=a^{1/2}\) and \(y=a^{-1/2}\) (2) gives \(|f(1)|^2\le\varphi(a)\psi(a^{-1})\). Hence \(m^2\) is at most the infimum. For the other inequality let \(c\ge0\) be such that \(c^2\) is the infimum. For \(a\) positive and invertible
+\[
+\varphi(a)+\psi(a^{-1})\ge2\bigl(\varphi(a)\psi(a^{-1})\bigr)^{1/2}\ge2c .\tag{3}
+\]
+Consider in \(M_2(M)_{\mathrm{sa}}\) the real subspace \(L\) of all matrices \(\begin{pmatrix}a&t\\t&b\end{pmatrix}\) with \(a,b\in M_{\mathrm{sa}}\) and \(t\in\mathbb R\), and on it the linear functional
+\[
+\Phi\begin{pmatrix}a&t\\t&b\end{pmatrix}=\varphi(a)+\psi(b)+2ct .
+\]
+It is positive. Indeed, let the matrix be positive, \(t\ne0\) and \(a_\varepsilon=a+\varepsilon\) with \(\varepsilon>0\). Then \(b\ge t^2a_\varepsilon^{-1}\), and by (3) for \(|t|^{-1}a_\varepsilon\)
+\[
+\varphi(a_\varepsilon)+\psi(b)\ge\varphi(a_\varepsilon)+t^2\psi(a_\varepsilon^{-1})\ge2c|t| .
+\]
+With \(\varepsilon\to0\) this gives \(\Phi\ge0\). Since \(L\) contains the unit, \(\Phi\) extends to a positive linear functional on \(M_2(M)\) (\unitnumber{oa:scalar-gns-matrices-positive-subspace-extension}{Theorem}). For \(x\in M\) let \(f(x)\) be its value on the matrix with the entry \(x\) in the second row and first column and zeros elsewhere. The Cauchy--Schwarz inequality for \(\Phi\)
+gives (2), and \(2\operatorname{Re}f(1)=2c\). So \(m\ge c\).
+\end{proof}
+
+Part (c) contains no representation, and most properties of \(F\) can be read off from it.
+
+\begin{corollary}[{Fidelity is jointly concave and does not decrease under unital positive maps}\unittag{0JPY}]\label{oa:fidelity-is-concave-and-monotone}
+Let \(\varphi,\psi\in M_*^+\).
+\begin{enumerate}
+\item[(a)] \(F\) is jointly concave and homogeneous: \(F(\varphi_1+\varphi_2,\psi_1+\psi_2)\ge F(\varphi_1,\psi_1)+F(\varphi_2,\psi_2)\), and \(F(s\varphi,t\psi)=(st)^{1/2}F(\varphi,\psi)\) for \(s,t\ge0\).
+\item[(b)] Let \(N\) be a von Neumann algebra and \(\Phi\colon N\to M\) a normal positive linear map with \(\Phi(1)=1\). Then \(F(\varphi\circ\Phi,\psi\circ\Phi)\ge F(\varphi,\psi)\). In particular \(F\) does not decrease if the functionals are restricted to a von Neumann subalgebra that contains the unit of \(M\).
+\item[(c)] \(F(\varphi,\psi)=0\) if and only if the supports of \(\varphi\) and \(\psi\) are orthogonal.
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{OA.4.05:Alb83}}
+\begin{proof}
+(a) For fixed \(a\) the smallest of the numbers \(\frac12(\varphi(sa)+\psi((sa)^{-1}))\) with \(s>0\), or their infimum, is \((\varphi(a)\psi(a^{-1}))^{1/2}\). So by \unitnumber{oa:alberti-theorem-on-the-transition-probability}{Theorem}(c) \(F(\varphi,\psi)\) is the infimum of \(\frac12(\varphi(a)+\psi(a^{-1}))\) over all positive invertible \(a\in M\). These expressions are additive in the pair \((\varphi,\psi)\), and therefore the infimum is superadditive. The second statement is clear.
+
+(b) Let \(a\in N\) be positive and invertible. The matrix \(\begin{pmatrix}a&1\\1&a^{-1}\end{pmatrix}\) is positive, and the restriction of \(\Phi\) to the abelian algebra generated by \(a\) is completely positive (\unitnumber{oa:positive-maps-with-abelian-domain-are-completely-positive}{Theorem}). So the matrix with the entries \(\Phi(a),1,1,\Phi(a^{-1})\) is positive too, which means that \(\Phi(a^{-1})\ge\Phi(a)^{-1}\). Hence \(\varphi(\Phi(a))\psi(\Phi(a^{-1}))\ge\varphi(\Phi(a))\psi(\Phi(a)^{-1})\ge F(\varphi,\psi)^2\).
+
+(c) Let \(\xi,\eta\) be representing vectors in the same representation. By part (a) of the theorem \(F(\varphi,\psi)=0\) means that \(M'\xi\) is orthogonal to \(\eta\), and then to \(M'\eta\). The projections onto the closures of \(M'\xi\) and \(M'\eta\) are the supports of \(\varphi\) and \(\psi\).
+\end{proof}
+
+\begin{corollary}[{The Bures distance is a metric that defines the norm topology}\unittag{0JPZ}]\label{oa:the-bures-distance-is-a-metric-for-the-norm-topology}
+The Bures distance is a metric on \(M_*^+\). It defines the norm topology:
+\[
+d(\varphi,\psi)^2\le\|\varphi-\psi\|\le d(\varphi,\psi)\,\bigl(\varphi(1)^{1/2}+\psi(1)^{1/2}\bigr).
+\]
+For states \(1-F(\varphi,\psi)\le\frac12\|\varphi-\psi\|\le(1-P(\varphi,\psi))^{1/2}\).
+\end{corollary}
+\unitrefs{\cite{OA.4.05:Bur69}; \cite{OA.4.05:Ara72}; \cite{OA.4.05:FG99}}
+\begin{proof}
+Let \(\varphi,\psi,\omega\in M_*^+\), and let \(\eta\in S_K(\psi)\) in a representation in which the three functionals are given by vectors. By part (b) of the theorem there are \(\xi_1\in S_{K\oplus K}(\varphi)\) and \(\zeta_1\in S_{K\oplus K}(\omega)\) with \(\|\xi_1-\eta\oplus0\|=d(\varphi,\psi)\) and
+\(\|\zeta_1-\eta\oplus0\|=d(\omega,\psi)\). So \(d(\varphi,\omega)\le\|\xi_1-\zeta_1\|\le d(\varphi,\psi)+d(\psi,\omega)\).
+
+If \(\xi\) and \(\eta\) represent \(\varphi\) and \(\psi\), then
+\[
+\varphi(x)-\psi(x)=\tfrac12\langle x(\xi-\eta),\xi+\eta\rangle+\tfrac12\langle x(\xi+\eta),\xi-\eta\rangle ,\tag{4}
+\]
+so \(\|\varphi-\psi\|\le\|\xi-\eta\|\,\|\xi+\eta\|\). We take \(\xi,\eta\) with \(\langle\xi,\eta\rangle=F(\varphi,\psi)\). This gives the second inequality, and for states \(\|\xi-\eta\|^2\|\xi+\eta\|^2=4-4F(\varphi,\psi)^2\). For the first inequality let \(\xi\) and \(\eta\) be the representing vectors in the natural cone of
+the standard form. By the inequality of Powers, St\o rmer and Araki \(d(\varphi,\psi)^2\le\|\xi-\eta\|^2\le\|\varphi-\psi\|\) (\unitnumber{oa:natural-cone-vector-functionals-obey-the-two-exact-norm-bounds}{Lemma}). In particular \(d(\varphi,\psi)=0\) implies \(\varphi=\psi\).
+\end{proof}
+
+\begin{example}[{Fidelity of two densities with respect to a trace}\unittag{0JQ0}]\label{oa:fidelity-of-densities-with-respect-to-a-trace}
+Let \(\tau\) be a faithful normal semifinite trace on \(M\), and let \(\varphi=\tau(h\,\cdot)\) and \(\psi=\tau(k\,\cdot)\) with positive \(h,k\in L^1(M,\tau)\). In the representation on \(L^2(M,\tau)\) by left multiplication we can take \(\xi=h^{1/2}\) and \(\eta=k^{1/2}\). The commutant consists of the right multiplications,
+and \(\langle h^{1/2}y,k^{1/2}\rangle=\tau(k^{1/2}h^{1/2}y)\). So
+\[
+F(\varphi,\psi)=\tau\bigl(|k^{1/2}h^{1/2}|\bigr)=\tau\bigl((h^{1/2}kh^{1/2})^{1/2}\bigr).
+\]
+For \(M=B(H)\) this is Uhlmann's formula \(\operatorname{Tr}(h^{1/2}kh^{1/2})^{1/2}\). If \(\psi\) is given by a unit vector \(\eta\), it becomes \(\langle h\eta,\eta\rangle^{1/2}\). If \(h\) and \(k\) commute, then \(F(\varphi,\psi)=\tau(h^{1/2}k^{1/2})\). For \(M=L^\infty(X,\mu)\) this is the integral
+\(\int(hk)^{1/2}\,d\mu\), which Kakutani used to compare infinite product measures.
+\end{example}
+\unitrefs{\cite{OA.4.05:Uhl76}}
+
+\begin{example}[{The inner product of the vectors in the natural cone is at most the fidelity}\unittag{0JQ1}]\label{oa:vectors-in-the-natural-cone-and-fidelity}
+Let \(\xi_\varphi\) and \(\xi_\psi\) be the representing vectors in the natural cone. Then \(\langle\xi_\varphi,\xi_\psi\rangle\le F(\varphi,\psi)\). In general this is not an equality. For matrices the left-hand side is \(\operatorname{Tr}(h^{1/2}k^{1/2})\) and the right-hand side is \(\operatorname{Tr}|h^{1/2}k^{1/2}|\). They are
+equal only if \(h^{1/2}k^{1/2}\) is positive, that is, if \(h\) and \(k\) commute.
+\end{example}
+
+\subsection*{Notes}
+
+The integral \(\int(hk)^{1/2}d\mu\) goes back to Hellinger \cite{OA.4.05:Hel09b}, and Kakutani \cite{OA.4.05:Kak48} used it to compare infinite product measures. Bures \cite{OA.4.05:Bur69} extended it to normal states of von Neumann algebras, in order to study infinite tensor products, and proved that \(d\) is a metric. Araki \cite{OA.4.05:Ara72} showed that the infimum in the definition of \(d\) is attained. Uhlmann
+\cite{OA.4.05:Uhl76} introduced the name transition probability and the inequality \(P(\varphi,\psi)\le\varphi(a)\psi(a^{-1})\), and found the formula of \unitnumber{oa:fidelity-of-densities-with-respect-to-a-trace}{Example}. \unitnumber{oa:alberti-theorem-on-the-transition-probability}{Theorem} is due to Alberti \cite{OA.4.05:Alb83}. The second line of inequalities in \unitnumber{oa:the-bures-distance-is-a-metric-for-the-norm-topology}{Corollary} is named after Fuchs and van de Graaf
+\cite{OA.4.05:FG99}, who proved it for matrices.
 
 \section{Unitary implementation of isomorphisms and automorphisms}\label{oa:OA.4.05:g4}
 
@@ -12556,19 +12687,25 @@ it is the vector state of \(\xi\) transported from \(C^*(M,M')\).
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak03b}
+\bibitem[Alb83]{OA.4.05:Alb83} P. M. Alberti, \emph{A note on the transition probability over \(C^*\)-algebras}, Lett. Math. Phys. \textbf{7} (1983), 25--32.
+\bibitem[Ara72]{OA.4.05:Ara72} H. Araki, \emph{Bures distance function and a generalization of Sakai's non-commutative Radon--Nikodym theorem}, Publ. Res. Inst. Math. Sci. \textbf{8} (1972), 335--362.
 \bibitem[Ara74]{OA.4.05:Ara74} Huzihiro Araki, \emph{Some properties of modular conjugation operator of von Neumann algebras and a non-commutative Radon–Nikodym theorem with a chain rule}, Pacific Journal of Mathematics 50, 1974.
 \bibitem[Arv69]{OA.4.05:Arv69} W. Arveson, \emph{Subalgebras of C*-algebras}, 1969.
 \bibitem[Bla06a]{OA.4.05:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla17b]{OA.4.05:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
-\bibitem[Con74a]{OA.4.05:Con74a} Alain Connes, \emph{Caractérisation des espaces vectoriels ordonnés sous-jacents aux algèbres de von Neumann}, Annales de l’Institut Fourier 24 (4), 121–155, 1974.
-\bibitem[CS78b]{OA.4.05:CS78b} Alain Connes and Erling Størmer, \emph{Homogeneity of the state space of factors of type III₁}, Journal of Functional Analysis 28, 1978.
+\bibitem[Bur69]{OA.4.05:Bur69} D. Bures, \emph{An extension of Kakutani's theorem on infinite product measures to the tensor product of semifinite \(w^*\)-algebras}, Trans. Amer. Math. Soc. \textbf{135} (1969), 199--212.
 \bibitem[CZ76]{OA.4.05:CZ76} Ioana Ciorănescu and László Zsidó, \emph{Analytic generators for one-parameter groups}, 1976.
-\bibitem[Eff65a]{OA.4.05:Eff65a} Edward G. Effros, \emph{The Borel space of von Neumann algebras on a separable Hilbert space}, 1965.
+\bibitem[CS78b]{OA.4.05:CS78b} Alain Connes and Erling Størmer, \emph{Homogeneity of the state space of factors of type III₁}, Journal of Functional Analysis 28, 1978.
+\bibitem[Con74a]{OA.4.05:Con74a} Alain Connes, \emph{Caractérisation des espaces vectoriels ordonnés sous-jacents aux algèbres de von Neumann}, Annales de l’Institut Fourier 24 (4), 121–155, 1974.
 \bibitem[EL77]{OA.4.05:EL77} Edward G. Effros and E. Christopher Lance, \emph{Tensor products of operator algebras}, Advances in Mathematics 25, 1977.
+\bibitem[Eff65a]{OA.4.05:Eff65a} Edward G. Effros, \emph{The Borel space of von Neumann algebras on a separable Hilbert space}, 1965.
+\bibitem[FG99]{OA.4.05:FG99} C. A. Fuchs and J. van de Graaf, \emph{Cryptographic distinguishability measures for quantum-mechanical states}, IEEE Trans. Inform. Theory \textbf{45} (1999), 1216--1227.
 \bibitem[Haa75a]{OA.4.05:Haa75a} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
 \bibitem[Haa75b]{OA.4.05:Haa75b} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
+\bibitem[Hel09b]{OA.4.05:Hel09b} E. Hellinger, \emph{Neue Begr\"undung der Theorie quadratischer Formen von unendlichvielen Ver\"anderlichen}, J. Reine Angew. Math. \textbf{136} (1909), 210--271.
 \bibitem[Hia20a]{OA.4.05:Hia20a} Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras}, 2020.
 \bibitem[Hia20b]{OA.4.05:Hia20b} Fumio Hiai, \emph{Lectures on Selected Topics in von Neumann Algebras}, arXiv:2004.02383v1, 2020.
+\bibitem[Kak48]{OA.4.05:Kak48} S. Kakutani, \emph{On equivalence of infinite product measures}, Ann. of Math. (2) \textbf{49} (1948), 214--224.
 \bibitem[Kec95]{OA.4.05:Kec95} Alexander S. Kechris, \emph{Classical Descriptive Set Theory}, 1995.
 \bibitem[Kos82]{OA.4.05:Kos82} Hideki Kosaki, \emph{Proceedings of the American Mathematical Society 84}, DOI 10.1090/S0002-9939-1982-0637170-5, 1982.
 \bibitem[Kos83]{OA.4.05:Kos83} Hideki Kosaki, \emph{Proceedings of the American Mathematical Society 87}, DOI 10.1090/S0002-9939-1983-0681835-7, 1983.
@@ -12578,5 +12715,6 @@ it is the vector state of \(\xi\) transported from \(C^*(M,M')\).
 \bibitem[Tak03a]{OA.4.05:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.4.05:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak79]{OA.4.05:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
+\bibitem[Uhl76]{OA.4.05:Uhl76} A. Uhlmann, \emph{The ``transition probability'' in the state space of a \(*\)-algebra}, Rep. Math. Phys. \textbf{9} (1976), 273--279.
 \end{thebibliography}
 \endgroup

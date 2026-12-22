@@ -37,6 +37,10 @@ The operator topologies on \(B(H)\) are compared by their continuous functionals
 \item \unitlink{oa:kd-positive-contraction-defect-support}{Decomposition of the space for two projections} \mainref{oa:kd-positive-contraction-defect-support}
 \item \unitlink{oa:finiteness-of-a-projection-characterizes-bounded-strong-continuity-of-the-compressed-adjoint}{Finiteness and strong continuity of the adjoint} \mainref{oa:finiteness-of-a-projection-characterizes-bounded-strong-continuity-of-the-compressed-adjoint}
 \item \unitlink{oa:the-commutant-of-a-weyl-lattice-is-the-reciprocal-lattice-for-all-nonzero-parameters}{Commutant of a Weyl lattice} \mainref{oa:the-commutant-of-a-weyl-lattice-is-the-reciprocal-lattice-for-all-nonzero-parameters}
+\item \unitlink{oa:transitive-algebras-containing-a-maximal-abelian-algebra}{Arveson's density theorem} \mainref{oa:transitive-algebras-containing-a-maximal-abelian-algebra}
+\item \unitlink{oa:lomonosov-theorem-on-invariant-subspaces}{Lomonosov's theorem on invariant subspaces} \mainref{oa:lomonosov-theorem-on-invariant-subspaces}
+\item \unitlink{oa:operator-on-hilbert-space-without-invariant-subspaces}{Negative solution of the invariant subspace problem on Hilbert space} \mainref{oa:operator-on-hilbert-space-without-invariant-subspaces}
+\item \unitlink{oa:commutative-transitive-algebra-on-hilbert-space}{Negative solution of the transitive algebra problem} \mainref{oa:commutative-transitive-algebra-on-hilbert-space}
 \end{mainresults}
 
 \section{The operator topologies on \(B(H)\)}\label{oa:OA.3.01:g1}
@@ -10955,6 +10959,206 @@ Let \(s\) be the unilateral shift on \(\ell^2(\{0,1,2,\dots\})\), \(s\delta_m=\d
 \end{example}
 \unitrefs{\cite[{II.8.3.2(v) p. 170, the unilateral shift and matrix units vⁱ(I−vv*)v*ʲ; I.2.4.3(ii) p. 9, action on the basis}]{OA.3.01:Bla17b}; \cite[{Theorem 1 pp. 274–275, independent input vectors; arbitrary or self-adjoint interpolation; proof by Kaplansky and summable finite-column corrections}]{OA.3.01:Kad57}}
 
+\section{Algebras without invariant subspaces}\label{oa:OA.3.01:n-transitive}
+
+An algebra \(\mathcal A\subseteq B(H)\) that contains \(1\) is called \emph{transitive} if \(\{0\}\) and \(H\) are the only closed subspaces of \(H\) that are invariant under \(\mathcal A\). In other words, \(\mathcal Ax\) is dense in \(H\) for every \(x\ne0\). If \(H\) is finite-dimensional, then \(\mathcal A=B(H)\) by a theorem of Burnside. If \(\mathcal A\) is self-adjoint, then the invariant subspaces belong to the projections in \(\mathcal A'\), so
+\(\mathcal A'=\mathbb C1\), and \(\mathcal A\) is strongly dense in \(B(H)\) by the double commutant theorem. For algebras that are not self-adjoint this conclusion holds under additional conditions, but not in general: there are operators on \(\ell^2\) without any nontrivial closed invariant subspace.
+
+All Hilbert spaces in this section are complex. For \(n\ge1\) an algebra \(\mathcal A\subseteq B(H)\) also acts on \(H^n\), in every component.
+
+\begin{lemma}[{A transitive algebra that is not dense commutes with an unbounded operator (Arveson)}\unittag{0JRD}]\label{oa:graph-transformations-of-a-transitive-algebra}
+Let \(\mathcal A\) be a transitive algebra that is not strongly dense in \(B(H)\). Then there are \(n\ge2\), a dense linear subspace \(D\subseteq H\) with \(\mathcal AD\subseteq D\), and linear maps \(T_1,\dots,T_{n-1}\colon D\to H\) with \(T_iAx=AT_ix\) for \(A\in\mathcal A\), \(x\in D\), such that \(T_1\) is not a multiple of the identity and
+\[
+\{(x,T_1x,\dots,T_{n-1}x):x\in D\}
+\]
+is closed in \(H^n\).
+\end{lemma}
+\unitrefs{\cite{OA.3.01:Arv67}}
+\begin{proof}
+If for every \(n\) and all linearly independent \(x_1,\dots,x_n\) the vector \((x_1,\dots,x_n)\) is cyclic for \(\mathcal A\) in \(H^n\), then \(\mathcal A\) is strongly dense. So let \(n\) be the smallest number for which this fails, let \(x=(x_1,\dots,x_n)\) be a vector with linearly independent components that is not cyclic, and let \(L\) be the closure of \(\mathcal Ax\). Since \(\mathcal A\) is transitive, \(n\ge2\).
+
+Suppose that \(L\) contains a vector \(y\ne0\) with \(y_1=0\). By the choice of \(n\) the closure of \(\mathcal Ay\) contains, for some \(j\) and some numbers \(c_i\) with \(c_j=1\), all vectors \((c_1z,\dots,c_nz)\) with \(z\in H\); here \(c_1=0\). To see this choose a basis \(u_1,\dots,u_m\) of the span of the components of \(y\), where \(m\le n-1\). The vector \((u_1,\dots,u_m)\) is cyclic in \(H^m\). So the closure of \(\mathcal Ay\) contains all
+vectors that are obtained if in the components of \(y\) the vector \(u_1\) is replaced by \(z\) and the other \(u_i\) by \(0\). We multiply with a scalar and get what we claimed. Then \(x'=x-(c_1x_j,\dots,c_nx_j)\) belongs to \(L\). Its component with the index \(j\) is \(0\), and the other ones are linearly independent. By the choice of \(n\) the closure of \(\mathcal Ax'\) consists of all vectors with component \(0\) at the place \(j\). Together with
+the vectors \((c_1z,\dots,c_nz)\) they span \(H^n\). So \(L=H^n\), a contradiction.
+
+Hence \(L\) is the graph of a linear map: \(L=\{(z,T_1z,\dots,T_{n-1}z):z\in D\}\), where \(D\) is the projection of \(L\) to the first component. \(D\) contains \(\mathcal Ax_1\) and is dense. As \(L\) is invariant under \(\mathcal A\), the maps \(T_i\) commute with \(\mathcal A\). Finally \(T_1x_1=x_2\) is not a multiple of \(x_1\).
+\end{proof}
+
+\begin{theorem}[{A transitive algebra that contains a maximal abelian von Neumann algebra is strongly dense (Arveson)}\unittag{0JRE}]\label{oa:transitive-algebras-containing-a-maximal-abelian-algebra}
+A transitive algebra \(\mathcal A\subseteq B(H)\) on a separable Hilbert space that contains a maximal abelian von Neumann algebra is strongly dense in \(B(H)\).
+\end{theorem}
+\unitrefs{\cite{OA.3.01:Arv67}}
+\begin{proof}
+We may assume that the maximal abelian algebra is \(L^\infty(X,m)\) on \(H=L^2(X,m)\) for a probability space \((X,m)\). Suppose that \(\mathcal A\) is not strongly dense, and let \(L\) be the closed subspace of the lemma. The projection onto \(L\) commutes with \(L^\infty(X,m)\) acting on \(H^n=L^2(X,m)\otimes\mathbb C^n\). So it is given by a measurable function \(s\mapsto P(s)\) whose values are projections in \(M_n(\mathbb C)\), and
+\(L=\{f:f(s)\in P(s)\mathbb C^n\text{ almost everywhere}\}\). The projection onto \(\{f\in L:f_1=0\}\) is given by the projections onto the spaces \(\{v\in P(s)\mathbb C^n:v_1=0\}\). Since \(L\) is a graph over the first component, it is \(0\). So for almost all \(s\) the space \(P(s)\mathbb C^n\) does not contain a vector \(v\ne0\) with \(v_1=0\). So \(P(s)\) has rank at most \(1\). Since \(D\) is dense, the rank is \(1\) almost everywhere, and \(P(s)\mathbb C^n\) is spanned by a vector \((1,g_1(s),\dots,g_{n-1}(s))\) with measurable functions \(g_i\). Therefore \(T_i\) is the multiplication by \(g_i\), and \(g=g_1\) is not constant.
+
+Let \(c\in\mathbb C\) and \(r>0\), and let \(H_r\) be the subspace of all functions in \(H\) that vanish outside of the set \(\{|g-c|\le r\}\). Let \(f\in D\cap H_r\). The functions \((g-c)^kf\), \(k\ge1\), also belong to \(D\), because the \(g_i(g-c)^kf\) are square integrable. For \(A\in\mathcal A\) we get
+\[
+\|(g-c)^kAf\|=\|A(g-c)^kf\|\le\|A\|\,r^k\|f\|\qquad(k\ge1).
+\]
+So \(Af\) vanishes almost everywhere on \(\{|g-c|>r\}\), that is, \(Af\in H_r\). As \(D\cap H_r\) is dense in \(H_r\), the space \(H_r\) is invariant under \(\mathcal A\). Hence for every disc the function \(g\) has its values almost everywhere in the disc or almost everywhere outside. Then \(g\) is constant almost everywhere, a contradiction.
+\end{proof}
+
+\subsection*{Compact operators}
+
+\begin{lemma}[{Lomonosov's lemma (Lomonosov)}\unittag{0JRF}]\label{oa:lomonosov-lemma-on-compact-operators-and-transitive-algebras}
+Let \(\mathcal A\subseteq B(H)\) be a transitive algebra and \(K\ne0\) a compact operator on \(H\). Then there are \(A\in\mathcal A\) and \(x\ne0\) with \(AKx=x\).
+\end{lemma}
+\unitrefs{\cite{OA.3.01:Lom73}}
+\begin{proof}
+We may assume \(\|K\|=1\). Choose \(x_0\) with \(\|Kx_0\|>1\), and let \(B\) be the closed ball with centre \(x_0\) and radius \(1\). Then \(\|x_0\|>1\), and neither \(B\) nor the closure \(C\) of \(K(B)\) contains \(0\). For every \(y\in C\) there is an \(A\in\mathcal A\) with \(\|Ay-x_0\|<1\). Since \(C\) is compact, there are \(A_1,\dots,A_m\in\mathcal A\) such that for every \(y\in C\) one of the numbers \(\varphi_i(y)=\max(0,1-\|A_iy-x_0\|)\) is positive. The map
+\[
+x\mapsto\frac{\sum_i\varphi_i(Kx)\,A_iKx}{\sum_i\varphi_i(Kx)}
+\]
+is continuous on \(B\), its values belong to \(B\), because they are convex combinations of vectors in \(B\), and its range is relatively compact. By Schauder's fixed point theorem it has a fixed point \(x\in B\). With the coefficients \(t_i=\varphi_i(Kx)/\sum_j\varphi_j(Kx)\) we have \(AKx=x\) for \(A=\sum_it_iA_i\in\mathcal A\).
+\end{proof}
+
+\begin{theorem}[{Compact operators, transitive algebras and hyperinvariant subspaces (Lomonosov)}\unittag{0JRG}]\label{oa:lomonosov-theorem-on-invariant-subspaces}
+Let \(H\) be an infinite-dimensional Hilbert space.
+\begin{enumerate}
+\item[(a)] A transitive algebra that contains a compact operator different from \(0\) is strongly dense in \(B(H)\).
+\item[(b)] If an operator \(T\in B(H)\) is not a multiple of the identity and commutes with a compact operator \(K\ne0\), then there is a closed subspace different from \(\{0\}\) and \(H\) that is invariant under all operators commuting with \(T\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.3.01:Lom73}}
+\begin{proof}
+(b) Otherwise the algebra \(\{T\}'\) is transitive. By the lemma there is an \(A\in\{T\}'\) such that \(AK\) has the eigenvalue \(1\). The eigenspace is finite-dimensional and invariant under \(T\), since \(T\) commutes with \(AK\). So \(T\) has an eigenvalue \(\lambda\). The kernel of \(T-\lambda\) is invariant under \(\{T\}'\), so it is \(H\), and \(T=\lambda1\).
+
+(a) Let \(\mathcal A\) be transitive and \(K\in\mathcal A\) compact, \(K\ne0\). By the lemma there is an \(A\in\mathcal A\) such that the compact operator \(AK\) has the eigenvalue \(1\). Let \(\overline{\mathcal A}\) be the norm closure of \(\mathcal A\). The spectral projection \(E\) of \(AK\) for the eigenvalue \(1\) (the Riesz projection, not necessarily self-adjoint) has finite rank and is a norm limit of polynomials in \(AK\), since the spectrum of \(AK\) does not separate the plane. So
+\(E\in\overline{\mathcal A}\). For \(0\ne x\in EH\) the space \(E\overline{\mathcal A}x\) is dense in \(EH\), so it is \(EH\). By Burnside's theorem \(E\overline{\mathcal A}E\) contains all operators of the finite-dimensional space \(EH\). In particular \(\overline{\mathcal A}\) contains an operator \(F\) of rank one, \(Fz=\langle z,\eta\rangle\xi\). For \(A,B\in\overline{\mathcal A}\) the operator \(AFB\) maps \(z\) to \(\langle z,B^*\eta\rangle A\xi\). The vectors \(A\xi\) are dense in \(H\), and so are the vectors
+\(B^*\eta\), since the algebra of all adjoints is transitive too. Hence \(\overline{\mathcal A}\) contains all operators of rank one, and it is strongly dense.
+\end{proof}
+
+\subsection*{An operator without invariant subspaces}
+
+\begin{theorem}[{An operator on \(\ell^2\) without nontrivial closed invariant subspaces (Claude)}\unittag{0JRH}]\label{oa:operator-on-hilbert-space-without-invariant-subspaces}
+There is an operator \(T\) on \(\ell^2\) with \(\|T\|\le1\) whose only closed invariant subspaces are \(\{0\}\) and \(\ell^2\).
+\end{theorem}
+\unitrefs{\cite{OA.3.01:Cla26}}
+
+\begin{corollary}[{There is a commutative transitive algebra on \(\ell^2\)}\unittag{0JRI}]\label{oa:commutative-transitive-algebra-on-hilbert-space}
+There is a transitive algebra on \(\ell^2\) that is commutative. In particular it is not strongly dense in \(B(\ell^2)\).
+\end{corollary}
+\unitrefs{\cite{OA.3.01:Cla26}}
+\begin{proof}
+We take the algebra of all polynomials in \(T\). The strong closure of a commutative algebra is commutative.
+\end{proof}
+
+The operator is a limit of operators that act on finite-dimensional spaces as nilpotent operators with a cyclic vector. For such an operator the invariant subspaces form a chain, so there are few of them. In each step one takes many copies of the operator already constructed and links them by a small perturbation. This is done in such a way that the polynomials in the new operator act almost independently on the first and on the last copy.
+
+\emph{Blocks.} A \emph{block} \((K,t)\) is a Hilbert space \(K\) of finite dimension \(d\ge1\) with an operator \(t\) with \(t^d=0\) and \(\|t\|\le1\) that has a cyclic vector \(e\). Then \(e,te,\dots,t^{d-1}e\) is a basis of \(K\), and \(t^kK=\ker t^{d-k}\), because \(t^kK\) is contained in the kernel and both have dimension \(d-k\). A vector \(v\ne0\) has the form \(v=t^kp(t)e\) with a polynomial \(p\), \(p(0)\ne0\). The operator \(p(t)\) is invertible and its inverse is a
+polynomial in \(t\). Therefore
+\[
+\{q(t)v:q\in\mathbb C[z]\}=t^kK,\qquad\text{where }k\text{ is the largest number with }v\in t^kK .\tag{1}
+\]
+Let \(\mathcal Q(t)\) be the set of all operators \(A=t^2p(t)\) with a polynomial \(p\) and \(\|A\|\le1\). We can choose \(p=\sum_{i<d-2}c_iz^i\), and then \(p\) is determined by \(A\). Since \(\mathcal Q(t)\) is compact, there is a number \(\ell(t)\ge1\) with \(\sum_i(i+1)|c_i|\le\ell(t)\) for all \(A\in\mathcal Q(t)\). For contractions \(X,Y\) of a Hilbert space we have \(\|X^k-Y^k\|\le k\|X-Y\|\). Hence for these polynomials and \(\ell=\ell(t)\)
+\[
+\begin{aligned}
+\|p(X)\|&\le\ell,\qquad\|p(X)-p(Y)\|\le\ell\,\|X-Y\|,\\
+\|X^2p(X)-Y^2p(Y)\|&\le2\ell\,\|X-Y\|.
+\end{aligned}\tag{2}
+\]
+
+On the sum \(K^D\) of \(D\) copies of \(K\), numbered from \(0\) to \(D-1\), we write \(v=(v_0,\dots,v_{D-1})\), and \([b]_j\) for the vector with \(b\in K\) in the copy \(j\) and \(0\) elsewhere. For \(A_-,A_+\in B(K)\) let \(A_-\oplus0\oplus A_+\) be the operator \(v\mapsto[A_-v_0]_0+[A_+v_{D-1}]_{D-1}\).
+
+\begin{lemma}[{Numbers for which a product of linear factors is one up to high order}\unittag{0JRJ}]\label{oa:numbers-whose-linear-factors-multiply-to-one-up-to-high-order}
+For \(d\ge1\) and \(0<\tau\le1\) there are \(D\ge2d+1\) and complex numbers \(u_0=-1\), \(u_{D-1}=1\) and \(u_1,\dots,u_{D-2}\) with \(|u_j|\le\tau\) such that \(\prod_{j}(1-u_jz)=1+O(z^d)\).
+\end{lemma}
+\unitrefs{\cite{OA.3.01:Cla26}}
+\begin{proof}
+Let \(\nu\ge d\tau^{-d}\) be an integer and \((1-w)^{-1/\nu}=\sum_kh_kw^k\). Then \(h_0=1\) and \(h_k=\frac1{\nu\,k!}\prod_{j=1}^{k-1}(j+\frac1\nu)\le\frac1\nu\) for \(k\ge1\). Let \(g=\sum_{m<d}c_mz^m\) be the sum of the terms of \(\sum_kh_kz^{2k}\) of degree less than \(d\). So \(c_0=1\), \(0\le c_m\le\frac1\nu\) for \(m\ge1\), and \((1-z^2)g(z)^\nu=1+O(z^d)\). We write \(g=\prod_{i=1}^{d-1}(1-\lambda_iz)\), where some \(\lambda_i\) may be \(0\). If
+\(|\lambda_i|>\tau\), then \(g(1/\lambda_i)=0\) would give \(1\le\sum_{1\le m<d}c_m|\lambda_i|^{-m}<\frac d\nu\tau^{-d}\le1\). So \(|\lambda_i|\le\tau\). We take \(-1\), then \(\nu\) copies of each \(\lambda_i\), then \(2d-1\) zeros, and \(1\). The product is \((1-z^2)g(z)^\nu\).
+\end{proof}
+
+\begin{lemma}[{Linking copies of a nilpotent operator by a small perturbation}\unittag{0JRK}]\label{oa:linking-copies-of-a-nilpotent-operator-by-a-small-perturbation}
+Let \((K,t)\) be a block, \(\tau>0\) and \(\|t\|+\tau\le1\). There are \(D\ge3\), an operator \(S\) on \(K^D\) for which \((K^D,S)\) is a block, and \(\mu>0\) with the following properties.
+\begin{enumerate}
+\item[(a)] \(\|S-t\otimes1\|\le\tau\), where \(t\otimes1\) acts as \(t\) in every copy.
+\item[(b)] If \(v,w\in K^D\) satisfy \(\|v\|,\|w\|\le2\) and \(\sqrt2\|v_0\|\ge\frac12\), \(\sqrt2\|w_{D-1}\|\ge\frac12\), then there is an \(A\in\mathcal Q(S)\) with \(\operatorname{Re}\langle Av,w\rangle\ge\mu\).
+\item[(c)] For \(A_-,A_+\in\mathcal Q(t)\) there is a \(G\in\mathcal Q(S)\) with \(\|G-A_-\oplus0\oplus A_+\|\le24\,\ell(t)\,\tau\).
+\end{enumerate}
+\end{lemma}
+\unitrefs{\cite{OA.3.01:Cla26}}
+\begin{proof}
+Let \(d=\dim K\), let \(e\) be a cyclic vector for \(t\), and let \(D\) and \(u_j\) be as in \unitnumber{oa:numbers-whose-linear-factors-multiply-to-one-up-to-high-order}{Lemma}. We consider \(x=t\otimes1\) and the operator \(y\) with \((yv)_j=u_jtv_j+\tau v_{j-1}\), where \(v_{-1}=0\). They commute, \(x^d=0\), and \(\|y\|\le2\).
+
+\emph{We have} \(y^D=0\). The component of \((y-u_ix)v\) in the copy \(j\) is \((u_j-u_i)tv_j+\tau v_{j-1}\). So \(y-u_ix\) maps vectors with \(v_j=0\) for \(j<i\) to vectors with \(v_j=0\) for \(j\le i\). Therefore \(\prod_i(y-u_ix)=0\). If \(\prod_j(1-u_jz)=\sum_kf_kz^k\), then this product is \(\sum_kf_kx^ky^{D-k}\). As \(f_0=1\), \(f_k=0\) for \(1\le k<d\) and \(x^d=0\), it is equal to \(y^D\).
+
+\emph{The operator} \(S\). Let \(g_{ij}=x^iy^j[e]_0\) for \(0\le i<d\) and \(0\le j<D\), and \(g_{0D}=0\). The span of these vectors is invariant under \(x\) and \(y\). It contains the copy \(0\), and if it contains the copy \(j<D-1\), then also the vectors \((y-u_jx)[b]_j=\tau[b]_{j+1}\). So the \(g_{ij}\) are a basis of \(K^D\). Let \(R\) be the operator with \(Rg_{d-1,j}=g_{0,j+1}\) and \(Rg_{ij}=0\) for \(i<d-1\). Let \(\varepsilon>0\) with \(\varepsilon\|R\|\le\tau\) and \(S=x+\varepsilon R\). Then
+\(\|S-x\|\le\tau\) and \(\|S\|\le1\). We have \(Sg_{ij}=g_{i+1,j}\) for \(i<d-1\) and \(Sg_{d-1,j}=\varepsilon g_{0,j+1}\). So \(S^{i+dj}[e]_0=\varepsilon^jg_{ij}\), and \(S^{dD}[e]_0=0\). Hence \((K^D,S)\) is a block with the cyclic vector \([e]_0\). Moreover \(S^dg_{ij}=\varepsilon yg_{ij}\) for all \(i,j\), that is,
+\[
+S^d=\varepsilon y .\tag{3}
+\]
+
+(b) By (3) \(S^{d^2}=\varepsilon^dy^d\). Since \((yv)_0=-tv_0\) and \(t^d=0\), all vectors in the range of \(S^{d^2}\) vanish in the copy \(0\). Since \(y[b]_{D-1}=[tb]_{D-1}\), the copy \(D-1\) is contained in the kernel of \(S^{d^2}\), which is the range of \(S^{dD-d^2}\). Let \(v,w\) be as in (b). Then \(v_0\ne0\) and \(w_{D-1}\ne0\). By (1) for the block \((K^D,S)\) the vectors \(S^2q(S)v\) with \(q\in\mathbb C[z]\) form the range of \(S^{k+2}\) with some \(k<d^2\). It contains the range of
+\(S^{d^2+1}\) and, as \(dD-d^2\ge d^2+d\), the copy \(D-1\). So there is an operator \(A_0=S^2q(S)\) with \(A_0v=[w_{D-1}]_{D-1}\), and \(\langle A_0v,w\rangle=\|w_{D-1}\|^2>0\). Hence the function \(\max\{\operatorname{Re}\langle Av,w\rangle:A\in\mathcal Q(S)\}\) is positive for all pairs \((v,w)\) as in (b). It is continuous, and the set of these pairs is compact. Let \(\mu\) be its minimum.
+
+(c) Let \(E_-\) and \(E_+\) be the projections onto the copies \(0\) and \(D-1\), \(\sigma=E_+-E_-\) and \(y'=x\sigma\). As \(\sigma^2\pm\sigma=2E_\pm\), we have \(y'^2\pm xy'=2x^2E_\pm\). The components of \((y-y')v\) are \(0\) for \(j=0\), \(u_jtv_j+\tau v_{j-1}\) for \(0<j<D-1\), and \(\tau v_{D-2}\) for \(j=D-1\). So \(\|y-y'\|\le2\tau\), and
+\[
+\begin{aligned}
+\|y^2-y'^2\|&=\|y(y-y')+(y-y')y'\|\le6\tau,\\
+\|Sy-xy'\|&=\|S(y-y')+(S-x)y'\|\le3\tau .
+\end{aligned}
+\]
+Therefore \(W_\pm=\frac12(y^2\pm Sy)\) has distance at most \(\frac92\tau\) from \(x^2E_\pm\). By (3) \(W_\pm=\frac12(\varepsilon^{-2}S^{2d}\pm\varepsilon^{-1}S^{d+1})\) is a polynomial in \(S\) that is divisible by \(S^2\). Let \(A_\pm=t^2p_\pm(t)\) with the polynomials in (2), \(\ell=\ell(t)\), and
+\[
+\begin{aligned}
+G_0&=p_-(S)W_-+p_+(S)W_+,\\
+C&=p_-(x)x^2E_-+p_+(x)x^2E_+=A_-\oplus0\oplus A_+ .
+\end{aligned}
+\]
+By (2), applied to the contractions \(S\) and \(x\), \(\|G_0-C\|\le2(\frac92\ell\tau+\ell\tau)\le12\ell\tau\). As \(\|C\|\le1\), \(G=G_0/(1+12\ell\tau)\) belongs to \(\mathcal Q(S)\), and \(\|G-C\|\le\|G-G_0\|+\|G_0-C\|\le24\ell\tau\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:operator-on-hilbert-space-without-invariant-subspaces}{Theorem}]
+\emph{The construction.} We start with \(K_0=\mathbb C\), \(T_0=0\) and \(\tau_0=\mu_0=1\). If the block \((K_n,T_n)\) and \(\mu_0,\dots,\mu_n>0\) have been constructed, we choose \(0<\tau_{n+1}\le\frac12\tau_n\) such that
+\[
+\gamma_{n+1}=24\,\ell(T_n)\,\tau_{n+1}\le2^{-n-3}\min(\mu_0,\dots,\mu_n),
+\]
+and apply \unitnumber{oa:linking-copies-of-a-nilpotent-operator-by-a-small-perturbation}{Lemma} to \((K_n,T_n)\) and \(\tau_{n+1}\). This gives a block \(K_{n+1}=K_n^D\), \(T_{n+1}=S\) and a number \(\mu_{n+1}=\mu\); here \(D\) depends on \(n\). The condition \(\|T_n\|+\tau_{n+1}\le1\) is satisfied, because \(\|T_n\|\le\tau_1+\dots+\tau_n\) by part (a) and \(\tau_m\le2^{-m}\). For later use we note that
+\[
+\sum_{m>n}\gamma_m\le\tfrac14\mu_n .\tag{4}
+\]
+
+We regard \(K_n\) as a subspace of \(K_{n+1}\) by means of the isometry \(b\mapsto\frac1{\sqrt2}([b]_0+[b]_{D-1})\). Let \(H\) be the completion of the union of all \(K_n\). It is a separable Hilbert space of infinite dimension, so it is isomorphic to \(\ell^2\). For \(A\in B(K_n)\) the operator \(A\otimes1\) on \(K_{n+1}\) extends \(A\) and has the same norm. If we repeat this, we get an operator \(\hat A\in B(H)\). The map \(A\mapsto\hat A\) is an isometric homomorphism and maps \(1\) to \(1\). By part (a) of the lemma
+\(\|\hat T_{n+1}-\hat T_n\|=\|T_{n+1}-T_n\otimes1\|\le\tau_{n+1}\). So the limit \(T=\lim\hat T_n\) exists in norm, and
+\[
+\|T\|\le1,\qquad\|T-\hat T_n\|\le2\tau_{n+1}.\tag{5}
+\]
+
+Let \(V_{n+1}^-,V^+_{n+1}\colon K_{n+1}\to K_n\) be the maps \(v\mapsto\sqrt2v_0\) and \(v\mapsto\sqrt2v_{D-1}\). They are the identity on the subspace \(K_n\), and
+\[
+\begin{aligned}
+\tfrac12\bigl(\|V_{n+1}^-v\|^2+\|V_{n+1}^+v\|^2\bigr)&\le\|v\|^2,\\
+\tfrac12\bigl(V_{n+1}^{-*}BV_{n+1}^-+V_{n+1}^{+*}B'V_{n+1}^+\bigr)&=B\oplus0\oplus B'
+\end{aligned}\tag{6}
+\]
+for \(v\in K_{n+1}\) and \(B,B'\in B(K_n)\).
+
+\emph{Invariant subspaces.} Suppose that \(L\) is a closed subspace with \(TL\subseteq L\) that is different from \(\{0\}\) and \(H\). Let \(\xi\in L\) and \(\zeta\in L^\perp\) be unit vectors. Then \(\langle q(T)\xi,\zeta\rangle=0\) for all polynomials \(q\). Let \(P_m\) be the projection of \(H\) onto \(K_m\). We fix \(n\ge1\) such that \(a=P_{n-1}\xi\) and \(b=P_{n-1}\zeta\) satisfy \(\|\xi-a\|\le\frac18\) and \(\|\zeta-b\|\le\frac18\), and put \(\mu=\mu_n\). For \(N\ge n\) let \(v=P_N\xi\) and \(w=P_N\zeta\). Then
+\(\|v-a\|\le\frac18\), \(\|w-b\|\le\frac18\), and \(\delta_N=\|\xi-v\|+\|\zeta-w\|\) tends to \(0\) for \(N\to\infty\).
+
+\emph{Averages over the copies of} \(K_n\). For a sequence of signs \(s=(s_{n+1},\dots,s_N)\) let \(V^s=V_{n+1}^{s_{n+1}}\cdots V_N^{s_N}\colon K_N\to K_n\). We write \(\mathbb E\) for the mean over all \(2^{N-n}\) sequences \(s\). By (6) \(\mathbb E\|V^su\|^2\le\|u\|^2\) for \(u\in K_N\), and \(V^sa=a\). So \(\mathbb E\|V^sv-a\|^2\le\frac1{64}\), and the inequality \(\|V^sv-a\|\ge\frac14\) holds for at most a quarter of all \(s\). The same is true for \(w\) and \(b\). For all other \(s\), at least half of them, we have \(\|V^sv\|\le\frac54\) and
+\[
+\|V_n^-V^sv\|\ge\|V_n^-a\|-\tfrac{\sqrt2}4=\|a\|-\tfrac{\sqrt2}4\ge\tfrac78-\tfrac{\sqrt2}4>\tfrac12,
+\]
+since \(a\in K_{n-1}\), and in the same way \(\|V^sw\|\le\frac54\) and \(\|V_n^+V^sw\|>\frac12\). By \unitnumber{oa:linking-copies-of-a-nilpotent-operator-by-a-small-perturbation}{Lemma}(b) for the block \((K_n,T_n)\) there is an \(A_s\in\mathcal Q(T_n)\) with \(\operatorname{Re}\langle A_sV^sv,V^sw\rangle\ge\mu\). For the exceptional \(s\) let \(A_s=0\). Then the operator \(C=\mathbb E(V^{s*}A_sV^s)\) on \(K_N\) satisfies \(\operatorname{Re}\langle Cv,w\rangle\ge\frac12\mu\).
+
+\emph{The averages are nearly polynomials in} \(T_N\). We show by induction on \(N\) that for all choices of \(A_s\in\mathcal Q(T_n)\) there is an \(A\in\mathcal Q(T_N)\) with \(\|A-C\|\le\varrho_N=\sum_{n<m\le N}\gamma_m\). For \(N=n\) we take \(A=C\). For \(N>n\) we divide the sequences \(s\) according to the last sign \(s_N\). By (6) \(C=C_-\oplus0\oplus C_+\), where \(C_-\) and \(C_+\) are averages of the same kind on \(K_{N-1}\). There are \(A_\pm\in\mathcal Q(T_{N-1})\) with \(\|A_\pm-C_\pm\|\le\varrho_{N-1}\). By
+\unitnumber{oa:linking-copies-of-a-nilpotent-operator-by-a-small-perturbation}{Lemma}(c) there is an \(A\in\mathcal Q(T_N)\) whose distance from \(A_-\oplus0\oplus A_+\) is at most \(\gamma_N\). So \(\|A-C\|\le\varrho_{N-1}+\gamma_N=\varrho_N\).
+
+\emph{Conclusion.} For the operator \(A\in\mathcal Q(T_N)\) that belongs to our \(A_s\) we have \(\operatorname{Re}\langle Av,w\rangle\ge\frac12\mu-\varrho_N\). Let \(A=T_N^2p(T_N)\) as in (2) and \(q=z^2p\). Then \(\hat A=q(\hat T_N)\), and by (2) and (5) \(\|q(T)-\hat A\|\le4\,\ell(T_N)\,\tau_{N+1}\le\gamma_{N+1}\). Furthermore \(|\langle\hat A\xi,\zeta\rangle-\langle Av,w\rangle|\le\delta_N\). With (4) we get
+\[
+\operatorname{Re}\langle q(T)\xi,\zeta\rangle\ge\tfrac12\mu-\varrho_N-\gamma_{N+1}-\delta_N\ge\tfrac14\mu-\delta_N .
+\]
+This is positive for large \(N\), a contradiction.
+\end{proof}
+
+\subsection*{Notes}
+
+Kadison \cite{OA.3.01:Kad55} asked whether every transitive algebra is strongly dense. Arveson \cite{OA.3.01:Arv67} proved \unitnumber{oa:graph-transformations-of-a-transitive-algebra}{Lemma} and \unitnumber{oa:transitive-algebras-containing-a-maximal-abelian-algebra}{Theorem}. Lomonosov \cite{OA.3.01:Lom73} found the argument with a fixed point; before that it was known by a theorem of Aronszajn and Smith \cite{OA.3.01:AS54} that a compact operator has an invariant subspace. The book of Radjavi and Rosenthal \cite{OA.3.01:RR03} treats these questions in detail. On Banach spaces Enflo \cite{OA.3.01:Enf87} and
+Read \cite{OA.3.01:Rea84} constructed operators without invariant subspaces. The operator of \unitnumber{oa:operator-on-hilbert-space-without-invariant-subspaces}{Theorem} was found in November 2026 by the AI model Claude, an internal research model of Anthropic \cite{OA.3.01:Cla26}, and we have followed that paper. Researchers at Anthropic read and confirmed the argument, and the theorem has also been verified formally in Lean. Badea \cite{OA.3.01:Bad26} proved the statements on the blocks again and constructed quasinilpotent operators without invariant subspaces. Shortly before \cite{OA.3.01:Cla26}, a manuscript of OpenAI \cite{OA.3.01:OAI26} described an operator that is not a multiple of the identity and whose commutant is a transitive algebra. This commutant is not strongly dense, so it already gave a negative answer to Kadison's question. The construction in \cite{OA.3.01:Cla26} was inspired by it.
+
 \section{Approximation on large projections}\label{oa:OA.3.01:g15}
 
 \subsection{Approximation on large projections}\label{oa:OA.3.01:s3}
@@ -13674,43 +13878,53 @@ Thus its seminorms are well defined. One-term sequences give every ordinary vect
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak03b}
+\bibitem[Cla26]{OA.3.01:Cla26} Claude (Anthropic), \emph{A counterexample to the invariant subspace problem on \(\ell^2\)}, preprint, 2026, \url{https://hexagonmath.org/2612.00240}.
+\bibitem[AS54]{OA.3.01:AS54} N. Aronszajn and K. T. Smith, \emph{Invariant subspaces of completely continuous operators}, Ann. of Math. (2) \textbf{60} (1954), 345--350.
+\bibitem[Arv67]{OA.3.01:Arv67} W. B. Arveson, \emph{A density theorem for operator algebras}, Duke Math. J. \textbf{34} (1967), 635--647.
+\bibitem[Bad26]{OA.3.01:Bad26} C. Badea, \emph{Quasinilpotent and quasidiagonal operators without invariant subspaces on real and complex Hilbert spaces}, preprint, 2026, \url{https://arxiv.org/abs/2612.11974}.
 \bibitem[Bil95]{OA.3.01:Bil95} Patrick Billingsley, \emph{Probability and Measure}, third edition, 1995.
 \bibitem[Bla06a]{OA.3.01:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla17b]{OA.3.01:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Cav96]{OA.3.01:Cav96} Stefano Cavallaro, \emph{Spectral representations in non-separable Hilbert spaces and a general characterization of non-regular representations of the Heisenberg group}, SISSA doctoral thesis, Trieste, 1996.
 \bibitem[Cob67]{OA.3.01:Cob67} L. A. Coburn, \emph{The C*-algebra generated by an isometry}, Bulletin of the American Mathematical Society 73(5), 722–726, 1967.
 \bibitem[CS78b]{OA.3.01:CS78b} Alain Connes and Erling Størmer, \emph{Homogeneity of the state space of factors of type III₁}, Journal of Functional Analysis 28, 1978.
+\bibitem[DLL95]{OA.3.01:DLL95} Ingrid Daubechies, H. J. Landau and Zeph Landau, \emph{Gabor time-frequency lattices and the Wexler–Raz identity}, Journal of Fourier Analysis and Applications 1 (4), 437–478, 1995.
 \bibitem[Dix51]{OA.3.01:Dix51} J. Dixmier, \emph{Sur certains espaces considérés par M. H}, Summa Brasiliensis Mathematicae 2, 1951.
 \bibitem[Dix51a]{OA.3.01:Dix51a} Jacques Dixmier, \emph{Sur certains espaces considérés par M. H. Stone}, Summa Brasiliensis Mathematicae 2, 151–182, 1951.
-\bibitem[DLL95]{OA.3.01:DLL95} Ingrid Daubechies, H. J. Landau and Zeph Landau, \emph{Gabor time-frequency lattices and the Wexler–Raz identity}, Journal of Fourier Analysis and Applications 1 (4), 437–478, 1995.
 \bibitem[Dou66]{OA.3.01:Dou66} Ronald G. Douglas, \emph{On majorization}, factorization, and range inclusion of operators on Hilbert space, 1966.
 \bibitem[Eff65a]{OA.3.01:Eff65a} Edward G. Effros, \emph{The Borel space of von Neumann algebras on a separable Hilbert space}, 1965.
 \bibitem[EG24a]{OA.3.01:EG24a} George A. Elliott, Charles J. K. Griffin, \emph{On a question of Kaplansky concerning his density theorem}, 2024.
 \bibitem[EW76]{OA.3.01:EW76} George A. Elliott and E. J. Woods, \emph{The equivalence of various definitions for a properly infinite von Neumann algebra to be approximately finite dimensional}, 1976.
+\bibitem[Enf87]{OA.3.01:Enf87} P. Enflo, \emph{On the invariant subspace problem for Banach spaces}, Acta Math. \textbf{158} (1987), 213--313.
 \bibitem[Fol99b]{OA.3.01:Fol99b} Gerald B. Folland, \emph{Real Analysis}, Modern Techniques and Their Applications, second edition, 1999.
 \bibitem[Fug50]{OA.3.01:Fug50} Bent Fuglede, \emph{A commutativity theorem for normal operators}, 1950.
+\bibitem[HS90]{OA.3.01:HS90} Uffe Haagerup and Erling Størmer, \emph{Equivalence of normal states on von Neumann algebras and the flow of weights}, 1990.
 \bibitem[Hal69]{OA.3.01:Hal69} Paul R. Halmos, \emph{Two subspaces}, Transactions of the American Mathematical Society 144, 1969.
 \bibitem[Hal82]{OA.3.01:Hal82} Paul R. Halmos, \emph{A Hilbert Space Problem Book}, second edition, revised and enlarged, 1982.
 \bibitem[Hat02]{OA.3.01:Hat02} Allen Hatcher, \emph{Algebraic Topology}, 2002.
 \bibitem[Hia20a]{OA.3.01:Hia20a} Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras}, 2020.
-\bibitem[HS90]{OA.3.01:HS90} Uffe Haagerup and Erling Størmer, \emph{Equivalence of normal states on von Neumann algebras and the flow of weights}, 1990.
+\bibitem[Kad55]{OA.3.01:Kad55} R. V. Kadison, \emph{On the orthogonalization of operator representations}, Amer. J. Math. \textbf{77} (1955), 600--620.
 \bibitem[Kad56]{OA.3.01:Kad56} Richard V. Kadison, \emph{Operator Algebras with a Faithful Weakly-Closed Representation}, Annals of Mathematics, second series, 64(1), 175–181, 1956.
 \bibitem[Kad57]{OA.3.01:Kad57} Richard V. Kadison, \emph{Irreducible operator algebras}, 1957.
 \bibitem[Kad68]{OA.3.01:Kad68} Richard V. Kadison, \emph{Strong Continuity of Operator Functions}, Pacific Journal of Mathematics 26, 121–129, 1968.
 \bibitem[Kap51]{OA.3.01:Kap51} Irving Kaplansky, \emph{A theorem on rings of operators}, 1951.
 \bibitem[Kat04]{OA.3.01:Kat04} Yitzhak Katznelson, \emph{An introduction to harmonic analysis, third corrected edition}, Cambridge University Press, 2004.
 \bibitem[Kec95]{OA.3.01:Kec95} Alexander S. Kechris, \emph{Classical Descriptive Set Theory}, 1995.
+\bibitem[Lom73]{OA.3.01:Lom73} V. I. Lomonosov, \emph{Invariant subspaces for the family of operators which commute with a completely continuous operator}, Funct. Anal. Appl. \textbf{7} (1973), 213--214.
+\bibitem[OAI26]{OA.3.01:OAI26} OpenAI, \emph{Backward intertwiners and a transitive commutant}, manuscript, 2026, \url{https://github.com/openai/math}.
 \bibitem[Oza13]{OA.3.01:Oza13} Narutaka Ozawa, \emph{Dixmier approximation and symmetric amenability for C*-algebras}, Journal of Mathematical Sciences, the University of Tokyo 20 (3), 349–374, arXiv:1304.3523, 2013.
 \bibitem[Ped71]{OA.3.01:Ped71} Gert K. Pedersen, \emph{The "Up-Down" Problem For Operator Algebras}, 1971.
 \bibitem[Pet13a]{OA.3.01:Pet13a} Jesse Peterson, \emph{Notes on von Neumann algebras}, 2013.
 \bibitem[Pet20]{OA.3.01:Pet20} Jesse Peterson, \emph{Notes on Operator Algebras}, spring 2020, 2020.
+\bibitem[RR03]{OA.3.01:RR03} H. Radjavi and P. Rosenthal, \emph{Invariant Subspaces}, second edition, Dover, 2003.
+\bibitem[Rea84]{OA.3.01:Rea84} C. J. Read, \emph{A solution to the invariant subspace problem}, Bull. London Math. Soc. \textbf{16} (1984), 337--401.
 \bibitem[ROAW26]{OA.3.01:ROAW26} Ranjan Roy, Frank W. J. Olver, Richard A. Askey, Roderick Wong and William P. Reinhardt, \emph{Algebraic and Analytic Methods}, NIST Digital Library of Mathematical Functions, Chapter 1, version 1.2.8, 15 September 2026, 2026.
 \bibitem[Rud91]{OA.3.01:Rud91} Walter Rudin, \emph{Functional Analysis}, second edition, 1991.
 \bibitem[Rya02]{OA.3.01:Rya02} Raymond A. Ryan, \emph{Introduction to Tensor Products of Banach Spaces}, 2002.
 \bibitem[Sai67]{OA.3.01:Sai67} Kazuyuki Saitô, \emph{Non-commutative extension of Lusin’s theorem}, 1967.
 \bibitem[Sch12a]{OA.3.01:Sch12a} Konrad Schmüdgen, \emph{Unbounded Self-adjoint Operators on Hilbert Space}, 2012.
-\bibitem[Sha17]{OA.3.01:Sha17} Orr Shalit, \emph{Introduction to von Neumann algebras}, 2017.
 \bibitem[ST23]{OA.3.01:ST23} Zoltán Sebestyén and Zsigmond Tarcsay, \emph{Extensions of positive symmetric operators and Krein’s uniqueness criteria}, Linear and Multilinear Algebra, 2023.
+\bibitem[Sha17]{OA.3.01:Sha17} Orr Shalit, \emph{Introduction to von Neumann algebras}, 2017.
 \bibitem[Tak02]{OA.3.01:Tak02} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 2002.
 \bibitem[Tak03a]{OA.3.01:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.3.01:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.

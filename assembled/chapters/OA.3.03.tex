@@ -51,6 +51,15 @@ Projections of a von Neumann algebra are compared by means of partial isometries
 \item \unitlink{oa:tic-central-comparison-fixed-linking-projections}{Equivalence of cocycles of infinite multiplicity} \mainref{oa:tic-central-comparison-fixed-linking-projections}
 \item \unitlink{oa:central-sequence-foundations-countable-icc}{Group factors of infinite conjugacy class groups} \mainref{oa:central-sequence-foundations-countable-icc}
 \item \unitlink{oa:a-real-line-weyl-lattice-generates-a-factor-exactly-when-ab-2-is-irrational}{Factoriality of real-line Weyl lattices} \mainref{oa:a-real-line-weyl-lattice-generates-a-factor-exactly-when-ab-2-is-irrational}
+\item \unitlink{oa:projections-with-prescribed-values-of-a-finite-dimensional-map}{Akemann–Anderson theorem on projections in a diffuse algebra} \mainref{oa:projections-with-prescribed-values-of-a-finite-dimensional-map}
+\item \unitlink{oa:lyapunov-range-of-a-nonatomic-vector-measure}{Lyapunov's theorem on the range of a vector measure} \mainref{oa:lyapunov-range-of-a-nonatomic-vector-measure}
+\item \unitlink{oa:gleason-theorem-for-hilbert-space}{Gleason's theorem} \mainref{oa:gleason-theorem-for-hilbert-space}
+\item \unitlink{oa:bounded-additive-functions-on-projections-of-matrices-are-linear}{Gleason's theorem for matrices} \mainref{oa:bounded-additive-functions-on-projections-of-matrices-are-linear}
+\item \unitlink{oa:no-two-valued-additive-function-on-projections}{Bell–Kochen–Specker theorem} \mainref{oa:no-two-valued-additive-function-on-projections}
+\item \unitlink{oa:bounded-measures-on-projections-extend-to-linear-maps}{Mackey–Gleason theorem of Christensen, Yeadon, Bunce and Wright} \mainref{oa:bounded-measures-on-projections-extend-to-linear-maps}
+\item \unitlink{oa:probability-measures-on-projections-are-states}{Linearity of quasi-linear functionals} \mainref{oa:probability-measures-on-projections-are-states}
+\item \unitlink{oa:unitary-group-of-a-properly-infinite-algebra-is-contractible}{Kuiper's theorem for properly infinite von Neumann algebras} \mainref{oa:unitary-group-of-a-properly-infinite-algebra-is-contractible}
+\item \unitlink{oa:hilbert-bundles-with-norm-continuous-structure-group-are-trivial}{Triviality of Hilbert space bundles} \mainref{oa:hilbert-bundles-with-norm-continuous-structure-group-are-trivial}
 \end{mainresults}
 
 \section{The projection lattice and central supports}\label{oa:OA.3.03:g1}
@@ -6847,6 +6856,424 @@ Traces on von Neumann algebras, Theorem 8.2 and Corollary 8.3; its \(\sigma\)-we
 \end{lemma}
 \unitrefs{\cite[{III.2.5.7(i)–(iv), pp. 279–280, unique faithful normal center-valued trace and all tracial states}]{OA.3.03:Bla17b}; \cite[{III.1.7.3–7, pp. 253–255, dyadic construction and dimension interval for a II₁ factor}]{OA.3.03:Bla17b}; \cite[{Proposition 6.4.11, pp. 106–107, center-valued trace order characterizes subequivalence}]{OA.3.03:Pet20}; \cite[{V §2, Proposition 2.26 and Theorem 2.30, type and traces of tensor products}]{OA.3.03:Tak79}}
 
+\section{Projections and finite-dimensional maps}\label{oa:OA.3.03:n-lyapunov}
+
+A von Neumann algebra without minimal projections has projections of every size: the normalized trace of a \(\mathrm{II}_1\) factor takes all values in \([0,1]\) on them. This section shows that finitely many normal functionals can be
+prescribed at the same time. For \(L^\infty\) of a measure space this is Lyapunov's theorem on the range of a vector measure.
+
+We call \(M\) \emph{diffuse} if it has no minimal projection, that is, if \(eMe\ne\mathbb Ce\) for every projection \(e\ne0\) of \(M\). Every nonzero corner of a diffuse algebra is infinite-dimensional, because a finite-dimensional von Neumann
+algebra has a minimal projection, and a minimal projection of \(eMe\) is minimal in \(M\).
+
+\begin{theorem}[{Projections with prescribed values of a finite-dimensional map (Akemann and Anderson)}\unittag{0JNY}]\label{oa:projections-with-prescribed-values-of-a-finite-dimensional-map}
+Let \(M\) be a diffuse von Neumann algebra, let \(V\) be a finite-dimensional real vector space, and let \(\Psi\colon M_{\mathrm{sa}}\to V\) be real linear and \(\sigma\)-weakly continuous. For every \(x\in M\) with \(0\le x\le1\) there is a projection
+\(p\in M\) with \(\Psi(p)=\Psi(x)\).
+\end{theorem}
+\unitrefs{\cite{OA.3.03:AA91}}
+\begin{proof}
+The set \(K=\{y\in M:0\le y\le1,\ \Psi(y)=\Psi(x)\}\) is convex, \(\sigma\)-weakly compact and contains \(x\). By the Krein--Milman theorem it has an extreme point \(p\). We show that \(p\) is a projection.
+
+If it is not, then its spectrum meets \((0,1)\), and there is \(\varepsilon\in(0,\frac12)\) such that the spectral projection \(e\) of \(p\) for the interval \([\varepsilon,1-\varepsilon]\) is not zero. The corner \(eMe\) is infinite-dimensional, so \(\Psi\) has a nonzero
+self-adjoint element \(y\) in its kernel that lies in \(eMe\), and we may take \(\|y\|\le\varepsilon\). Now \(p\) commutes with \(e\), and
+\[
+\varepsilon e\le pe\le(1-\varepsilon)e,\qquad -\varepsilon e\le y\le\varepsilon e.
+\]
+Hence \(0\le pe\pm y\le e\). Together with \(0\le p(1-e)\le1-e\) this gives \(0\le p\pm y\le1\), so \(p\pm y\in K\). This contradicts the extremality of \(p\).
+\end{proof}
+
+\begin{corollary}[{The range of a vector measure without atoms is compact and convex (Lyapunov)}\unittag{0JNZ}]\label{oa:lyapunov-range-of-a-nonatomic-vector-measure}
+Let \(\mu\colon\Sigma\to\mathbb R^n\) be a countably additive measure on a measurable space \((X,\Sigma)\) whose components are finite signed measures without atoms. Then the range \(\{\mu(E):E\in\Sigma\}\) is compact and convex.
+\end{corollary}
+\unitrefs{\cite{OA.3.03:Lya40}; \cite{OA.3.03:Lin66}}
+\begin{proof}
+Let \(\nu\) be the sum of the total variations of the components. It is finite and has no atoms, so \(L^\infty(X,\nu)\) is a diffuse von Neumann algebra. The map \(\Psi(f)=\int f\,d\mu\) is \(\sigma\)-weakly continuous, because every component of
+\(\mu\) has a density in \(L^1(X,\nu)\). The projections are the classes of the indicator functions, and \(\Psi(1_E)=\mu(E)\). By the theorem the range of \(\mu\) is the image under \(\Psi\) of \(\{f:0\le f\le1\}\), which is convex and \(\sigma\)-weakly compact.
+\end{proof}
+
+\begin{corollary}[{Finitely many normal states take a common value on a projection}\unittag{0JO0}]\label{oa:common-value-of-finitely-many-normal-states-on-a-projection}
+Let \(\varphi_1,\dots,\varphi_n\) be normal states of a diffuse von Neumann algebra \(M\). For every \(t\in[0,1]\) there is a projection \(p\in M\) with \(\varphi_1(p)=\dots=\varphi_n(p)=t\).
+\end{corollary}
+\begin{proof}
+Take \(x=t1\) and \(\Psi=(\varphi_1,\dots,\varphi_n)\).
+\end{proof}
+
+\begin{corollary}[{Projections are \(\sigma\)-weakly dense in the positive part of the unit ball of a diffuse algebra}\unittag{0JO1}]\label{oa:projections-are-dense-in-the-positive-unit-ball-of-a-diffuse-algebra}
+In a diffuse von Neumann algebra the projections are \(\sigma\)-weakly dense in \(\{x:0\le x\le1\}\), and the self-adjoint unitaries are \(\sigma\)-weakly dense in the self-adjoint part of the unit ball.
+\end{corollary}
+\begin{proof}
+A basic neighbourhood of \(x\) is given by finitely many normal functionals, and by the theorem a projection takes on them exactly the values of \(x\). For the second statement write a self-adjoint \(x\) with \(\|x\|\le1\) as \(2y-1\) with
+\(0\le y\le1\), and use that \(2p-1\) is a unitary for a projection \(p\).
+\end{proof}
+
+\begin{example}[{Prescribed values fail for matrix algebras and for infinite-dimensional maps}\unittag{0JO2}]\label{oa:projections-with-prescribed-values-counterexamples}
+Neither assumption can be dropped. In \(M_2(\mathbb C)\) let \(\Psi\) be the identity of the four-dimensional real space of self-adjoint matrices: its values on projections form a sphere and two points. In \(L^\infty([0,1])\) let \(\Psi\) be the
+inclusion into the infinite-dimensional space \(L^1([0,1])\) with its weak topology: no projection takes the value \(\frac12\).
+\end{example}
+
+The projection can be chosen in any diffuse von Neumann subalgebra that contains \(x\): apply the theorem there. For instance, let \(x\) commute with a diffuse abelian von Neumann algebra \(A\subseteq M\) that contains the unit of \(M\). Then the abelian algebra \(B\) generated by \(A\) and \(x\) is
+diffuse too, and \(p\) can be found in \(B\). Indeed, if \(e\) were a minimal projection of \(B\), then \(a\mapsto ae\) would be a normal homomorphism of \(A\) onto \(\mathbb Ce\). Its kernel has the form \(A(1-z)\) with a projection \(z\in A\), and
+\(Az\cong\mathbb C\), so \(z\) would be minimal in \(A\).
+
+\subsection*{Notes}
+
+Lyapunov proved \unitnumber{oa:lyapunov-range-of-a-nonatomic-vector-measure}{Corollary} in 1940 \cite{OA.3.03:Lya40}. The argument with extreme points is Lindenstrauss's \cite{OA.3.03:Lin66}, and Akemann and Anderson \cite{OA.3.03:AA91} carried it over to von Neumann algebras, where they study many further versions.
+
+\section{Gleason's theorem}\label{oa:OA.3.03:n-gleason}
+
+A normal state of \(B(H)\) assigns to each projection \(p\) a number \(\mu(p)=\operatorname{Tr}(\varrho p)\), and this function is additive on orthogonal families. Gleason's theorem says that in dimension at least three there are no other functions of this kind. The
+values on projections, that is, the probabilities of yes--no experiments, already contain the linear structure. In dimension two this is false.
+
+\begin{theorem}[{Additive measures on the projections of a Hilbert space come from trace class operators (Gleason)}\unittag{0JO3}]\label{oa:gleason-theorem-for-hilbert-space}
+Let \(H\) be a complex Hilbert space with \(\dim H\ge3\), and let \(\mu\) be a function on the projections of \(B(H)\) with values in \([0,\infty)\) such that \(\mu(\sum_ip_i)=\sum_i\mu(p_i)\) for every family of mutually orthogonal projections. Then there is a unique
+positive trace class operator \(\varrho\) with \(\mu(p)=\operatorname{Tr}(\varrho p)\) for every projection \(p\).
+\end{theorem}
+\unitrefs{\cite{OA.3.03:Gle57}; \cite{OA.3.03:CKM85}}
+
+If \(H\) is separable, only countable families matter. The heart of the proof concerns the unit sphere \(S\) of \(\mathbb R^3\). A \emph{frame} is an orthonormal basis of \(\mathbb R^3\), and a \emph{frame function} of weight \(w\) is a function \(f\colon S\to\mathbb R\) with
+\(f(x)+f(y)+f(z)=w\) for every frame \((x,y,z)\). Changing the sign of one vector shows that \(f(-x)=f(x)\). Comparing frames with a common vector we get
+\[
+f(x)+f(y)=f(x')+f(y')\tag{1}
+\]
+for any two orthonormal pairs \((x,y)\) and \((x',y')\) in the same plane. We shall prove that a bounded frame function is the restriction of a quadratic form.
+
+\subsection*{Frame functions with a maximum}
+
+Fix \(p\in S\) and let \(E=S\cap p^\perp\) be the equator. For \(s\in S\) with \(s\notin E\) and \(s\ne\pm p\) let \(D_s\) be the great circle through \(s\) that is perpendicular to the meridian through \(s\) and \(p\). It contains the point of \(E\) that is orthogonal to \(s\). We say that
+the points of \(D_s\) are reached from \(s\) in one step. In the projection from the centre of the sphere to the tangent plane at \(p\), with origin \(p\), the points of the open upper hemisphere become points \(s^\circ\) of the plane, and \(D_s\) becomes the straight line through \(s^\circ\)
+perpendicular to the vector \(s^\circ\).
+
+\begin{lemma}[{A frame function that is constant on the equator, along one great circle}\unittag{0JO4}]\label{oa:frame-function-descent-along-great-circles}
+Let \(h\) be a frame function that has the constant value \(m\) on \(E\), and let \(h(p)\ge\sup h-\eta\) with \(\eta\ge0\). Then \(h\ge m-\eta\), and \(h(t)\le h(s)+\eta\) if \(t\) is reached from \(s\) in one step.
+\end{lemma}
+\begin{proof}
+The weight is \(h(p)+2m\). For \(s\in S\) let \(s_1\) be orthogonal to \(s\) in a plane that contains \(s\) and \(p\). The third vector of the frame lies in \(E\), so \(h(s)=h(p)+m-h(s_1)\ge m-\eta\). If \(t\in D_s\), let \(t_1\in D_s\) be orthogonal to \(t\). By (1),
+\(h(t)+h(t_1)=h(s)+m\), and so \(h(t)\le h(s)+\eta\).
+\end{proof}
+
+\begin{lemma}[{A frame function with constant equator and a maximum at the pole is quadratic}\unittag{0JO5}]\label{oa:frame-function-with-constant-equator-and-maximum-is-quadratic}
+Let \(h\) be a frame function that is constant on \(E\) and has its maximum at \(p\). Then \(h(s)=m+(h(p)-m)\langle s,p\rangle^2\), where \(m\) is the value on \(E\).
+\end{lemma}
+\unitrefs{\cite{OA.3.03:CKM85}}
+\begin{proof}
+We first show that \(\langle s,p\rangle^2>\langle t,p\rangle^2\) implies \(h(s)\ge h(t)\). We may assume that \(s\ne\pm p\), \(t\notin E\), and that both lie in the upper hemisphere. Then \(0<|s^\circ|<|t^\circ|\), and by \unitnumber{oa:frame-function-descent-along-great-circles}{Lemma} it suffices to go from \(s\) to \(t\) in
+finitely many steps. A step that turns the vector \(s^\circ\) by an angle \(\alpha\) multiplies its length by \(1/\cos\alpha\). Let \(\varphi\) be the angle between \(s^\circ\) and \(t^\circ\). Since \(\bigl(\cos\tfrac\varphi k\bigr)^{-k}\to1\) as \(k\to\infty\), we can turn in \(k\) equal steps into the direction
+of \(t^\circ\) and are then at \(\lambda t^\circ\) with \(\lambda<1\). Two more steps, by angles \(\alpha\) and \(-\alpha\) with \(\cos^2\alpha=\lambda\), lead to \(t^\circ\).
+
+So \(h\) is an increasing function of \(c=\langle s,p\rangle^2\), except that it may take different values on the circles belonging to a countable set \(Z\) of numbers \(c\). The numbers \(0\) and \(1\) are not in \(Z\), because \(h\) is constant on \(E\) and \(h(-p)=h(p)\). For \(c\notin Z\) write \(h(s)=m+G(c)\). We have \(G(0)=0\). If \(c_1+c_2+c_3=1\) with \(c_i\ge0\), then there is a
+frame whose vectors \(x_i\) satisfy \(\langle x_i,p\rangle^2=c_i\). So for \(c_i\notin Z\)
+\[
+G(c_1)+G(c_2)+G(c_3)=d,\qquad d=h(p)-m .
+\]
+With \(c_3=0\) this gives \(G(c)+G(1-c)=d\), and therefore \(G(c_1)+G(c_2)=G(c_1+c_2)\), always outside a countable set. For all but countably many \(c_0\) we get \(G(rc_0)=rG(c_0)\) for every rational \(r>0\) with \(rc_0<1\). As \(G\) is increasing, it is linear, and \(G(c)=dc\). By
+monotonicity the set \(Z\) is empty.
+\end{proof}
+
+\subsection*{Continuity}
+
+\begin{lemma}[{A bounded frame function is close to its supremum on an open set}\unittag{0JO6}]\label{oa:frame-function-near-its-supremum-on-an-open-set}
+Let \(f\) be a bounded frame function and \(M=\sup f\). For every \(\varepsilon>0\) there is a nonempty open set \(U\subseteq S\) with \(f>M-\varepsilon\) on \(U\).
+\end{lemma}
+\begin{proof}
+Let \(f(x_n)\to M\), choose rotations with \(\varrho_np=x_n\), and let \(f_n=f\circ\varrho_n\). Let \(r\) be the rotation by a right angle around \(p\). The frame functions \(h_n=f_n+f_n\circ r\) have weight \(2w\), where \(w\) is the weight of \(f\). For \(e\in E\) the vectors \(e,re,p\) form a
+frame, so \(h_n=w-f_n(p)\) on \(E\). Moreover \(h_n(p)=2f_n(p)\ge\sup h_n-\eta_n\) with \(\eta_n=2(M-f_n(p))\to0\).
+
+By Tychonoff's theorem a subnet of \((h_n)\) converges at every point of \(S\), to a function \(h\). It is a frame function, it is constant on \(E\), and \(h(p)=2M\) is its maximum. By \unitnumber{oa:frame-function-with-constant-equator-and-maximum-is-quadratic}{Lemma} it is continuous. So there is a point \(t\ne p\) in the upper hemisphere, close to
+\(p\), with \(h(t)=h(r^2t)>2M-\frac\varepsilon2\). Here \((r^2t)^\circ=-t^\circ\).
+
+Let \(0<|s^\circ|\le\frac12|t^\circ|\). We claim that \(t\) or \(r^2t\) is reached from \(s\) in two steps. Let \(\langle s^\circ,t^\circ\rangle\ge0\); otherwise replace \(t\) by \(r^2t\). The circle with diameter from \(0\) to \(t^\circ\) contains the origin and a point whose component in the direction of
+\(s^\circ\) is at least \(\frac12|t^\circ|\). So it meets the line that belongs to \(D_s\), in a point \(q\). By Thales' theorem \(t^\circ-q\) is perpendicular to \(q\), and this proves the claim.
+
+Now let \(n\) be such that \(\eta_n<\frac\varepsilon4\) and that \(h_n(t)\) and \(h_n(r^2t)\) are larger than \(2M-\frac\varepsilon2\). By \unitnumber{oa:frame-function-descent-along-great-circles}{Lemma} we have \(h_n(s)\ge2M-\frac\varepsilon2-2\eta_n>2M-\varepsilon\) for all \(s\) as above, and also for \(s=p\). Hence \(f_n(s)=h_n(s)-f_n(rs)>M-\varepsilon\) in a neighbourhood
+of \(p\).
+\end{proof}
+
+\begin{lemma}[{Bounded frame functions are continuous}\unittag{0JO7}]\label{oa:bounded-frame-functions-are-continuous}
+Bounded frame functions are continuous.
+\end{lemma}
+\begin{proof}
+Let \(f\) be a bounded frame function and \(U\) an open set on which \(f\) varies by at most \(\varepsilon\). Let \(x\in U\) and \(y\perp x\). We show that \(y\) has a neighbourhood on which \(f\) varies by at most \(2\varepsilon\). Let \(\alpha>0\) be so small that \(x'=\cos\alpha\,x-\sin\alpha\,y\) belongs to \(U\), and let
+\(z=\cos\alpha\,y+\sin\alpha\,x\). For \(y'\) close to \(y\) consider the great circle through \(y'\) and \(z\). Let \(x_1\) and \(x_2\) be the points on it, close to \(x\) and to \(x'\), that are orthogonal to \(y'\) and to \(z\). If \(y'\) is close enough to \(y\), both lie in \(U\), and by (1)
+\(|f(y')-f(z)|=|f(x_1)-f(x_2)|\le\varepsilon\). So \(f\) varies by at most \(2\varepsilon\) near \(y\).
+
+For any point \(q\in S\) there is a \(y\) orthogonal to both \(x\) and \(q\). We apply the statement twice and see that \(f\) varies by at most \(4\varepsilon\) in a neighbourhood of \(q\). By \unitnumber{oa:frame-function-near-its-supremum-on-an-open-set}{Lemma} there are such sets \(U\) for every \(\varepsilon>0\).
+\end{proof}
+
+\begin{proposition}[{Bounded frame functions on the sphere are quadratic forms}\unittag{0JO8}]\label{oa:bounded-frame-functions-are-quadratic-forms}
+Every bounded frame function on \(S\) has the form \(f(x)=\langle Ax,x\rangle\) with a symmetric matrix \(A\).
+\end{proposition}
+\unitrefs{\cite{OA.3.03:Gle57}}
+\begin{proof}
+The continuous frame functions form a closed subspace \(\mathcal F\) of \(C(S)\) that is invariant under rotations. Let \(f\in\mathcal F\), and let \(f_l\) be its component in the space \(V_l\) of spherical harmonics of degree \(l\). It is an integral of rotated copies of \(f\), so \(f_l\in\mathcal F\).
+If \(f_l\ne0\), then \(V_l\subseteq\mathcal F\), because \(V_l\) is irreducible. In particular \(s\mapsto P_l(\langle s,p\rangle)\) is a frame function, where \(P_l\) is the Legendre polynomial. It is constant on \(E\), and it has its maximum at \(p\) since \(|P_l|\le1=P_l(1)\) on \([-1,1]\). By
+\unitnumber{oa:frame-function-with-constant-equator-and-maximum-is-quadratic}{Lemma} \(P_l(t)=a+bt^2\), so \(l=0\) or \(l=2\). Hence \(f=f_0+f_2\), and this is the restriction of a quadratic form.
+\end{proof}
+
+\subsection*{Proof of the theorem}
+
+We first consider matrices. Here positivity is not needed.
+
+\begin{theorem}[{Bounded additive functions on the projections of \(M_n(\mathbb C)\), \(n\ge3\), are linear}\unittag{0JO9}]\label{oa:bounded-additive-functions-on-projections-of-matrices-are-linear}
+Let \(3\le n<\infty\), and let \(\mu\) be a bounded real function on the projections of \(M_n(\mathbb C)\) such that \(\mu(p+q)=\mu(p)+\mu(q)\) if \(pq=0\). There is a unique self-adjoint matrix \(\varrho\) with \(\mu(p)=\operatorname{Tr}(\varrho p)\) for every projection \(p\).
+\end{theorem}
+\unitrefs{\cite{OA.3.03:Gle57}}
+\begin{proof}
+For a unit vector \(x\in\mathbb C^n\) let \(F(x)\) be the value of \(\mu\) on the projection onto \(\mathbb Cx\). This is a bounded function, and \(F(\lambda x)=F(x)\) for \(|\lambda|=1\). Let \(x,y\) be orthonormal. Since \(n\ge3\), there is a unit vector \(z\) orthogonal to both. On the unit
+sphere of the real span of \(x,y,z\) the function \(F\) is a bounded frame function. By \unitnumber{oa:bounded-frame-functions-are-quadratic-forms}{Proposition} there is a real number \(\gamma\) with
+\[
+F(ax+by)=a^2F(x)+b^2F(y)+2ab\gamma\qquad(a,b\in\mathbb R,\ a^2+b^2=1).\tag{2}
+\]
+
+The function \(F\) is continuous: by (2) it satisfies a Lipschitz condition on pairs of unit vectors with a real inner product, with a constant that depends only on \(\sup|F|\). Any pair can be brought into this position by multiplying one of the vectors with a number of absolute value
+\(1\), and this does not increase their distance if the inner product becomes nonnegative. Let \(F\) have its maximum at \(x_1\). For a unit vector \(y\) orthogonal to \(x_1\), the function \(a^2F(x_1)+b^2F(y)+2ab\gamma\) has its maximum at \((a,b)=(1,0)\), so \(\gamma=0\). This holds for all multiples
+\(e^{i\theta}y\) as well. Therefore
+\[
+F(ax_1+by)=|a|^2F(x_1)+|b|^2F(y)\qquad(a,b\in\mathbb C,\ |a|^2+|b|^2=1).
+\]
+We continue in the same way in \(x_1^\perp\) and find an orthonormal basis \(x_1,\dots,x_n\) with \(F(x)=\sum_iF(x_i)|\langle x,x_i\rangle|^2\) for all unit vectors \(x\). So \(F(x)=\langle\varrho x,x\rangle\) for the matrix \(\varrho\) with the eigenvectors \(x_i\) and the eigenvalues \(F(x_i)\). By additivity
+\(\mu(p)=\operatorname{Tr}(\varrho p)\) for every projection \(p\). The numbers \(\langle\varrho x,x\rangle\) determine \(\varrho\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:gleason-theorem-for-hilbert-space}{Theorem}]
+For every subspace \(K\subseteq H\) with \(3\le\dim K<\infty\) we have an operator \(\varrho_K\) on \(K\) such that \(\mu(p)=\operatorname{Tr}(\varrho_Kp)\) for the projections onto subspaces of \(K\). By uniqueness \(\langle\varrho_{K'}x,x\rangle=\langle\varrho_Kx,x\rangle\) for \(x\in K\subseteq K'\). These
+numbers lie between \(0\) and \(\mu(1)\) for unit vectors \(x\). So there is a positive operator \(\varrho\in B(H)\) such that \(\langle\varrho x,x\rangle\) is the value of \(\mu\) on the projection onto \(\mathbb Cx\). If \((e_i)\) is an orthonormal basis of \(H\), then
+\(\sum_i\langle\varrho e_i,e_i\rangle=\mu(1)<\infty\), so \(\varrho\) is of trace class. For a projection \(p\) and an orthonormal basis \((e_i)\) of \(pH\) we get \(\mu(p)=\sum_i\langle\varrho e_i,e_i\rangle=\operatorname{Tr}(\varrho p)\). As before, \(\varrho\) is unique.
+\end{proof}
+
+\subsection*{Consequences}
+
+\begin{corollary}[{No additive function on the projections takes only the values \(0\) and \(1\)}\unittag{0JOA}]\label{oa:no-two-valued-additive-function-on-projections}
+Let \(3\le\dim H<\infty\). There is no function \(\mu\) from the projections of \(B(H)\) to \(\{0,1\}\) with \(\mu(1)=1\) and \(\mu(p+q)=\mu(p)+\mu(q)\) for \(p\perp q\).
+\end{corollary}
+\unitrefs{\cite{OA.3.03:Bel66}; \cite{OA.3.03:KS67}}
+\begin{proof}
+Otherwise \(x\mapsto\langle\varrho x,x\rangle\) would be a continuous function on the connected unit sphere with values in \(\{0,1\}\), hence constant. But its values on an orthonormal basis have the sum \(1\).
+\end{proof}
+
+In physical terms, the measured values of all observables of such a system cannot be fixed in advance in a way that respects the relations between commuting observables.
+
+\begin{example}[{In dimension two additive functions on projections need not be linear}\unittag{0JOB}]\label{oa:additive-functions-on-projections-in-dimension-two}
+The projections of rank one in \(M_2(\mathbb C)\) correspond to the points of a sphere, and \(p\) and \(1-p\) to antipodal points. So any function on the sphere with values in \([0,1]\) and \(\mu(s)+\mu(-s)=1\) gives an additive function on the projections. Most of these are not linear.
+\end{example}
+
+The example shows which algebras have to be excluded in a similar theorem for von Neumann algebras. This is \unitnumber{oa:bounded-measures-on-projections-extend-to-linear-maps}{Theorem}.
+
+\subsection*{Notes}
+
+Gleason \cite{OA.3.03:Gle57} answered a question of Mackey. An elementary proof was found by Cooke, Keane and Moran \cite{OA.3.03:CKM85}; \unitnumber{oa:frame-function-with-constant-equator-and-maximum-is-quadratic}{Lemma} is theirs, and the steps in its proof go back to Piron \cite{OA.3.03:Pir76}. \unitnumber{oa:no-two-valued-additive-function-on-projections}{Corollary} was observed by Bell \cite{OA.3.03:Bel66}. Kochen and Specker
+\cite{OA.3.03:KS67} showed that finitely many projections already suffice for the contradiction.
+
+\section{Measures on projections}\label{oa:OA.3.03:n-measures}
+
+Let \(M\) be a von Neumann algebra and \(P(M)\) the set of its projections. A \emph{measure} on \(P(M)\) is a function \(\mu\) with values in a Banach space such that \(\mu(p+q)=\mu(p)+\mu(q)\) whenever \(pq=0\). We call it \emph{bounded} if its values form a bounded set. Every bounded linear map on
+\(M\) restricts to a bounded measure. In this section we prove the converse, which for \(M=B(H)\) and completely additive positive measures is Gleason's theorem~\unitlink{oa:gleason-theorem-for-hilbert-space}{\ref*{oa:gleason-theorem-for-hilbert-space}}.
+
+\begin{theorem}[{Bounded finitely additive measures on projections extend to linear maps (Christensen, Yeadon, Bunce and Wright)}\unittag{0JOC}]\label{oa:bounded-measures-on-projections-extend-to-linear-maps}
+Let \(M\) be a von Neumann algebra without direct summand of type \(\mathrm I_2\), and let \(X\) be a complex Banach space. Every bounded measure \(\mu\colon P(M)\to X\) has a unique extension to a bounded linear map \(M\to X\).
+\end{theorem}
+\unitrefs{\cite{OA.3.03:Chr82}; \cite{OA.3.03:Yea83}; \cite{OA.3.03:Yea84}; \cite{OA.3.03:BW94}; \cite{OA.3.03:Mae89}}
+
+By \unitnumber{oa:additive-functions-on-projections-in-dimension-two}{Example} the type \(\mathrm I_2\) has to be excluded: for a summand \(M_2(Z)\) with \(Z\) abelian we compose a measure of the example with the homomorphism \(M_2(Z)\to M_2(\mathbb C)\) given by a character of \(Z\).
+
+\begin{corollary}[{Probability measures on projections are states, and quasi-linear functionals are linear}\unittag{0JOD}]\label{oa:probability-measures-on-projections-are-states}
+Let \(M\) be as in the theorem.
+\begin{enumerate}
+\item[(a)] Every measure \(\mu\colon P(M)\to[0,1]\) with \(\mu(1)=1\) is the restriction of a unique state of \(M\). The state is normal if and only if \(\mu\) is completely additive.
+\item[(b)] Let \(\omega\colon M_{\mathrm{sa}}\to\mathbb R\) be bounded on the unit ball and linear on the self-adjoint part of every abelian von Neumann subalgebra. Then \(\omega\) is linear.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) Let \(\varphi\) be the linear extension of \(\mu\). Every positive \(x\in M\) is a norm limit of linear combinations of projections with positive coefficients, so \(\varphi(x)\ge0\). The second statement is \unitnumber{oa:complete-projection-additivity-characterizes-complex-normal-functionals}{Corollary}.
+
+(b) Let \(\varphi\) be the linear extension of \(\omega|_{P(M)}\). On an abelian von Neumann subalgebra both \(\omega\) and \(\varphi\) are linear and norm continuous, and they agree on projections. So they agree on the self-adjoint elements of the subalgebra, and every element of \(M_{\mathrm{sa}}\) belongs to such a
+subalgebra.
+\end{proof}
+
+In quantum mechanics (b) means that expectation values which are additive for observables that can be measured together are additive for all observables.
+
+\subsection*{Preparations}
+
+It suffices to consider real valued measures. For complex valued ones we take real and imaginary parts. In general let \(f\in X^*\), and let \(\varphi_f\) be the linear functional that extends \(f\circ\mu\). The proof will show that \(\|\varphi_f\|\le c\|f\|\) with a constant \(c\) that depends only on \(\mu\). By
+uniqueness \(\varphi_f\) is linear in \(f\). So \(x\mapsto(f\mapsto\varphi_f(x))\) is a bounded linear map \(M\to X^{**}\). It maps projections to elements of \(X\). Since the linear combinations of projections are norm dense in \(M\), it maps \(M\) to \(X\). For the same reason the extension is unique.
+
+In the rest of this section \(M\) has no direct summand of type \(\mathrm I_2\), and \(\mu\) is a bounded real valued measure on \(P(M)\) with \(K=\sup|\mu|\). Subalgebras of \(M\) may have a unit different from that of \(M\).
+
+Let \(p_1,\dots,p_n\) be orthogonal projections and \(\lambda_i\in[-1,1]\). Then
+\[
+\bigl|\sum\lambda_i\mu(p_i)\bigr|\le\sum|\mu(p_i)|\le2K,
+\]
+because the projections with \(\mu(p_i)\ge0\) have a sum on which \(\mu\) is at most \(K\), and similarly for the others. So on every abelian von Neumann subalgebra \(B\) the measure extends to a linear functional on \(B_{\mathrm{sa}}\) of norm at most \(2K\). Its value at \(x\) depends only on the algebra generated by
+\(x\). In this way \(\mu\) is extended to a function on \(M_{\mathrm{sa}}\), which we denote again by \(\mu\). We have
+\[
+\begin{gathered}
+\mu(x+y)=\mu(x)+\mu(y)\ \text{ if }xy=yx,\\
+\mu(\lambda x)=\lambda\mu(x),\qquad|\mu(x)|\le2K\|x\| .
+\end{gathered}\tag{1}
+\]
+We call \(\mu\) \emph{linear} on a \(*\)-subalgebra \(N\subseteq M\) if \(\mu(x+y)=\mu(x)+\mu(y)\) for all \(x,y\in N_{\mathrm{sa}}\). The theorem says that \(\mu\) is linear on \(M\).
+
+\subsection*{Two projections}
+
+\begin{lemma}[{A measure on projections is linear on finite-dimensional subalgebras}\unittag{0JOE}]\label{oa:measure-on-projections-is-linear-on-finite-dimensional-subalgebras}
+The measure \(\mu\) is linear on every finite-dimensional \(*\)-subalgebra of \(M\).
+\end{lemma}
+\begin{proof}
+Let \(F\) be such a subalgebra. It is a direct sum of matrix algebras, and by (1) we can treat them separately. So let \(F\cong M_n(\mathbb C)\). The case \(n=1\) is trivial, and for \(n\ge3\) the statement follows from \unitnumber{oa:bounded-additive-functions-on-projections-of-matrices-are-linear}{Theorem}. Let \(n=2\). Then there are orthogonal projections \(e_1,e_2\in F\) and
+\(w\in F\) with \(w^*w=e_1\) and \(ww^*=e_2\), and \(F\) is spanned by \(e_1,e_2,w,w^*\).
+
+For a projection \(h\le e_1\) in \(M\) let \(\hat h=h+whw^*\). We say that \(h\) \emph{has room} if there is a projection \(g\in M\) that is equivalent to \(h\) and orthogonal to \(\hat h\). In this case \(F\hat h\) is contained in an algebra isomorphic to \(M_3(\mathbb C)\), and \(\mu\) is linear on \(F\hat h\). If \(e_1\) is
+the sum of finitely many projections \(h\) with room, then \(\mu\) is linear on \(F\), because \(\hat h\) commutes with \(F\) and \(\mu(x)=\sum_h\mu(x\hat h)\) for \(x\in F_{\mathrm{sa}}\).
+
+Let \(a\) be the largest central projection of \(e_1Me_1\) for which \(aMa\) is abelian. The algebra \((e_1-a)M(e_1-a)\) has no abelian direct summand. So \(e_1-a=h_1+h_2+h_3\) with \(h_1\sim h_2\) and \(h_3\precsim h_1\): this is clear for summands of type \(\mathrm I_n\) with \(2\le n<\infty\), and if there are none,
+then we can take two equivalent halves and \(h_3=0\) (\unitnumber{oa:projection-comparison-and-finite-traces-a-corner-without-abelian-projections-admits-equivalent-halves-and}{Lemma}, \unitnumber{oa:every-properly-infinite-projection-splits-into-two-equivalent-copies-and-admits-a-countable-filling-by-copies}{Statement}). Each \(h_i\) has room, below another one.
+
+It remains to show that \(a\) has room. By the comparison theorem (\unitnumber{oa:periodic-car-arbitrary-comparison}{Theorem}) there is a central projection \(c\) of \(M\) with \(ac\precsim(1-\hat a)c\) and \((1-\hat a)(1-c)\precsim a(1-c)\). The projections below the abelian projection \(a(1-c)\) are of the form \(ac_1\) with central \(c_1\le1-c\)
+(\unitnumber{oa:projection-comparison-and-finite-traces-subprojections-of-an-abelian-projection-are-exactly-its-central-cuts}{Lemma}). So \((1-\hat a)(1-c)\sim ac_1\) for such a \(c_1\), which we may take as the central support of \(ac_1\), and \(a(c+c_1)\) has room. The central projection \(c_2=1-c-c_1\) satisfies \((1-\hat a)c_2=0\). So \(c_2=ac_2+waw^*c_2\) is the sum of two equivalent abelian projections. Since \(M\) has no direct summand of type \(\mathrm I_2\), we have \(c_2=0\).
+\end{proof}
+
+We write elements of the algebra generated by \(e_1Me_1\) and \(w\), for \(w^*w=e_1\) and \(ww^*=e_2\perp e_1\), as matrices over \(e_1Me_1\): the matrix with the entries \(x_{11},x_{12},x_{21},x_{22}\) stands for \(x_{11}+x_{12}w^*+wx_{21}+wx_{22}w^*\). For \(\theta=\theta^*\in e_1Me_1\) let
+\[
+p_\theta=\begin{pmatrix}\cos^2\theta&\cos\theta\sin\theta\\\cos\theta\sin\theta&\sin^2\theta\end{pmatrix}.\tag{2}
+\]
+Two projections \(p,q\) in generic position are of this form: there are \(w\) and \(\theta\) with \(0\le\theta\le\frac\pi2\), \(p=p_0=e_1\), \(q=p_\theta\) and \(\|p-q\|=\|\sin\theta\|\) (\unitnumber{oa:projection-two-projections-in-generic-position-have-the-cosinesine-matrix-form}{Proposition}). In general \(1\) is the sum of the projections \(p\wedge q\), \(p\wedge(1-q)\), \((1-p)\wedge q\), \((1-p)\wedge(1-q)\), on
+which \(p\) and \(q\) are \(0\) or \(1\), and of a projection that commutes with \(p\) and \(q\) and in which they are in generic position (\unitnumber{oa:projection-four-central-intersections-separate-the-diagonal-and-generic-parts-of-two-projections}{Lemma}).
+
+\begin{lemma}[{A bounded measure on projections is norm continuous}\unittag{0JOF}]\label{oa:measure-on-projections-is-norm-continuous}
+If \(p,q\in P(M)\) and \(\|p-q\|<1\), then \(|\mu(p)-\mu(q)|\le4K\|p-q\|\).
+\end{lemma}
+\begin{proof}
+Since \(\|p-q\|<1\), we have \(p\wedge(1-q)=(1-p)\wedge q=0\). So \(p\) and \(q\) differ only in the generic part, and we may assume that \(p=p_0\) and \(q=p_\theta\ne p\). Here only \(p\) and \(q\) are cut down. The algebra remains \(M\), because the corner in which \(p\) and \(q\) are in generic position can be of type \(\mathrm I_2\). Let \(2\alpha=\arcsin\|p-q\|\), so \(0\le\theta\le2\alpha<\frac\pi2\) and \(\alpha>0\). We use a projection \(r\) that has the same constant angle with
+\(p\) and \(q\). Let
+\[
+\varphi=\arccos\frac{\tan\theta}{\tan2\alpha},\qquad\xi=\begin{pmatrix}\cos\alpha\\e^{i\varphi}\sin\alpha\end{pmatrix},\qquad\eta=\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix},\qquad r=\xi\xi^* .
+\]
+The entries commute, \(\xi^*\xi=1\), and \(q=\eta\eta^*\). We compute
+\[
+|\eta^*\xi|^2=\cos^2\alpha\cos^2\theta+\sin^2\alpha\sin^2\theta+\sin2\alpha\cos\varphi\sin\theta\cos\theta=\cos^2\alpha .
+\]
+Hence \(prp=\cos^2\alpha\,p\) and \(rpr=\cos^2\alpha\,r\), and the same with \(q\) in place of \(p\). So \(p\) and \(r\) generate an algebra isomorphic to \(M_2(\mathbb C)\), in which \(\|p-r\|=\sin\alpha\). By \unitnumber{oa:measure-on-projections-is-linear-on-finite-dimensional-subalgebras}{Lemma} and (1) we have \(|\mu(p)-\mu(r)|\le2K\sin\alpha\), and similarly for \(q\). Since
+\(\sin\alpha\le\sin2\alpha=\|p-q\|\), the claim follows.
+\end{proof}
+
+\begin{lemma}[{A measure on projections and the pinching of a projection by another}\unittag{0JOG}]\label{oa:measure-on-projections-and-pinching-by-a-projection}
+Let \(p,e\in P(M)\) and \(s=2e-1\). Then
+\[
+\mu(p)+\mu(sps)=2\mu(epe)+2\mu((1-e)p(1-e)).
+\]
+\end{lemma}
+\begin{proof}
+On the parts where \(p\) and \(e\) commute both sides are equal to \(2\mu(p)\). So we may assume that \(e=p_0\) and \(p=p_\theta\). Then \(sps=p_{-\theta}\). If \(\theta\) has finite spectrum, then \(p\) and \(e\) belong to a finite-dimensional algebra. By \unitnumber{oa:measure-on-projections-is-linear-on-finite-dimensional-subalgebras}{Lemma}
+\[
+\mu(p_\theta)+\mu(p_{-\theta})=\mu(p_\theta+p_{-\theta})=2\mu(\cos^2\theta+w\sin^2\theta\,w^*),
+\]
+and this is the assertion. In general \(\theta\) is the norm limit of elements \(\theta_k\) with finite spectrum in the von Neumann algebra generated by \(\theta\). The left-hand sides converge by \unitnumber{oa:measure-on-projections-is-norm-continuous}{Lemma}, and the right-hand sides because \(\mu\) is norm continuous on abelian algebras.
+\end{proof}
+
+\subsection*{Three blocks}
+
+\begin{lemma}[{Linearity on pairs of blocks implies linearity on three blocks}\unittag{0JOH}]\label{oa:measure-on-projections-linear-on-pairs-of-three-blocks}
+Let \(e\in M\) be the sum of three orthogonal projections \(e_1,e_2,e_3\). If \(\mu\) is linear on \((e_i+e_j)M(e_i+e_j)\) for all \(i\ne j\), then \(\mu\) is linear on \(eMe\).
+\end{lemma}
+\begin{proof}
+For \(x\in(eMe)_{\mathrm{sa}}\) let
+\[
+\varphi(x)=\sum_i\mu(e_ixe_i)+\sum_{i<j}\mu(e_ixe_j+e_jxe_i).
+\]
+By assumption \(\varphi\) is linear, and it agrees with \(\mu\) on the three given corners. Let \(\nu=\mu-\varphi\) on \((eMe)_{\mathrm{sa}}\), and \(s_i=2e_i-e\). The identity of \unitnumber{oa:measure-on-projections-and-pinching-by-a-projection}{Lemma} holds for \(\mu\) and for the linear functional \(\varphi\), so it holds for \(\nu\): for every projection \(p\le e\)
+\[
+\nu(p)+\nu(s_ips_i)=2\nu(e_ipe_i)+2\nu((e-e_i)p(e-e_i))=0 .
+\]
+So \(\nu\) changes its sign if \(p\) is replaced by \(s_ips_i\). But \(s_1s_2s_3=e\). We conclude that \(\nu(p)=-\nu(p)\). So \(\mu=\varphi\) on projections, and hence on \((eMe)_{\mathrm{sa}}\).
+\end{proof}
+
+\subsection*{Corners}
+
+\begin{proposition}[{A measure on projections is linear on a corner that has two further copies}\unittag{0JOI}]\label{oa:measure-on-projections-is-linear-on-a-corner-with-two-further-copies}
+Let \(e,f_1,f_2\in M\) be mutually orthogonal equivalent projections. Then \(\mu\) is linear on \(N=eMe\).
+\end{proposition}
+
+We need two lemmas. The first one shows that the failure of additivity is invariant under unitaries of \(N\).
+
+\begin{lemma}[{The defect of additivity is invariant under unitaries of the corner}\unittag{0JOJ}]\label{oa:defect-of-additivity-is-invariant-under-unitaries}
+For positive \(x,y\in M\) let \(d(x,y)=\mu(x+y)-\mu(x)-\mu(y)\). If \(x,y\in N\), then \(d(uxu^*,uyu^*)=d(x,y)\) for every unitary \(u\in N\).
+\end{lemma}
+\begin{proof}
+Since \(d(\lambda x,\lambda y)=\lambda d(x,y)\) for \(\lambda>0\), we may assume that \(x+y\le\frac12\). We identify \((e+f_1+f_2)M(e+f_1+f_2)\) with \(M_3(N)\), write \(1\) for the unit \(e\) of \(N\) in the matrices, and consider the rows
+\[
+r_1=\bigl(x^{1/2},\,(1-x)^{1/2},\,0\bigr),\qquad r_2=\bigl(y^{1/2},\,-y^{1/2}x^{1/2}(1-x)^{-1/2},\,b\bigr),
+\]
+with \(b=(1-y^{1/2}(1-x)^{-1}y^{1/2})^{1/2}\). The root exists because \(y\le1-x\). We have \(r_1r_1^*=r_2r_2^*=1\) and \(r_1r_2^*=0\). So \(p=r_1^*r_1\) and \(q=r_2^*r_2\) are orthogonal projections in \(M_3(N)\) with \(epe=x\) and \(eqe=y\).
+
+Let \(f=f_1+f_2\) and \(s=2e-1\). We apply \unitnumber{oa:measure-on-projections-and-pinching-by-a-projection}{Lemma} to \(p\), to \(q\) and to \(p+q\). Since \(\mu(p+q)=\mu(p)+\mu(q)\), and the same for \(sps\) and \(sqs\), we obtain
+\[
+d(x,y)+d(fpf,fqf)=0 .
+\]
+If we replace \(p\) and \(q\) by \((u+f)p(u+f)^*\) and \((u+f)q(u+f)^*\), then \(x\) and \(y\) are replaced by \(uxu^*\) and \(uyu^*\), but \(fpf\) and \(fqf\) do not change.
+\end{proof}
+
+\begin{lemma}[{Unitarily invariant bounded measures on projections are linear}\unittag{0JOK}]\label{oa:unitarily-invariant-measures-on-projections-are-linear}
+Let \(N\) be a von Neumann algebra and \(\nu\) a bounded real valued measure on \(P(N)\) with \(\nu(upu^*)=\nu(p)\) for all unitaries \(u\in N\). Then \(\nu\) is linear on \(N\).
+\end{lemma}
+\begin{proof}
+The extension of \(\nu\) to \(N_{\mathrm{sa}}\) with the properties (1) exists for every von Neumann algebra \(N\). Equivalent orthogonal projections \(p,q\) are exchanged by a unitary, namely by \(v+v^*+(1-p-q)\) if \(v^*v=p\) and \(vv^*=q\). So \(\nu(p)=\nu(q)\) in this case.
+
+Let \(z_0\) be the central projection for which \(Nz_0\) is finite and \(N(1-z_0)\) is properly infinite (\unitnumber{oa:every-corner-unit-has-a-unique-largest-finite-central-part-and-properly-infinite-complement-when-nonzero}{Proposition}), let \(T\) be the centre valued trace of \(Nz_0\) (\unitnumber{oa:finite-algebras-and-normal-traces-the-normalized-center-valued-trace-classifies-scalar-traces-and-orders}{Theorem}), and let \(\beta\) be the linear extension of \(\nu\) to the centre of \(Nz_0\). Then \(\lambda(x)=\beta(T(xz_0))\) is a bounded linear functional on \(N\) that is invariant under
+unitaries. We show that \(\nu=\lambda\) on \(P(N)\).
+
+The difference \(\nu'=\nu-\lambda\) is a bounded invariant measure. It vanishes on central projections \(z\). This is clear for \(z\le z_0\). Let \(z\le1-z_0\). By \unitnumber{oa:every-properly-infinite-projection-splits-into-two-equivalent-copies-and-admits-a-countable-filling-by-copies}{Statement} we can write \(z=a+b\) and \(a=a_1+a_2\) with \(a\sim b\sim z\) and \(a_1\sim a_2\sim a\). Since \(z-a=b\) and \(z-a_1=a_2+b\) are both equivalent to \(z\), the
+projections \(a\) and \(a_1\) are conjugate by a unitary, and so are \(a\) and \(a_2\). Hence \(\nu'(a)=\nu'(a_1)+\nu'(a_2)=2\nu'(a)\), so \(\nu'(a)=0\). Also \(\nu'(b)=\nu'(a)=0\), and \(\nu'(z)=0\).
+
+Let \(\kappa=\sup\nu'\ge0\) and \(\varepsilon>0\), and let \(p\) be a projection with \(\nu'(p)\ge\kappa-\varepsilon\). By the comparison theorem there is a central projection \(z\) with \(pz\precsim(1-p)z\) and \((1-p)(1-z)\precsim p(1-z)\). Choose
+\[
+p'\le(1-p)z,\quad p'\sim pz,\qquad q'\le p(1-z),\quad q'\sim(1-p)(1-z).
+\]
+Then \(p+p'\) and \(p-q'\) are projections. We have \(\nu'(p')=\nu'(pz)\), and \(\nu'(q')=\nu'((1-p)(1-z))=-\nu'(p(1-z))\) because \(\nu'(1-z)=0\). Therefore
+\[
+\kappa\ge\nu'(p+p')=\nu'(p)+\nu'(pz),\qquad\kappa\ge\nu'(p-q')=\nu'(p)+\nu'(p(1-z)).
+\]
+So \(\nu'(pz)\le\varepsilon\) and \(\nu'(p(1-z))\le\varepsilon\), and \(\kappa-\varepsilon\le\nu'(p)\le2\varepsilon\). As \(\varepsilon\) was arbitrary, \(\kappa=0\). The same argument applies to \(-\nu'\). So \(\nu'=0\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:measure-on-projections-is-linear-on-a-corner-with-two-further-copies}{Proposition}]
+We look for a bounded linear functional \(\psi\) on \(N\) such that \(\mu+\psi\) is invariant under unitaries. For a unitary \(u\in N\) let
+\[
+\varphi_u(x)=\mu(uxu^*)-\mu(x)\qquad(x\in N_{\mathrm{sa}}).
+\]
+By \unitnumber{oa:defect-of-additivity-is-invariant-under-unitaries}{Lemma} \(\varphi_u\) is additive on positive elements. Moreover \(\varphi_u(\lambda x)=\lambda\varphi_u(x)\) for \(\lambda\in\mathbb R\), and \(\varphi_u(x)=\varphi_u(x_+)-\varphi_u(x_-)\) by (1). So \(\varphi_u\) is linear, with \(\|\varphi_u\|\le4K\). Let \(V\) be the Banach space of self-adjoint
+bounded functionals on \(N\), and \(A=\{\varphi_u\}\subseteq V\). For \(\psi\in V\) put
+\[
+\alpha_u(\psi)(x)=\varphi_u(x)+\psi(uxu^*).
+\]
+These are affine isometries of \(V\). Since \(\varphi_{vu}(x)=\varphi_u(x)+\varphi_v(uxu^*)\), they form a group, and \(\alpha_u(A)=A\). We show that they have a common fixed point.
+
+Let \(W=N^{**}\) be the enveloping von Neumann algebra, so that \(N^*\) is its predual. Then \(W^*=N^*\oplus S\), where \(S\) is the space of singular functionals, and \(\|\psi+\sigma\|=\|\psi\|+\|\sigma\|\) for \(\psi\in N^*\) and \(\sigma\in S\), because the decomposition is given by a central projection of \(W^{**}\)
+(\unitnumber{oa:normal-and-singular-functional-central-summands}{Definition}). For self-adjoint \(\omega\in W^*\) let \(\varrho(\omega)=\sup_{a\in A}\|a-\omega\|\). This function is convex and lower semicontinuous for \(\sigma(W^*,W)\), and it tends to infinity with \(\|\omega\|\). So the set \(E\) on which it attains its minimum is not empty, convex and \(\sigma(W^*,W)\)-compact.
+For \(\omega=\psi+\sigma\) as above \(\varrho(\omega)=\varrho(\psi)+\|\sigma\|\). Hence \(E\subseteq V\). On \(N^*\) the topology \(\sigma(W^*,W)\) is the weak topology of the Banach space \(N^*\). So \(E\) is weakly compact. As \(\alpha_u\) is an isometry with \(\alpha_u(A)=A\), we have \(\alpha_u(E)=E\). By the theorem of
+Ryll-Nardzewski (\unitnumber{oa:finite-free-actions-and-coboundaries-affine-norm-isometric-group-actions-on-weakly-compact-convex-banach-sets}{Theorem}) there is a \(\psi\in E\) with \(\alpha_u(\psi)=\psi\) for all \(u\).
+
+This means \(\mu(uxu^*)+\psi(uxu^*)=\mu(x)+\psi(x)\) for all \(x\in N_{\mathrm{sa}}\) and all unitaries \(u\in N\). By \unitnumber{oa:unitarily-invariant-measures-on-projections-are-linear}{Lemma} \(\mu+\psi\) is linear on \(N\), and so is \(\mu\).
+\end{proof}
+
+\subsection*{Proof of the theorem}
+
+\begin{proof}[Proof of \unitnumber{oa:bounded-measures-on-projections-extend-to-linear-maps}{Theorem}]
+We have to show that a bounded real valued measure \(\mu\) is linear on \(M\). Let \(y\) be the central projection for which \(My\) is the sum of the direct summands of type \(\mathrm I_n\) of \(M\) with \(n<64\). It suffices to show that \(\mu\) is linear on \(M(1-y)\) and on \(My\).
+
+\emph{The part \(M(1-y)\).} Its unit has the form \(e_1+\dots+e_8+e_9\) with orthogonal projections such that \(e_1,\dots,e_8\) are equivalent and \(e_9\precsim e_1\). Indeed, in a summand of type \(\mathrm I_n\) with \(64\le n<\infty\) we divide \(n\) by \(8\) with remainder, and in the rest we take three times
+equivalent halves (\unitnumber{oa:projection-comparison-and-finite-traces-a-corner-without-abelian-projections-admits-equivalent-halves-and}{Lemma}, \unitnumber{oa:every-properly-infinite-projection-splits-into-two-equivalent-copies-and-admits-a-countable-filling-by-copies}{Statement}) and \(e_9=0\). For \(J\subseteq\{1,\dots,9\}\) let \(e_J=\sum_{i\in J}e_i\). If \(J\) has two elements, then there are two further projections that are equivalent to \(e_J\) and orthogonal to \(e_J\) and to each other, since the other blocks contain enough copies of \(e_1\) and
+\(e_9\). So \(\mu\) is linear on \(e_JMe_J\) by \unitnumber{oa:measure-on-projections-is-linear-on-a-corner-with-two-further-copies}{Proposition}. If \(J\) has more than two elements, we divide it into three nonempty parts and use \unitnumber{oa:measure-on-projections-linear-on-pairs-of-three-blocks}{Lemma} and induction. For \(J=\{1,\dots,9\}\) we get \(e_JMe_J=M(1-y)\).
+
+\emph{The part \(My\).} This is a finite direct sum of algebras \(M_n(Z)\) with abelian von Neumann algebras \(Z\). Let \(S\) be the union of the subalgebras \(M_n(Z_0)\), where \(Z_0\) is the span of a finite partition of \(1\) into projections of \(Z\). This is a norm dense \(*\)-subalgebra of \(M_n(Z)\). By \unitnumber{oa:measure-on-projections-is-linear-on-finite-dimensional-subalgebras}{Lemma}
+\(\mu\) is linear on \(S\), and it is bounded there, so there is a bounded linear functional \(\varphi\) on \(M_n(Z)\) with \(\varphi=\mu\) on \(S_{\mathrm{sa}}\). A projection \(p\in M_n(Z)\) is the limit of projections \(p_k\in S\), for instance of spectral projections \(\chi_{(1/2,\infty)}(x_k)\) of elements
+\(x_k\in S_{\mathrm{sa}}\) with \(x_k\to p\). By \unitnumber{oa:measure-on-projections-is-norm-continuous}{Lemma} \(\mu(p)=\lim\mu(p_k)=\lim\varphi(p_k)=\varphi(p)\). So \(\mu=\varphi\) on \(M_n(Z)_{\mathrm{sa}}\).
+
+Thus \(\mu\) is linear on \(M\). By (1) its complex linear extension has norm at most \(4K\), which gives the constant \(c\) needed at the beginning.
+\end{proof}
+
+\subsection*{Notes}
+
+Mackey asked for a determination of all measures on projections, and Gleason \cite{OA.3.03:Gle57} answered the question for \(B(H)\). For von Neumann algebras Christensen \cite{OA.3.03:Chr82} proved the theorem for positive measures in the case of type \(\mathrm I\) and for properly infinite algebras, and Yeadon \cite{OA.3.03:Yea83},
+\cite{OA.3.03:Yea84} for finite algebras. Independently, Paszkiewicz \cite{OA.3.03:Pas85} treated factors. A complete exposition was given by Maeda \cite{OA.3.03:Mae89}. The case of measures with values in a Banach space is due to Bunce and Wright \cite{OA.3.03:BW94}. The proof given here is a different one. Its main step is the passage
+to an invariant measure in \unitnumber{oa:measure-on-projections-is-linear-on-a-corner-with-two-further-copies}{Proposition}. The argument for the existence of the fixed point is that of Bader, Gelander and Monod \cite{OA.3.03:BGM12}.
+
 \section{Estimates in the trace norm}\label{oa:OA.3.03:g16}
 
 \subsection{Unitary comparison in tracial distance}\label{oa:OA.3.03:s109}
@@ -8707,6 +9134,152 @@ A subsequence of the bounded scalars \(c_n\) converges to some \(c\). Along it, 
 \end{lemma}
 \unitrefs{\cite[{V §1, pp. 306–308, generic two-projection matrix, Theorem 1.41 and Definition 1.42, sine and cosine}]{OA.3.03:Tak79}}
 
+\section{Contractibility of the unitary group}\label{oa:OA.3.03:n-kuiper}
+
+The unitary groups \(U(n)\) have a rich topology: the determinant, for instance, gives an isomorphism of \(\pi_1(U(n))\) onto \(\mathbb Z\). Kuiper discovered that nothing of this is left on an infinite-dimensional Hilbert space. There the unitary group
+is contractible, even in the norm topology. The same holds for every properly infinite von Neumann algebra.
+
+\begin{theorem}[{The unitary group of a properly infinite von Neumann algebra is contractible in norm (Kuiper; Br\"uning and Willgerodt)}\unittag{0JOL}]\label{oa:unitary-group-of-a-properly-infinite-algebra-is-contractible}
+Let \(M\) be a properly infinite von Neumann algebra. The group \(U(M)\) of unitary elements and the group \(GL(M)\) of invertible elements are contractible in the norm topology.
+\end{theorem}
+\unitrefs{\cite{OA.3.03:Kui65}; \cite{OA.3.03:Bre67}; \cite{OA.3.03:BW76}}
+
+The proof has three steps. Given a compact family of unitaries \(f(s)\), we first find a large projection \(e\) that the family moves into a position almost orthogonal to a second large projection. This leaves enough room to deform the family until
+\(f(s)e=e\). Then the family lives on \(1-e\), and an infinite repetition on \(e\) makes it trivial.
+
+\subsection*{Finding room}
+
+\begin{lemma}[{Finitely many elements move a large projection almost off a second one}\unittag{0JOM}]\label{oa:large-projections-moved-into-almost-orthogonal-position}
+Let \(M\) be properly infinite, \(F\subset M\) a finite set and \(\varepsilon>0\). There are projections \(e,e'\in M\), both equivalent to \(1\), with \(\|e'ge\|\le\varepsilon\) for all \(g\in F\).
+\end{lemma}
+\begin{proof}
+\emph{Reduction to countably decomposable algebras.} Since \(M\) is properly infinite, \(1\) is the sum of a sequence of projections equivalent to \(1\) (\unitnumber{oa:every-properly-infinite-projection-splits-into-two-equivalent-copies-and-admits-a-countable-filling-by-copies}{Statement}). So there are matrix units \((u_{kl})_{k,l\in\mathbb N}\) in \(M\) with \(\sum_ku_{kk}=1\). Let \(W\)
+be the countable set of all products of elements of \(F\), of \(F^*\) and of the \(u_{kl}\), together with \(1\). If \(s\in M\) is a countably decomposable projection, then the left support of \(ws\) is equivalent to a subprojection of \(s\) for every \(w\in W\), and the join \(r\) of
+these left supports is again countably decomposable (\unitnumber{oa:subprojections-and-countable-joins-of-sigma-finite-projections}{Lemma}). The range of \(r\) is invariant under \(W=W^*\). So \(r\) commutes with \(F\) and with the \(u_{kl}\). By Zorn's lemma \(1\) is a sum of orthogonal countably decomposable projections \(r_\alpha\)
+that commute with \(F\) and with the \(u_{kl}\). Thus \(F\) lies in the subalgebra \(\bigoplus_\alpha r_\alpha Mr_\alpha\) of \(M\). Each \(r_\alpha Mr_\alpha\) is countably decomposable, and it is properly infinite because it contains the matrix units
+\(r_\alpha u_{kl}\). It suffices to prove the lemma in each of them with the same \(\varepsilon\), and there we may also cut by central projections. So let \(M\) be countably decomposable, and either of type III or semifinite (\unitnumber{oa:projection-central-type-decomposition-and-the-finite-and-properly-infinite-parts-of-a-projection}{Theorem}).
+
+\emph{Type III.} Here every projection with central support \(1\) is equivalent to \(1\) (\unitnumber{oa:a-countably-decomposable-projection-embeds-into-every-properly-infinite-projection-dominating-its-central}{Theorem}). Write \(1=\sum_kp_k\) with \(p_k\sim1\), and put \(e_n'=\sum_{k\ge n}p_k\) and \(h_n=\sum_{g\in F}g^*e'_ng\). Then \(h_n\to0\) strongly. Let \(q_n\) be the
+spectral projection of \(h_n\) for \([0,\varepsilon^2]\). From \(1-q_n\le\varepsilon^{-2}h_n\) we see that \(q_n\to1\) strongly. So the central supports \(c(q_n)\) have supremum \(1\), and there are orthogonal central projections \(z_n\le c(q_n)\) with sum \(1\). The projections
+\(e=\sum_nz_nq_n\) and \(e'=\sum_nz_ne'_n\) have central support \(1\), and
+\[
+\|z_ne'_ngq_n\|^2\le\|q_ng^*e'_ngq_n\|\le\|q_nh_nq_n\|\le\varepsilon^2\qquad(g\in F).
+\]
+
+\emph{Semifinite algebras.} Let \(a\in M\) be a finite projection with central support \(1\) (\unitnumber{oa:every-semifinite-von-neumann-algebra-has-a-finite-projection-of-full-central-support}{Lemma}). We choose one after the other projections \(a_1,a_1',a_2,a_2',\dots\) equivalent to \(a\), such that
+\begin{itemize}
+\item \(a_j\) is orthogonal to \(a_i\) and to the right support of \(a_i'g\) for \(i<j\) and \(g\in F\),
+\item \(a_j'\) is orthogonal to \(a_i'\) for \(i<j\) and to the left support of \(ga_i\) for \(i\le j\) and \(g\in F\).
+\end{itemize}
+This is possible. In each step finitely many finite projections have to be avoided, and their join \(t\) is finite (\unitnumber{oa:the-join-of-two-finite-projections-is-finite}{Statement}). By comparison (\unitnumber{oa:projection-central-comparison-and-strict-trichotomy-in-a-factor}{Theorem}) there is a central projection \(z\) with \(z(1-t)\precsim za\) and
+\((1-z)a\precsim(1-z)(1-t)\). Then \(z\) is the join of the finite projections \(zt\) and \(z(1-t)\). Since \(M\) is properly infinite, \(z=0\), and \(a\precsim1-t\). Now \(1\) is a sum of countably many projections equivalent to \(a\) (\unitnumber{oa:lacunary-central-support-filling}{Lemma}). Hence
+\(e=\sum_ia_i\) and \(e'=\sum_ja'_j\) are equivalent to \(1\), and \(a_j'ga_i=0\) for all \(i\) and \(j\) gives \(e'ge=0\) for \(g\in F\).
+\end{proof}
+
+\subsection*{Moving partial isometries}
+
+For a projection \(e\in M\) let \(V_e=\{v\in M:v^*v=e\}\), with the norm metric.
+
+\begin{lemma}[{Paths and unitaries between partial isometries with the same initial projection}\unittag{0JON}]\label{oa:paths-and-unitaries-between-partial-isometries-with-a-common-initial-projection}
+Let \(a,b\in V_e\).
+\begin{enumerate}\renewcommand{\labelenumi}{(\theenumi)}
+\item If \(\|a^*b\|<1\), then
+\[
+c_t(a,b)=(\cos t\,a+\sin t\,b)\,\bigl(e+\sin t\cos t\,(a^*b+b^*a)\bigr)^{-1/2}\qquad(0\le t\le\tfrac\pi2)
+\]
+is a path in \(V_e\) from \(a\) to \(b\). Here the inverse is taken in \(eMe\).
+\item If \(\|a-b\|<\frac12\), then \(y=ba^*+(1-bb^*)(1-aa^*)\) is invertible, and \(u(a,b)=y(y^*y)^{-1/2}\) is a unitary with \(u(a,b)a=b\) and \(u(a,a)=1\).
+\end{enumerate}
+Both \(c_t(a,b)\) and \(u(a,b)\) depend continuously on \(a\), \(b\) and \(t\).
+\end{lemma}
+\begin{proof}
+(1) The bracket is invertible because \(\|\sin t\cos t(a^*b+b^*a)\|\le\|a^*b\|<1\), and it equals \((\cos t\,a+\sin t\,b)^*(\cos t\,a+\sin t\,b)\).
+
+(2) Since \(a^*(1-aa^*)=0\), we have \(y-1=(b-a)a^*-b(b-a)^*(1-aa^*)\). So \(\|y-1\|\le2\|b-a\|<1\), and \(y\) is invertible. Further \(ya=b\) and \(y^*b=a\). Hence \(y^*ya=a\), therefore \((y^*y)^{-1/2}a=a\), and \(u(a,b)a=ya=b\).
+\end{proof}
+
+\begin{proposition}[{Norm continuous compact families of unitaries are null-homotopic}\unittag{0JOO}]\label{oa:norm-continuous-families-of-unitaries-are-null-homotopic}
+Let \(M\) be properly infinite and \(S\) a compact space. Every norm continuous map \(f\colon S\to U(M)\) is homotopic to the constant map \(1\).
+\end{proposition}
+\begin{proof}
+\emph{First step.} The set \(f(S)\cup\{1\}\) is compact. We apply \unitnumber{oa:large-projections-moved-into-almost-orthogonal-position}{Lemma} with \(\varepsilon=\frac14\) to a finite subset \(F\) of it such that every element has distance at most \(\frac14\) from \(F\). This gives projections \(e\sim e'\sim1\) with
+\(\|e'f(s)e\|\le\frac12\) for all \(s\in S\) and \(\|e'e\|\le\frac12\). Let \(x\in M\) satisfy \(x^*x=e\) and \(xx^*=e'\). Then \(f(s)e\), \(x\) and \(e\) belong to \(V_e\), and
+\[
+\|x^*f(s)e\|=\|x^*e'f(s)e\|\le\tfrac12,\qquad\|x^*e\|=\|x^*e'e\|\le\tfrac12 .
+\]
+By \unitnumber{oa:paths-and-unitaries-between-partial-isometries-with-a-common-initial-projection}{Lemma}(1) we can move \(f(s)e\) to \(x\) and then \(x\) to \(e\). This is a homotopy \(c\colon[0,1]\times S\to V_e\) from \(c_0(s)=f(s)e\) to \(c_1(s)=e\). We lift it to unitaries. By uniform continuity there are \(0=t_0<\dots<t_m=1\) with
+\(\|c_t(s)-c_{t_k}(s)\|<\frac12\) for \(t_k\le t\le t_{k+1}\) and all \(s\). Put \(w_0(s)=1\) and
+\[
+w_t(s)=u\bigl(c_{t_k}(s),c_t(s)\bigr)\,w_{t_k}(s)\qquad(t_k\le t\le t_{k+1}).
+\]
+Then \(w_t(s)f(s)e=c_t(s)\) for all \(t\). So \(f\) is homotopic to \(f_1=w_1f\), and \(f_1(s)e=e\). With \(q=1-e\) this means \(f_1(s)=h(s)+e\) for a continuous map \(h\colon S\to U(qMq)\).
+
+\emph{Second step.} Since \(e\sim1\), there are orthogonal projections \(e_k\sim1\) with \(e=\sum_{k\ge1}e_k\) (\unitnumber{oa:every-properly-infinite-projection-splits-into-two-equivalent-copies-and-admits-a-countable-filling-by-copies}{Statement}). Choose \(y_k\in M\) with \(y_k^*y_k=q\) and \(y_ky_k^*\le e_k\) for \(k\ge1\), and let \(y_0=q\). For a sequence \(a_0,a_1,\dots\) in
+\(U(qMq)\) put
+\[
+\Lambda(a_0,a_1,\dots)=\sum_{k\ge0}y_ka_ky_k^*+\Bigl(1-\sum_{k\ge0}y_ky_k^*\Bigr)\in U(M).
+\]
+The distance of two such unitaries is the supremum of the distances of the components. We have \(f_1(s)=\Lambda(h(s),q,q,\dots)\). For \(b\in U(qMq)\) the unitary matrices
+\[
+D_t(b)=\begin{pmatrix}b^*&0\\0&q\end{pmatrix}R_t\begin{pmatrix}b&0\\0&q\end{pmatrix}R_t^*,\qquad
+R_t=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}\qquad(0\le t\le\tfrac\pi2)
+\]
+form a path from the identity to \(\begin{pmatrix}b^*&0\\0&b\end{pmatrix}\) that depends continuously on \(b\). We apply \(D_t(h(s))\) at the same time to the pairs of components \((1,2),(3,4),\dots\) and obtain
+\[
+f_1=\Lambda(h,q,q,q,q,\dots)\simeq\Lambda(h,h^*,h,h^*,h,\dots).
+\]
+Applying \(D_t(h(s)^*)\) to the pairs \((0,1),(2,3),\dots\) we see that the right-hand side is also homotopic to \(\Lambda(q,q,q,\dots)=1\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:unitary-group-of-a-properly-infinite-algebra-is-contractible}{Theorem}]
+By the proposition all homotopy groups of \(U(M)\) vanish. The group \(GL(M)\) is an open subset of the Banach space \(M\), and \((t,g)\mapsto g(g^*g)^{-t/2}\) is a deformation retraction of it onto \(U(M)\). An open subset of a Banach space has the homotopy
+type of a CW complex \cite{OA.3.03:Pal66}. So this holds for \(GL(M)\) and for \(U(M)\). A space of this kind whose homotopy groups all vanish is contractible, by Whitehead's theorem.
+\end{proof}
+
+\subsection*{Finite algebras, other topologies}
+
+For finite algebras the theorem fails. In a factor of type \(\mathrm I_n\) the determinant gives \(\pi_1(U(M))\cong\mathbb Z\). For a \(\mathrm{II}_1\) factor \(\pi_1(U(M))\cong\mathbb R\), by means of the trace (\unitnumber{oa:normalized-trace-winding-identifies-the-norm-topological-unitary-fundamental-group-of-a-type-ii-factor-with}{Theorem}).
+
+In the \(\sigma\)-strong topology contractibility is elementary. A properly infinite algebra is isomorphic to \(M\mathbin{\bar\otimes} B(L^2(0,1))\) (\unitnumber{oa:countable-weight-amplification-properly-infinite-isomorphism}{Statement}). For \(0<t\le1\) let \((v_t\xi)(x)=t^{-1/2}\xi(x/t)\), an isometry of \(L^2(0,1)\) onto \(L^2(0,t)\). Then
+\[
+H_t(u)=(1\otimes v_t)u(1\otimes v_t)^*+1\otimes(1-v_tv_t^*),\qquad H_0(u)=1,
+\]
+is a contraction of the unitary group. For \(t>0\) it is continuous, because \(v_t\) and \(v_t^*\) depend continuously on \(t\) in the strong topology and multiplication is jointly strongly continuous on bounded sets. It is continuous at \(t=0\) because \(\|(1\otimes v_t)u(1\otimes v_t)^*\xi\|=\|(1\otimes v_t^*)\xi\|\to0\), uniformly in \(u\).
+
+\subsection*{Consequences}
+
+\begin{corollary}[{Bundles of infinite-dimensional Hilbert spaces are trivial}\unittag{0JOP}]\label{oa:hilbert-bundles-with-norm-continuous-structure-group-are-trivial}
+Let \(H\) be an infinite-dimensional Hilbert space. Every bundle over a paracompact space with fibre \(H\) and structure group \(U(H)\), in the norm topology, is trivial.
+\end{corollary}
+\unitrefs{\cite{OA.3.03:Kui65}}
+\begin{proof}
+The associated principal bundle has the contractible fibre \(U(H)\). A locally trivial bundle with contractible fibre over a paracompact space has a section \cite{OA.3.03:Dol63}, and a principal bundle with a section is trivial.
+\end{proof}
+
+\begin{corollary}[{The homotopy groups of the projective unitary group of a properly infinite factor}\unittag{0JOQ}]\label{oa:projective-unitary-group-of-a-properly-infinite-factor-homotopy-groups}
+Let \(M\) be a properly infinite factor, and let \(PU(M)=U(M)/\mathbb T\) have the quotient of the norm topology. Then \(\pi_2(PU(M))\cong\mathbb Z\), and all other homotopy groups of \(PU(M)\) vanish.
+\end{corollary}
+\unitrefs{\cite{OA.3.03:DD63}}
+\begin{proof}
+The map \(U(M)\to PU(M)\) is a principal bundle with group \(\mathbb T\): if \(\varphi\) is a state with \(\varphi(u_0)\ne0\), then \([u]\mapsto|\varphi(u)|\,\varphi(u)^{-1}u\) is a continuous section over the open set of all \([u]\) with \(\varphi(u)\ne0\). As \(U(M)\) is
+contractible, the exact homotopy sequence gives \(\pi_n(PU(M))\cong\pi_{n-1}(\mathbb T)\) for \(n\ge1\).
+\end{proof}
+
+So \(PU(H)\) is an Eilenberg--MacLane space \(K(\mathbb Z,2)\), and its classifying space is a \(K(\mathbb Z,3)\). Bundles over a CW complex \(X\) with fibre \(B(H)\) and structure group \(PU(H)\) are therefore classified by \(H^3(X;\mathbb Z)\). This is the class
+of Dixmier and Douady.
+
+\begin{corollary}[{The \(K\)-groups of a properly infinite von Neumann algebra vanish}\unittag{0JOR}]\label{oa:k-groups-of-a-properly-infinite-von-neumann-algebra-vanish}
+The \(K\)-groups of a properly infinite von Neumann algebra vanish.
+\end{corollary}
+\begin{proof}
+The algebras \(M_n(M)\) are properly infinite as well, so \(GL_n(M)\) is contractible for every \(n\). Hence \(K_1(M)=0\). By Bott periodicity \(K_0(M)\) is the limit of the groups \(\pi_1(GL_n(M))\), and these are zero.
+\end{proof}
+
+\subsection*{Notes}
+
+Kuiper \cite{OA.3.03:Kui65} proved the theorem for \(B(H)\) with separable \(H\), Breuer \cite{OA.3.03:Bre67} for factors of type \(\mathrm{II}_\infty\), and Br\"uning and Willgerodt \cite{OA.3.03:BW76} in general. Kuiper's proof already has the two steps of \unitnumber{oa:norm-continuous-families-of-unitaries-are-null-homotopic}{Proposition}. Cuntz and Higson
+\cite{OA.3.03:CH87} proved the analogous theorem for the multiplier algebra of \(A\otimes K(H)\), where \(A\) is a \(C^*\)-algebra with a countable approximate unit. The contraction in the strong topology comes from Dixmier and Douady \cite{OA.3.03:DD63}.
+
 \section{Norm-closed ideals and the bidual}\label{oa:OA.3.03:g20}
 
 \subsection{Universal bidual representations}\label{oa:OA.3.03:s4}
@@ -9518,30 +10091,50 @@ Commutation with \(M\) gives \(r\le ucu^*\) for every physical unitary \(u\). He
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tom59a}
+\bibitem[AA91]{OA.3.03:AA91} C. A. Akemann and J. Anderson, \emph{Lyapunov theorems for operator algebras}, Mem. Amer. Math. Soc. \textbf{94} (1991), no. 458.
 \bibitem[AP19]{OA.3.03:AP19} Claire Anantharaman and Sorin Popa, \emph{An introduction to II₁ factors}, undated draft, supplied PDF generated 19 September 2019.
+\bibitem[BGM12]{OA.3.03:BGM12} U. Bader, T. Gelander and N. Monod, \emph{A fixed point theorem for \(L^1\) spaces}, Invent. Math. \textbf{189} (2012), 143--148.
+\bibitem[Bel66]{OA.3.03:Bel66} J. S. Bell, \emph{On the problem of hidden variables in quantum mechanics}, Rev. Modern Phys. \textbf{38} (1966), 447--452.
 \bibitem[Bla17a]{OA.3.03:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.3.03:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
+\bibitem[Bre67]{OA.3.03:Bre67} M. Breuer, \emph{A generalization of Kuiper's theorem to factors of type \(\mathrm{II}_\infty\)}, J. Math. Mech. \textbf{16} (1967), 917--925.
+\bibitem[BW76]{OA.3.03:BW76} J. Br\"uning and W. Willgerodt, \emph{Eine Verallgemeinerung eines Satzes von N. Kuiper}, Math. Ann. \textbf{220} (1976), 47--58.
+\bibitem[BW94]{OA.3.03:BW94} L. J. Bunce and J. D. M. Wright, \emph{The Mackey--Gleason problem for vector measures on projections in von Neumann algebras}, J. London Math. Soc. (2) \textbf{49} (1994), 133--149.
+\bibitem[Chr82]{OA.3.03:Chr82} E. Christensen, \emph{Measures on projections and physical states}, Comm. Math. Phys. \textbf{86} (1982), 529--538.
 \bibitem[Con73]{OA.3.03:Con73} Alain Connes, \emph{Une classification des facteurs de type III}, Ann, 1973.
 \bibitem[Con75a]{OA.3.03:Con75a} A. Connes, \emph{Outer conjugacy classes of automorphisms of factors}, 1975.
 \bibitem[Con76a]{OA.3.03:Con76a} Alain Connes, \emph{On the classification of von Neumann algebras and their automorphisms}, IHES/P/76/132, 1976.
+\bibitem[CKM85]{OA.3.03:CKM85} R. Cooke, M. Keane and W. Moran, \emph{An elementary proof of Gleason's theorem}, Math. Proc. Cambridge Philos. Soc. \textbf{98} (1985), 117--128.
+\bibitem[CH87]{OA.3.03:CH87} J. Cuntz and N. Higson, \emph{Kuiper's theorem for Hilbert modules}, in: Operator algebras and mathematical physics, Contemp. Math. \textbf{62}, Amer. Math. Soc., 1987, 429--435.
 \bibitem[DLL95]{OA.3.03:DLL95} Ingrid Daubechies, H. J. Landau and Zeph Landau, \emph{Gabor time-frequency lattices and the Wexler–Raz identity}, Journal of Fourier Analysis and Applications 1 (4), 437–478, 1995.
-\bibitem[Dou66]{OA.3.03:Dou66} Ronald G. Douglas, \emph{On majorization}, factorization, and range inclusion of operators on Hilbert space, 1966.
+\bibitem[DD63]{OA.3.03:DD63} J. Dixmier and A. Douady, \emph{Champs continus d'espaces hilbertiens et de \(C^*\)-alg\`ebres}, Bull. Soc. Math. France \textbf{91} (1963), 227--284.
+\bibitem[Dol63]{OA.3.03:Dol63} A. Dold, \emph{Partitions of unity in the theory of fibrations}, Ann. of Math. (2) \textbf{78} (1963), 223--255.
 \bibitem[DSCD17]{OA.3.03:DSCD17} Yan-Ni Dou, Wei-Juan Shi, Miao-Miao Cui and Hong-Ke Du, \emph{General explicit descriptions for intertwining operators and direct rotations of two orthogonal projections}, Linear Algebra and its Applications, arXiv:1705.05870, 2017.
+\bibitem[Dou66]{OA.3.03:Dou66} Ronald G. Douglas, \emph{On majorization}, factorization, and range inclusion of operators on Hilbert space, 1966.
 \bibitem[EW76]{OA.3.03:EW76} George A. Elliott and E. J. Woods, \emph{The equivalence of various definitions for a properly infinite von Neumann algebra to be approximately finite dimensional}, 1976.
 \bibitem[FM77a]{OA.3.03:FM77a} Jacob Feldman and Calvin C. Moore, \emph{Ergodic equivalence relations, cohomology, and von Neumann algebras. II}, Transactions of the American Mathematical Society 234, 325–359, 1977.
+\bibitem[Gle57]{OA.3.03:Gle57} A. M. Gleason, \emph{Measures on the closed subspaces of a Hilbert space}, J. Math. Mech. \textbf{6} (1957), 885--893.
 \bibitem[Haa75a]{OA.3.03:Haa75a} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
 \bibitem[Hal69]{OA.3.03:Hal69} Paul R. Halmos, \emph{Two subspaces}, Transactions of the American Mathematical Society 144, 1969.
 \bibitem[KP70]{OA.3.03:KP70} Richard V. Kadison and Gert K. Pedersen, \emph{Equivalence in operator algebras}, Mathematica Scandinavica 27, 205–222, 1970.
 \bibitem[KR86]{OA.3.03:KR86} Richard V. Kadison and John R. Ringrose, \emph{Fundamentals of the Theory of Operator Algebras, Volume II: Advanced Theory}, Academic Press; AMS reprint, 1986.
+\bibitem[KS67]{OA.3.03:KS67} S. Kochen and E. P. Specker, \emph{The problem of hidden variables in quantum mechanics}, J. Math. Mech. \textbf{17} (1967), 59--87.
+\bibitem[Kui65]{OA.3.03:Kui65} N. H. Kuiper, \emph{The homotopy type of the unitary group of Hilbert space}, Topology \textbf{3} (1965), 19--30.
+\bibitem[Lya40]{OA.3.03:Lya40} A. Liapounoff, \emph{Sur les fonctions-vecteurs compl\`etement additives}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{4} (1940), 465--478.
+\bibitem[Lin66]{OA.3.03:Lin66} J. Lindenstrauss, \emph{A short proof of Liapounoff's convexity theorem}, J. Math. Mech. \textbf{15} (1966), 971--972.
 \bibitem[Lur11a]{OA.3.03:Lur11a} Jacob Lurie, \emph{Math 261y: von Neumann Algebras}, 2011.
+\bibitem[Mae89]{OA.3.03:Mae89} S. Maeda, \emph{Probability measures on projections in von Neumann algebras}, Rev. Math. Phys. \textbf{1} (1989), 235--290.
 \bibitem[MN36]{OA.3.03:MN36} Francis J. Murray and John von Neumann, \emph{On rings of operators}, Annals of Mathematics 37, 1936.
 \bibitem[MN43]{OA.3.03:MN43} F. J. Murray and J. von Neumann, \emph{On rings of operators. IV}, Annals of Mathematics 44, 1943.
 \bibitem[Myc64]{OA.3.03:Myc64} Jan Mycielski, \emph{Independent sets in topological algebras}, Fundamenta Mathematicae 55(2), 139–147, 1964.
+\bibitem[Pal66]{OA.3.03:Pal66} R. S. Palais, \emph{Homotopy theory of infinite dimensional manifolds}, Topology \textbf{5} (1966), 1--16.
+\bibitem[Pas85]{OA.3.03:Pas85} A. Paszkiewicz, \emph{Measures on projections in \(W^*\)-factors}, J. Funct. Anal. \textbf{62} (1985), 87--117.
 \bibitem[Pet13a]{OA.3.03:Pet13a} Jesse Peterson, \emph{Notes on von Neumann algebras}, 2013.
 \bibitem[Pet13b]{OA.3.03:Pet13b} Jesse Peterson, \emph{Notes on von Neumann algebras (spring 2013)}, 2013.
 \bibitem[Pet20]{OA.3.03:Pet20} Jesse Peterson, \emph{Notes on Operator Algebras}, spring 2020, 2020.
-\bibitem[Pop81a]{OA.3.03:Pop81a} Sorin Popa, \emph{On a problem of R. V}, INCREST preprint 41/1981, 1981.
+\bibitem[Pir76]{OA.3.03:Pir76} C. Piron, \emph{Foundations of quantum physics}, W. A. Benjamin, Reading, Mass., 1976.
 \bibitem[PSS04]{OA.3.03:PSS04} Sorin Popa, Allan M. Sinclair and Roger R. Smith, \emph{Perturbations of subalgebras of type II₁ factors}, Journal of Functional Analysis, 2004.
+\bibitem[Pop81a]{OA.3.03:Pop81a} Sorin Popa, \emph{On a problem of R. V}, INCREST preprint 41/1981, 1981.
 \bibitem[RS89]{OA.3.03:RS89} Iain Raeburn and Allan M. Sinclair, \emph{The C*-algebra generated by two projections}, Mathematica Scandinavica 65, 278–290, 1989.
 \bibitem[Sal22]{OA.3.03:Sal22} Mikael de la Salle, \emph{Orthogonalization of Positive Operator Valued Measures}, Comptes Rendus Mathématique 360, 549–560, 2022.
 \bibitem[Sha17]{OA.3.03:Sha17} Orr Shalit, \emph{Introduction to von Neumann algebras}, 2017.
@@ -9551,5 +10144,7 @@ Commutation with \(M\) gives \(r\le ucu^*\) for every physical unitary \(u\). He
 \bibitem[Tom57]{OA.3.03:Tom57} Jun Tomiyama, \emph{On the projection of norm one in W*-algebras}, Proceedings of the Japan Academy 33, 1957.
 \bibitem[Tom58]{OA.3.03:Tom58} Jun Tomiyama, \emph{Generalized dimension function for W*-algebras of infinite type}, Tohoku Mathematical Journal (2) 10, 121–129, 1958.
 \bibitem[Tom59a]{OA.3.03:Tom59a} Jun Tomiyama, \emph{On the projection of norm one in W*-algebras, III}, Tôhoku Mathematical Journal 11, 125–129, 1959.
+\bibitem[Yea83]{OA.3.03:Yea83} F. J. Yeadon, \emph{Measures on projections in \(W^*\)-algebras of type \(\mathrm{II}_1\)}, Bull. London Math. Soc. \textbf{15} (1983), 139--145.
+\bibitem[Yea84]{OA.3.03:Yea84} F. J. Yeadon, \emph{Finitely additive measures on projections in finite \(W^*\)-algebras}, Bull. London Math. Soc. \textbf{16} (1984), 145--150.
 \end{thebibliography}
 \endgroup

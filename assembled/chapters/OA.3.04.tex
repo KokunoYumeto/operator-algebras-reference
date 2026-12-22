@@ -44,6 +44,13 @@ The chapter constructs scalar and centre-valued traces on finite and semifinite 
 \item \unitlink{oa:projection-and-basic-construction-in-a-factor-with-a-faithful-tracial-state-the-trace-orders-projections-and}{Uniqueness of the tracial state on a finite factor} \mainref{oa:projection-and-basic-construction-in-a-factor-with-a-faithful-tracial-state-the-trace-orders-projections-and}
 \item \unitlink{oa:car-fock-and-quasifree-states-unique-trace-half-state-and-type}{Tracial state of the CAR algebra and its factor} \mainref{oa:car-fock-and-quasifree-states-unique-trace-half-state-and-type}
 \item \unitlink{oa:compatible-faithful-traces-on-finite-path-blocks-and-their-af-limit}{Traces on AF path algebras} \mainref{oa:compatible-faithful-traces-on-finite-path-blocks-and-their-af-limit}
+\item \unitlink{oa:exact-averages-in-a-ii-one-factor}{Exact averaging theorem in \(\mathrm{II}_1\) factors} \mainref{oa:exact-averages-in-a-ii-one-factor}
+\item \unitlink{oa:commutators-in-a-ii-one-factor-are-the-elements-of-trace-zero}{Commutators in \(\mathrm{II}_1\) factors} \mainref{oa:commutators-in-a-ii-one-factor-are-the-elements-of-trace-zero}
+\item \unitlink{oa:every-element-of-a-properly-infinite-algebra-is-the-sum-of-two-commutators}{Commutators in properly infinite algebras} \mainref{oa:every-element-of-a-properly-infinite-algebra-is-the-sum-of-two-commutators}
+\item \unitlink{oa:norm-closed-unitary-orbits-and-the-spectral-scale}{Unitary orbits and the spectral scale} \mainref{oa:norm-closed-unitary-orbits-and-the-spectral-scale}
+\item \unitlink{oa:schur-horn-theorem-in-ii-one-factors}{Schur–Horn theorem in \(\mathrm{II}_1\) factors} \mainref{oa:schur-horn-theorem-in-ii-one-factors}
+\item \unitlink{oa:characterizations-of-majorization-in-a-ii-one-factor}{Characterizations of majorization} \mainref{oa:characterizations-of-majorization-in-a-ii-one-factor}
+\item \unitlink{oa:projections-with-a-prescribed-diagonal}{Kadison's carpenter problem} \mainref{oa:projections-with-a-prescribed-diagonal}
 \end{mainresults}
 
 \section{Traces, their supports and normality}\label{oa:OA.3.04:g1}
@@ -3163,6 +3170,494 @@ First, the set
 \begin{proof}
 is norm closed. Given a convergent sequence in that set, choose representatives \(a_n\in M_1\) and pass to a subsequence whose successive squared GNS distances satisfy \unitlink{oa:finite-maximal-central-patches-lift-a-quotient-sequence-with-summably-small-tracial-increments}{(1.1)}, with, for example, \(\varepsilon_n=2^{-n}\). \unitnumber{oa:finite-maximal-central-patches-lift-a-quotient-sequence-with-summably-small-tracial-increments}{Lemma}--\unitlink{oa:finite-maximal-a-weak-cluster-point-realizes-a-uniform-centre-valued-l2-tail-bound}{\ref*{oa:finite-maximal-a-weak-cluster-point-realizes-a-uniform-centre-valued-l2-tail-bound}} supply \(b\in M_1\) with the same vector limit. This proves sequential closedness, hence closedness in the Hilbert-space metric.
 \end{proof}
+
+\section{Exact averages and commutators}\label{oa:OA.3.04:n-averaging}
+
+Dixmier's approximation theorem says that averages of the unitary conjugates of an element come arbitrarily close, in norm, to an element of the centre (\unitnumber{oa:dixmier-averaging-convergent-simultaneous-central-limits}{Theorem}). In a \(\mathrm{II}_1\) factor the average can be made exact. A single unitary of
+finite order suffices, and it can be chosen for finitely many elements at the same time. It follows that the commutators in a \(\mathrm{II}_1\) factor are exactly the elements of trace zero.
+
+In this section, up to the last subsection, \(M\) is a factor of type \(\mathrm{II}_1\) with normalized trace \(\tau\).
+
+\begin{theorem}[{Exact averages by a finite partition in a \(\mathrm{II}_1\) factor (Cao, Fang, Wen and Yao)}\unittag{0JOS}]\label{oa:exact-averages-in-a-ii-one-factor}
+Let \(x_1,\dots,x_n\in M\). There are projections \(e_1,\dots,e_N\in M\) with sum \(1\) such that
+\[
+e_ix_je_i=\tau(x_j)e_i\qquad(1\le i\le N,\ 1\le j\le n).
+\]
+Consequently \(\frac1N\sum_{k=0}^{N-1}u^kx_ju^{-k}=\tau(x_j)1\) for all \(j\), where \(u=\sum_i\omega^ie_i\) and \(\omega=e^{2\pi i/N}\).
+\end{theorem}
+\unitrefs{\cite{OA.3.04:CFY24}; \cite{OA.3.04:WFY24}}
+
+The proof takes up the greater part of this section. We first draw some conclusions.
+
+\begin{corollary}[{Commutators in a \(\mathrm{II}_1\) factor are the elements of trace zero}\unittag{0JOT}]\label{oa:commutators-in-a-ii-one-factor-are-the-elements-of-trace-zero}
+\leavevmode
+\begin{enumerate}\renewcommand{\labelenumi}{(\theenumi)}
+\item An element \(x\in M\) is a commutator \(ab-ba\) with \(a,b\in M\) if and only if \(\tau(x)=0\).
+\item If \(x\) is self-adjoint and \(\tau(x)=0\), then \(x=zz^*-z^*z\) for some \(z\in M\), and \(x=w+w^*\) for some nilpotent \(w\in M\).
+\item Every linear functional \(\varphi\) on \(M\) with \(\varphi(ab)=\varphi(ba)\) for all \(a,b\) is a multiple of \(\tau\). No continuity is assumed.
+\item Every element of \(M\) is the sum of a normal and a nilpotent element.
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{OA.3.04:WFY24}}
+\begin{proof}
+Let \(\tau(x)=0\), and take \(e_i\) and \(u\) as in the theorem for \(x\). So \(e_ixe_i=0\). Put
+\[
+y=\sum_{i\ne l}(1-\omega^{i-l})^{-1}e_ixe_l .
+\]
+Then \(y-uyu^*=x\), and hence \(x=ab-ba\) with \(a=yu^*\) and \(b=u\). If \(x\) is self-adjoint, then so is \(y\). In this case let \(\lambda\ge\|y\|\) and \(z=(y+\lambda)^{1/2}u^*\), so that \(zz^*-z^*z=(y+\lambda)-u(y+\lambda)u^*=x\). This proves (1) and the
+first part of (2). By (1), \(\varphi\) vanishes on the kernel of \(\tau\), which is (3).
+
+For any \(x\in M\) apply the theorem and let \(s=\sum_{i<l}e_ixe_l\) and \(t=\sum_{i>l}e_ixe_l\). Both are nilpotent, and \(x=(\tau(x)+t+t^*)+(s-t^*)\). The first summand is normal, as the sum of a scalar and a self-adjoint element. The second is again strictly
+upper triangular, so it is nilpotent. If \(x\) is self-adjoint of trace zero, then \(t=s^*\) and \(x=s+s^*\).
+\end{proof}
+
+For the proof of the theorem we call a family of elements of a corner \(pMp\) \emph{hollow} if there are projections \(e_1,\dots,e_N\) with sum \(p\) such that \(e_ixe_i=0\) for all \(i\) and all \(x\) in the family. If \(p=g_1+\dots+g_r\) is a sum of projections, and
+if for every \(i\) the family of the elements \(g_ixg_i\) is hollow, then so is the family of the \(x\). We have to show that every finite family of elements of trace zero is hollow. We may take the elements self-adjoint.
+
+\subsection*{From one element to several}
+
+By Zorn's lemma every self-adjoint element of \(M\) lies in a maximal abelian subalgebra. Every maximal abelian subalgebra \(A\) of \(M\) is diffuse, and below a projection \(p\in A\) there are projections in \(A\) of every trace between \(0\) and \(\tau(p)\) (\unitnumber{oa:finite-phase-local-quantization-a-maximal-abelian-algebra-in-a-ii-factor-is-diffuse-and-realizes-every}{Lemma}).
+
+\begin{lemma}[{Halving two orthogonal projections along an off-diagonal element}\unittag{0JOU}]\label{oa:halving-two-projections-along-an-off-diagonal-element}
+Let \(p,q\in M\) be orthogonal projections and \(a\in pMq\). There are projections with \(p=p_1+p_2\), \(q=q_1+q_2\), \(\tau(p_1)=\tau(p_2)\) and \(\tau(q_1)=\tau(q_2)\), such that \(p_1aq_2=0\) and \(p_2aq_1=0\).
+\end{lemma}
+\begin{proof}
+Let \(a=v|a|\) be the polar decomposition and \(r=v^*v\le q\). A maximal abelian subalgebra of \(rMr\) that contains \(|a|\) contains a projection \(r_1\) with \(\tau(r_1)=\frac12\tau(r)\) (\unitnumber{oa:finite-phase-local-quantization-a-maximal-abelian-algebra-in-a-ii-factor-is-diffuse-and-realizes-every}{Lemma}). Let \(r_2=r-r_1\). Then
+\(vr_1v^*\,a\,r_2=vr_1|a|r_2=0\), and likewise with \(r_1\) and \(r_2\) exchanged. Add to \(r_1\) and \(r_2\) one half each of \(q-r\), and to \(vr_1v^*\) and \(vr_2v^*\) one half each of \(p-vv^*\).
+\end{proof}
+
+\begin{proposition}[{From one self-adjoint element of trace zero to finitely many}\unittag{0JOV}]\label{oa:hollow-families-of-self-adjoint-elements}
+Suppose that in every \(\mathrm{II}_1\) factor every single self-adjoint element of trace zero is hollow. Then every finite family of self-adjoint elements of trace zero is hollow.
+\end{proposition}
+\unitrefs{\cite{OA.3.04:WFY24}}
+\begin{proof}
+We use induction on the number \(n\ge2\) of elements \(x_1,\dots,x_n\in M\). By the induction hypothesis there is a partition of \(1\) into projections \(g\) with \(gx_jg=0\) for \(j<n\). The assumption, applied to \(gx_ng\) minus its mean value in \(gMg\), refines it to
+a partition into projections \(f\) with \(fx_jf=0\) for \(j<n\) and \(fx_nf=\alpha_ff\) with numbers \(\alpha_f\). Here \(\sum_f\alpha_f\tau(f)=\tau(x_n)=0\). We cut the \(f\) into smaller pieces, set those with \(\alpha_f=0\) aside, and group the others into pairs
+\((p,q)\) with \(\alpha_p\tau(p)+\alpha_q\tau(q)=0\). It suffices to treat the family in the corner of \(p+q\).
+
+There \(x_1=a+a^*\) with \(a=px_1q\). With the projections of \unitnumber{oa:halving-two-projections-along-an-off-diagonal-element}{Lemma} let \(h=p_1+q_2\). Then \(hx_1h=0\), the elements \(hx_jh\) with \(1<j<n\) have trace zero, and \(\tau(hx_nh)=\alpha_p\tau(p_1)+\alpha_q\tau(q_2)=0\). By induction the family
+\(hx_2h,\dots,hx_nh\) is hollow, and we can add \(hx_1h=0\) to it. The same holds for \(p_2+q_1\).
+\end{proof}
+
+\subsection*{Sums of projections}
+
+We call \(T\in M\) \emph{balanced} if \(T=c-vcv^*\), where \(v\) is a partial isometry, the projections \(v^*v\) and \(vv^*\) are orthogonal, and \(c\) is a self-adjoint element of the corner of \(v^*v\). Then \(\|T\|=\|c\|\). A bounded sum of balanced elements in
+orthogonal corners is balanced. Two more facts will be used. First, if \(p\sim q\) are orthogonal projections and \(a\in pMq\), then \(a+a^*\) is balanced: we may write \(a=|a^*|w\) with a partial isometry \(w\) from \(q\) to \(p\), and with respect to \(p\) and \(q\)
+\[
+a+a^*\cong\begin{pmatrix}0&|a^*|\\|a^*|&0\end{pmatrix}\cong\begin{pmatrix}|a^*|&0\\0&-|a^*|\end{pmatrix}.
+\]
+Second, if \(T\) is balanced and \(\|T\|\le1\), then \(1+T\) is the sum of two projections. Indeed, on the corner of \(v^*v+vv^*\) we have
+\[
+\begin{pmatrix}1+c&0\\0&1-c\end{pmatrix}=\frac12\begin{pmatrix}1+c&s\\s&1-c\end{pmatrix}+\frac12\begin{pmatrix}1+c&-s\\-s&1-c\end{pmatrix},\qquad s=(1-c^2)^{1/2},
+\]
+the two summands are projections, and the rest of the unit can be added to one of them.
+
+\begin{lemma}[{A self-adjoint element of trace zero is the sum of eight balanced elements}\unittag{0JOW}]\label{oa:elements-of-trace-zero-as-sums-of-balanced-elements}
+Let \(r\in M\) be self-adjoint with \(\tau(r)=0\). If \(r\) has finite spectrum, then it is the sum of two balanced elements of norm at most \(\|r\|\). In general it is the sum of eight balanced elements of norm at most \(3\|r\|\).
+\end{lemma}
+\begin{proof}
+\emph{Two values.} Let first \(r=b(1-e)-ae\) with a projection \(e\) and \(a,b>0\). So \(\tau(e)=b/(a+b)\). On the circle \(C=\mathbb R/(a+b)\mathbb Z\) with normalized Lebesgue measure consider the function \(g(t)=t-\frac{a+b}2\) for \(0\le t<a+b\). Let \(\Gamma\) be the group
+generated by the rotation \(t\mapsto t+a\), a rotation of infinite order and the reflection \(t\mapsto-t\). It is countable, it has an abelian subgroup of index at most two, and its action on \(C\) is ergodic and essentially free. So \(L^\infty(C)\rtimes\Gamma\) is a \(\mathrm{II}_1\) factor (\unitnumber{oa:regular-free-action-countable-types}{Corollary}), and it is injective (\unitnumber{oa:crossed-products-of-injective-algebras-by-amenable-discrete-groups-and-their-group-measure-space-algebras}{Corollary}). It is therefore the hyperfinite one (\unitnumber{oa:ii-one-uniqueness-injective-classification}{Theorem}), and it has a copy in \(M\) (\unitnumber{oa:every-ii-factor-contains-a-unital-normally-embedded-copy-of-the-separable-hyperfinite-dyadic-product-factor}{Theorem}). Let \(u\in M\) be the unitary with \((ugu^*)(t)=g(t+a)\). Then
+\[
+g-ugu^*=\begin{cases}-a&(0\le t<b)\\\ \ b&(b\le t<a+b).\end{cases}
+\]
+This element is unitarily equivalent to \(r\), because \(1_{[0,b)}\) and \(e\) have the same trace. By the reflection \(g\) is balanced, with \(c\) the restriction of \(g\) to the upper half, and so is \(-ugu^*\). The norms are \(\frac{a+b}2\le\|r\|\).
+
+\emph{Finite spectrum.} We cut the spectral projections of \(r\) into pieces and match the positive with the negative part. So \(r\) is an orthogonal sum of elements \(b_lf_l-a_le_l\) with \(a_l\tau(e_l)=b_l\tau(f_l)\), to which the first case applies in the
+corner of \(e_l+f_l\).
+
+\emph{The general case.} We may assume \(\|r\|=1\). Choose orthogonal projections \(e_1,e_2,\dots\) with \(\tau(e_k)=2^{-k}\). If a projection \(e\) is halved, \(e=p+q\) with \(p\sim q\) by \(v\), then for self-adjoint \(y\in eMe\) we have
+\[
+y=(pyq+qyp)+(pyp-v\,pyp\,v^*)+y',\qquad y'=v\,pyp\,v^*+qyq\in qMq .\tag{1}
+\]
+The first two terms are balanced, \(\tau(y')=\tau(y)\) and \(\|y'\|\le2\|y\|\). For \(e=1\) and \(q=e_1\) this gives \(r=T_0+T_0'+y_1\) with \(y_1\in e_1Me_1\) and \(\|y_1\|\le2\). Let now \(y_k\in e_kMe_k\) with \(\tau(y_k)=0\) and \(\|y_k\|\le2\) be given. We write
+\(y_k=z_k+y'_k\), where \(z_k\) has finite spectrum and trace zero, and \(\|y'_k\|\le2^{-k-2}\). By (1) \(y'_k\) is the sum of two balanced elements \(T_k,T'_k\in e_kMe_k\) and of an element \(y''_k\) in the corner of one half of \(e_k\). This half is
+equivalent to \(e_{k+1}\), and by means of a partial isometry \(w\) between the two we get \(y''_k=T''_k+y_{k+1}\), where \(T''_k=y''_k-wy''_kw^*\) is balanced and \(y_{k+1}=wy''_kw^*\in e_{k+1}Me_{k+1}\) has norm at most \(2^{-k-1}\). Since \(\|y_k\|\to0\), we have
+\[
+r=T_0+T'_0+\sum_{k\ge1}z_k+\sum_{k\ge1}T_k+\sum_{k\ge1}T'_k+\sum_{k\text{ odd}}T''_k+\sum_{k\text{ even}}T''_k .
+\]
+In each of the last four sums the terms lie in orthogonal corners, so the sums are balanced. Every \(z_k\) is the sum of two balanced elements in \(e_kMe_k\), so \(\sum_kz_k\) is the sum of two balanced elements. All norms are at most \(3\).
+\end{proof}
+
+\begin{lemma}[{Self-adjoint elements above \(11\) are finite sums of projections}\unittag{0JOX}]\label{oa:large-self-adjoint-elements-are-sums-of-projections}
+Let \(D\in M\) be self-adjoint. If \(D\) is a scalar \(\lambda\ge2\), or if \(D\ge11\), then \(D\) is a finite sum of projections in \(M\).
+\end{lemma}
+\begin{proof}
+Let \(\lambda=j+2+\theta\) with an integer \(j\ge0\) and \(0\le\theta<1\). We may assume \(\theta>0\). Let \(q\) be a projection with \(\tau(q)=\theta\). The element \(\theta-q\) has two values and trace zero. By \unitnumber{oa:elements-of-trace-zero-as-sums-of-balanced-elements}{Lemma} it is \(T_1+T_2\) with balanced elements of
+norm at most \(1\). So \(\lambda=j+q+(1+T_1)+(1+T_2)\) is the sum of \(j+5\) projections.
+
+Let \(D\ge11\). In the abelian algebra generated by \(D\) there is an element \(D_0\ge10\) with finite spectrum such that \(\tau(D_0)=\tau(D)\) and \(\|D-D_0\|\le\frac13\). Let \(D-D_0=T_1+\dots+T_8\) as in \unitnumber{oa:elements-of-trace-zero-as-sums-of-balanced-elements}{Lemma}, with \(\|T_i\|\le1\). Then
+\[
+D=(D_0-8)+\sum_{i=1}^8(1+T_i).
+\]
+The sum over \(i\) consists of \(16\) projections. The element \(D_0-8\) is an orthogonal sum of terms \(\lambda p\) with projections \(p\) and \(\lambda\ge2\), and the first case applies in each \(pMp\).
+\end{proof}
+
+\begin{lemma}[{A sum of projections with trace one has diagonal one for some partition (Choi and Wu)}\unittag{0JOY}]\label{oa:sums-of-projections-of-trace-one-have-diagonal-one}
+Let \(A\in M\) be a sum of finitely many projections \(P_1,\dots,P_N\), and \(\tau(A)=1\). Then there are projections \(e_1,\dots,e_N\) with sum \(1\) and \(e_iAe_i=e_i\) for all \(i\).
+\end{lemma}
+\unitrefs{\cite{OA.3.04:CW14}}
+\begin{proof}
+As \(\sum\tau(P_i)=1\), there are orthogonal projections \(f_i\sim P_i\) with sum \(1\). Let \(w_i^*w_i=P_i\), \(w_iw_i^*=f_i\) and \(b=\sum_iw_i\). Then \(b^*b=\sum_iP_i=A\) and \(f_ib=w_i\). In the finite algebra \(M\) we can write \(b=VA^{1/2}\) with a unitary \(V\). So
+\(f_iVAV^*f_i=f_ibb^*f_i=w_iw_i^*=f_i\), and \(e_i=V^*f_iV\) has the required property.
+\end{proof}
+
+\begin{corollary}[{An element of trace zero with one negative value and large positive part is hollow}\unittag{0JOZ}]\label{oa:hollow-elements-with-one-negative-eigenvalue}
+Let \(x\in M\) be self-adjoint with \(\tau(x)=0\), and let \(e\) be a projection that commutes with \(x\). If \(xe=-ce\) and \(x(1-e)\ge10c(1-e)\) for a number \(c>0\), then \(x\) is hollow.
+\end{corollary}
+\begin{proof}
+The element \(A=1+x/c\) vanishes on \(e\) and is at least \(11\) on \(1-e\). By \unitnumber{oa:large-self-adjoint-elements-are-sums-of-projections}{Lemma}, applied in the corner of \(1-e\), it is a finite sum of projections. As \(\tau(A)=1\), there are \(e_i\) with sum \(1\) and \(e_iAe_i=e_i\), that is, \(e_ixe_i=0\).
+\end{proof}
+
+\subsection*{One self-adjoint element}
+
+\begin{lemma}[{Rotation of a diagonal \(2\times2\) matrix to a prescribed entry}\unittag{0JP0}]\label{oa:rotation-to-a-prescribed-diagonal-entry}
+Let \(\lambda_-<\lambda_+\) be real numbers, \(I\) a compact interval in \((\lambda_-,\lambda_+)\) and \(\varepsilon>0\). There is \(\delta>0\) with the following property. Let \(B\) be a unital \(C^*\)-algebra and let \(x_1,x_2,y\in B\) be self-adjoint with
+\(\|x_1-\lambda_-\|\le\delta\), \(\|x_2-\lambda_+\|\le\delta\) and spectrum of \(y\) in \(I\). Then there is a unitary \(V\in M_2(B)\) with
+\[
+V^*\begin{pmatrix}x_1&0\\0&x_2\end{pmatrix}V=\begin{pmatrix}y&*\\ *&z\end{pmatrix},\qquad\|z-(\lambda_-+\lambda_+-y)\|\le\varepsilon .
+\]
+\end{lemma}
+\begin{proof}
+Let \(C,S\ge0\) be the functions of \(y\) with \(C^2=\frac{\lambda_+-y}{\lambda_+-\lambda_-}\) and \(S^2=\frac{y-\lambda_-}{\lambda_+-\lambda_-}\). With \(V_0=\bigl(\begin{smallmatrix}C&-S\\S&C\end{smallmatrix}\bigr)\) we have
+\[
+V_0^*\begin{pmatrix}\lambda_-&0\\0&\lambda_+\end{pmatrix}V_0=\begin{pmatrix}y&g\\g&\lambda_-+\lambda_+-y\end{pmatrix},\qquad g=\bigl((y-\lambda_-)(\lambda_+-y)\bigr)^{1/2}.
+\]
+Here \(g\ge g_0\) for a number \(g_0>0\) that depends on \(I\) only. If we replace \(\lambda_\pm\) by \(x_1\) and \(x_2\), the entries change by at most \(\delta\). We correct the first entry with a unitary \(U_s=\bigl(\begin{smallmatrix}\cos s&-\sin s\\\sin s&\cos s\end{smallmatrix}\bigr)\), where \(s=s^*\in B\) is
+small. The first entry becomes \(y+a+gs+sg+N(s)\) with \(\|a\|\le\delta\), \(N(0)=0\) and \(\|N(s)-N(s')\|\le K(\delta+\|s\|+\|s'\|)\|s-s'\|\) for \(\|s\|,\|s'\|\le1\), where \(K\) depends only on \(\lambda_\pm\). The map \(s\mapsto gs+sg\) on the self-adjoint part of
+\(B\) has the inverse \(w\mapsto\int_0^\infty e^{-tg}we^{-tg}\,dt\), of norm at most \(1/2g_0\). So for small \(\delta\) the equation \(gs+sg=-a-N(s)\) has a solution with \(\|s\|\le\delta/g_0\), by the contraction principle, and the other entries move by a multiple of
+\(\delta\). Then \(V=V_0U_s\) has the required property.
+\end{proof}
+
+\begin{proposition}[{Every self-adjoint element of trace zero is hollow}\unittag{0JP1}]\label{oa:self-adjoint-elements-of-trace-zero-are-hollow}
+Every self-adjoint \(x\in M\) with \(\tau(x)=0\) is hollow.
+\end{proposition}
+\unitrefs{\cite{OA.3.04:CFY24}}
+\begin{proof}
+We may assume \(\|x\|=1\). Let \(\lambda_-<0<\lambda_+\) be two points of the spectrum of \(x\), and \(\kappa=\min(-\lambda_-,\lambda_+)\). Fix integers \(k\ge16/\kappa\) and \(L=40k\), and let \(c=1/10k\). So \(Lc=4\) and \(10c=1/k\). Let \(I\subset(\lambda_-,\lambda_+)\) be a compact
+interval that contains \(-c\) and \([\lambda_-+\lambda_+-7/k,\ \lambda_-+\lambda_+-1/k]\). Take \(\varepsilon=1/4L\), and \(\delta\) as in \unitnumber{oa:rotation-to-a-prescribed-diagonal-entry}{Lemma} and so small that \(\delta<\kappa\) and \(2\delta(L+k)\le\frac14\).
+
+\emph{A partition.} The element \(x\) lies in a diffuse abelian subalgebra (\unitnumber{oa:finite-phase-local-quantization-a-maximal-abelian-algebra-in-a-ii-factor-is-diffuse-and-realizes-every}{Lemma}). So for every \(n\) there are projections \(p_1,\dots,p_n\) in it, with sum \(1\) and trace \(1/n\), and numbers \(1\ge t_0\ge t_1\ge\dots\ge t_n\ge-1\) such that
+\(t_ip_i\le xp_i\le t_{i-1}p_i\). Let \(B=p_1Mp_1\). By means of partial isometries from \(p_1\) to the \(p_i\) we identify \(M\) with \(M_n(B)\). Then \(x\) is the diagonal matrix of elements \(x_i\in B\) with \(t_i\le x_i\le t_{i-1}\). Their sum satisfies
+\[
+\sum_{i=1}^nt_i\le\Sigma\le\sum_{i=1}^nt_{i-1},\qquad\Sigma=x_1+\dots+x_n .
+\]
+The two bounds differ by \(t_0-t_n\le2\), and as the trace of \(\Sigma\) is zero they have \(0\) between them. Hence \(\|\Sigma\|\le2\), whatever \(n\) is.
+
+The spectral projections of \(x\) for the \(\delta\)-neighbourhoods of \(\lambda_-\) and \(\lambda_+\) are not zero. So for large \(n\) each of them contains at least \(L+k\) of the \(p_i\), and the two are orthogonal because \(\delta<\kappa\). We choose \(L+k\) disjoint pairs \((i,j)\) of indices with \(\|x_i-\lambda_-\|\le\delta\) and
+\(\|x_j-\lambda_+\|\le\delta\). Let \(J\) be the set of the remaining indices.
+
+\emph{A new basis.} To each of the first \(L\) pairs we apply \unitnumber{oa:rotation-to-a-prescribed-diagonal-entry}{Lemma} with \(y=-c\). We get diagonal entries \(-c\) and \(z_l\) \((l\le L)\), where \(z_l\) differs from \(\lambda_-+\lambda_++c\) by at most \(\varepsilon\). Consider
+\[
+Q=\sum_{i\in J}x_i+\sum_{l=1}^Lz_l .
+\]
+Since \(\sum_{i\in J}x_i\) is \(\Sigma\) minus the sum of \(x_i+x_j\) over all pairs, \(Q\) differs from \(\Sigma+4-k(\lambda_-+\lambda_+)\) by at most \(2\delta(L+k)+L\varepsilon\le\frac12\). So \(y=-Q/k\) differs from \(\lambda_-+\lambda_+-(\Sigma+4)/k\) by at most \(1/2k\), and
+its spectrum lies in \(I\). We apply the lemma with this \(y\) to each of the other \(k\) pairs. The diagonal entries are \(y\) and \(\varrho_l\) \((l\le k)\), with
+\[
+\varrho_l\ge\lambda_-+\lambda_+-y-\varepsilon\ge\tfrac3{2k}-\varepsilon\ge\tfrac1k=10c .
+\]
+
+\emph{Two corners.} Let \(g\) be the projection that belongs to the \(L\) basis vectors with the entries \(-c\) and to the \(k\) basis vectors with the entries \(\varrho_l\). As \(x\) leaves the space of each pair invariant,
+\[
+\begin{aligned}
+gxg&=\operatorname{diag}(-c,\dots,-c,\varrho_1,\dots,\varrho_k),\\
+(1-g)x(1-g)&=\operatorname{diag}\bigl((x_i)_{i\in J},z_1,\dots,z_L,y,\dots,y\bigr).
+\end{aligned}
+\]
+The sum of the entries of the second matrix is \(Q+ky=0\). Let \(n'\) be its size and \(\zeta=e^{2\pi i/n'}\). The projections onto the vectors \(n'^{-1/2}(\zeta^m,\zeta^{2m},\dots,\zeta^{n'm})\), \(m=1,\dots,n'\), have sum \(1-g\), and the corresponding diagonal
+entries are \(Q+ky\) divided by \(n'\). So \((1-g)x(1-g)\) is hollow. Therefore \(gxg\) has trace zero too, and it is hollow by \unitnumber{oa:hollow-elements-with-one-negative-eigenvalue}{Corollary}.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:exact-averages-in-a-ii-one-factor}{Theorem}]
+By Propositions~\unitlink{oa:self-adjoint-elements-of-trace-zero-are-hollow}{\ref*{oa:self-adjoint-elements-of-trace-zero-are-hollow}} and \unitlink{oa:hollow-families-of-self-adjoint-elements}{\ref*{oa:hollow-families-of-self-adjoint-elements}} every finite family of self-adjoint elements of trace zero is hollow. We apply this to the real and imaginary parts of the elements \(x_j-\tau(x_j)\). The second statement follows from the first, since averaging over the powers of \(u\) removes the entries \(e_ix_je_l\) with \(i\ne l\).
+\end{proof}
+
+\subsection*{Properly infinite algebras}
+
+\begin{theorem}[{In a properly infinite von Neumann algebra every element is the sum of two commutators}\unittag{0JP2}]\label{oa:every-element-of-a-properly-infinite-algebra-is-the-sum-of-two-commutators}
+In a properly infinite von Neumann algebra \(M\) every element is the sum of two commutators. In particular, \(\varphi=0\) is the only linear functional on \(M\) with \(\varphi(ab)=\varphi(ba)\) for all \(a,b\).
+\end{theorem}
+\unitrefs{\cite{OA.3.04:Hal54}; \cite{OA.3.04:Hal69b}}
+\begin{proof}
+We use two observations.
+
+(a) Let \(1=e+f\) with \(e\sim f\sim1\). Then every \(d\in eMe\) is a commutator in \(M\). Indeed, \(f\) is the sum of a sequence of projections equivalent to \(e\) (\unitnumber{oa:every-properly-infinite-projection-splits-into-two-equivalent-copies-and-admits-a-countable-filling-by-copies}{Statement}). So there is an isometry \(s\in M\) for which \(e,ses^*,s^2es^{*2},\dots\) are orthogonal with sum
+\(1\). Let \(\tilde d=\sum_{k\ge0}s^kds^{*k}\). Then \(s^*(s\tilde d)-(s\tilde d)s^*=\tilde d-s\tilde ds^*=d\).
+
+(b) Let \(1=p+q\), let \(pyp=0\), and let \(qyq=ab-ba\) with \(a,b\in qMq\). Then \(y\) is a commutator in \(M\). We may assume \(\|a\|<1\). With
+\[
+X=p+a,\qquad Y=b+pyq(q-a)^{-1}-(q-a)^{-1}qyp
+\]
+we have \(XY-YX=y\).
+
+Now write \(1=p_1+p_2+p_3+p_4\) with \(p_i\sim1\), and correspondingly \(x\in M\) as a matrix \((x_{ij})\in M_4(M)\). We may assume \(\|x\|\le1\). Let \(x=y_1+y_2\) with
+\[
+\begin{aligned}
+y_1&=\begin{pmatrix}0&x_{12}-3&x_{13}&x_{14}\\x_{21}-3&0&x_{23}&x_{24}\\0&0&x_{33}&3\\0&0&3&x_{44}\end{pmatrix},\\[3pt]
+y_2&=\begin{pmatrix}x_{11}&3&0&0\\3&x_{22}&0&0\\x_{31}&x_{32}&0&x_{34}-3\\x_{41}&x_{42}&x_{43}-3&0\end{pmatrix}.
+\end{aligned}
+\]
+The corner of \(y_1\) that belongs to \(p_2+p_3+p_4\) has the form \(\bigl(\begin{smallmatrix}0&G\\0&D\end{smallmatrix}\bigr)\), where \(D=\bigl(\begin{smallmatrix}x_{33}&3\\3&x_{44}\end{smallmatrix}\bigr)\) is invertible. It is similar to
+\(\bigl(\begin{smallmatrix}0&0\\0&D\end{smallmatrix}\bigr)\), by means of \(\bigl(\begin{smallmatrix}1&GD^{-1}\\0&1\end{smallmatrix}\bigr)\). The latter is a commutator by (a), and commutators are preserved by similarity. So \(y_1\) is a commutator by (b) with
+\(p=p_1\). For \(y_2\) exchange the indices \(1,2\) with \(3,4\).
+\end{proof}
+
+\subsection*{Notes}
+
+Dixmier \cite{OA.3.04:Dix49b} proved the approximation theorem. \unitnumber{oa:exact-averages-in-a-ii-one-factor}{Theorem} is due to Cao, Fang and Yao \cite{OA.3.04:CFY24} for one self-adjoint element and to Wen, Fang and Yao \cite{OA.3.04:WFY24} in general. The reduction to one element is taken from \cite{OA.3.04:WFY24}. For one element
+we have given a different proof. \unitnumber{oa:sums-of-projections-of-trace-one-have-diagonal-one}{Lemma} is from \cite{OA.3.04:CW14}. Parts (1) and (4) of \unitnumber{oa:commutators-in-a-ii-one-factor-are-the-elements-of-trace-zero}{Corollary} and the representation \(x=zz^*-z^*z\) in (2) are applications of the theorem in \cite{OA.3.04:WFY24}. The representation \(x=w+w^*\) with a nilpotent \(w\) is from \cite{OA.3.04:CFY24}.
+
+Shoda \cite{OA.3.04:Sho36} showed that the commutators in \(M_n(\mathbb C)\) are the matrices of trace zero. For finite von Neumann algebras, Fack and de la Harpe \cite{OA.3.04:FH80} wrote every element whose centre-valued trace is zero as a sum of ten commutators, with control of the norms,
+and Marcoux \cite{OA.3.04:Mar06} reduced the number to two for \(\mathrm{II}_1\) factors. The representation \(x=ab-ba\) of \unitnumber{oa:commutators-in-a-ii-one-factor-are-the-elements-of-trace-zero}{Corollary} comes without a bound for \(\|a\|\|b\|/\|x\|\), because the number \(N\) depends on \(x\). A bound that holds for all finite von Neumann
+algebras is given in a recent preprint of Wang \cite{OA.3.04:Wan26}.
+
+Halmos \cite{OA.3.04:Hal54} proved \unitnumber{oa:every-element-of-a-properly-infinite-algebra-is-the-sum-of-two-commutators}{Theorem} for \(B(H)\), and Halpern \cite{OA.3.04:Hal69b} for all properly infinite algebras. One commutator is not always enough: Brown and Pearcy \cite{OA.3.04:BP65} showed that an operator on \(\ell^2\) is a commutator if and only if it is not of the form
+\(\lambda+k\) with a number \(\lambda\ne0\) and a compact operator \(k\).
+
+\section{Majorization and diagonals}\label{oa:OA.3.04:n-majorization}
+
+Which sequences \(d_1,\dots,d_n\) are the diagonal of a Hermitian matrix with eigenvalues \(\lambda_1\ge\dots\ge\lambda_n\)? If \(d_1\ge\dots\ge d_n\), the answer is given by the inequalities \(d_1+\dots+d_k\le\lambda_1+\dots+\lambda_k\) for all \(k\), with equality
+for \(k=n\). Schur proved that they are necessary, and Horn that they are sufficient. In this section we prove the same for a \(\mathrm{II}_1\) factor \(M\). The diagonal matrices are replaced by a diffuse abelian von Neumann subalgebra \(A\subseteq M\), for instance a
+maximal abelian one, and the diagonal of \(y\) by \(E_A(y)\), where \(E_A\) is the trace preserving conditional expectation onto \(A\).
+
+Let \(\tau\) be the trace of \(M\), \(\|y\|_1=\tau(|y|)\) and \(\|y\|_2=\tau(y^*y)^{1/2}\). For a projection \(p\ne0\) the corner \(pMp\) is a \(\mathrm{II}_1\) factor with trace \(\tau_p=\tau/\tau(p)\). The \emph{mean} of \(y\in pMp\) is \(\tau_p(y)\). We often use that for two partitions of \(1\)
+into countably many projections with the same traces there is a unitary in \(M\) that carries one to the other.
+
+\subsection*{The spectral scale}
+
+Let \(y\in M\) be self-adjoint. Its \emph{spectral scale} is the decreasing function
+\[
+f_y(t)=\inf\{\lambda\in\mathbb R:\tau(\chi_{(\lambda,\infty)}(y))\le t\}\qquad(0\le t<1).
+\]
+We have \(f_y(t)>\lambda\) if and only if \(t<\tau(\chi_{(\lambda,\infty)}(y))\). So \(f_y\), as a function on \([0,1]\) with Lebesgue measure, has the same distribution as \(y\) with respect to \(\tau\), and \(\tau(\varphi(y))=\int_0^1\varphi(f_y(t))\,dt\) for continuous functions \(\varphi\).
+Let \(F_y(t)=\int_0^tf_y(s)\,ds\). This is a concave function with \(F_y(0)=0\) and \(F_y(1)=\tau(y)\).
+
+If \(A\) is a diffuse abelian von Neumann algebra that contains \(y\), then the projections \(\chi_{(\lambda,\infty)}(y)\) belong to an increasing family of projections \(e_t\in A\) with \(\tau(e_t)=t\) for \(0\le t\le1\). There is a normal trace preserving homomorphism
+\(\pi\colon L^\infty[0,1]\to A\) with \(\pi(1_{[0,t]})=e_t\), and \(\pi(f_y)=y\). So \(y\) is a decreasing function in suitable coordinates. We write \(e_C=\pi(1_C)\) for measurable sets \(C\subseteq[0,1]\).
+
+\begin{lemma}[{The integral of the spectral scale as a maximum over projections}\unittag{0JP3}]\label{oa:ky-fan-functions-in-a-ii-one-factor}
+Let \(y=y^*\in M\) and \(0\le t\le1\). Then \(F_y(t)=\max\{\tau(yh):h\in M,\ 0\le h\le1,\ \tau(h)=t\}\), and the maximum is attained at a projection in any given diffuse abelian algebra that contains \(y\).
+\end{lemma}
+\begin{proof}
+For \(t=1\) there is nothing to prove. Let \(t<1\) and \(\lambda=f_y(t)\). Then \(\tau(yh)=\tau((y-\lambda)h)+\lambda t\le\tau((y-\lambda)^+)+\lambda t\). As \(f_y\ge\lambda\) on \([0,t)\) and \(f_y\le\lambda\) on \([t,1)\), the right-hand side is \(\int_0^t(f_y-\lambda)\,ds+\lambda t=F_y(t)\). This value is attained for \(h=e_t\).
+\end{proof}
+
+Let \(O(y)\) be the norm closure of the set of all \(uyu^*\) with unitaries \(u\in M\).
+
+\begin{lemma}[{The spectral scale determines the norm closure of the unitary orbit}\unittag{0JP4}]\label{oa:norm-closed-unitary-orbits-and-the-spectral-scale}
+Let \(x\) and \(y\) be self-adjoint. Then \(x\in O(y)\) if and only if \(f_x=f_y\). If this holds and \(y\) has finite spectrum, then \(x=uyu^*\) with a unitary \(u\in M\).
+\end{lemma}
+\begin{proof}
+By \unitnumber{oa:ky-fan-functions-in-a-ii-one-factor}{Lemma} we have \(F_{uyu^*}=F_y\) and \(|F_x-F_y|\le\|x-y\|\), so \(F_x=F_y\) for \(x\in O(y)\). Conversely, let \(f_x=f_y\) and divide the line into intervals \(J\) of length \(\varepsilon\). The projections \(\chi_J(x)\) and \(\chi_J(y)\) have the same trace. For a unitary \(u\) with
+\(u\chi_J(y)u^*=\chi_J(x)\) for all \(J\) we have \(\|uyu^*-x\|\le\varepsilon\). If the spectrum is finite, we can take its points in place of the intervals.
+\end{proof}
+
+\subsection*{Majorization}
+
+\begin{definition}[{Majorization of self-adjoint elements}\unittag{0JP5}]\label{oa:majorization-of-self-adjoint-elements-in-a-ii-one-factor}
+Let \(x,y\in M\) be self-adjoint. We say that \(x\) is \emph{majorized} by \(y\), and write \(x\prec y\), if \(F_x(t)\le F_y(t)\) for \(0\le t\le1\) and \(\tau(x)=\tau(y)\).
+\end{definition}
+\unitrefs{\cite{OA.3.04:Kam83}; \cite{OA.3.04:Hia87}}
+
+If \(N\subseteq M\) is a von Neumann subalgebra, then \(E_N(y)\prec y\). Indeed, \(\tau(E_N(y)h)=\tau(yE_N(h))\le F_y(\tau(h))\) for \(0\le h\le1\).
+
+\begin{theorem}[{Diagonals of the elements of a closed unitary orbit in a \(\mathrm{II}_1\) factor (Ravichandran)}\unittag{0JP6}]\label{oa:schur-horn-theorem-in-ii-one-factors}
+Let \(A\) be a diffuse abelian von Neumann subalgebra of the \(\mathrm{II}_1\) factor \(M\), and let \(y\in M\) be self-adjoint. Then
+\[
+\{E_A(z):z\in O(y)\}=\{x\in A:x=x^*,\ x\prec y\}.
+\]
+Let \(x\) be an element of this set. If \(x\) has finite spectrum, or if \(f_x\ne f_y\) almost everywhere, then there is a unitary \(u\in M\) with \(E_A(uyu^*)=x\).
+\end{theorem}
+\unitrefs{\cite{OA.3.04:Rav12}; \cite{OA.3.04:AK06}; \cite{OA.3.04:AM07}; \cite{OA.3.04:BR14}}
+
+In particular the set of all diagonals of elements of \(O(y)\) is convex and \(\sigma\)-weakly compact: by \unitnumber{oa:ky-fan-functions-in-a-ii-one-factor}{Lemma}, \(x\prec y\) means that \(\tau(x)=\tau(y)\) and \(\tau(xh)\le F_y(\tau(h))\) for all \(h\in M\) with \(0\le h\le1\), and it implies \(\|x\|\le\|y\|\). We first draw some conclusions.
+
+\begin{corollary}[{Majorization by convex functions and by averages of unitary conjugates}\unittag{0JP7}]\label{oa:characterizations-of-majorization-in-a-ii-one-factor}
+For self-adjoint \(x,y\in M\) the following are equivalent.
+\begin{enumerate}
+\item[(a)] \(x\prec y\).
+\item[(b)] \(\tau(\varphi(x))\le\tau(\varphi(y))\) for every convex function \(\varphi\colon\mathbb R\to\mathbb R\).
+\item[(c)] \(x\) belongs to the norm closed convex hull of the unitary orbit of \(y\).
+\end{enumerate}
+If \(x\) has finite spectrum, they are also equivalent to:
+\begin{enumerate}
+\item[(d)] \(x=\frac1n\sum_{k=1}^nu_kyu_k^*\) with finitely many unitaries \(u_1,\dots,u_n\in M\).
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{OA.3.04:Kam83}; \cite{OA.3.04:Hia87}}
+\begin{proof}
+(a)\(\Rightarrow\)(b). Let \(A\) be a maximal abelian subalgebra that contains \(x\). By the theorem \(x=E_A(z)\) with \(z\in O(y)\). The function \(\varphi\) is the supremum of countably many affine functions \(l\), and \(l(E_A(z))=E_A(l(z))\le E_A(\varphi(z))\). As \(A\) is abelian, this gives
+\(\varphi(x)\le E_A(\varphi(z))\), and \(\tau(\varphi(x))\le\tau(\varphi(z))=\tau(\varphi(y))\).
+
+(b)\(\Rightarrow\)(a). The functions \(\varphi(s)=\pm s\) give \(\tau(x)=\tau(y)\). Let \(t<1\) and \(\lambda=f_y(t)\). With \(\varphi(s)=(s-\lambda)^+\) we get \(F_x(t)\le\tau((x-\lambda)^+)+\lambda t\le\tau((y-\lambda)^+)+\lambda t=F_y(t)\), as in the proof of \unitnumber{oa:ky-fan-functions-in-a-ii-one-factor}{Lemma}.
+
+(c)\(\Rightarrow\)(a). For all unitaries \(u\) we have \(\tau(uyu^*)=\tau(y)\), and \(\tau(uyu^*h)\le F_y(\tau(h))\) for \(0\le h\le1\). Both are preserved by convex combinations and norm limits.
+
+(a)\(\Rightarrow\)(d). Let \(x=\sum_i\lambda_ip_i\) with projections \(p_i\) of sum \(1\), and let \(A\) be a diffuse abelian algebra that contains them. By the theorem there is a unitary \(u\) with \(E_A(uyu^*)=x\). So \(p_iuyu^*p_i\) has the mean \(\lambda_i\) in \(p_iMp_i\). By
+\unitnumber{oa:exact-averages-in-a-ii-one-factor}{Theorem} in these corners there is a partition of \(1\) into projections \(e_1,\dots,e_n\), each below some \(p_i\), with \(e_juyu^*e_j=\lambda_ie_j\) for \(e_j\le p_i\). So \(x=\sum_je_juyu^*e_j\), and this is the average of \(w^kuyu^*w^{-k}\) for \(k=1,\dots,n\), where
+\(w=\sum_je^{2\pi\sqrt{-1}j/n}e_j\).
+
+(a)\(\Rightarrow\)(c). Let \(p_i\) be the spectral projections of \(x\) for a partition of the line into intervals of length \(\varepsilon\), let \(\lambda_i\) be the mean of \(xp_i\) in \(p_iMp_i\), and \(x'=\sum_i\lambda_ip_i\). Then \(\|x-x'\|\le\varepsilon\) and \(x'\prec x\prec y\), so \(x'\) satisfies (d).
+\end{proof}
+
+\begin{corollary}[{Projections with a prescribed diagonal in a \(\mathrm{II}_1\) factor}\unittag{0JP8}]\label{oa:projections-with-a-prescribed-diagonal}
+Let \(A\subseteq M\) be a diffuse abelian von Neumann subalgebra, and let \(x\in A\) with \(0\le x\le1\). There is a projection \(e\in M\) with \(E_A(e)=x\).
+\end{corollary}
+\unitrefs{\cite{OA.3.04:Kad02}; \cite{OA.3.04:Rav12}}
+\begin{proof}
+Let \(y\) be a projection with \(\tau(y)=\tau(x)\). Then \(F_y(t)=\min(t,\tau(x))\ge F_x(t)\), so \(x\prec y\). By the theorem \(x=E_A(e)\) with \(e\in O(y)\), and all elements of \(O(y)\) are projections.
+\end{proof}
+
+\begin{example}[{A diagonal of the closed unitary orbit that no unitary conjugate has}\unittag{0JP9}]\label{oa:closed-unitary-orbit-cannot-be-replaced-by-the-orbit}
+In general \(O(y)\) cannot be replaced by the unitary orbit. Let \(x\in A\) and \(f_x=f_y\). If \(z\in O(y)\) and \(E_A(z)=x\), then \(\|z-x\|_2^2=\|z\|_2^2-\|x\|_2^2=0\), so \(z=x\). For instance, let \(x\) generate the maximal abelian algebra \(A\), and let \(y\) have the same distribution as \(x\) but generate
+an algebra that is not maximal abelian. Then \(x\in O(y)\), but \(x\) is not of the form \(E_A(uyu^*)\).
+\end{example}
+
+\subsection*{Three lemmas}
+
+For abelian algebras \unitnumber{oa:projections-with-prescribed-values-of-a-finite-dimensional-map}{Theorem} is the case \(n=2\) of the following lemma, which deals with partitions.
+
+\begin{lemma}[{Partitions into projections with prescribed values of a finite-dimensional map}\unittag{0JPA}]\label{oa:partitions-with-prescribed-values-of-a-finite-dimensional-map}
+Let \(B\) be a diffuse abelian von Neumann algebra, and let \(\Psi\colon B_{\mathrm{sa}}\to V\) be a \(\sigma\)-weakly continuous linear map into a finite-dimensional real vector space. Let \(\theta_1,\dots,\theta_n\in B\) be positive elements with sum \(1\). There are projections
+\(g_1,\dots,g_n\in B\) with sum \(1\) and \(\Psi(g_j)=\Psi(\theta_j)\) for all \(j\).
+\end{lemma}
+\begin{proof}
+The set of all \(n\)-tuples of positive elements with sum \(1\) and the given values of \(\Psi\) is convex and \(\sigma\)-weakly compact. Let \((g_1,\dots,g_n)\) be an extreme point. Suppose that \(g_jg_k\ne0\) for some \(j\ne k\). Then there are \(\delta>0\) and a projection \(e\ne0\) in \(B\) with
+\(g_je\ge\delta e\) and \(g_ke\ge\delta e\). As \(Be\) is infinite-dimensional, it contains a self-adjoint \(h\ne0\) with \(\|h\|\le\delta\) and \(\Psi(h)=0\). We can replace \(g_j,g_k\) by \(g_j\pm h,g_k\mp h\), in contradiction to extremality. So \(g_jg_k=0\) for \(j\ne k\), and \(g_j=g_j\sum_kg_k=g_j^2\).
+\end{proof}
+
+\begin{lemma}[{Every element has a unitary conjugate with constant diagonal}\unittag{0JPB}]\label{oa:unitary-conjugate-with-constant-diagonal}
+Let \(A\subseteq M\) be a diffuse abelian von Neumann subalgebra and \(y\in M\). There is a unitary \(u\in M\) with \(E_A(uyu^*)=\tau(y)1\).
+\end{lemma}
+\begin{proof}
+By \unitnumber{oa:exact-averages-in-a-ii-one-factor}{Theorem} there is a finite partition of \(1\) into projections \(e_i\) with \(e_iye_i=\tau(y)e_i\). Let \(e_i'\in A\) be projections with sum \(1\) and \(\tau(e_i')=\tau(e_i)\), and \(u\) a unitary with \(ue_iu^*=e_i'\). Then
+\(E_A(uyu^*)=\sum_iE_A(e_i'uyu^*e_i')=\sum_i\tau(y)e_i'=\tau(y)1\).
+\end{proof}
+
+So any constant diagonal with the correct trace is possible. The next lemma produces a given diagonal on a part of the space, by a rotation.
+
+\begin{lemma}[{Rotation to a prescribed diagonal on one of two projections of equal trace}\unittag{0JPC}]\label{oa:rotation-to-a-prescribed-diagonal-on-one-of-two-equal-projections}
+Let \(p,q\in A\) be orthogonal projections with \(\tau(p)=\tau(q)>0\), and let \(y=y^*\) commute with \(p\) and \(q\). Let \(\mu\) and \(\nu\) be the means of \(yp\) and \(yq\) in \(pMp\) and \(qMq\). If \(x=x^*\in A\) satisfies \(\nu p\le xp\le\mu p\) and \(\nu<\mu\), then there is a unitary
+\(v\in(p+q)M(p+q)\) with \(E_A(pvyv^*p)=xp\).
+\end{lemma}
+\begin{proof}
+Let \(w\in M\) with \(ww^*=p\) and \(w^*w=q\). By \unitnumber{oa:unitary-conjugate-with-constant-diagonal}{Lemma}, applied in \(pMp\) to \(Ap\), there are unitaries \(u_1,u_2\in pMp\) with \(E_A(u_1yu_1^*)=\mu p\) and \(E_A(u_2wyw^*u_2^*)=\nu p\). Let \(W=u_2w\). Let \(c\in Ap\) be the positive element with \(c^2=(\mu-\nu)^{-1}(x-\nu)p\), and
+\(s=(p-c^2)^{1/2}\). Then
+\[
+v=(cu_1+sW)+W^*(cW-su_1)
+\]
+is a unitary of \((p+q)M(p+q)\). Since \(y\) commutes with \(p\) and \(q\), we have \(u_1yW^*=0\), and
+\[
+E_A(pvyv^*p)=E_A(c\,u_1yu_1^*c+s\,WyW^*s)=\mu c^2+\nu s^2=xp .
+\]
+\end{proof}
+
+\subsection*{Diagonals that are nearly constant}
+
+\begin{proposition}[{Every nearly constant diagonal with the correct trace occurs}\unittag{0JPD}]\label{oa:nearly-constant-diagonals-in-a-ii-one-factor}
+Let \(A\subseteq M\) be a diffuse abelian von Neumann subalgebra, and let \(x\in A\) and \(y\in M\) be self-adjoint with the same mean \(\lambda=\tau(x)=\tau(y)\). If \(\|x-\lambda\|\le\frac1{16}\|y-\lambda\|_1\), then there is a unitary \(u\in M\) with \(E_A(uyu^*)=x\).
+\end{proposition}
+
+The unitary is constructed in infinitely many steps. In each step we obtain the correct diagonal on one eighth of the space that remains, in such a way that the rest is again a sum of problems of the same kind.
+
+\begin{lemma}[{One eighth of a nearly constant diagonal}\unittag{0JPE}]\label{oa:one-eighth-of-a-nearly-constant-diagonal}
+Let \(x,y\) be as in the proposition and \(y\ne\lambda\). There are a unitary \(u\in M\) and projections \(p,r_1,\dots,r_k\in A\) with sum \(1\) such that \(\tau(p)=\frac18\), \(E_A(puyu^*p)=xp\), and for every \(j\) the elements \(xr_j\) and \(r_juyu^*r_j\) of \(r_jMr_j\) satisfy the assumptions of the
+proposition with respect to \(Ar_j\), and the second is not constant.
+\end{lemma}
+\begin{proof}
+We may assume \(\lambda=0\). Let \(\beta=\|y\|_1\). The concave function \(F_y\) vanishes at \(0\) and \(1\) and has the maximum \(\tau(y^+)=\frac\beta2\). So \(F_y(\frac12)\ge\frac\beta4\). Let \(B\) be a maximal abelian subalgebra of \(M\) that contains \(y\). It is diffuse, and there is a projection
+\(e\in B\) with \(\tau(e)=\frac12\) and \(\tau(ye)\ge\frac\beta4\). By \unitnumber{oa:partitions-with-prescribed-values-of-a-finite-dimensional-map}{Lemma} with \(\theta_1=\frac14e\), \(\theta_2=\frac14(1-e)\), \(\theta_3=\frac34\) there are projections \(g_1,g_2,g_3\in B\) with sum \(1\) and
+\[
+\tau(g_1)=\tau(g_2)=\tfrac18,\qquad\tau(yg_1)=-\tau(yg_2)=\tfrac14\tau(ye)\ge\tfrac\beta{16},\qquad\tau(|y|g_3)=\tfrac34\beta .
+\]
+Let \(p,q\in A\) be orthogonal projections of trace \(\frac18\). After conjugating \(y\) with a unitary we have \(g_1=p\) and \(g_2=q\). The means of \(yp\) and \(yq\) are at least \(\frac\beta2\) and at most \(-\frac\beta2\), and \(\|x\|\le\frac\beta{16}\). Let \(v\) be the unitary of \unitnumber{oa:rotation-to-a-prescribed-diagonal-on-one-of-two-equal-projections}{Lemma}, so that
+\(E_A(pvyv^*p)=xp\). What remains is
+\[
+y'=qvyv^*q+yg_3\in M'=(1-p)M(1-p).
+\]
+Let \(\tau'\) be the normalized trace of \(M'\). Since \(\tau(y')=-\tau(xp)=\tau(x(1-p))\), the elements \(y'\) and \(x(1-p)\) have the same mean \(\lambda'\), and \(|\lambda'|\le\frac\beta{16}\). With \(\beta'=\tau'(|y'-\lambda'|)\) we have
+\[
+\beta'\ge\tau'(|y|g_3)-|\lambda'|\ge\bigl(\tfrac67-\tfrac1{16}\bigr)\beta\ge\tfrac34\beta .
+\]
+
+By means of spectral projections of \(x\) we write \(1-p=r_1+\dots+r_k\) with projections \(r_j\ne0\) in \(A\) such that the spectrum of \(xr_j\) in \(r_jMr_j\) is contained in an interval of length \(\frac\beta{64}\). Let \(\lambda_j\) be the mean of \(xr_j\) and \(m_j=\tau'(r_j)\). Then
+\(\sum_jm_j\lambda_j=\lambda'\) and \(|\lambda_j-\lambda'|\le\frac\beta8\). We now distribute \(y'\) in such a way that the part below \(r_j\) gets the mean \(\lambda_j\). As above there is a projection \(e'\) in a maximal abelian subalgebra \(B'\ni y'\) of \(M'\) with \(\tau'(e')=\frac12\) and
+\[
+d=\tau'\bigl((y'-\lambda')(2e'-1)\bigr)=2\tau'\bigl((y'-\lambda')e'\bigr)\ge\tfrac12\beta'\ge\tfrac38\beta .
+\]
+Let \(t_j=(\lambda_j-\lambda')/d\), so \(|t_j|\le\frac13\), and \(\theta_j'=m_j(1+t_j(2e'-1))\). These elements of \(B'\) have the sum \(1\), and
+\[
+\begin{gathered}
+\tau'(\theta_j')=m_j,\qquad\tau'(y'\theta_j')=m_j(\lambda'+t_jd)=m_j\lambda_j,\\
+\tau'(|y'-\lambda'|\theta_j')\ge\tfrac23m_j\beta'\ge\tfrac12m_j\beta .
+\end{gathered}
+\]
+By \unitnumber{oa:partitions-with-prescribed-values-of-a-finite-dimensional-map}{Lemma} there are projections \(g_j'\in B'\) with sum \(1\) and the same three values. Let \(v'\in M'\) be a unitary with \(v'g_j'v'^*=r_j\) for all \(j\). Then \(y_j=r_jv'y'v'^*r_j\) has the mean \(\lambda_j\), and the mean of \(|y_j-\lambda_j|\) is at least
+\(\frac\beta2-\frac\beta8=\frac38\beta\). Since \(\|xr_j-\lambda_jr_j\|\le\frac\beta{64}\le\frac1{16}\cdot\frac38\beta\), the assumptions of the proposition hold for \(xr_j\) and \(y_j\). The unitary is \(u=(p+v')(v+g_3)\), multiplied by the one from the beginning.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:nearly-constant-diagonals-in-a-ii-one-factor}{Proposition}]
+If \(y=\lambda\), then \(x=\lambda\). Otherwise we apply the lemma to \(x\) and \(y\), then to \(xr_j\) and \(r_juyu^*r_j\) in every corner \(r_jMr_j\), and so on. After \(n\) steps we have a unitary \(u_n\in M\) and a projection \(z_n\in A\), the sum of all projections \(r\) that occur in the \(n\)-th step, with
+\[
+\tau(z_n)=(\tfrac78)^n,\qquad E_A(u_nyu_n^*)(1-z_n)=x(1-z_n).
+\]
+Moreover \(u_{n+1}=(1-z_n+v_n)u_n\) with a unitary \(v_n\in z_nMz_n\) that commutes with these projections \(r\). So \((1-z_n)u_m=(1-z_n)u_n\) for \(m\ge n\), and therefore \(\|u_m-u_n\|_2\le2\tau(z_n)^{1/2}\). The sequence converges for \(\|\cdot\|_2\) to a unitary \(u\in M\) with
+\((1-z_n)u=(1-z_n)u_n\) for all \(n\). It satisfies \(E_A(uyu^*)(1-z_n)=x(1-z_n)\) for all \(n\), and hence \(E_A(uyu^*)=x\).
+\end{proof}
+
+\subsection*{Proof of the theorem}
+
+We know that \(E_A(z)\prec z\), and that \(F_z=F_y\) for \(z\in O(y)\). Now let \(x\in A\) be self-adjoint with \(x\prec y\), and write \(f=f_x\) and \(g=f_y\). We cut both functions into countably many pieces to which the proposition applies.
+
+\begin{lemma}[{Cutting two functions, one majorized by the other, into nearly constant pieces}\unittag{0JPF}]\label{oa:majorization-cut-into-nearly-constant-pieces}
+Let \(Z=\{f=g\}\). Up to null sets, there are partitions of \([0,1]\setminus Z\) into countably many measurable sets \(X_i\), and into sets \(Y_i\), with the following properties: \(|X_i|=|Y_i|>0\), the mean \(\lambda_i\) of \(f\) on \(X_i\) is the mean of \(g\) on \(Y_i\), and
+\(\sup_{X_i}|f-\lambda_i|\) is at most \(\frac1{16}\) of the mean of \(|g-\lambda_i|\) on \(Y_i\).
+\end{lemma}
+\begin{proof}
+Let \(P=\{g>f\}\) and \(N=\{g<f\}\). Since \(f\) and \(g\) have the same integral, \(\int_P(g-f)=\int_N(f-g)=T\). Let
+\[
+\Phi(t)=\int_{P\cap[0,t]}(g-f)\quad(t\in P),\qquad\Phi(t)=\int_{N\cap[0,t]}(f-g)\quad(t\in N).
+\]
+Up to null sets, \(\Phi\) is a bijection of \(P\) onto \([0,T]\) and of \(N\) onto \([0,T]\), and it carries the measure \(|f-g|\,dt\) to Lebesgue measure. So almost every \(s\in[0,T]\) has the form \(s=\Phi(t)=\Phi(t')\) with \(t\in P\) and \(t'\in N\). The inequality \(F_x\le F_y\) says that
+\(\int_{P\cap[0,b]}(g-f)\ge\int_{N\cap[0,b]}(f-g)\) for all \(b\). Suppose that \(t'<t\). For \(b=t'\) we get \(s=\Phi(t')\le\int_{P\cap[0,t']}(g-f)\le\Phi(t)=s\), so \(P\cap[t',t]\) is a null set. This is possible only for \(t\) in a null set. So \(t\le t'\) for almost all \(s\), and consequently
+\[
+g(t)>f(t)\ge f(t')>g(t').
+\]
+Let \(\delta(s)\) be the minimum of \(g(t)-f(t)\) and \(f(t')-g(t')\). Up to a null set, \([0,T]\) is the union of countably many disjoint measurable sets \(C\) of positive measure such that \(\kappa=\inf_C\delta>0\) and such that the four numbers \(g(t),f(t),f(t'),g(t')\), as functions of \(s\in C\), vary by at
+most \(\eta=\frac\kappa{20}\): we first divide \([0,T]\) by the conditions \(2^{-j-1}<\delta\le2^{-j}\), and then each part by the values of the four functions, in steps of length \(2^{-j-1}/20\).
+
+Fix one of these sets \(C\). Let \(X=P\cap\Phi^{-1}(C)\) and \(X'=N\cap\Phi^{-1}(C)\), and let \(m\) and \(m'\) be their measures. Let \(g_1,f_1\) be the means of \(g\) and \(f\) on \(X\), and \(g_2,f_2\) the means on \(X'\). Then
+\[
+g_1-f_1\ge\kappa,\quad f_2-g_2\ge\kappa,\quad f_1-f_2\ge-2\eta,\quad m(g_1-f_1)=|C|=m'(f_2-g_2).
+\]
+It follows that \(f_1-g_2\ge\kappa-2\eta\) and \(g_1-f_2\ge\kappa-2\eta\). The numbers \(\alpha=\frac{g_1-f_1}{g_1-g_2}\) and \(\alpha'=\frac{f_2-g_2}{g_1-g_2}\) lie between \(0\) and \(1\), and \(m\alpha=m'\alpha'\). Consider on \(X\cup X'\) the functions
+\[
+\theta=(1-\alpha)1_X+\alpha'1_{X'},\qquad\theta'=\alpha1_X+(1-\alpha')1_{X'}
+\]
+with sum \(1\). We have \(\int\theta=m\) and \(\int\theta g=m((1-\alpha)g_1+\alpha g_2)=mf_1\), and
+\[
+\frac1m\int\theta\,|g-f_1|\ge(1-\alpha)(g_1-f_1)+\alpha(f_1-g_2)=\frac{2(g_1-f_1)(f_1-g_2)}{(g_1-f_1)+(f_1-g_2)}\ge\kappa-2\eta .
+\]
+In the same way \(\int\theta'=m'\), \(\int\theta'g=m'f_2\) and \(\frac1{m'}\int\theta'|g-f_2|\ge\kappa-2\eta\). By \unitnumber{oa:partitions-with-prescribed-values-of-a-finite-dimensional-map}{Lemma} there is a partition \(X\cup X'=Y\cup Y'\) such that \(1_Y\) and \(1_{Y'}\) give the same values as \(\theta\) and \(\theta'\) in these integrals. So \(|Y|=m\), the mean of \(g\)
+on \(Y\) is \(f_1\), and the mean of \(|g-f_1|\) on \(Y\) is at least \(\kappa-2\eta=18\eta\), while \(|f-f_1|\le\eta\) on \(X\). The same holds for \(X'\), \(Y'\) and \(f_2\). The sets \(X,X'\) for all \(C\) and the corresponding \(Y,Y'\) have the required properties.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:schur-horn-theorem-in-ii-one-factors}{Theorem}]
+We know already that \(E_A(z)\prec y\) for \(z\in O(y)\). Let \(x\in A\) be self-adjoint with \(x\prec y\), \(f=f_x\) and \(g=f_y\). As above there are normal trace preserving homomorphisms \(\pi\colon L^\infty[0,1]\to A\) and \(\varrho\colon L^\infty[0,1]\to M\) with \(\pi(f)=x\) and \(\varrho(g)=y\). Let \(X_i,Y_i,Z\) be as in \unitnumber{oa:majorization-cut-into-nearly-constant-pieces}{Lemma}. There is a unitary \(u_0\in M\) with \(u_0\varrho(1_{Y_i})u_0^*=\pi(1_{X_i})=p_i\) for all \(i\) and \(u_0\varrho(1_Z)u_0^*=\pi(1_Z)=p_0\). The element \(y_0=u_0yu_0^*\) commutes with these projections. By \unitnumber{oa:nearly-constant-diagonals-in-a-ii-one-factor}{Proposition}, applied in \(p_iMp_i\) to \(xp_i\) and
+\(y_0p_i\), there are unitaries \(v_i\in p_iMp_i\) with \(E_A(v_iy_0v_i^*)=xp_i\). Let
+\[
+z=xp_0+\sum_iv_iy_0v_i^* .
+\]
+Then \(E_A(z)=x\). Since \(f=g\) on \(Z\), the elements \(xp_0\) and \(y_0p_0\) of \(p_0Mp_0\) have the same distribution. So \(z\) has the same distribution as \(y_0\), and \(z\in O(y)\) by \unitnumber{oa:norm-closed-unitary-orbits-and-the-spectral-scale}{Lemma}.
+
+If \(f\ne g\) almost everywhere, then \(p_0=0\) and \(z=uyu^*\) with \(u=\sum_iv_iu_0\). If \(x\) has finite spectrum, then by \unitnumber{oa:norm-closed-unitary-orbits-and-the-spectral-scale}{Lemma} there is a unitary \(v_0\in p_0Mp_0\) with \(xp_0=v_0y_0v_0^*\), and again \(z=uyu^*\), with \(u=(v_0+\sum_iv_i)u_0\).
+\end{proof}
+
+\subsection*{Notes}
+
+For matrices the theorem is due to Schur \cite{OA.3.04:Sch23} and Horn \cite{OA.3.04:Hor54}. \unitnumber{oa:projections-with-a-prescribed-diagonal}{Corollary} was a problem of Kadison \cite{OA.3.04:Kad02}, who called it the carpenter problem. For projections in \(B(H)\) he found that the diagonal has to satisfy an additional condition: a certain difference has to be an integer. Arveson and Kadison \cite{OA.3.04:AK06} conjectured \unitnumber{oa:schur-horn-theorem-in-ii-one-factors}{Theorem}. Argerami and Massey \cite{OA.3.04:AM07} proved it up to closure in the strong topology, Bhat and Ravichandran \cite{OA.3.04:BR14} for \(x\) and \(y\) with finite spectrum, and Ravichandran
+\cite{OA.3.04:Rav12} in general. The proof given here is a different one. It uses the exact averages of \unitnumber{oa:exact-averages-in-a-ii-one-factor}{Theorem}, which were not yet available then. The term spectral scale is from Petz \cite{OA.3.04:Pet85}. The equivalence of (a), (b) and (c) in \unitnumber{oa:characterizations-of-majorization-in-a-ii-one-factor}{Corollary} is due to Kamei \cite{OA.3.04:Kam83} and Hiai
+\cite{OA.3.04:Hia87}. For normal operators in place of self-adjoint ones see Kennedy and Skoufranis \cite{OA.3.04:KS15b}.
 
 \section{Comparison of projections by traces}\label{oa:OA.3.04:g5}
 
@@ -11403,38 +11898,58 @@ product \(\tau(y^*x)\), which is definite because \(\tau\) is faithful; \(\|x^*\
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tom59a}
-\bibitem[AH14]{OA.3.04:AH14} Hiroshi Ando and Uffe Haagerup, \emph{Ultraproducts of von Neumann algebras}, Journal of Functional Analysis 266, 2014.
-\bibitem[AP19]{OA.3.04:AP19} Claire Anantharaman and Sorin Popa, \emph{An introduction to II₁ factors}, undated draft, supplied PDF generated 19 September 2019.
-\bibitem[Ara70]{OA.3.04:Ara70} Huzihiro Araki, \emph{On quasifree states of CAR and Bogoliubov automorphisms}, Publ. RIMS 6, 1970.
-\bibitem[Bla17b]{OA.3.04:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Cla26b]{OA.3.04:Cla26b} Claude Opus 5.5 (Anthropic), \emph{Traces on von Neumann algebras}, 2026.
+\bibitem[AP19]{OA.3.04:AP19} Claire Anantharaman and Sorin Popa, \emph{An introduction to II₁ factors}, undated draft, supplied PDF generated 19 September 2019.
+\bibitem[AH14]{OA.3.04:AH14} Hiroshi Ando and Uffe Haagerup, \emph{Ultraproducts of von Neumann algebras}, Journal of Functional Analysis 266, 2014.
+\bibitem[Ara70]{OA.3.04:Ara70} Huzihiro Araki, \emph{On quasifree states of CAR and Bogoliubov automorphisms}, Publ. RIMS 6, 1970.
+\bibitem[AM07]{OA.3.04:AM07} M. Argerami and P. Massey, \emph{A Schur--Horn theorem in \(\mathrm{II}_1\) factors}, Indiana Univ. Math. J. \textbf{56} (2007), 2051--2060.
+\bibitem[AK06]{OA.3.04:AK06} W. Arveson and R. V. Kadison, \emph{Diagonals of self-adjoint operators}, in: Operator theory, operator algebras, and applications, Contemp. Math. \textbf{414}, Amer. Math. Soc., 2006, 247--263.
+\bibitem[BR14]{OA.3.04:BR14} B. V. R. Bhat and M. Ravichandran, \emph{The Schur--Horn theorem for operators with finite spectrum}, Proc. Amer. Math. Soc. \textbf{142} (2014), 3441--3453.
+\bibitem[Bla17b]{OA.3.04:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
+\bibitem[BP65]{OA.3.04:BP65} A. Brown and C. Pearcy, \emph{Structure of commutators of operators}, Ann. of Math. (2) \textbf{82} (1965), 112--127.
+\bibitem[CFY24]{OA.3.04:CFY24} X. Cao, J. Fang and Z. Yao, \emph{On finite sums of projections and Dixmier's averaging theorem for type \(\mathrm{II}_1\) factors}, J. Funct. Anal. \textbf{287} (2024), 110568.
+\bibitem[CW14]{OA.3.04:CW14} M.-D. Choi and P. Y. Wu, \emph{Sums of orthogonal projections}, J. Funct. Anal. \textbf{267} (2014), 384--404.
 \bibitem[Con73]{OA.3.04:Con73} Alain Connes, \emph{Une classification des facteurs de type III}, Ann, 1973.
 \bibitem[Con75a]{OA.3.04:Con75a} A. Connes, \emph{Outer conjugacy classes of automorphisms of factors}, 1975.
-\bibitem[Dix49]{OA.3.04:Dix49} Jacques Dixmier, \emph{Les anneaux d’opérateurs de classe finie}, 1949.
 \bibitem[DLL95]{OA.3.04:DLL95} Ingrid Daubechies, H. J. Landau and Zeph Landau, \emph{Gabor time-frequency lattices and the Wexler–Raz identity}, Journal of Fourier Analysis and Applications 1 (4), 437–478, 1995.
+\bibitem[Dix49]{OA.3.04:Dix49} Jacques Dixmier, \emph{Les anneaux d’opérateurs de classe finie}, 1949.
+\bibitem[Dix49b]{OA.3.04:Dix49b} J. Dixmier, \emph{Les anneaux d'op\'erateurs de classe finie}, Ann. Sci. \'Ecole Norm. Sup. (3) \textbf{66} (1949), 209--261.
 \bibitem[ER06]{OA.3.04:ER06} George A. Elliott and Mikael Rørdam, \emph{Perturbation of Hausdorff moment sequences, and an application to the theory of C*-algebras of real rank zero}, Operator Algebras: The Abel Symposium 2004, pp.97–115, 2006.
+\bibitem[FH80]{OA.3.04:FH80} T. Fack and P. de la Harpe, \emph{Sommes de commutateurs dans les alg\`ebres de von Neumann finies continues}, Ann. Inst. Fourier (Grenoble) \textbf{30} (1980), no. 3, 49--73.
 \bibitem[FK86]{OA.3.04:FK86} Thierry Fack and Hideki Kosaki, \emph{Generalized s-numbers of τ-measurable operators}, 1986.
 \bibitem[FM77a]{OA.3.04:FM77a} Jacob Feldman and Calvin C. Moore, \emph{Ergodic equivalence relations, cohomology, and von Neumann algebras. II}, Transactions of the American Mathematical Society 234, 325–359, 1977.
 \bibitem[Haa75a]{OA.3.04:Haa75a} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
 \bibitem[Haa75b]{OA.3.04:Haa75b} Uffe Haagerup, \emph{Normal weights on W*-algebras}, Journal of Functional Analysis 19, 1975.
 \bibitem[Haa85]{OA.3.04:Haa85} Uffe Haagerup, \emph{A new proof of the equivalence of injectivity and hyperfiniteness for factors on a separable Hilbert space}, JFA 62, 1985.
+\bibitem[Hal54]{OA.3.04:Hal54} P. R. Halmos, \emph{Commutators of operators. II}, Amer. J. Math. \textbf{76} (1954), 191--198.
+\bibitem[Hal69b]{OA.3.04:Hal69b} H. Halpern, \emph{Commutators in properly infinite von Neumann algebras}, Trans. Amer. Math. Soc. \textbf{139} (1969), 55--73.
 \bibitem[Hia20b]{OA.3.04:Hia20b} Fumio Hiai, \emph{Lectures on Selected Topics in von Neumann Algebras}, arXiv:2004.02383v1, 2020.
+\bibitem[Hia87]{OA.3.04:Hia87} F. Hiai, \emph{Majorization and stochastic maps in von Neumann algebras}, J. Math. Anal. Appl. \textbf{127} (1987), 18--48.
+\bibitem[Hor54]{OA.3.04:Hor54} A. Horn, \emph{Doubly stochastic matrices and the diagonal of a rotation matrix}, Amer. J. Math. \textbf{76} (1954), 620--630.
 \bibitem[Jon83]{OA.3.04:Jon83} Vaughan F. R. Jones, \emph{Index for subfactors}, Inventiones Mathematicae 72, 1983.
-\bibitem[KOS13]{OA.3.04:KOS13} Yasuyuki Kawahigashi, Yoshiko Ogata and Erling Størmer, \emph{Normal states of type III factors}, arXiv:1301.5737, 2013.
 \bibitem[KP70]{OA.3.04:KP70} Richard V. Kadison and Gert K. Pedersen, \emph{Equivalence in operator algebras}, Mathematica Scandinavica 27, 205–222, 1970.
 \bibitem[KR86]{OA.3.04:KR86} Richard V. Kadison and John R. Ringrose, \emph{Fundamentals of the Theory of Operator Algebras, Volume II: Advanced Theory}, Academic Press; AMS reprint, 1986.
+\bibitem[Kad02]{OA.3.04:Kad02} R. V. Kadison, \emph{The Pythagorean theorem. I. The finite case. II. The infinite discrete case}, Proc. Natl. Acad. Sci. USA \textbf{99} (2002), 4178--4184 and 5217--5222.
+\bibitem[Kam83]{OA.3.04:Kam83} E. Kamei, \emph{Majorization in finite factors}, Math. Japon. \textbf{28} (1983), 495--499.
+\bibitem[KOS13]{OA.3.04:KOS13} Yasuyuki Kawahigashi, Yoshiko Ogata and Erling Størmer, \emph{Normal states of type III factors}, arXiv:1301.5737, 2013.
+\bibitem[KS15b]{OA.3.04:KS15b} M. Kennedy and P. Skoufranis, \emph{The Schur--Horn problem for normal operators}, Proc. Lond. Math. Soc. (3) \textbf{111} (2015), 354--380.
 \bibitem[Kup05]{OA.3.04:Kup05} Greg Kuperberg, \emph{A tracial quantum central limit theorem}, Trans, 2005.
 \bibitem[Lur11a]{OA.3.04:Lur11a} Jacob Lurie, \emph{Math 261y: von Neumann Algebras}, 2011.
 \bibitem[Lur11b]{OA.3.04:Lur11b} Jacob Lurie, \emph{Math 261y}, von Neumann Algebras, Harvard, 3 October 2011.
-\bibitem[MN36]{OA.3.04:MN36} Francis J. Murray and John von Neumann, \emph{On rings of operators}, Annals of Mathematics 37, 1936.
+\bibitem[Mar06]{OA.3.04:Mar06} L. W. Marcoux, \emph{Sums of small number of commutators}, J. Operator Theory \textbf{56} (2006), 111--142.
 \bibitem[Moo24]{OA.3.04:Moo24} Stephen T. Moore, \emph{Limits of traces of Temperley–Lieb algebras}, Journal of Algebra, arXiv:2212.11592, 2024.
+\bibitem[MN36]{OA.3.04:MN36} Francis J. Murray and John von Neumann, \emph{On rings of operators}, Annals of Mathematics 37, 1936.
 \bibitem[Ocn82]{OA.3.04:Ocn82} Adrian Ocneanu, \emph{Actions of discrete amenable groups on factors}, doctoral thesis, 1982.
+\bibitem[PT73]{OA.3.04:PT73} Gert K. Pedersen and Masamichi Takesaki, \emph{The Radon-Nikodym theorem for von Neumann algebras}, Acta Mathematica 130, 1973.
 \bibitem[Pet13a]{OA.3.04:Pet13a} Jesse Peterson, \emph{Notes on von Neumann algebras}, 2013.
 \bibitem[Pet20]{OA.3.04:Pet20} Jesse Peterson, \emph{Notes on Operator Algebras}, spring 2020, 2020.
+\bibitem[Pet85]{OA.3.04:Pet85} D. Petz, \emph{Spectral scale of self-adjoint operators and trace inequalities}, J. Math. Anal. Appl. \textbf{109} (1985), 74--82.
 \bibitem[PSS04]{OA.3.04:PSS04} Sorin Popa, Allan M. Sinclair and Roger R. Smith, \emph{Perturbations of subalgebras of type II₁ factors}, Journal of Functional Analysis, 2004.
-\bibitem[PT73]{OA.3.04:PT73} Gert K. Pedersen and Masamichi Takesaki, \emph{The Radon-Nikodym theorem for von Neumann algebras}, Acta Mathematica 130, 1973.
+\bibitem[Rav12]{OA.3.04:Rav12} M. Ravichandran, \emph{The Schur--Horn theorem in von Neumann algebras}, arXiv:1209.0909.
 \bibitem[Ryl67a]{OA.3.04:Ryl67a} Czesław Ryll-Nardzewski, \emph{On fixed points of semigroups of endomorphisms of linear spaces}, 1967.
 \bibitem[Sal22]{OA.3.04:Sal22} Mikael de la Salle, \emph{Orthogonalization of Positive Operator Valued Measures}, Comptes Rendus Mathématique 360, 549–560, 2022.
+\bibitem[Sch23]{OA.3.04:Sch23} I. Schur, \emph{\"Uber eine Klasse von Mittelbildungen mit Anwendungen auf die Determinantentheorie}, Sitzungsber. Berliner Math. Ges. \textbf{22} (1923), 9--20.
+\bibitem[Sho36]{OA.3.04:Sho36} K. Shoda, \emph{Einige S\"atze \"uber Matrizen}, Japan. J. Math. \textbf{13} (1936), 361--365.
 \bibitem[Sri98]{OA.3.04:Sri98} S. M. Srivastava, \emph{A Course on Borel Sets}, 1998.
 \bibitem[Tak03a]{OA.3.04:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.3.04:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
@@ -11443,6 +11958,8 @@ product \(\tau(y^*x)\), which is definite because \(\tau\) is faithful; \(\|x^*\
 \bibitem[Tom57]{OA.3.04:Tom57} Jun Tomiyama, \emph{On the projection of norm one in W*-algebras}, Proceedings of the Japan Academy 33, 1957.
 \bibitem[Tom58]{OA.3.04:Tom58} Jun Tomiyama, \emph{Generalized dimension function for W*-algebras of infinite type}, Tohoku Mathematical Journal (2) 10, 121–129, 1958.
 \bibitem[Tom59a]{OA.3.04:Tom59a} Jun Tomiyama, \emph{On the projection of norm one in W*-algebras, III}, Tôhoku Mathematical Journal 11, 125–129, 1959.
+\bibitem[Wan26]{OA.3.04:Wan26} J. Wang, \emph{A uniform commutator bound in finite von Neumann algebras}, preprint, \href{https://arxiv.org/abs/2609.16932}{arXiv:2609.16932}, 2026.
+\bibitem[WFY24]{OA.3.04:WFY24} S. Wen, J. Fang and Z. Yao, \emph{A stronger version of Dixmier's averaging theorem and some applications}, J. Funct. Anal. \textbf{287} (2024), 110569.
 \bibitem[Wen87]{OA.3.04:Wen87} Hans Wenzl, \emph{On sequences of projections}, 1987.
 \bibitem[Yea71]{OA.3.04:Yea71} Frederick J. Yeadon, \emph{A new proof of the existence of a trace in a finite von Neumann algebra}, 1971.
 \end{thebibliography}

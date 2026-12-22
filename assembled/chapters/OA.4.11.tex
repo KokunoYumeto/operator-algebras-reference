@@ -21,6 +21,17 @@ States that satisfy the KMS condition describe the equilibrium of a \(C^*\)-dyna
 \item \unitlink{oa:lattice-shift-uniform-tail-clustering}{Uniform clustering of the unique KMS state} \mainref{oa:lattice-shift-uniform-tail-clustering}
 \item \unitlink{oa:lattice-shift-cut-information}{Faithfulness and the mutual information bound across a cut} \mainref{oa:lattice-shift-cut-information}
 \item \unitlink{oa:lattice-shift-fermi-kms}{Quasi-free CAR states as KMS states} \mainref{oa:lattice-shift-fermi-kms}
+\item \unitlink{oa:bounded-perturbations-of-a-faithful-normal-functional}{Araki's perturbation theorem} \mainref{oa:bounded-perturbations-of-a-faithful-normal-functional}
+\item \unitlink{oa:relative-entropy-does-not-increase-under-schwarz-maps}{Uhlmann's monotonicity of relative entropy} \mainref{oa:relative-entropy-does-not-increase-under-schwarz-maps}
+\item \unitlink{oa:relative-entropy-with-respect-to-a-perturbed-functional}{Gibbs variational principle for bounded perturbations} \mainref{oa:relative-entropy-with-respect-to-a-perturbed-functional}
+\item \unitlink{oa:completely-passive-states-are-ground-or-kms-states}{Pusz–Woronowicz theorem on passive states} \mainref{oa:completely-passive-states-are-ground-or-kms-states}
+\item \unitlink{oa:lieb-robinson-bound}{Lieb–Robinson bound} \mainref{oa:lieb-robinson-bound}
+\item \unitlink{oa:dynamics-of-an-infinite-quantum-lattice-system}{Existence of the dynamics of infinite quantum lattice systems} \mainref{oa:dynamics-of-an-infinite-quantum-lattice-system}
+\item \unitlink{oa:a-spectral-gap-implies-exponential-decay-of-correlations}{Exponential clustering theorem} \mainref{oa:a-spectral-gap-implies-exponential-decay-of-correlations}
+\item \unitlink{oa:automorphic-equivalence-of-gapped-ground-states}{Automorphic equivalence within gapped phases} \mainref{oa:automorphic-equivalence-of-gapped-ground-states}
+\item \unitlink{oa:kms-condition-and-gibbs-condition-are-equivalent}{Araki–Ion theorem on the Gibbs condition} \mainref{oa:kms-condition-and-gibbs-condition-are-equivalent}
+\item \unitlink{oa:variational-principle-for-quantum-lattice-systems}{Variational principle for quantum lattice systems} \mainref{oa:variational-principle-for-quantum-lattice-systems}
+\item \unitlink{oa:uniqueness-of-kms-states-at-high-temperature}{Uniqueness of KMS states at high temperature} \mainref{oa:uniqueness-of-kms-states-at-high-temperature}
 \end{mainresults}
 
 \section{The KMS condition}\label{oa:OA.4.11:g1}
@@ -1216,6 +1227,715 @@ The same argument shows directly that a nonzero corner carrying a faithful norma
 
 \unitrefs{\cite[{Exercise VIII.2(3), p. 106}]{OA.4.11:Tak03a}}
 
+\section{Bounded perturbations}\label{oa:OA.4.11:n-perturbation}
+
+The equilibrium state of a finite quantum system with the Hamiltonian \(H\) has, up to a factor, the density \(e^{-\beta H}\). If the Hamiltonian is changed to \(H+P\), the density becomes \(e^{-\beta(H+P)}\). In an infinite system there is no density. But Araki discovered that the passage from the first state to the second one still makes sense. It can be
+described by modular theory, for every faithful normal state of a von Neumann algebra and every bounded self-adjoint perturbation.
+
+In this section \(M\) is a von Neumann algebra in standard form, with modular conjugation \(J\) and natural cone \(\mathcal P\). Let \(\varphi\) be a faithful positive normal functional on \(M\), \(\Omega\in\mathcal P\) its vector, \(\Delta\) its modular operator and \(L=\log\Delta\). So \(\sigma_t(x)=e^{itL}xe^{-itL}\) is the modular group, and \(L\Omega=0\).
+
+\begin{theorem}[{Bounded perturbations of a faithful normal functional (Araki)}\unittag{0JQE}]\label{oa:bounded-perturbations-of-a-faithful-normal-functional}
+Let \(P\in M\) be self-adjoint.
+\begin{enumerate}
+\item[(a)] The vector \(\Omega\) belongs to the domain of \(e^{(L+P)/2}\). The vector \(\Omega^P=e^{(L+P)/2}\Omega\) belongs to \(\mathcal P\), and \(\varphi^P(x)=\langle x\Omega^P,\Omega^P\rangle\) is a faithful positive normal functional with
+\[
+(D\varphi^P:D\varphi)_t=e^{it(L+P)}e^{-itL},\qquad\sigma^{\varphi^P}_t(x)=e^{it(L+P)}xe^{-it(L+P)} .
+\]
+\item[(b)] If \(Q\in M\) is self-adjoint too, then \((\varphi^P)^Q=\varphi^{P+Q}\). In particular \((\varphi^P)^{-P}=\varphi\).
+\item[(c)] If \(\varphi\) is a state, then \(e^{\varphi(P)}\le\varphi^P(1)\le\varphi(e^P)\).
+\item[(d)] If a bounded net of self-adjoint elements \(P_i\in M\) converges strongly to \(P\), then \(\|\Omega^{P_i}-\Omega^P\|\to0\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.4.11:Ara73b}; \cite{OA.4.11:Ara73c}}
+
+The inequalities in (c) are named after Peierls and Bogoliubov and after Golden and Thompson.
+
+\begin{example}[{Perturbation of a density matrix}\unittag{0JQF}]\label{oa:perturbation-of-a-density-matrix}
+Let \(M=M_n(\mathbb C)\) and \(\varphi=\operatorname{Tr}(\varrho\,\cdot)\) with an invertible density \(\varrho\). The standard form is the space of matrices, \(\Omega=\varrho^{1/2}\) and \(L\xi=(\log\varrho)\xi-\xi\log\varrho\). So \(e^{(L+P)/2}\xi=e^{(\log\varrho+P)/2}\,\xi\,\varrho^{-1/2}\), and \(\Omega^P=e^{(\log\varrho+P)/2}\). Hence \(\varphi^P\) has the density \(e^{\log\varrho+P}\).
+\end{example}
+
+\subsection*{The perturbed functional}
+
+Let \(\Gamma_t=e^{it(L+P)}e^{-itL}\). For \(\xi\) in the domain of \(L\) the derivative of \(\Gamma_t\xi\) is \(i\Gamma_t\sigma_t(P)\xi\). So
+\[
+\Gamma_t=1+i\int_0^t\Gamma_s\,\sigma_s(P)\,ds .\tag{1}
+\]
+By iteration \(\Gamma_t\) is the sum of a norm convergent series of iterated integrals over products \(\sigma_{s_1}(P)\cdots\sigma_{s_n}(P)\). In particular \(\Gamma_t\in M\), and \(\Gamma\) is the only bounded solution of (1). By definition \(\Gamma_{s+t}=\Gamma_s\sigma_s(\Gamma_t)\). By the theorem of Connes there is a unique faithful
+normal semifinite weight on \(M\) whose cocycle with respect to \(\varphi\) is \(\Gamma\) (\unitnumber{oa:reconstruct-cocycle-inverse-radon-nikodym-cocycle}{Theorem}). We call it \(\varphi^P\). The relative modular operator \(\Delta_{\varphi^P,\varphi}\) has the imaginary powers \(\Gamma_t\Delta^{it}=e^{it(L+P)}\) (\unitnumber{oa:reconstruct-cocycle-whole-relative-graph}{Statement}), so it is \(e^{L+P}\). Therefore (\unitnumber{oa:the-relative-generator-determines-exactly-which-full-finite-ideal-adjoints-are-recovered-finite-and-gives}{Corollary})
+\[
+\varphi^P(xx^*)=\|e^{(L+P)/2}x\Omega\|^2\qquad(x\in M),\tag{2}
+\]
+where the right-hand side is \(\infty\) if \(x\Omega\) is not in the domain. We have to show that \(\varphi^P(1)<\infty\).
+
+\begin{lemma}[{The perturbed functional, if it is finite, and the rule \((\varphi^P)^Q=\varphi^{P+Q}\)}\unittag{0JQG}]\label{oa:chain-rule-for-bounded-perturbations}
+Suppose that \(\varphi^P(1)<\infty\). Then the statements of \unitnumber{oa:bounded-perturbations-of-a-faithful-normal-functional}{Theorem}(a) hold for \(P\), and \((\varphi^P)^Q=\varphi^{P+Q}\) for every self-adjoint \(Q\in M\). Moreover \(\varphi^P(1)\ge\varphi(1)\exp\bigl(\varphi(P)/\varphi(1)\bigr)\).
+\end{lemma}
+\unitrefs{\cite{OA.4.11:Ara73b}}
+\begin{proof}
+By (2) \(\Omega\) is in the domain of \(e^{(L+P)/2}\). Let \(\xi\in\mathcal P\) be the vector of \(\varphi^P\). Then \(x^*\xi=Je^{(L+P)/2}x\Omega\) for all \(x\in M\) (\unitnumber{oa:the-relative-generator-determines-exactly-which-full-finite-ideal-adjoints-are-recovered-finite-and-gives}{Corollary}; the cone does not depend on the functional, \unitnumber{oa:the-recovered-weight-has-precisely-the-original-natural-cone-and-the-canonical-comparison-unitary-is-the}{Statement}). For \(x=1\) we get \(\xi=J\Omega^P\), so \(\Omega^P=J\xi=\xi\). The modular group of \(\varphi^P\) is \(\Gamma_t\sigma_t(x)\Gamma_t^*=e^{it(L+P)}xe^{-it(L+P)}\).
+
+Let \(X_t\) be the cocycle of \((\varphi^P)^Q\) with respect to \(\varphi^P\). It has the derivative \(iX_t\,\Gamma_t\sigma_t(Q)\Gamma_t^*\). So the derivative of \(X_t\Gamma_t\) is \(iX_t\Gamma_t\sigma_t(Q)+iX_t\Gamma_t\sigma_t(P)\), and \(X_t\Gamma_t\) is the solution of (1) for \(P+Q\). By the chain rule it is the cocycle of \((\varphi^P)^Q\) with respect to \(\varphi\). Hence
+\((\varphi^P)^Q=\varphi^{P+Q}\).
+
+Let \(\mu\) be the spectral measure of \(L+P\) for the vector \(\Omega\). Its total mass is \(\varphi(1)\), and \(\int\lambda\,d\mu=\langle(L+P)\Omega,\Omega\rangle=\varphi(P)\). Since \(\int e^\lambda\,d\mu=\varphi^P(1)\), the last statement is Jensen's inequality.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:bounded-perturbations-of-a-faithful-normal-functional}{Theorem}, parts (a) and (b)]
+Let first \(P\) be an entire element for \(\sigma\). Then the iterated integrals extend to entire functions of \(t\), and so does their sum \(\Gamma_t\). So the function \(e^{it(L+P)}\Omega=\Gamma_t\Omega\) extends to an entire function, and \(\Omega\) is in the domain of \(e^{(L+P)/2}\). The lemma applies to \(\varphi\) and \(P\), and also to \(\varphi^P\) and \(-P\), because
+\((\varphi^P)^{-P}=\varphi\) is finite. It gives \(\varphi(1)\ge\varphi^P(1)e^{-\|P\|}\), that is,
+\[
+\varphi^P(1)\le e^{\|P\|}\varphi(1).\tag{3}
+\]
+
+Now let \(P\) be arbitrary. The elements \(P_n=(n/\pi)^{1/2}\int e^{-nt^2}\sigma_t(P)\,dt\) are entire and self-adjoint, \(\|P_n\|\le\|P\|\), and \(P_n\to P\) strongly. From
+\[
+(L+P_n-i)^{-1}-(L+P-i)^{-1}=(L+P_n-i)^{-1}(P-P_n)(L+P-i)^{-1}
+\]
+we see that \(L+P_n\) converges to \(L+P\) in the strong resolvent sense. So \(g(L+P_n)\to g(L+P)\) strongly for every bounded continuous function \(g\) on \(\mathbb R\). For \(g_k(\lambda)=\min(e^\lambda,k)\) we get by (3)
+\[
+\langle g_k(L+P)\Omega,\Omega\rangle=\lim_n\langle g_k(L+P_n)\Omega,\Omega\rangle\le\liminf_n\varphi^{P_n}(1)\le e^{\|P\|}\varphi(1).\tag{4}
+\]
+With \(k\to\infty\) it follows that \(\varphi^P(1)\le e^{\|P\|}\varphi(1)<\infty\). So the lemma applies to every \(P\).
+\end{proof}
+
+\subsection*{Relative entropy}
+
+For faithful positive normal functionals \(\psi,\varphi\) with vectors \(\xi_\psi,\xi_\varphi\in\mathcal P\) let \(\nu\) be the spectral measure of \(\log\Delta_{\varphi,\psi}\) for the vector \(\xi_\psi\). Its total mass is \(\psi(1)\), and \(\int e^\lambda\,d\nu=\|\Delta_{\varphi,\psi}^{1/2}\xi_\psi\|^2=\varphi(1)\). Araki's relative entropy is
+\[
+S(\psi,\varphi)=-\langle\log\Delta_{\varphi,\psi}\,\xi_\psi,\xi_\psi\rangle=-\int\lambda\,d\nu(\lambda)\in(-\infty,\infty].
+\]
+For matrices it is \(\operatorname{Tr}\varrho_\psi(\log\varrho_\psi-\log\varrho_\varphi)\).
+
+\begin{lemma}[{Relative entropy does not increase under normal unital Schwarz maps (Uhlmann)}\unittag{0JQH}]\label{oa:relative-entropy-does-not-increase-under-schwarz-maps}
+Let \(N\) be a von Neumann algebra and \(\gamma\colon N\to M\) a normal unital linear map with \(\gamma(x)^*\gamma(x)\le\gamma(x^*x)\) for all \(x\in N\). If \(\psi\circ\gamma\) and \(\varphi\circ\gamma\) are faithful, then \(S(\psi\circ\gamma,\varphi\circ\gamma)\le S(\psi,\varphi)\).
+\end{lemma}
+\unitrefs{\cite{OA.4.11:Uhl77}}
+\begin{proof}
+Let \(\psi_0=\psi\circ\gamma\) and \(\varphi_0=\varphi\circ\gamma\), let \(\xi_0\) be the vector of \(\psi_0\) in the cone of \(N\), \(D=\Delta_{\varphi,\psi}\) and \(D_0=\Delta_{\varphi_0,\psi_0}\). Since \(\psi(\gamma(x)^*\gamma(x))\le\psi_0(x^*x)\), there is a contraction \(V\) with \(Vx\xi_0=\gamma(x)\xi_\psi\) for \(x\in N\). The map \(\gamma\) is positive, so \(\gamma(x^*)=\gamma(x)^*\) and \(\gamma(x)\gamma(x)^*\le\gamma(xx^*)\). Hence
+\[
+\|D^{1/2}\gamma(x)\xi_\psi\|^2=\varphi(\gamma(x)\gamma(x)^*)\le\varphi_0(xx^*)=\|D_0^{1/2}x\xi_0\|^2 .
+\]
+The vectors \(x\xi_0\) form a core for \(D_0^{1/2}\). So \(V\) maps the domain of \(D_0^{1/2}\) into the domain of \(D^{1/2}\), and \(\|D^{1/2}V\eta\|\le\|D_0^{1/2}\eta\|\). We have \(V\xi_0=\xi_\psi\). As both vectors have the same norm and \(V\) is a contraction, \(V^*\xi_\psi=\xi_0\). For \(t>0\)
+\[
+\langle(D+t)^{-1}\xi_\psi,\xi_\psi\rangle=\sup_\zeta\bigl(2\operatorname{Re}\langle\zeta,\xi_\psi\rangle-\|D^{1/2}\zeta\|^2-t\|\zeta\|^2\bigr),
+\]
+where \(\zeta\) runs through the domain of \(D^{1/2}\), and the same formula holds for \(D_0\) and \(\xi_0\). With \(\zeta=V\eta\) we get \(\langle(D+t)^{-1}\xi_\psi,\xi_\psi\rangle\ge\langle(D_0+t)^{-1}\xi_0,\xi_0\rangle\). We subtract \(\psi(1)/(1+t)\) on both sides and integrate over \(t\). The integrals exist in \((-\infty,\infty]\), because \(\|D^{1/2}\xi_\psi\|^2\) and \(\|D_0^{1/2}\xi_0\|^2\) are finite; both are equal to \(\varphi(1)\). Since \(-\log\tau=\int_0^\infty\bigl((\tau+t)^{-1}-(1+t)^{-1}\bigr)\,dt\) for \(\tau>0\), this is the claim.
+\end{proof}
+
+\begin{proposition}[{Relative entropy with respect to a perturbed functional}\unittag{0JQI}]\label{oa:relative-entropy-with-respect-to-a-perturbed-functional}
+Let \(\psi\) be a faithful normal state and \(P\in M\) self-adjoint. Then
+\[
+S(\psi,\varphi^P)=S(\psi,\varphi)-\psi(P),\qquad\psi(P)-S(\psi,\varphi)\le\log\varphi^P(1).
+\]
+In the inequality equality holds only for the state \(\psi=\varphi^P/\varphi^P(1)\).
+\end{proposition}
+\unitrefs{\cite{OA.4.11:Pet88}}
+\begin{proof}
+Let \(K=\log\Delta_{\varphi,\psi}\). Since \(e^{itK}xe^{-itK}=\sigma_t(x)\) for \(x\in M\), the function \(e^{it(K+P)}e^{-itK}\) satisfies (1) too, so it equals \(\Gamma_t\). By the chain rule the relative modular operator of \(\varphi^P\) and \(\psi\) has the imaginary powers
+\(\Gamma_t(D\varphi:D\psi)_t\Delta_\psi^{it}=\Gamma_te^{itK}=e^{it(K+P)}\). So its logarithm is \(K+P\). As \(P\) is bounded, \(K\) and \(K+P\) have the same domain. By interpolation \(|K|^{1/2}\) and \(|K+P|^{1/2}\) also have the same domain, and on it the quadratic form of \(K+P\) is the sum of the forms of \(K\) and \(P\). For
+the spectral measures of \(K\) and of \(K+P\) for \(\xi_\psi\) the integral of \(e^\lambda\) is finite. So \(\xi_\psi\) belongs to this domain if and only if \(S(\psi,\varphi)<\infty\), and also if and only if \(S(\psi,\varphi^P)<\infty\). This gives the first formula, with \(\infty\) on both sides if \(\xi_\psi\) is not in the domain. The spectral measure \(\nu\) of \(K+P\) for \(\xi_\psi\) is a probability measure with \(\int e^\lambda d\nu=\varphi^P(1)\). By Jensen's inequality \(S(\psi,\varphi^P)=-\int\lambda\,d\nu\ge-\log\varphi^P(1)\). If equality holds, then \(\nu\) is a point
+mass, and \(\xi_\psi\) is an eigenvector of \(\Delta_{\varphi^P,\psi}^{1/2}\). Then \(\Omega^P=J\Delta_{\varphi^P,\psi}^{1/2}\xi_\psi\) is a multiple of \(\xi_\psi\).
+\end{proof}
+
+For \(\psi=\varphi^P/\varphi^P(1)\) we have \(S(\psi,\varphi^P)=-\log\varphi^P(1)\). So the proposition contains the variational principle of Gibbs:
+\[
+\log\varphi^P(1)=\max_\psi\bigl(\psi(P)-S(\psi,\varphi)\bigr).\tag{5}
+\]
+
+\begin{proof}[Proof of \unitnumber{oa:bounded-perturbations-of-a-faithful-normal-functional}{Theorem}, parts (c) and (d)]
+Let \(\varphi\) be a state. The first inequality in (c) is contained in \unitnumber{oa:chain-rule-for-bounded-perturbations}{Lemma}. For the second one let \(\psi=\varphi^P/\varphi^P(1)\), and let \(B\) be the abelian von Neumann algebra generated by \(P\) and \(1\). The state \(\varphi|_B\) is a probability measure \(\mu\) on the spectrum of \(P\), and \(\psi|_B\) has a density \(f\) with respect to \(\mu\). Since
+\(S(\psi,\varphi)\ge S(\psi|_B,\varphi|_B)=\int f\log f\,d\mu\) by \unitnumber{oa:relative-entropy-does-not-increase-under-schwarz-maps}{Lemma} for the inclusion of \(B\) in \(M\), we get by (5) and Jensen's inequality for the measure \(f\mu\)
+\[
+\log\varphi^P(1)\le\int f\,(\lambda-\log f)\,d\mu\le\log\int_{\{f>0\}}e^\lambda\,d\mu\le\log\varphi(e^P).
+\]
+
+(d) We may assume that \(\varphi\) is a state. Let \(F(P)=\log\varphi^P(1)\), let \(\|P_i\|\le c\) for all \(i\), and \(\psi_i=\varphi^{P_i}/\varphi^{P_i}(1)\). As in (4) we have \(F(P)\le\liminf F(P_i)\). By (b) and \unitnumber{oa:chain-rule-for-bounded-perturbations}{Lemma}, applied to \(\varphi^{P_i}\) and \(P-P_i\),
+\[
+F(P)\ge F(P_i)+\psi_i(P-P_i).
+\]
+We show that \(\psi_i(P-P_i)\to0\). Let \(x_i=(2c)^{-2}(P-P_i)^2\). Then \(0\le x_i\le1\) and \(\varphi(x_i)\to0\). If \(x_i=0\), there is nothing to show, and \(x_i\ne1\) for large \(i\). So \(\psi_i\) and \(\varphi\) remain faithful if we compose them with the map \(\mathbb C^2\to M\), \((s,t)\mapsto sx_i+t(1-x_i)\). This map satisfies the condition of \unitnumber{oa:relative-entropy-does-not-increase-under-schwarz-maps}{Lemma}, because \(|sx_i+t(1-x_i)|^2\le|s|^2x_i+|t|^2(1-x_i)\) by convexity. With \(a=\psi_i(x_i)\) and \(b=\varphi(x_i)\) the lemma gives
+\[
+S(\psi_i,\varphi)\ge a\log\frac ab+(1-a)\log\frac{1-a}{1-b}\ge a\log\frac1b-\log2 .
+\]
+On the other hand \(S(\psi_i,\varphi)=\psi_i(P_i)-F(P_i)\le2c\), because \(F(P_i)\ge\varphi(P_i)\ge-c\). So \(\psi_i(x_i)\to0\), and \(|\psi_i(P-P_i)|\le2c\,\psi_i(x_i)^{1/2}\to0\). Hence \(F(P_i)\to F(P)\), that is, \(\|\Omega^{P_i}\|\to\|\Omega^P\|\).
+
+Let \(f\colon\mathbb R\to[0,1]\) be continuous with compact support. Since \(f(\lambda)e^{\lambda/2}\) is bounded and continuous, \(f(L+P_i)\Omega^{P_i}\to f(L+P)\Omega^P\). Moreover
+\[
+\|\Omega^{P_i}-f(L+P_i)\Omega^{P_i}\|^2\le\|\Omega^{P_i}\|^2-\|f(L+P_i)\Omega^{P_i}\|^2,
+\]
+because \((1-s)^2\le1-s^2\) for \(0\le s\le1\). The right-hand side converges to \(\|\Omega^P\|^2-\|f(L+P)\Omega^P\|^2\), and this is small for a suitable \(f\).
+\end{proof}
+
+\subsection*{Perturbation of KMS states}
+
+Let \(A\) be a unital \(C^*\)-algebra, \(\alpha\) a strongly continuous one-parameter group of automorphisms with generator \(\delta\), and \(P\in A\) self-adjoint. The perturbed dynamics \(\alpha^P\) is the group with the generator \(\delta+i[P,\,\cdot\,]\). Explicitly
+\[
+\alpha^P_t(x)=V_t\,\alpha_t(x)\,V_t^*,\qquad V_t=1+i\int_0^tV_s\,\alpha_s(P)\,ds .\tag{6}
+\]
+Let \(\beta\ne0\) be real. An \emph{\((\alpha,\beta)\)-KMS state} is a state \(\omega\) such that for all \(x,y\in A\) there is a bounded continuous function \(f\) on the closed strip between \(\mathbb R\) and \(\mathbb R+i\beta\), holomorphic inside, with
+\(f(t)=\omega(y\alpha_t(x))\) and \(f(t+i\beta)=\omega(\alpha_t(x)y)\). Such a state is invariant under \(\alpha\). The GNS representation \(\pi\) of an \((\alpha,\beta)\)-KMS state \(\omega\) has a cyclic vector \(\Omega_\omega\) and a self-adjoint operator \(H\) with \(e^{itH}\pi(x)\Omega_\omega=\pi(\alpha_t(x))\Omega_\omega\).
+
+\begin{corollary}[{KMS states of a perturbed dynamics correspond to those of the original one}\unittag{0JQJ}]\label{oa:kms-states-of-a-perturbed-dynamics}
+The vector \(\Omega_\omega\) is in the domain of \(e^{-\beta(H+\pi(P))/2}\). The image is, up to normalization, the vector of an \((\alpha^P,\beta)\)-KMS state \(\omega^P\). The map \(\omega\mapsto\omega^P\) is a bijection of the set of all \((\alpha,\beta)\)-KMS states onto the set of all \((\alpha^P,\beta)\)-KMS states. Its inverse is \(\varrho\mapsto\varrho^{-P}\).
+\end{corollary}
+\unitrefs{\cite{OA.4.11:Ara73b}}
+\begin{proof}
+The state \(\omega\) extends to a faithful normal state \(\varphi\) of the von Neumann algebra \(M=\pi(A)''\), and the modular group of \(\varphi\) is \(\sigma_t(\pi(x))=\pi(\alpha_{-\beta t}(x))\) (\unitnumber{oa:kms-geometry-the-null-ideal-of-a-kms-state-is-its-gns-representation-kernel-and-the-quotient-has-the}{Lemma}, applied to the group \(t\mapsto\alpha_{-\beta t}\)). So \(L=-\beta H\). We apply the theorem to \(\varphi\) and to the element \(-\beta\pi(P)\). The vector of \(\varphi^{-\beta\pi(P)}\) is \(e^{-\beta(H+\pi(P))/2}\Omega_\omega\). As
+\(e^{it(H+\pi(P))}e^{-itH}\) satisfies the same equation as \(\pi(V_t)\), the modular group of this functional is given by
+\[
+e^{-i\beta t(H+\pi(P))}\,\pi(x)\,e^{i\beta t(H+\pi(P))}=\pi\bigl(\alpha^P_{-\beta t}(x)\bigr).
+\]
+So \(\omega^P\) is an \((\alpha^P,\beta)\)-KMS state. Its extension to \(M\) is a multiple of \(\varphi^{-\beta\pi(P)}\). This functional is faithful, so its vector is cyclic, and \(\pi\) is the GNS representation of \(\omega^P\) too. Therefore \((\omega^P)^{-P}=\omega\) by part (b) of the theorem. The same argument for \(\alpha^P\) and \(-P\) shows that the map is onto.
+\end{proof}
+
+So corresponding KMS states of \(\alpha\) and of \(\alpha^P\) have the same GNS representation and generate the same von Neumann algebra. The extreme points of the set of KMS states are those for which this algebra is a factor (\unitnumber{oa:kms-geometry-a-kms-state-is-extreme-in-the-equilibrium-state-set-exactly-when-its-gns-algebra-is-a-f}{Theorem}). Therefore the bijection maps extreme points to extreme points.
+
+\subsection*{Notes}
+
+The theorem is due to Araki \cite{OA.4.11:Ara73b}, who constructs \(\Omega^P\) by an expansion into iterated integrals of \(\Delta^{s_1}P\Delta^{s_2}P\cdots\Omega\). The inequalities in (c) are from \cite{OA.4.11:Ara73c}. The variational principle (5) is due to Petz \cite{OA.4.11:Pet88}, and \unitnumber{oa:relative-entropy-does-not-increase-under-schwarz-maps}{Lemma} to Uhlmann \cite{OA.4.11:Uhl77}. Relative entropy can also be defined by a variational formula of Kosaki, see \unitnumber{oa:entropy-defect-and-abelian-models-variational-entropy-properties}{Proposition}. Donald \cite{OA.4.11:Don90} extended the theory to certain unbounded perturbations. The
+proof given here starts from Connes's theorem on cocycles in place of the expansion.
+
+\section{Passive states}\label{oa:OA.4.11:n-passive}
+
+By the second law of thermodynamics no work can be extracted from a system in equilibrium by a cyclic change of the external conditions. Pusz and Woronowicz made this a condition on states of a \(C^*\)-algebra. They proved that a state satisfies it, also for several copies of the system together, only if it is a KMS state or a ground state. In
+this way the KMS condition follows from the second law.
+
+Let \(A\) be a unital \(C^*\)-algebra, \(\alpha\) a strongly continuous one-parameter group of automorphisms and \(\delta\) its generator. If the dynamics is disturbed during a finite time and is \(\alpha\) again afterwards, then the effect is an automorphism \(x\mapsto U^*xU\) (up to \(\alpha\)), where the unitary \(U\) is connected with \(1\) by a path. The
+energy that the system in the state \(\omega\) gains is \(-i\,\omega(U^*\delta(U))\). For \(A=M_n(\mathbb C)\) and \(\alpha_t=\operatorname{Ad} e^{itH}\) this number is \(\omega(U^*HU)-\omega(H)\).
+
+\begin{definition}[{Passive and completely passive states}\unittag{0JQK}]\label{oa:passive-and-completely-passive-states}
+A state \(\omega\) of \(A\) is \emph{passive} if \(-i\,\omega(U^*\delta(U))\ge0\) for every unitary \(U\) in the domain of \(\delta\) that belongs to the connected component of \(1\) in the unitary group. It is \emph{completely passive} if for every \(n\) the state \(\omega^{\otimes n}\) of \(A^{\otimes n}\) is passive for the group \(\alpha^{\otimes n}\).
+\end{definition}
+\unitrefs{\cite{OA.4.11:PW78}}
+
+Here \(A^{\otimes n}\) is the spatial tensor product. The set of passive states is convex.
+
+If \(\omega\) is invariant under \(\alpha\), let \((\pi,\mathcal H,\Omega)\) be its GNS representation and \(H\) the self-adjoint operator on \(\mathcal H\) with \(e^{itH}\pi(x)\Omega=\pi(\alpha_t(x))\Omega\). So \(H\Omega=0\) and \(\pi(\delta(x))\Omega=iH\pi(x)\Omega\) for \(x\) in the domain of \(\delta\). We omit \(\pi\) from the notation. Then
+\[
+-i\,\omega(x^*\delta(x))=\langle Hx\Omega,x\Omega\rangle .\tag{1}
+\]
+A \emph{ground state} is an invariant state with \(H\ge0\). For \(0\le\beta<\infty\) an \emph{\((\alpha,\beta)\)-KMS state} is an invariant state such that for all \(x,y\in A\) there is a bounded continuous function \(f\) on the strip \(0\le\operatorname{Im}z\le\beta\), holomorphic inside, with \(f(t)=\omega(y\alpha_t(x))\) and \(f(t+i\beta)=\omega(\alpha_t(x)y)\).
+For \(\beta=0\) this means that \(\omega\) is an invariant trace.
+
+For \(x\in A\) let \(\mu_x\) be the measure on \(\mathbb R\) with \(\langle g(H)x\Omega,x\Omega\rangle=\int g\,d\mu_x\), and let \(\nu_x\) be the image of \(\mu_{x^*}\) under \(\lambda\mapsto-\lambda\). So
+\[
+\omega(x^*\alpha_t(x))=\int e^{it\lambda}\,d\mu_x(\lambda),\qquad\omega(\alpha_t(x)x^*)=\int e^{it\lambda}\,d\nu_x(\lambda).
+\]
+
+\begin{lemma}[{The KMS condition in terms of energy measures}\unittag{0JQL}]\label{oa:kms-condition-in-terms-of-energy-measures}
+An invariant state \(\omega\) is an \((\alpha,\beta)\)-KMS state if and only if \(d\nu_x(\lambda)=e^{-\beta\lambda}d\mu_x(\lambda)\) for all \(x\in A\).
+\end{lemma}
+\begin{proof}
+If the condition on the measures holds, then \(\int(1+e^{-\beta\lambda})\,d\mu_x<\infty\), and \(f(z)=\int e^{iz\lambda}\,d\mu_x(\lambda)\) is the required function for \(y=x^*\). By polarization we get functions for all pairs. Conversely let \(f\) be the function for \(x\) and \(y=x^*\), and let \(g\) be an integrable entire function whose Fourier transform is
+smooth with compact support. We integrate \(f(z)g(z)\) along the two boundary lines of the strip and shift the contour. With \(\hat g(\lambda)=\int g(t)e^{it\lambda}dt\) the result is \(\int\hat g\,d\mu_x=\int e^{\beta\lambda}\hat g(\lambda)\,d\nu_x(\lambda)\).
+\end{proof}
+
+\begin{theorem}[{Completely passive states are ground states or KMS states (Pusz and Woronowicz)}\unittag{0JQM}]\label{oa:completely-passive-states-are-ground-or-kms-states}
+Let \(\alpha\) be a strongly continuous one-parameter group of automorphisms of the unital \(C^*\)-algebra \(A\).
+\begin{enumerate}
+\item[(a)] Ground states and \((\alpha,\beta)\)-KMS states with \(0\le\beta<\infty\) are completely passive.
+\item[(b)] Passive states are invariant under \(\alpha\).
+\item[(c)] Every completely passive state is a ground state or an \((\alpha,\beta)\)-KMS state for some \(0\le\beta<\infty\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.4.11:PW78}}
+
+Convex combinations of KMS states for different values of \(\beta\) are passive, but in general they are not completely passive.
+
+\begin{proof}[Proof of \unitnumber{oa:completely-passive-states-are-ground-or-kms-states}{Theorem}, parts (a) and (b)]
+(a) If \(\omega\) is a ground state, then so is \(\omega^{\otimes n}\). If \(\omega\) is a KMS state, then so is \(\omega^{\otimes n}\), with the same \(\beta\): for elementary tensors the functions are products, and the condition extends to sums and limits. So it suffices to show that \(\omega\) is passive. For ground states this is clear from (1). Let
+\(\omega\) be a KMS state with \(\beta>0\), and \(U\) a unitary in the domain of \(\delta\). Then \(\mu_U\) and \(\nu_U\) are probability measures. By \unitnumber{oa:kms-condition-in-terms-of-energy-measures}{Lemma} and Jensen's inequality
+\[
+1=\int d\nu_U=\int e^{-\beta\lambda}\,d\mu_U(\lambda)\ge\exp\Bigl(-\beta\int\lambda\,d\mu_U(\lambda)\Bigr),
+\]
+and \(\int\lambda\,d\mu_U=-i\,\omega(U^*\delta(U))\) by (1). So this number is not negative.
+
+Let \(\beta=0\). For unitaries \(V,W\) in the domain of \(\delta\) we have \((VW)^*\delta(VW)=W^*V^*\delta(V)W+W^*\delta(W)\). As \(\omega\) is a trace, \(\kappa(U)=-i\,\omega(U^*\delta(U))\) is a homomorphism. The domain of \(\delta\) is a dense \(*\)-subalgebra that is closed under the holomorphic functional calculus, so the unitaries in it are dense in the unitary group. If \(U\) is connected with \(1\), then we can therefore write \(U=U_1\cdots U_m\) with unitaries \(U_j\) in the domain of \(\delta\) and \(\|U_j-1\|<1\). Then \(U_j=e^{iK_j}\), where \(K_j=-i\log U_j\) is a self-adjoint element of the domain. From \(\delta(e^{iK})=\int_0^1e^{isK}\,i\delta(K)\,e^{i(1-s)K}\,ds\) we get \(\kappa(e^{iK})=\omega(\delta(K))=0\). Hence \(\kappa(U)=0\).
+
+(b) Let \(K=K^*\) be in the domain of \(\delta\), and \(s\in\mathbb R\). The unitary \(e^{isK}\) is connected with \(1\), and
+\[
+\begin{aligned}
+-i\,\omega\bigl(e^{-isK}\delta(e^{isK})\bigr)&=s\int_0^1\omega\bigl(e^{-irsK}\delta(K)e^{irsK}\bigr)\,dr\\
+&=s\,\omega(\delta(K))-\frac{is^2}2\,\omega\bigl([K,\delta(K)]\bigr)+O(s^3).
+\end{aligned}
+\]
+If \(\omega\) is passive, then this is not negative for small \(s\) of either sign. So \(\omega(\delta(K))=0\), and
+\[
+-i\,\omega\bigl([K,\delta(K)]\bigr)\ge0 .\tag{2}
+\]
+The first statement means that \(\omega\) is invariant.
+\end{proof}
+
+By invariance \(\omega(K\delta(K))+\omega(\delta(K)K)=\omega(\delta(K^2))=0\). So (2) says that
+\[
+\langle HK\Omega,K\Omega\rangle\ge0\qquad\text{for all }K=K^*\text{ in the domain of }\delta .\tag{3}
+\]
+The proof of (c) uses only this inequality, for all \(\omega^{\otimes n}\). We consider elements that change the energy by a nearly definite amount. For a compact interval \(I=[a,b]\) let \(A(I)\) be the set of all
+\[
+x=\int_{\mathbb R}g(t)\,\alpha_t(y)\,dt ,\tag{4}
+\]
+where \(y\in A\), and \(g\) is a Schwartz function whose Fourier transform \(\hat g(\lambda)=\int g(t)e^{it\lambda}dt\) vanishes outside \(I\). Then \(x\) is in the domain of \(\delta\), and \(x\Omega=\hat g(H)y\Omega\) belongs to the spectral subspace \(\mathcal H_I\) of \(H\) for \(I\). Moreover \(x^*\in A(-I)\), so \(x^*\Omega\in\mathcal H_{-I}\).
+
+\begin{lemma}[{Passive states give less weight to higher energies}\unittag{0JQN}]\label{oa:energy-inequalities-for-passive-states}
+Let \(\omega\) be an invariant state.
+\begin{enumerate}
+\item[(a)] Let \(\omega\) be passive and \(0<a<b\). If \(x\) is in the domain of \(\delta\), \(x\Omega\in\mathcal H_{[a,b]}\) and \(x^*\Omega\in\mathcal H_{[-b,-a]}\), then \(a\,\omega(xx^*)\le b\,\omega(x^*x)\).
+\item[(b)] Let \(\omega\) be completely passive, \(x\in A([a,b])\) and \(y\in A([c,d])\) with arbitrary \(a<b\) and \(c<d\). If \(p,q\ge0\) are integers with \(pa+qc>0\), then
+\[
+\omega(xx^*)^p\,\omega(yy^*)^q\le\omega(x^*x)^p\,\omega(y^*y)^q .
+\]
+\end{enumerate}
+\end{lemma}
+\unitrefs{\cite{OA.4.11:PW78}}
+\begin{proof}
+(a) Let \(K=x+x^*\). The vectors \(x\Omega\) and \(x^*\Omega\) lie in orthogonal subspaces that are invariant under \(H\). So (3) gives
+\[
+0\le\langle Hx\Omega,x\Omega\rangle+\langle Hx^*\Omega,x^*\Omega\rangle\le b\,\|x\Omega\|^2-a\,\|x^*\Omega\|^2 .
+\]
+
+(b) For \(N\ge1\) apply (a) to the state \(\omega^{\otimes N(p+q)}\) and the element \(x^{\otimes Np}\otimes y^{\otimes Nq}\). The operator \(H\) for this state is the sum of the operators for the factors. So the assumption of (a) is satisfied with the interval \([N(pa+qc),N(pb+qd)]\), and
+\[
+\bigl(\omega(xx^*)^p\omega(yy^*)^q\bigr)^N\le\frac{pb+qd}{pa+qc}\,\bigl(\omega(x^*x)^p\omega(y^*y)^q\bigr)^N .
+\]
+Take the \(N\)-th root and let \(N\to\infty\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:completely-passive-states-are-ground-or-kms-states}{Theorem}, part (c)]
+Let \(\omega\) be completely passive, and let \(\mathcal X\) be the set of all pairs \((I,x)\) with \(I=[a,b]\), \(a>0\), \(x\in A(I)\) and \(x\Omega\ne0\). By \unitnumber{oa:energy-inequalities-for-passive-states}{Lemma}(b) with \(q=0\) we have \(\omega(xx^*)\le\omega(x^*x)\) for all \(x\in A(I)\). For \((I,x)\in\mathcal X\) we can therefore define \(\ell(x)\in[0,\infty]\) by \(\omega(xx^*)=e^{-\ell(x)}\omega(x^*x)\).
+
+Let \((I,x)\) and \((I',y)\) be in \(\mathcal X\), with \(I=[a,b]\) and \(I'=[c,d]\). We apply the lemma to \(x\) and to \(y^*\in A([-d,-c])\). If \(pa>qd\), then \(\omega(xx^*)^p\omega(y^*y)^q\le\omega(x^*x)^p\omega(yy^*)^q\), that is, \(q\,\ell(y)\le p\,\ell(x)\). As \(q/p\) can be any rational number below \(a/d\), we get \(\ell(y)/d\le\ell(x)/a\). So there is a number
+\(\beta\in[0,\infty]\) with
+\[
+a\beta\le\ell(x)\le b\beta\qquad\text{for all }([a,b],x)\in\mathcal X .\tag{5}
+\]
+
+If \(\mathcal X\) is empty or \(\beta=\infty\), then \(x^*\Omega=0\) for all \(x\in A(I)\) and all \(I\subset(0,\infty)\). But the vectors \(x^*\Omega=\hat g(H)y\Omega\) with \(\hat g\) supported in \((-\infty,0)\) span a dense subspace of the spectral subspace for \((-\infty,0)\). So \(H\ge0\), and \(\omega\) is a ground state.
+
+Let \(\mathcal X\ne\emptyset\) and \(\beta<\infty\). For \(x\) as in (4) we have \(\omega(x^*x)=\int|\hat g|^2d\mu_y\) and \(\omega(xx^*)=\int|\hat g|^2d\nu_y\). Therefore (5) says that \(e^{-b\beta}\mu_y\le\nu_y\le e^{-a\beta}\mu_y\) on \((a,b)\) whenever \(0<a<b\), and by approximation from outside also on \([a,b]\). We divide a given interval into small ones and get
+\(d\nu_y(\lambda)=e^{-\beta\lambda}d\mu_y(\lambda)\) on \((0,\infty)\), for every \(y\in A\). The same formula for \(y^*\) says that \(d\nu_y=e^{-\beta\lambda}d\mu_y\) on \((-\infty,0)\).
+
+It remains to compare the masses at \(\lambda=0\). Fix \(([c,d],y)\in\mathcal X\). So \(\omega(yy^*)>0\). Let \(x\in A([-\varepsilon,\varepsilon])\). If \(qc>p\varepsilon\), then the lemma gives
+\[
+\omega(xx^*)^p\le\omega(x^*x)^p\,e^{q\ell(y)}\le\omega(x^*x)^p\,e^{qd\beta},
+\]
+and hence \(\omega(xx^*)\le e^{\varepsilon d\beta/c}\,\omega(x^*x)\). We may exchange \(x\) and \(x^*\). For a fixed \(z\in A\) we take \(x=\int g_\varepsilon(t)\alpha_t(z)\,dt\), where \(0\le\hat g_\varepsilon\le1\), \(\hat g_\varepsilon(0)=1\) and \(\hat g_\varepsilon\) vanishes outside \([-\varepsilon,\varepsilon]\). Then \(\omega(x^*x)\to\mu_z(\{0\})\) and \(\omega(xx^*)\to\nu_z(\{0\})\) as \(\varepsilon\to0\). So these two numbers are equal.
+By \unitnumber{oa:kms-condition-in-terms-of-energy-measures}{Lemma} \(\omega\) is an \((\alpha,\beta)\)-KMS state.
+\end{proof}
+
+\begin{example}[{Passive states of a matrix algebra}\unittag{0JQO}]\label{oa:passive-states-of-a-matrix-algebra}
+Let \(A=M_n(\mathbb C)\) and \(\alpha_t=\operatorname{Ad} e^{itH}\), where \(H\) is diagonal with entries \(\varepsilon_1\le\dots\le\varepsilon_n\). The state with the density \(\varrho\) is passive if and only if \(\operatorname{Tr}(\varrho\,U^*HU)\ge\operatorname{Tr}(\varrho H)\) for all unitaries \(U\). This holds if and only if \(\varrho\) commutes with \(H\) and its eigenvalues \(p_i\) satisfy \(p_i\ge p_j\) whenever
+\(\varepsilon_i<\varepsilon_j\). The ground states are those with \(p_i=0\) for \(\varepsilon_i>\varepsilon_1\), and the KMS states are the Gibbs states, \(p_i=e^{-\beta\varepsilon_i}/\sum_je^{-\beta\varepsilon_j}\).
+
+For \(n=3\) and the energies \(0,1,2\) the state with \((p_1,p_2,p_3)=(\frac12,\frac12,0)\) is passive. It is not completely passive. In three copies of the system the configuration with the energies \(1,1,1\) has the probability \(\frac18\), and the configuration \(0,0,2\) has a smaller total energy and the probability \(0\).
+\end{example}
+\unitrefs{\cite{OA.4.11:Len78}}
+
+\subsection*{Notes}
+
+The theorem is due to Pusz and Woronowicz \cite{OA.4.11:PW78}. They also show that a passive state that is weakly clustering for the time evolution is a ground state or a KMS state, without the assumption of complete passivity. Lenard \cite{OA.4.11:Len78} treated matrix algebras.
+
+\section{Locality in quantum lattice systems}\label{oa:OA.4.11:n-lattice}
+
+In a quantum lattice system with interactions of short range the influence of a local perturbation spreads with a finite speed, up to exponentially small effects. This was found by Lieb and Robinson. Their estimate gives the existence of the dynamics of an infinite system. It also has consequences for ground states. If the ground state energy is a simple eigenvalue and there is a gap above it, then correlations decay exponentially,
+and ground states of systems that are connected by a path with a uniform gap are transformed into each other by an automorphism that is nearly local.
+
+\subsection*{Interactions}
+
+Let \(\Gamma=\mathbb Z^\nu\) with a norm distance \(d(x,y)\). For every \(x\in\Gamma\) let \(A_x\) be a copy of \(M_n(\mathbb C)\). For finite \(\Lambda\subset\Gamma\) let \(A_\Lambda=\bigotimes_{x\in\Lambda}A_x\), and let \(A\) be the \(C^*\)-algebra generated by the union of all \(A_\Lambda\). The elements of the union are called local. An \emph{interaction} \(\Phi\) assigns to every finite nonempty set \(Z\subset\Gamma\) a
+self-adjoint element \(\Phi(Z)\in A_Z\). We put
+\[
+H_\Lambda=\sum_{Z\subseteq\Lambda}\Phi(Z),\qquad\alpha^\Lambda_t(a)=e^{itH_\Lambda}ae^{-itH_\Lambda}.
+\]
+The decay of an interaction is measured by a function. Let \(F\colon[0,\infty)\to(0,\infty)\) be decreasing, and suppose that there are constants with
+\[
+\|F\|=\sum_{y\in\Gamma}F(d(x,y))<\infty,\qquad\sum_{z\in\Gamma}F(d(x,z))F(d(z,y))\le C_F\,F(d(x,y)).\tag{1}
+\]
+For instance, let \(F(r)=(1+r)^{-p}\) with \(p>\nu\). One of the numbers \(1+d(x,z)\) and \(1+d(z,y)\) is at least \(\frac12(1+d(x,y))\), so (1) holds with \(C_F=2^{p+1}\|F\|\). With \(F(r)\) also \(e^{-\mu r}F(r)\) satisfies (1), for every \(\mu\ge0\) and with the same constant \(C_F\), by the triangle inequality. We consider interactions for which
+\[
+\|\Phi\|_F=\sup_{x,y\in\Gamma}\ F(d(x,y))^{-1}\sum_{Z\ni x,y}\|\Phi(Z)\|
+\]
+is finite. For example, if \(\sum_{Z\ni x}e^{\mu'\operatorname{diam}Z}\|\Phi(Z)\|\) is bounded in \(x\) and \(\mu<\mu'\), then this holds for \(F(r)=e^{-\mu r}(1+r)^{-\nu-1}\).
+
+\begin{theorem}[{Lieb–Robinson bound for interactions with a decay function (Lieb and Robinson)}\unittag{0JQP}]\label{oa:lieb-robinson-bound}
+Let \(\Phi\) be an interaction with \(\|\Phi\|_F<\infty\), and \(\kappa=2C_F\|\Phi\|_F\). Let \(X,Y\subseteq\Lambda\) be disjoint, \(\Lambda\) finite, \(a\in A_X\) and \(b\in A_Y\). Then for all \(t\in\mathbb R\)
+\[
+\|[\alpha^\Lambda_t(a),b]\|\le\frac2{C_F}\,\|a\|\,\|b\|\,\bigl(e^{\kappa|t|}-1\bigr)\sum_{x\in X}\sum_{y\in Y}F(d(x,y)).
+\]
+\end{theorem}
+\unitrefs{\cite{OA.4.11:LR72}; \cite{OA.4.11:NOS06}}
+\begin{proof}
+For \(X\subseteq\Lambda\) let \(c_X(t)\) be the supremum of \(\|[\alpha^\Lambda_t(a),b]\|\) over all \(a\in A_X\) with \(\|a\|\le1\). Let \(f(t)=[\alpha_t^\Lambda(a),b]\) and \(h=\sum_{Z\cap X\ne\emptyset}\Phi(Z)\), where \(Z\subseteq\Lambda\). Since \([H_\Lambda,a]=[h,a]\), we have
+\[
+f'(t)=i\bigl[[\alpha^\Lambda_t(h),\alpha^\Lambda_t(a)],b\bigr]=i[\alpha^\Lambda_t(h),f(t)]-i\bigl[\alpha^\Lambda_t(a),[\alpha^\Lambda_t(h),b]\bigr].
+\]
+The first term generates a norm preserving evolution. Therefore \(\|f(t)\|\le\|f(0)\|+2\|a\|\int_0^{|t|}\|[\alpha^\Lambda_{\pm s}(h),b]\|\,ds\). We may treat \(t\ge0\) only, and obtain
+\[
+c_X(t)\le c_X(0)+2\sum_{Z\cap X\ne\emptyset}\|\Phi(Z)\|\int_0^tc_Z(s)\,ds .\tag{2}
+\]
+Here \(c_Z(0)=0\) if \(Z\cap Y=\emptyset\), and always \(c_Z\le2\|b\|\). By iteration
+\[
+c_X(t)\le2\|b\|\sum_{m\ge1}\frac{(2t)^m}{m!}\,a_m,\qquad a_m=\sum_{Z_1,\dots,Z_m}\|\Phi(Z_1)\|\cdots\|\Phi(Z_m)\|,
+\]
+where the sum is over all chains with \(Z_1\cap X\ne\emptyset\), \(Z_{j+1}\cap Z_j\ne\emptyset\) and \(Z_m\cap Y\ne\emptyset\). We choose points in these intersections and get by (1)
+\[
+\begin{aligned}
+a_m&\le\|\Phi\|_F^m\sum_{x\in X,\,y\in Y}\ \sum_{z_1,\dots,z_{m-1}}F(d(x,z_1))F(d(z_1,z_2))\cdots F(d(z_{m-1},y))\\
+&\le\|\Phi\|_F^m\,C_F^{m-1}\sum_{x\in X,\,y\in Y}F(d(x,y)).
+\end{aligned}
+\]
+The sum over \(m\) gives the claim.
+\end{proof}
+
+The theorem holds in the same way for interactions \(\Phi_s\) that depend continuously on the time \(s\), if \(\|\Phi_s\|_F\) is bounded: if \(\alpha_s(a)=U(s)^*aU(s)\) with \(U'(s)=\pm iH_\Lambda(s)U(s)\) and \(U(r)=1\), then for \(t\ge r\) the number \(\kappa|t|\) has to be replaced by \(2C_F\int_r^t\|\Phi_s\|_F\,ds\).
+
+\begin{theorem}[{The dynamics of an infinite lattice system and its generator}\unittag{0JQQ}]\label{oa:dynamics-of-an-infinite-quantum-lattice-system}
+Let \(\|\Phi\|_F<\infty\). For every \(a\in A\) the limit \(\alpha_t(a)=\lim_\Lambda\alpha^\Lambda_t(a)\) exists in norm, uniformly for \(t\) in compact sets. This defines a strongly continuous one-parameter group of automorphisms of \(A\), for which the estimate of \unitnumber{oa:lieb-robinson-bound}{Theorem} holds. The local elements are a core for its generator \(\delta\), and \(\delta(a)=i\sum_Z[\Phi(Z),a]\) for local \(a\).
+\end{theorem}
+\unitrefs{\cite{OA.4.11:NOS06}}
+\begin{proof}
+Let \(a\in A_X\) and \(X\subseteq\Lambda\subset\Lambda'\). The derivative of \(s\mapsto\alpha_s^{\Lambda'}(\alpha^\Lambda_{t-s}(a))\) is \(\alpha^{\Lambda'}_s\bigl(i[H_{\Lambda'}-H_\Lambda,\alpha^\Lambda_{t-s}(a)]\bigr)\). So
+\[
+\|\alpha^{\Lambda'}_t(a)-\alpha^\Lambda_t(a)\|\le\int_0^{|t|}\sum_{Z\not\subseteq\Lambda}\|[\Phi(Z),\alpha^\Lambda_{\pm s}(a)]\|\,ds .
+\]
+We apply \unitnumber{oa:lieb-robinson-bound}{Theorem} to the interaction that is \(\Phi\) on subsets of \(\Lambda\) and zero otherwise. For \(Z\) with \(Z\cap X=\emptyset\) it bounds the commutator by \(\frac2{C_F}\|a\|\|\Phi(Z)\|(e^{\kappa s}-1)\sum_{x\in X,y\in Z}F(d(x,y))\). For the other \(Z\) we use the bound \(2\|a\|\|\Phi(Z)\|\). Every \(Z\) in the sum contains a point \(z\notin\Lambda\). With (1) we get
+\[
+\sum_{Z\not\subseteq\Lambda}\|[\Phi(Z),\alpha^\Lambda_{\pm s}(a)]\|\le2\|a\|\,\|\Phi\|_F\,e^{\kappa s}\sum_{x\in X}\sum_{z\notin\Lambda}F(d(x,z)).\tag{3}
+\]
+This tends to zero as \(\Lambda\) increases to \(\Gamma\). So the limit exists for local \(a\) and then for all \(a\in A\). The group property, the continuity in \(t\) and the Lieb--Robinson bound pass to the limit. For local \(a\) the series \(\sum_Z[\Phi(Z),a]\) converges absolutely, and from \(\alpha^\Lambda_t(a)-a=\int_0^t\alpha^\Lambda_s(i[H_\Lambda,a])\,ds\) we get the formula for \(\delta(a)\).
+
+Let \(\delta_0\) be the closure of the restriction of \(\delta\) to the local elements. For local \(a\) the elements \(\alpha^\Lambda_t(a)\) are local and converge to \(\alpha_t(a)\), and
+\[
+\delta(\alpha_t^\Lambda(a))=\alpha^\Lambda_t(i[H_\Lambda,a])+i\sum_{Z\not\subseteq\Lambda}[\Phi(Z),\alpha^\Lambda_t(a)]
+\]
+converges to \(\alpha_t(\delta(a))\) by (3). So \(\alpha_t(a)\) is in the domain of \(\delta_0\). The span of these elements is a dense subspace that is invariant under \(\alpha\), and such a subspace of the domain of \(\delta\) is a core.
+\end{proof}
+
+The dynamics also exists under a condition that does not restrict the diameters of the sets \(Z\), but their size. In this case there is no bound for the speed of propagation. For instance let \(\Gamma=\mathbb Z\), \(n=2\) and \(\sigma=\operatorname{diag}(1,-1)\), and let \(\Phi(\{0,y_k\})=2^{-k}\sigma\otimes\sigma\) be the only interactions, where the points \(0<y_1<y_2<\cdots\) increase as fast as we like. If \(a\in A_0\) and \(b\in A_{y_k}\) are both the matrix that exchanges the two basis vectors, then \(\|[\alpha_t(a),b]\|=2\,|\sin(2^{1-k}t)|\), and this is \(2\) at the time \(t=2^k\pi/4\).
+
+\begin{proposition}[{The dynamics for interactions that decay exponentially in the number of points}\unittag{0JQR}]\label{oa:dynamics-for-interactions-that-decay-in-the-number-of-points}
+Let \(\Phi\) be an interaction and \(\lambda>0\) with \(\|\Phi\|_\lambda=\sup_x\sum_{Z\ni x}e^{\lambda|Z|}\|\Phi(Z)\|<\infty\). Then the limit \(\alpha_t(a)=\lim_\Lambda\alpha^\Lambda_t(a)\) exists for all \(a\in A\), uniformly for \(t\) in compact sets, and it defines a strongly continuous one-parameter group of automorphisms of \(A\).
+\end{proposition}
+\unitrefs{\cite{OA.4.11:BR97}}
+\begin{proof}
+Let \(a\in A_X\) and \(\delta_\Lambda(a)=i[H_\Lambda,a]\). Then \(\delta_\Lambda^m(a)\) is the sum of the commutators \(i^m[\Phi(Z_m),[\dots,[\Phi(Z_1),a]\dots]]\) over all \(Z_1,\dots,Z_m\subseteq\Lambda\) such that \(Z_j\) meets \(S_{j-1}=X\cup Z_1\cup\dots\cup Z_{j-1}\). For fixed \(Z_1,\dots,Z_{j-1}\) we have
+\[
+\sum_{Z_j\cap S_{j-1}\ne\emptyset}\|\Phi(Z_j)\|\,e^{\lambda|Z_j|}\le|S_{j-1}|\,\|\Phi\|_\lambda .
+\]
+Therefore
+\[
+\|\delta_\Lambda^m(a)\|\le2^m\|a\|\,\|\Phi\|_\lambda^m\,k,\qquad k=\sup\prod_{j=1}^m|S_{j-1}|\,e^{-\lambda|Z_j|},
+\]
+where the supremum is over all these sequences. All factors \(|S_{j-1}|\) are at most \(u=|X|+\sum_j|Z_j|\), and \(u^m\le m!\,\lambda^{-m}e^{\lambda u}\). So \(k\le m!\,\lambda^{-m}e^{\lambda|X|}\) and
+\[
+\|\delta_\Lambda^m(a)\|\le m!\,e^{\lambda|X|}\Bigl(\frac{2\|\Phi\|_\lambda}\lambda\Bigr)^m\|a\| .
+\]
+For \(|t|<t_0=\lambda/(2\|\Phi\|_\lambda)\) the series \(\alpha_t^\Lambda(a)=\sum_m\frac{t^m}{m!}\delta_\Lambda^m(a)\) converges uniformly in \(\Lambda\), and each term converges as \(\Lambda\) increases to \(\Gamma\), since it is an absolutely convergent sum over \(Z_1,\dots,Z_m\). So the limit exists for \(|t|<t_0\) and local \(a\), then for all \(a\in A\), and by \(\alpha^\Lambda_{s+t}=\alpha^\Lambda_s\alpha^\Lambda_t\) for all \(t\).
+\end{proof}
+
+We return to interactions with \(\|\Phi\|_F<\infty\). For \(Y\subseteq\Gamma\) let \(A_Y\) be the \(C^*\)-subalgebra generated by the \(A_y\), \(y\in Y\), and let \(\Pi_Y\) be the conditional expectation of \(A\) onto \(A_Y\) given by the normalized trace on the other factors. It is a limit of averages over conjugations with local unitaries \(b\in A_{\Gamma\setminus Y}\). So \(\|a-\Pi_Y(a)\|\le\sup_b\|[a,b]\|\), and \unitnumber{oa:dynamics-of-an-infinite-quantum-lattice-system}{Theorem} gives for \(a\in A_X\), \(X\subseteq Y\),
+\[
+\|\alpha_t(a)-\Pi_Y(\alpha_t(a))\|\le\frac2{C_F}\|a\|\,\bigl(e^{\kappa|t|}-1\bigr)\sum_{x\in X}\sum_{y\notin Y}F(d(x,y)).\tag{4}
+\]
+
+If \(F(r)=e^{-\mu r}F_0(r)\) and \(F_0\) satisfies (1), then the double sum in \unitnumber{oa:lieb-robinson-bound}{Theorem} is at most \(\|F_0\|\min(|X|,|Y|)\,e^{-\mu d(X,Y)}\). So the commutator is at most a multiple of \(e^{\kappa|t|-\mu d(X,Y)}\). If \(v>\kappa/\mu\), it is exponentially small in \(d(X,Y)\) as long as \(d(X,Y)\ge v|t|\). In this sense \(\kappa/\mu\) is a bound for the speed of propagation.
+
+\subsection*{A spectral gap implies decay of correlations}
+
+Let \(\Phi\) be an interaction with \(\|\Phi\|_F<\infty\) for \(F(r)=e^{-\mu r}F_0(r)\) as above, \(\mu>0\), and let \(\omega\) be a ground state of \((A,\alpha)\). So \(\omega\) is invariant, and in its GNS representation the generator \(H\) with \(e^{itH}\pi(a)\Omega=\pi(\alpha_t(a))\Omega\) is positive.
+
+\begin{theorem}[{A spectral gap above the ground state implies exponential decay of correlations (Hastings and Koma; Nachtergaele and Sims)}\unittag{0JQS}]\label{oa:a-spectral-gap-implies-exponential-decay-of-correlations}
+Suppose that \(0\) is a simple eigenvalue of \(H\) and that \(H\) has no spectrum in \((0,\gamma)\), where \(\gamma>0\). Let \(\varrho=\mu\gamma/(2\kappa+\gamma)\). There is a constant \(C\) such that for all finite disjoint sets \(X,Y\) with \(d(X,Y)\ge1\), \(a\in A_X\) and \(b\in A_Y\)
+\[
+|\omega(ab)-\omega(a)\,\omega(b)|\le C\,\|a\|\,\|b\|\,\min(|X|,|Y|)\,e^{-\varrho\,d(X,Y)} .
+\]
+\end{theorem}
+\unitrefs{\cite{OA.4.11:HK06}; \cite{OA.4.11:NS06}}
+\begin{proof}
+We may assume \(\omega(b)=0\), since \(b-\omega(b)\in A_Y\). Let \(f(t)=\omega(a\alpha_t(b))\) and \(g(t)=\omega(\alpha_t(b)a)\). Then
+\[
+\begin{aligned}
+f(t)&=\langle e^{itH}\pi(b)\Omega,\pi(a^*)\Omega\rangle=\int e^{it\lambda}\,dm(\lambda),\\
+g(t)&=\langle\pi(a)\Omega,e^{itH}\pi(b^*)\Omega\rangle=\int e^{it\lambda}\,dm'(\lambda)
+\end{aligned}
+\]
+with complex measures \(m\) on \([\gamma,\infty)\) and \(m'\) on \((-\infty,-\gamma]\) of total variation at most \(\|a\|\|b\|\). For \(q>0\) consider
+\[
+I(u)=\lim_{\varepsilon\downarrow0}\frac1{2\pi i}\int_{-\infty}^\infty\frac{u(t)\,e^{-qt^2}}{t-i\varepsilon}\,dt .
+\]
+For \(u(t)=e^{it\lambda}\) let \(I_\varepsilon(\lambda)\) be the expression behind the limit. It tends to \(0\) for \(\lambda\to-\infty\) by the Riemann--Lebesgue lemma. Since \(\frac{it}{t-i\varepsilon}=i-\frac\varepsilon{t-i\varepsilon}\), a Gaussian integral gives
+\[
+I_\varepsilon'(\lambda)+\varepsilon I_\varepsilon(\lambda)=\frac{e^{-\lambda^2/4q}}{2\sqrt{\pi q}},\qquad\text{so}\qquad I_\varepsilon(\lambda)=\frac1{2\sqrt{\pi q}}\int_{-\infty}^\lambda e^{-\varepsilon(\lambda-s)}e^{-s^2/4q}\,ds .
+\]
+This lies between \(0\) and \(1\). So by dominated convergence the limits \(I(f)\) and \(I(g)\) exist, and they are the integrals with respect to \(m\) and \(m'\) of \(\lim_{\varepsilon\downarrow0}I_\varepsilon(\lambda)=\frac1{2\sqrt{\pi q}}\int_{-\infty}^\lambda e^{-s^2/4q}\,ds\). This number has distance at most \(\frac12e^{-\lambda^2/4q}\) from \(1\) for \(\lambda\ge0\), and from \(0\) for \(\lambda\le0\). So \(|f(0)-I(f)|\) and \(|I(g)|\) are at most
+\(\frac12\|a\|\|b\|e^{-\gamma^2/4q}\), and
+\[
+|\omega(ab)|=|f(0)|\le\|a\|\,\|b\|\,e^{-\gamma^2/4q}+|I(f-g)| .
+\]
+Here \(f(t)-g(t)=\omega([a,\alpha_t(b)])\). Let \(D=d(X,Y)\) and \(k=\frac{2\|F_0\|}{C_F}\min(|X|,|Y|)\). By the Lieb--Robinson bound and \((e^{\kappa t}-1)/t\le\kappa e^{\kappa t}\) we get for every \(s>0\)
+\[
+\begin{aligned}
+|I(f-g)|&\le\frac{\|a\|\|b\|}{2\pi}\Bigl(2k\,e^{-\mu D}\int_0^s\kappa e^{\kappa t}\,dt+4\int_s^\infty\frac{e^{-qt^2}}t\,dt\Bigr)\\
+&\le\frac{\|a\|\|b\|}{\pi}\Bigl(k\,e^{\kappa s-\mu D}+\frac{e^{-qs^2}}{qs^2}\Bigr).
+\end{aligned}
+\]
+We choose \(s=\mu D/(\kappa+\frac\gamma2)\) and \(q=\gamma/(2s)\). Then the three exponents are equal: \(\frac{\gamma^2}{4q}=qs^2=\mu D-\kappa s=\frac{\gamma s}2=\varrho D\). Since \(qs^2=\varrho D\ge\varrho\) and \(\|b-\omega(b)\|\le2\|b\|\), the theorem holds with \(C=2+\frac2\pi\bigl(\frac{2\|F_0\|}{C_F}+\frac1\varrho\bigr)\).
+\end{proof}
+
+\subsection*{Gapped paths}
+
+Let now \(\Phi_s\), \(0\le s\le1\), be interactions such that every \(\Phi_s(Z)\) is continuously differentiable in \(s\), with derivative \(\dot\Phi_s(Z)\). Suppose that for \(F(r)=e^{-\mu r}(1+r)^{-\nu-1}\) with some \(\mu>0\)
+\[
+\sup_{x,y}\ F(d(x,y))^{-1}\sum_{Z\ni x,y}\ \sup_s\bigl(\|\Phi_s(Z)\|+\|\dot\Phi_s(Z)\|\bigr)<\infty .\tag{5}
+\]
+Let \(H_\Lambda(s)\) be the Hamiltonians, and for every finite \(\Lambda\) in a sequence that increases to \(\Gamma\) let \(P_\Lambda(s)\) be a spectral projection of \(H_\Lambda(s)\) that depends continuously on \(s\). We assume that there is a \emph{uniform gap}: the part of the spectrum of \(H_\Lambda(s)\) that belongs to \(P_\Lambda(s)\) has distance at least \(\gamma>0\) from the rest, for all \(s\)
+and \(\Lambda\). The main example is the projection onto the ground states. Let \(\mathcal S(s)\) be the set of all weak\(^*\) limit points of states \(\omega_\Lambda\) of \(A\) with \(\omega_\Lambda(P_\Lambda(s))=1\).
+
+\begin{theorem}[{Ground states along a path with a uniform gap are connected by a nearly local flow (Hastings and Wen; Bachmann, Michalakis, Nachtergaele and Sims)}\unittag{0JQT}]\label{oa:automorphic-equivalence-of-gapped-ground-states}
+There is a strongly continuous family of automorphisms \(\beta_s\) of \(A\), \(0\le s\le1\), with \(\beta_0=\mathrm{id}\) and
+\[
+\mathcal S(s)=\{\omega\circ\beta_s:\omega\in\mathcal S(0)\}.
+\]
+It is nearly local: for every \(N\) there is a constant \(C_N\) such that for all finite sets \(X\), \(a\in A_X\), \(R\ge0\) and \(s\in[0,1]\) there is an element \(a'\in A_{X_R}\) with \(\|\beta_s(a)-a'\|\le C_N\,|X|\,\|a\|\,(1+R)^{-N}\), where \(X_R\) is the set of all points at distance at most \(R\) from \(X\).
+\end{theorem}
+\unitrefs{\cite{OA.4.11:HW05}; \cite{OA.4.11:BMNS12}}
+\begin{proof}
+\emph{The generator.} Let \(h\) be an odd smooth function on \(\mathbb R\) with \(h(\lambda)=\frac1\lambda\) for \(|\lambda|\ge\gamma\), and
+\[
+W(t)=\frac1\pi\int_0^\infty h(\lambda)\sin(t\lambda)\,d\lambda .
+\]
+This is an odd real function. It is bounded. Since the derivatives of \(h\) are integrable, \(|t|^N|W(t)|\) is bounded for every \(N\ge1\). So \(W\) is integrable, and \(\int W(t)e^{it\lambda}dt=ih(\lambda)\). For fixed \(\Lambda\) let
+\[
+D_\Lambda(s)=\int_{-\infty}^\infty W(t)\,\alpha^{\Lambda,s}_t(\dot H_\Lambda(s))\,dt,\qquad U_\Lambda'(s)=iD_\Lambda(s)U_\Lambda(s),\quad U_\Lambda(0)=1,
+\]
+where \(\alpha^{\Lambda,s}\) is the evolution for \(H_\Lambda(s)\) and \(\dot H_\Lambda(s)\) the derivative. We claim that \(P_\Lambda(s)=U_\Lambda(s)P_\Lambda(0)U_\Lambda(s)^*\). The projection \(P=P_\Lambda(s)\) is continuously differentiable: near a point \(s_0\) it is the Riesz projection of \(H_\Lambda(s)\) for a fixed contour around the part of the spectrum of \(H_\Lambda(s_0)\) that belongs to \(P_\Lambda(s_0)\), because both projections are functions of \(H_\Lambda(s)\) and have a distance less than \(1\). So it suffices to show that \(\dot P=i[D,P]\), where \(D=D_\Lambda(s)\). Take the matrix entries for eigenvectors of \(H=H_\Lambda(s)\) with the eigenvalues \(E_j,E_k\). From \(\dot P=\dot PP+P\dot P\) we see that \(\dot P_{jk}=0\) if both eigenvalues belong
+to \(P\) or both belong to \(1-P\), and the same holds for \([D,P]\). If one of them belongs to \(P\) and the other one does not, then \(|E_j-E_k|\ge\gamma\). By differentiating \([H,P]=0\) we get \(\dot P_{jk}=\pm\dot H_{jk}/(E_j-E_k)\) with the sign \(+\) if \(E_j\) belongs to \(P\). As \(D_{jk}=ih(E_j-E_k)\dot H_{jk}\), this is \(i[D,P]_{jk}\).
+
+\emph{The generator is a sum of nearly local terms.} In the following \(C\) and \(C_N\) denote constants that do not depend on \(\Lambda\), \(s\) and the sets. For \(Z\subseteq\Lambda\) let \(D_Z=\int W(t)\alpha_t^{\Lambda,s}(\dot\Phi_s(Z))\,dt\). We write \(D_Z=\sum_{R=0}^\infty\Delta_R(Z)\) with
+\[
+\Delta_0(Z)=\Pi_Z(D_Z),\qquad\Delta_R(Z)=\Pi_{Z_R}(D_Z)-\Pi_{Z_{R-1}}(D_Z)\in A_{Z_R\cap\Lambda}.
+\]
+Let \(\kappa=2C_F\sup_s\|\Phi_s\|_F\). For \(|t|\le\frac{\mu R}{2\kappa}\) the estimate (4), applied to the interaction that is \(\Phi_s\) on the subsets of \(\Lambda\) and zero otherwise, shows that \(\alpha_t^{\Lambda,s}(\dot\Phi_s(Z))\) has distance at most \(C|Z|\,\|\dot\Phi_s(Z)\|\,e^{-\mu R/2}\) from \(A_{Z_R}\). For larger \(|t|\) we use the decay of \(W\). This gives
+\[
+\|\Delta_R(Z)\|\le C_N\,|Z|\,\|\dot\Phi_s(Z)\|\,(1+R)^{-N}.\tag{6}
+\]
+Let \(\Psi_{\Lambda,s}(Y)\) be the sum of all \(\Delta_R(Z)\) with \(Z_R\cap\Lambda=Y\). Then \(D_\Lambda(s)=\sum_Y\Psi_{\Lambda,s}(Y)\). We show that for every \(p\) the norm \(\|\Psi_{\Lambda,s}\|_G\) with \(G(r)=(1+r)^{-p}\) is bounded by a constant. If \(x,y\in Z_R\), then \(Z\) contains points \(z_1,z_2\) with \(d(x,z_1)\le R\) and \(d(y,z_2)\le R\). By (5)
+\[
+\begin{aligned}
+\sum_{Z\ni z_1,z_2}|Z|\,\|\dot\Phi_s(Z)\|&\le\sum_w\ \sum_{Z\ni z_1,z_2,w}\|\dot\Phi_s(Z)\|\\
+&\le C\sum_wF(d(z_1,z_2))^{1/2}F(d(z_1,w))^{1/2}\le C\,e^{-\mu d(z_1,z_2)/2}.
+\end{aligned}
+\]
+Since \(d(z_1,z_2)\ge d(x,y)-2R\), it follows that
+\[
+\begin{aligned}
+\sum_{Y\ni x,y}\|\Psi_{\Lambda,s}(Y)\|&\le\sum_{R\ge0}C_N(1+R)^{2\nu-N}e^{-\mu\max(d(x,y)-2R,\,0)/2}\\
+&\le C\,(1+d(x,y))^{-p}
+\end{aligned}
+\]
+if \(N\) is large enough: we consider the \(R\) with \(4R\le d(x,y)\) and the others separately.
+
+\emph{The flow.} Let \(\beta^\Lambda_s(a)=U_\Lambda(s)^*aU_\Lambda(s)\). By the time dependent form of \unitnumber{oa:lieb-robinson-bound}{Theorem} for \(G\), with \(p>\nu\) arbitrary, and for the interaction \(\Psi_{\Lambda,s}\), which is zero for sets that are not contained in \(\Lambda\),
+\[
+\|[\beta_s^\Lambda(a),b]\|\le C\,\|a\|\,\|b\|\sum_{x\in X}\sum_{y\in Y}G(d(x,y))\qquad(a\in A_X,\ b\in A_Y),\tag{7}
+\]
+also if \(X\cap Y\ne\emptyset\), because then the double sum is at least \(G(0)=1\). The same holds for \(a\mapsto U_\Lambda(r)\beta_s^\Lambda(a)U_\Lambda(r)^*\) with \(0\le r\le s\), which is the evolution given by \(V(s)=U_\Lambda(s)U_\Lambda(r)^*\) with \(V(r)=1\). As in (4) this implies the statement on near locality for \(\beta^\Lambda_s\), uniformly in \(\Lambda\). To show convergence let \(\Lambda\subset\Lambda'\) and \(a\in A_X\). The function
+\[
+r\mapsto U_{\Lambda'}(r)^*\,a_r\,U_{\Lambda'}(r),\qquad a_r=U_\Lambda(r)\beta^\Lambda_s(a)U_\Lambda(r)^*,
+\]
+connects \(\beta_s^\Lambda(a)\) with \(\beta_s^{\Lambda'}(a)\), and its derivative has the norm \(\|[D_{\Lambda'}(r)-D_\Lambda(r),a_r]\|\). By (7) for \(a_r\)
+\[
+\|\beta^{\Lambda'}_s(a)-\beta^\Lambda_s(a)\|\le C\|a\|\sum_{x\in X}\sum_{y\in\Gamma}G(d(x,y))\int_0^1\sum_{Y\ni y}\|\Psi_{\Lambda',r}(Y)-\Psi_{\Lambda,r}(Y)\|\,dr .
+\]
+Fix \(Z\) and \(R\). As soon as \(Z_R\subseteq\Lambda\), the terms \(\Delta_R(Z)\) for \(\Lambda\) and for \(\Lambda'\) belong to the same set \(Y=Z_R\). Their difference tends to \(0\) as \(\Lambda\) and \(\Lambda'\) increase to \(\Gamma\), because \(\alpha^{\Lambda,r}_t(\dot\Phi_r(Z))\) converges by \unitnumber{oa:dynamics-of-an-infinite-quantum-lattice-system}{Theorem} and \(W\) is integrable. By (6) the terms for all \(\Lambda\), \(Z\) and \(R\) are dominated by terms whose sum over all \((Z,R)\) with \(y\in Z_R\) is bounded
+in \(y\). So the right-hand side tends to \(0\). Hence \(\beta_s(a)=\lim_\Lambda\beta_s^\Lambda(a)\) exists for local \(a\), and then for all \(a\in A\), uniformly in \(s\). The inverse maps satisfy (7) too, because \(\|[(\beta^\Lambda_s)^{-1}(b),a]\|=\|[b,\beta^\Lambda_s(a)]\|\). So for \(a\in A_X\) the elements \((\beta_s^\Lambda)^{-1}(a)\) are close, uniformly in \(\Lambda\), to a bounded subset of a finite-dimensional algebra \(A_{X_R}\), and there \(\beta^\Lambda_s\) converges uniformly. Hence the inverse maps converge as well, and \(\beta_s\) is an automorphism.
+
+\emph{The states.} We have \(\omega_\Lambda(P_\Lambda(s))=1\) if and only if \(\omega_\Lambda=\omega_\Lambda'\circ\beta_s^\Lambda\) with \(\omega'_\Lambda(P_\Lambda(0))=1\), where \(\beta_s^\Lambda=\operatorname{Ad} U_\Lambda(s)^*\) is regarded as an automorphism of \(A\). Since \(\beta_s^\Lambda\to\beta_s\) strongly, \(\omega_\Lambda\to\omega\) along a subnet is equivalent to \(\omega'_\Lambda\to\omega\circ\beta_s^{-1}\).
+\end{proof}
+
+\subsection*{Notes}
+
+Lieb and Robinson \cite{OA.4.11:LR72} proved their bound for translation invariant interactions of finite range. Nachtergaele and Sims \cite{OA.4.11:NS06} and Hastings and Koma \cite{OA.4.11:HK06} extended it to interactions that need not be translation invariant. The form with a function \(F\) and the construction of the dynamics from it are due to Nachtergaele, Ogata and Sims \cite{OA.4.11:NOS06}. \unitnumber{oa:dynamics-for-interactions-that-decay-in-the-number-of-points}{Proposition} is older, see \cite[{Theorem~6.2.4}]{OA.4.11:BR97}. \unitnumber{oa:a-spectral-gap-implies-exponential-decay-of-correlations}{Theorem} was proved in \cite{OA.4.11:HK06} and \cite{OA.4.11:NS06}. The argument is due to Hastings \cite{OA.4.11:Has04}, and the flow for gapped paths goes back to the same paper. Hastings and Wen \cite{OA.4.11:HW05} defined the flow in general, in a form that moves the ground states only approximately. Bachmann, Michalakis, Nachtergaele and Sims \cite{OA.4.11:BMNS12} give the exact flow and construct it for infinite systems, with a function \(W\) that decays almost exponentially.
+
+\section{Equilibrium states of lattice systems}\label{oa:OA.4.11:n-equilibrium}
+
+The equilibrium state of a finite system at the inverse temperature \(\beta\) has the density \(e^{-\beta H}\), up to a factor. It is the only state for which the free energy is minimal. For an infinite lattice system there are three ways to say that a state is in equilibrium: the KMS condition, the condition of Gibbs that every finite part is in equilibrium with its surroundings, and
+the minimum of the free energy per lattice point. We show that the first two are equivalent, that the third one is equivalent to them for translation invariant interactions and states, and that at high temperature there is only one equilibrium state.
+
+As in \unitnumber{oa:dynamics-for-interactions-that-decay-in-the-number-of-points}{Proposition} let \(\Gamma=\mathbb Z^\nu\), let \(A\) be generated by the matrix algebras \(A_x\cong M_n(\mathbb C)\), \(x\in\Gamma\), and let \(\Phi\) be an interaction with \(\|\Phi\|_\lambda=\sup_x\sum_{Z\ni x}e^{\lambda|Z|}\|\Phi(Z)\|<\infty\) for some \(\lambda>0\). Let \(\alpha\) be its dynamics and \(\delta\) the generator. For finite \(\Lambda\subset\Gamma\) we have the energy
+\(H_\Lambda=\sum_{Z\subseteq\Lambda}\Phi(Z)\) and the energy of the interaction between \(\Lambda\) and its complement,
+\[
+W_\Lambda=\sum_{Z\cap\Lambda\ne\emptyset,\,Z\not\subseteq\Lambda}\Phi(Z).
+\]
+This series converges in norm, and \(\|W_\Lambda\|\le|\Lambda|\,\|\Phi\|_\lambda\). Let \(\operatorname{Tr}\) be the trace of the matrix algebra \(A_\Lambda\) with \(\operatorname{Tr}(1)=n^{|\Lambda|}\). The local Gibbs state is the state \(\varrho_\Lambda(a)=\operatorname{Tr}(e^{-\beta H_\Lambda}a)/\operatorname{Tr}(e^{-\beta H_\Lambda})\) of \(A_\Lambda\).
+
+\begin{lemma}[{Local elements are a core for the generator of the dynamics}\unittag{0JQU}]\label{oa:local-elements-are-a-core-for-the-lattice-dynamics}
+If \(a\) is local and \(|t|<\lambda/(2\|\Phi\|_\lambda)\), then \(\alpha_t(a)=\sum_m\frac{t^m}{m!}\delta^m(a)\). The local elements are a core for \(\delta\), and \(\delta(a)=i[H_\Lambda+W_\Lambda,a]\) for \(a\in A_\Lambda\).
+\end{lemma}
+\begin{proof}
+Let \(a\in A_X\) and \(c=2\|\Phi\|_\lambda/\lambda\). By the proof of \unitnumber{oa:dynamics-for-interactions-that-decay-in-the-number-of-points}{Proposition} the elements \(\delta_\Lambda^m(a)\), where \(\delta_\Lambda=i[H_\Lambda,\,\cdot\,]\), have norm at most \(m!\,e^{\lambda|X|}c^m\|a\|\) and converge as \(\Lambda\) increases to \(\Gamma\). So for \(|t|<1/c\) the function \(\alpha_t(a)\) is given by a power series, whose coefficients
+are the derivatives \(\delta^m(a)/m!=\lim_\Lambda\delta_\Lambda^m(a)/m!\). For \(m=1\) this is the formula for \(\delta(a)\).
+
+Let \(\delta_0\) be the closure of the restriction of \(\delta\) to the local elements. For \(X\subseteq\Lambda\) and \(|t|<1/c\) the element \(\alpha_t^\Lambda(a)\) is local, and \(\delta(\alpha^\Lambda_t(a))=\sum_m\frac{t^m}{m!}\delta(\delta^m_\Lambda(a))\). Here \(\delta(\delta_\Lambda^m(a))\) is a sum of commutators of the same kind as \(\delta_\Lambda^{m+1}(a)\) and
+satisfies the same estimate, and it converges to \(\delta^{m+1}(a)\). So \(\delta(\alpha_t^\Lambda(a))\to\delta(\alpha_t(a))\), and \(\alpha_t(a)\) is in the domain of \(\delta_0\). Now let \(f\in A^*\) vanish on the range of \(1-\delta_0\) or of \(1+\delta_0\). Then \(\frac d{dt}f(\alpha_t(a))=\pm f(\alpha_t(a))\) for \(|t|<1/c\), so \(f\circ\alpha_t=e^{\pm t}f\) on
+local elements, hence on \(A\), first for \(|t|<1/c\) and then for all \(t\). As \(f\) is bounded, \(f=0\). Since \(\|(1\pm\delta_0)a\|\ge\|a\|\), the ranges are closed. So \(1\pm\delta_0\) is onto and \(\delta_0=\delta\).
+\end{proof}
+
+\subsection*{The Gibbs condition}
+
+Let \(\omega\) be a state of \(A\) with the GNS representation \(\pi\) and the cyclic vector \(\Omega\), and let \(M=\pi(A)''\). If \(\Omega\) is separating for \(M\), then \(\omega\) extends to a faithful normal state \(\varphi\) of \(M\). For \(P=P^*\in A\) we then denote by \(\omega^{[P]}\) the state \(a\mapsto\varphi^{\pi(P)}(\pi(a))/\varphi^{\pi(P)}(1)\), where \(\varphi^{\pi(P)}\) is the perturbed functional of \unitnumber{oa:bounded-perturbations-of-a-faithful-normal-functional}{Theorem}.
+
+\begin{definition}[{The Gibbs condition for states of a lattice system}\unittag{0JQV}]\label{oa:gibbs-condition-for-states-of-a-lattice-system}
+Let \(\beta\ne0\). The state \(\omega\) satisfies the \emph{Gibbs condition} at \(\beta\) if \(\Omega\) is separating for \(M\) and for every finite \(\Lambda\subset\Gamma\) there is a state \(\omega'\) of \(A_{\Gamma\setminus\Lambda}\) with
+\[
+\omega^{[\beta W_\Lambda]}(ab)=\varrho_\Lambda(a)\,\omega'(b)\qquad(a\in A_\Lambda,\ b\in A_{\Gamma\setminus\Lambda}).
+\]
+\end{definition}
+\unitrefs{\cite{OA.4.11:AI74}}
+
+In other words: if the interaction between \(\Lambda\) and its complement is switched off, then \(\Lambda\) is in the local Gibbs state and is not correlated with the complement.
+
+\begin{theorem}[{The KMS condition and the Gibbs condition are equivalent (Araki and Ion; Araki)}\unittag{0JQW}]\label{oa:kms-condition-and-gibbs-condition-are-equivalent}
+Let \(\beta\ne0\). A state of \(A\) is an \((\alpha,\beta)\)-KMS state if and only if it satisfies the Gibbs condition at \(\beta\).
+\end{theorem}
+\unitrefs{\cite{OA.4.11:AI74}}
+\begin{proof}
+Let \(\omega\) be an \((\alpha,\beta)\)-KMS state. Then \(\Omega\) is separating (see the proof of \unitnumber{oa:kms-states-of-a-perturbed-dynamics}{Corollary}), and by this corollary \(\omega_1=\omega^{[\beta W_\Lambda]}\) is a KMS state at \(\beta\) for the dynamics \(\alpha^1\) with the generator \(\delta-i[W_\Lambda,\,\cdot\,]\). On \(A_\Lambda\) this generator is \(i[H_\Lambda,\,\cdot\,]\), so \(\alpha^1_t(a)=e^{itH_\Lambda}ae^{-itH_\Lambda}\) for \(a\in A_\Lambda\). Let
+\(a,a'\in A_\Lambda\) and \(b\in A_{\Gamma\setminus\Lambda}\). By the KMS condition
+\[
+\omega_1(aa'b)=\omega_1(a'b\,\alpha^1_{i\beta}(a))=\omega_1(a'\,e^{-\beta H_\Lambda}ae^{\beta H_\Lambda}\,b).
+\]
+We write \(\omega_1(ab)=\operatorname{Tr}(ka)\) with \(k\in A_\Lambda\). The equation says that \(a'k=e^{\beta H_\Lambda}ka'e^{-\beta H_\Lambda}\) for all \(a'\). For \(a'=1\) we see that \(k\) commutes with \(e^{\beta H_\Lambda}\), and then \(e^{\beta H_\Lambda}k\) commutes with all \(a'\). So \(k\) is a multiple of \(e^{-\beta H_\Lambda}\), and \(\omega_1(ab)=\varrho_\Lambda(a)\omega_1(b)\).
+
+Conversely, let \(\omega\) satisfy the Gibbs condition. Let \(\varphi_1=\varphi^{\beta\pi(W_\Lambda)}\), with the vector \(\Omega_1\) in the natural cone, the modular operator \(\Delta_1\) and the modular group \(\sigma^1\). Let \(e_{jk}\) be matrix units of \(A_\Lambda\) for a basis of eigenvectors of \(H_\Lambda\), with eigenvalues \(E_j\). For \(x=\pi(e_{jk})\) and \(\kappa=e^{-\beta(E_j-E_k)}\) we have \(\varrho_\Lambda(e_{jk}a)=\kappa\varrho_\Lambda(ae_{jk})\), and so
+\(\varphi_1(xc)=\kappa\,\varphi_1(cx)\) for all \(c\in M\). If \(S\) is the closure of \(c\Omega_1\mapsto c^*\Omega_1\), this means that \(S^*x\Omega_1=\kappa^{-1}x^*\Omega_1\). For \(x^*\) in place of \(x\) we get \(S^*x^*\Omega_1=\kappa x\Omega_1\). Thus \(\Delta_1x\Omega_1=S^*Sx\Omega_1=\kappa x\Omega_1\), and \(\sigma_t^1(x)\Omega_1=\Delta_1^{it}x\Omega_1=\kappa^{it}x\Omega_1\). Therefore
+\[
+\sigma^1_t(\pi(a))=\pi\bigl(e^{-i\beta tH_\Lambda}ae^{i\beta tH_\Lambda}\bigr)\qquad(a\in A_\Lambda).
+\]
+Let \(\sigma\) be the modular group of \(\varphi\). By \unitnumber{oa:bounded-perturbations-of-a-faithful-normal-functional}{Theorem}(b) \(\varphi=\varphi_1^{-\beta\pi(W_\Lambda)}\), and \(\sigma_t=\operatorname{Ad}\Gamma_t\circ\sigma^1_t\), where \(\Gamma_t\) has the derivative \(-i\beta\pi(W_\Lambda)\) at \(t=0\). So for \(a\in A_\Lambda\) the derivative of \(\sigma_t(\pi(a))\) at \(t=0\) in the strong operator topology is \(-i\beta\pi([H_\Lambda+W_\Lambda,a])=-\beta\pi(\delta(a))\). Hence
+\[
+\sigma_t(\pi(a))=\pi(a)-\beta\int_0^t\sigma_s(\pi(\delta(a)))\,ds\tag{1}
+\]
+for all local \(a\), and by \unitnumber{oa:local-elements-are-a-core-for-the-lattice-dynamics}{Lemma} for all \(a\) in the domain of \(\delta\). For such \(a\) the derivative of \(\sigma_{-t}(\pi(\alpha_{-\beta t}(a)))\) is zero. So \(\sigma_t(\pi(a))=\pi(\alpha_{-\beta t}(a))\) for all \(a\in A\), and the KMS condition for \(\varphi\) and \(\sigma\) is the \((\alpha,\beta)\)-KMS condition for \(\omega\).
+\end{proof}
+
+\subsection*{Existence and limits}
+
+\begin{lemma}[{Limits of KMS states for a convergent sequence of dynamics}\unittag{0JQX}]\label{oa:limits-of-kms-states-for-converging-dynamics}
+Let \(\alpha^{(1)},\alpha^{(2)},\dots\) and \(\alpha\) be strongly continuous one-parameter groups of automorphisms of \(A\) with \(\alpha^{(i)}_t(a)\to\alpha_t(a)\) for all \(t\) and \(a\). If \(\omega_i\) is an \((\alpha^{(i)},\beta)\)-KMS state for every \(i\) and \(\omega_i\to\omega\) in the weak\(^*\) topology, then \(\omega\) is an \((\alpha,\beta)\)-KMS state.
+\end{lemma}
+\begin{proof}
+Let \(a,b\in A\), and let \(f_i\) be the function on the strip that belongs to \(\omega_i,a,b\). Its boundary values \(\omega_i(b\,\alpha_t^{(i)}(a))\) and \(\omega_i(\alpha^{(i)}_t(a)b)\) are bounded by \(\|a\|\|b\|\) and converge to \(\omega(b\,\alpha_t(a))\) and \(\omega(\alpha_t(a)b)\) for every \(t\). By the Poisson formula for the strip and dominated convergence \(f_i\) converges to the bounded harmonic function with these boundary values. As a limit of bounded holomorphic functions it is holomorphic. This was for \(\beta\ne0\). If \(\beta=0\), then the \(\omega_i\) are invariant traces, and both properties pass to the limit.
+\end{proof}
+
+For finite \(\Lambda\) the state \(\varrho_\Lambda\) on \(A_\Lambda\), combined with the normalized trace on \(A_{\Gamma\setminus\Lambda}\), is a KMS state for \(\alpha^\Lambda\). The state space of \(A\) is compact and metrizable, because \(A\) is separable. Since \(\alpha^\Lambda_t(a)\to\alpha_t(a)\), every limit point of these states for a sequence of sets \(\Lambda\) that increases to \(\Gamma\) is an \((\alpha,\beta)\)-KMS state. So there are \((\alpha,\beta)\)-KMS states for every \(\beta\).
+
+Now let \(\Phi\) be translation invariant: \(\Phi(Z+x)=\gamma_x(\Phi(Z))\), where \(\gamma_x\) is the automorphism that shifts \(A_y\) to \(A_{y+x}\). Then \(\alpha\) commutes with the \(\gamma_x\). If \(\omega\) is an \((\alpha,\beta)\)-KMS state, then so are the averages of \(\omega\circ\gamma_x\) over cubes, and their limit points. So there are translation invariant \((\alpha,\beta)\)-KMS states.
+
+\subsection*{The variational principle}
+
+We fix \(\lambda>0\). Let \(\mathcal B\) be the real vector space of all translation invariant interactions \(\Phi\) with \(\|\Phi\|_\lambda=\sum_{Z\ni0}e^{\lambda|Z|}\|\Phi(Z)\|<\infty\). It is a Banach space. It is separable, because the interactions for which only finitely many sets \(Z\ni0\) have \(\Phi(Z)\ne0\) are dense. The \emph{energy per lattice point} is
+\(E_\Phi=\sum_{Z\ni0}|Z|^{-1}\Phi(Z)\in A\). For a state \(\omega\) let \(S(\omega_\Lambda)=-\operatorname{Tr}(\omega_\Lambda\log\omega_\Lambda)\) be the entropy of the density \(\omega_\Lambda\) of \(\omega|_{A_\Lambda}\). In what follows \(\Lambda\) runs through cubes whose side tends to infinity.
+
+\begin{lemma}[{Mean energy, mean entropy and pressure}\unittag{0JQY}]\label{oa:mean-energy-mean-entropy-and-pressure-of-a-lattice-system}
+Let \(\Phi\in\mathcal B\), and let \(\omega\) be a translation invariant state of \(A\).
+\begin{enumerate}
+\item[(a)] \(|\Lambda|^{-1}\|W_\Lambda\|\to0\) and \(|\Lambda|^{-1}\omega(H_\Lambda)\to\omega(E_\Phi)\).
+\item[(b)] The limit \(s(\omega)=\lim|\Lambda|^{-1}S(\omega_\Lambda)\) exists.
+\item[(c)] The limit \(P(\Phi)=\lim|\Lambda|^{-1}\log\operatorname{Tr}(e^{-H_\Lambda})\) exists. It is a convex function on \(\mathcal B\), and \(|P(\Phi)-P(\Psi)|\le\|\Phi-\Psi\|_\lambda\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let \(r_\Lambda\) be the sum of \(\|\Phi(Z)\|\) over all pairs \((x,Z)\) with \(x\in\Lambda\), \(x\in Z\not\subseteq\Lambda\). For given \(\varepsilon>0\) there is an \(R\) such that the \(Z\ni0\) that are not contained in the ball of radius \(R\) contribute at most \(\varepsilon\) to \(\sum_{Z\ni0}\|\Phi(Z)\|\). So every \(x\in\Lambda\) whose distance from the complement is larger than \(R\) contributes at most \(\varepsilon\) to \(r_\Lambda\). The number of the other points of \(\Lambda\), divided by \(|\Lambda|\), tends to \(0\). Thus
+\(r_\Lambda/|\Lambda|\to0\). We have \(\|W_\Lambda\|\le r_\Lambda\), and
+\[
+\sum_{x\in\Lambda}\gamma_x(E_\Phi)-H_\Lambda=\sum_{Z\cap\Lambda\ne\emptyset,\,Z\not\subseteq\Lambda}\frac{|Z\cap\Lambda|}{|Z|}\,\Phi(Z)
+\]
+has norm at most \(r_\Lambda\) too.
+
+(b) Let \(C\) be a cube with side \(M\). A cube \(\Lambda\) with side \(N\) contains \(m=\lfloor N/M\rfloor^\nu\) disjoint translates of \(C\), and the number \(r\) of the remaining points satisfies \(r/|\Lambda|\to0\) as \(N\to\infty\). Since entropy is subadditive (\unitnumber{oa:bipartite-entropy-subadditivity-with-support-control-of-the-product-of-marginals}{Lemma}), \(S(\omega_\Lambda)\le mS(\omega_C)+r\log n\). So \(\limsup|\Lambda|^{-1}S(\omega_\Lambda)\le|C|^{-1}S(\omega_C)\) for every \(C\), and the limit exists.
+
+(c) For self-adjoint matrices \(\log\operatorname{Tr}(e^{-H})\) is the maximum of \(-\operatorname{Tr}(\varrho\log\varrho)-\operatorname{Tr}(\varrho H)\) over all densities \(\varrho\). For invertible densities this is \unitnumber{oa:relative-entropy-with-respect-to-a-perturbed-functional}{Proposition} for the functional \(\operatorname{Tr}\) and \(P=-H\), and the other ones are limits of these. So it is a convex function of \(H\), and \(|\log\operatorname{Tr}(e^{-H})-\log\operatorname{Tr}(e^{-K})|\le\|H-K\|\). With the notation of (b) let \(C_1,\dots,C_m\) be the translates of \(C\) in \(\Lambda\). A set \(Z\subseteq\Lambda\) that is not contained in one of them either meets some \(C_j\) and occurs in \(W_{C_j}\), or it contains one of
+the remaining points. So \(\|H_\Lambda-\sum_jH_{C_j}\|\le m\,r_C+r\|\Phi\|_\lambda\), where \(r_C\) is defined as in (a). Hence
+\[
+\bigl|\log\operatorname{Tr}(e^{-H_\Lambda})-m\log\operatorname{Tr}(e^{-H_C})-r\log n\bigr|\le m\,r_C+r\|\Phi\|_\lambda .
+\]
+We divide by \(|\Lambda|\). The upper and the lower limit of \(|\Lambda|^{-1}\log\operatorname{Tr}(e^{-H_\Lambda})\) differ by at most \(2r_C/|C|\), and by (a) this is arbitrarily small. The other statements follow from those on matrices.
+\end{proof}
+
+The number \(s(\omega)\) is the \emph{mean entropy} of \(\omega\) and \(P(\Phi)\) is the \emph{pressure}. For the inverse temperature \(\beta\) one replaces \(\Phi\) by \(\beta\Phi\), because \(\alpha^{\beta\Phi}_t=\alpha^\Phi_{\beta t}\), and the \((\alpha^\Phi,\beta)\)-KMS states are the \((\alpha^{\beta\Phi},1)\)-KMS states. So we consider only \(\beta=1\).
+
+\begin{theorem}[{The variational principle characterizes the translation invariant KMS states (Ruelle; Lanford and Robinson; Araki)}\unittag{0JQZ}]\label{oa:variational-principle-for-quantum-lattice-systems}
+Let \(\Phi\in\mathcal B\). Every translation invariant state \(\omega\) of \(A\) satisfies
+\[
+s(\omega)-\omega(E_\Phi)\le P(\Phi).
+\]
+Equality holds if and only if \(\omega\) is a KMS state for \(\alpha^\Phi\) and \(\beta=1\). For a dense set of \(\Phi\in\mathcal B\) there is only one such state.
+\end{theorem}
+\unitrefs{\cite{OA.4.11:Rue67}; \cite{OA.4.11:LaR68}; \cite{OA.4.11:Ara74b}}
+\begin{proof}
+We write \(S(\omega|_\Lambda,\varrho_\Lambda)\) for the relative entropy of the restrictions to \(A_\Lambda\). It is given by the formula for matrices also if \(\omega_\Lambda\) is not invertible, with \(0\log0=0\), and it is not negative by the maximum property in the proof of \unitnumber{oa:mean-energy-mean-entropy-and-pressure-of-a-lattice-system}{Lemma}(c). The inequality follows with \(\Lambda\to\Gamma\) from
+\[
+0\le S(\omega|_\Lambda,\varrho_\Lambda)=-S(\omega_\Lambda)+\omega(H_\Lambda)+\log\operatorname{Tr}(e^{-H_\Lambda}).\tag{2}
+\]
+
+\emph{KMS states.} Let \(\omega\) be a KMS state for \(\beta=1\), with the extension \(\varphi\) to \(M=\pi(A)''\), and \(Q=\pi(W_\Lambda)\). By \unitnumber{oa:kms-condition-and-gibbs-condition-are-equivalent}{Theorem} the restriction of the state \(\varphi^Q/\varphi^Q(1)\) to \(A_\Lambda\) is \(\varrho_\Lambda\). By \unitnumber{oa:relative-entropy-does-not-increase-under-schwarz-maps}{Lemma} and \unitnumber{oa:relative-entropy-with-respect-to-a-perturbed-functional}{Proposition}
+\[
+S(\omega|_\Lambda,\varrho_\Lambda)\le S\bigl(\varphi,\varphi^Q/\varphi^Q(1)\bigr)=S(\varphi,\varphi^Q)+\log\varphi^Q(1)=-\varphi(Q)+\log\varphi^Q(1).
+\]
+This is at most \(2\|W_\Lambda\|\) by \unitnumber{oa:bounded-perturbations-of-a-faithful-normal-functional}{Theorem}(c). After division by \(|\Lambda|\) the right-hand side of (2) tends to \(0\).
+
+\emph{Tangent functionals.} Let \(T(\Phi)\) be the set of all \(f\in\mathcal B^*\) with \(P(\Phi+\Psi)\ge P(\Phi)+f(\Psi)\) for all \(\Psi\in\mathcal B\). For a translation invariant state \(\omega\) let \(f_\omega(\Psi)=-\omega(E_\Psi)\). This functional has norm at most \(1\), and it determines \(\omega\): if \(a\in A_Z\) is self-adjoint and \(\Psi(Z+x)=\gamma_x(a)\) for \(x\in\Gamma\), \(\Psi=0\) on all other sets, then
+\(f_\omega(\Psi)=-\omega(a)\). If equality holds for \(\omega\) in the theorem, then \(f_\omega\in T(\Phi)\), since \(P(\Phi+\Psi)\ge s(\omega)-\omega(E_\Phi)-\omega(E_\Psi)\). In particular this is so for the translation invariant KMS states.
+
+Let \(\mathcal D\) be the set of all \(\Phi\) for which \(T(\Phi)\) has only one element. We show that \(\mathcal D\) is dense in \(\mathcal B\). Let \(\Psi_1,\Psi_2,\dots\) be dense in \(\mathcal B\). For \(j,m\ge1\) let \(U_{jm}\) be the set of all \(\Phi\) such that
+\[
+P(\Phi+t\Psi_j)+P(\Phi-t\Psi_j)-2P(\Phi)<\tfrac tm\qquad\text{for some }t>0 .
+\]
+These sets are open. They are dense, because a convex function of one real variable is differentiable outside of a countable set. By Baire's theorem their intersection is dense. For \(\Phi\) in the intersection and \(f\in T(\Phi)\) the number \(f(\Psi_j)\) lies between \(\frac1t(P(\Phi)-P(\Phi-t\Psi_j))\) and \(\frac1t(P(\Phi+t\Psi_j)-P(\Phi))\). So it is determined by \(P\), and \(\Phi\in\mathcal D\). For \(\Phi\in\mathcal D\) there is only one translation invariant state \(\omega\) with equality, because \(f_\omega\) is the only element of \(T(\Phi)\) and determines \(\omega\).
+
+\emph{Equality implies the KMS condition.} Let \(K\) be the set of all translation invariant KMS states for \(\alpha^\Phi\) and \(\beta=1\). It is convex and weak\(^*\) compact. We show that \(T(\Phi)=\{f_{\omega'}:\omega'\in K\}\). This completes the proof, because \(f_\omega\in T(\Phi)\) if equality holds for \(\omega\). Suppose that some \(f\in T(\Phi)\) is not in this compact convex set. Then there is a \(\Psi\in\mathcal B\) with \(f(\Psi)>\sup_{\omega'\in K}f_{\omega'}(\Psi)\). For \(k\ge1\) we choose
+a translation invariant KMS state \(\omega_k\) for \(\Phi_k=\Phi+\frac1k\Psi\). Then \(f_{\omega_k}\in T(\Phi_k)\) and \(f\in T(\Phi)\). The two inequalities for \(P(\Phi)\) and \(P(\Phi_k)\) add up to \((f_{\omega_k}-f)(\Phi_k-\Phi)\ge0\). Therefore
+\[
+f_{\omega_k}(\Psi)\ge f(\Psi) .
+\]
+Let \(\omega'\) be a weak\(^*\) limit point of the sequence \(\omega_k\). The series in \unitnumber{oa:local-elements-are-a-core-for-the-lattice-dynamics}{Lemma} shows that \(\alpha_t^{\Phi_k}(a)\to\alpha_t^\Phi(a)\) for local \(a\) and small \(|t|\), hence for all \(a\in A\) and all \(t\). By \unitnumber{oa:limits-of-kms-states-for-converging-dynamics}{Lemma} \(\omega'\in K\). But \(f_{\omega'}(\Psi)\ge f(\Psi)\), a contradiction.
+\end{proof}
+
+By the last part of the proof the translation invariant equilibrium states for \(\Phi\) correspond to the tangents of the pressure at \(\Phi\). There is only one of them if and only if the pressure is differentiable at \(\Phi\) in all directions.
+
+\subsection*{High temperatures}
+
+Let \(u_1,u_2\in M_n(\mathbb C)\) be unitaries with \(u_1^n=u_2^n=1\) and \(u_1u_2=e^{2\pi i/n}u_2u_1\). The \(n^2\) products \(u_1^ju_2^k\) are unitaries that form a basis of \(M_n(\mathbb C)\), and all of them except \(1\) have trace zero. The product of two of them is again one of them, up to a factor of absolute value one. Let \(\mathcal V\subset A\) be the set of all finite products of such elements at different points of \(\Gamma\). Every local \(a\) has a unique expansion
+\(a=\sum_{w\in\mathcal V}\hat a(w)w\), and we put \(\|a\|_1=\sum_w|\hat a(w)|\). Then \(\|ab\|_1\le\|a\|_1\|b\|_1\) and \(\|a\|\le\|a\|_1\). So the sums \(a=\sum_w\hat a(w)w\) with \(\sum_w|\hat a(w)|<\infty\) form a subalgebra of \(A\), which is a Banach algebra with the norm \(\|\cdot\|_1\). Here \(\hat a(w)\) is determined by \(a\), as the value of the normalized trace at \(w^*a\). For \(a\in A_Z\) we have \(\|a\|_1\le n^{|Z|}\|a\|\) by the inequality of Cauchy and Schwarz.
+
+\begin{theorem}[{At high temperature there is exactly one KMS state}\unittag{0JR0}]\label{oa:uniqueness-of-kms-states-at-high-temperature}
+Let \(\Phi\) be an interaction, not necessarily translation invariant, for which \(|\Phi|_\lambda=\sup_x\sum_{Z\ni x}e^{\lambda|Z|}\|\Phi(Z)\|_1\) is finite for some \(\lambda>0\). If
+\[
+|\beta|<\frac\lambda{2(1+e^\lambda)\,|\Phi|_\lambda},
+\]
+then there is exactly one \((\alpha,\beta)\)-KMS state.
+\end{theorem}
+\unitrefs{\cite{OA.4.11:FU15}}
+\begin{proof}
+We have seen that there is one. Let \(\omega\) be any \((\alpha,\beta)\)-KMS state, and let \(q=2|\beta|\,|\Phi|_\lambda/\lambda\), so that \(q(1+e^\lambda)<1\). The estimate in the proof of \unitnumber{oa:dynamics-for-interactions-that-decay-in-the-number-of-points}{Proposition} uses only that the norm is submultiplicative. So it holds for \(\|\cdot\|_1\) as well. For one of the basis elements \(v\in A_x\), where \(\|v\|_1=1\), it says that \(\|\delta^m(v)\|_1\le m!\,e^\lambda(2|\Phi|_\lambda/\lambda)^m\). The series
+\(\alpha_{i\beta}(v)=\sum_m\frac{(i\beta)^m}{m!}\delta^m(v)\) converges, and
+\[
+\|v^*\alpha_{i\beta}(v)-1\|_1\le e^\lambda\sum_{m\ge1}q^m=\frac{e^\lambda q}{1-q}=:\theta<1 .
+\]
+The function \(t\mapsto\alpha_t(v)\) extends by \(\alpha_{t+is}(v)=\alpha_t(\alpha_{is}(v))\) to a holomorphic function on the strip \(|s|<\lambda/(2\|\Phi\|_\lambda)\), and this strip contains \(i\beta\) because \(\|\Phi\|_\lambda\le|\Phi|_\lambda\). So by the KMS condition \(\omega(vav^*)=\omega(a\,v^*\alpha_{i\beta}(v))\) for all \(a\in A\). Let \(w\in\mathcal V\), \(w\ne1\), and let \(x\) be a point at which \(w\) has a factor different from \(1\). The mean of \(vwv^*\) over the \(n^2\) basis elements \(v\) of \(A_x\) is zero. So with the mean \(c\) of the elements \(v^*\alpha_{i\beta}(v)-1\) we get
+\[
+\omega(w)=-\omega(wc)=-\sum_{w'\in\mathcal V}\hat c(w')\,\omega(ww'),\qquad\sum_{w'}|\hat c(w')|\le\theta .
+\]
+Let \(\omega'\) be another \((\alpha,\beta)\)-KMS state, and let \(D\) be the supremum of \(|\omega(w)-\omega'(w)|\) over all \(w\in\mathcal V\). Since \(ww'\) is a multiple of an element of \(\mathcal V\) by a number of absolute value one, \(|\omega(w)-\omega'(w)|\le\theta D\) for \(w\ne1\). For \(w=1\) the difference is \(0\). So \(D\le\theta D\), that is, \(D=0\).
+\end{proof}
+
+At low temperature there can be several equilibrium states. For \(\nu\ge2\) and \(n=2\) the Ising model is an example. Its interaction \(\Phi(\{x,y\})=-z_xz_y\) for neighbours \(x,y\), with \(z=\operatorname{diag}(1,-1)\), has two different translation invariant KMS states with \(\omega(z_x)=\pm m\ne0\) if \(\beta\) is large.
+
+\subsection*{Notes}
+
+Araki and Ion \cite{OA.4.11:AI74} introduced the Gibbs condition for quantum systems. They proved \unitnumber{oa:kms-condition-and-gibbs-condition-are-equivalent}{Theorem} for one-dimensional systems with interactions of finite range, and in all dimensions at high temperature. For the general case see Araki \cite{OA.4.11:Ara74b} and \cite[{Theorem~6.2.18}]{OA.4.11:BR97}. Ruelle \cite{OA.4.11:Rue67} and Lanford and Robinson \cite{OA.4.11:LaR68} studied the variational principle. Lanford and Robinson showed by means of tangent functionals, for suitable interactions, that its solutions are KMS states. Araki \cite{OA.4.11:Ara74b} proved the equivalence for all temperatures and dimensions. The proof of the
+converse by relative entropy given here depends on the theory of perturbations of \unitnumber{oa:bounded-perturbations-of-a-faithful-normal-functional}{Theorem}. The proof of \unitnumber{oa:uniqueness-of-kms-states-at-high-temperature}{Theorem} is a variant of the one of Fr\"ohlich and Ueltschi \cite{OA.4.11:FU15}, who write elements of trace zero as sums of commutators and refer to an earlier approach of Lanford. The two states of the Ising model at low temperature are due to Peierls. More on the subject is in \cite[{Section~6.2}]{OA.4.11:BR97}.
+
 \section{Equilibrium states of one-dimensional lattice systems}\label{oa:OA.4.11:g3}
 
 \label{oa:OA.4.11:s5}
@@ -2018,21 +2738,41 @@ bound.
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{WVHC08}
+\bibitem[AI74]{OA.4.11:AI74} H. Araki and P. D. F. Ion, \emph{On the equivalence of KMS and Gibbs conditions for states of quantum lattice systems}, Comm. Math. Phys. \textbf{35} (1974), 1--12.
 \bibitem[Ara69]{OA.4.11:Ara69} Huzihiro Araki, \emph{Gibbs states of a one dimensional quantum lattice}, Communications in Mathematical Physics 14, 1969.
+\bibitem[Ara73b]{OA.4.11:Ara73b} H. Araki, \emph{Relative Hamiltonian for faithful normal states of a von Neumann algebra}, Publ. Res. Inst. Math. Sci. \textbf{9} (1973), 165--209.
+\bibitem[Ara73c]{OA.4.11:Ara73c} H. Araki, \emph{Golden--Thompson and Peierls--Bogolubov inequalities for a general von Neumann algebra}, Comm. Math. Phys. \textbf{34} (1973), 167--178.
+\bibitem[Ara74b]{OA.4.11:Ara74b} H. Araki, \emph{On the equivalence of the KMS condition and the variational principle for quantum lattice systems}, Comm. Math. Phys. \textbf{38} (1974), 1--10.
+\bibitem[BMNS12]{OA.4.11:BMNS12} S. Bachmann, S. Michalakis, B. Nachtergaele and R. Sims, \emph{Automorphic equivalence within gapped phases of quantum lattice systems}, Comm. Math. Phys. \textbf{309} (2012), 835--871.
 \bibitem[Bla17b]{OA.4.11:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
+\bibitem[BR97]{OA.4.11:BR97} O. Bratteli and D. W. Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 2}, second edition, Springer, 1997.
 \bibitem[BP12a]{OA.4.11:BP12a} Winton Brown and David Poulin, \emph{Quantum Markov Networks and Commuting Hamiltonians}, Author preprint, arXiv:1206.0755, 2012.
 \bibitem[CR94]{OA.4.11:CR94} Alain Connes and Carlo Rovelli, \emph{Von Neumann algebra automorphisms and time–thermodynamics relation in generally covariant quantum theories}, 1994.
+\bibitem[LMU17]{OA.4.11:LMU17} LMU Mathematical Statistical Physics course, \emph{Equilibrium: KMS states}, 2017.
 \bibitem[Der06]{OA.4.11:Der06} Jan Dereziński, \emph{Introduction to representations of the canonical commutation and anticommutation relations}, 2006.
+\bibitem[Don90]{OA.4.11:Don90} M. J. Donald, \emph{Relative Hamiltonians which are not bounded from above}, J. Funct. Anal. \textbf{91} (1990), 143--173.
+\bibitem[FU15]{OA.4.11:FU15} J. Fr\"ohlich and D. Ueltschi, \emph{Some properties of correlations of quantum lattice systems in thermal equilibrium}, J. Math. Phys. \textbf{56} (2015), 053302.
 \bibitem[HHW67]{OA.4.11:HHW67} Rudolf Haag, Nicolaas M. Hugenholtz, Marinus Winnink, \emph{On the equilibrium states in quantum statistical mechanics}, 1967.
+\bibitem[HK06]{OA.4.11:HK06} M. B. Hastings and T. Koma, \emph{Spectral gap and exponential decay of correlations}, Comm. Math. Phys. \textbf{265} (2006), 781--804.
+\bibitem[HW05]{OA.4.11:HW05} M. B. Hastings and X.-G. Wen, \emph{Quasiadiabatic continuation of quantum states: the stability of topological ground-state degeneracy and emergent gauge invariance}, Phys. Rev. B \textbf{72} (2005), 045141.
+\bibitem[Has04]{OA.4.11:Has04} M. B. Hastings, \emph{Lieb--Schultz--Mattis in higher dimensions}, Phys. Rev. B \textbf{69} (2004), 104431.
 \bibitem[Hia20a]{OA.4.11:Hia20a} Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras}, 2020.
 \bibitem[Hia21]{OA.4.11:Hia21} Fumio Hiai, \emph{Concise Lectures on Selected Topics of von Neumann Algebras}, 2021.
-\bibitem[LMU17]{OA.4.11:LMU17} LMU Mathematical Statistical Physics course, \emph{Equilibrium: KMS states}, 2017.
+\bibitem[LaR68]{OA.4.11:LaR68} O. E. Lanford III and D. W. Robinson, \emph{Statistical mechanics of quantum spin systems. III}, Comm. Math. Phys. \textbf{9} (1968), 327--338.
+\bibitem[Len78]{OA.4.11:Len78} A. Lenard, \emph{Thermodynamical proof of the Gibbs formula for elementary quantum systems}, J. Stat. Phys. \textbf{19} (1978), 575--586.
+\bibitem[LR72]{OA.4.11:LR72} E. H. Lieb and D. W. Robinson, \emph{The finite group velocity of quantum spin systems}, Comm. Math. Phys. \textbf{28} (1972), 251--257.
 \bibitem[MBP17]{OA.4.11:MBP17} LMU München, Mathematical Statistical Physics course (S. Bachmann and B. Paredes), \emph{Equilibrium: KMS states, Chapter 3}, Mathematical Statistical Physics, summer semester 2017, 2017.
 \bibitem[Naa17]{OA.4.11:Naa17} Pieter Naaijkens, \emph{Quantum Spin Systems on Infinite Lattices}, 2017.
+\bibitem[NOS06]{OA.4.11:NOS06} B. Nachtergaele, Y. Ogata and R. Sims, \emph{Propagation of correlations in quantum lattice systems}, J. Stat. Phys. \textbf{124} (2006), 1--13.
+\bibitem[NS06]{OA.4.11:NS06} B. Nachtergaele and R. Sims, \emph{Lieb--Robinson bounds and the exponential clustering theorem}, Comm. Math. Phys. \textbf{265} (2006), 119--130.
 \bibitem[Pes03]{OA.4.11:Pes03} Ingo Peschel, \emph{Calculation of reduced density matrices from correlation functions}, Journal of Physics A 36, L205–L208, arXiv:cond-mat/0212631, 2003.
+\bibitem[Pet88]{OA.4.11:Pet88} D. Petz, \emph{A variational expression for the relative entropy}, Comm. Math. Phys. \textbf{114} (1988), 345--349.
+\bibitem[PW78]{OA.4.11:PW78} W. Pusz and S. L. Woronowicz, \emph{Passive states and KMS states for general quantum systems}, Comm. Math. Phys. \textbf{58} (1978), 273--290.
 \bibitem[PP23]{OA.4.11:PP23} David Pérez-García and Antonio Pérez-Hernández, \emph{Locality Estimates for Complex Time Evolution in 1D}, Communications in Mathematical Physics 399, 929–970, 2023.
+\bibitem[Rue67]{OA.4.11:Rue67} D. Ruelle, \emph{A variational formulation of equilibrium statistical mechanics and the Gibbs phase rule}, Comm. Math. Phys. \textbf{5} (1967), 324--329.
 \bibitem[Tak03a]{OA.4.11:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak70a]{OA.4.11:Tak70a} Masamichi Takesaki, \emph{Disjointness of the KMS-states of different temperatures}, Communications in Mathematical Physics 17, 33–41, 1970.
+\bibitem[Uhl77]{OA.4.11:Uhl77} A. Uhlmann, \emph{Relative entropy and the Wigner--Yanase--Dyson--Lieb concavity in an interpolation theory}, Comm. Math. Phys. \textbf{54} (1977), 21--32.
 \bibitem[WVH+08]{OA.4.11:WVH+08} Michael M. Wolf, Frank Verstraete, Matthew B. Hastings and J. Ignacio Cirac, \emph{Area laws in quantum systems: mutual information and correlations}, Physical Review Letters 100, 2008.
 \bibitem[WVHC08]{OA.4.11:WVHC08} Michael M. Wolf, Frank Verstraete, Matthew B. Hastings and J. Ignacio Cirac, \emph{Area laws in quantum systems: mutual information and correlations}, Physical Review Letters 100, 070502, 2008.
 \end{thebibliography}

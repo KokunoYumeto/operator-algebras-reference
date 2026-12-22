@@ -21,6 +21,9 @@ The relative tensor product, or fusion, composes bimodules over von Neumann alge
 \item \unitlink{oa:fusion-of-automorphism-twisted-standard-correspondences-composes-their-twists-in-order}{Composition of automorphism-twisted correspondences} \mainref{oa:fusion-of-automorphism-twisted-standard-correspondences-composes-their-twists-in-order}
 \item \unitlink{oa:tracial-module-isomorphism-inner}{Isomorphism of twisted correspondences and inner automorphisms} \mainref{oa:tracial-module-isomorphism-inner}
 \item \unitlink{oa:left-and-right-finite-module-dimensions-each-multiply-under-relative-tensor-product}{Multiplicativity of finite module dimensions} \mainref{oa:left-and-right-finite-module-dimensions-each-multiply-under-relative-tensor-product}
+\item \unitlink{oa:identity-correspondence-in-the-coarse-one-characterizes-the-hyperfinite-factor}{Connes's characterization of \(R\) by the coarse correspondence} \mainref{oa:identity-correspondence-in-the-coarse-one-characterizes-the-hyperfinite-factor}
+\item \unitlink{oa:group-factors-with-property-t}{Connes–Jones theorem on group factors with property (T)} \mainref{oa:group-factors-with-property-t}
+\item \unitlink{oa:rigidity-of-factors-with-property-t}{Connes's rigidity theorem for factors with property (T)} \mainref{oa:rigidity-of-factors-with-property-t}
 \end{mainresults}
 
 \section{Construction of the relative tensor product}\label{oa:OA.4.10:g1}
@@ -6371,6 +6374,152 @@ Likewise multiplication gives \(H_g\otimes_P X\cong X\). The identical inner-pro
 Consequently every even alternating word decomposes into the \(n\) classes \(H_g\), and every odd word into copies of the one class \(X\). All \(H_g\) already occur in \unitlink{oa:distinct-group-elements-yield-inequivalent-irreducible-twisted-standard-correspondences}{(41.6)}, with multiplicity one. Fusion by \(X\) takes each one to \(X\) with multiplicity one; \unitnumber{oa:bimodules-and-principal-graphs-fusion-reciprocity-gives-the-principal-graph-multiplicities-and-its-rooted-path}{Theorem} identifies these numbers with the graph edges. This proves the asserted rooted star and depth.
 \end{proof}
 
+\section{Weak containment and property (T)}\label{oa:OA.4.10:n-propertyt}
+
+Correspondences play for a von Neumann algebra the role that unitary representations play for a group. The identity correspondence \(L^2(M)\) takes the place of the trivial representation and the coarse correspondence \(L^2(M)\otimes L^2(M)\) that of the regular one. In this section we compare the two. A factor of type \(\mathrm{II}_1\) is hyperfinite if the first is weakly contained in the second. The other extreme is
+property (T): then the identity correspondence cannot be approximated at all by others. Factors with this property are rigid. For instance, their fundamental groups are countable.
+
+In this section \(M\) is a factor of type \(\mathrm{II}_1\) with separable predual and trace \(\tau\), and \(\hat1\in L^2(M)\) is the trace vector. A \emph{correspondence} of \(M\) is a Hilbert space \(H\) with a normal unital representation of \(M\) and a normal unital representation of the opposite algebra that commute. We write \(x\xi y\) for \(x,y\in M\) and \(\xi\in H\). A vector \(\eta\in H\) is called \emph{central} if \(x\eta=\eta x\) for
+all \(x\in M\). For \(a=\sum_ix_i\otimes y_i\) in the algebraic tensor product of \(M\) and its opposite algebra let \(\pi_H(a)\) be the operator \(\xi\mapsto\sum_ix_i\xi y_i\).
+
+\begin{definition}[{Weak containment of correspondences}\unittag{0JR1}]\label{oa:weak-containment-of-correspondences}
+A correspondence \(H\) is \emph{weakly contained} in \(K\) if \(\|\pi_H(a)\|\le\|\pi_K(a)\|\) for all \(a\).
+\end{definition}
+\unitrefs{\cite{OA.4.10:Pop86}}
+
+\begin{lemma}[{Central vectors, almost central vectors and twisted identity correspondences}\unittag{0JR2}]\label{oa:central-vectors-and-almost-central-vectors-in-correspondences}
+Let \(H\) be a correspondence of \(M\).
+\begin{enumerate}
+\item[(a)] If \(\eta\in H\) is central, then \(\|x\eta\|=\|x\|_2\|\eta\|\) for \(x\in M\). So \(H\) contains a copy of \(L^2(M)\) if and only if it has a central vector \(\eta\ne0\).
+\item[(b)] \(L^2(M)\) is weakly contained in \(H\) if and only if there is a net of unit vectors \(\xi_i\) in the direct sum \(H^\infty\) of countably many copies of \(H\) with \(\|x\xi_i-\xi_ix\|\to0\) for all \(x\in M\).
+\item[(c)] For \(\theta\in\operatorname{Aut}(M)\) let \(H_\theta\) be the space \(L^2(M)\) with \(x\cdot\xi\cdot y=x\xi\theta(y)\). It contains \(L^2(M)\) if and only if \(\theta\) is inner.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For a central vector \(\langle xy\eta,\eta\rangle=\langle x\eta y,\eta\rangle=\langle x\eta,y^*\eta\rangle=\langle yx\eta,\eta\rangle\). So \(x\mapsto\langle x\eta,\eta\rangle\) is a normal trace, and it equals \(\|\eta\|^2\tau\). Hence \(x\hat1\mapsto x\eta\) is a multiple of an isometry, and it respects both actions.
+
+(b) If \(L^2(M)\) is weakly contained in \(H\), then \(\pi_H(a)\mapsto\tau(\sum_ix_iy_i)=\langle\pi_{L^2(M)}(a)\hat1,\hat1\rangle\) extends to a state of the \(C^*\)-algebra generated by all \(\pi_H(a)\). Every state of a \(C^*\)-algebra of operators on \(H\) is a weak\(^*\) limit of states given by unit vectors of \(H^\infty\). So there are unit vectors \(\xi_i\in H^\infty\) with
+\(\langle x\xi_iy,\xi_i\rangle\to\tau(xy)\) for all \(x,y\in M\). It follows that
+\[
+\|x\xi_i-\xi_ix\|^2=\langle x^*x\xi_i,\xi_i\rangle+\langle\xi_ixx^*,\xi_i\rangle-2\operatorname{Re}\langle x\xi_ix^*,\xi_i\rangle\to0 .
+\]
+Conversely, let \(\xi_i\) be as in (b), and let \(\omega\) be a limit point of the states \(x\mapsto\langle x\xi_i,\xi_i\rangle\) of \(M\). The calculation in (a) shows that \(\omega(xy)=\omega(yx)\). By Dixmier's averaging theorem \(\tau\) is the only tracial state of \(M\), normal or not (\unitnumber{oa:ii-one-uniqueness-dixmier-trace}{Theorem}). So \(\langle x\xi_i,\xi_i\rangle\to\tau(x)\), and \(\langle x\xi_iy,\xi_i\rangle\to\tau(xy)\). For \(a,b\) in the algebraic tensor product we get
+\[
+\begin{aligned}
+\|\pi_{L^2(M)}(ab)\hat1\|&=\lim_i\|\pi_{H^\infty}(ab)\xi_i\|\\
+&\le\|\pi_H(a)\|\lim_i\|\pi_{H^\infty}(b)\xi_i\|=\|\pi_H(a)\|\,\|\pi_{L^2(M)}(b)\hat1\| .
+\end{aligned}
+\]
+The vectors \(\pi_{L^2(M)}(b)\hat1\) are dense in \(L^2(M)\). So \(\|\pi_{L^2(M)}(a)\|\le\|\pi_H(a)\|\).
+
+(c) A central vector \(\eta\ne0\) of \(H_\theta\) satisfies \(x\eta=\eta\theta(x)\) for all \(x\in M\). Then \(\eta\eta^*\) commutes with \(M\) and \(\eta^*\eta\) commutes with \(\theta(M)=M\). So \(\eta\) is a multiple of a unitary \(u\in M\), and \(\theta(x)=u^*xu\). Conversely, for such a \(\theta\) the vector \(u\) is central.
+\end{proof}
+
+\subsection*{Hyperfinite factors}
+
+The \emph{coarse correspondence} is \(L^2(M)\otimes L^2(M)\) with \(x(\xi\otimes\eta)y=x\xi\otimes\eta y\). It has no central vector except \(0\). For such a vector is given by a Hilbert--Schmidt operator that commutes with \(M\), and the spectral projections of its absolute value would be finite-dimensional invariant subspaces for \(M\).
+
+\begin{theorem}[{The identity correspondence is weakly contained in the coarse one only for the hyperfinite factor (Connes)}\unittag{0JR3}]\label{oa:identity-correspondence-in-the-coarse-one-characterizes-the-hyperfinite-factor}
+\(L^2(M)\) is weakly contained in the coarse correspondence if and only if \(M\) is isomorphic to the hyperfinite factor \(R\).
+\end{theorem}
+\begin{proof}
+For the coarse correspondence \(\|\pi(a)\|\) is the norm of \(\sum_ix_i\otimes y_i\) in the minimal tensor product. So weak containment implies
+\[
+\Bigl|\tau\Bigl(\sum_ix_iy_i\Bigr)\Bigr|=|\langle\pi_{L^2(M)}(a)\hat1,\hat1\rangle|\le\|a\|_{\min},
+\]
+and this inequality characterizes \(R\) (\unitnumber{oa:ii-one-uniqueness-nine-equivalences}{Theorem}, condition (f)). There the opposite algebra acts on the conjugate space of \(L^2(M)\) by \(y\mapsto\overline{y^*}\), so \(\sum_ia_i\otimes\bar b_i\) stands for our \(a\) with \(x_i=a_i\) and \(y_i=b_i^*\). Conversely, if \(M\cong R\), then \(\|\pi_{L^2(M)}(a)\|=\|a\|_{\min}\) (\unitnumber{oa:ii-one-uniqueness-nine-equivalences}{Theorem}, condition (g)), because the right multiplication by \(y\) is the element \(Jy^*J\) of \(M'\).
+\end{proof}
+
+\subsection*{Property (T)}
+
+\begin{definition}[{Property (T) for factors of type \(\mathrm{II}_1\)}\unittag{0JR4}]\label{oa:property-t-for-factors-of-type-ii-one}
+The factor \(M\) has \emph{property} (T) if for every \(\delta>0\) there are a finite set \(F\subset M\) and \(\varepsilon>0\) such that the following holds. If \(H\) is a correspondence of \(M\) and \(\xi\in H\) is a unit vector with \(\|x\xi-\xi x\|\le\varepsilon\) for all \(x\in F\), then there is a central vector \(\eta\in H\) with \(\|\xi-\eta\|\le\delta\).
+\end{definition}
+\unitrefs{\cite{OA.4.10:CJ85}}
+
+If we apply this to \(H=L^2(M)\), where only the multiples of \(\hat1\) are central, we see that unit vectors orthogonal to \(\hat1\) cannot commute approximately with \(F\). So a factor with property (T) does not have property \(\Gamma\) (\unitnumber{oa:property-gamma-and-the-algebra-generated-by-a-factor-and-its-commutant-property-gamma-is-equivalent-to}{Theorem}).
+
+\begin{theorem}[{Property (T) means that the identity correspondence is isolated}\unittag{0JR5}]\label{oa:property-t-means-that-the-identity-correspondence-is-isolated}
+\(M\) has property (T) if and only if every correspondence that weakly contains \(L^2(M)\) contains \(L^2(M)\).
+\end{theorem}
+\unitrefs{\cite{OA.4.10:CJ85}; \cite{OA.4.10:Pop86}}
+\begin{proof}
+Let \(M\) have property (T) and let \(L^2(M)\) be weakly contained in \(H\). By \unitnumber{oa:central-vectors-and-almost-central-vectors-in-correspondences}{Lemma}(b) there are unit vectors in \(H^\infty\) that commute approximately with any given finite subset of \(M\). So property (T) with \(\delta=\frac12\) gives a central vector \(\eta\ne0\) in \(H^\infty\). Its components are central, so \(H\) contains \(L^2(M)\).
+
+Suppose now that \(M\) does not have property (T). Then for some \(\delta>0\) there is a net of correspondences \(H_i\) and unit vectors \(\xi_i\in H_i\) with \(\|x\xi_i-\xi_ix\|\to0\) for all \(x\in M\) such that \(\xi_i\) has distance at least \(\delta\) from the set of central vectors. We have \(H_i=H_i^0\oplus H_i^1\), where \(H_i^0\) is a multiple of \(L^2(M)\) and \(H_i^1\) has no central vectors except \(0\). Let \(\xi_i=\xi_i^0+\xi_i^1\). The two components also commute
+approximately with \(x\in M\).
+
+\emph{First case:} \(\|\xi_i^1\|\not\to0\). We pass to a subnet with \(\|\xi_i^1\|\ge c>0\) and let \(H\) be the direct sum of all \(H_i^1\). It has no central vectors, so it does not contain \(L^2(M)\). But by \unitnumber{oa:central-vectors-and-almost-central-vectors-in-correspondences}{Lemma}(b), applied to the vectors \(\xi_i^1/\|\xi_i^1\|\), it contains \(L^2(M)\) weakly.
+
+\emph{Second case:} \(\|\xi_i^1\|\to0\). We write \(H_i^0=L^2(M)\otimes K_i\) and \(\xi^0_i=\sum_j\zeta_{ij}\otimes e_{ij}\) with an orthonormal basis \(e_{ij}\) of \(K_i\). Let \(\zeta'_{ij}\) be the component of \(\zeta_{ij}\) orthogonal to \(\hat1\). The central vectors of \(H_i^0\) form the space \(\hat1\otimes K_i\). So the sum \(\sum_j\|\zeta_{ij}'\|^2\) is the square of the distance of \(\xi_i^0\) from the central vectors. This distance is at least \(\delta-\|\xi_i^1\|\), so in the end the sum is at least \(\delta^2/4\). On the other hand
+\(\sum_j\|x\zeta'_{ij}-\zeta'_{ij}x\|^2\to0\) for every \(x\in M\). Let \(F\subset M\) be finite and \(\varepsilon>0\). If every \(\zeta'_{ij}\ne0\) had an \(x\in F\) with \(\|x\zeta'_{ij}-\zeta'_{ij}x\|>\varepsilon\|\zeta'_{ij}\|\), then the sum of \(\|x\zeta'_{ij}-\zeta'_{ij}x\|^2\) over all \(j\) and all \(x\in F\) would be at least \(\varepsilon^2\delta^2/4\). In the end this is false. So there is a vector \(\zeta'\ne0\) orthogonal to \(\hat1\) with \(\|x\zeta'-\zeta'x\|\le\varepsilon\|\zeta'\|\) for \(x\in F\). This means that \(M\) has property \(\Gamma\) (\unitnumber{oa:property-gamma-and-the-algebra-generated-by-a-factor-and-its-commutant-property-gamma-is-equivalent-to}{Theorem}). The unit ball of \(M\) has a countable subset that is dense for the norm \(\|\cdot\|_2\). So there is a sequence of unitaries \(w_k\in M\) with \(\tau(w_k)=0\) and \(\|w_kx-xw_k\|_2\to0\) for all \(x\in M\) (\unitnumber{oa:property-gamma-and-the-algebra-generated-by-a-factor-and-its-commutant-property-gamma-tests-finite-sets-by}{Definition}). This means that \(\operatorname{Ad} w_k\to\mathrm{id}\) in the Polish group \(\operatorname{Aut}(M)\) (\unitnumber{oa:free-seq-automorphism-polish}{Lemma}), where convergence is pointwise convergence for \(\|\cdot\|_2\) (\unitnumber{oa:approximately-inner-and-centrally-trivial-automorphisms-trace-u-topology}{Lemma}).
+
+The group \(\operatorname{Int}(M)\) of inner automorphisms is not closed in \(\operatorname{Aut}(M)\). For if it were, it would be a Polish group. The unitary group of \(M\) is a Polish group for the metric \(\|u-v\|_2\), and so is its quotient by \(\mathbb T\) (\unitnumber{oa:polish-closed-subgroup-polish-quotient}{Theorem}). So the continuous bijective homomorphism of this quotient onto \(\operatorname{Int}(M)\) would be a homeomorphism (\unitnumber{oa:full-factor-a-continuous-bijective-homomorphism-of-polish-groups-is-a-homeomorphism}{Corollary}). Then there would be \(z_k\in\mathbb T\) with \(\|w_k-z_k\|_2\to0\), but this norm is \(\sqrt2\), because \(\tau(w_k)=0\).
+Let \(\theta=\lim\operatorname{Ad} u_k\) be an automorphism in the closure that is not inner. Then \(H_\theta\) does not contain \(L^2(M)\). For \(\zeta\in M\) we have
+\[
+\begin{aligned}
+\Bigl\|\sum_ix_i\zeta y_i\Bigr\|_2&=\Bigl\|\sum_ix_i(\zeta u_k^*)\,u_ky_iu_k^*\Bigr\|_2\\
+&=\lim_k\Bigl\|\sum_ix_i(\zeta u_k^*)\,\theta(y_i)\Bigr\|_2\le\|\pi_{H_\theta}(a)\|\,\|\zeta\|_2 .
+\end{aligned}
+\]
+So \(H_\theta\) contains \(L^2(M)\) weakly.
+\end{proof}
+
+\subsection*{Group factors}
+
+A countable group \(G\) has \emph{property} (T) \emph{of Kazhdan} if for every \(\delta>0\) there are a finite set \(S\subset G\) and \(\varepsilon>0\) such that for every unitary representation \(\varrho\) of \(G\) and every unit vector \(\xi\) with \(\|\varrho(g)\xi-\xi\|\le\varepsilon\) for \(g\in S\) there is an invariant vector \(\eta\) with \(\|\xi-\eta\|\le\delta\). It suffices that there are \(S\) and \(\varepsilon_0\) such that every representation with a unit vector \(\xi\),
+\(\|\varrho(g)\xi-\xi\|\le\varepsilon_0\) for \(g\in S\), has an invariant vector different from \(0\). For then the component \(\xi_1\) of a unit vector \(\xi\) orthogonal to the invariant vectors satisfies \(\varepsilon_0\|\xi_1\|\le\max_{g\in S}\|\varrho(g)\xi_1-\xi_1\|\le\max_{g\in S}\|\varrho(g)\xi-\xi\|\).
+
+\begin{theorem}[{A group factor has property (T) exactly when the group has it (Connes and Jones)}\unittag{0JR6}]\label{oa:group-factors-with-property-t}
+Let \(G\ne\{e\}\) be a countable group in which all conjugacy classes except \(\{e\}\) are infinite. Then the factor \(L(G)\) has property (T) if and only if \(G\) has property (T).
+\end{theorem}
+\unitrefs{\cite{OA.4.10:CJ85}}
+\begin{proof}
+Let \(u_g\), \(g\in G\), be the canonical unitaries of \(M=L(G)\). Suppose that \(G\) has property (T). For a correspondence \(H\) of \(M\) the formula \(\varrho(g)\xi=u_g\xi u_g^*\) defines a unitary representation of \(G\), and \(\|\varrho(g)\xi-\xi\|=\|u_g\xi-\xi u_g\|\). An invariant vector commutes with all \(u_g\) and hence with \(M\), since both actions are normal. So the condition holds with \(F=\{u_g:g\in S\}\) and the same \(\varepsilon\).
+
+Let \(M\) have property (T), and let \(F\) and \(\varepsilon\) belong to \(\delta=\frac12\). Let \(\varrho\) be a unitary representation of \(G\) on \(K\). On \(H=K\otimes\ell^2(G)\) we define \(u_g(\xi\otimes\delta_h)=\varrho(g)\xi\otimes\delta_{gh}\) and \((\xi\otimes\delta_h)u_g=\xi\otimes\delta_{hg}\). The first representation is unitarily equivalent to a multiple of the regular representation by Fell's absorption principle (\unitnumber{oa:kt-cp-02-scalar-fell-absorption-works-in-either-tensor-order-n4}{Corollary}), so both extend to normal representations, and \(H\) is a
+correspondence of \(M\). For a unit vector \(\xi\in K\) and \(x=\sum_gx_gu_g\in M\)
+\[
+\|x(\xi\otimes\delta_e)-(\xi\otimes\delta_e)x\|^2=\sum_g|x_g|^2\,\|\varrho(g)\xi-\xi\|^2 .
+\]
+We choose a finite set \(S\subset G\) such that \(4\sum_{g\notin S}|x_g|^2\le\varepsilon^2/2\) for all \(x\in F\). If \(\|\varrho(g)\xi-\xi\|\le\varepsilon_0\) for \(g\in S\) with sufficiently small \(\varepsilon_0\), then the left-hand side is at most \(\varepsilon^2\) for \(x\in F\). So there is a central vector \(\eta=\sum_h\eta_h\otimes\delta_h\) with \(\|\xi\otimes\delta_e-\eta\|\le\frac12\). From
+\(u_g\eta u_g^*=\sum_h\varrho(g)\eta_h\otimes\delta_{ghg^{-1}}\) we see that \(\varrho(g)\eta_e=\eta_e\) for all \(g\). Since \(\|\xi-\eta_e\|\le\frac12\), \(\eta_e\ne0\).
+\end{proof}
+
+For example, \(G=SL(n,\mathbb Z)\) with odd \(n\ge3\) satisfies the condition on the conjugacy classes, and it has property (T) by a theorem of Kazhdan, see \cite{OA.4.10:BHV08}.
+
+\subsection*{Rigidity}
+
+Let \(N=M\bar\otimes B(\ell^2)\) with the trace \(\operatorname{Tr}\) for which \(e=1\otimes e_{11}\) has trace \(1\). We identify \(M\) with \(eNe\). For \(\theta\in\operatorname{Aut}(N)\) let \(\operatorname{mod}(\theta)\) be the number with \(\operatorname{Tr}\circ\theta=\operatorname{mod}(\theta)\operatorname{Tr}\). The numbers \(\operatorname{mod}(\theta)\) form the \emph{fundamental group} of \(M\) (\unitnumber{oa:asymptotic-centralizer-fundamental-group}{Definition}), that is, the set of the numbers \(\operatorname{Tr}(p)\) for the finite projections \(p\ne0\) of \(N\) with \(pNp\cong eNe\). For \(\theta\) maps \(eNe\) onto the corner of \(p=\theta(e)\), and \(\operatorname{Tr}(p)=\operatorname{mod}(\theta)\). Conversely, an isomorphism of \(eNe\) onto such a corner \(pNp\) extends to an automorphism of \(N\), because \(1\) is a sum of infinitely many projections equivalent to \(e\), and also of such projections equivalent to \(p\).
+
+\begin{theorem}[{Factors with property (T) have countable outer automorphism group and countable fundamental group (Connes)}\unittag{0JR7}]\label{oa:rigidity-of-factors-with-property-t}
+Let \(M\) have property (T). Then \(\operatorname{Int}(M)\) is an open subgroup of \(\operatorname{Aut}(M)\). The group \(\operatorname{Out}(M)=\operatorname{Aut}(M)/\operatorname{Int}(M)\) and the fundamental group of \(M\) are countable.
+\end{theorem}
+\unitrefs{\cite{OA.4.10:Con80}}
+\begin{proof}
+Let \(F\) and \(\varepsilon\) belong to \(\delta=\frac12\) in \unitnumber{oa:property-t-for-factors-of-type-ii-one}{Definition}. Let \(\theta\in\operatorname{Aut}(M)\) satisfy \(\|\theta(x)-x\|_2\le\varepsilon\) for \(x\in F\). In the correspondence \(H_\theta\) the vector \(\hat1\) satisfies \(\|x\cdot\hat1-\hat1\cdot x\|=\|x-\theta(x)\|_2\). So there is a central vector different from \(0\), and \(\theta\) is inner by \unitnumber{oa:central-vectors-and-almost-central-vectors-in-correspondences}{Lemma}. Therefore \(\operatorname{Int}(M)\) contains a neighbourhood of the identity (\unitnumber{oa:approximately-inner-and-centrally-trivial-automorphisms-trace-u-topology}{Lemma}). An open subgroup
+of a Polish group has countable index.
+
+For the second statement we show that \(\operatorname{mod}(\theta)=1\) for all \(\theta\) in a neighbourhood of the identity in the Polish group \(\operatorname{Aut}(N)\). Then the kernel of \(\operatorname{mod}\) is open and has countable index. First, \(\operatorname{mod}\) is continuous. For if \(\theta_k\to\mathrm{id}\), then \(\theta_k(e)\to e\) and \(\theta_k^{-1}(e)\to e\) strongly, and since the trace is lower semicontinuous,
+\(\liminf\operatorname{mod}(\theta_k)\ge1\) and \(\liminf\operatorname{mod}(\theta_k)^{-1}\ge1\). Furthermore, for \(x\in eNe\)
+\[
+\|\theta_k(x)-x\|_2^2=(\operatorname{mod}(\theta_k)+1)\operatorname{Tr}(x^*x)-2\operatorname{Re}\operatorname{Tr}(\theta_k(x)^*x)\to0 .
+\]
+Now let \(\theta\in\operatorname{Aut}(N)\) and \(p=\theta(e)\). On \(H=eL^2(N)p\) the algebra \(M=eNe\) acts by \(x\cdot\xi\cdot y=x\xi\theta(y)\). For \(\xi=ep\) and \(x\in F\) we have
+\[
+x\cdot\xi-\xi\cdot x=xp-e\theta(x)=x(p-e)-e(\theta(x)-x),
+\]
+and \(\|\xi-e\|_2\le\|p-e\|_2\). If \(\theta\) is close to the identity, then these differences are as small as we like, and there is a central vector \(\eta\ne0\) in \(H\). So \(x\eta=\eta\theta(x)\) for all \(x\in eNe\). Then \(\eta\eta^*\) is a multiple of \(e\), because it commutes with \(eNe\), and \(\eta^*\eta\) is a multiple of \(p\), because it commutes with \(\theta(eNe)=pNp\). So \(e\) and \(p\) are equivalent projections, and
+\(\operatorname{mod}(\theta)=\operatorname{Tr}(p)=1\).
+\end{proof}
+
+All corners \(pRp\), \(p\ne0\), of the hyperfinite factor \(R\) are isomorphic to \(R\) (\unitnumber{oa:classification-of-injective-factors-every-factorial-subalgebra-of-r-is-a-finite-matrix-algebra-or-r-and-every}{Corollary}). So the fundamental group of \(R\) is the group of all positive numbers, and \(R\) does not have property (T). The group \(\operatorname{Out}(R)\) is not countable either. For every countable group acts on \(R\) by outer automorphisms (\unitnumber{oa:nnr-trivial-class-any-kernel-by-quotient-bernoulli}{Example}), so \(\operatorname{Out}(R)\) contains a copy of every finitely generated group. There are uncountably many of these up to isomorphism, but a countable group has only countably many finitely generated subgroups. That \(R\) does not have property (T) also follows from Theorems~\unitlink{oa:identity-correspondence-in-the-coarse-one-characterizes-the-hyperfinite-factor}{\ref*{oa:identity-correspondence-in-the-coarse-one-characterizes-the-hyperfinite-factor}} and \unitlink{oa:property-t-means-that-the-identity-correspondence-is-isolated}{\ref*{oa:property-t-means-that-the-identity-correspondence-is-isolated}}, since the coarse correspondence has no central vectors.
+
+\subsection*{Notes}
+
+Kazhdan \cite{OA.4.10:Kaz67} introduced property (T) for groups; the book \cite{OA.4.10:BHV08} is devoted to it. Connes \cite{OA.4.10:Con80} proved \unitnumber{oa:rigidity-of-factors-with-property-t}{Theorem} for the factors of groups with property (T), and so found the first factors of type \(\mathrm{II}_1\) whose fundamental group is not the group of all positive numbers. Connes and Jones \cite{OA.4.10:CJ85} defined property (T) for factors and proved \unitnumber{oa:group-factors-with-property-t}{Theorem}. Their definition asks only for a central vector different from \(0\), as in the remark on groups before \unitnumber{oa:group-factors-with-property-t}{Theorem}, and they proved that this is equivalent to \unitnumber{oa:property-t-for-factors-of-type-ii-one}{Definition}; see Section 4 of \cite{OA.4.10:Pop06}. This is the main point of \unitnumber{oa:property-t-means-that-the-identity-correspondence-is-isolated}{Theorem}. The theorem says that the identity correspondence is an isolated point for the topology that belongs to weak containment, as the trivial representation is for a group with property (T). Connes
+introduced correspondences and characterized \(R\) by weak containment, as an analogue of the theorem of Hulanicki on amenable groups; a systematic account is due to Popa \cite{OA.4.10:Pop86}. Popa \cite{OA.4.10:Pop06} found factors whose fundamental group is trivial.
+
 \section{Module traces, dimensions and balanced dualities}\label{oa:OA.4.10:g9}
 
 \subsection{Finite module traces and conjugate correspondences}\label{oa:OA.4.10:s12}
@@ -7108,12 +7257,18 @@ Forcing the printed direction onto those same scalar coordinates would instead g
 \begin{thebibliography}{Tak03a}
 \bibitem[AP19]{OA.4.10:AP19} Claire Anantharaman and Sorin Popa, \emph{An introduction to II₁ factors}, undated draft, supplied PDF generated 19 September 2019.
 \bibitem[BDH14]{OA.4.10:BDH14} Arthur Bartels, Christopher L. Douglas and André Henriques, \emph{Dualizability and index of subfactors}, Quantum Topology 5 (2014), 2014.
+\bibitem[BHV08]{OA.4.10:BHV08} B. Bekka, P. de la Harpe and A. Valette, \emph{Kazhdan's Property (T)}, Cambridge University Press, 2008.
 \bibitem[Bro03]{OA.4.10:Bro03} R. M. Brouwer, \emph{A bicategorical approach to Morita equivalence for von Neumann algebras}, Journal of Mathematical Physics 44, 2206–2214, arXiv:math/0301353, 2003.
+\bibitem[CJ85]{OA.4.10:CJ85} A. Connes and V. Jones, \emph{Property T for von Neumann algebras}, Bull. London Math. Soc. \textbf{17} (1985), 57--62.
+\bibitem[Con80]{OA.4.10:Con80} A. Connes, \emph{A factor of type \(\mathrm{II}_1\) with countable fundamental group}, J. Operator Theory \textbf{4} (1980), 151--153.
 \bibitem[Con94]{OA.4.10:Con94} Alain Connes, \emph{Noncommutative Geometry}, 1994.
 \bibitem[Haa75a]{OA.4.10:Haa75a} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
 \bibitem[Kaw95]{OA.4.10:Kaw95} Yasuyuki Kawahigashi, \emph{On flatness of Ocneanu's connections on the Dynkin diagrams and classification of subfactors}, 1995.
+\bibitem[Kaz67]{OA.4.10:Kaz67} D. A. Kazhdan, \emph{Connection of the dual space of a group with the structure of its closed subgroups}, Funct. Anal. Appl. \textbf{1} (1967), 63--65.
 \bibitem[KW24b]{OA.4.10:KW24b} Peter Kristel and Konrad Waldorf, \emph{Connes fusion of spinors on loop space}, Compositio Mathematica 160, 2024.
 \bibitem[LR96]{OA.4.10:LR96} Roberto Longo and John E. Roberts, \emph{A Theory of Dimension}, arXiv:funct-an/9604008, 1996.
+\bibitem[Pop06]{OA.4.10:Pop06} S. Popa, \emph{On a class of type \(\mathrm{II}_1\) factors with Betti numbers invariants}, Ann. of Math. (2) \textbf{163} (2006), 809--899.
+\bibitem[Pop86]{OA.4.10:Pop86} S. Popa, \emph{Correspondences}, INCREST preprint, 1986.
 \bibitem[Sau83]{OA.4.10:Sau83} Jean-Luc Sauvageot, \emph{Sur le produit tensoriel relatif d’espaces de Hilbert}, Journal of Operator Theory 9, 1983.
 \bibitem[Tak03a]{OA.4.10:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \end{thebibliography}

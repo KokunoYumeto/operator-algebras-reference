@@ -14,12 +14,15 @@ the Langlands programme, the other courses). In force since 22 December 2026; it
 5. **Links:** "Theorem 12.7" always leads to the result and prints its present kind and number. An equation of another entry is linked by its
    own label.
 
-On the web an entry also shows what it uses, what uses it, and one closed line with the origin of its text and its checks. Nothing else about
+The website has an index of the main results by name and a bibliography that lists, for every work, its theorems by their place in it with the entry
+where each stands. On the web an entry also shows what it uses, what uses it, and one closed line with the origin of its text and its checks. Nothing else about
 how the text was produced stands beside the mathematics.
 
 ## A chapter, a volume, a reference
 
-- A chapter opens with two or three sentences on what it contains. Sections have headings in plain words. The bibliography closes the chapter.
+- A chapter opens with two or three sentences on what it contains and with its main results by their usual names. Sections have headings in plain
+  words. The bibliography closes the chapter, with one label for a work in the whole reference.
+- A finished section (`book/`) has running text between its statements and closes with notes on the origin of the results.
 - Chapters are grouped in parts. **One part is one volume**, with its own front page, contents and links, so that it can be read alone. Chapter
   numbers run through all volumes, so that a number means the same everywhere. A reference to another volume prints the number and leads to
   the entry's page on the web.
