@@ -4,6 +4,7 @@
 \begin{chapterintro}
 Bounded operators on a Hilbert space are treated with their adjoints and the forms they define. The chapter then studies compact, Hilbert–Schmidt and trace-class operators, the Schatten ideals with their norm estimates, and the trace pairing, which makes the bounded operators a dual space. Hilbert tensor products and the amplification of commutants are included.
 \end{chapterintro}
+\begin{finished}Sections~\ref{oa:OA.1.02:n-shifts}--\ref{oa:OA.1.02:n-nests} of this chapter are finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:positive-semidefinite-form-identities}{Polarization and the Cauchy–Schwarz inequality} \mainref{oa:positive-semidefinite-form-identities}
@@ -33,6 +34,10 @@ Bounded operators on a Hilbert space are treated with their adjoints and the for
 \item \unitlink{oa:infinite-tensor-products-ordered-unit-partial-tensors-converge-exactly-when-their-tail-moduli-have-summable}{Convergence of infinite products of unit vectors} \mainref{oa:infinite-tensor-products-ordered-unit-partial-tensors-converge-exactly-when-their-tail-moduli-have-summable}
 \item \unitlink{oa:schur-equivalence-for-a-self-adjoint-operator-set}{Schur's lemma for self-adjoint sets of operators} \mainref{oa:schur-equivalence-for-a-self-adjoint-operator-set}
 \item \unitlink{oa:corner-commutant-is-restricted-global-commutant}{The commutant of a compressed algebra} \mainref{oa:corner-commutant-is-restricted-global-commutant}
+\item \unitlink{oa:beurling-helson-invariant-subspaces-of-the-shift}{Beurling's theorem on the invariant subspaces of the shift} \mainref{oa:beurling-helson-invariant-subspaces-of-the-shift}
+\item \unitlink{oa:functions-in-the-hardy-space-do-not-vanish-on-sets-of-positive-measure}{The theorem of F. and M. Riesz on zeros of boundary values} \mainref{oa:functions-in-the-hardy-space-do-not-vanish-on-sets-of-positive-measure}
+\item \unitlink{oa:completion-of-two-by-two-operator-matrices}{Parrott's lemma} \mainref{oa:completion-of-two-by-two-operator-matrices}
+\item \unitlink{oa:distance-to-a-nest-algebra}{Arveson's distance formula} \mainref{oa:distance-to-a-nest-algebra}
 \end{mainresults}
 
 \section{Inner products, positive forms and basic inequalities}\label{oa:OA.1.02:g1}
@@ -10128,46 +10133,46 @@ Let \(F\) be a closed cone face and \(e=\bigvee_{\xi\in F}s_\xi\). It is contain
 \end{lemma}
 \unitrefs{\cite[{Chapter II, §3, formulas (3)–(4), diagonal amplification and Proposition 3.5/Corollary 3.6, p. 73}]{OA.1.02:Tak79}}
 \begin{proof}
-For \(s\in S\), \((X\pi(s))_{ij}=U_i^*XU_js=X_{ij}s\) and \((\pi(s)X)_{ij}=sX_{ij}\). By \unitnumber{oa:operator-matrices-on-arbitrary-hilbert-direct-sums}{Lemma}(1), \(X\) commutes with \(\pi(s)\) exactly when \(X_{ij}s=sX_{ij}\) for all \(i,j\).
+For \(s\in S\), \((X\pi(s))_{ij}=U_i^*XU_js=X_{ij}s\) and \((\pi(s)X)_{ij}=sX_{ij}\). By \unitnumber{oa:entrywise-commutants-of-amplified-operator-sets}{Lemma}, \(X\) commutes with \(\pi(s)\) exactly when \(X_{ij}s=sX_{ij}\) for all \(i,j\).
 \end{proof}
 
 \begin{lemma}[{The orbit projection kills the common-kernel residual}\unittag{0076}]\label{oa:the-orbit-projection-kills-the-common-kernel-residual}
 \insetting{oa:OA.1.02:e138}
-Let \(S\subseteq B(H)\) be closed under products and adjoints, and suppose no nonzero vector is killed by every element of \(S\). Then \(\xi\in[S\xi]\) for every \(\xi\in H\). By \unitnumber{oa:elementary-properties-of-von-neumann-algebras}{Lemma}(1), this applies to every nondegenerate \(*\)-subalgebra.
+Let \(S\subseteq B(H)\) be closed under products and adjoints, and suppose no nonzero vector is killed by every element of \(S\). Then \(\xi\in[S\xi]\) for every \(\xi\in H\). By \unitnumber{oa:finite-vector-bicommutant-approximation}{Theorem}, this applies to every nondegenerate \(*\)-subalgebra.
 \end{lemma}
 \unitrefs{\cite[{I.9.1 introduction and proof of TheoremI.9.1.1, p. 49; apply to span(S), which has the same common kernel and closed orbit spans}]{OA.1.02:Bla17b}; \cite[{Chapter II, §3, Lemma 3.7 and proof, pp. 73–74; apply to the algebraic complex span of the multiplicative *-closed set S}]{OA.1.02:Tak79}}
 \begin{proof}
-Let \(L=[S\xi]\) and let \(p\) be its projection. Since \(s(t\xi)=(st)\xi\), the subspace \(L\) is invariant under \(S\). As \(S^*=S\), \unitnumber{oa:commutants-and-invariant-projections}{Lemma}(5) gives \(p\in S'\). For \(s\in S\), \(s\xi\in L\), so \(0=(1-p)s\xi=s(1-p)\xi\). Thus every \(s\in S\) kills \((1-p)\xi\), and so \((1-p)\xi=0\).
+Let \(L=[S\xi]\) and let \(p\) be its projection. Since \(s(t\xi)=(st)\xi\), the subspace \(L\) is invariant under \(S\). As \(S^*=S\), \unitnumber{oa:units-closures-commutants-and-centres-of-von-neumann-algebras}{Proposition} gives \(p\in S'\). For \(s\in S\), \(s\xi\in L\), so \(0=(1-p)s\xi=s(1-p)\xi\). Thus every \(s\in S\) kills \((1-p)\xi\), and so \((1-p)\xi=0\).
 \end{proof}
 
 \begin{lemma}[{Exact transport between the orbit lemma and the representation theorem}\unittag{0077}]\label{oa:exact-transport-between-the-orbit-lemma-and-the-representation-theorem}
 \insetting{oa:OA.1.02:e138}
-Let \(S\subseteq B(H)\) be closed under products and adjoints, and suppose no nonzero vector is killed by every element of \(S\). Then \(\xi\in[S\xi]\) for every \(\xi\in H\). By \unitnumber{oa:elementary-properties-of-von-neumann-algebras}{Lemma}(1), this applies to every nondegenerate \(*\)-subalgebra.
+Let \(S\subseteq B(H)\) be closed under products and adjoints, and suppose no nonzero vector is killed by every element of \(S\). Then \(\xi\in[S\xi]\) for every \(\xi\in H\). By \unitnumber{oa:finite-vector-bicommutant-approximation}{Theorem}, this applies to every nondegenerate \(*\)-subalgebra.
 
-\textbf{Proof.} Let \(L=[S\xi]\) and let \(p\) be its projection. Since \(s(t\xi)=(st)\xi\), the subspace \(L\) is invariant under \(S\). As \(S^*=S\), \unitnumber{oa:commutants-and-invariant-projections}{Lemma}(5) gives \(p\in S'\). For \(s\in S\), \(s\xi\in L\), so \(0=(1-p)s\xi=s(1-p)\xi\). Thus every \(s\in S\) kills \((1-p)\xi\), and so \((1-p)\xi=0\). \(\square\)
+\textbf{Proof.} Let \(L=[S\xi]\) and let \(p\) be its projection. Since \(s(t\xi)=(st)\xi\), the subspace \(L\) is invariant under \(S\). As \(S^*=S\), \unitnumber{oa:units-closures-commutants-and-centres-of-von-neumann-algebras}{Proposition} gives \(p\in S'\). For \(s\in S\), \(s\xi\in L\), so \(0=(1-p)s\xi=s(1-p)\xi\). Thus every \(s\in S\) kills \((1-p)\xi\), and so \((1-p)\xi=0\). \(\square\)
 \end{lemma}
 
 \begin{lemma}[{A zero-column algebra separates spanning and kernel tests}\unittag{0078}]\label{oa:a-zero-column-algebra-separates-spanning-and-kernel-tests}
 \insetting{oa:OA.1.02:e138}
-On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of \unitnumber{oa:elementary-properties-of-von-neumann-algebras}{Lemma}(1) differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
+On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of \unitnumber{oa:finite-vector-bicommutant-approximation}{Theorem} differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
 \end{lemma}
 \unitrefs{\cite[{Chapter II, §3, Proposition 3.12 pp. 76–77 and Definition 3.1 p. 72; specialize the one-sided ideal Mp to M=M₂(ℂ), p=diag(1,0)}]{OA.1.02:Tak79}}
 
 \begin{lemma}[{A zero-row algebra tests the adjoint premise with zero kernel}\unittag{0079}]\label{oa:a-zero-row-algebra-tests-the-adjoint-premise-with-zero-kernel}
 \insetting{oa:OA.1.02:e138}
-On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of \unitnumber{oa:elementary-properties-of-von-neumann-algebras}{Lemma}(1) differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
+On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of \unitnumber{oa:finite-vector-bicommutant-approximation}{Theorem} differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
 \end{lemma}
 \unitrefs{\cite[{Chapter II, §3, Proposition 3.12 pp. 76–77 and Lemma 3.7 pp. 73–74; the matrix right ideal pM₂(ℂ), p=diag(1,0)}]{OA.1.02:Tak79}}
 
 \begin{lemma}[{The zero algebra tests the nondegeneracy premise}\unittag{007A}]\label{oa:the-zero-algebra-tests-the-nondegeneracy-premise}
 \insetting{oa:OA.1.02:e138}
-On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of \unitnumber{oa:elementary-properties-of-von-neumann-algebras}{Lemma}(1) differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
+On \(\mathbb C^2\), let \(S\) be the set of matrices whose second column is zero. It is closed under products, and \([S\mathbb C^2]=\mathbb C^2\), since \(S\xi=\mathbb C^2\) whenever the first coordinate of \(\xi\) is nonzero. For \(\xi=(0,1)\), however, \(S\xi=\{0\}\), so \(\xi\notin[S\xi]\). Here \(S\) is not closed under adjoints, and some nonzero vectors are killed by all of \(S\): for non-self-adjoint algebras, the spanning condition and the kernel condition of \unitnumber{oa:finite-vector-bicommutant-approximation}{Theorem} differ. Adjoints are needed even when the kernel condition holds. The set \(T\) of matrices whose second row is zero is closed under products and kills no nonzero vector, but for \(\xi=(0,1)\), \([T\xi]=\mathbb C(1,0)\) does not contain \(\xi\). For the \(*\)-algebra \(M=\{0\}\) on \(H\neq\{0\}\), \([M\xi]=\{0\}\) for every \(\xi\), so nondegeneracy is needed too.
 \end{lemma}
 \unitrefs{\cite[{Chapter II, §3, Definition 3.1 p. 72 and Lemma 3.7 pp. 73–74; the zero representation/algebra as the elementary degenerate case}]{OA.1.02:Tak79}}
 
 \begin{lemma}[{Finite basis projections and the noncompact identity}\unittag{007B}]\label{oa:finite-basis-projections-and-the-noncompact-identity}
 \insetting{oa:OA.1.02:e138}
-Let \(\dim H=\infty\). Then \(K(H)\) is a norm-closed \(*\)-subalgebra that contains every \(\theta_{\xi,\xi}\), so it is nondegenerate. The proof of \unitnumber{oa:elementary-properties-of-von-neumann-algebras}{Lemma}(4) uses only rank-one operators, so \(K(H)'=\mathbb C1\) and \(K(H)''=B(H)\). By \unitnumber{oa:the-double-commutant-theorem-with-its-support-projection}{Theorem}, \(K(H)\) is dense in \(B(H)\) for all six topologies; for instance, the finite-rank projections onto spans of finitely many vectors of an orthonormal basis increase strongly to \(1\). But \(1\notin K(H)\), so \(K(H)\) is not a von Neumann algebra. Being norm closed is not enough.
+Let \(\dim H=\infty\). Then \(K(H)\) is a norm-closed \(*\)-subalgebra that contains every \(\theta_{\xi,\xi}\), so it is nondegenerate. The proof of \unitnumber{oa:finite-vector-bicommutant-approximation}{Theorem} uses only rank-one operators, so \(K(H)'=\mathbb C1\) and \(K(H)''=B(H)\). By \unitnumber{oa:the-double-commutant-theorem-with-its-support-projection}{Corollary}, \(K(H)\) is dense in \(B(H)\) for all six topologies; for instance, the finite-rank projections onto spans of finitely many vectors of an orthonormal basis increase strongly to \(1\). But \(1\notin K(H)\), so \(K(H)\) is not a von Neumann algebra. Being norm closed is not enough.
 \end{lemma}
 \unitrefs{\cite[{Chapter II, §1, Proposition 1.4 and compact-ideal paragraph pp. 60–61; §2 Lemma 2.5 p. 69; §3 Theorem 3.9 pp. 74–75; compact ideal and its strong closure}]{OA.1.02:Tak79}; \cite[{I.8.1.5 p. 38; arbitrary finite-basis truncations and finite-rank density}]{OA.1.02:Bla17b}}
 
@@ -10232,6 +10237,74 @@ Direct multiplication intertwines every matrix unit. For arbitrary \(b\), write 
 \end{proof}
 
 \unitrefs{\cite[{I.2.5.4, p. 10}]{OA.1.02:Bla17a}; \cite[{Vol. I, IV §1, Definition 1.7 and Proposition 1.8 with proof, pp. 185–186}]{OA.1.02:Tak79}}
+
+\section[{Invariant subspaces of shifts\finmark}]{Invariant subspaces of shifts}\label{oa:OA.1.02:n-shifts}
+
+Let \(\mathbb T\) be the unit circle with the normalized Lebesgue measure, let \(L^2=L^2(\mathbb T)\), and let \(H^2\) be the closed linear span of the functions \(z^n\), \(n\ge0\). The multiplication \(U\) by \(z\) is a unitary operator on \(L^2\), the \emph{bilateral shift}, and its restriction to \(H^2\) is the \emph{unilateral shift}. A closed subspace is \emph{invariant} under an operator if it is mapped into itself. The subspaces that are invariant under \(U\) and \(U^*\) correspond to the projections that commute with \(U\). These are the multiplications by characteristic functions, because the bounded functions form a maximal abelian algebra on \(L^2\). The other invariant subspaces are described by functions of modulus \(1\). The functions \(\theta\in H^2\) with \(|\theta|=1\) almost everywhere are called \emph{inner}.
+
+\begin{theorem}[{The invariant subspaces of the shift (Beurling, Helson, Lowdenslager)}\unittag{0JTL}]\label{oa:beurling-helson-invariant-subspaces-of-the-shift}
+Let \(L\subseteq L^2(\mathbb T)\) be a closed subspace with \(zL\subseteq L\) and \(zL\ne L\). Then there is a measurable function \(\theta\) with \(|\theta|=1\) almost everywhere such that \(L=\theta H^2\). The function \(\theta\) is determined by \(L\) up to a constant factor. In particular the nonzero closed subspaces of \(H^2\) that are invariant under the unilateral shift are the spaces \(\theta H^2\) with \(\theta\in H^2\), \(|\theta|=1\) almost everywhere.
+\end{theorem}
+\unitrefs{\cite{OA.1.02:Beu49}; \cite{OA.1.02:Hel64}}
+\begin{proof}
+Since \(U\) is isometric, \(zL\) is closed. Let \(\theta\in L\) be orthogonal to \(zL\), \(\|\theta\|_2=1\). For \(n\ge1\) we have \(z^n\theta\in zL\), and so \(\int|\theta|^2z^n=\langle z^n\theta,\theta\rangle=0\). Taking complex conjugates we see that all Fourier coefficients of \(|\theta|^2\) with index different from \(0\) vanish. So \(|\theta|=1\) almost everywhere. The multiplication by \(\theta\) is a unitary operator that commutes with \(U\). Therefore \(\theta H^2\) is the closed linear span of the \(z^n\theta\), \(n\ge0\), and it is contained in \(L\). Let \(f\in L\) be orthogonal to \(\theta H^2\). Then \(\int f\bar\theta\bar z^n=0\) for \(n\ge0\). For \(n\ge1\) the function \(z^nf\) belongs to \(zL\), and so \(\int f\bar\theta z^n=0\). All Fourier coefficients of \(f\bar\theta\) vanish, and \(f=0\). So \(L=\theta H^2\).
+
+If \(\theta H^2=\theta'H^2\), then \(\theta\) and \(\theta'\) both belong to \(\theta H^2\ominus z\theta H^2\), and this space is spanned by \(\theta\). If \(0\ne L\subseteq H^2\) and \(zL\subseteq L\), then \(zL\ne L\), because \(L=z^nL\subseteq z^nH^2\) for all \(n\) would imply that \(L=0\). Moreover \(\theta\in\theta H^2=L\subseteq H^2\).
+\end{proof}
+
+\begin{corollary}[{Functions in \(H^2\) do not vanish on sets of positive measure (F. and M. Riesz)}\unittag{0JTM}]\label{oa:functions-in-the-hardy-space-do-not-vanish-on-sets-of-positive-measure}
+A function \(f\in H^2\) that vanishes on a set of positive measure is \(0\) almost everywhere.
+\end{corollary}
+\unitrefs{\cite{OA.1.02:RR20b}; \cite{OA.1.02:Hel64}}
+\begin{proof}
+Let \(f\ne0\) vanish on \(E\), and let \(L\) be the closed linear span of the functions \(z^nf\), \(n\ge0\). All functions in \(L\) vanish almost everywhere on \(E\). But \(L=\theta H^2\) contains the function \(\theta\) with \(|\theta|=1\). So \(E\) has measure \(0\).
+\end{proof}
+
+\begin{example}[{Examples of inner functions}\unittag{0JTN}]\label{oa:examples-of-inner-functions}
+Let \(a\) be a point of the open unit disc. The functions in \(H^2\) are the boundary values of the holomorphic functions \(\sum_{n\ge0}c_nz^n\) on the disc with \(\sum_n|c_n|^2<\infty\), and \(f(a)=\sum_nc_na^n\) is a continuous linear functional on \(H^2\). The invariant subspace \(\{f\in H^2:f(a)=0\}\) belongs to the inner function \(\theta(z)=\frac{z-a}{1-\bar az}\). A finite product of such functions belongs to the space of all \(f\) with prescribed zeros. The inner function \(\exp\bigl(\frac{z+1}{z-1}\bigr)\) has no zeros in the disc, and its invariant subspace is different from \(H^2\).
+\end{example}
+\unitrefs{\cite{OA.1.02:Beu49}; \cite{OA.1.02:Hel64}}
+
+\subsection*{Notes}
+
+The invariant subspaces of the unilateral shift were determined by Beurling \cite{OA.1.02:Beu49}. The case of \(L^2\) and the proof given here are due to Helson and Lowdenslager \cite{OA.1.02:HL61}; see also Helson's book \cite{OA.1.02:Hel64}. \unitnumber{oa:functions-in-the-hardy-space-do-not-vanish-on-sets-of-positive-measure}{Corollary} is due to F. and M. Riesz \cite{OA.1.02:RR20b}. Every isometry is the direct sum of a unitary operator and of copies of the unilateral shift (\unitnumber{oa:in-every-von-neumann-algebra-the-sigma-strong-closure-of-its-unitaries-consists-of-its-isometries}{Proposition}).
+
+\section[{The distance to a nest algebra\finmark}]{The distance to a nest algebra}\label{oa:OA.1.02:n-nests}
+
+A \emph{nest} on a Hilbert space \(H\) is a totally ordered set \(\mathcal N\) of projections with \(0,1\in\mathcal N\). The \emph{nest algebra} \(\operatorname{Alg}\mathcal N\) consists of all \(T\in B(H)\) that map \(PH\) into itself for all \(P\in\mathcal N\), that is, \((1-P)TP=0\). For the nest of the projections onto the spans of \(e_1,\dots,e_k\) in \(\mathbb C^n\) this is the algebra of the upper triangular matrices.
+
+\begin{lemma}[{Completion of a \(2\times2\) operator matrix without increasing the norm (Parrott)}\unittag{0JWG}]\label{oa:completion-of-two-by-two-operator-matrices}
+Let \(H_1,H_2,K_1,K_2\) be Hilbert spaces, and let \(a:H_1\to K_1\), \(b:H_1\to K_2\) and \(d:H_2\to K_2\) be operators such that \(\begin{pmatrix}a\\b\end{pmatrix}:H_1\to K_1\oplus K_2\) and \(\begin{pmatrix}b&d\end{pmatrix}:H_1\oplus H_2\to K_2\) have at most the norm \(\beta\). There is an operator \(c:H_2\to K_1\) with \(\Bigl\|\begin{pmatrix}a&c\\b&d\end{pmatrix}\Bigr\|\le\beta\).
+\end{lemma}
+\unitrefs{\cite{OA.1.02:Par78}}
+\begin{proof}
+If \(\beta=0\), we take \(c=0\). Otherwise we may assume that \(\beta=1\). From \(a^*a\le1-b^*b\) and \(dd^*\le1-bb^*\) we get contractions \(f\) and \(g\) with \(a=f(1-b^*b)^{1/2}\) and \(d=(1-bb^*)^{1/2}g\) (\unitnumber{oa:douglas-contraction-factorization}{Lemma}). For \(c=-fb^*g\) we have
+\[
+\begin{pmatrix}a&c\\b&d\end{pmatrix}=\begin{pmatrix}f&0\\0&1\end{pmatrix}\begin{pmatrix}(1-b^*b)^{1/2}&-b^*\\b&(1-bb^*)^{1/2}\end{pmatrix}\begin{pmatrix}1&0\\0&g\end{pmatrix},
+\]
+and the matrix in the middle is unitary.
+\end{proof}
+
+\begin{theorem}[{The distance to a nest algebra (Arveson)}\unittag{0JWH}]\label{oa:distance-to-a-nest-algebra}
+Let \(\mathcal N\) be a nest on \(H\) and \(T\in B(H)\). There is an \(A\in\operatorname{Alg}\mathcal N\) with
+\[
+\|T-A\|=\operatorname{dist}(T,\operatorname{Alg}\mathcal N)=\sup_{P\in\mathcal N}\|(1-P)TP\| .
+\]
+\end{theorem}
+\unitrefs{\cite{OA.1.02:Arv75}; \cite{OA.1.02:Pow80}}
+\begin{proof}
+Let \(\beta\) be the supremum. For \(A\in\operatorname{Alg}\mathcal N\) and \(P\in\mathcal N\) we have \(\|(1-P)TP\|=\|(1-P)(T-A)P\|\le\|T-A\|\). So \(\beta\) is at most the distance.
+
+Let first \(\mathcal N=\{P_0,P_1,\dots,P_n\}\) with \(0=P_0<P_1<\dots<P_n=1\), and let \(E_i=P_i-P_{i-1}\). We write operators as matrices \(X=(X_{ij})\) with \(X_{ij}=E_iXE_j\). We look for an \(X\) with \(X_{ij}=T_{ij}\) for \(i>j\) and \(\|X\|\le\beta\); then \(A=T-X\) belongs to \(\operatorname{Alg}\mathcal N\). We construct the columns one after the other such that the matrix \(Y_k\) of the first \(k\) columns has at most the norm \(\beta\). For \(k=1\) we take \(X_{11}=0\); the norm is then \(\|(1-P_1)TP_1\|\). Let \(Y_k\) be constructed, \(k<n\). In the column \(k+1\) the entries \(X_{i,k+1}=T_{i,k+1}\) with \(i>k+1\) are given, and the others can be chosen. We decompose the matrix \(Y_{k+1}\) into four blocks according to the rows \(i\le k+1\) and \(i>k+1\) and to the columns \(j\le k\) and \(j=k+1\). Only the block for \(i\le k+1\), \(j=k+1\) is free. The first block column is \(Y_k\), and its norm is at most \(\beta\). The second block row is \((1-P_{k+1})TP_{k+1}\), and its norm is at most \(\beta\) too. By \unitnumber{oa:completion-of-two-by-two-operator-matrices}{Lemma} the free block can be chosen such that \(\|Y_{k+1}\|\le\beta\). Finally we take \(X=Y_n\).
+
+Now let \(\mathcal N\) be arbitrary. For every finite nest \(\mathcal F\subseteq\mathcal N\) there is an \(A_{\mathcal F}\in\operatorname{Alg}\mathcal F\) with \(\|T-A_{\mathcal F}\|\le\beta\). The net \((A_{\mathcal F})\) is bounded. Let \(A\) be a limit point for the ultraweak topology. Then \(\|T-A\|\le\beta\), and \((1-P)AP=0\) for every \(P\in\mathcal N\), because \((1-P)A_{\mathcal F}P=0\) if \(P\in\mathcal F\).
+\end{proof}
+
+The theorem says that nest algebras are \emph{hyperreflexive} with the constant \(1\). For a general algebra \(\mathcal A\subseteq B(H)\) the supremum of \(\|(1-P)TP\|\) over all projections onto invariant subspaces can be much smaller than the distance, and it can be \(0\) for operators that do not belong to \(\mathcal A\).
+
+\subsection*{Notes}
+
+The theorem is from \cite{OA.1.02:Arv75}; the short proof with the help of \unitnumber{oa:completion-of-two-by-two-operator-matrices}{Lemma} is due to Power \cite{OA.1.02:Pow80}, and the lemma is from \cite{OA.1.02:Par78}. For the classification one considers \emph{complete} nests, that is, nests that contain the supremum and the infimum of each of their subsets. Their classification up to similarity is quite different from that up to unitary equivalence: by a theorem of Larson \cite{OA.1.02:Lar85} all continuous nests on separable Hilbert spaces are similar, while the unitary invariants of a continuous nest are a measure class and a multiplicity function. Davidson \cite{OA.1.02:Dav84} showed that two complete nests on separable spaces are similar if and only if there is an order isomorphism that preserves the dimensions of the differences.
 
 \section{Unitary averages and invariant vectors}\label{oa:OA.1.02:g17}
 
@@ -12121,24 +12194,28 @@ Given \(\eta>0\), choose \(R\) with \(C''/R<\eta/2\) and a finite \(\eta/2\)-net
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tes09b}
-\bibitem[Ahl79]{OA.1.02:Ahl79} Lars V. Ahlfors, \emph{Complex Analysis: An Introduction to the Theory of Analytic Functions of One Complex Variable}, third edition, 1979.
-\bibitem[AN04]{OA.1.02:AN04} Robert B. Ash and W. P. Novinger, \emph{Complex Variables}, 2004.
-\bibitem[And14]{OA.1.02:And14} Esteban Andruchow, \emph{Operators which are the difference of two projections}, J. Math. Anal. Appl. 420 (2014), 1634–1653, DOI 10.1016/j.jmaa.2014.06.022.
-\bibitem[And78]{OA.1.02:And78} Tsuyoshi Ando, \emph{Topics on Operator Inequalities}, 1978.
-\bibitem[AP19]{OA.1.02:AP19} Claire Anantharaman and Sorin Popa, \emph{An introduction to II₁ factors}, undated draft, supplied PDF generated 19 September 2019.
+\bibitem[Com07]{OA.1.02:Com07} Comptes rendus de l’Académie des sciences 144, 1907.
+\bibitem[Pro66]{OA.1.02:Pro66} Proceedings of the American Mathematical Society 17, 1966.
 \bibitem[AR04]{OA.1.02:AR04} Scott Aaronson and Guy N. Rothblum, \emph{Gentle Measurement of Quantum States and Differential Privacy}, After Theorem 66 pp. 76–77, with Definition 21, checked separately for source notes, ECCC TR19-060, arXiv:1904.08747v1, 2019.
+\bibitem[Ahl79]{OA.1.02:Ahl79} Lars V. Ahlfors, \emph{Complex Analysis: An Introduction to the Theory of Analytic Functions of One Complex Variable}, third edition, 1979.
+\bibitem[AP19]{OA.1.02:AP19} Claire Anantharaman and Sorin Popa, \emph{An introduction to II₁ factors}, undated draft, supplied PDF generated 19 September 2019.
+\bibitem[And78]{OA.1.02:And78} Tsuyoshi Ando, \emph{Topics on Operator Inequalities}, 1978.
+\bibitem[And14]{OA.1.02:And14} Esteban Andruchow, \emph{Operators which are the difference of two projections}, J. Math. Anal. Appl. 420 (2014), 1634–1653, DOI 10.1016/j.jmaa.2014.06.022.
 \bibitem[Ara20]{OA.1.02:Ara20} Asao Arai, \emph{Inequivalent Representations of Canonical Commutation and Anti-Commutation Relations: Representation-theoretical Viewpoint for Quantum Phenomena}, Proposition1.13 and its entire proof pp.14–15, 2020.
+\bibitem[AW68a]{OA.1.02:AW68a} Huzihiro Araki and E. J. Woods, \emph{A Classification of Factors}, 1968.
+\bibitem[Arv75]{OA.1.02:Arv75} W. Arveson, \emph{Interpolation problems in nest algebras}, J. Funct. Anal. \textbf{20} (1975), 208--233.
+\bibitem[AN04]{OA.1.02:AN04} Robert B. Ash and W. P. Novinger, \emph{Complex Variables}, 2004.
 \bibitem[ASS94a]{OA.1.02:ASS94a} Joseph E. Avron, Ruedi Seiler and Barry Simon, \emph{The Index of a Pair of Projections}, J. Funct. Anal. 120 (1994), 220–237.
 \bibitem[ASS94b]{OA.1.02:ASS94b} Joseph E. Avron, Ruedi Seiler and Barry Simon, \emph{Charge Deficiency}, Charge Transport and Comparison of Dimensions, Commun. Math. Phys. 159 (1994), 399–422.
-\bibitem[AW68a]{OA.1.02:AW68a} Huzihiro Araki and E. J. Woods, \emph{A Classification of Factors}, 1968.
 \bibitem[Axl24a]{OA.1.02:Axl24a} Sheldon Axler, \emph{Linear Algebra Done Right}, fourth edition, 2024.
 \bibitem[Axl24b]{OA.1.02:Axl24b} Sheldon Axler, \emph{Linear Algebra Done Right (4th ed.; author PDF revised26November2026)}, 2024.
-\bibitem[BB14]{OA.1.02:BB14} Ken Bube and James Burke, \emph{Math 554 Linear Analysis}, Autumn 2006 Lecture Notes, Linear Algebra and Matrix Analysis, example immediately following observation (3), 2014.
 \bibitem[BDH14]{OA.1.02:BDH14} Arthur Bartels, Christopher L. Douglas and André Henriques, \emph{Dualizability and index of subfactors}, Quantum Topology 5 (2014), 2014.
 \bibitem[BEH+16]{OA.1.02:BEH+16} Jussi Behrndt, Pavel Exner, Markus Holzmann and Vladimir Lotoreichik, \emph{On the spectral properties of Dirac operators with electrostatic δ-shell interactions}, 2016.
 \bibitem[Bel14]{OA.1.02:Bel14} Jordan Bell, \emph{The singular value decomposition of compact operators on Hilbert spaces}, 3 April 2014.
 \bibitem[Bel16]{OA.1.02:Bel16} Jordan Bell, \emph{Trace class operators and Hilbert-Schmidt operators}, 2016.
 \bibitem[Bel26]{OA.1.02:Bel26} Allen D. Bell, \emph{Lecture Notes on Lie Algebras}, 2026.
+\bibitem[BRR24]{OA.1.02:BRR24} Pilar Benito, Javier Rández-Ibáñez and Jorge Roldán-López, \emph{Skew-Adjoint Maps and Quadratic Lie Algebras}, Mediterranean Journal of Mathematics 21 (2024), article 115, 2024.
+\bibitem[Beu49]{OA.1.02:Beu49} A. Beurling, \emph{On two problems concerning linear transformations in Hilbert space}, Acta Math. \textbf{81} (1949), 239--255.
 \bibitem[Bla06a]{OA.1.02:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla17a]{OA.1.02:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.1.02:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
@@ -12146,46 +12223,50 @@ Given \(\eta>0\), choose \(R\) with \(C''/R<\eta/2\) and a finite \(\eta/2\)-net
 \bibitem[Bla23b]{OA.1.02:Bla23b} Bruce Blackadar, \emph{Operator Algebras: Errata and Addenda}, Errata p. i, entry for I.1.2.3, 2023.
 \bibitem[Bla26]{OA.1.02:Bla26} Bruce Blackadar, \emph{Real Analysis}, Incomplete Preliminary Edition, 2026.
 \bibitem[Boe10]{OA.1.02:Boe10} Edward Boey, \emph{On the Modular Theory of von Neumann Algebras}, Master of Mathematics thesis, University of Waterloo, 2010.
+\bibitem[BB14]{OA.1.02:BB14} Ken Bube and James Burke, \emph{Math 554 Linear Analysis}, Autumn 2006 Lecture Notes, Linear Algebra and Matrix Analysis, example immediately following observation (3), 2014.
 \bibitem[Bog16]{OA.1.02:Bog16} Sabine Bögli, \emph{Convergence of sequences of linear operators and their spectra}, 2016.
-\bibitem[BRR24]{OA.1.02:BRR24} Pilar Benito, Javier Rández-Ibáñez and Jorge Roldán-López, \emph{Skew-Adjoint Maps and Quadratic Lie Algebras}, Mediterranean Journal of Mathematics 21 (2024), article 115, 2024.
 \bibitem[BS16]{OA.1.02:BS16} Theo Bühler and Dietmar A. Salamon, \emph{Functional Analysis}, 2016.
 \bibitem[BS18]{OA.1.02:BS18} Theo Bühler and Dietmar A. Salamon, \emph{Functional Analysis}, Graduate Studies in Mathematics 191, Publisher preview, 2018.
 \bibitem[CFR00]{OA.1.02:CFR00} Carlton M. Caves, Christopher A. Fuchs and Pranaw Rungta, \emph{Entanglement of Formation of an Arbitrary State of Two Rebits}, 2000 preprint v1, Found. Phys. Lett. 14 (2001), 199–212, DOI 10.1023/A:1012215309321.
-\bibitem[Com07]{OA.1.02:Com07} Comptes rendus de l’Académie des sciences 144, 1907.
 \bibitem[Con78]{OA.1.02:Con78} Alain Connes, \emph{Sur la théorie non commutative de l’intégration}, IHÉS/P/78/213, March 1978 preprint.
 \bibitem[Con79]{OA.1.02:Con79} Alain Connes, \emph{Sur la théorie non commutative de l’intégration}, 1979.
 \bibitem[Con85a]{OA.1.02:Con85a} Alain Connes, \emph{Non-commutative differential geometry}, Publications Mathématiques de l’IHÉS 62, 1985.
 \bibitem[Conb]{OA.1.02:Conb} Keith Conrad, \emph{Complexification}, undated.
+\bibitem[Dav84]{OA.1.02:Dav84} K. R. Davidson, \emph{Similarity and compact perturbations of nest algebras}, J. Reine Angew. Math. \textbf{348} (1984), 72--87.
 \bibitem[Dav18]{OA.1.02:Dav18} Trubee Davison, \emph{A positive operator-valued measure for an iterated function system}, 2018.
+\bibitem[MV17]{OA.1.02:MV17} Matthew Daws, Adam Skalski and Ami Viselter, \emph{Around Property (T) for Quantum Groups}, 2017.
 \bibitem[DE09]{OA.1.02:DE09} Anton Deitmar and Siegfried Echterhoff, \emph{Principles of Harmonic Analysis}, Springer, Universitext, first edition, 2009.
+\bibitem[JS08a]{OA.1.02:JS08a} Joe Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products}, Grothendieck’s Résumé Revisited, 2008.
+\bibitem[JS08b]{OA.1.02:JS08b} Joseph Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products}, Grothendieck’s Résumé Revisited, 2008.
+\bibitem[JS08c]{OA.1.02:JS08c} Joe Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products: Grothendieck’s Résumé Revisited}, 2008.
 \bibitem[Dou66]{OA.1.02:Dou66} Ronald G. Douglas, \emph{On majorization}, factorization, and range inclusion of operators on Hilbert space, 1966.
 \bibitem[Ebe18]{OA.1.02:Ebe18} Johannes Ebert, \emph{Elliptic regularity for Dirac operators on families of noncompact manifolds}, 2018.
 \bibitem[Elk16a]{OA.1.02:Elk16a} Noam D. Elkies, \emph{Lecture notes for Math55a: Honors Abstract Algebra}, Fall2016, 2016.
 \bibitem[Elk16b]{OA.1.02:Elk16b} Noam D. Elkies, \emph{Lecture notes for Math 55a}, Honors Abstract Algebra, HTML lines 896–949, Harvard, Fall 2016.
-\bibitem[Eti22a]{OA.1.02:Eti22a} Pavel Etingof, \emph{Lie Groups and Lie Algebras}, 2022; arXiv v6, 1 December 2026.
 \bibitem[EU14]{OA.1.02:EU14} Jesús Espinoza and Bernardo Uribe, \emph{Topological properties of the unitary group}, Complete six-page paper read, 2014; arXiv:1407.1869v1, 7 July 2014.
+\bibitem[Eti22a]{OA.1.02:Eti22a} Pavel Etingof, \emph{Lie Groups and Lie Algebras}, 2022; arXiv v6, 1 December 2026.
+\bibitem[FK86]{OA.1.02:FK86} Thierry Fack and Hideki Kosaki, \emph{Generalized s-numbers of τ-measurable operators}, 1986.
 \bibitem[Fac11]{OA.1.02:Fac11} Stephan Fackler, \emph{Holomorphic Semigroups and the Geometry of Banach Spaces}, Universität Ulm, Diplomarbeit, 5 April 2011.
 \bibitem[Far19]{OA.1.02:Far19} Ilijas Farah, \emph{Combinatorial Set Theory of C*-algebras}, Springer Monographs in Mathematics, 2019.
-\bibitem[FK86]{OA.1.02:FK86} Thierry Fack and Hideki Kosaki, \emph{Generalized s-numbers of τ-measurable operators}, 1986.
 \bibitem[Fol15]{OA.1.02:Fol15} Gerald B. Folland, \emph{A Course in Abstract Harmonic Analysis}, second edition, 2015.
 \bibitem[Fre01a]{OA.1.02:Fre01a} D. H. Fremlin, \emph{Measure Theory}, 2001; online chapter versions as individually noted.
-\bibitem[Fre07]{OA.1.02:Fre07} Maurice Fréchet, \emph{Sur les ensembles de fonctions et les opérations linéaires}, 1907.
 \bibitem[Fre13]{OA.1.02:Fre13} D. H. Fremlin, \emph{Measure Theory}, 2013.
 \bibitem[Fre17a]{OA.1.02:Fre17a} D. H. Fremlin, \emph{Measure Theory}, Volume4, Section4A3 version7January2017.
 \bibitem[Fre24]{OA.1.02:Fre24} D. H. Fremlin, \emph{Measure Theory}, Online section versions individually noted, through 2024.
-\bibitem[Gala]{OA.1.02:Gala} Jean Gallier, \emph{Fundamentals of Linear Algebra and Optimization: Chapter11}, Basics of Hermitian Geometry, n.d..
-\bibitem[Galb]{OA.1.02:Galb} Jean Gallier, \emph{Basics of Hermitian Geometry}, undated course chapter.
-\bibitem[GB03]{OA.1.02:GB03} Leonid Gurvits and Howard Barnum, \emph{Separable balls around the maximally mixed multipartite quantum states}, arXiv:quant-ph/0302102v1, 12 February 2003.
-\bibitem[Giv21]{OA.1.02:Giv21} Alexander Givental, \emph{Linear Algebra}, 2021.
-\bibitem[Glu26]{OA.1.02:Glu26} Jochen Glück, \emph{Functional Analysis 1: Advanced Spectral Theory and Functional Calculus}, 2026.
-\bibitem[GMS14]{OA.1.02:GMS14} Ved Prakash Gupta, Prabha Mandayam and V. S. Sunder, \emph{The Functional Analysis of Quantum Information Theory}, arXiv:1410.7188, 2014.
-\bibitem[GMS15]{OA.1.02:GMS15} Ved Prakash Gupta, Prabha Mandayam and V. S. Sunder, \emph{The Functional Analysis of Quantum Information Theory}, 2015.
-\bibitem[Gol23]{OA.1.02:Gol23} William M. Goldman, \emph{Compact components of planar surface group representations}, 2023.
+\bibitem[Fre07]{OA.1.02:Fre07} Maurice Fréchet, \emph{Sur les ensembles de fonctions et les opérations linéaires}, 1907.
 \bibitem[GQ25a]{OA.1.02:GQ25a} Jean Gallier and Jocelyn Quaintance, \emph{Aspects of Representation Theory and Noncommutative Harmonic Analysis}, World Scientific, Mathematical Foundations for Computer Vision, Machine Learning, and Robotics, Volume 2, 2025.
 \bibitem[GQ26a]{OA.1.02:GQ26a} Jean Gallier and Jocelyn Quaintance, \emph{Algebra}, Topology, Differential Calculus, Version dated 16 November 2026, 2026.
-\bibitem[Gro06]{OA.1.02:Gro06} Karlheinz Gröchenig, \emph{A Pedestrian’s Approach to Pseudodifferential Operators}, in Harmonic Analysis and Applications, ed. C, 2006.
+\bibitem[Gala]{OA.1.02:Gala} Jean Gallier, \emph{Fundamentals of Linear Algebra and Optimization: Chapter11}, Basics of Hermitian Geometry, n.d..
+\bibitem[Galb]{OA.1.02:Galb} Jean Gallier, \emph{Basics of Hermitian Geometry}, undated course chapter.
+\bibitem[Giv21]{OA.1.02:Giv21} Alexander Givental, \emph{Linear Algebra}, 2021.
+\bibitem[Glu26]{OA.1.02:Glu26} Jochen Glück, \emph{Functional Analysis 1: Advanced Spectral Theory and Functional Calculus}, 2026.
+\bibitem[Gol23]{OA.1.02:Gol23} William M. Goldman, \emph{Compact components of planar surface group representations}, 2023.
 \bibitem[Gro52]{OA.1.02:Gro52} Alexandre Grothendieck, \emph{Résumé des résultats essentiels dans la théorie des produits tensoriels topologiques et des espaces nucléaires}, 1952.
+\bibitem[Gro06]{OA.1.02:Gro06} Karlheinz Gröchenig, \emph{A Pedestrian’s Approach to Pseudodifferential Operators}, in Harmonic Analysis and Applications, ed. C, 2006.
 \bibitem[GS10]{OA.1.02:GS10} Victor Guillemin and Shlomo Sternberg, \emph{Semi-classical analysis}, 13 January 2010.
+\bibitem[GMS14]{OA.1.02:GMS14} Ved Prakash Gupta, Prabha Mandayam and V. S. Sunder, \emph{The Functional Analysis of Quantum Information Theory}, arXiv:1410.7188, 2014.
+\bibitem[GMS15]{OA.1.02:GMS15} Ved Prakash Gupta, Prabha Mandayam and V. S. Sunder, \emph{The Functional Analysis of Quantum Information Theory}, 2015.
+\bibitem[GB03]{OA.1.02:GB03} Leonid Gurvits and Howard Barnum, \emph{Separable balls around the maximally mixed multipartite quantum states}, arXiv:quant-ph/0302102v1, 12 February 2003.
 \bibitem[Haa18]{OA.1.02:Haa18} Markus Haase, \emph{Lectures on Functional Calculus}, 2018.
 \bibitem[Hal60]{OA.1.02:Hal60} Paul R. Halmos, \emph{Naive Set Theory}, 1960.
 \bibitem[Hal82]{OA.1.02:Hal82} Paul R. Halmos, \emph{A Hilbert Space Problem Book}, second edition, revised and enlarged, 1982.
@@ -12193,41 +12274,40 @@ Given \(\eta>0\), choose \(R\) with \(C''/R<\eta/2\) and a finite \(\eta/2\)-net
 \bibitem[Har05]{OA.1.02:Har05} Pierre de la Harpe, \emph{On simplicity of reduced C*-algebras of groups}, arXiv:math/0509450v1, 2005.
 \bibitem[Har07]{OA.1.02:Har07} Pierre de la Harpe, \emph{On simplicity of reduced C*-algebras of groups}, 2007 (2005 preprint).
 \bibitem[Har15b]{OA.1.02:Har15b} N. L. Harshman, \emph{One-Dimensional Traps}, Two-Body Interactions, Few-Body Symmetries. I, Two, and Three Particles, arXiv:1501.00215v3, 2015.
+\bibitem[HL61]{OA.1.02:HL61} H. Helson and D. Lowdenslager, \emph{Invariant subspaces}, Proc. Internat. Sympos. Linear Spaces (Jerusalem, 1960), Pergamon Press, Oxford, 1961, 251--262.
+\bibitem[Hel64]{OA.1.02:Hel64} H. Helson, \emph{Lectures on Invariant Subspaces}, Academic Press, New York, 1964.
 \bibitem[Ic21]{OA.1.02:Ic21} Alessandra Iozzi, ETH Zürich Introduction to Lie Groups course, \emph{Solution Exercise Sheet 5}, Solution Exercise Sheet 5, 2021.
 \bibitem[JN35]{OA.1.02:JN35} P. Jordan and J. von Neumann, \emph{On Inner Products in Linear}, Metric Spaces, 1935.
-\bibitem[JS08a]{OA.1.02:JS08a} Joe Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products}, Grothendieck’s Résumé Revisited, 2008.
-\bibitem[JS08b]{OA.1.02:JS08b} Joseph Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products}, Grothendieck’s Résumé Revisited, 2008.
-\bibitem[JS08c]{OA.1.02:JS08c} Joe Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products: Grothendieck’s Résumé Revisited}, 2008.
+\bibitem[KR83]{OA.1.02:KR83} Richard V. Kadison and John R. Ringrose, \emph{Fundamentals of the Theory of Operator Algebras}, 1983.
 \bibitem[Kar14]{OA.1.02:Kar14} Aram Karakhanyan, \emph{Hilbert spaces}, lecture notes, 2014.
 \bibitem[Kec95]{OA.1.02:Kec95} Alexander S. Kechris, \emph{Classical Descriptive Set Theory}, 1995.
-\bibitem[KJA10]{OA.1.02:KJA10} Andrew V. Knyazev, Abram Jujunashvili and Merico E. Argentati, \emph{Angles between infinite dimensional subspaces with applications to the Rayleigh–Ritz and alternating projectors methods}, 2010.
+\bibitem[MW15]{OA.1.02:MW15} Michael Keyl, Jukka Kiukas and Reinhard F. Werner, \emph{Schwartz operators}, 2015 preprint, 2016 article.
 \bibitem[Klu88]{OA.1.02:Klu88} Igor Kluvánek, \emph{Integration Structures}, Proceedings of the Centre for Mathematical Analysis, Australian National University 18 (1988).
+\bibitem[KJA10]{OA.1.02:KJA10} Andrew V. Knyazev, Abram Jujunashvili and Merico E. Argentati, \emph{Angles between infinite dimensional subspaces with applications to the Rayleigh–Ritz and alternating projectors methods}, 2010.
 \bibitem[Kow17]{OA.1.02:Kow17} Emmanuel Kowalski, \emph{Linear Algebra}, 2017.
-\bibitem[KR83]{OA.1.02:KR83} Richard V. Kadison and John R. Ringrose, \emph{Fundamentals of the Theory of Operator Algebras}, 1983.
 \bibitem[Kub21]{OA.1.02:Kub21} Carlos S. Kubrusly, \emph{Algebraic Tensor Products Revisited: Axiomatic Approach}, 2021, arXiv:2101.06515v2, 30 August 2021.
 \bibitem[Kub22]{OA.1.02:Kub22} Carlos S. Kubrusly, \emph{Trace-Class and Nuclear Operators}, 2022, arXiv:2204.06954v2.
-\bibitem[Lan12]{OA.1.02:Lan12} Johann Langemets, \emph{Diameter 2 Properties}, 2012.
 \bibitem[Lan22]{OA.1.02:Lan22} Sandra Lang, \emph{A Geometric Approach to the Projective Tensor Norm}, TU Darmstadt dissertation, 2022, urn:nbn:de:tuda-tuprints-203316.
+\bibitem[Lan12]{OA.1.02:Lan12} Johann Langemets, \emph{Diameter 2 Properties}, 2012.
+\bibitem[Lar85]{OA.1.02:Lar85} D. R. Larson, \emph{Nest algebras and similarity transformations}, Ann. of Math. (2) \textbf{121} (1985), 409--427.
 \bibitem[Lay80]{OA.1.02:Lay80} David C. Lay, \emph{Introduction to Functional Analysis}, second edition, 1980.
-\bibitem[Lin19]{OA.1.02:Lin19} Zhenhua Lin, \emph{Riemannian Geometry of Symmetric Positive Definite Matrices via Cholesky Decomposition}, 2019.
 \bibitem[LL24]{OA.1.02:LL24} Gihyun Lee and Max Lein, \emph{A Proof of L²-Boundedness for Magnetic Pseudodifferential Super Operators via Matrix Representations With Respect to Parseval Frames}, 2024, arXiv:2405.19964v1.
+\bibitem[Lin19]{OA.1.02:Lin19} Zhenhua Lin, \emph{Riemannian Geometry of Symmetric Positive Definite Matrices via Cholesky Decomposition}, 2019.
 \bibitem[Lur]{OA.1.02:Lur} Jacob Lurie, \emph{Notes on Hadamard spaces}, n.d..
 \bibitem[Maa16]{OA.1.02:Maa16} Jan Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, 2016 preprint / 2017 publication.
-\bibitem[Mel18]{OA.1.02:Mel18} Richard B. Melrose, \emph{Introduction to Functional Analysis}, 2018.
-\bibitem[Mer04]{OA.1.02:Mer04} Marcela I. Merklen, \emph{Boundedness of Pseudodifferential Operators of C*-Algebra-Valued Symbol}, arXiv:math/0310037v2, 2004.
 \bibitem[MM57]{OA.1.02:MM57} Marvin Marcus and B. N. Moyls, \emph{On the maximum principle of Ky Fan}, 1957.
+\bibitem[Mel18]{OA.1.02:Mel18} Richard B. Melrose, \emph{Introduction to Functional Analysis}, 2018.
+\bibitem[MTT20]{OA.1.02:MTT20} Christian Le Merdy, Ivan G. Todorov and Lyudmila Turowska, \emph{Bilinear operator multipliers into the trace class}, Queen’s University Belfast accepted version, J, 2020.
+\bibitem[Mer04]{OA.1.02:Mer04} Marcela I. Merklen, \emph{Boundedness of Pseudodifferential Operators of C*-Algebra-Valued Symbol}, arXiv:math/0310037v2, 2004.
+\bibitem[Mor65]{OA.1.02:Mor65} Jean-Jacques Moreau, \emph{Proximité et dualité dans un espace hilbertien}, 1965.
 \bibitem[MO17]{OA.1.02:MO17} Valter Moretti and Marco Oppio, \emph{Quantum theory in real Hilbert space: How the complex Hilbert space structure emerges from Poincaré symmetry}, arXiv:1611.09029v4, 2017.
 \bibitem[Mor24]{OA.1.02:Mor24} Sidney A. Morris, \emph{Topology Without Tears}, including a graduate course on topological groups, 2024.
-\bibitem[Mor65]{OA.1.02:Mor65} Jean-Jacques Moreau, \emph{Proximité et dualité dans un espace hilbertien}, 1965.
 \bibitem[MS18]{OA.1.02:MS18} Cyrus Mostajeran and Rodolphe Sepulchre, \emph{Ordering positive definite matrices}, 2018.
-\bibitem[MTT20]{OA.1.02:MTT20} Christian Le Merdy, Ivan G. Todorov and Lyudmila Turowska, \emph{Bilinear operator multipliers into the trace class}, Queen’s University Belfast accepted version, J, 2020.
 \bibitem[Mus91]{OA.1.02:Mus91} Kazimierz Musiał, \emph{Topics in the theory of Pettis integration}, Rendiconti dell’Istituto di Matematica dell’Università di Trieste 23 (1991), pp. 177–262.
-\bibitem[MV17]{OA.1.02:MV17} Matthew Daws, Adam Skalski and Ami Viselter, \emph{Around Property (T) for Quantum Groups}, 2017.
-\bibitem[MW15]{OA.1.02:MW15} Michael Keyl, Jukka Kiukas and Reinhard F. Werner, \emph{Schwartz operators}, 2015 preprint, 2016 article.
 \bibitem[Nac01]{OA.1.02:Nac01} Bruno Nachtergaele, \emph{Applied Analysis}, 2001.
-\bibitem[Nee07b]{OA.1.02:Nee07b} Jan van Neerven, \emph{Stochastic Evolution Equations}, ISEM Lecture Notes, 2007/08.
 \bibitem[Nee17]{OA.1.02:Nee17} Karl-Hermann Neeb, \emph{Operator Algebras}, 8 February 2017.
 \bibitem[Nee24a]{OA.1.02:Nee24a} Karl-Hermann Neeb, \emph{Unitary Representation Theory}, 2024.
+\bibitem[Nee07b]{OA.1.02:Nee07b} Jan van Neerven, \emph{Stochastic Evolution Equations}, ISEM Lecture Notes, 2007/08.
 \bibitem[Nee26]{OA.1.02:Nee26} Jan van Neerven, \emph{Functional Analysis}, second edition, 2026.
 \bibitem[Net]{OA.1.02:Net} Tim Netzer, \emph{Operator Algebra}, undated lecture notes.
 \bibitem[Neu39]{OA.1.02:Neu39} J. von Neumann, \emph{On infinite direct products}, 1939.
@@ -12235,51 +12315,53 @@ Given \(\eta>0\), choose \(R\) with \(C''/R<\eta/2\) and a finite \(\eta/2\)-net
 \bibitem[Nik23]{OA.1.02:Nik23} Evangelos A. Nikitopoulos, \emph{Multiple operator integrals in non-separable von Neumann algebras}, 2023, arXiv:2107.03687v4.
 \bibitem[NPR13]{OA.1.02:NPR13} Silvia Noschese, Lionello Pasquini and Lothar Reichel, \emph{Tridiagonal Toeplitz matrices: properties and novel applications}, Numerical Linear Algebra with Applications 20(2), 302–326, 2013.
 \bibitem[Opp17]{OA.1.02:Opp17} Marco Oppio, \emph{Quantum theory in real Hilbert space: How the complex Hilbert space structure emerges from Poincaré symmetry}, 2017.
+\bibitem[Par78]{OA.1.02:Par78} S. Parrott, \emph{On a quotient norm and the Sz.-Nagy--Foia\c s lifting theorem}, J. Funct. Anal. \textbf{30} (1978), 311--328.
 \bibitem[Pet13a]{OA.1.02:Pet13a} Jesse Peterson, \emph{Notes on von Neumann algebras}, 2013.
 \bibitem[Pha24]{OA.1.02:Pha24} Serge Phanzu, \emph{Nuclear Operators on Hilbert Space are Trace Class}, Slides 2–4, Analysis Seminar, April 2024.
 \bibitem[Pie07]{OA.1.02:Pie07} Albrecht Pietsch, \emph{History of Banach Spaces and Linear Operators}, 2007.
 \bibitem[Pis11]{OA.1.02:Pis11} Gilles Pisier, \emph{Grothendieck’s Theorem}, past and present, arXiv v3, 4 June 2011, published survey 2012, author revision 21 August 2013.
 \bibitem[Pog07]{OA.1.02:Pog07} M. Pogorzelska, \emph{Fermionic Quasi-free States and Maps in Information Theory}, 2007.
 \bibitem[Pop]{OA.1.02:Pop} Sorin Popa, \emph{An introduction to II1 factors}, undated draft.
-\bibitem[Pro66]{OA.1.02:Pro66} Proceedings of the American Mathematical Society 17, 1966.
+\bibitem[Pow80]{OA.1.02:Pow80} S. C. Power, \emph{The distance to upper triangular operators}, Math. Proc. Cambridge Philos. Soc. \textbf{88} (1980), 327--329.
+\bibitem[RR20b]{OA.1.02:RR20b} F. Riesz and M. Riesz, \emph{\"Uber die Randwerte einer analytischen Funktion}, Quatri\`eme Congr\`es des Math\'ematiciens Scandinaves, Stockholm 1916 (1920), 27--44.
 \bibitem[Rie07]{OA.1.02:Rie07} Frigyes Riesz, \emph{Sur une espèce de géométrie analytique des systèmes de fonctions sommables}, 1907.
 \bibitem[Rin08]{OA.1.02:Rin08} Jean-Marc Rinkel, \emph{About the generating function of a left bounded integer-valued random variable}, 2008.
 \bibitem[Roe05]{OA.1.02:Roe05} John Roe, \emph{Lectures on Analysis}, 2005–2009.
 \bibitem[Rud87]{OA.1.02:Rud87} Walter Rudin, \emph{Real and Complex Analysis}, third edition, 1987.
 \bibitem[Rya02]{OA.1.02:Rya02} Raymond A. Ryan, \emph{Introduction to Tensor Products of Banach Spaces}, 2002.
 \bibitem[Sai17]{OA.1.02:Sai17} Norikazu Saito, \emph{Notes on the Banach–Nečas–Babuška theorem and Kato’s minimum modulus of operators}, 2017.
-\bibitem[San07]{OA.1.02:San07} József Sándor, \emph{A Note on Certain Jordan Type Inequalities}, 2007.
 \bibitem[Sch00]{OA.1.02:Sch00} Thomas Schick, \emph{The trace on the K-theory of group C*-algebras}, Standing Hilbert-module and second-linear conventions, arXiv:math/9907121v5, 17 November 2000; inspected PDF says last compiled 13 November 2018 and last edited 17 November 2000 or later.
-\bibitem[Sch23a]{OA.1.02:Sch23a} Thomas Schlumprecht, \emph{Course Notes for Functional Analysis I}, Math 655-601, Fall 2021, 2023.
 \bibitem[Sch99]{OA.1.02:Sch99} Thomas Schick, \emph{The trace on the K-theory of group C*-algebras}, arXiv:math/9907121, 1999.
-\bibitem[Sem17]{OA.1.02:Sem17} Peter Šemrl, \emph{Order and Spectrum Preserving Maps on Positive Operators}, 2017.
-\bibitem[Sha]{OA.1.02:Sha} Romyar Sharifi, \emph{Algebraic Number Theory}, n.d..
+\bibitem[Sch23a]{OA.1.02:Sch23a} Thomas Schlumprecht, \emph{Course Notes for Functional Analysis I}, Math 655-601, Fall 2021, 2023.
 \bibitem[Sha92]{OA.1.02:Sha92} Nimish A. Shah, \emph{Unipotent flows on homogeneous spaces of SL₂(C)}, 1992.
+\bibitem[Sha]{OA.1.02:Sha} Romyar Sharifi, \emph{Algebraic Number Theory}, n.d..
 \bibitem[Shand]{OA.1.02:Shand} Romyar Sharifi, \emph{Algebraic Number Theory}, n.d..
 \bibitem[Sio69]{OA.1.02:Sio69} M. Sion, \emph{On Product of Radón Measures}, 1969.
 \bibitem[Sko14]{OA.1.02:Sko14} Paul Skoufranis, \emph{Trace Class Operators}, 2014.
 \bibitem[Smi]{OA.1.02:Smi} Hart F. Smith, \emph{Spectral theory for compact self-adjoint operators}, undated course notes.
 \bibitem[Spi19]{OA.1.02:Spi19} Daniel A. Spielman, \emph{Spectral and Algebraic Graph Theory}, Draft of 4 December 2019, 2019.
-\bibitem[Ste00]{OA.1.02:Ste00} Henrik Stetkær, \emph{Notes for Analysis II}, 2000.
 \bibitem[Ste08]{OA.1.02:Ste08} Juris Steprāns, \emph{The commutant of L(H) in its ultrapower may or may not be trivial}, 2008.
+\bibitem[Ste00]{OA.1.02:Ste00} Henrik Stetkær, \emph{Notes for Analysis II}, 2000.
 \bibitem[Sto07]{OA.1.02:Sto07} Michael Stoll, \emph{Introductory Complex Analysis}, 2007.
 \bibitem[Sun00]{OA.1.02:Sun00} V. S. Sunder, \emph{Functional Analysis: Spectral Theory}, 2000.
 \bibitem[Sun15]{OA.1.02:Sun15} V. S. Sunder, \emph{The Functional Analysis of Quantum Information Theory — a collection of notes based on lectures by Gilles Pisier}, K. R, Vern Paulsen and Andreas Winter, 2015.
 \bibitem[Sza81]{OA.1.02:Sza81} Andrzej Szankowski, \emph{B(H) does not have the approximation property}, Acta Math. 147, 1981.
+\bibitem[San07]{OA.1.02:San07} József Sándor, \emph{A Note on Certain Jordan Type Inequalities}, 2007.
 \bibitem[Tak03a]{OA.1.02:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.1.02:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak79]{OA.1.02:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
 \bibitem[Tao09]{OA.1.02:Tao09} Terence Tao, 2009.
 \bibitem[Tao09a]{OA.1.02:Tao09a} Terence Tao, \emph{245C, Notes 2: The Fourier transform}, Author course notes, 6 April 2009, 2009.
 \bibitem[Tau19]{OA.1.02:Tau19} Daniel V. Tausk, \emph{Tensor Products of L2 Spaces}, 2019.
+\bibitem[TL80]{OA.1.02:TL80} Angus E. Taylor and David C. Lay, \emph{Introduction to Functional Analysis}, second edition, 1980.
 \bibitem[Tay]{OA.1.02:Tay} Michael E. Taylor, \emph{Lectures on Lie Groups}, undated author notes.
 \bibitem[Tes09a]{OA.1.02:Tes09a} Gerald Teschl, \emph{Mathematical Methods in Quantum Mechanics: With Applications to Schrödinger Operators}, 2009.
 \bibitem[Tes09b]{OA.1.02:Tes09b} Gerald Teschl, \emph{Mathematical Methods in Quantum Mechanics}, 2009.
-\bibitem[TL80]{OA.1.02:TL80} Angus E. Taylor and David C. Lay, \emph{Introduction to Functional Analysis}, second edition, 1980.
 \bibitem[VW25]{OA.1.02:VW25} Stefaan Vaes and Lise Wouters, \emph{Borel fields and measured fields of Polish spaces}, Banach spaces, von Neumann algebras and \(C^*\)-algebras, 2025, arXiv:2405.16603v2, 3 April 2025.
 \bibitem[Wil06]{OA.1.02:Wil06} Dana P. Williams, \emph{Crossed Products of C*-Algebras}, draft 3.1, 2006.
 \bibitem[Woo68]{OA.1.02:Woo68} E. J. Woods, \emph{A Classification of Factors}, 1968.
 \bibitem[Xu19]{OA.1.02:Xu19} Q. Xu, \emph{Positivity of 2×2 block matrices of operators}, 2019.
 \bibitem[Zha20]{OA.1.02:Zha20} Qian Zhang, \emph{Building Effective Models for Correlated Electron Systems}, RWTH Aachen dissertation §8.5.2, 2020.
+\bibitem[Sem17]{OA.1.02:Sem17} Peter Šemrl, \emph{Order and Spectrum Preserving Maps on Positive Operators}, 2017.
 \end{thebibliography}
 \endgroup

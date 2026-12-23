@@ -4,6 +4,7 @@
 \begin{chapterintro}
 AF algebras are inductive limits of finite-dimensional algebras, described by Bratteli diagrams and classified by their dimension groups. The chapter computes examples, among them limits of matrix and circle algebras and the algebra of the canonical anticommutation relations, and studies traces and path algebras.
 \end{chapterintro}
+\begin{finished}Sections~\ref{oa:OA.2.07:n-localaf}--\ref{oa:OA.2.07:n-quasidiag} and \ref{oa:OA.2.07:n-typeicstar} of this chapter are finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:finite-cp-models-tensor-and-unitization-inputs-finite-dimensional-algebra-and-actual-unit}{Structure of finite-dimensional \(C^*\)-algebras} \mainref{oa:finite-cp-models-tensor-and-unitization-inputs-finite-dimensional-algebra-and-actual-unit}
@@ -11,7 +12,6 @@ AF algebras are inductive limits of finite-dimensional algebras, described by Br
 \item \unitlink{oa:infinite-tensor-products-sequential-c-inductive-limits-exist-with-their-universal-property-and-the-limit-of}{Existence and universal property of \(C^*\)-inductive limits} \mainref{oa:infinite-tensor-products-sequential-c-inductive-limits-exist-with-their-universal-property-and-the-limit-of}
 \item \unitlink{oa:af-algebras-generating-sequences-and-their-dense-local-star-algebras}{Definition of AF algebras} \mainref{oa:af-algebras-generating-sequences-and-their-dense-local-star-algebras}
 \item \unitlink{oa:bratteli-diagram-of-an-af-generating-sequence}{Bratteli diagram of an AF generating sequence} \mainref{oa:bratteli-diagram-of-an-af-generating-sequence}
-\item \unitlink{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}{Local finite-dimensional approximation characterizes separable AF algebras} \mainref{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}
 \item \unitlink{oa:size-labeled-bratteli-diagrams-determine-af-limits-and-admissible-nonzero-column-diagrams-are-realized}{Labelled Bratteli diagrams determine AF limits} \mainref{oa:size-labeled-bratteli-diagrams-determine-af-limits-and-admissible-nonzero-column-diagrams-are-realized}
 \item \unitlink{oa:the-young-graph-gives-the-full-bratteli-diagram-of-the-finitary-symmetric-group-algebra}{Young graph as the Bratteli diagram of the finitary symmetric group algebra} \mainref{oa:the-young-graph-gives-the-full-bratteli-diagram-of-the-finitary-symmetric-group-algebra}
 \item \unitlink{oa:the-af-diagram-cone-is-the-stable-projection-monoid-its-group-completion-is-k-zero-and-the-scale-is-intrinsic}{\(K_0\) of an AF algebra from its diagram} \mainref{oa:the-af-diagram-cone-is-the-stable-projection-monoid-its-group-completion-is-k-zero-and-the-scale-is-intrinsic}
@@ -29,6 +29,12 @@ AF algebras are inductive limits of finite-dimensional algebras, described by Br
 \item \unitlink{oa:car-fock-and-quasifree-states-concrete-car-universal-norm}{Uniqueness of the CAR algebra} \mainref{oa:car-fock-and-quasifree-states-concrete-car-universal-norm}
 \item \unitlink{oa:finite-trace-correction-and-cup-orbits-weighted-block-sizes-and-inclusion-multiplicities-characterize-trace}{Trace-preserving anti-isomorphisms of finite inclusion pairs} \mainref{oa:finite-trace-correction-and-cup-orbits-weighted-block-sizes-and-inclusion-multiplicities-characterize-trace}
 \item \unitlink{oa:finite-trace-correction-and-cup-orbits-block-word-traces-through-length-2n-1-characterize-conjugacy-of-the}{Block word traces and conjugacy of marked projections} \mainref{oa:finite-trace-correction-and-cup-orbits-block-word-traces-through-length-2n-1-characterize-conjugacy-of-the}
+\item \unitlink{oa:algebras-without-abelian-elements-have-the-car-algebra-as-a-corner-quotient}{Glimm's construction of the CAR algebra} \mainref{oa:algebras-without-abelian-elements-have-the-car-algebra-as-a-corner-quotient}
+\item \unitlink{oa:glimm-characterizations-of-type-one}{Glimm's theorem on \(C^*\)-algebras of type I} \mainref{oa:glimm-characterizations-of-type-one}
+\item \unitlink{oa:permanence-of-type-one-and-algebras-with-one-irreducible-representation}{Rosenberg's theorem on Naimark's problem} \mainref{oa:permanence-of-type-one-and-algebras-with-one-irreducible-representation}
+\item \unitlink{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}{Bratteli's local characterization of AF algebras} \mainref{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}
+\item \unitlink{oa:quasidiagonal-algebras-have-quasidiagonal-representations}{Voiculescu's characterization of quasidiagonal algebras} \mainref{oa:quasidiagonal-algebras-have-quasidiagonal-representations}
+\item \unitlink{oa:quasidiagonal-reduced-group-algebras-belong-to-amenable-groups}{Rosenberg's theorem on quasidiagonal group algebras} \mainref{oa:quasidiagonal-reduced-group-algebras-belong-to-amenable-groups}
 \end{mainresults}
 
 \section{Finite-dimensional algebras and their homomorphisms}\label{oa:OA.2.07:g1}
@@ -1029,18 +1035,6 @@ We identify \(\rho\). Let \(S_3\) permute the coordinates of \(V=\{v\in\mathbb C
 \end{theorem}
 \unitrefs{\cite[{Theorem 5.8, Young graph as the multiplicity-one branching graph of the symmetric groups}]{OA.2.07:VO05}}
 
-\begin{theorem}[{Local approximation of finite subsets by finite-dimensional subalgebras characterizes separable AF algebras}\unittag{07TS}]\label{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}
-\insetting{oa:OA.2.07:e5}
-\leavevmode
-\begin{itemize}
-\tightlist
-\item
-  \emph{A local criterion.} A separable \(C^*\)-algebra is an AF-algebra as soon as every finite subset lies within any given distance of some finite-dimensional \(C^*\)-subalgebra . The proof perturbs finite-dimensional subalgebras by unitaries close to \(1\), in the spirit of \unitnumber{oa:projections-within-norm-one-are-conjugate-by-a-unitary-in-their-generated-unitization}{Lemma}.
-\end{itemize}
-\end{theorem}
-
-\unitrefs{\cite[{195–234}]{OA.2.07:Bra72}}
-
 \section{Local finite-dimensional approximation}\label{oa:OA.2.07:g3}
 
 \label{oa:OA.2.07:s15}
@@ -1170,6 +1164,125 @@ A dense directed family has (2.A2): approximate the finitely many elements separ
 \begin{lemma}[{Finite-dimensional unital representations with identical multiplicity matrices are conjugate in the target}\unittag{07U1}]\label{oa:kt-opk-14-finite-dimensional-unital-representations-with-identical-multiplicity-matrices-are}
 We also need exact compatibility, not only compatible \(K\)-maps. Two unital maps between finite-dimensional \(C^*\)-algebras with the same multiplicity matrix are unitarily conjugate in the target. To see this in each target matrix summand, the images of the domain central units split its Hilbert space. For a domain matrix block, the image of a first diagonal matrix unit has dimension equal to the multiplicity; the images of the off-diagonal matrix units identify its copies with the other diagonal ranges. Choosing an orthonormal basis in the first range therefore identifies the entire representation with that number of copies of the standard matrix representation. Equal multiplicities give unitary equivalence in every target summand, and their direct sum gives the required unitary.
 \end{lemma}
+
+\section[{Local characterization of AF algebras\finmark}]{Local characterization of AF algebras}\label{oa:OA.2.07:n-localaf}
+
+A separable \(C^*\)-algebra is an \emph{AF algebra} if it is the closure of the union of an increasing sequence of \(C^*\)-subalgebras of finite dimension.
+
+\begin{theorem}[{A separable algebra that is locally approximated by algebras of finite dimension is an AF algebra (Bratteli)}\unittag{07TS}]\label{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}
+Let \(A\) be a separable \(C^*\)-algebra. Suppose that for all \(x_1,\dots,x_m\in A\) and \(\varepsilon>0\) there is a \(C^*\)-subalgebra \(C\subseteq A\) of finite dimension such that every \(x_k\) has a distance less than \(\varepsilon\) to \(C\). Then \(A\) is an AF algebra.
+\end{theorem}
+\unitrefs{\cite{OA.2.07:Bra72}}
+
+\begin{lemma}[{A unitary near \(1\) moves an almost contained subalgebra of finite dimension}\unittag{0JVK}]\label{oa:moving-almost-contained-finite-dimensional-subalgebras-by-a-unitary}
+Let \(D\) be a \(C^*\)-algebra of finite dimension with matrix units \(e_{ij}^r\), and let \(\varepsilon>0\). There is a \(\delta>0\) such that the following is true. If \(D\) and \(B\) are \(C^*\)-subalgebras of a \(C^*\)-algebra \(A\) and every \(e_{ij}^r\) has a distance less than \(\delta\) to \(B\), then there is a unitary \(u\in A+\mathbb C1\) with \(\|u-1\|<\varepsilon\) and \(uDu^*\subseteq B\).
+\end{lemma}
+\unitrefs{\cite{OA.2.07:Bra72}}
+\begin{proof}
+By \(\eta_1,\eta_2,\dots\) we denote numbers that depend only on \(D\) and \(\delta\) and that converge to \(0\) for \(\delta\to0\). Let \(p_1,\dots,p_N\) be the projections \(e_{ii}^r\). We find orthogonal projections \(q_1,\dots,q_N\in B\) with \(\|q_k-p_k\|\le\eta_1\) one after the other. Let \(q_1,\dots,q_{k-1}\) be found and \(s=1-q_1-\dots-q_{k-1}\). There is a self-adjoint \(b\in B\) with \(\|b-p_k\|<\delta\). Then \(sbs\in B\), and
+\[
+\|sbs-p_k\|\le\|b-p_k\|+\|sp_ks-p_k\|\le\delta+2\sum_{i<k}\|q_ip_k\|\le\delta+2\sum_{i<k}\|q_i-p_i\| .
+\]
+So for small \(\delta\) the spectrum of \(sbs\) is contained in small neighbourhoods of \(0\) and \(1\), and the spectral projection \(q_k\) of \(sbs\) for the second one belongs to \(B\), is orthogonal to \(q_1,\dots,q_{k-1}\), and is close to \(p_k\).
+
+Let \(q_i^r\) be the projection that belongs to \(e_{ii}^r\). For \(i\ge2\) let \(b\in B\) with \(\|b-e_{i1}^r\|<\delta\) and \(c=q_i^rbq_1^r\). Then \(\|c-e_{i1}^r\|\le\eta_2\). So for small \(\delta\) the elements \(c^*c\) and \(cc^*\) are invertible in \(q_1^rBq_1^r\) and \(q_i^rBq_i^r\), and \(f_{i1}^r=c(c^*c)^{-1/2}\in B\) satisfies \((f_{i1}^r)^*f_{i1}^r=q_1^r\) and \(f_{i1}^r(f_{i1}^r)^*=q_i^r\). Let \(f_{11}^r=q_1^r\) and \(f_{ij}^r=f_{i1}^r(f_{j1}^r)^*\). These elements are matrix units in \(B\), and \(\|f_{ij}^r-e_{ij}^r\|\le\eta_3\). Let
+\[
+x=\sum_{r,i}f_{i1}^re_{1i}^r+\Bigl(1-\sum_kq_k\Bigr)\Bigl(1-\sum_kp_k\Bigr).
+\]
+Then \(\|x-1\|\le\eta_4\) and \(xe_{ij}^r=f_{i1}^re_{1j}^r=f_{ij}^rx\). So \(x^*x\) commutes with all \(e_{ij}^r\). For small \(\delta\) the element \(x\) is invertible, and the unitary \(u=x(x^*x)^{-1/2}\) satisfies \(\|u-1\|\le\eta_5\) and \(ue_{ij}^ru^*=f_{ij}^r\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}{Theorem}]
+Let \((x_k)\) be a dense sequence in \(A\). We construct \(C^*\)-subalgebras \(B_1\subseteq B_2\subseteq\cdots\) of finite dimension such that \(x_1,\dots,x_n\) have a distance less than \(\frac1n\) to \(B_n\). The union of these algebras is then dense. Let \(B_n\) be found (we begin with \(B_0=0\)). Let \(\varepsilon>0\) be so small that \(2\varepsilon\|x_k\|<\frac1{2(n+1)}\) for \(k\le n+1\), and let \(\delta\) be the number of the lemma for \(D=B_n\) and \(\varepsilon\). By the hypothesis there is a \(C^*\)-subalgebra \(C\) of finite dimension such that the matrix units of \(B_n\) have a distance less than \(\delta\) to \(C\) and the elements \(x_1,\dots,x_{n+1}\) a distance less than \(\frac1{2(n+1)}\). Let \(u\) be a unitary with \(\|u-1\|<\varepsilon\) and \(uB_nu^*\subseteq C\). Then \(B_{n+1}=u^*Cu\) contains \(B_n\). The distance of \(x_k\) to \(B_{n+1}\) is the distance of \(ux_ku^*\) to \(C\). It is less than \(\|ux_ku^*-x_k\|+\frac1{2(n+1)}<\frac1{n+1}\) for \(k\le n+1\).
+\end{proof}
+
+\begin{corollary}[{Inductive limits of AF algebras are AF algebras}\unittag{0JVL}]\label{oa:inductive-limits-of-af-algebras-are-af}
+The inductive limit of a sequence of AF algebras is an AF algebra.
+\end{corollary}
+\unitrefs{\cite{OA.2.07:Bra72}}
+\begin{proof}
+Every finite set in the limit \(A\) can be approximated by a finite set in the image of one of the algebras, and this image is a quotient of an AF algebra. Quotients of AF algebras are AF algebras. So the hypothesis of \unitnumber{oa:local-approximation-of-finite-subsets-by-finite-dimensional-subalgebras-characterizes-separable-af-algebras}{Theorem} is satisfied. The algebra \(A\) is separable, because the algebras of the sequence are separable.
+\end{proof}
+
+\subsection*{Notes}
+
+The theorem is \cite[{Theorem~2.2}]{OA.2.07:Bra72}. If \(D\) and \(B\) have finite dimension and contain the unit of \(A\), then the lemma is \unitnumber{oa:kt-opk-14-approximately-contained-finite-systems-of-unital-matrix-units-move-into-the-target}{Lemma}. If \(A\) has a unit, then the theorem is contained in \unitnumber{oa:kt-opk-14-every-countable-set-in-a-unital-locally-finite-dimensionally-approximable-algebra}{Lemma}. Let now \(A\) be an algebra that is not separable and satisfies the hypothesis of the theorem. If \(A\) has a dense subset of the cardinality \(\aleph_1\), then it contains a directed family of \(C^*\)-subalgebras of finite dimension with a dense union. For every larger cardinality there are algebras for which this is false. The same is true with full matrix algebras in place of the algebras of finite dimension. These results are due to Farah and Katsura \cite[{Theorems~1.3 and~1.5}]{OA.2.07:FK10}.
+
+\section[{Quasidiagonal \(C^*\)-algebras\finmark}]{Quasidiagonal \(C^*\)-algebras}\label{oa:OA.2.07:n-quasidiag}
+
+A separable \(C^*\)-algebra \(A\) is \emph{quasidiagonal} if there are completely positive contractions \(\varphi_n:A\to M_{k_n}(\mathbb C)\) with
+\[
+\|\varphi_n(ab)-\varphi_n(a)\varphi_n(b)\|\to0,\qquad\|\varphi_n(a)\|\to\|a\|\qquad(a,b\in A).\tag{1}
+\]
+Subalgebras of quasidiagonal algebras are quasidiagonal. If the representations of \(A\) of finite dimension separate the points, then \(A\) is quasidiagonal: there is a sequence \((\pi_j)\) of such representations that separates the points, and \(\varphi_n=\pi_1\oplus\dots\oplus\pi_n\) satisfies (1). For example, this is true for \(C^*(\mathbb F)\) if \(\mathbb F\) is a free group with countably many generators (\unitnumber{oa:full-free-group-algebras-are-residually-finite-dimensional-without-projections}{Theorem}).
+
+If \(A\) has a unit, then we can choose unital maps \(\varphi_n\). For by (1) the positive contraction \(\varphi_n(1)\) is close to a projection \(e_n\ne0\) for large \(n\), \(\varphi_n(a)-e_n\varphi_n(a)e_n\to0\), and with \(c_n=(e_n\varphi_n(1)e_n)^{-1/2}\in e_nM_{k_n}(\mathbb C)e_n\) we can replace \(\varphi_n\) by \(a\mapsto c_n\varphi_n(a)c_n\) as a map into \(e_nM_{k_n}(\mathbb C)e_n\). It follows that a unital quasidiagonal algebra contains no isometry \(v\) with \(vv^*\ne1\): since \(\varphi_n(v)^*\varphi_n(v)\) is close to \(1\) and \(\varphi_n(v)\) is a matrix, \(\varphi_n(v)\varphi_n(v)^*\) is close to \(1\) too, and so \(\|\varphi_n(1-vv^*)\|\to0\). So the Toeplitz algebra and the Cuntz algebras are not quasidiagonal.
+
+\subsection*{Quasidiagonal representations}
+
+We use the theorem of Voiculescu \cite{OA.2.07:Voi76} in the following form, which is proved in \unitnumber{oa:extension-absorption-compact-intertwiner}{Lemma} and in the proof of \unitnumber{oa:extension-absorption-voiculescu}{Theorem}. Let \(H_1\) and \(H_2\) be separable Hilbert spaces, \(E\subseteq B(H_1)\) a separable \(C^*\)-algebra with \(1\in E\), and \(\varrho\) a unital representation of \(E\) on \(H_2\) that vanishes on \(E\cap K(H_1)\). For every finite set \(F\subseteq E\) and every \(\varepsilon>0\) there is a unitary operator \(U:H_1\to H_1\oplus H_2\) with \(\|UxU^*-x\oplus\varrho(x)\|<\varepsilon\) for \(x\in F\).
+
+\begin{theorem}[{Quasidiagonal algebras and almost commuting projections of finite rank (Voiculescu)}\unittag{0JVM}]\label{oa:quasidiagonal-algebras-have-quasidiagonal-representations}
+Let \(A\) be a separable unital \(C^*\)-algebra and \(\pi\) a faithful unital representation of \(A\) on a separable Hilbert space \(H\) with \(\pi(A)\cap K(H)=0\). Then \(A\) is quasidiagonal if and only if there is an increasing sequence of projections \(P_n\) of finite rank on \(H\) that converges strongly to \(1\) and satisfies \(\|P_n\pi(a)-\pi(a)P_n\|\to0\) for all \(a\in A\).
+\end{theorem}
+\unitrefs{\cite{OA.2.07:Voi91}; \cite{OA.2.07:Voi76}}
+\begin{proof}
+If there is such a sequence, let \(\varphi_n(a)=P_n\pi(a)|_{P_nH}\). Then \(\varphi_n(ab)-\varphi_n(a)\varphi_n(b)=P_n\pi(a)(1-P_n)\pi(b)|_{P_nH}\), and this converges to \(0\). Since \(P_n\pi(a)P_n\) converges strongly to \(\pi(a)\), \(\|\varphi_n(a)\|\to\|a\|\).
+
+Conversely let \(\varphi_n:A\to M_{k_n}(\mathbb C)\) be unital completely positive maps with (1). It is enough to find for a finite set \(F=F^*\subseteq A\), a finite set \(X\subset H\) and \(\varepsilon>0\) a projection \(P\) of finite rank with \(\|P\pi(a)-\pi(a)P\|<\varepsilon\) for \(a\in F\) and \(\|P\xi-\xi\|<\varepsilon\) for \(\xi\in X\). For then we construct the sequence step by step; if \(X\) contains an orthonormal basis of \(P_nH\) and \(\varepsilon\) is small, then a small perturbation of \(P\) dominates \(P_n\). We write \(\alpha\approx\beta\) for two maps of \(A\) into \(B(H')\) and \(B(H'')\) if there is a unitary \(U:H'\to H''\) for which \(\|U\alpha(a)U^*-\beta(a)\|\) is small for all \(a\in F\). The bounds in the following steps can be made as small as we want by the choice of \(m\).
+
+Let \(H_m=\bigoplus_{n\ge m}\mathbb C^{k_n}\) and \(\Phi_m(a)=\bigoplus_{n\ge m}\varphi_n(a)\in B(H_m)\). Let \(\varrho\) be the Stinespring representation of \(\Phi_m\) on \(H_m\oplus G\), and let \(p\) be the projection onto \(H_m\). From
+\[
+\|(1-p)\varrho(a)p\|^2=\|\Phi_m(a^*a)-\Phi_m(a)^*\Phi_m(a)\|
+\]
+we see that \(\varrho\approx\Phi_m\oplus\Psi\) with \(\Psi(a)=(1-p)\varrho(a)(1-p)\), if \(m\) is large. By Voiculescu's theorem for \(\pi(A)\) and the direct sum of infinitely many copies of \(\varrho\) we have \(\pi\approx\pi\oplus\varrho\oplus\varrho\oplus\cdots\approx\pi\oplus\Phi_m\oplus\Psi\oplus\Phi_m\oplus\Psi\oplus\cdots\). The last map is unitarily equivalent to its direct sum with \(\Phi_m\). So
+\[
+\pi\approx\pi\oplus\Phi_m .\tag{2}
+\]
+
+Let \(E\) be the \(C^*\)-algebra on \(H_m\) that is generated by \(\Phi_m(A)\) and \(K(H_m)\). By (1) \(\Phi_m\) is multiplicative modulo \(K(H_m)\), and the norm of \(\Phi_m(a)\) modulo \(K(H_m)\) is \(\lim_n\|\varphi_n(a)\|=\|a\|\). So \(E/K(H_m)\cong A\), and \(\pi\) defines a representation of \(E\) on \(H\) that vanishes on \(K(H_m)\) and maps \(\Phi_m(a)\) to \(\pi(a)\). By Voiculescu's theorem \(\Phi_m\approx\Phi_m\oplus\pi\). With (2) we get \(\pi\approx\Phi_m\). So there is a unitary \(U:H\to H_m\) for which \(\|U\pi(a)U^*-\Phi_m(a)\|\) is small for \(a\in F\). Let \(Q_N\) be the projection of \(H_m\) onto the sum of the spaces \(\mathbb C^{k_n}\) with \(m\le n\le N\). It commutes with \(\Phi_m(a)\). For large \(N\) the projection \(P=U^*Q_NU\) has the required properties.
+\end{proof}
+
+\subsection*{Cones}
+
+\begin{theorem}[{Cones are quasidiagonal (Voiculescu)}\unittag{0JVN}]\label{oa:cones-are-quasidiagonal}
+For every separable \(C^*\)-algebra \(A\) the cone \(C_0((0,1],A)\) is quasidiagonal. In particular, every separable \(C^*\)-algebra is a quotient of a quasidiagonal one.
+\end{theorem}
+\unitrefs{\cite{OA.2.07:Voi91}}
+\begin{proof}
+We write the elements of the cone \(CA\) as functions \(g:[0,1]\to A\) with \(g(0)=0\), and we assume that \(A\subseteq B(H)\) with a separable Hilbert space \(H\) of infinite dimension. Let \(F\subset CA\) be a finite set and \(\varepsilon>0\). We choose \(m\) such that \(\|g(t)-g(t')\|<\varepsilon\) for \(g\in F\) and \(|t-t'|\le\frac1m\), and we put \(t_i=1-\frac im\) for \(i=0,\dots,m\). Let \((e_N)\) be an increasing sequence of projections of finite rank that converges strongly to \(1\). The convex combinations of the \(e_N\) commute, and they contain an approximate unit of \(K(H)\) that is quasicentral for \(A\) (\unitnumber{oa:cp-lifting-convex-order-tails}{Proposition}). So we find successively positive operators \(x_0,\dots,x_m\) of finite rank with \(x_ix_{i-1}=x_{i-1}\) such that \(x_0,\dots,x_{m-1}\) are convex combinations of the \(e_N\) which almost commute with all \(g(t_i)\), \(g\in F\), and \(x_m\) is a projection. In addition \(x_0\) can be chosen such that \(\|x_0\xi-\xi\|\) is small for the vectors \(\xi\) of a given finite set. Let \(y_0=x_0^{1/2}\) and \(y_i=(x_i-x_{i-1})^{1/2}\) for \(1\le i\le m\). These operators commute with each other, \(y_iy_j=0\) if \(|i-j|\ge2\), \(\sum_iy_i^2=x_m\) and \(y_ix_m=y_i\). So the matrix \(P=(y_iy_j)_{0\le i,j\le m}\) is a projection of finite rank on \(H\otimes\mathbb C^{m+1}\).
+
+For \(g\in CA\) let \(D_g\) be the diagonal matrix with the entries \(g(t_0),\dots,g(t_m)\). The map \(g\mapsto D_g\) is a homomorphism. The matrix \(PD_g-D_gP\) has the entries \(y_iy_jg(t_j)-g(t_i)y_iy_j\). They are \(0\) for \(|i-j|\ge2\). If \(g\in F\), \(|i-j|\le1\) and \(i,j<m\), then their norm is at most \(\varepsilon\) plus a number that is as small as we want, because \(y_iy_j\) almost commutes with \(g(t_j)\). If \(i=m\) or \(j=m\), then this is true too, since \(g(t_m)=0\) and \(\|g(t_{m-1})\|<\varepsilon\). So \(\|PD_g-D_gP\|\le4\varepsilon\) for a suitable choice of the \(x_i\). Hence the completely positive contraction \(\varphi(g)=PD_gP\) of \(CA\) into the matrix algebra \(PB(H\otimes\mathbb C^{m+1})P\) satisfies \(\|\varphi(gg')-\varphi(g)\varphi(g')\|\le4\varepsilon\|g'\|\) for \(g\in F\), \(g'\in CA\). If \(x_0\xi\) is close to \(\xi\), then \(P(\xi\otimes\varepsilon_0)\) is close to \(\xi\otimes\varepsilon_0\), where \(\varepsilon_0\) is the first basis vector of \(\mathbb C^{m+1}\). So we can achieve that \(\|\varphi(g)\|\ge\|g(1)\|-\varepsilon\) for \(g\in F\).
+
+For \(0<s\le1\) let \((\sigma_sg)(t)=g(st)\). This is a homomorphism of \(CA\) into itself. We take a dense sequence \((s_k)\) in \((0,1]\), an increasing sequence of finite sets \(F_n\) with a dense union, and maps \(\varphi_n\) as above for \(\bigcup_{k\le n}\sigma_{s_k}(F_n)\) and \(\varepsilon=\frac1n\). Then the maps \(\bigoplus_{k\le n}\varphi_n\circ\sigma_{s_k}\) satisfy (1), because \(\|g\|=\sup_k\|g(s_k)\|\).
+\end{proof}
+
+\subsection*{Groups}
+
+\begin{theorem}[{Groups with quasidiagonal reduced \(C^*\)-algebra are amenable (Rosenberg)}\unittag{0JVO}]\label{oa:quasidiagonal-reduced-group-algebras-belong-to-amenable-groups}
+Let \(\Gamma\) be a countable discrete group. If \(C^*_\lambda(\Gamma)\) is quasidiagonal, then \(\Gamma\) is amenable.
+\end{theorem}
+\unitrefs{\cite{OA.2.07:Had87}}
+\begin{proof}
+Let \(\varphi_n:C^*_\lambda(\Gamma)\to M_{k_n}(\mathbb C)\) be unital completely positive maps with (1), and let \(\Phi_n\) be unital completely positive extensions to \(B(\ell^2(\Gamma))\). For unital completely positive maps we have
+\[
+\|\Phi_n(xT)-\Phi_n(x)\Phi_n(T)\|\le\|\Phi_n(xx^*)-\Phi_n(x)\Phi_n(x)^*\|^{1/2}\|T\| .
+\]
+For \(x=\lambda(g)\) the right-hand side converges to \(0\). Let \(\omega\) be a weak\(^*\) limit point of the states \(\frac1{k_n}\operatorname{Tr}\circ\Phi_n\). Then
+\[
+\begin{aligned}
+\omega(\lambda(g)T)&=\lim\tfrac1{k_n}\operatorname{Tr}\bigl(\Phi_n(\lambda(g))\Phi_n(T)\bigr)\\
+&=\lim\tfrac1{k_n}\operatorname{Tr}\bigl(\Phi_n(T)\Phi_n(\lambda(g))\bigr)=\omega(T\lambda(g))
+\end{aligned}
+\]
+along a subnet, for all \(g\in\Gamma\) and \(T\in B(\ell^2(\Gamma))\). So \(\omega(\lambda(g)T\lambda(g)^*)=\omega(T)\), and the restriction of \(\omega\) to the multiplications by functions in \(\ell^\infty(\Gamma)\) is an invariant mean.
+\end{proof}
+
+Conversely, \(C^*_\lambda(\Gamma)\) is quasidiagonal for every countable amenable group \(\Gamma\). This is a consequence of a deep theorem of Tikuisis, White and Winter \cite{OA.2.07:TWW17} on traces on nuclear algebras.
+
+\subsection*{Notes}
+
+Quasidiagonal sets of operators were introduced by Halmos. The description by completely positive maps and \unitnumber{oa:cones-are-quasidiagonal}{Theorem} are from \cite{OA.2.07:Voi91}, where it is shown more generally that quasidiagonality is invariant under homotopy. \unitnumber{oa:quasidiagonal-reduced-group-algebras-belong-to-amenable-groups}{Theorem} is from Rosenberg's appendix to \cite{OA.2.07:Had87}.
 
 \section{Dimension groups and Elliott's classification}\label{oa:OA.2.07:g4}
 
@@ -2691,6 +2804,176 @@ Commuting multiplication verifies \(F(G(y))=y\): if \(s=\sqrt{1-y^*y}\), then \(
 
 \unitrefs{\cite[{XIV §1, Definitions 1.1, 1.3, 1.4, Example 1.2 and Exercises 1–6, pp. 82–84, 91–94}]{OA.2.07:Tak03b}}
 
+\section[{\(C^*\)-algebras of type I\finmark}]{\(C^*\)-algebras of type I}\label{oa:OA.2.07:n-typeicstar}
+
+Let \(A\) be a \(C^*\)-algebra. We write \(\widehat A\) for the set of the equivalence classes of irreducible representations of \(A\), with the topology whose open sets are \(\{\pi:\pi(J)\ne0\}\) for the closed ideals \(J\) of \(A\). If \(D\) is a hereditary \(C^*\)-subalgebra of \(A\) and \(\pi\) is a representation on \(H\), then \(D\) acts on \(H_D=\overline{\pi(D)H}\).
+
+\begin{lemma}[{The spectrum of a hereditary subalgebra is an open subset of the spectrum}\unittag{0JVD}]\label{oa:irreducible-representations-of-hereditary-subalgebras}
+Let \(D\) be a hereditary \(C^*\)-subalgebra of \(A\). If \(\pi\) is an irreducible representation of \(A\) with \(\pi(D)\ne0\), then \(D\) acts irreducibly on \(H_D\). This defines a homeomorphism of the open set \(\{\pi\in\widehat A:\pi(D)\ne0\}\) onto \(\widehat D\).
+\end{lemma}
+\unitrefs{\cite{OA.2.07:Ped79}}
+\begin{proof}
+Let \(p\) be the projection onto \(H_D\). It is the strong limit of \(\pi(u_\lambda)\) for an approximate unit \((u_\lambda)\) of \(D\). As \(DAD\subseteq D\), the strong closure of \(\pi(D)\) contains \(p\pi(A)''p=pB(H)p\). So \(D\) acts irreducibly on \(H_D\). For unit vectors \(\eta\in H_D\) we have
+\[
+\langle\pi(a)\eta,\eta\rangle=\lim_\lambda\langle\pi(u_\lambda au_\lambda)\eta,\eta\rangle\qquad(a\in A).\tag{1}
+\]
+Hence the action of \(D\) on \(H_D\) determines a vector state of \(\pi\), and so it determines the class of \(\pi\). Conversely let \(\sigma\) be an irreducible representation of \(D\) and \(\omega\) one of its vector states. It has an extension to a pure state of \(A\) with the GNS representation \(\pi\) and the vector \(\xi\). Since \(\langle\pi(u_\lambda)\xi,\xi\rangle\to1\), we have \(\xi\in H_D\), and the action of \(D\) on \(H_D\) is equivalent to \(\sigma\). So the map is bijective. For a closed ideal \(L\) of \(D\) let \(J\) be the closed ideal of \(A\) generated by \(L\). For \(\pi\) as above, \(\pi(L)\ne0\) if and only if \(\pi(J)\ne0\). If \(J\) is a closed ideal of \(A\), then \(\pi(J)\ne0\) if and only if \(\pi(J\cap D)\ne0\). For \(\pi(DJD)=0\) implies \(p\pi(j)p=0\) and hence \(\pi(j)p=0\) for all positive \(j\in J\), so \(\pi(J)\pi(A)H_D=0\) and \(\pi(J)=0\). So the map is a homeomorphism.
+\end{proof}
+
+A positive element \(x\) of \(A\) is \emph{abelian} if the hereditary subalgebra \(\overline{xAx}\) is commutative. By the lemma this is the case if and only if \(\pi(x)\) has at most rank \(1\) for all irreducible representations \(\pi\) of \(A\).
+
+\begin{definition}[{\(C^*\)-algebras of type I}\unittag{0JVE}]\label{oa:c-star-algebras-of-type-one}
+\(A\) is \emph{of type I} if every nonzero quotient of \(A\) contains a nonzero abelian element.
+\end{definition}
+\unitrefs{\cite{OA.2.07:Gli61}; \cite{OA.2.07:Kap51b}; \cite{OA.2.07:Ped79}}
+
+\begin{proposition}[{Composition series and the spectrum of separable algebras of type I}\unittag{0JVF}]\label{oa:composition-series-and-borel-structure-of-separable-type-one-algebras}
+Let \(A\) be separable and of type I.
+\begin{enumerate}
+\item[(a)] There are a countable ordinal number \(\beta\) and closed ideals \(I_\alpha\), \(0\le\alpha\le\beta\), of \(A\) with \(I_0=0\), \(I_\beta=A\) and \(I_\alpha\subset I_{\alpha+1}\), such that \(\bigcup_{\gamma<\alpha}I_\gamma\) is dense in \(I_\alpha\) for limit numbers \(\alpha\), and such that the ideal \(I_{\alpha+1}/I_\alpha\) of \(A/I_\alpha\) is generated by an abelian element \(x_\alpha\). If \(\pi\) is an irreducible representation with \(\pi(I_\alpha)=0\) and \(\pi(I_{\alpha+1})\ne0\), then \(\pi(I_{\alpha+1})=K(H_\pi)\).
+\item[(b)] The set \(Y_\alpha=\{\pi\in\widehat A:\pi(I_\alpha)=0,\ \pi(I_{\alpha+1})\ne0\}\) is locally closed in \(\widehat A\), and it is a locally compact Hausdorff space with a countable base. \(\widehat A\) is the disjoint union of the countably many sets \(Y_\alpha\), and with the Borel structure generated by its topology it is a standard Borel space.
+\item[(c)] There is a map \(\zeta\mapsto\varphi_\zeta\) of \(\widehat A\) into the set of pure states such that the GNS representation of \(\varphi_\zeta\) belongs to the class \(\zeta\), and such that \(\zeta\mapsto\varphi_\zeta(a)\) is continuous on every \(Y_\alpha\) for every \(a\in A\).
+\end{enumerate}
+\end{proposition}
+\unitrefs{\cite{OA.2.07:Kap51b}; \cite{OA.2.07:Gli61}; \cite{OA.2.07:Ped79}}
+\begin{proof}
+(a) If \(I_\alpha\ne A\) is defined, we choose a nonzero abelian element \(x_\alpha\) of \(A/I_\alpha\), and \(I_{\alpha+1}/I_\alpha\) is the closed ideal generated by it. The process ends at a countable ordinal number, because in \(I_{\alpha+1}\) there is an element \(a_\alpha\) that has the distance \(1\) to \(I_\alpha\), so \(\|a_\alpha-a_\gamma\|\ge1\) for \(\gamma<\alpha\), and \(A\) is separable. If \(\pi\) is as in the statement, then \(\pi(x_\alpha)\) has rank \(1\), and the closed ideal of \(\pi(A)\) that is generated by it is \(K(H_\pi)\).
+
+(b) For \(\pi\in\widehat A\) there is a smallest \(\alpha'\) with \(\pi(I_{\alpha'})\ne0\). It is not a limit number, so \(\alpha'=\alpha+1\) and \(\pi\in Y_\alpha\). The set \(Y_\alpha\) is the intersection of a closed and an open set, and it can be identified with the spectrum of \(I_{\alpha+1}/I_\alpha\). By \unitnumber{oa:irreducible-representations-of-hereditary-subalgebras}{Lemma} it is homeomorphic to the spectrum of the separable commutative \(C^*\)-algebra \(D_\alpha=\overline{x_\alpha(A/I_\alpha)x_\alpha}\). So \(Y_\alpha\) is a Borel set, and with the relative structure it is a standard Borel space. A countable disjoint union of standard Borel spaces is standard.
+
+(c) We identify \(D_\alpha\) with \(C_0(Y_\alpha)\). For \(\zeta\in Y_\alpha\) and \(\pi\in\zeta\) let \(\eta\) be a unit vector in the range of \(\pi(x_\alpha)\) and \(\varphi_\zeta(a)=\langle\pi(a)\eta,\eta\rangle\). With the image \(\dot a\) of \(a\) in \(A/I_\alpha\) we have
+\[
+(x_\alpha\dot ax_\alpha)(\zeta)=x_\alpha(\zeta)^2\,\varphi_\zeta(a),
+\]
+and \(x_\alpha(\zeta)>0\). So \(\varphi_\zeta(a)\) depends continuously on \(\zeta\in Y_\alpha\).
+\end{proof}
+
+\subsection*{Algebras that are not of type I}
+
+Let \(M_{2^\infty}\) be the CAR algebra, the infinite tensor product of algebras \(M_2(\mathbb C)\).
+
+\begin{proposition}[{The CAR algebra in algebras without abelian elements (Glimm)}\unittag{0JVG}]\label{oa:algebras-without-abelian-elements-have-the-car-algebra-as-a-corner-quotient}
+Let \(A\ne0\) be a separable \(C^*\)-algebra without nonzero abelian elements. There are a \(C^*\)-subalgebra \(B\) of \(A\) and a projection \(q\ne0\) in the bidual \(A^{**}\) that commutes with \(B\), such that \(qB\) is isomorphic to \(M_{2^\infty}\) and \(qAq=qB\). Moreover, \(q\) is the infimum of a decreasing sequence \((h_n)\) in \(B\) with \(0\le h_n\le1\).
+\end{proposition}
+\unitrefs{\cite{OA.2.07:Gli61}; \cite{OA.2.07:Ped79}}
+\begin{proof}
+Let \((a_k)\) be a dense sequence in \(A\). Let \(x_0\in A\) be positive with \(\|x_0\|=1\). We construct elements \(v_n\) and \(x_n\ge0\) of norm \(1\) for \(n\ge1\). We write \(D_n=\overline{x_nAx_n}\), and for \(s\in\{0,1\}^n\) we put \(v(s)=v_1^{s_1}v_2^{s_2}\cdots v_n^{s_n}\), where \(v_j^0=1\). The conditions are
+\[
+v_n,x_n\in D_{n-1},\qquad v_n^*v_nx_n=x_n,\qquad x_nv_n=0,\tag{2}
+\]
+and for \(k\le n\) and \(s,t\in\{0,1\}^n\) there are numbers \(c=c(k,s,t)\) with
+\[
+\|y\,(v(s)^*a_kv(t)-c)\,y'\|\le4^{-n}\qquad(y,y'\in D_n,\ \|y\|,\|y'\|\le1).\tag{3}
+\]
+
+Let \(x_{n-1}\) be given. The algebra \(D=D_{n-1}\) is not commutative, so it has an irreducible representation \(\sigma\) on a space of dimension at least \(2\). There is a self-adjoint \(a\in D\) for which the spectrum of \(\sigma(a)\) has two different points. Let \(f,g\ge0\) be continuous functions with \(fg=0\) and \(\sigma(f(a))\ne0\ne\sigma(g(a))\), where \(f(a)\) and \(g(a)\) are formed in \(D+\mathbb C1\). Since \(\sigma\) is irreducible, there is a \(d\in D\) with \(u=f(a)dg(a)\ne0\). We have \(u\in D\) and \(u^2=0\), and we may assume that \(\|u\|=1\). Let \(b=u^*u\). Then \(bu=0\). We put
+\[
+v_n=u\,k(b),\quad k(r)=\min(2,r^{-1})^{1/2},\qquad h=(2b-1)_+ .
+\]
+Then \(v_n^*v_n=\min(2b,1)\), \(\|h\|=1\), and \(v_n^*v_nh=h\). Since \(bu=0\), we have \(hv_n=0\) and \(k(b)u=\sqrt2\,u\), and so \(v_n^2=\sqrt2\,u^2k(b)=0\).
+
+Let \(\varphi\) be a pure state of \(A\) with \(\varphi(h)=1\). By \unitnumber{oa:excision-of-pure-states}{Theorem} there is for every \(\varepsilon>0\) a positive \(e\in A\) with \(\|e\|=\varphi(e)=1\) and \(\|e(v(s)^*a_kv(t)-c(k,s,t))e\|\le\varepsilon\) for \(k\le n\) and \(s,t\in\{0,1\}^n\), where \(c(k,s,t)=\varphi(v(s)^*a_kv(t))\). Let \(w=heh\). Since \(\varphi(h)=1\), \(\varphi(w)=\varphi(e)=1\). So \(\|w\|=1\). For \(0<\delta<1\) let \(x_n=\delta^{-1}(w-1+\delta)_+\). This is a positive element of norm \(1\) in \(\overline{hAh}\), and (2) holds.
+
+We show that (3) holds if \(\varepsilon\) and \(\delta\) are small enough. We consider \(A\) as a subalgebra of some \(B(H)\). Let \(\eta\) be a unit vector in the closure of \(x_nH\). Then \(\langle w\eta,\eta\rangle\ge1-\delta\). As \(w=heh\le h^2\le h\), we have \(\langle h\eta,\eta\rangle\ge1-\delta\) and \(\langle eh\eta,h\eta\rangle\ge1-\delta\). It follows that \(\|h\eta-\eta\|^2\le2\delta\) and \(\|eh\eta-h\eta\|^2\le2\delta\), and so \(\|e\eta-\eta\|\le3\sqrt{2\delta}\). For \(y,y'\in D_n\) of norm at most \(1\) this gives \(\|y-ye\|\le3\sqrt{2\delta}\) and \(\|y'-ey'\|\le3\sqrt{2\delta}\). So the left-hand side of (3) is at most \(\varepsilon+12\sqrt{2\delta}\,\|a_k\|\).
+
+Now let \(p_n\in A^{**}\) be the range projection of \(x_n\). By (2) we have \(p_n\le p_{n-1}\), \(v_n=p_{n-1}v_np_{n-1}\), \(v_n^*v_np_n=p_n\) and \(p_nv_n=0\). We claim that
+\[
+p_nv(s)^*v(t)p_n=\delta_{s,t}\,p_n\qquad(s,t\in\{0,1\}^n).\tag{4}
+\]
+For \(j\le n\) let \(z_j=v_{j+1}^{s_{j+1}}\cdots v_n^{s_n}p_n\) and \(z_j'=v_{j+1}^{t_{j+1}}\cdots v_n^{t_n}p_n\). Then \(p_jz_j=z_j\) and \(p_jz_j'=z_j'\). So \((v_jz_j)^*v_jz_j'=z_j^*z_j'\) and \(z_j^*v_jz_j'=0\). This proves the claim by induction. Therefore the elements \(w_{s,t}^n=v(s)p_nv(t)^*\), \(s,t\in\{0,1\}^n\), are matrix units, and they span an algebra \(M^n\cong M_{2^n}(\mathbb C)\) with the unit \(q_n=\sum_sv(s)p_nv(s)^*\). Since \(p_{n+1}\) and \(v_{n+1}p_{n+1}v_{n+1}^*\) are orthogonal projections below \(p_n\), we have \(q_{n+1}\le q_n\). Let \(q\) be the infimum of the \(q_n\).
+
+Let \(j\le n\). For \(s\in\{0,1\}^n\) we have \(v_jv(s)p_n=0\) if \(s_i=1\) for some \(i\le j\): for the first such \(i\), \(v_jv_i=v_jp_iv_i=0\) if \(i<j\), and \(v_j^2=0\). If \(s_1=\dots=s_j=0\), then \(v_jv(s)=v(s')\), where \(s'\) is obtained from \(s\) by the change of \(s_j\) to \(1\). So \(v_jq_n\in M^n\). In the same way \(v_j^*q_n\in M^n\): we have \(v_j^*v(s')p_n=v(s)p_n\), and \(v_j^*v(t)p_n=0\) for all \(t\) that are not of the form \(s'\). Hence \(q_n\) commutes with \(v_1,\dots,v_n\). With respect to the matrix units, that is, in \(M_2(\mathbb C)\otimes\cdots\otimes M_2(\mathbb C)\), we have
+\[
+v_jq_n=e_{00}\otimes\cdots\otimes e_{00}\otimes e_{10}\otimes1\otimes\cdots\otimes1
+\]
+with \(e_{10}\) at the place \(j\). So \(v_1q_n,\dots,v_nq_n\) generate the algebra \(M^n\). It follows that \(q\) commutes with all \(v_j\) and with \(M^n\) for all \(n\). Let \(B\) be the \(C^*\)-algebra generated by \(v_1,v_2,\dots\). Then \(qB\) is the closure of the union of the algebras \(qM^1\subseteq qM^2\subseteq\cdots\), all with the unit \(q\).
+
+We have \(q\ne0\): let \(\varphi_n\) be a state of \(A\) with \(\varphi_n(x_n)=1\) and \(\varphi\) a weak\(^*\) limit point of the sequence \((\varphi_n)\). For \(j\le n\) we have \(v_j^*v_jx_n=x_n\) and hence \(\varphi_n(v_j^*v_j)=1\). So \(\varphi(v_j^*v_j)=1\) for all \(j\), and since \(v_{n+1}^*v_{n+1}\le p_n\le q_n\), \(\varphi(q_n)=1\) for all \(n\) and \(\varphi(q)=1\). Therefore \(qM^n\cong M_{2^n}(\mathbb C)\), and \(qB\cong M_{2^\infty}\).
+
+It remains to show that \(qa_kq\in qB\). For \(n\ge k\) we have by (3)
+\[
+\begin{aligned}
+\Bigl\|q_na_kq_n-\sum_{s,t}c(k,s,t)w^n_{s,t}\Bigr\|&=\Bigl\|\sum_{s,t}v(s)\,p_n\bigl(v(s)^*a_kv(t)-c(k,s,t)\bigr)p_n\,v(t)^*\Bigr\|\\
+&\le2^n4^{-n},
+\end{aligned}
+\]
+because the sum on the right has the norm of the matrix of its \(2^n\times2^n\) coefficients. So the distance of \(qa_kq\) to \(qM^n\) is at most \(2^{-n}\).
+
+Finally let
+\[
+h_n=\sum_{s\in\{0,1\}^n}v(s)\bigl(v_{n+1}^*v_{n+1}+v_{n+1}v_{n+1}^*\bigr)v(s)^*\in B .
+\]
+The elements \(v_{n+1}^*v_{n+1}\) and \(v_{n+1}v_{n+1}^*\) of \(D_n\) have the norm \(1\), and their product is \(0\), because \(v_{n+1}^2=0\). So their sum is at most \(p_n\). By (2) it is at least \(p_{n+1}+v_{n+1}p_{n+1}v_{n+1}^*\). Therefore \(q_{n+1}\le h_n\le q_n\). So the sequence \((h_n)\) is decreasing, and its infimum is \(q\).
+\end{proof}
+
+\begin{lemma}[{Representations induced from the CAR algebra}\unittag{0JVH}]\label{oa:representations-induced-from-the-car-algebra}
+Let \(A\), \(B\) and \(q\) be as in \unitnumber{oa:algebras-without-abelian-elements-have-the-car-algebra-as-a-corner-quotient}{Proposition}, and let \(\sigma\) be a unital representation of \(M_{2^\infty}\cong qAq\) on \(K\). There is a representation \(\rho\) of \(A\) on a Hilbert space \(H\supseteq K\) such that \(\rho(A)K\) is dense in \(H\), the projection \(p\) onto \(K\) belongs to \(\rho(A)''\), \(p\rho(a)|_K=\sigma(qaq)\) for \(a\in A\), and \(p\rho(A)''p=\sigma(M_{2^\infty})''\). If \(\sigma\) is irreducible, then \(\rho\) is irreducible. The representations \(\rho\) and \(\rho'\) that belong in this way to \(\sigma\) and \(\sigma'\) have the same kernel, and they are equivalent only if \(\sigma\) and \(\sigma'\) are equivalent.
+\end{lemma}
+\unitrefs{\cite{OA.2.07:Gli61}; \cite{OA.2.07:Ped79}}
+\begin{proof}
+Let \((h_n)\) be as in \unitnumber{oa:algebras-without-abelian-elements-have-the-car-algebra-as-a-corner-quotient}{Proposition}. Since \(q\le h_n\le1\), we have \(qh_n=q\).
+
+The map \(a\mapsto\sigma(qaq)\) of \(A\) into \(B(K)\) is completely positive and contractive. By Stinespring's theorem there are a representation \(\rho\) of \(A\) on \(H\) and an operator \(V:K\to H\) with \(V^*\rho(a)V=\sigma(qaq)\) such that \(\rho(A)VK\) is dense in \(H\). We have \(\|V\|\le1\), and \(V^*\rho(h_1)V=\sigma(q)=1\). So \(V\) is an isometry, and we may assume that \(K\subseteq H\). We denote the normal extension of \(\rho\) to \(A^{**}\) again by \(\rho\).
+
+For \(\xi\in K\) and \(b\in B\) we have \(\|\rho(b)\xi\|^2=\langle\sigma(qb^*bq)\xi,\xi\rangle=\|\sigma(qb)\xi\|^2=\|p\rho(b)\xi\|^2\). Hence \(\rho(b)\xi=\sigma(qb)\xi\in K\). In particular \(\rho(h_n)\xi=\xi\). As \(q\) is the infimum of the \(h_n\), it follows that \(\rho(q)\xi=\xi\). For \(a\in A\) there is a \(b\in B\) with \(qaq=qb\), and
+\[
+\rho(q)\rho(a)\xi=\rho(qaq)\xi=\rho(q)\rho(b)\xi=\rho(b)\xi\in K .
+\]
+So \(\rho(q)=p\). Therefore \(p\in\rho(A)''\) and \(p\rho(A)p=\sigma(qAq)\), and this gives the statement on \(p\rho(A)''p\).
+
+As \(\rho(A)K\) is dense, \(p\) has the central support \(1\) in \(\rho(A)''\), and \(\rho(A)'\) is isomorphic to \(\rho(A)'p=\sigma(M_{2^\infty})'\). So \(\rho\) is irreducible if \(\sigma\) is. A unitary equivalence of \(\rho\) and \(\rho'\) transforms \(\rho(q)\) into \(\rho'(q)\), and so \(\sigma\) into \(\sigma'\). Finally, \(\rho(a)=0\) if and only if \(\langle\rho(c^*a^*ac)\xi,\xi\rangle=0\) for all \(c\in A\) and \(\xi\in K\), that is, \(\sigma(qc^*a^*acq)=0\) for all \(c\in A\). Since \(M_{2^\infty}\) is simple, \(\sigma\) is injective. So this condition does not depend on \(\sigma\).
+\end{proof}
+
+\subsection*{Glimm's theorem}
+
+For separable \(A\) the set \(P(A)\) of the pure states is a Polish space in the weak\(^*\) topology. \(\widehat A\) is a quotient of \(P(A)\), and the quotient Borel structure is called the \emph{Mackey Borel structure}. A Borel structure is \emph{countably separated} if there is a sequence of Borel sets such that for any two different points one of the sets contains exactly one of them.
+
+\begin{theorem}[{Characterizations of separable \(C^*\)-algebras of type I (Glimm)}\unittag{0JVI}]\label{oa:glimm-characterizations-of-type-one}
+For a separable \(C^*\)-algebra \(A\) the following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] \(A\) is of type I.
+\item[(b)] \(\pi(A)\supseteq K(H_\pi)\) for every irreducible representation \(\pi\) of \(A\).
+\item[(c)] Two irreducible representations of \(A\) with the same kernel are equivalent.
+\item[(d)] \(\pi(A)''\) is a von Neumann algebra of type I for every representation \(\pi\) of \(A\).
+\item[(e)] The Mackey Borel structure of \(\widehat A\) is countably separated.
+\item[(f)] No \(C^*\)-subalgebra of \(A\) has a quotient isomorphic to \(M_{2^\infty}\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.2.07:Gli61}; \cite{OA.2.07:Kap51b}; \cite{OA.2.07:Sak66b}}
+\begin{proof}
+Let \(A\) be of type I. (b) follows from \unitnumber{oa:composition-series-and-borel-structure-of-separable-type-one-algebras}{Proposition}. Let \(\pi\) and \(\pi'\) be irreducible representations with the same kernel \(J\), and let \(L\) be the ideal of \(A/J\) that \(\pi\) maps onto \(K(H_\pi)\). As \(\pi'\) does not vanish on \(L\), its restriction to \(L\) is irreducible. All irreducible representations of \(L\cong K(H_\pi)\) are equivalent, and an irreducible representation is determined by its restriction to an ideal on which it does not vanish. So \(\pi\) and \(\pi'\) are equivalent, and (b) implies (c).
+
+(d) Let \(z\) be a central projection of \(\pi(A)''\) such that \(\pi(A)''z\) has no direct summand of type I, and suppose that \(z\ne0\). The algebra \(\pi(A)z\) is a nonzero quotient of \(A\) and contains a nonzero abelian element \(x\). Let \(e\in\pi(A)''z\) be the range projection of \(x\). By strong continuity \(x\pi(A)''x\) is commutative, and so is \(e\pi(A)''e\). So \(e\) is a nonzero abelian projection, a contradiction.
+
+(e) The quotient map \(P(A)\to\widehat A\) is continuous. So the Mackey Borel structure contains the Borel structure of \unitnumber{oa:composition-series-and-borel-structure-of-separable-type-one-algebras}{Proposition}, which is countably separated.
+
+(f) Let \(B\) be a \(C^*\)-subalgebra of \(A\) and \(\kappa\) a homomorphism of \(B\) onto \(M_{2^\infty}\). Let \(\alpha'\) be the smallest number with \(\kappa(B\cap I_{\alpha'})\ne0\). Since \(M_{2^\infty}\) is simple, \(\kappa(B\cap I_{\alpha'})=M_{2^\infty}\). The number \(\alpha'\) is not a limit number, because \(B\cap I_{\alpha'}\) is then the closure of the union of the \(B\cap I_\gamma\) with \(\gamma<\alpha'\) (if \(b\in B\cap I_{\alpha'}\) is positive, then \((b-\varepsilon)_+\) belongs to one of the \(I_\gamma\)). So \(\alpha'=\alpha+1\), and \(\kappa\) defines a homomorphism of \(F=(B\cap I_{\alpha+1})/(B\cap I_\alpha)\) onto \(M_{2^\infty}\). Let \(\sigma\) be an irreducible representation of \(M_{2^\infty}\). The irreducible representation \(\sigma\circ\kappa\) of \(F\) can be extended to an irreducible representation \(\pi\) of \(I_{\alpha+1}/I_\alpha\supseteq F\) on a larger Hilbert space, and by \unitnumber{oa:composition-series-and-borel-structure-of-separable-type-one-algebras}{Proposition} the operators \(\pi(b)\) are compact. So all operators \(\sigma(c)\), \(c\in M_{2^\infty}\), are compact, in particular the unit operator. This is impossible, because \(M_{2^\infty}\) is simple and of infinite dimension.
+
+Now let \(A\) not be of type I. There is a closed ideal \(J\) such that \(A/J\ne0\) contains no nonzero abelian element. Representations of \(A/J\) are representations of \(A\), and the inverse image of a \(C^*\)-subalgebra of \(A/J\) is a \(C^*\)-subalgebra of \(A\). So we may assume for the proof that none of the conditions (b) to (f) holds that \(J=0\). Let \(B\) and \(q\) be as in \unitnumber{oa:algebras-without-abelian-elements-have-the-car-algebra-as-a-corner-quotient}{Proposition}. Since \(qB\) is a quotient of \(B\), (f) does not hold. The CAR algebra has a tracial state, and it generates a factor of type \(\mathrm{II}_1\) in its GNS representation \(\sigma\) (\unitnumber{oa:car-fock-and-quasifree-states-unique-trace-half-state-and-type}{Theorem}). For the representation \(\rho\) of \unitnumber{oa:representations-induced-from-the-car-algebra}{Lemma}, \(p\rho(A)''p\) is this factor. So \(\rho(A)''\) is not of type I, and (d) does not hold.
+
+For \(x\in\{0,1\}^{\mathbb N}\) let \(\omega_x\) be the pure product state \(\bigotimes_n\langle\,\cdot\,e_{x_n},e_{x_n}\rangle\) of \(M_{2^\infty}\). Let \(\sigma_x\) be its GNS representation, \(\rho_x\) the representation of \(A\) that belongs to it by \unitnumber{oa:representations-induced-from-the-car-algebra}{Lemma}, and \(\psi_x(a)=\omega_x(qaq)\). Then \(\psi_x\) is a pure state of \(A\) with the GNS representation \(\rho_x\). If \(x_n=y_n\) for all but finitely many \(n\), then \(\sigma_x\) and \(\sigma_y\) are equivalent. Otherwise they are not equivalent. For let \(m_n\) be the projection onto \(\mathbb Ce_{x_n}\) in the factor with the number \(n\). As \(\|m_nc-cm_n\|\to0\) for all \(c\in M_{2^\infty}\), the operators \(\sigma_x(m_n)\) converge weakly to \(1\), while \(\sigma_y(m_n)\) converges weakly to \(0\) on the subsequence with \(y_n\ne x_n\). So the representations \(\rho_x\) all have the same kernel, and there are inequivalent ones among them. Hence (c) does not hold, and neither does (b), since (b) implies (c).
+
+Suppose that the Borel sets \(E_1,E_2,\dots\) separate the points of \(\widehat A\). The map \(x\mapsto\psi_x\) is continuous. So the sets \(F_i\) of all \(x\) for which the class of \(\rho_x\) belongs to \(E_i\) are Borel sets in \(\{0,1\}^{\mathbb N}\), and they are invariant under changes of finitely many coordinates. By Kolmogorov's law each of them has the measure \(0\) or \(1\) for the product measure of the uniform distributions. So there is a set of measure \(1\) on which all \(\rho_x\) are equivalent. But an equivalence class is countable, a contradiction. So (e) does not hold.
+\end{proof}
+
+\begin{corollary}[{Permanence of type I, and separable algebras with one irreducible representation}\unittag{0JVJ}]\label{oa:permanence-of-type-one-and-algebras-with-one-irreducible-representation}
+\leavevmode
+\begin{enumerate}
+\item[(a)] Every \(C^*\)-subalgebra and every quotient of a separable \(C^*\)-algebra of type I is of type I. If \(J\) is a closed ideal of a separable \(C^*\)-algebra \(A\) and \(J\) and \(A/J\) are of type I, then \(A\) is of type I.
+\item[(b)] If \(A\ne0\) is separable and all irreducible representations of \(A\) are equivalent, then \(A\cong K(H)\) for a Hilbert space \(H\).
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{OA.2.07:Ros53}; \cite{OA.2.07:Gli61}}
+\begin{proof}
+(a) The statement on subalgebras follows from (f) and the one on quotients from the definition. An irreducible representation \(\pi\) of \(A\) defines a representation of \(A/J\), or its restriction to \(J\) is irreducible. In both cases \(\pi(A)\supseteq K(H_\pi)\), and (b) applies.
+
+(b) \(A\) satisfies (c). So \(A\) is of type I, and \(\pi(A)\supseteq K(H_\pi)\) for the irreducible representation \(\pi\). It is injective, because the irreducible representations separate the points of \(A\). If \(\pi(A)\ne K(H_\pi)\), then the quotient would have irreducible representations, and they are not equivalent to \(\pi\).
+\end{proof}
+
+\subsection*{Notes}
+
+\unitnumber{oa:glimm-characterizations-of-type-one}{Theorem} is due to Glimm \cite{OA.2.07:Gli61}; parts of it were known to Mackey, Kaplansky, Fell and Dixmier. The algebras with the property (b) are also called \emph{postliminal} or GCR algebras, and those with \(\pi(A)=K(H_\pi)\) for all irreducible \(\pi\) are the \emph{liminal} or CCR algebras; Kaplansky \cite{OA.2.07:Kap51b} introduced both and proved the existence of composition series. The proof of \unitnumber{oa:algebras-without-abelian-elements-have-the-car-algebra-as-a-corner-quotient}{Proposition} given here uses the excision of pure states; for the original argument see \cite[{Section~6.7}]{OA.2.07:Ped79}. Sakai \cite{OA.2.07:Sak66b}, \cite{OA.2.07:Sak67} extended the equivalence of (a), (b) and (d) to algebras that are not separable. \unitnumber{oa:permanence-of-type-one-and-algebras-with-one-irreducible-representation}{Corollary}~(b) is the positive answer to a question of Naimark for separable algebras \cite{OA.2.07:Ros53}. In general the answer is negative: Akemann and Weaver \cite{OA.2.07:AW04} constructed a counterexample with the help of the diamond principle, and a recent preprint of Tanaka \cite{OA.2.07:Tan26b} contains one that needs no additional axioms.
+
 \section{Traced matrix inclusions and projection orbits}\label{oa:OA.2.07:g9}
 
 \subsection{Weighted matrix inclusions and marked projection orbits}\label{oa:OA.2.07:s11}
@@ -3169,10 +3452,12 @@ For either inherited trace, source weight restriction is
 =\sum_\beta b_{\beta\alpha}\tau'_\beta\), and likewise for \(\rho\). These are precisely the trace restriction equations for the constructed grouped embedding. Thus both traces are preserved.
 \end{proof}
 
+
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Tak03b}
+\begin{thebibliography}{Tan26b}
+\bibitem[AW04]{OA.2.07:AW04} C. Akemann and N. Weaver, \emph{Consistency of a counterexample to Naimark's problem}, Proc. Natl. Acad. Sci. USA \textbf{101} (2004), 7522--7525.
 \bibitem[Bla06a]{OA.2.07:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla17b]{OA.2.07:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla25]{OA.2.07:Bla25} Bruce Blackadar, \emph{Classification of C*-Algebras}, Incomplete Preliminary Edition, 2025.
@@ -3180,19 +3465,31 @@ For either inherited trace, source weight restriction is
 \bibitem[Boy19]{OA.2.07:Boy19} Mike Boyle, \emph{Notes on the Perron–Frobenius theory of nonnegative matrices}, Author expository notes, seven pages, augmented 2019, 2019.
 \bibitem[BR97]{OA.2.07:BR97} Ola Bratteli and Derek W. Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 2, second edition}, Springer, 1997.
 \bibitem[Bra72]{OA.2.07:Bra72} Ola Bratteli, \emph{Inductive limits of finite dimensional C*-algebras}, Transactions of the American Mathematical Society 171, 1972.
-\bibitem[Ell76]{OA.2.07:Ell76} George A. Elliott, \emph{On the classification of inductive limits of sequences of semisimple finite-dimensional algebras}, Journal of Algebra 38, 1976.
 \bibitem[ER06]{OA.2.07:ER06} George A. Elliott and Mikael Rørdam, \emph{Perturbation of Hausdorff moment sequences, and an application to the theory of C*-algebras of real rank zero}, Operator Algebras: The Abel Symposium 2004, pp.97–115, 2006.
+\bibitem[Ell76]{OA.2.07:Ell76} George A. Elliott, \emph{On the classification of inductive limits of sequences of semisimple finite-dimensional algebras}, Journal of Algebra 38, 1976.
+\bibitem[FK10]{OA.2.07:FK10} I. Farah and T. Katsura, \emph{Nonseparable UHF algebras.~I. Dixmier's problem}, Adv. Math. \textbf{225} (2010), 1399--1430.
 \bibitem[FHS17]{OA.2.07:FHS17} Vyacheslav Futorny, Roger A. Horn and Vladimir V. Sergeichuk, \emph{Specht’s criterion for systems of linear mappings}, Linear Algebra and its Applications 519, 278–295, arXiv:1701.08826, 2017.
 \bibitem[Gli60]{OA.2.07:Gli60} James G. Glimm, \emph{On a certain class of operator algebras}, Transactions of the American Mathematical Society 95, 1960.
+\bibitem[Gli61]{OA.2.07:Gli61} J. Glimm, \emph{Type I \(C^*\)-algebras}, Ann. of Math. (2) \textbf{73} (1961), 572--612.
+\bibitem[Had87]{OA.2.07:Had87} D. Hadwin, \emph{Strongly quasidiagonal \(C^*\)-algebras}, with an appendix by J. Rosenberg, J. Operator Theory \textbf{18} (1987), 3--18.
 \bibitem[Jon05]{OA.2.07:Jon05} Vaughan F. R. Jones, \emph{The Jones Polynomial}, Author lecture manuscript, 18 August 2005, 2005.
 \bibitem[Kal02]{OA.2.07:Kal02} Olav Kallenberg, \emph{Foundations of Modern Probability}, second edition, 2002.
-\bibitem[MV21]{OA.2.07:MV21} Moritz Weber, Xin Li and Christian Voigt, \emph{C*-Algebras and Dynamics}, ISem24, 2021.
+\bibitem[Kap51b]{OA.2.07:Kap51b} I. Kaplansky, \emph{The structure of certain operator algebras}, Trans. Amer. Math. Soc. \textbf{70} (1951), 219--255.
+\bibitem[Ped79]{OA.2.07:Ped79} G. K. Pedersen, \emph{\(C^*\)-Algebras and Their Automorphism Groups}, London Math. Soc. Monogr. \textbf{14}, Academic Press, London, 1979.
 \bibitem[Ren09]{OA.2.07:Ren09} Jean Renault, \emph{C*-algebras and dynamical systems}, IMPA course manuscript, 2009.
+\bibitem[Ros53]{OA.2.07:Ros53} A. Rosenberg, \emph{The number of irreducible representations of simple rings with no minimal ideals}, Amer. J. Math. \textbf{75} (1953), 523--530.
+\bibitem[Sak66b]{OA.2.07:Sak66b} S. Sakai, \emph{On a characterization of type I \(C^*\)-algebras}, Bull. Amer. Math. Soc. \textbf{72} (1966), 508--512.
+\bibitem[Sak67]{OA.2.07:Sak67} S. Sakai, \emph{On type I \(C^*\)-algebras}, Proc. Amer. Math. Soc. \textbf{18} (1967), 861--863.
 \bibitem[Ser77]{OA.2.07:Ser77} Jean-Pierre Serre, \emph{Linear Representations of Finite Groups}, Springer, Graduate Texts in Mathematics 42, 1977.
 \bibitem[Tak03a]{OA.2.07:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.2.07:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak79]{OA.2.07:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
+\bibitem[Tan26b]{OA.2.07:Tan26b} R. Tanaka, \emph{A separably representable counterexample to Naimark's problem in ZFC}, preprint, 2026, arXiv:2609.26930.
 \bibitem[Tho22]{OA.2.07:Tho22} Klaus Thomsen, \emph{An introduction to C*-algebras. From the definition to the classification of simple AI-algebras}, Aarhus University, author monograph, December 2022, 2022.
+\bibitem[TWW17]{OA.2.07:TWW17} A. Tikuisis, S. White and W. Winter, \emph{Quasidiagonality of nuclear \(C^*\)-algebras}, Ann. of Math. (2) \textbf{185} (2017), 229--284.
 \bibitem[VO05]{OA.2.07:VO05} Anatoly M. Vershik and Andrei Yu. Okounkov, \emph{A new approach to the representation theory of the symmetric groups. II}, Journal of Mathematical Sciences 131, 5471–5494, arXiv:math/0503040, 2005.
+\bibitem[Voi76]{OA.2.07:Voi76} D. Voiculescu, \emph{A non-commutative Weyl--von Neumann theorem}, Rev. Roumaine Math. Pures Appl. \textbf{21} (1976), 97--113.
+\bibitem[Voi91]{OA.2.07:Voi91} D. Voiculescu, \emph{A note on quasi-diagonal \(C^*\)-algebras and homotopy}, Duke Math. J. \textbf{62} (1991), 267--271.
+\bibitem[MV21]{OA.2.07:MV21} Moritz Weber, Xin Li and Christian Voigt, \emph{C*-Algebras and Dynamics}, ISem24, 2021.
 \end{thebibliography}
 \endgroup

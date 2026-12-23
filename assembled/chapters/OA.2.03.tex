@@ -4,6 +4,7 @@
 \begin{chapterintro}
 Positive functionals and states are related to representations by the Gelfand–Naimark–Segal construction, for algebras with and without a unit. The chapter treats pure states, irreducible representations and the question when a pure state extends uniquely. The examples include Fock representations and gauge-invariant quasi-free states.
 \end{chapterintro}
+\begin{finished}Sections~\ref{oa:OA.2.03:n-excision}--\ref{oa:OA.2.03:n-paving} of this chapter are finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:states-realize-spectral-values-and-detect-the-positive-cone}{States detect the spectrum and the positive cone} \mainref{oa:states-realize-spectral-values-and-detect-the-positive-cone}
@@ -33,6 +34,13 @@ Positive functionals and states are related to representations by the Gelfand–
 \item \unitlink{oa:car-fock-and-quasifree-states-bogoliubov-unitary-action}{Bogoliubov automorphisms of the CAR algebra} \mainref{oa:car-fock-and-quasifree-states-bogoliubov-unitary-action}
 \item \unitlink{oa:car-fock-and-quasifree-states-arbitrary-covariance-determinant-state}{Gauge-invariant quasi-free states} \mainref{oa:car-fock-and-quasifree-states-arbitrary-covariance-determinant-state}
 \item \unitlink{oa:car-fock-and-quasifree-states-all-quasifree-factor-representations}{Factoriality of gauge-invariant quasi-free states} \mainref{oa:car-fock-and-quasifree-states-all-quasifree-factor-representations}
+\item \unitlink{oa:glimm-vector-states-are-dense-if-there-are-no-compact-operators}{Glimm's theorem on limits of vector states} \mainref{oa:glimm-vector-states-are-dense-if-there-are-no-compact-operators}
+\item \unitlink{oa:excision-of-pure-states}{Excision of pure states (Akemann, Anderson, Pedersen)} \mainref{oa:excision-of-pure-states}
+\item \unitlink{oa:pure-states-at-distance-less-than-two-are-equivalent}{Glimm–Kadison theorem on the distance of pure states} \mainref{oa:pure-states-at-distance-less-than-two-are-equivalent}
+\item \unitlink{oa:kadison-singer-unique-extension-of-pure-states-of-the-diagonal}{The solution of the Kadison–Singer problem} \mainref{oa:kadison-singer-unique-extension-of-pure-states-of-the-diagonal}
+\item \unitlink{oa:paving-theorem-for-operators-with-zero-diagonal}{Anderson's paving conjecture (theorem of Marcus, Spielman and Srivastava)} \mainref{oa:paving-theorem-for-operators-with-zero-diagonal}
+\item \unitlink{oa:marcus-spielman-srivastava-random-sums-of-rank-one-operators}{The theorem of Marcus, Spielman and Srivastava} \mainref{oa:marcus-spielman-srivastava-random-sums-of-rank-one-operators}
+\item \unitlink{oa:partition-of-a-parseval-frame-into-almost-equal-parts}{Weaver's conjecture on partitions (theorem of Marcus, Spielman and Srivastava)} \mainref{oa:partition-of-a-parseval-frame-into-almost-equal-parts}
 \end{mainresults}
 
 \section{Positive functionals and states}\label{oa:OA.2.03:g1}
@@ -3759,7 +3767,7 @@ This algebra contains the projection onto each \(H_r\). Commuting with those pro
 \[
 \pi(A)''=\bigoplus_{r=1}^s B(H_r).
 \]
-Since \(H\) is finite-dimensional, strong operator convergence is entrywise matrix convergence. The finite-dimensional subspace \(\pi(A)\) is therefore strongly closed. It is unital, so the double commutant theorem, \unitnumber{oa:the-double-commutant-theorem-with-its-support-projection}{Theorem} yields
+Since \(H\) is finite-dimensional, strong operator convergence is entrywise matrix convergence. The finite-dimensional subspace \(\pi(A)\) is therefore strongly closed. It is unital, so the double commutant theorem, \unitnumber{oa:the-double-commutant-theorem-with-its-support-projection}{Corollary} yields
 \[
 A\cong\pi(A)=\pi(A)''
  \cong\bigoplus_{r=1}^sM_{\dim H_r}(\mathbb C).
@@ -4204,7 +4212,7 @@ Such \(\zeta\) are dense in \(H^n\). Positivity in \(M_n(B(H))\) is tested by th
 \item
   \(|\theta_\omega(x)(a)|\le\|a\|\,\|x\|\,\|\xi\|^2\), and \(\|\xi\|^2=\lim_i\langle\pi(u_i)\xi,\xi\rangle=\lim_i\omega(u_i)\le\|\omega\|\).
 \item
-  (a)\(\Leftrightarrow\)(b): \(\theta_\omega\) is a bounded bijection of the Banach space \(\pi(A)'\) onto \(C_\omega\). If \(C_\omega\) is closed, the open mapping theorem makes \(\theta_\omega^{-1}\) bounded. If \(\theta_\omega^{-1}\) is bounded, \(C_\omega\) is isomorphic to a Banach space, hence complete, hence closed. (c)\(\Rightarrow\)(a): \(C_\omega\) is then finite-dimensional, so \unitnumber{oa:finite-dimensional-hausdorff-vector-topology}{Theorem}(3) of \chapternumber{oa:OA.1.01} makes its linear map \(\theta_\omega^{-1}\) bounded. (a)\(\Rightarrow\)(c): let \(\|\theta_\omega^{-1}(f)\|\le c\|f\|\) on \(C_\omega\). For a projection \(p\in\pi(A)'\), \(\theta_\omega(p)(a)=\langle\pi(a)p\xi,p\xi\rangle\), so \(\|\theta_\omega(p)\|\le\|p\xi\|^2\). If \(p\ne0\), then \(1=\|p\|\le c\|p\xi\|^2\). For pairwise orthogonal nonzero projections \(p_1,\dots,p_m\) in \(\pi(A)'\) this gives \(m\le c\sum_l\|p_l\xi\|^2\le c\|\xi\|^2\). By \unitnumber{oa:cp-a-finite-bound-on-mutually-orthogonal-nonzero-projections-bounds-the-dimension-by-its-s}{Lemma}, \(\pi(A)'\) is finite-dimensional.
+  (a)\(\Leftrightarrow\)(b): \(\theta_\omega\) is a bounded bijection of the Banach space \(\pi(A)'\) onto \(C_\omega\). If \(C_\omega\) is closed, the open mapping theorem makes \(\theta_\omega^{-1}\) bounded. If \(\theta_\omega^{-1}\) is bounded, \(C_\omega\) is isomorphic to a Banach space, hence complete, hence closed. (c)\(\Rightarrow\)(a): \(C_\omega\) is then finite-dimensional, so \unitnumber{oa:finite-dimensional-hausdorff-vector-topology}{Theorem}(3) of \chapternumber{oa:OA.1.01} makes its linear map \(\theta_\omega^{-1}\) bounded. (a)\(\Rightarrow\)(c): let \(\|\theta_\omega^{-1}(f)\|\le c\|f\|\) on \(C_\omega\). For a projection \(p\in\pi(A)'\), \(\theta_\omega(p)(a)=\langle\pi(a)p\xi,p\xi\rangle\), so \(\|\theta_\omega(p)\|\le\|p\xi\|^2\). If \(p\ne0\), then \(1=\|p\|\le c\|p\xi\|^2\). For pairwise orthogonal nonzero projections \(p_1,\dots,p_m\) in \(\pi(A)'\) this gives \(m\le c\sum_l\|p_l\xi\|^2\le c\|\xi\|^2\). By \unitnumber{oa:finite-dimensional-von-neumann-algebras-decompose-into-concrete-full-matrix-blocks}{Proposition}, \(\pi(A)'\) is finite-dimensional.
 \item
   For \(b\in B_+\), \(0\le b\le\|b\|1\), so \(0\le\varphi(b)\le\|b\|\alpha\omega\), and \(\varphi(b)\in C_\omega^+\). \(B\) is spanned by \(B_+\), so \(\varphi(B)\subseteq C_\omega\). By (1), \(\theta_\omega^{-1}\) maps \(C_\omega^+\) into \(\pi(A)'_+\), so \(\psi\) is positive, and bounded by \unitnumber{oa:cp-the-gram-criterion-for-positive-amplifications-and-closure-under-composition}{Proposition}(4). If \(\varphi\) is \(n\)-positive, then \(\psi\) is \(n\)-positive by (1) and \unitnumber{oa:cp-the-entrywise-matrix-dual-order-and-positive-transposes-at-all-matrix-sizes}{Proposition}(4). If \(\varphi\) is 2-positive, Theorem 4.1(2) gives \(\|\psi\|=\|\psi(1)\|\). Now \(\alpha\omega-\varphi(1)\) lies in \(C_\omega\cap A^*_+=C_\omega^+\), so \(\alpha1-\psi(1)=\theta_\omega^{-1}(\alpha\omega-\varphi(1))\ge0\), and \(\|\psi(1)\|\le\alpha\) by (P2). If \(\varphi(1)=\omega\), then \(\psi(1)=\theta_\omega^{-1}(\omega)=1\). \(\square\)
 \end{enumerate}
@@ -4241,7 +4249,7 @@ Let \(A=C[0,1]\) and \(\omega(a)=\int_0^1a(t)\,dt\). The GNS space is \(L^2[0,1]
 \item
   \(|\theta_\omega(x)(a)|\le\|a\|\,\|x\|\,\|\xi\|^2\), and \(\|\xi\|^2=\lim_i\langle\pi(u_i)\xi,\xi\rangle=\lim_i\omega(u_i)\le\|\omega\|\).
 \item
-  (a)\(\Leftrightarrow\)(b): \(\theta_\omega\) is a bounded bijection of the Banach space \(\pi(A)'\) onto \(C_\omega\). If \(C_\omega\) is closed, the open mapping theorem makes \(\theta_\omega^{-1}\) bounded. If \(\theta_\omega^{-1}\) is bounded, \(C_\omega\) is isomorphic to a Banach space, hence complete, hence closed. (c)\(\Rightarrow\)(a): \(C_\omega\) is then finite-dimensional, so \unitnumber{oa:finite-dimensional-hausdorff-vector-topology}{Theorem}(3) of \chapternumber{oa:OA.1.01} makes its linear map \(\theta_\omega^{-1}\) bounded. (a)\(\Rightarrow\)(c): let \(\|\theta_\omega^{-1}(f)\|\le c\|f\|\) on \(C_\omega\). For a projection \(p\in\pi(A)'\), \(\theta_\omega(p)(a)=\langle\pi(a)p\xi,p\xi\rangle\), so \(\|\theta_\omega(p)\|\le\|p\xi\|^2\). If \(p\ne0\), then \(1=\|p\|\le c\|p\xi\|^2\). For pairwise orthogonal nonzero projections \(p_1,\dots,p_m\) in \(\pi(A)'\) this gives \(m\le c\sum_l\|p_l\xi\|^2\le c\|\xi\|^2\). By \unitnumber{oa:cp-a-finite-bound-on-mutually-orthogonal-nonzero-projections-bounds-the-dimension-by-its-s}{Lemma}, \(\pi(A)'\) is finite-dimensional.
+  (a)\(\Leftrightarrow\)(b): \(\theta_\omega\) is a bounded bijection of the Banach space \(\pi(A)'\) onto \(C_\omega\). If \(C_\omega\) is closed, the open mapping theorem makes \(\theta_\omega^{-1}\) bounded. If \(\theta_\omega^{-1}\) is bounded, \(C_\omega\) is isomorphic to a Banach space, hence complete, hence closed. (c)\(\Rightarrow\)(a): \(C_\omega\) is then finite-dimensional, so \unitnumber{oa:finite-dimensional-hausdorff-vector-topology}{Theorem}(3) of \chapternumber{oa:OA.1.01} makes its linear map \(\theta_\omega^{-1}\) bounded. (a)\(\Rightarrow\)(c): let \(\|\theta_\omega^{-1}(f)\|\le c\|f\|\) on \(C_\omega\). For a projection \(p\in\pi(A)'\), \(\theta_\omega(p)(a)=\langle\pi(a)p\xi,p\xi\rangle\), so \(\|\theta_\omega(p)\|\le\|p\xi\|^2\). If \(p\ne0\), then \(1=\|p\|\le c\|p\xi\|^2\). For pairwise orthogonal nonzero projections \(p_1,\dots,p_m\) in \(\pi(A)'\) this gives \(m\le c\sum_l\|p_l\xi\|^2\le c\|\xi\|^2\). By \unitnumber{oa:finite-dimensional-von-neumann-algebras-decompose-into-concrete-full-matrix-blocks}{Proposition}, \(\pi(A)'\) is finite-dimensional.
 \end{enumerate}
 \end{proof}
 
@@ -4345,7 +4353,7 @@ Since \(\pi\) is nondegenerate, \(\pi(A)\) is strongly dense in \(N\) by the dou
 
 (\(2)\Leftrightarrow (3\)) is \unitnumber{oa:projection-transfer-of-cyclic-projection-subequivalence-to-the-commutant}{Theorem} in \(N\), whose commutant is \(\pi(A)'\).
 
-In the state-indexed universal representation, normalize each nonzero functional and rescale its cyclic vector as in Fact 2.7; use the zero vector for a zero functional. This gives \(\xi,\eta\in H_u\) with \(\varphi=\omega_\xi\circ\pi_u\) and \(\psi=\omega_\eta\circ\pi_u\). The restriction of \(\omega_\xi\) to \(\tilde A\) is \(\sigma\)-weakly continuous and extends \(\varphi\), so it is \(\tilde\varphi\), and its support is \(p_\xi\) (\unitnumber{oa:projection-vector-support-is-the-least-projection-fixing-the-vector}{Lemma}). The same holds for \(\psi\).
+In the state-indexed universal representation, normalize each nonzero functional and rescale its cyclic vector as in Fact 2.7; use the zero vector for a zero functional. This gives \(\xi,\eta\in H_u\) with \(\varphi=\omega_\xi\circ\pi_u\) and \(\psi=\omega_\eta\circ\pi_u\). The restriction of \(\omega_\xi\) to \(\tilde A\) is \(\sigma\)-weakly continuous and extends \(\varphi\), so it is \(\tilde\varphi\), and its support is \(p_\xi\) (\unitnumber{oa:cyclic-and-separating-vector-definitions-tc}{Proposition}). The same holds for \(\psi\).
 \end{proof}
 
 \subsection{Representation equivalence from a full orbit}\label{oa:OA.2.03:s23}
@@ -4443,7 +4451,7 @@ w_j^*w_k=\delta_{jk}1.
 
 For \(j<k\), the cross term contains \(v_1^*v_2^{k-j}=0\); diagonal terms are \(1\). Their final projections need not sum to \(1\).
 
-Apply \unitlink{oa:a-nonzero-sigma-finite-von-neumann-algebra-has-a-faithful-normal-state-from-countably-many-orthogonal-supports}{(VT.20)} to \(M'\), obtaining a faithful normal state \(\rho\). CP08 supplies a positive normal functional
+Apply \unitlink{oa:bi-sigma-finite-equivalent-vector-and-functional-criteria}{(VT.20)} to \(M'\), obtaining a faithful normal state \(\rho\). CP08 supplies a positive normal functional
 \(\theta(y)=\sum_j\langle y\eta_j,\eta_j\rangle\ge\rho(y)\) on \(M'_+\), with \(\sum_j\|\eta_j\|^2<\infty\). Thus \(\theta\) is faithful. The norm-convergent vector
 \(\zeta=\sum_jw_j\eta_j\) satisfies
 
@@ -5160,7 +5168,7 @@ Let \(\varphi\in\mathfrak S\) with GNS triple \(\pi,H,\xi\), and let \(F_\varphi
 \item
   Call the first set \(F\). It is convex and contains \(\varphi\). It is a face: if \(\psi=s\psi_1+(1-s)\psi_2\in F\) with \(t\psi\leq\varphi\), then \(ts\psi_1\leq\varphi\). It lies in every face \(F'\ni\varphi\): if \(t\psi\leq\varphi\) with \(0<t<1\), then \(\varphi=t\psi+(1-t)\psi'\) with the state \(\psi'=(\varphi-t\psi)/(1-t)\), so \(\psi\in F'\); and \(t=1\) forces \(\psi=\varphi\). The second description follows from \unitnumber{oa:compact-convex-state-space-and-evaluation-functions}{Proposition}(3): \(t\psi\leq\varphi\) means \(t\psi=\Theta_\varphi(y)\) with \(0\leq y\leq1\). If \(\Theta_\varphi(x)=\psi\) is a state, then \(\Theta_\varphi(x^*)=\psi^*=\psi\), so \(x=x^*\), and \(x\geq0\) because \(\Theta_\varphi\) reflects order.
 \item
-  The linear span of \(F_\varphi\) is \(\Theta_\varphi(\pi(A)')\): every \(x\) is a combination of positive elements, and a positive \(x\neq0\) has \(\langle x\xi,\xi\rangle>0\) (separating vector). As \(\Theta_\varphi\) is one-to-one, \(\dim F_\varphi<\infty\) exactly when \(\dim\pi(A)'<\infty\). If \(\dim\pi(A)'<\infty\), the set \(\{x\geq0:\ \langle x\xi,\xi\rangle=1\}\) is compact: \(x\mapsto\langle x\xi,\xi\rangle\) is positive on the compact set \(\{x\geq0,\ \|x\|=1\}\), hence at least some \(c>0\) there, so the set is bounded. Its continuous image \(F_\varphi\) is compact, hence closed. If \(\pi(A)'\) is infinite-dimensional, it has an infinite sequence of nonzero orthogonal projections \(p_n\) (\unitnumber{oa:infinite-dimensional-von-neumann-algebra-has-orthogonal-projections}{Lemma} below). Put \(c_n=\langle p_n\xi,\xi\rangle>0\); \(c_n\to0\) because \(\sum c_n\leq1\). Pass to a subsequence with \(c_{n_k}\leq4^{-k}\), and put \(\psi=\sum_k2^{-k}\Theta_\varphi(p_{n_k})/c_{n_k}\), a norm-convergent series of states. \(\psi\) is a norm limit of normalized partial sums, which lie in \(F_\varphi\); so \(\psi\in\overline{F_\varphi}\). If \(\psi\) were in \(F_\varphi\), then \(\psi=\Theta_\varphi(x)\) with \(x\) bounded, and \(\psi\geq2^{-k}c_{n_k}^{-1}\Theta_\varphi(p_{n_k})\) would give \(x\geq2^kp_{n_k}\), so \(\|x\|\geq2^k\) for all \(k\). So \(F_\varphi\) is not closed.
+  The linear span of \(F_\varphi\) is \(\Theta_\varphi(\pi(A)')\): every \(x\) is a combination of positive elements, and a positive \(x\neq0\) has \(\langle x\xi,\xi\rangle>0\) (separating vector). As \(\Theta_\varphi\) is one-to-one, \(\dim F_\varphi<\infty\) exactly when \(\dim\pi(A)'<\infty\). If \(\dim\pi(A)'<\infty\), the set \(\{x\geq0:\ \langle x\xi,\xi\rangle=1\}\) is compact: \(x\mapsto\langle x\xi,\xi\rangle\) is positive on the compact set \(\{x\geq0,\ \|x\|=1\}\), hence at least some \(c>0\) there, so the set is bounded. Its continuous image \(F_\varphi\) is compact, hence closed. If \(\pi(A)'\) is infinite-dimensional, it has an infinite sequence of nonzero orthogonal projections \(p_n\) (\unitnumber{oa:finite-dimensional-von-neumann-algebras-decompose-into-concrete-full-matrix-blocks}{Proposition} below). Put \(c_n=\langle p_n\xi,\xi\rangle>0\); \(c_n\to0\) because \(\sum c_n\leq1\). Pass to a subsequence with \(c_{n_k}\leq4^{-k}\), and put \(\psi=\sum_k2^{-k}\Theta_\varphi(p_{n_k})/c_{n_k}\), a norm-convergent series of states. \(\psi\) is a norm limit of normalized partial sums, which lie in \(F_\varphi\); so \(\psi\in\overline{F_\varphi}\). If \(\psi\) were in \(F_\varphi\), then \(\psi=\Theta_\varphi(x)\) with \(x\) bounded, and \(\psi\geq2^{-k}c_{n_k}^{-1}\Theta_\varphi(p_{n_k})\) would give \(x\geq2^kp_{n_k}\), so \(\|x\|\geq2^k\) for all \(k\). So \(F_\varphi\) is not closed.
 \item
   The real span of \(F_\varphi\) is \(\Theta_\varphi(\pi(A)'_h)\), and \(\Theta_\varphi\) maps \(\pi(A)'_+\) onto \(\mathbb R_+F_\varphi\); so it is an order isomorphism. If \(\pi(A)'\) is abelian, \(\pi(A)'_h\cong C_{\mathbb R}(\Omega)\) is a lattice. Conversely, suppose \(\mathcal N=\pi(A)'\) is not abelian. A von Neumann algebra is generated by its projections (spectral theorem), so some projection \(p\in\mathcal N\) is not central, and then \(p\mathcal N(1-p)\neq0\). Take \(x\in p\mathcal N(1-p)\) with \(0<\|x\|\leq1\). Then \(x^2=0\), \((x+x^*)^2=xx^*+x^*x\), so \(\|x+x^*\|=\|x\|\leq1\), and \(u=\frac12(1+x+x^*)\) satisfies \(0\leq u\leq1=p+(1-p)\). If \(\mathcal N_h\) were a lattice, the Riesz decomposition (\unitnumber{oa:riesz-finite-decomposition-in-a-vector-lattice}{Lemma}) would give \(u=u_1+u_2\) with \(0\leq u_1\leq p\) and \(0\leq u_2\leq1-p\). Then \(u_1=pu_1p\) and \(u_2=(1-p)u_2(1-p)\) (as in the proof of \unitnumber{oa:positive-operators-below-complementary-projections}{Lemma}(1)), so \(pu(1-p)=0\). But \(pu(1-p)=\frac12x\neq0\).
 \item
@@ -5666,6 +5674,238 @@ For \(a\in H\), norm-controlled Kadison transitivity gives \(t\in H\) with \(t\x
 
 Letting \(\varepsilon\downarrow0\) proves \(\psi\leq\varphi\). Both states have norm one, so the positive functional \(\varphi-\psi\) has norm zero, and \(\psi=\varphi\). If \(r=\bigwedge_b p_b\) exceeded \(p\), a normal state supported on \(r-p\), restricted to \(H\), would be a state taking value one on all pins. Its normal extension would then equal \(\varphi\), contradicting its support. This proves \(p_b\downarrow p\).
 \end{proof}
+
+\section[{Vector states, pure states and excision\finmark}]{Vector states, pure states and excision}\label{oa:OA.2.03:n-excision}
+
+A \emph{vector state} of a \(C^*\)-algebra \(A\subseteq B(H)\) is a state of the form \(a\mapsto\langle a\xi,\xi\rangle\) with a unit vector \(\xi\in H\). Convex combinations of vector states are weak\(^*\) dense in the state space. If \(A\) contains no compact operator except \(0\), then the vector states alone are dense.
+
+\begin{theorem}[{Vector states are dense if the algebra contains no compact operators (Glimm)}\unittag{0JUE}]\label{oa:glimm-vector-states-are-dense-if-there-are-no-compact-operators}
+\leavevmode
+\begin{enumerate}
+\item[(a)] Let \(A\subseteq B(H)\) be a \(C^*\)-algebra that acts nondegenerately and contains no compact operator except \(0\). Then every state of \(A\) is a weak\(^*\) limit of vector states.
+\item[(b)] If \(A\) is a simple unital \(C^*\)-algebra of infinite dimension, then the pure states of \(A\) are weak\(^*\) dense in the state space.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.2.03:Gli60b}}
+\begin{proof}
+(a) The quotient map \(B(H)\to B(H)/K(H)\) is isometric on \(A\). So a state of \(A\) defines a state on the image of \(A\), and this has an extension to a state of \(B(H)/K(H)\). We get a state of \(B(H)\) that vanishes on the compact operators and extends the given one. Such a state can be approximated on finite subsets of \(B(H)\) by vector states (\unitnumber{oa:extension-absorption-singular-states}{Lemma}).
+
+(b) Let \(A\) act irreducibly on \(H\). The action is faithful, because \(A\) is simple. If \(A\) contained a nonzero compact operator, then it would contain \(K(H)\), and \(A=K(H)\), since \(A\) is simple. But \(1\in A\), and \(H\) would have finite dimension. So (a) applies, and the vector states are pure because \(A\) acts irreducibly.
+\end{proof}
+
+\subsection*{Excision}
+
+\begin{theorem}[{Excision of pure states (Akemann, Anderson and Pedersen)}\unittag{0JUF}]\label{oa:excision-of-pure-states}
+Let \(\varphi\) be a pure state of a \(C^*\)-algebra \(A\). There is a decreasing net \((e_\lambda)\) of positive elements of \(A\) with \(\|e_\lambda\|=\varphi(e_\lambda)=1\) and
+\[
+\lim_\lambda\|e_\lambda ae_\lambda-\varphi(a)e_\lambda^2\|=0\qquad(a\in A).
+\]
+If \(A\) is separable, then there is a sequence with these properties.
+\end{theorem}
+\unitrefs{\cite{OA.2.03:AAP86}}
+
+\begin{lemma}[{The kernel of a pure state is \(L+L^*\)}\unittag{0JUG}]\label{oa:kernel-of-a-pure-state-as-a-sum-of-one-sided-ideals}
+Let \(\varphi\) be a pure state of \(A\) and \(L=\{a\in A:\varphi(a^*a)=0\}\). Then the kernel of \(\varphi\) is \(L+L^*\).
+\end{lemma}
+\unitrefs{\cite{OA.2.03:AAP86}}
+\begin{proof}
+Let \((\pi,H,\xi)\) be the GNS representation of \(\varphi\). It is irreducible, and \(a\in L\) if and only if \(\pi(a)\xi=0\). So \(L+L^*\) is contained in the kernel. Let \(\varphi(a)=0\). Then \(\eta=\pi(a)\xi\) is orthogonal to \(\xi\). By Kadison's transitivity theorem (\unitnumber{oa:kd-finite-vector-and-orbit-transitivity}{Corollary}) there is a self-adjoint \(h\in A\) with \(\pi(h)\xi=0\) and \(\pi(h)\eta=\eta\). Then \(\pi(a-ha)\xi=0\) and \(\pi((ha)^*)\xi=\pi(a^*)\pi(h)\xi=0\). So \(a=(a-ha)+ha\in L+L^*\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:excision-of-pure-states}{Theorem}]
+Let \(L\) and \((\pi,H,\xi)\) be as in \unitnumber{oa:kernel-of-a-pure-state-as-a-sum-of-one-sided-ideals}{Lemma} and its proof, and let \((u_\lambda)\) be an increasing approximate unit of the \(C^*\)-algebra \(L\cap L^*\) with \(0\le u_\lambda\le1\). For \(x\in L\) we have \(x^*x\in L\cap L^*\) and
+\[
+\|x(1-u_\lambda)\|^2=\|(1-u_\lambda)x^*x(1-u_\lambda)\|\to0 .
+\]
+By the transitivity theorem and functional calculus there is an \(h\in A\) with \(0\le h\le1\) and \(\pi(h)\xi=\xi\). Let \(e_\lambda=h(1-u_\lambda)h\). This is a decreasing net, \(0\le e_\lambda\le1\), and \(\varphi(e_\lambda)=\langle(1-\pi(u_\lambda))\xi,\xi\rangle=1\). For \(a\in A\) the element \(c=hah-\varphi(a)h^2\) satisfies \(\varphi(c)=0\). So \(c=x+y^*\) with \(x,y\in L\), and
+\[
+\|e_\lambda ae_\lambda-\varphi(a)e_\lambda^2\|=\|h(1-u_\lambda)c(1-u_\lambda)h\|\le\|x(1-u_\lambda)\|+\|y(1-u_\lambda)\|\to0 .
+\]
+If \(A\) is separable, we can take a sequence \((u_\lambda)\).
+\end{proof}
+
+We say that a state \(\varphi\) of \(A\) \emph{can be excised} if there is a net \((e_\lambda)\) of positive elements of norm \(1\) with \(\|e_\lambda ae_\lambda-\varphi(a)e_\lambda^2\|\to0\) for all \(a\in A\).
+
+\begin{corollary}[{A state can be excised if and only if it is a limit of pure states}\unittag{0JUH}]\label{oa:states-that-can-be-excised-are-the-limits-of-pure-states}
+A state can be excised if and only if it is a weak\(^*\) limit of pure states. In a simple unital \(C^*\)-algebra of infinite dimension every state can be excised.
+\end{corollary}
+\unitrefs{\cite{OA.2.03:AAP86}}
+\begin{proof}
+Let \(\varphi\) be a weak\(^*\) limit of pure states, \(a_1,\dots,a_n\in A\) and \(\varepsilon>0\). There is a pure state \(\psi\) with \(|\psi(a_i)-\varphi(a_i)|<\varepsilon\), and by \unitnumber{oa:excision-of-pure-states}{Theorem} there is a positive \(e\) with \(\|e\|=1\) and \(\|ea_ie-\psi(a_i)e^2\|<\varepsilon\). So \(\|ea_ie-\varphi(a_i)e^2\|<2\varepsilon\). Conversely let \((e_\lambda)\) be a net that excises \(\varphi\). For every \(\lambda\) there is a pure state \(\psi_\lambda\) with \(\psi_\lambda(e_\lambda)=1\). By the Cauchy--Schwarz inequality \(\psi_\lambda(e_\lambda ae_\lambda)=\psi_\lambda(a)\) and \(\psi_\lambda(e_\lambda^2)=1\). So \(|\psi_\lambda(a)-\varphi(a)|\le\|e_\lambda ae_\lambda-\varphi(a)e_\lambda^2\|\to0\). The second statement follows from \unitnumber{oa:glimm-vector-states-are-dense-if-there-are-no-compact-operators}{Theorem}.
+\end{proof}
+
+\subsection*{The distance of pure states}
+
+\begin{theorem}[{Pure states at distance less than two are unitarily equivalent (Glimm and Kadison)}\unittag{0JUI}]\label{oa:pure-states-at-distance-less-than-two-are-equivalent}
+Let \(\pi_1,\dots,\pi_n\) be irreducible representations of a \(C^*\)-algebra \(A\) on \(H_1,\dots,H_n\), no two of which are unitarily equivalent. Then \(\pi_1\oplus\dots\oplus\pi_n\) maps \(A\) onto a strongly dense subalgebra of \(B(H_1)\oplus\dots\oplus B(H_n)\). If \(\varphi\) and \(\psi\) are pure states of \(A\) with \(\|\varphi-\psi\|<2\), then their GNS representations are unitarily equivalent, and there is a unitary \(u\in A+\mathbb C1\) with \(\psi(a)=\varphi(u^*au)\) for all \(a\in A\).
+\end{theorem}
+\unitrefs{\cite{OA.2.03:GK60}}
+\begin{proof}
+Let \(T=(T_{ij})\) commute with \(\pi_1(a)\oplus\dots\oplus\pi_n(a)\) for all \(a\in A\). Then \(T_{ij}\pi_j(a)=\pi_i(a)T_{ij}\). So \(T_{ij}^*T_{ij}\) and \(T_{ij}T_{ij}^*\) are numbers, and if \(T_{ij}\ne0\), then a multiple of \(T_{ij}\) is a unitary equivalence of \(\pi_j\) and \(\pi_i\). Hence \(T_{ij}=0\) for \(i\ne j\), and \(T_{ii}\) is a number. The first statement follows from the bicommutant theorem.
+
+Let \(\varphi\) and \(\psi\) be pure states whose GNS representations \(\pi_1\) on \(H_1\) and \(\pi_2\) on \(H_2\) with the vectors \(\xi_1\) and \(\xi_2\) are not equivalent. By the first statement and Kaplansky's density theorem there are self-adjoint contractions \(a_k\in A\), \(k\in\mathbb N\), with \(\pi_1(a_k)\xi_1\to\xi_1\) and \(\pi_2(a_k)\xi_2\to-\xi_2\). So \(\varphi(a_k)-\psi(a_k)\to2\), and \(\|\varphi-\psi\|=2\).
+
+If the representations are equivalent, then \(\varphi(a)=\langle\pi(a)\xi,\xi\rangle\) and \(\psi(a)=\langle\pi(a)\eta,\eta\rangle\) with one irreducible representation \(\pi\). Let \(F\) be the linear span of \(\xi\) and \(\eta\). There is a unitary operator on \(F\) that maps \(\xi\) to \(\eta\), and it has the form \(e^{ib}\) with a self-adjoint operator \(b\) on \(F\). By \unitnumber{oa:kd-finite-vector-and-orbit-transitivity}{Corollary} there is a self-adjoint \(h\in A\) such that \(\pi(h)\) agrees with \(b\) on \(F\). So \(u=e^{ih}\) is a unitary in \(A+\mathbb C1\) with \(\pi(u)\xi=\eta\), and \(\psi(a)=\langle\pi(u^*au)\xi,\xi\rangle=\varphi(u^*au)\).
+\end{proof}
+
+\subsection*{Notes}
+
+\unitnumber{oa:glimm-vector-states-are-dense-if-there-are-no-compact-operators}{Theorem} is due to Glimm \cite{OA.2.03:Gli60b}. \unitnumber{oa:excision-of-pure-states}{Theorem} and \unitnumber{oa:states-that-can-be-excised-are-the-limits-of-pure-states}{Corollary} are from \cite{OA.2.03:AAP86}. \unitnumber{oa:pure-states-at-distance-less-than-two-are-equivalent}{Theorem} was proved by Glimm and Kadison \cite{OA.2.03:GK60}.
+
+\section[{Pavings and the problem of Kadison and Singer\finmark}]{Pavings and the problem of Kadison and Singer}\label{oa:OA.2.03:n-paving}
+
+Let \(D\subset B(\ell^2)\) be the algebra of all diagonal operators on \(\ell^2=\ell^2(\mathbb N)\), let \(E:B(\ell^2)\to D\) be the map that replaces all matrix elements outside of the diagonal by \(0\), and for \(A\subseteq\mathbb N\) let \(P_A\in D\) be the projection onto \(\ell^2(A)\). In 1959 Kadison and Singer asked whether every pure state of \(D\) has only one extension to a state of \(B(\ell^2)\). This was answered by Marcus, Spielman and Srivastava in 2013.
+
+\begin{theorem}[{Pure states of the diagonal algebra have unique extensions}\unittag{0JUJ}]\label{oa:kadison-singer-unique-extension-of-pure-states-of-the-diagonal}
+Every pure state \(\varrho\) of \(D\) has exactly one extension to a state of \(B(\ell^2)\), namely \(\varrho\circ E\).
+\end{theorem}
+\unitrefs{\cite{OA.2.03:MSS15}; \cite{OA.2.03:KS59}; \cite{OA.2.03:And79}}
+
+\begin{theorem}[{The paving theorem}\unittag{0JUK}]\label{oa:paving-theorem-for-operators-with-zero-diagonal}
+For every \(\varepsilon>0\) there is an \(r\in\mathbb N\) such that for every \(T\in B(\ell^2)\) with \(E(T)=0\) there is a partition of \(\mathbb N\) into sets \(A_1,\dots,A_r\) with
+\[
+\|P_{A_j}TP_{A_j}\|\le\varepsilon\|T\|\qquad(j=1,\dots,r).
+\]
+\end{theorem}
+\unitrefs{\cite{OA.2.03:MSS15}; \cite{OA.2.03:And79}; \cite{OA.2.03:CEKP07}}
+
+Both theorems are consequences of a result about random vectors in finite-dimensional spaces.
+
+\begin{theorem}[{A bound for random sums of operators of rank one (Marcus, Spielman and Srivastava)}\unittag{0JUL}]\label{oa:marcus-spielman-srivastava-random-sums-of-rank-one-operators}
+Let \(\varepsilon>0\), and let \(v_1,\dots,v_m\) be independent random vectors in \(\mathbb C^d\), each with finitely many values, such that
+\[
+\sum_{i=1}^m\mathbb E\,v_iv_i^*=1,\qquad\mathbb E\,\|v_i\|^2\le\varepsilon\quad(i=1,\dots,m).
+\]
+Then \(\bigl\|\sum_iv_iv_i^*\bigr\|\le(1+\sqrt\varepsilon)^2\) with positive probability.
+\end{theorem}
+\unitrefs{\cite{OA.2.03:MSS15}}
+
+\subsection*{Mixed characteristic polynomials}
+
+A nonzero polynomial \(p\in\mathbb R[z_1,\dots,z_m]\) is \emph{real stable} if \(p(z)\ne0\) whenever \(\operatorname{Im}z_i>0\) for all \(i\). In one variable this means that all roots are real. Let \(\partial_i\) be the derivative with respect to \(z_i\).
+
+\begin{lemma}[{Operations that preserve real stability}\unittag{0JUM}]\label{oa:operations-that-preserve-real-stability}
+\leavevmode
+\begin{enumerate}
+\item[(a)] If \(A_1,\dots,A_m\in M_d(\mathbb C)\) are positive and \(\sum_iA_i\) is invertible, then \(\det\bigl(\sum_iz_iA_i\bigr)\) is real stable.
+\item[(b)] If \(p\) is real stable, then \((1-\partial_i)p\) is real stable, and so is every polynomial that arises from \(p\) if one replaces some of the variables by one new variable. If some variables are replaced by real numbers, the result is real stable or \(0\).
+\end{enumerate}
+\end{lemma}
+\unitrefs{\cite{OA.2.03:BB08}; \cite{OA.2.03:MSS15}}
+\begin{proof}
+(a) If \(\operatorname{Im}z_i>0\) for all \(i\), then the imaginary part of \(\sum_iz_iA_i\) is a positive invertible matrix. So \(\sum_iz_iA_i\) is invertible. For real \(z_i\) the matrix is self-adjoint, so the coefficients of the polynomial are real.
+
+(b) Let the variables \(z_j\), \(j\ne i\), have fixed values in the open upper half-plane, and let \(q\) be the polynomial \(p\) as a function of \(z_i\). It has no zeros in the open upper half-plane. If \(q\) is constant, then \(q-q'=q\ne0\). If \(q\) is not constant and \(r_1,\dots,r_k\) are its roots, then \(\operatorname{Im}r_l\le0\), and for \(\operatorname{Im}z>0\) the number \(\frac{q'(z)}{q(z)}=\sum_l\frac1{z-r_l}\) has a negative imaginary part. So it is not \(1\), and \(q(z)-q'(z)\ne0\). The second statement is clear, and the third one follows from the theorem of Hurwitz, if the real values are approximated by values in the upper half-plane.
+\end{proof}
+
+\begin{lemma}[{Expected characteristic polynomials are real rooted}\unittag{0JUN}]\label{oa:expected-characteristic-polynomials-have-real-roots}
+Let \(v_1,\dots,v_m\) be independent random vectors in \(\mathbb C^d\) with finitely many values and \(A_i=\mathbb E\,v_iv_i^*\). Then
+\[
+\mathbb E\det\Bigl(x-\sum_iv_iv_i^*\Bigr)=\prod_{i=1}^m(1-\partial_i)\,\det\Bigl(x+\sum_iz_iA_i\Bigr)\Big|_{z_1=\dots=z_m=0},
+\]
+and all roots of this polynomial in \(x\) are real.
+\end{lemma}
+\unitrefs{\cite{OA.2.03:MSS15}}
+\begin{proof}
+For \(M\in M_d(\mathbb C)\) and a vector \(v\) the function \(t\mapsto\det(M+tvv^*)\) is affine, with the derivative \(\langle\operatorname{adj}(M)v,v\rangle\). If \(v\) is random and \(A=\mathbb E\,vv^*\), then
+\[
+\mathbb E\det(M-vv^*)=\det M-\operatorname{Tr}(\operatorname{adj}(M)A)=(1-\partial_t)\det(M+tA)|_{t=0}.
+\]
+We apply this to one vector after the other. Since the vectors are independent, we get the formula. The polynomial \(\det(x+\sum_iz_iA_i)\) is real stable in \(x,z_1,\dots,z_m\) by \unitnumber{oa:operations-that-preserve-real-stability}{Lemma}, and so is the polynomial in the lemma, which has the degree \(d\).
+\end{proof}
+
+For a monic polynomial \(f\) with real roots let \(\lambda(f)\) be its largest root.
+
+\begin{lemma}[{The largest root of a convex combination of polynomials}\unittag{0JUO}]\label{oa:largest-roots-of-convex-combinations-of-polynomials}
+Let \(f_1,\dots,f_k\) be monic polynomials of the same degree such that all convex combinations of them have only real roots. If \(f=\sum_jt_jf_j\) with \(t_j>0\) and \(\sum_jt_j=1\), then \(\lambda(f_j)\le\lambda(f)\) for some \(j\).
+\end{lemma}
+\unitrefs{\cite{OA.2.03:MSS15}; \cite{OA.2.03:Tao13}}
+\begin{proof}
+By induction it suffices to consider \(k=2\): we write \(f=t_1f_1+(1-t_1)f'\) with a convex combination \(f'\) of \(f_2,\dots,f_k\). Let \(f_t=(1-t)f_1+tf_2\) and \(\lambda(t)=\lambda(f_t)\) for \(0\le t\le1\). This is a continuous function. Suppose that \(\lambda(t)=\lambda(t')=c\) with \(t\ne t'\). Then \(f_t(c)=f_{t'}(c)=0\), so that \(f_1(c)=f_2(c)=0\). Hence \(f_s(c)=0\) and \(\lambda(s)\ge c\) for all \(s\in[0,1]\). If the function \(\lambda\) were not monotone, then there would be \(s_1<s_2<s_3\) such that \(\lambda(s_2)\) is larger or smaller than both \(\lambda(s_1)\) and \(\lambda(s_3)\). Every value \(c\) strictly between \(\lambda(s_2)\) and the nearer one of the two other numbers would be taken in \((s_1,s_2)\) and in \((s_2,s_3)\), and we would have \(\lambda(s_i)<c\) for one of the points. This is a contradiction. So \(\lambda\) is monotone, and \(\min(\lambda(0),\lambda(1))\le\lambda(t)\).
+\end{proof}
+
+\subsection*{An estimate of the largest root}
+
+Let \(p\) be real stable in \(m\) variables. We say that \(z\in\mathbb R^m\) \emph{lies above the roots} of \(p\) if \(p(z+s)\ne0\) for all \(s\in[0,\infty)^m\). For such \(z\) let
+\[
+\Phi_p^i(z)=\frac{\partial_ip(z)}{p(z)} .
+\]
+
+\begin{lemma}[{Monotonicity and convexity of the barrier function}\unittag{0JUP}]\label{oa:monotonicity-and-convexity-of-the-barrier-function}
+Let \(z\) lie above the roots of \(p\), and let \(i,j\in\{1,\dots,m\}\). Then \(\partial_j\Phi_p^i(z)\le0\) and \(\partial_j^2\Phi_p^i(z)\ge0\).
+\end{lemma}
+\unitrefs{\cite{OA.2.03:MSS15}; \cite{OA.2.03:Tao13}}
+\begin{proof}
+Let first \(i=j\). As a function of \(z_i\) the polynomial \(p\) has only real roots \(r_l\), and they are smaller than \(z_i\). So \(\Phi^i_p=\sum_l\frac1{z_i-r_l}\), and the claim is obvious.
+
+Let \(i\ne j\). We fix the other variables and write \(p(s,t)\) for \(p\) as a function of \(s=z_i\) and \(t=z_j\). This polynomial is real stable by \unitnumber{oa:operations-that-preserve-real-stability}{Lemma}. For all but finitely many real numbers \(s\) the roots of \(p(s,\cdot)\) are given near \(s\) by real analytic functions \(y_l(s)\) with constant multiplicities, by the implicit function theorem for the square-free part of \(p\). We have \(y_l'(s)\le0\): if \(y_l'(s)>0\), then for small \(\eta>0\) the polynomial \(p(s+i\eta,\cdot)\) has a root \(y_l(s)+i\eta y_l'(s)+O(\eta^2)\) in the open upper half-plane, a contradiction. For \(k=1,2\) and a point \((s,t)\) above the roots
+\[
+(-1)^{k-1}\partial_t^k\log|p(s,t)|=\sum_l\frac1{(t-y_l(s))^k},\qquad t>y_l(s).
+\]
+The right-hand side is a decreasing function of \(s\), because \(y_l\) is decreasing. So \((-1)^{k-1}\partial_s\partial_t^k\log|p|\le0\), for the exceptional values of \(s\) by continuity. Since \(\Phi_p^i=\partial_s\log|p|\), this is the claim.
+\end{proof}
+
+\begin{lemma}[{One step of the barrier argument}\unittag{0JUQ}]\label{oa:one-step-of-the-barrier-argument}
+Let \(p\) be real stable, let \(z\) lie above the roots of \(p\), and let \(\delta>0\) and \(j\) be such that \(\Phi_p^j(z)\le1-\frac1\delta\). Let \(p'=(1-\partial_j)p\) and let \(z'\) arise from \(z\) by adding \(\delta\) to the \(j\)-th coordinate. Then \(z'\) lies above the roots of \(p'\), and \(\Phi_{p'}^i(z')\le\Phi_p^i(z)\) for all \(i\).
+\end{lemma}
+\unitrefs{\cite{OA.2.03:MSS15}; \cite{OA.2.03:Tao13}}
+\begin{proof}
+We have \(p'=p\,(1-\Phi_p^j)\). By \unitnumber{oa:monotonicity-and-convexity-of-the-barrier-function}{Lemma} \(\Phi_p^j\le1-\frac1\delta\) at all points \(z+s\) with \(s\in[0,\infty)^m\). So \(p'\) does not vanish there, and
+\[
+\Phi_{p'}^i=\Phi_p^i-\frac{\partial_i\Phi_p^j}{1-\Phi_p^j}=\Phi_p^i-\frac{\partial_j\Phi_p^i}{1-\Phi_p^j}
+\]
+because \(\partial_i\Phi_p^j=\partial_i\partial_j\log|p|=\partial_j\Phi_p^i\). At the point \(z'\) we have \(\frac1{1-\Phi_p^j}\le\delta\) and \(-\partial_j\Phi_p^i\ge0\). Since \(\Phi_p^i\) is convex in the \(j\)-th variable, it follows that \(\Phi_{p'}^i(z')\le\Phi_p^i(z')-\delta\,\partial_j\Phi_p^i(z')\le\Phi_p^i(z)\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:marcus-spielman-srivastava-random-sums-of-rank-one-operators}{Theorem}]
+Let \(A_i=\mathbb E\,v_iv_i^*\) and \(f(x)=\mathbb E\det(x-\sum_iv_iv_i^*)\). Since \(\sum_iA_i=1\), \unitnumber{oa:expected-characteristic-polynomials-have-real-roots}{Lemma} shows that
+\[
+f(x)=\prod_i(1-\partial_i)\,p\,\big|_{z_1=\dots=z_m=x},\qquad p(z)=\det\Bigl(\sum_iz_iA_i\Bigr).
+\]
+Let \(t=\sqrt\varepsilon+\varepsilon\) and \(\delta=1+\sqrt\varepsilon\). The point \(z^0=(t,\dots,t)\) lies above the roots of \(p\), and \(\Phi_p^i(z^0)=\operatorname{Tr}\bigl((t\sum_kA_k)^{-1}A_i\bigr)=\frac1t\operatorname{Tr}A_i\le\frac\varepsilon t\). We have \(\frac\varepsilon t=\frac{\sqrt\varepsilon}{1+\sqrt\varepsilon}=1-\frac1\delta\). So we can apply \unitnumber{oa:one-step-of-the-barrier-argument}{Lemma} for \(j=1,\dots,m\), one after the other. It follows that the point with all coordinates \(t+\delta=(1+\sqrt\varepsilon)^2\) lies above the roots of \(\prod_i(1-\partial_i)p\). Hence \(\lambda(f)\le(1+\sqrt\varepsilon)^2\).
+
+One after the other we choose values \(w_i\) of the vectors \(v_i\). Suppose that the \(w_i\) with \(i<k\) are given, and for each value \(w\) of \(v_k\) let
+\[
+f_w(x)=\mathbb E\det\Bigl(x-\sum_{i<k}w_iw_i^*-ww^*-\sum_{i>k}v_iv_i^*\Bigr).
+\]
+Every convex combination of these polynomials has the same form as in \unitnumber{oa:expected-characteristic-polynomials-have-real-roots}{Lemma}, with another distribution of \(v_k\) and with constants \(v_i=w_i\) for \(i<k\). So it has only real roots. By \unitnumber{oa:largest-roots-of-convex-combinations-of-polynomials}{Lemma} there is a value \(w_k\) of \(v_k\) such that the largest root of \(f_{w_k}\) is at most the largest root of the average of the \(f_w\). In this way we get at the end that the largest root of \(\det(x-\sum_iw_iw_i^*)\) is at most \(\lambda(f)\). This largest root is the norm of \(\sum_iw_iw_i^*\).
+\end{proof}
+
+\subsection*{Partitions}
+
+\begin{corollary}[{Partition of a family of small vectors into almost equal parts}\unittag{0JUR}]\label{oa:partition-of-a-parseval-frame-into-almost-equal-parts}
+Let \(v_1,\dots,v_m\in\mathbb C^d\) with \(\sum_iv_iv_i^*=1\) and \(\|v_i\|^2\le\delta\) for all \(i\). For every \(r\in\mathbb N\) there is a partition of \(\{1,\dots,m\}\) into sets \(S_1,\dots,S_r\) with
+\[
+\Bigl\|\sum_{i\in S_j}v_iv_i^*\Bigr\|\le\Bigl(\frac1{\sqrt r}+\sqrt\delta\Bigr)^2\qquad(j=1,\dots,r).
+\]
+\end{corollary}
+\unitrefs{\cite{OA.2.03:MSS15}; \cite{OA.2.03:Wea04}}
+\begin{proof}
+Let \(e_1,\dots,e_r\) be the standard basis of \(\mathbb C^r\), and let \(w_1,\dots,w_m\) be independent random vectors in \(\mathbb C^d\otimes\mathbb C^r\) such that \(w_i\) has each of the values \(\sqrt r\,v_i\otimes e_j\) with the probability \(\frac1r\). Then \(\mathbb E\,w_iw_i^*=v_iv_i^*\otimes1\) and \(\|w_i\|^2\le r\delta\). By \unitnumber{oa:marcus-spielman-srivastava-random-sums-of-rank-one-operators}{Theorem} there is a choice of indices \(j(1),\dots,j(m)\) for which \(\sum_iw_iw_i^*=\sum_jr\sum_{i:j(i)=j}v_iv_i^*\otimes e_je_j^*\) has at most the norm \((1+\sqrt{r\delta})^2\). The sets \(S_j=\{i:j(i)=j\}\) have the property that we want.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:paving-theorem-for-operators-with-zero-diagonal}{Theorem}]
+Let first \(T=T^*\in M_n(\mathbb C)\) have the diagonal \(0\) and \(\|T\|\le1\). The matrix
+\[
+Q=\frac12\begin{pmatrix}1+T&(1-T^2)^{1/2}\\(1-T^2)^{1/2}&1-T\end{pmatrix}\in M_{2n}(\mathbb C)
+\]
+is a projection, and all its diagonal elements are \(\frac12\). Let \(v_i=Qe_i\) for the standard basis \(e_1,\dots,e_{2n}\). In the space \(Q\mathbb C^{2n}\) we have \(\sum_iv_iv_i^*=1\) and \(\|v_i\|^2=\frac12\). For \(S\subseteq\{1,\dots,2n\}\) the operator \(\sum_{i\in S}v_iv_i^*=QP_SQ\) has the same norm as \(P_SQP_S\). So by \unitnumber{oa:partition-of-a-parseval-frame-into-almost-equal-parts}{Corollary} there is a partition of \(\{1,\dots,2n\}\) into sets \(S_1,\dots,S_r\) with
+\[
+\|P_{S_j}QP_{S_j}\|\le\Bigl(\frac1{\sqrt r}+\frac1{\sqrt2}\Bigr)^2=\frac12+\frac12\eta_r,\qquad\eta_r=\frac2r+2\sqrt{\frac2r}.
+\] The two diagonal blocks of \(Q\) give two partitions of \(\{1,\dots,n\}\) into \(r\) sets. For the sets \(A\) of the first one we have \(P_ATP_A\le\eta_rP_A\), and for those of the second one \(-P_ATP_A\le\eta_rP_A\). The common refinement consists of \(r^2\) sets with \(\|P_ATP_A\|\le\eta_r\). If \(T\) is not self-adjoint, we apply this to the real and to the imaginary part. The common refinement consists of \(r^4\) sets with \(\|P_ATP_A\|\le2\eta_r\|T\|\), and \(\eta_r\to0\) as \(r\to\infty\).
+
+Now let \(T\in B(\ell^2)\) with \(E(T)=0\), and let \(r'=r^4\) with \(2\eta_r\le\varepsilon\). For each \(n\) there is a map \(h_n:\{1,\dots,n\}\to\{1,\dots,r'\}\) whose fibres form such a partition for the compression of \(T\) to \(\ell^2(\{1,\dots,n\})\). There is a map \(h:\mathbb N\to\{1,\dots,r'\}\) such that for every \(k\) the restriction of \(h\) to \(\{1,\dots,k\}\) is equal to that of \(h_n\) for infinitely many \(n\). The fibres of \(h\) are the partition that we want, because the norm of an operator is the supremum of the norms of its finite compressions.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:kadison-singer-unique-extension-of-pure-states-of-the-diagonal}{Theorem}]
+Let \(\varphi\) be a state of \(B(\ell^2)\) that extends \(\varrho\), and let \(T\in B(\ell^2)\). We show that \(\varphi(T-E(T))=0\). Let \(\varepsilon>0\), and let \(A_1,\dots,A_r\) be a partition as in \unitnumber{oa:paving-theorem-for-operators-with-zero-diagonal}{Theorem} for the operator \(T'=T-E(T)\). A pure state of the commutative algebra \(D\) is multiplicative. So there is a \(j\) with \(\varrho(P_{A_j})=1\). By the Cauchy--Schwarz inequality \(\varphi(T')=\varphi(P_{A_j}T'P_{A_j})\), and \(|\varphi(T')|\le\varepsilon\|T'\|\).
+\end{proof}
+
+Conversely, \unitnumber{oa:paving-theorem-for-operators-with-zero-diagonal}{Theorem} can be derived from \unitnumber{oa:kadison-singer-unique-extension-of-pure-states-of-the-diagonal}{Theorem}. Let \(T=T^*\), \(E(T)=0\) and \(\varepsilon>0\). The pure states of \(D\) correspond to the ultrafilters \(\mathcal F\) on \(\mathbb N\), by \(\varrho(P_A)=1\) for \(A\in\mathcal F\). If \(\|P_ATP_A\|\ge\varepsilon\) for all \(A\in\mathcal F\), then there are unit vectors \(\xi_A\in P_A\ell^2\) with \(|\langle T\xi_A,\xi_A\rangle|\ge\frac\varepsilon2\). A limit point \(\varphi\) of the vector states of the \(\xi_A\) along \(\mathcal F\) extends \(\varrho\), and \(|\varphi(T)|\ge\frac\varepsilon2\), while \(\varrho(E(T))=0\). So the extension is not unique. If all extensions are unique, then every ultrafilter contains a set \(A\) with \(\|P_ATP_A\|<\varepsilon\). Since the space of ultrafilters is compact, finitely many of these sets cover \(\mathbb N\). The number of sets can be chosen independently of \(T\): if \(T_r\) with \(\|T_r\|=1\) had no such partition into \(r\) sets, for \(r=1,2,\dots\), then the direct sum of the \(T_r\) would have no such partition into finitely many sets. For operators that are not self-adjoint we take the common refinement of partitions for the real and the imaginary part, as above.
+
+\subsection*{Notes}
+
+The question is from \cite{OA.2.03:KS59}, where it is shown that pure states of a maximal abelian algebra without minimal projections may have more than one extension. How \unitnumber{oa:kadison-singer-unique-extension-of-pure-states-of-the-diagonal}{Theorem} follows from pavings is already described there; Anderson \cite{OA.2.03:And79} proved that \unitnumber{oa:kadison-singer-unique-extension-of-pure-states-of-the-diagonal}{Theorem} and \unitnumber{oa:paving-theorem-for-operators-with-zero-diagonal}{Theorem} are equivalent. Weaver \cite{OA.2.03:Wea04} found an equivalent question about partitions of finite sets of vectors, and \unitnumber{oa:partition-of-a-parseval-frame-into-almost-equal-parts}{Corollary} answers it. \unitnumber{oa:marcus-spielman-srivastava-random-sums-of-rank-one-operators}{Theorem}, its proof and \unitnumber{oa:partition-of-a-parseval-frame-into-almost-equal-parts}{Corollary} are from \cite{OA.2.03:MSS15}. In place of \unitnumber{oa:largest-roots-of-convex-combinations-of-polynomials}{Lemma} that paper uses a common interlacing of the polynomials; for two polynomials the lemma is in \cite{OA.2.03:Tao13}, with another proof. The passage from projections with the diagonal \(\frac12\) to general operators is from \cite{OA.2.03:CEKP07}. The proof of \unitnumber{oa:monotonicity-and-convexity-of-the-barrier-function}{Lemma}, which uses only that the roots are monotone, is that of Tao \cite{OA.2.03:Tao13}; the original proof uses a theorem of Helton and Vinnikov on determinants. For real stable polynomials see \cite{OA.2.03:BB08}.
 
 \section{Representations of ideals and the spectrum}\label{oa:OA.2.03:g10}
 
@@ -7940,7 +8180,7 @@ Let \(L=\overline{\{D(x)\Xi:x\in A\}}\subseteq K\). On this dense orbit define
 \[
 \beta(D(x)\Xi,D(y)\Xi)=\theta(x^*y).
 \]
-It is well defined. If \(D(x)\Xi=0\), (NC.15) gives \(\theta(x^*x)=0\), and \unitlink{oa:car-fock-and-quasifree-states-complete-projection-additivity-square-summable-coefficients}{(NC.3)} makes all cross terms containing \(x\) zero; the same argument applies in the second variable. Moreover
+It is well defined. If \(D(x)\Xi=0\), (NC.15) gives \(\theta(x^*x)=0\), and \unitlink{oa:summable-vector-state-decomposition-of-a-concrete-normal-state}{(NC.3)} makes all cross terms containing \(x\) zero; the same argument applies in the second variable. Moreover
 \begin{equation*}
 |\beta(D(x)\Xi,D(y)\Xi)|
 \le\sqrt{\theta(x^*x)\theta(y^*y)}
@@ -8083,24 +8323,28 @@ The innerness assertion of \unitnumber{oa:bogoliubov-automorphisms-and-innerness
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak03b}
+\bibitem[GPT26]{OA.2.03:GPT26} GPT-6 Astra (OpenAI), \emph{Building representations from positive functionals}, 2026.
 \bibitem[AAP86]{OA.2.03:AAP86} Charles A. Akemann, Joel Anderson and Gert K. Pedersen, \emph{Excising states of C*-algebras}, Canadian Journal of Mathematics 38, 1239–1260, 1986.
-\bibitem[AH08]{OA.2.03:AH08} Robert J. Archbold and Astrid an Huef, \emph{Strength of convergence and multiplicities in the spectrum of a C*-dynamical system}, Proceedings of the London Mathematical Society, third series 96, 545–581, arXiv:math/0612296, 2008.
 \bibitem[Ake70]{OA.2.03:Ake70} Charles A. Akemann, \emph{Approximate units and maximal abelian C*-subalgebras}, Pacific J, 1970.
+\bibitem[And79]{OA.2.03:And79} J. Anderson, \emph{Extensions, restrictions, and representations of states on \(C^*\)-algebras}, Trans. Amer. Math. Soc. \textbf{249} (1979), 303--329.
+\bibitem[AW68a]{OA.2.03:AW68a} Huzihiro Araki and E. J. Woods, \emph{A Classification of Factors}, 1968.
 \bibitem[Ara70]{OA.2.03:Ara70} Huzihiro Araki, \emph{On quasifree states of CAR and Bogoliubov automorphisms}, Publ. RIMS 6, 1970.
+\bibitem[AH08]{OA.2.03:AH08} Robert J. Archbold and Astrid an Huef, \emph{Strength of convergence and multiplicities in the spectrum of a C*-dynamical system}, Proceedings of the London Mathematical Society, third series 96, 545–581, arXiv:math/0612296, 2008.
 \bibitem[Arv69]{OA.2.03:Arv69} W. Arveson, \emph{Subalgebras of C*-algebras}, 1969.
 \bibitem[Arv69a]{OA.2.03:Arv69a} William B. Arveson, \emph{On subalgebras of C*-algebras}, Bulletin of the American Mathematical Society 75, 790–794, 1969.
 \bibitem[Arv77]{OA.2.03:Arv77} William Arveson, \emph{Notes on Extensions of C*-Algebras}, Duke Mathematical Journal 44, 329–355, 1977.
-\bibitem[AW68a]{OA.2.03:AW68a} Huzihiro Araki and E. J. Woods, \emph{A Classification of Factors}, 1968.
-\bibitem[BD71]{OA.2.03:BD71} F. F. Bonsall and J. Duncan, \emph{Numerical Ranges of Operators on Normed Spaces and of Elements of Normed Algebras}, London Mathematical Society Lecture Note Series 2, Cambridge University Press, 1971.
 \bibitem[Bha81]{OA.2.03:Bha81} Subhash J. Bhatt, \emph{Representability of positive functionals on abstract star algebras without identity with applications to locally convex *algebras}, Yokohama Mathematical Journal 29, 7–16, 1981.
 \bibitem[Bic69]{OA.2.03:Bic69} Klaus Bichteler, \emph{A generalization to the non-separable case of Takesaki's duality theorem for C*-algebras}, Unnumbered lemma following Proposition 4(ii), 1969/1970.
 \bibitem[Bla17a]{OA.2.03:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.2.03:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla98]{OA.2.03:Bla98} Bruce Blackadar, \emph{K-Theory for Operator Algebras}, 1998.
+\bibitem[BD71]{OA.2.03:BD71} F. F. Bonsall and J. Duncan, \emph{Numerical Ranges of Operators on Normed Spaces and of Elements of Normed Algebras}, London Mathematical Society Lecture Note Series 2, Cambridge University Press, 1971.
+\bibitem[BB08]{OA.2.03:BB08} J. Borcea and P. Br\"and\'en, \emph{Applications of stable polynomials to mixed determinants: Johnson's conjectures, unimodality, and symmetrized Fischer products}, Duke Math. J. \textbf{143} (2008), 205--223.
 \bibitem[BLPY16]{OA.2.03:BLPY16} Paul Busch, Pekka Lahti, Juha-Pekka Pellonpää and Kari Ylinen, \emph{Quantum Measurement}, Springer, Theoretical and Mathematical Physics, 2016.
-\bibitem[CGI24]{OA.2.03:CGI24} Kristin Courtney, Elizabeth Gillaspy and Lara Ismert, \emph{Notes on C*-algebras}, GOALS 2024, 2024.
-\bibitem[Con82a]{OA.2.03:Con82a} Alain Connes, \emph{The Chern character in K homology}, Institut des Hautes Études Scientifiques preprint, October 1982, 1982.
+\bibitem[CEKP07]{OA.2.03:CEKP07} P. G. Casazza, D. Edidin, D. Kalra and V. I. Paulsen, \emph{Projections and the Kadison--Singer problem}, Oper. Matrices \textbf{1} (2007), 391--408.
 \bibitem[CS21]{OA.2.03:CS21} Alain Connes and Walter D. van Suijlekom, \emph{Spectral Truncations in Noncommutative Geometry and Operator Systems}, Communications in Mathematical Physics 383, 2021–2067, 2021.
+\bibitem[Con82a]{OA.2.03:Con82a} Alain Connes, \emph{The Chern character in K homology}, Institut des Hautes Études Scientifiques preprint, October 1982, 1982.
+\bibitem[CGI24]{OA.2.03:CGI24} Kristin Courtney, Elizabeth Gillaspy and Lara Ismert, \emph{Notes on C*-algebras}, GOALS 2024, 2024.
 \bibitem[Der06]{OA.2.03:Der06} Jan Dereziński, \emph{Introduction to representations of the canonical commutation and anticommutation relations}, 2006.
 \bibitem[Dix77]{OA.2.03:Dix77} Jacques Dixmier, \emph{C*-algebras}, North-Holland Mathematical Library 15, English edition, 1977.
 \bibitem[Dix81]{OA.2.03:Dix81} P. G. Dixon, \emph{Automatic continuity of positive functionals on topological involution algebras}, Bulletin of the Australian Mathematical Society 23, 265–281, 1981.
@@ -8109,12 +8353,15 @@ The innerness assertion of \unitnumber{oa:bogoliubov-automorphisms-and-innerness
 \bibitem[Fol15]{OA.2.03:Fol15} Gerald B. Folland, \emph{A Course in Abstract Harmonic Analysis}, second edition, 2015.
 \bibitem[Fol99b]{OA.2.03:Fol99b} Gerald B. Folland, \emph{Real Analysis}, Modern Techniques and Their Applications, second edition, 1999.
 \bibitem[GN43]{OA.2.03:GN43} Israel M. Gelfand, Mark A. Neumark, \emph{On the imbedding of normed rings into the ring of operators in Hilbert space}, 1943.
-\bibitem[GPT26]{OA.2.03:GPT26} GPT-6 Astra (OpenAI), \emph{Building representations from positive functionals}, 2026.
+\bibitem[GK60]{OA.2.03:GK60} J. G. Glimm and R. V. Kadison, \emph{Unitary operators in \(C^*\)-algebras}, Pacific J. Math. \textbf{10} (1960), 547--556.
+\bibitem[Gli60b]{OA.2.03:Gli60b} J. Glimm, \emph{A Stone--Weierstrass theorem for \(C^*\)-algebras}, Ann. of Math. (2) \textbf{72} (1960), 216--244.
 \bibitem[Han17]{OA.2.03:Han17} Kyung Hoon Han, \emph{A Kirchberg-type tensor theorem for operator systems}, Pacific Journal of Mathematics 286, 91–124, 2017.
-\bibitem[Kis81]{OA.2.03:Kis81} Akitaka Kishimoto, \emph{Outer automorphisms and reduced crossed products of simple C*-algebras}, Communications in Mathematical Physics 81, 1981.
+\bibitem[KS59]{OA.2.03:KS59} R. V. Kadison and I. M. Singer, \emph{Extensions of pure states}, Amer. J. Math. \textbf{81} (1959), 383--400.
 \bibitem[KW98]{OA.2.03:KW98} Eberhard Kirchberg and Simon Wassermann, \emph{C*-Algebras Generated by Operator Systems}, Journal of Functional Analysis 155, 324–351, 1998.
+\bibitem[Kis81]{OA.2.03:Kis81} Akitaka Kishimoto, \emph{Outer automorphisms and reduced crossed products of simple C*-algebras}, Communications in Mathematical Physics 81, 1981.
 \bibitem[Lac15a]{OA.2.03:Lac15a} Stephanie Lachs, \emph{A New Family of Universal Products and Aspects of a Non-Positive Quantum Probability Theory}, Dissertation, Ernst-Moritz-Arndt-Universität Greifswald, 2015.
 \bibitem[Loo53]{OA.2.03:Loo53} Lynn H. Loomis, \emph{An Introduction to Abstract Harmonic Analysis}, D. Van Nostrand Company, New York, 1953.
+\bibitem[MSS15]{OA.2.03:MSS15} A. W. Marcus, D. A. Spielman and N. Srivastava, \emph{Interlacing families II: Mixed characteristic polynomials and the Kadison--Singer problem}, Ann. of Math. (2) \textbf{182} (2015), 327--350, \href{https://arxiv.org/abs/1306.3969}{arXiv:1306.3969}.
 \bibitem[Mata]{OA.2.03:Mata} Encyclopedia of Mathematics, \emph{Gram determinant}, European Mathematical Society, Encyclopedia of Mathematics, undated.
 \bibitem[Mur90]{OA.2.03:Mur90} Gerard J. Murphy, \emph{C*-Algebras and Operator Theory}, Academic Press, 1990.
 \bibitem[NC10]{OA.2.03:NC10} Michael A. Nielsen and Isaac L. Chuang, \emph{Quantum Computation and Quantum Information, 10th Anniversary Edition}, Cambridge University Press, 2010.
@@ -8125,8 +8372,10 @@ The innerness assertion of \unitnumber{oa:bogoliubov-automorphisms-and-innerness
 \bibitem[Tak02]{OA.2.03:Tak02} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 2002.
 \bibitem[Tak03b]{OA.2.03:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak79]{OA.2.03:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
+\bibitem[Tao13]{OA.2.03:Tao13} T. Tao, \emph{Real stable polynomials and the Kadison--Singer problem}, blog post of 4 November 2013, \href{https://terrytao.wordpress.com/2013/11/04/real-stable-polynomials-and-the-kadison-singer-problem/}{terrytao.wordpress.com}.
 \bibitem[TT20]{OA.2.03:TT20} Zsigmond Tarcsay and Tamás Titkos, \emph{Operators on anti-dual pairs: generalized Schur complement}, Linear Algebra and its Applications, 2020.
 \bibitem[Var64]{OA.2.03:Var64} Nicolas Th. Varopoulos, \emph{Sur les formes positives d’une algèbre de Banach}, 1964.
+\bibitem[Wea04]{OA.2.03:Wea04} N. Weaver, \emph{The Kadison--Singer problem in discrepancy theory}, Discrete Math. \textbf{278} (2004), 227--239.
 \bibitem[Yuh13]{OA.2.03:Yuh13} Sergio Andrés Yuhjtman, \emph{The quasi-state space of a C*-algebra is a topological quotient of the representation space}, 2013, version 3 (2015).
 \bibitem[Zwa08]{OA.2.03:Zwa08} Cameron Zwarich, \emph{Von Neumann Algebras for Abstract Harmonic Analysis}, Master of Mathematics thesis, University of Waterloo, 2008.
 \end{thebibliography}

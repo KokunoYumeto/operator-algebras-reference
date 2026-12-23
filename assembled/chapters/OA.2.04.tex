@@ -4,6 +4,7 @@
 \begin{chapterintro}
 Completely positive and completely bounded maps are studied on spaces with a matrix order, with the theorems of Stinespring and Arveson on dilation and extension. The chapter also treats the lifting of completely positive maps through quotients, abstract operator spaces and maps that preserve a given state.
 \end{chapterintro}
+\begin{finished}Sections~\ref{oa:OA.2.04:n-haageruptensor}, \ref{oa:OA.2.04:n-envelopes}--\ref{oa:OA.2.04:n-ncboundary} and \ref{oa:OA.2.04:n-lindblad} of this chapter are finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:cp-amplification-n-positivity-and-complete-positivity}{Amplifications, \(n\)-positivity and complete positivity} \mainref{oa:cp-amplification-n-positivity-and-complete-positivity}
@@ -33,6 +34,15 @@ Completely positive and completely bounded maps are studied on spaces with a mat
 \item \unitlink{oa:cp-lifting-all-liftable-closure}{Point-norm limits of liftable completely positive maps} \mainref{oa:cp-lifting-all-liftable-closure}
 \item \unitlink{oa:cp-lifting-choi-effros}{Lifting of approximable completely positive maps} \mainref{oa:cp-lifting-choi-effros}
 \item \unitlink{oa:weighted-adjoints-a-matrix-gns-adjoint-is-positive-precisely-when-the-forward-map-intertwines-the-modular}{Positivity of the GNS adjoint and modular covariance} \mainref{oa:weighted-adjoints-a-matrix-gns-adjoint-is-positive-precisely-when-the-forward-map-intertwines-the-modular}
+\item \unitlink{oa:gorini-kossakowski-sudarshan-lindblad-form}{The Gorini–Kossakowski–Sudarshan–Lindblad equation} \mainref{oa:gorini-kossakowski-sudarshan-lindblad-form}
+\item \unitlink{oa:haagerup-tensor-product-embedding-injectivity-associativity}{The Haagerup tensor product} \mainref{oa:haagerup-tensor-product-embedding-injectivity-associativity}
+\item \unitlink{oa:representation-of-completely-bounded-bilinear-maps}{The Christensen–Sinclair representation theorem} \mainref{oa:representation-of-completely-bounded-bilinear-maps}
+\item \unitlink{oa:abstract-characterization-of-operator-systems}{The Choi–Effros theorem on operator systems} \mainref{oa:abstract-characterization-of-operator-systems}
+\item \unitlink{oa:choi-effros-product-on-the-range-of-an-idempotent}{The Choi–Effros product} \mainref{oa:choi-effros-product-on-the-range-of-an-idempotent}
+\item \unitlink{oa:injective-envelope-of-an-operator-system}{Hamana's injective envelope} \mainref{oa:injective-envelope-of-an-operator-system}
+\item \unitlink{oa:c-star-envelope-of-an-operator-system}{The \(C^*\)-envelope} \mainref{oa:c-star-envelope-of-an-operator-system}
+\item \unitlink{oa:arveson-dilation-of-completely-contractive-homomorphisms}{Arveson's dilation theorem} \mainref{oa:arveson-dilation-of-completely-contractive-homomorphisms}
+\item \unitlink{oa:existence-of-sufficiently-many-boundary-representations}{The Davidson–Kennedy theorem on boundary representations} \mainref{oa:existence-of-sufficiently-many-boundary-representations}
 \end{mainresults}
 
 \section{Matrix order and completely positive maps}\label{oa:OA.2.04:g1}
@@ -1747,7 +1757,7 @@ The first two equalities follow by pairing vectors in \(K\). They and (TF.17) gi
 
 \textbf{Its representation is normal.} A coefficient of \(\pi(x)\) between algebraic vectors is a finite sum of functionals
 
-Fixed multiplication and \(\phi\) are normal, so these functionals belong to \(A_*\). Approximate any two Hilbert vectors by algebraic vectors. The bound (TF.17) gives functional-norm convergence of the coefficients by \unitlink{oa:functional-norm-estimate-for-differences-of-vector-coefficients}{(TF.4)}; CP proves that \(A_*\) is norm closed. Every vector coefficient of \(\pi\) is therefore normal. Pullback of a square-summable coefficient series is a norm-convergent series of these normal functionals, since the sum of their norm bounds is finite. Completeness of \(A_*\) proves ultraweak continuity on the whole algebra. This proves the full normal dilation without an order-normality conversion.
+Fixed multiplication and \(\phi\) are normal, so these functionals belong to \(A_*\). Approximate any two Hilbert vectors by algebraic vectors. The bound (TF.17) gives functional-norm convergence of the coefficients by \unitlink{oa:product-normal-functionals-have-product-norms-and-supports-and-their-span-is-norm-dense-in-the-tensor-predual}{(TF.4)}; CP proves that \(A_*\) is norm closed. Every vector coefficient of \(\pi\) is therefore normal. Pullback of a square-summable coefficient series is a norm-convergent series of these normal functionals, since the sum of their norm bounds is finite. Completeness of \(A_*\) proves ultraweak continuity on the whole algebra. This proves the full normal dilation without an order-normality conversion.
 \end{theorem}
 \unitrefs{\cite[{III.2.2.4, pp. 266–267, normal minimal Stinespring representation; for degenerate competitors the implementing vector is projected onto their cyclic subspace}]{OA.2.04:Bla17b}; \cite[{IV §3, Theorem 3.6(i)–(ii), pp. 194–198; includes the normal commutant action}]{OA.2.04:Tak79}}
 \begin{proof}
@@ -1773,7 +1783,7 @@ x\longmapsto
 
 \begin{corollary}[{A normal completely positive map is a compression of an amplification}\unittag{07J3}]\label{oa:a-normal-completely-positive-map-is-a-compression-of-an-amplification}
 \insetting{oa:OA.2.04:e17}
-Apply \unitlink{oa:normal-tensor-homomorphisms-with-their-range-and-central-kernel}{(TF.13)} to this normal representation. Composing its intertwining isometry with \(V\) gives a bounded operator \(T_\phi:K\to H_A\otimes L_\phi\) such that
+Apply \unitlink{oa:spatial-tensor-products-of-bounded-normal-completely-positive-maps}{(TF.13)} to this normal representation. Composing its intertwining isometry with \(V\) gives a bounded operator \(T_\phi:K\to H_A\otimes L_\phi\) such that
 \begin{equation*}
 \begin{gathered}
 \phi(a)=T_\phi^*(a\otimes1)T_\phi,\\
@@ -2616,6 +2626,109 @@ There is a direct operator realization here: map \(x\) to the bounded scalar fun
 
 \unitrefs{\cite[{§1.3.3 (stated realization)}]{OA.2.04:GMS14}}
 
+\section[{The Haagerup tensor product\finmark}]{The Haagerup tensor product}\label{oa:OA.2.04:n-haageruptensor}
+
+Let \(V\) and \(W\) be operator spaces, that is, linear subspaces of unital \(C^*\)-algebras \(A\) and \(B\) with the norms of \(M_{n,r}(A)\) and \(M_{r,n}(B)\) on the matrices. For \(a=(a_{ik})\in M_{n,r}(V)\) and \(b=(b_{kj})\in M_{r,n}(W)\) let
+\[
+a\odot b=\Bigl(\sum_{k=1}^ra_{ik}\otimes b_{kj}\Bigr)_{ij}\in M_n(V\otimes W).
+\]
+Every \(u\in M_n(V\otimes W)\) has this form with some \(r\). We put \(\|u\|_h=\inf\|a\|\,\|b\|\), where the infimum is taken over all representations \(u=a\odot b\). For \(n=1\) this is
+\[
+\|u\|_h=\inf\Bigl\{\Bigl\|\sum_ka_ka_k^*\Bigr\|^{1/2}\Bigl\|\sum_kb_k^*b_k\Bigr\|^{1/2}:u=\sum_ka_k\otimes b_k\Bigr\}.
+\]
+If \(\pi\) and \(\varrho\) are representations of \(A\) and \(B\) on the same Hilbert space, then let \(\pi\cdot\varrho\) be the linear map on \(V\otimes W\) with \((\pi\cdot\varrho)(a\otimes b)=\pi(a)\varrho(b)\).
+
+\begin{theorem}[{The Haagerup norm as a maximum over pairs of representations (Christensen, Effros and Sinclair)}\unittag{0JVV}]\label{oa:haagerup-tensor-norm-as-a-supremum-over-pairs-of-representations}
+For \(u\in M_n(V\otimes W)\)
+\[
+\|u\|_h=\max\|(\pi\cdot\varrho)_n(u)\| ,
+\]
+where the maximum is taken over all pairs of unital representations \(\pi\) of \(A\) and \(\varrho\) of \(B\) on the same Hilbert space.
+\end{theorem}
+\unitrefs{\cite{OA.2.04:CES87}; \cite{OA.2.04:Pis03}}
+
+\begin{lemma}[{A common dilation of two representations and a contraction}\unittag{0JVW}]\label{oa:common-dilation-of-two-representations-and-a-contraction}
+Let \(\pi_0\) and \(\varrho_0\) be unital representations of \(A\) and \(B\) on \(H_1\) and \(H_2\), and let \(S:H_2\to H_1\) be a contraction. There are unital representations \(\pi\) of \(A\) and \(\varrho\) of \(B\) on a Hilbert space \(H\) and isometries \(J_i:H_i\to H\) with \(J_1^*J_2=S\), \(\pi(a)J_1=J_1\pi_0(a)\) and \(\varrho(b)J_2=J_2\varrho_0(b)\) for \(a\in A\), \(b\in B\). Consequently \(\pi_0(a)S\varrho_0(b)=J_1^*\pi(a)\varrho(b)J_2\).
+\end{lemma}
+\unitrefs{\cite{OA.2.04:CES87}}
+\begin{proof}
+Let \(\kappa\) be an infinite cardinal number, not smaller than the dimensions of \(H_1\) and \(H_2\), such that \(A\) and \(B\) have unital representations on Hilbert spaces of dimension \(\kappa\). Let \(H=H_1\oplus H_2\oplus L\) with \(\dim L=\kappa\), \(J_1\xi=(\xi,0,0)\) and \(J_2\eta=(S\eta,(1-S^*S)^{1/2}\eta,0)\). Then \(J_1^*J_2=S\), and the orthogonal complements of \(J_1H_1\) and \(J_2H_2\) have the dimension \(\kappa\). So \(J_1\pi_0J_1^*\) can be extended to a representation \(\pi\) of \(A\) on \(H\) by a representation on the complement of \(J_1H_1\), and \(\varrho\) is defined in the same way.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:haagerup-tensor-norm-as-a-supremum-over-pairs-of-representations}{Theorem}]
+If \(u=a\odot b\), then \((\pi\cdot\varrho)_n(u)\) is the product of the matrices \(\pi(a)=(\pi(a_{ik}))\) and \(\varrho(b)=(\varrho(b_{kj}))\). So \(\|(\pi\cdot\varrho)_n(u)\|\le\|u\|_h\).
+
+\emph{The case \(n=1\).} Let \(p(u)=\|u\|_h\) for \(u\in V\otimes W\). If \(u=\sum a_k\otimes b_k\) and \(u'=\sum a_l'\otimes b_l'\) with \(\|\sum a_ka_k^*\|=\|\sum b_k^*b_k\|\le p(u)+\varepsilon\) and the same for \(u'\), then the sum of the two representations shows that \(p(u+u')\le p(u)+p(u')+2\varepsilon\). So \(p\) is a seminorm. Let \(u_0\in V\otimes W\). There is a linear functional \(\varphi\) on \(V\otimes W\) with \(\varphi(u_0)=p(u_0)\) and \(|\varphi|\le p\). We claim that there are states \(f\) of \(A\) and \(g\) of \(B\) with
+\[
+|\varphi(a\otimes b)|\le f(aa^*)^{1/2}g(b^*b)^{1/2}\qquad(a\in V,\ b\in W).\tag{1}
+\]
+For finite families \((a_k)\) in \(V\) and \((b_k)\) in \(W\) we consider the function
+\[
+F(f,g)=\sum_k\Bigl(\tfrac12f(a_ka_k^*)+\tfrac12g(b_k^*b_k)-\operatorname{Re}\varphi(a_k\otimes b_k)\Bigr)
+\]
+on the compact convex set \(S(A)\times S(B)\). It is continuous and affine. Since \(|\sum_k\varphi(a_k\otimes b_k)|\le\|\sum a_ka_k^*\|^{1/2}\|\sum b_k^*b_k\|^{1/2}\le\frac12\|\sum a_ka_k^*\|+\frac12\|\sum b_k^*b_k\|\), its maximum is at least \(0\). The functions \(F\) form a convex cone. By the theorem of Hahn and Banach there is a probability measure on \(S(A)\times S(B)\) for which all \(F\) have a nonnegative integral, and its barycentre \((f,g)\) satisfies \(F(f,g)\ge0\) for all \(F\). So \(\operatorname{Re}\varphi(a\otimes b)\le\frac12f(aa^*)+\frac12g(b^*b)\). If we replace \(a\) by \(\lambda a\) and \(b\) by \(\mu b\) with suitable numbers for which \(|\lambda\mu|=1\), we get (1).
+
+Let \(\pi_f\) on \(H_f\) with \(\xi_f\) and \(\varrho_g\) on \(H_g\) with \(\xi_g\) be the GNS representations. By (1) there is a contraction \(S:H_g\to H_f\) with
+\[
+\varphi(a\otimes b)=\langle S\varrho_g(b)\xi_g,\pi_f(a^*)\xi_f\rangle=\langle\pi_f(a)S\varrho_g(b)\xi_g,\xi_f\rangle .
+\] With \(\pi\), \(\varrho\), \(J_1\) and \(J_2\) from \unitnumber{oa:common-dilation-of-two-representations-and-a-contraction}{Lemma} we have \(\varphi(u)=\langle(\pi\cdot\varrho)(u)J_2\xi_g,J_1\xi_f\rangle\) for all \(u\in V\otimes W\). So \(p(u_0)\le\|(\pi\cdot\varrho)(u_0)\|\).
+
+\emph{The general case.} Let \(V'\subseteq M_n(A)\) be the space of the matrices whose first column has entries in \(V\) and whose other columns are \(0\), and \(W'\subseteq M_n(B)\) the space of the matrices whose first row has entries in \(W\) and whose other rows are \(0\). For \(a\in M_{n,r}(V)\) with the columns \(a_1,\dots,a_r\) and \(b\in M_{r,n}(W)\) with the rows \(b_1,\dots,b_r\), the element \(a\odot b\) corresponds to \(\sum_ka_k\otimes b_k\in V'\otimes W'\), and \(\|\sum_ka_ka_k^*\|=\|a\|^2\), \(\|\sum_kb_k^*b_k\|=\|b\|^2\). So the norm of \(u=a\odot b\) in \(M_n(V\otimes W)\) is the norm of \(\sum_ka_k\otimes b_k\) for the pair \(V'\), \(W'\). By the first case there are representations \(\pi'\) of \(M_n(A)\) and \(\varrho'\) of \(M_n(B)\) on a space \(H'\) such that \(\|\sum_k\pi'(a_k)\varrho'(b_k)\|=\|u\|_h\). Let \(E=\pi'(e_{11})\), \(F=\varrho'(e_{11})\), and let \(\pi_0\) and \(\varrho_0\) be the representations of \(A\) on \(EH'\) and of \(B\) on \(FH'\) with \(\pi_0(x)=\pi'(e_{11}\otimes x)|_{EH'}\) and \(\varrho_0(y)=\varrho'(e_{11}\otimes y)|_{FH'}\). We identify \(H'\) with \(\mathbb C^n\otimes EH'\) by means of the operators \(\pi'(e_{i1})\), and also with \(\mathbb C^n\otimes FH'\) by means of the \(\varrho'(e_{j1})\). Then \(\sum_k\pi'(a_k)\varrho'(b_k)\) is given by the matrix
+\[
+\Bigl(\sum_k\pi_0(a_{ik})\,S\,\varrho_0(b_{kj})\Bigr)_{ij}\qquad\text{with }S=EF|_{FH'}:FH'\to EH'.
+\]
+By \unitnumber{oa:common-dilation-of-two-representations-and-a-contraction}{Lemma} there are \(\pi\) and \(\varrho\) such that this matrix is \((J_1^*(\pi\cdot\varrho)(u_{ij})J_2)_{ij}\). So \(\|u\|_h\le\|(\pi\cdot\varrho)_n(u)\|\).
+\end{proof}
+
+\begin{corollary}[{The Haagerup tensor product: embedding into the free product, injectivity, associativity}\unittag{0JVX}]\label{oa:haagerup-tensor-product-embedding-injectivity-associativity}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \(V\otimes W\) with the norms \(\|\cdot\|_h\) is an operator space, the \emph{Haagerup tensor product} \(V\otimes_hW\). The map \(a\otimes b\mapsto ab\) is a completely isometric embedding of \(V\otimes_hW\) into the unital free product \(A*B\).
+\item[(b)] The Haagerup tensor product is injective: if \(V\subseteq V_1\) and \(W\subseteq W_1\), then \(V\otimes_hW\subseteq V_1\otimes_hW_1\) completely isometrically.
+\item[(c)] It is associative: \((V\otimes_hW)\otimes_hX=V\otimes_h(W\otimes_hX)\).
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{OA.2.04:CES87}; \cite{OA.2.04:PS87}; \cite{OA.2.04:Pis03}}
+\begin{proof}
+The unital free product \(A*B\) is generated by \(A\) and \(B\) with a common unit, and by its definition the pairs of unital representations of \(A\) and \(B\) on the same Hilbert space are the unital representations of \(A*B\). So the theorem says that the norms are those of the subspace \(\{\sum a_kb_k\}\) of \(A*B\). If \(\|u\|_h=0\), then \(u=0\), since for \(\pi=\pi_1\otimes1\) and \(\varrho=1\otimes\varrho_1\) with faithful \(\pi_1\) and \(\varrho_1\) we get the norm of \(u\) in the minimal tensor product. This proves (a). In (b) we may assume that \(V_1\subseteq A\) and \(W_1\subseteq B\), and the formula of the theorem does not depend on \(V\) and \(W\). For (c) we note that the definition gives the norms of rectangular matrices over \(V\otimes_hW\) too, since we can fill them up with zeros to square matrices. So we see that both norms of \(u\in M_n(V\otimes W\otimes X)\) are equal to the infimum of \(\|a\|\,\|b\|\,\|c\|\) over all representations \(u=a\odot b\odot c\) with matrices \(a\), \(b\), \(c\) over \(V\), \(W\), \(X\).
+\end{proof}
+
+\subsection*{Completely bounded bilinear maps}
+
+A bilinear map \(\varphi:V\times W\to B(H)\) is \emph{completely contractive} if
+\[
+\Bigl\|\Bigl(\sum_k\varphi(a_{ik},b_{kj})\Bigr)_{ij}\Bigr\|\le\|a\|\,\|b\|\qquad(a\in M_{n,r}(V),\ b\in M_{r,n}(W))
+\]
+for all \(n\) and \(r\). This means that the corresponding linear map \(V\otimes_hW\to B(H)\) is completely contractive.
+
+\begin{theorem}[{The representation of completely contractive bilinear maps (Christensen and Sinclair; Paulsen and Smith)}\unittag{0JVY}]\label{oa:representation-of-completely-bounded-bilinear-maps}
+A bilinear map \(\varphi:V\times W\to B(H)\) is completely contractive if and only if there are representations \(\pi\) of \(A\) and \(\varrho\) of \(B\) on a Hilbert space \(K\) and contractions \(R,S:H\to K\) with
+\[
+\varphi(a,b)=R^*\pi(a)\varrho(b)S\qquad(a\in V,\ b\in W).
+\]
+\end{theorem}
+\unitrefs{\cite{OA.2.04:CS87}; \cite{OA.2.04:PS87}}
+\begin{proof}
+Maps of this form are completely contractive. Conversely let \(\varphi\) be completely contractive. We consider \(V\otimes_hW\) as a subspace of \(C=A*B\). By \unitnumber{oa:completely-bounded-extension-optimal-cb-extension-representation-coefficient}{Theorem} the corresponding linear map has the form \(x\mapsto R^*\sigma(x)S\) with a representation \(\sigma\) of \(C\) on a Hilbert space \(K\) and contractions \(R\) and \(S\). The restrictions of \(\sigma\) to \(A\) and \(B\) are the representations \(\pi\) and \(\varrho\).
+\end{proof}
+
+\begin{corollary}[{The Haagerup tensor product is selfdual}\unittag{0JVZ}]\label{oa:self-duality-of-the-haagerup-tensor-product}
+If \(V\) and \(W\) have finite dimension, then \((V\otimes_hW)^*=V^*\otimes_hW^*\) completely isometrically.
+\end{corollary}
+\unitrefs{\cite{OA.2.04:ER91}}
+\begin{proof}
+By definition \(M_n(E^*)\) is the space of the completely bounded maps \(E\to M_n(\mathbb C)\) for an operator space \(E\). With these norms \(E^*\) is an operator space: let \(x\) run through all matrices \(x\in M_m(E)\) with \(\|x\|\le1\) and \(m\ge1\). Then \(f\mapsto(f_m(x))_x\), with \(f_m(x)=(f(x_{ij}))_{ij}\), is a completely isometric embedding of \(E^*\) into the \(C^*\)-algebra of all bounded families \((y_x)_x\) of matrices of these sizes. If \(\alpha\in M_{n,r}(V^*)\) and \(\beta\in M_{r,n}(W^*)\) are contractions, then the bilinear map \((a,b)\mapsto\alpha(a)\beta(b)\) is completely contractive. So the natural map of \(V^*\otimes_hW^*\) into \((V\otimes_hW)^*\) is completely contractive. Conversely let \(\varphi:V\otimes_hW\to M_n(\mathbb C)\) be completely contractive. By the theorem \(\varphi(a\otimes b)=\alpha(a)\beta(b)\) with completely contractive maps \(\alpha:V\to B(K,\mathbb C^n)\) and \(\beta:W\to B(\mathbb C^n,K)\). The vectors \(\beta(b)\xi\) with \(b\in W\) and \(\xi\in\mathbb C^n\) span a subspace of finite dimension \(r\). We may replace \(K\) by this subspace. So \(\alpha\in M_{n,r}(V^*)\), \(\beta\in M_{r,n}(W^*)\), \(\varphi=\alpha\odot\beta\), and the norm of \(\varphi\) in \(M_n(V^*\otimes_hW^*)\) is at most \(1\).
+\end{proof}
+
+\begin{example}[{Haagerup tensor products of row and column spaces}\unittag{0JW0}]\label{oa:haagerup-tensor-products-of-row-and-column-spaces}
+Let \(C_n=M_{n,1}(\mathbb C)\) and \(R_n=M_{1,n}(\mathbb C)\) be the column and the row space. The norm of \(\sum_{i,j}t_{ij}\,e_{i1}\otimes e_{1j}\) in \(C_n\otimes_hR_n\) is the infimum of \(\|a\|\,\|b\|\) over all \(t=ab\), that is, the operator norm of the matrix \(t\). The norm of \(\sum_{i,j}t_{ij}\,e_{1i}\otimes e_{j1}\) in \(R_n\otimes_hC_n\) is the infimum of the products of the Hilbert--Schmidt norms of \(a\) and \(b\) over all \(t=ab\), that is, the trace norm of \(t\). So the Haagerup tensor product is not commutative.
+\end{example}
+\unitrefs{\cite{OA.2.04:Pis03}}
+
+\subsection*{Notes}
+
+The norm \(\|\cdot\|_h\) on the tensor product of two \(C^*\)-algebras was used by Haagerup. \unitnumber{oa:representation-of-completely-bounded-bilinear-maps}{Theorem} is due to Christensen and Sinclair \cite{OA.2.04:CS87} for \(C^*\)-algebras and to Paulsen and Smith \cite{OA.2.04:PS87} for operator spaces. The embedding into the free product is from \cite{OA.2.04:CES87}; the proof given here follows \cite[{Chapter~5}]{OA.2.04:Pis03}. \unitnumber{oa:self-duality-of-the-haagerup-tensor-product}{Corollary} is due to Effros and Ruan \cite{OA.2.04:ER91}.
+
 \section{Norm-one retractions and conditional expectations}\label{oa:OA.2.04:g6}
 
 \subsection{Extension and multiplicative domains of completely positive maps}\label{oa:OA.2.04:s15}
@@ -2863,6 +2976,197 @@ J(F-c\,\mathrm{id})
 \]
 Its eigenvalues are \(1/2\), three times, and \(1/2-2c\). At \(c=1/2\) the last is \(-1/2\), while for nonnegative \(c\) all are nonnegative exactly when \(0\leq c\leq1/4\). To see that the displayed matrix test suffices here, a positive coefficient matrix decomposes into a sum of rank-one vectors, each reshaped into a matrix; these give a finite Kraus sum for the map. The reverse follows by applying a completely positive map to \([E_{ij}]\). PH.17 needs such positivity of the entire coefficient Gram matrix, rather than only positivity of its separate diagonal entries. This finite matrix calculation is not the \(\mathrm{II}_1\) positive-bound theorem; that theorem is imported at the appropriate amplified factor index in \unitlink{oa:actual-tunnel-sharp-cp-factor-bound}{(PH.50)}.
 \end{proof}
+
+\section[{Operator systems and their envelopes\finmark}]{Operator systems and their envelopes}\label{oa:OA.2.04:n-envelopes}
+
+An \emph{operator system} is a linear subspace \(S\) of a unital \(C^*\)-algebra with \(1\in S\) and \(S=S^*\). We first describe operator systems without the surrounding algebra, and then we look for the smallest \(C^*\)-algebra that is generated by a given operator system.
+
+\subsection*{Abstract operator systems}
+
+Let \(S\) be a complex vector space with a conjugate linear involution. Then \(M_n(S)\) has the involution \((x_{ij})^*=(x_{ji}^*)\). A \emph{matrix order} on \(S\) consists of convex cones \(C_n\) in the real vector spaces of the self-adjoint elements of \(M_n(S)\) with \(C_n\cap(-C_n)=0\) and \(\alpha^*C_n\alpha\subseteq C_m\) for \(\alpha\in M_{n,m}(\mathbb C)\). An element \(e=e^*\in S\) is an \emph{Archimedean matrix order unit} if for every \(n\) and every self-adjoint \(x\in M_n(S)\) there is an \(r>0\) with \(re_n-x\in C_n\), where \(e_n\) is the diagonal matrix with the entries \(e\), and if \(x\in C_n\) whenever \(x+\varepsilon e_n\in C_n\) for all \(\varepsilon>0\).
+
+\begin{theorem}[{The abstract characterization of operator systems (Choi and Effros)}\unittag{0JW1}]\label{oa:abstract-characterization-of-operator-systems}
+Let \(S\ne0\) be a matrix ordered space with an Archimedean matrix order unit \(e\). There are a Hilbert space \(H\) and a linear injective map \(\Theta:S\to B(H)\) with \(\Theta(e)=1\) and \(\Theta(x^*)=\Theta(x)^*\) such that \(x\in C_n\) if and only if \(\Theta_n(x)\ge0\), for all \(n\) and all self-adjoint \(x\in M_n(S)\).
+\end{theorem}
+\unitrefs{\cite{OA.2.04:CE77}}
+\begin{proof}
+A linear map \(\varphi\) of \(S\) into \(M_k(\mathbb C)\) is called completely positive if \(\varphi_n(C_n)\ge0\) for all \(n\). We show that for every self-adjoint \(x\in M_n(S)\setminus C_n\) there are a \(k\le n\) and a completely positive map \(\varphi:S\to M_k(\mathbb C)\) with \(\varphi(e)=1\) for which \(\varphi_n(x)\) is not positive. The direct sum \(\Theta\) of all completely positive maps \(\varphi:S\to M_k(\mathbb C)\) with \(\varphi(e)=1\), \(k\ge1\), has then the required properties. It is injective: if \(\Theta(x)=0\) and \(x=x^*\), then \(x\) and \(-x\) belong to \(C_1\).
+
+Let \(\|y\|=\inf\{r:re_n\pm y\in C_n\}\) for self-adjoint \(y\in M_n(S)\). This is a norm, \(C_n\) is closed, and \(e_n\) is an interior point of \(C_n\). So there is a linear functional \(f\) on \(M_n(S)\) with \(f(y^*)=\overline{f(y)}\), \(f\ge0\) on \(C_n\) and \(f(x)<0\). Let \(\varepsilon_1,\dots,\varepsilon_n\) be the standard basis of \(\mathbb C^n\) and \(s\otimes e_{ij}\) the matrix with the entry \(s\) at the place \((i,j)\). We define \(\varphi:S\to M_n(\mathbb C)\) by \(\langle\varphi(s)\varepsilon_j,\varepsilon_i\rangle=f(s\otimes e_{ij})\). Let \((s_{kl})\in C_m\) and \(v_1,\dots,v_m\in\mathbb C^n\), \(v_l=\sum_j\alpha_{lj}\varepsilon_j\). Then
+\[
+\sum_{k,l}\langle\varphi(s_{kl})v_l,v_k\rangle=f\bigl(\alpha^*(s_{kl})\alpha\bigr)\ge0 .
+\]
+So \(\varphi\) is completely positive. For \(m=n\) and \(v_l=\varepsilon_l\) the same formula gives \(\sum_{k,l}\langle\varphi(x_{kl})\varepsilon_l,\varepsilon_k\rangle=f(x)<0\). So \(\varphi_n(x)\) is not positive. Let \(p\) be the projection onto the range of \(\varphi(e)\). From \(-re\le s\le re\) we get \(-r\varphi(e)\le\varphi(s)\le r\varphi(e)\), and hence \(\varphi(s)=p\varphi(s)p\) for all \(s\in S\). With the inverse of \(\varphi(e)\) in \(pM_n(\mathbb C)p\cong M_k(\mathbb C)\) the map \(\varphi(e)^{-1/2}\varphi(\,\cdot\,)\varphi(e)^{-1/2}\) of \(S\) into \(pM_n(\mathbb C)p\) has the required properties.
+\end{proof}
+
+\subsection*{Injective operator systems}
+
+An operator system \(E\) is \emph{injective} if for operator systems \(S\subseteq T\) every unital completely positive map \(S\to E\) has a unital completely positive extension \(T\to E\). By Arveson's theorem (\unitnumber{oa:arveson-extension-for-arbitrary-operator-systems-and-hilbert-spaces}{Theorem}) \(B(H)\) is injective. So \(E\subseteq B(H)\) is injective if and only if there is a unital completely positive map \(\varphi\) of \(B(H)\) onto \(E\) with \(\varphi^2=\varphi\).
+
+\begin{lemma}[{The range of a completely positive idempotent is a \(C^*\)-algebra (Choi and Effros)}\unittag{0JW2}]\label{oa:choi-effros-product-on-the-range-of-an-idempotent}
+Let \(C\) be a unital \(C^*\)-algebra and \(\varphi:C\to C\) a unital completely positive map with \(\varphi^2=\varphi\). Then the range \(E=\varphi(C)\) is a \(C^*\)-algebra with the product \(x\circ y=\varphi(xy)\) and with the norm and the involution of \(C\). The norm and the order of \(M_n(E)\) as a \(C^*\)-algebra are those of the subspace \(M_n(E)\) of \(M_n(C)\).
+\end{lemma}
+\unitrefs{\cite{OA.2.04:CE77}}
+\begin{proof}
+Let \(x\in E\), \(z=z^*\in C\) and \(\varphi(z)=0\). We apply the Schwarz inequality \(\varphi_2(X^2)\ge\varphi_2(X)^2\) to the self-adjoint matrix \(X=\begin{pmatrix}0&x^*\\x&z\end{pmatrix}\), and then we apply \(\varphi_2\) to the difference. With \(\varphi^2=\varphi\) this gives
+\[
+\begin{pmatrix}0&\varphi(x^*z)\\\varphi(zx)&\varphi(z^2)\end{pmatrix}\ge0 .
+\]
+So \(\varphi(x^*z)=0\) and \(\varphi(zx)=0\). By linearity \(\varphi(xz)=\varphi(zx)=0\) for all \(x\in E\) and all \(z\) in the kernel of \(\varphi\). Hence for \(x,y,w\in E\)
+\[
+(x\circ y)\circ w=\varphi(\varphi(xy)w)=\varphi(xyw)=\varphi(x\varphi(yw))=x\circ(y\circ w).
+\]
+The space \(E\) is closed, \(1\) is a unit, and \(\|x\circ y\|\le\|x\|\,\|y\|\). From \(\|x\|^2=\|\varphi(x)^*\varphi(x)\|\le\|\varphi(x^*x)\|\le\|x\|^2\) we get \(\|x^*\circ x\|=\|x\|^2\). So \(E\) is a \(C^*\)-algebra. The same is true for \(\varphi_n\) and \(M_n(E)\), and a \(C^*\)-algebra has only one \(C^*\)-norm. The order is determined by the norm and the unit.
+\end{proof}
+
+\begin{theorem}[{The injective envelope of an operator system (Hamana)}\unittag{0JW3}]\label{oa:injective-envelope-of-an-operator-system}
+Every operator system \(S\) is contained in an injective operator system \(I(S)\) that is \emph{rigid}: the identity is the only unital completely positive map \(I(S)\to I(S)\) that is the identity on \(S\). \(I(S)\) is unique: if \(I_1\) and \(I_2\) are injective and rigid extensions of \(S\), then there is exactly one unital complete order isomorphism of \(I_1\) onto \(I_2\) that is the identity on \(S\).
+\end{theorem}
+\unitrefs{\cite{OA.2.04:Ham79}}
+\begin{proof}
+Let \(S\subseteq B(H)\). We consider the set \(\mathcal F\) of all unital completely positive maps \(\varphi\) of \(B(H)\) into itself with \(\varphi|_S=\mathrm{id}\), and the seminorms \(p_\varphi(x)=\|\varphi(x)\|\), ordered pointwise. Let \((p_{\varphi_i})\) be a decreasing net of such seminorms. The maps \(\varphi_i\) have a limit point \(\varphi\in\mathcal F\) for the topology of pointwise ultraweak convergence, and \(\|\varphi(x)\|\le\lim_ip_{\varphi_i}(x)\). By Zorn's lemma there is a \(\varphi\in\mathcal F\) for which \(p_\varphi\) is minimal.
+
+We claim that \(\varphi^2=\varphi\) for such a \(\varphi\). The map \(\psi_n=\frac1n(\varphi+\varphi^2+\dots+\varphi^n)\) belongs to \(\mathcal F\) and \(p_{\psi_n}\le p_\varphi\). So \(p_{\psi_n}=p_\varphi\), and
+\[
+\begin{aligned}
+\|\varphi(x)-\varphi^2(x)\|&=p_\varphi(x-\varphi(x))=\|\psi_n(x-\varphi(x))\|\\
+&=\tfrac1n\|\varphi(x)-\varphi^{n+1}(x)\|\le\tfrac2n\|x\|
+\end{aligned}
+\]
+for all \(n\). Hence \(I(S)=\varphi(B(H))\) is injective. Let \(\psi\) be a unital completely positive map of \(I(S)\) into itself with \(\psi|_S=\mathrm{id}\). Then \(\psi\varphi\in\mathcal F\) and \(p_{\psi\varphi}\le p_\varphi\), so \(p_{\psi\varphi}=p_\varphi\) is minimal too, and \((\psi\varphi)^2=\psi\varphi\). For \(x\in I(S)\) the element \(x-\psi(x)\) belongs to the kernel of \(\psi\varphi\), and hence to the kernel of \(\varphi\). So \(x-\psi(x)=\varphi(x-\psi(x))=0\).
+
+If \(I_1\) and \(I_2\) are as in the statement, then the identity of \(S\) has unital completely positive extensions \(\alpha:I_1\to I_2\) and \(\beta:I_2\to I_1\). By rigidity \(\beta\alpha=\mathrm{id}\) and \(\alpha\beta=\mathrm{id}\). In the same way one sees that \(\alpha\) is unique.
+\end{proof}
+
+\(I(S)\) is called the \emph{injective envelope} of \(S\). By \unitnumber{oa:choi-effros-product-on-the-range-of-an-idempotent}{Lemma} it is a \(C^*\)-algebra.
+
+\subsection*{The \(C^*\)-envelope}
+
+Let \(C^*_e(S)\) be the \(C^*\)-subalgebra of \(I(S)\) that is generated by \(S\). It is called the \emph{\(C^*\)-envelope} of \(S\).
+
+\begin{theorem}[{The \(C^*\)-envelope is the smallest \(C^*\)-algebra generated by an operator system (Hamana)}\unittag{0JW4}]\label{oa:c-star-envelope-of-an-operator-system}
+Let \(B\) be a \(C^*\)-algebra and \(\kappa:S\to B\) a unital complete order isomorphism onto a subspace that generates \(B\). There is exactly one homomorphism \(\theta\) of \(B\) onto \(C^*_e(S)\) with \(\theta(\kappa(s))=s\) for \(s\in S\).
+\end{theorem}
+\unitrefs{\cite{OA.2.04:Ham79}; \cite{OA.2.04:Arv69}}
+\begin{proof}
+Let \(B\subseteq B(K)\). Since \(I(S)\) and \(B(K)\) are injective, there are unital completely positive maps \(\theta:B(K)\to I(S)\) and \(\lambda:I(S)\to B(K)\) with \(\theta(\kappa(s))=s\) and \(\lambda(s)=\kappa(s)\) for \(s\in S\). By rigidity \(\theta\lambda=\mathrm{id}\). For \(s\in S\) the Schwarz inequality in the \(C^*\)-algebra \(I(S)\) gives \(\kappa(s)^*\kappa(s)=\lambda(s)^*\lambda(s)\le\lambda(s^*\circ s)\). We apply \(\theta\) and get
+\[
+s^*\circ s=\theta(\kappa(s))^*\circ\theta(\kappa(s))\le\theta(\kappa(s)^*\kappa(s))\le\theta\lambda(s^*\circ s)=s^*\circ s .
+\]
+So we have equality in the Schwarz inequality for \(\theta\) and \(\kappa(s)\), for all \(s\in S\). Therefore \(\kappa(S)\) belongs to the multiplicative domain of \(\theta\) (\unitnumber{oa:cp-lifting-multiplicative-domain}{Lemma}), and the restriction of \(\theta\) to \(B\) is a homomorphism. Its range is generated by \(S\). The uniqueness is clear.
+\end{proof}
+
+So \(C^*_e(S)\) is the smallest \(C^*\)-algebra that is generated by a copy of \(S\): it is a quotient of every other one. For example, if \(S\subseteq C(X)\) separates the points of the compact space \(X\), then \(C^*_e(S)=C(\partial_SX)\), where \(\partial_SX\) is the Shilov boundary of \(S\), the smallest closed subset of \(X\) on which every function in \(S\) attains its maximal absolute value.
+
+\subsection*{Operator algebras}
+
+\begin{theorem}[{Completely contractive homomorphisms have dilations to representations (Arveson)}\unittag{0JW5}]\label{oa:arveson-dilation-of-completely-contractive-homomorphisms}
+Let \(\mathcal A\) be a subalgebra of a unital \(C^*\)-algebra \(C\) with \(1\in\mathcal A\) and \(\varrho:\mathcal A\to B(H)\) a unital completely contractive homomorphism. There is a representation \(\pi\) of \(C\) on a Hilbert space \(K\supseteq H\) such that \(\varrho(a)=P_H\pi(a)|_H\) for all \(a\in\mathcal A\), where \(P_H\) is the projection onto \(H\).
+\end{theorem}
+\unitrefs{\cite{OA.2.04:Arv69}}
+\begin{proof}
+By \unitnumber{oa:completely-bounded-extension-optimal-cb-extension-representation-coefficient}{Theorem} \(\varrho\) has a completely contractive extension \(\Phi:C\to B(H)\). A unital contraction between unital \(C^*\)-algebras is positive (\unitnumber{oa:ce-unital-contraction-positive}{Corollary}). We apply this to the maps \(\Phi_n\) and see that \(\Phi\) is completely positive. Let \(\pi\) be its Stinespring representation.
+\end{proof}
+
+For example, let \(\mathcal A=\{f\in C(\mathbb T):\hat f(n)=0\text{ for }n<0\}\), let \(T\) be a contraction and \(0\le r<1\). For \(u\in\mathbb T\) and \(X=r\bar uT\) the operator
+\[
+p_r(u)=\operatorname{Re}\bigl((1+X)(1-X)^{-1}\bigr)=(1-X^*)^{-1}(1-X^*X)(1-X)^{-1}
+\]
+is positive. So \(\Phi_r(f)=\int_{\mathbb T}f(u)p_r(u)\,du\) is a completely positive map of \(C(\mathbb T)\) into \(B(H)\). From \(p_r(u)=1+\sum_{n\ge1}r^n(\bar u^nT^n+u^nT^{*n})\) we get \(\Phi_r(1)=1\) and \(\Phi_r(f)=f(rT)\) for polynomials \(f\). If \(r\to1\), we see that \(f\mapsto f(T)\) is completely contractive on the polynomials, and it extends to \(\mathcal A\). So the theorem gives another proof for the existence of a unitary dilation of \(T\) (\unitnumber{oa:unitary-dilations-of-one-two-and-three-contractions}{Theorem}(a)).
+
+\subsection*{Notes}
+
+\unitnumber{oa:abstract-characterization-of-operator-systems}{Theorem} and \unitnumber{oa:choi-effros-product-on-the-range-of-an-idempotent}{Lemma} are from \cite{OA.2.04:CE77}. The injective envelope and the \(C^*\)-envelope were constructed by Hamana \cite{OA.2.04:Ham79}. Arveson had introduced the problem of the \(C^*\)-envelope and \unitnumber{oa:arveson-dilation-of-completely-contractive-homomorphisms}{Theorem} in \cite{OA.2.04:Arv69}. Blecher, Ruan and Sinclair \cite{OA.2.04:BRS90} characterized the operator algebras without reference to a Hilbert space: a unital Banach algebra \(\mathcal A\) that is an operator space is completely isometrically isomorphic to a subalgebra of some \(B(H)\) if \(\|1\|=1\) and \(\|ab\|\le\|a\|\,\|b\|\) for all matrices \(a\) and \(b\) over \(\mathcal A\).
+
+\section[{Boundary representations\finmark}]{Boundary representations}\label{oa:OA.2.04:n-ncboundary}
+
+Let \(S\) be an operator system in a \(C^*\)-algebra and \(C^*(S)\) the \(C^*\)-algebra that it generates. All maps on \(S\) are linear. A unital completely positive map \(\psi:S\to B(K)\) is a \emph{dilation} of \(\varphi:S\to B(H)\) if \(H\subseteq K\) and \(\varphi(s)=P_H\psi(s)|_H\) for all \(s\in S\). We call \(\varphi\) \emph{maximal at} \((s,x)\in S\times H\) if \(\psi(s)x=\varphi(s)x\) for all dilations \(\psi\) of \(\varphi\), and \emph{maximal} if this holds for all \((s,x)\). Then every dilation of \(\varphi\) is a direct sum \(\varphi\oplus\psi'\).
+
+\begin{definition}[{Boundary representations}\unittag{0JW6}]\label{oa:boundary-representations-of-operator-systems}
+A \emph{boundary representation} for \(S\) is an irreducible representation \(\pi\) of \(C^*(S)\) such that \(\pi\) is the only unital completely positive extension of \(\pi|_S\) to \(C^*(S)\).
+\end{definition}
+\unitrefs{\cite{OA.2.04:Arv69}}
+
+For a system \(S\) of continuous functions that separates the points of a compact space \(X\) these are the points of the Choquet boundary: the evaluation at \(x\in X\) is a boundary representation for \(S\subseteq C(X)\) if and only if the point measure at \(x\) is the only probability measure \(\mu\) with \(\int s\,d\mu=s(x)\) for all \(s\in S\).
+
+\begin{theorem}[{Every operator system has sufficiently many boundary representations (Davidson and Kennedy)}\unittag{0JW7}]\label{oa:existence-of-sufficiently-many-boundary-representations}
+For every \(n\) and \(s\in M_n(S)\) there is a boundary representation \(\pi\) for \(S\) with \(\|\pi_n(s)\|=\|s\|\).
+\end{theorem}
+\unitrefs{\cite{OA.2.04:DK15}; \cite{OA.2.04:Arv08}}
+
+A completely positive map \(\varphi\ne0\) is \emph{pure} if every completely positive map \(\varphi_1\) for which \(\varphi-\varphi_1\) is completely positive is a multiple of \(\varphi\). The plan of the proof is to extend a pure state step by step to a map that is pure and maximal.
+
+\begin{lemma}[{Maximal completely positive maps are those with the unique extension property}\unittag{0JW8}]\label{oa:maximal-maps-and-unique-extension}
+A unital completely positive map \(\varphi:S\to B(H)\) is maximal if and only if it has exactly one unital completely positive extension to \(C^*(S)\) and this is a representation. If \(\varphi\) is maximal and pure, then this representation is irreducible.
+\end{lemma}
+\unitrefs{\cite{OA.2.04:DM05}; \cite{OA.2.04:Arv08}}
+\begin{proof}
+Let \(\varphi\) be maximal and \(\Phi\) a unital completely positive extension to \(C^*(S)\), which exists by Arveson's theorem. Let \(\pi\) on \(K\supseteq H\) be the Stinespring representation, \(\Phi(a)=P_H\pi(a)|_H\). Then \(\pi|_S\) is a dilation of \(\varphi\). So \(\pi(s)\) maps \(H\) into itself for all \(s\in S\), and hence for all \(s\in C^*(S)\). So \(\Phi=\pi|_H\) is a representation, and it is determined by \(\varphi\).
+
+Conversely let the representation \(\pi\) be the only extension of \(\varphi\), and let \(\psi:S\to B(K)\) be a dilation of \(\varphi\) and \(\Psi\) an extension of \(\psi\) to \(C^*(S)\). Then \(a\mapsto P_H\Psi(a)|_H\) extends \(\varphi\), so it is \(\pi\). For \(s\in S\) and \(x\in H\) the Schwarz inequality gives
+\[
+\|\psi(s)x\|^2\le\langle\Psi(s^*s)x,x\rangle=\langle\pi(s^*s)x,x\rangle=\|\varphi(s)x\|^2=\|P_H\psi(s)x\|^2 .
+\]
+So \(\psi(s)x=\varphi(s)x\).
+
+Finally, if a projection \(q\) commutes with \(\pi(C^*(S))\), then \(s\mapsto q\pi(s)\) and \(s\mapsto(1-q)\pi(s)\) are completely positive with the sum \(\varphi\). If \(\varphi\) is pure, then \(q=q\pi(1)\) is a multiple of \(1\).
+\end{proof}
+
+\begin{lemma}[{Pure dilations that are maximal at one vector}\unittag{0JW9}]\label{oa:pure-dilations-that-are-maximal-at-a-vector}
+Let \(\varphi:S\to B(H)\) be unital, completely positive and pure, and let \((s_0,x_0)\in S\times H\). Then \(\varphi\) has a pure dilation, on \(H\) or on \(H\oplus\mathbb C\), that is maximal at \((s_0,x_0)\).
+\end{lemma}
+\unitrefs{\cite{OA.2.04:DK15}}
+\begin{proof}
+Let \(\varphi\) not be maximal at \((s_0,x_0)\). For a dilation \(\varrho\) on \(K\) we can compress \(\varrho\) to the span of \(H\) and \(\varrho(s_0)x_0\) without a change of \(\varrho(s_0)x_0\). The unital completely positive maps of \(S\) into \(B(H\oplus\mathbb C)\) form a compact space for the topology of pointwise ultraweak convergence. So among the dilations \(\psi\) of \(\varphi\) on \(H\oplus\mathbb C\) there is one for which the second component \(\eta\) of \(\psi(s_0)x_0\) has the largest possible absolute value, and we may assume that \(\eta>0\). From now on \(\eta\) is this number. Let \(X\) be the set of all dilations \(\psi\) on \(H\oplus\mathbb C\) with
+\[
+\psi(s_0)x_0=(\varphi(s_0)x_0,\eta).
+\]
+They are maximal at \((s_0,x_0)\), because \(\|\varrho(s_0)x_0\|^2\le\|\varphi(s_0)x_0\|^2+\eta^2\) for all dilations \(\varrho\) of \(\varphi\). \(X\) is a compact convex set. Let \(\psi_0\) be an extreme point of \(X\). We show that \(\psi_0\) is pure.
+
+Let \(\psi_0=\psi_1+\psi_2\) with completely positive maps \(\psi_i\). We may replace \(\psi_i\) by \((1-2\varepsilon)\psi_i+\varepsilon\psi_0\) with a small \(\varepsilon>0\). So we can assume that the operators \(\psi_i(1)\) are invertible. The compression of \(\psi_i\) to \(H\) is \(\lambda_i\varphi\) with a number \(\lambda_i>0\), because \(\varphi\) is pure, and \(\lambda_1+\lambda_2=1\). As \(\psi_i(1)\) is positive and invertible and its corner on \(H\) is \(\lambda_i1\), we can write
+\[
+\psi_i(1)=\gamma_i^*\gamma_i,\qquad\gamma_i=\begin{pmatrix}\lambda_i^{1/2}&y_i\\0&\beta_i\end{pmatrix}
+\]
+with \(y_i\in H\), considered as an operator \(\mathbb C\to H\), and \(\beta_i>0\). From \(\psi_1(1)+\psi_2(1)=1\) we get
+\[
+\lambda_1^{1/2}y_1+\lambda_2^{1/2}y_2=0,\qquad\|y_1\|^2+\beta_1^2+\|y_2\|^2+\beta_2^2=1 .\tag{1}
+\]
+The maps \(\tau_i(s)=(\gamma_i^{-1})^*\psi_i(s)\gamma_i^{-1}\) are unital and completely positive. Since \(\gamma_i^{-1}\) maps \(x\in H\) to \(\lambda_i^{-1/2}x\), they are dilations of \(\varphi\). Let \(\tau_i(s_0)x_0=(\varphi(s_0)x_0,\eta_i)\). Then \(|\eta_i|\le\eta\). The second component of \(\psi_i(s_0)x_0=\gamma_i^*\tau_i(s_0)\gamma_ix_0\) is
+\[
+\lambda_i^{1/2}\bigl(\langle\varphi(s_0)x_0,y_i\rangle+\beta_i\eta_i\bigr).
+\]
+We take the sum over \(i\) and use (1):
+\[
+\eta=\lambda_1^{1/2}\beta_1\eta_1+\lambda_2^{1/2}\beta_2\eta_2\le(\lambda_1^{1/2}\beta_1+\lambda_2^{1/2}\beta_2)\,\eta\le(\beta_1^2+\beta_2^2)^{1/2}\eta\le\eta .
+\]
+Since \(\eta>0\), we have equality everywhere. So \(\eta_1=\eta_2=\eta\), \(y_1=y_2=0\) and \(\beta_i=\lambda_i^{1/2}\). Therefore \(\gamma_i=\lambda_i^{1/2}1\), \(\tau_i\in X\) and \(\psi_0=\lambda_1\tau_1+\lambda_2\tau_2\). As \(\psi_0\) is an extreme point of \(X\), \(\tau_i=\psi_0\) and \(\psi_i=\lambda_i\psi_0\).
+\end{proof}
+
+\begin{proposition}[{Pure maps have pure maximal dilations}\unittag{0JWA}]\label{oa:pure-maps-have-pure-maximal-dilations}
+Every pure unital completely positive map \(\varphi:S\to B(H)\) has a pure maximal dilation.
+\end{proposition}
+\unitrefs{\cite{OA.2.04:DK15}}
+\begin{proof}
+If \(\varphi\) is maximal at \((s,x)\), then so is every dilation of \(\varphi\). We well-order the set \(S\times H\) and construct by transfinite induction an increasing family of pure dilations: in the step that belongs to \((s,x)\) we apply \unitnumber{oa:pure-dilations-that-are-maximal-at-a-vector}{Lemma}, and at limit numbers we take the union of the Hilbert spaces and the map on its completion whose compressions are the maps constructed before. This map \(\psi\) is pure: if \(\psi=\psi_1+\psi_2\) with completely positive maps, then the compressions of \(\psi_1\) to the smaller spaces \(H_\alpha\) are \(t_\alpha\varphi_\alpha\), and \(t_\alpha1\) is the compression of \(\psi_1(1)\). So \(t_\alpha\) does not depend on \(\alpha\), and \(\psi_1=t\psi\). At the end we get a pure dilation \(\varphi^{(1)}\) on a space \(H^{(1)}\) that is maximal at all \((s,x)\) with \(x\in H\). We repeat this with \(\varphi^{(1)}\), and so on. The limit of the sequence \(\varphi^{(k)}\) is pure and maximal at all \((s,x)\) with \(x\in\bigcup_kH^{(k)}\), and by continuity it is maximal.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:existence-of-sufficiently-many-boundary-representations}{Theorem}]
+Let \(T=\begin{pmatrix}0&s\\s^*&0\end{pmatrix}\in M_{2n}(S)\). This is a self-adjoint element with \(\|T\|=\|s\|\), and \(T\) and \(-T\) are unitarily equivalent. So the set of the states \(f\) of the operator system \(M_{2n}(S)\) with \(f(T)=\|T\|\) is not empty. It is a closed face of the state space. Let \(f_0\) be an extreme point of it. Then \(f_0\) is an extreme point of the state space, that is, a pure map of \(M_{2n}(S)\) into \(B(\mathbb C)\). By \unitnumber{oa:pure-maps-have-pure-maximal-dilations}{Proposition} and \unitnumber{oa:maximal-maps-and-unique-extension}{Lemma} there are an irreducible representation \(\sigma\) of \(M_{2n}(C^*(S))\) whose restriction to \(M_{2n}(S)\) is maximal, and a unit vector \(e\) with \(f_0(a)=\langle\sigma(a)e,e\rangle\) for \(a\in M_{2n}(S)\). So \(\|\sigma(T)\|=\|T\|\). Up to equivalence \(\sigma=\pi_{2n}\) with an irreducible representation \(\pi\) of \(C^*(S)\) on a space \(H\). If \(\psi:S\to B(K)\) is a dilation of \(\pi|_S\), then \(\psi_{2n}\) is a dilation of the restriction of \(\sigma\) to \(M_{2n}(S)\). So \(\mathbb C^{2n}\otimes H\) is invariant under \(\psi_{2n}(M_{2n}(S))\), and \(H\) is invariant under \(\psi(S)\). Hence \(\pi|_S\) is maximal, and \(\pi\) is a boundary representation. From \(\|\pi_{2n}(T)\|=\|T\|\) we get \(\|\pi_n(s)\|=\|s\|\).
+\end{proof}
+
+\begin{corollary}[{The boundary representations determine the \(C^*\)-envelope}\unittag{0JWB}]\label{oa:boundary-representations-determine-the-c-star-envelope}
+Let \(J\) be the intersection of the kernels of all boundary representations for \(S\). Then \(C^*(S)/J\) is the \(C^*\)-envelope of \(S\), and \(J\) is the largest closed ideal of \(C^*(S)\) such that the quotient map is completely isometric on \(S\).
+\end{corollary}
+\unitrefs{\cite{OA.2.04:Arv69}; \cite{OA.2.04:DK15}}
+\begin{proof}
+Let \(\theta:C^*(S)\to C^*_e(S)\) be the homomorphism of \unitnumber{oa:c-star-envelope-of-an-operator-system}{Theorem}. It is completely isometric on \(S\), and if \(J'\) is an ideal such that the quotient map is completely isometric on \(S\), then \(J'\subseteq\ker\theta\) by the same theorem for \(C^*(S)/J'\). By \unitnumber{oa:existence-of-sufficiently-many-boundary-representations}{Theorem} this applies to \(J'=J\). Conversely let \(\pi\) be a boundary representation on \(H\). The map \(\theta(s)\mapsto\pi(s)\), \(s\in S\), has a unital completely positive extension \(\omega:C^*_e(S)\to B(H)\). Then \(\omega\theta\) is an extension of \(\pi|_S\), so \(\omega\theta=\pi\) and \(\ker\theta\subseteq\ker\pi\).
+\end{proof}
+
+For example, let \(C\) be generated by unitaries \(u_i\) and let \(S\) be the span of \(1\) and all \(u_i\), \(u_i^*\). A unital completely positive map on \(C\) that maps the \(u_i\) to unitaries is a representation. So every irreducible representation of \(C\) is a boundary representation for \(S\), and \(C^*_e(S)=C\).
+
+\subsection*{Notes}
+
+Boundary representations were introduced by Arveson \cite{OA.2.04:Arv69}, who asked whether there are enough of them. Dritschel and McCullough \cite{OA.2.04:DM05} constructed maximal dilations. For separable operator systems Arveson \cite{OA.2.04:Arv08} proved that \(\|s\|\) is the supremum of the norms \(\|\pi_n(s)\|\) over all boundary representations \(\pi\), and Kleski \cite{OA.2.04:Kle14} proved that the supremum is attained. Davidson and Kennedy \cite{OA.2.04:DK15} proved \unitnumber{oa:existence-of-sufficiently-many-boundary-representations}{Theorem} in general, and we have followed their proof. They attribute its last step to Kleski. It uses a pure state of \(M_n(C^*(S))\) that attains the norm of \(s^*s\). We have taken a state of \(M_{2n}(S)\) and the element \(T\) instead, because the restriction of a pure state of \(M_n(C^*(S))\) to \(M_n(S)\) need not be pure. For example, let \(S\subset M_2(\mathbb C)\) be the span of \(1\), \(e_{12}\) and \(e_{21}\), let \(n=1\) and \(s=e_{12}\). The only state of \(M_2(\mathbb C)\) with the value \(1\) at \(s^*s=e_{22}\) is the vector state of the second basis vector. It is \(0\) at \(e_{12}\) and \(e_{21}\), and so its restriction to \(S\) is the mean of the two states with the value \(\frac12\) and with the value \(-\frac12\) at \(e_{12}\) and \(e_{21}\).
 
 \section{Dual matrix orders and tensor products}\label{oa:OA.2.04:g7}
 
@@ -3241,6 +3545,69 @@ Summing \(k,\ell\) proves (9). The matrix-coordinate argument above makes \(D'\c
 \end{proof}
 
 \unitrefs{\cite[{Proposition 2.1}]{OA.2.04:Haa85}}
+
+\section[{Quantum Markov semigroups\finmark}]{Quantum Markov semigroups}\label{oa:OA.2.04:n-lindblad}
+
+Let \(H\) be a Hilbert space and \(L\) a bounded linear map of \(B(H)\) into itself. The operators \(e^{tL}\), \(t\ge0\), form a norm-continuous semigroup, and every norm-continuous one-parameter semigroup has this form (for groups this is \unitnumber{oa:dfd-a-uniformly-operator-norm-continuous-group-on-a-banach-space-has-a-unique-bounded-expon}{Theorem}, and the proof for semigroups is the same). We ask when the maps \(e^{tL}\) are completely positive.
+
+\begin{theorem}[{Generators of norm-continuous semigroups of completely positive maps (Gorini, Kossakowski and Sudarshan; Lindblad)}\unittag{0JVT}]\label{oa:generators-of-norm-continuous-completely-positive-semigroups}
+The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] \(e^{tL}\) is completely positive for all \(t\ge0\).
+\item[(b)] \(L(x^*)=L(x)^*\) for all \(x\), and if \(a_1,\dots,a_n,b_1,\dots,b_n\in B(H)\) satisfy \(\sum_ia_ib_i=0\), then
+\[
+\sum_{i,j=1}^nb_i^*L(a_i^*a_j)b_j\ge0 .\tag{1}
+\]
+\item[(c)] \(L(x)=\Phi(x)+Kx+xK^*\) with a completely positive map \(\Phi\) of \(B(H)\) into itself and an operator \(K\in B(H)\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.2.04:GKS76}; \cite{OA.2.04:Lin76}; \cite{OA.2.04:CE79}}
+\begin{proof}
+(c) implies (a): The map \(\mathcal K(x)=Kx+xK^*\) satisfies \(e^{t\mathcal K}(x)=e^{tK}xe^{tK^*}\). So \(e^{t\mathcal K}\) and \(e^{t\Phi}=\sum_n\frac{t^n}{n!}\Phi^n\) are completely positive. By the product formula, whose proof in \unitnumber{oa:bounded-operator-norm-lie-trotter-formula}{Theorem} is valid in every Banach algebra, the same is true for
+\[
+e^{tL}=\lim_{n\to\infty}\bigl(e^{t\Phi/n}e^{t\mathcal K/n}\bigr)^n .
+\]
+
+(a) implies (b): Since \(e^{tL}\) commutes with the involution, so does \(L\). If \(\sum_ia_ib_i=0\), then the function \(t\mapsto\sum_{i,j}b_i^*e^{tL}(a_i^*a_j)b_j\) has positive values and vanishes for \(t=0\). Its derivative at \(0\) is the sum in (1).
+
+(b) implies (c): We fix a unit vector \(e\in H\). For \(\xi\in H\) let \(\theta_\xi\) be the operator \(\eta\mapsto\langle\eta,e\rangle\xi\). We have \(x\theta_\xi=\theta_{x\xi}\) and \(\theta_\xi^*\theta_\xi=\|\xi\|^2\theta_e\). Let \(c=\langle L(\theta_e)e,e\rangle\). This is a real number. We define \(K\in B(H)\) by
+\[
+K\xi=L(\theta_\xi)e-\tfrac c2\xi
+\]
+and \(\Phi(x)=L(x)-Kx-xK^*\). Let \(x_1,\dots,x_n\in B(H)\), \(\xi_1,\dots,\xi_n\in H\) and \(\zeta=\sum_jx_j\xi_j\). By \unitnumber{oa:cp-the-gram-criterion-for-positive-amplifications-and-closure-under-composition}{Proposition} we have to show that \(\sum_{i,j}\langle\Phi(x_i^*x_j)\xi_j,\xi_i\rangle\ge0\). We apply (1) to
+\[
+a_0=-\theta_\zeta,\quad b_0=\theta_e,\qquad a_i=x_i,\quad b_i=\theta_{\xi_i}\quad(1\le i\le n).
+\]
+Here \(\sum_{i\ge0}a_ib_i=-\theta_\zeta+\sum_i\theta_{x_i\xi_i}=0\), \(b_0e=e\) and \(b_ie=\xi_i\). So the quadratic form of (1) at the vector \(e\) is
+\[
+\sum_{i,j=1}^n\langle L(x_i^*x_j)\xi_j,\xi_i\rangle-2\operatorname{Re}\sum_{i=1}^n\langle L(x_i^*\theta_\zeta)e,\xi_i\rangle+\langle L(\theta_\zeta^*\theta_\zeta)e,e\rangle\ge0 .
+\]
+The last term is \(c\|\zeta\|^2\). Since \(x_i^*\theta_\zeta=\theta_{x_i^*\zeta}\), we have
+\[
+\sum_i\langle L(x_i^*\theta_\zeta)e,\xi_i\rangle=\sum_i\langle(K+\tfrac c2)x_i^*\zeta,\xi_i\rangle=\sum_{i,j}\langle Kx_i^*x_j\xi_j,\xi_i\rangle+\tfrac c2\|\zeta\|^2 .
+\]
+Therefore \(0\le\sum_{i,j}\langle(L(x_i^*x_j)-Kx_i^*x_j-x_i^*x_jK^*)\xi_j,\xi_i\rangle=\sum_{i,j}\langle\Phi(x_i^*x_j)\xi_j,\xi_i\rangle\).
+\end{proof}
+
+A map with the property (b) is called \emph{conditionally completely positive}.
+
+\begin{corollary}[{The form of the generators of unital normal completely positive semigroups}\unittag{0JVU}]\label{oa:gorini-kossakowski-sudarshan-lindblad-form}
+Let \((T_t)_{t\ge0}\) be a norm-continuous semigroup of normal completely positive maps of \(B(H)\) into itself with \(T_t(1)=1\). There are a self-adjoint \(h\in B(H)\) and operators \(v_j\in B(H)\) such that \(\sum_jv_j^*v_j\) converges strongly and the generator of the semigroup is
+\[
+L(x)=i[h,x]+\sum_j\Bigl(v_j^*xv_j-\tfrac12v_j^*v_jx-\tfrac12xv_j^*v_j\Bigr).\tag{2}
+\]
+Conversely every operator \(L\) of this form is the generator of such a semigroup.
+\end{corollary}
+\unitrefs{\cite{OA.2.04:GKS76}; \cite{OA.2.04:Lin76}}
+\begin{proof}
+Let \(L=\lim_{t\to0}\frac1t(T_t-1)\). It is a norm limit of normal maps, so it is normal. We have \(L(1)=0\). Let \(\Phi\) and \(K\) be as in \unitnumber{oa:generators-of-norm-continuous-completely-positive-semigroups}{Theorem}. The map \(\Phi\) is normal, and so it has the form \(\Phi(x)=\sum_jv_j^*xv_j\) by the theorem of Kraus \cite{OA.2.04:Kra71}. To see this, we write \(\Phi(x)=V^*\sigma(x)V\) with a unital representation \(\sigma\) of \(B(H)\) on a Hilbert space in which the vectors \(\sigma(y)V\xi\) with \(y\in B(H)\) and \(\xi\in H\) span a dense subspace (\unitnumber{oa:cp-stinespring-dilation-with-a-normal-commutant-action-for-nonunital-algebras}{Theorem}). The functionals \(x\mapsto\langle\sigma(x)\sigma(y)V\xi,\sigma(z)V\eta\rangle=\langle\Phi(z^*xy)\xi,\eta\rangle\) are normal, and so \(\sigma\) is normal. Hence we may assume that \(\sigma(x)=x\otimes1\) on \(H\otimes F\) with a Hilbert space \(F\) (\unitnumber{oa:a-normal-unital-representation-of-b-k-has-the-amplification-multiplicity-space-given-by-one-matrix-unit-corner}{Lemma}). If \((f_j)\) is an orthonormal basis of \(F\), then \(V\xi=\sum_jv_j\xi\otimes f_j\) with operators \(v_j\in B(H)\). For every \(x\in B(H)\) the sum \(\sum_jxv_j\xi\otimes f_j\) converges in norm to \((x\otimes1)V\xi\), and so \(\sum_jv_j^*xv_j\) converges strongly to \(V^*(x\otimes1)V\). From \(0=L(1)=\Phi(1)+K+K^*\) we get \(K=-\frac12\Phi(1)+ih\) with a self-adjoint \(h\), and this gives (2). Conversely let \(\sum_jv_j^*v_j\) converge strongly, and let \((f_j)\) be an orthonormal basis of a Hilbert space \(F\). Then \(V\xi=\sum_jv_j\xi\otimes f_j\) defines a bounded operator \(V:H\to H\otimes F\). So \(\sum_jv_j^*xv_j\) converges strongly to \(V^*(x\otimes1)V\), and this is a normal completely positive map of \(x\). Hence (2) has the form (c) of the theorem with \(K=ih-\frac12\sum_jv_j^*v_j\), and \(L\) is normal. The maps \(e^{tL}\) are norm limits of normal maps, so they are normal, and \(e^{tL}(1)=1\), because \(L(1)=0\).
+\end{proof}
+
+The operators \(h\) and \(v_j\) are not unique. For example, (2) does not change if \(v_j\) is replaced by \(v_j+\lambda_j1\) and \(h\) by \(h-\frac i2\sum_j(\bar\lambda_jv_j-\lambda_jv_j^*)\), where only finitely many \(\lambda_j\in\mathbb C\) are not \(0\). If \(H\) has finite dimension, then \(\varrho\mapsto\operatorname{Tr}(\varrho T_t(\,\cdot\,))\) is the evolution of the states of a quantum system that interacts with an environment without memory. The adjoint form of (2) for density matrices is \(\varrho\mapsto-i[h,\varrho]+\sum_j(v_j\varrho v_j^*-\frac12v_j^*v_j\varrho-\frac12\varrho v_j^*v_j)\).
+
+\subsection*{Notes}
+
+The theorem was proved by Gorini, Kossakowski and Sudarshan \cite{OA.2.04:GKS76} for matrix algebras and by Lindblad \cite{OA.2.04:Lin76} for normal maps of \(B(H)\) and of other hyperfinite algebras. Christensen and Evans \cite{OA.2.04:CE79} extended it to normal maps of an arbitrary von Neumann algebra \(M\). There too \(\Phi\) can be chosen as a normal map of \(M\) into itself, with \(K\in M\).
 
 \section{Abelian targets and finite-dimensional approximation}\label{oa:OA.2.04:g9}
 
@@ -4892,31 +5259,47 @@ In particular, \(d<\eta\) gives the improved bound \(\sqrt{2\eta}\). This unitar
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak03b}
+\bibitem[Arv08]{OA.2.04:Arv08} W. Arveson, \emph{The noncommutative Choquet boundary}, J. Amer. Math. Soc. \textbf{21} (2008), 1065--1084.
 \bibitem[Arv69]{OA.2.04:Arv69} W. Arveson, \emph{Subalgebras of C*-algebras}, 1969.
 \bibitem[Arv77]{OA.2.04:Arv77} William Arveson, \emph{Notes on Extensions of C*-Algebras}, Duke Mathematical Journal 44, 329–355, 1977.
 \bibitem[Bla17a]{OA.2.04:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.2.04:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla98]{OA.2.04:Bla98} Bruce Blackadar, \emph{K-Theory for Operator Algebras}, second edition, 1998.
+\bibitem[BRS90]{OA.2.04:BRS90} D. P. Blecher, Z.-J. Ruan and A. M. Sinclair, \emph{A characterization of operator algebras}, J. Funct. Anal. \textbf{89} (1990), 188--201.
 \bibitem[CE76a]{OA.2.04:CE76a} Man-Duen Choi and Edward Effros, \emph{The completely positive lifting problem for C*-algebras}, Annals of Mathematics 104, 1976.
+\bibitem[CE77]{OA.2.04:CE77} M.-D. Choi and E. G. Effros, \emph{Injectivity and operator spaces}, J. Funct. Anal. \textbf{24} (1977), 156--209.
 \bibitem[Cho74]{OA.2.04:Cho74} Man-Duen Choi, \emph{A Schwarz inequality for positive linear maps on C*-algebras}, Illinois Journal of Mathematics 18, 1974.
 \bibitem[Cho75]{OA.2.04:Cho75} Man-Duen Choi, \emph{Completely positive linear maps on complex matrices}, Linear Algebra and its Applications 10, 1975.
+\bibitem[CE79]{OA.2.04:CE79} E. Christensen and D. E. Evans, \emph{Cohomology of operator algebras and quantum dynamical semigroups}, J. London Math. Soc. (2) \textbf{20} (1979), 358--368.
+\bibitem[CES87]{OA.2.04:CES87} E. Christensen, E. G. Effros and A. M. Sinclair, \emph{Completely bounded multilinear maps and \(C^*\)-algebraic cohomology}, Invent. Math. \textbf{90} (1987), 279--296.
+\bibitem[CS87]{OA.2.04:CS87} E. Christensen and A. M. Sinclair, \emph{Representations of completely bounded multilinear operators}, J. Funct. Anal. \textbf{72} (1987), 151--181.
+\bibitem[DK15]{OA.2.04:DK15} K. R. Davidson and M. Kennedy, \emph{The Choquet boundary of an operator system}, Duke Math. J. \textbf{164} (2015), 2989--3004.
 \bibitem[Dav57]{OA.2.04:Dav57} Chandler Davis, \emph{A Schwarz inequality for convex operator functions}, 1957.
+\bibitem[DM05]{OA.2.04:DM05} M. A. Dritschel and S. A. McCullough, \emph{Boundary representations for families of representations of operator algebras and spaces}, J. Operator Theory \textbf{53} (2005), 159--167.
 \bibitem[EH85]{OA.2.04:EH85} Edward G. Effros and Uffe Haagerup, \emph{Lifting problems and local reflexivity for C*-algebras}, Duke Mathematical Journal 52, 103–128, 1985.
 \bibitem[ER88]{OA.2.04:ER88} Edward G. Effros and Zhong-Jin Ruan, \emph{On matricially normed spaces}, Pacific Journal of Mathematics 132, 1988.
+\bibitem[ER91]{OA.2.04:ER91} E. G. Effros and Z.-J. Ruan, \emph{Self-duality for the Haagerup tensor product and Hilbert space factorizations}, J. Funct. Anal. \textbf{100} (1991), 257--284.
 \bibitem[Erd15]{OA.2.04:Erd15} John M. Erdman, \emph{Functional Analysis and Operator Algebras: An Introduction}, 2015.
 \bibitem[Gab22]{OA.2.04:Gab22} James Gabe, \emph{Lifting theorems for completely positive maps}, arXiv:1508.00389v4, 2022.
+\bibitem[GPRR23]{OA.2.04:GPRR23} Luca Giorgetti, Arthur J. Parzygnat, Alessio Ranallo and Benjamin P. Russo, \emph{Bayesian inversion and the Tomita–Takesaki modular group}, The Quarterly Journal of Mathematics, arXiv:2112.03129v3, 2023.
+\bibitem[GKS76]{OA.2.04:GKS76} V. Gorini, A. Kossakowski and E. C. G. Sudarshan, \emph{Completely positive dynamical semigroups of \(N\)-level systems}, J. Math. Phys. \textbf{17} (1976), 821--825.
 \bibitem[GMS14]{OA.2.04:GMS14} Ved Prakash Gupta, Prabha Mandayam and V. S. Sunder, \emph{The Functional Analysis of Quantum Information Theory}, arXiv:1410.7188, 2014.
 \bibitem[GMS15a]{OA.2.04:GMS15a} Ved Prakash Gupta, Prabha Mandayam and V. S. Sunder, \emph{The Functional Analysis of Quantum Information Theory — a collection of notes based on lectures by Gilles Pisier, K. R. Parthasarathy, Vern Paulsen and Andreas Winter}, arXiv:1410.7188v3, 2015.
-\bibitem[GPRR23]{OA.2.04:GPRR23} Luca Giorgetti, Arthur J. Parzygnat, Alessio Ranallo and Benjamin P. Russo, \emph{Bayesian inversion and the Tomita–Takesaki modular group}, The Quarterly Journal of Mathematics, arXiv:2112.03129v3, 2023.
 \bibitem[Haa85]{OA.2.04:Haa85} Uffe Haagerup, \emph{A new proof of the equivalence of injectivity and hyperfiniteness for factors on a separable Hilbert space}, JFA 62, 1985.
+\bibitem[Ham79]{OA.2.04:Ham79} M. Hamana, \emph{Injective envelopes of operator systems}, Publ. Res. Inst. Math. Sci. \textbf{15} (1979), 773--785.
 \bibitem[HP03]{OA.2.04:HP03} Frank Hansen and Gert K. Pedersen, \emph{Jensen's operator inequality}, 2003.
 \bibitem[Kad52]{OA.2.04:Kad52} Richard V. Kadison, \emph{A generalized Schwarz inequality and algebraic invariants for operator algebras}, Annals of Mathematics 56, 1952.
 \bibitem[KW24c]{OA.2.04:KW24c} Sumeet Khatri and Mark M. Wilde, \emph{Principles of Quantum Communication Theory: A Modern Approach}, Author book manuscript, arXiv:2011.04672, 2024.
+\bibitem[Kle14]{OA.2.04:Kle14} C. Kleski, \emph{Boundary representations and pure completely positive maps}, J. Operator Theory \textbf{71} (2014), 45--62.
+\bibitem[Kra71]{OA.2.04:Kra71} K. Kraus, \emph{General state changes in quantum theory}, Ann. Physics \textbf{64} (1971), 311--335.
+\bibitem[Lin76]{OA.2.04:Lin76} G. Lindblad, \emph{On the generators of quantum dynamical semigroups}, Comm. Math. Phys. \textbf{48} (1976), 119--130.
 \bibitem[Ole12]{OA.2.04:Ole12} Kristian Knudsen Olesen, \emph{The Connes Embedding Problem: Sofic groups and the QWEP Conjecture}, 2012.
+\bibitem[PS87]{OA.2.04:PS87} V. I. Paulsen and R. R. Smith, \emph{Multilinear maps and tensor norms on operator systems}, J. Funct. Anal. \textbf{73} (1987), 258--276.
+\bibitem[Pis03]{OA.2.04:Pis03} G. Pisier, \emph{Introduction to Operator Space Theory}, London Math. Soc. Lecture Note Ser. \textbf{294}, Cambridge Univ. Press, Cambridge, 2003.
 \bibitem[Rua88]{OA.2.04:Rua88} Zhong-Jin Ruan, \emph{Subspaces of C*-algebras}, Journal of Functional Analysis 76, 1988.
 \bibitem[Sch38]{OA.2.04:Sch38} I. J. Schoenberg, \emph{Metric spaces and positive definite functions}, Transactions of the American Mathematical Society 44(3), 522–536, 1938.
-\bibitem[Sti55]{OA.2.04:Sti55} W. Forrest Stinespring, \emph{Positive functions on C*-algebras}, Proceedings of the American Mathematical Society 6, 1955.
 \bibitem[SU19]{OA.2.04:SU19} Tatiana Shulman and Otgonbayar Uuye, \emph{Approximations of subhomogeneous algebras}, Bulletin of the Australian Mathematical Society 100, 328–337, arXiv:1203.4956, 2019.
+\bibitem[Sti55]{OA.2.04:Sti55} W. Forrest Stinespring, \emph{Positive functions on C*-algebras}, Proceedings of the American Mathematical Society 6, 1955.
 \bibitem[Tak03a]{OA.2.04:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.2.04:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak79]{OA.2.04:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.

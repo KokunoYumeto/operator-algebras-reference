@@ -4,6 +4,7 @@
 \begin{chapterintro}
 An action of a subgroup induces an action of the whole group. The chapter treats Green's and Mackey's theorems on covariant representations, systems of imprimitivity and Weyl systems, and characterizes the induced actions on von Neumann algebras.
 \end{chapterintro}
+\begin{finished}Section~\ref{oa:OA.5.05:n-mackeymachine} of this chapter is finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:every-nonzero-nondegenerate-covariant-representation-of-a-transitive-locally-compact-space-is-faithful-on-c0}{Faithfulness on \(C_0\) in a transitive covariant representation} \mainref{oa:every-nonzero-nondegenerate-covariant-representation-of-a-transitive-locally-compact-space-is-faithful-on-c0}
@@ -18,6 +19,8 @@ An action of a subgroup induces an action of the whole group. The chapter treats
 \item \unitlink{oa:weyl-recognition-dual-spectral-lemma}{Dual unitary representations and representations of \(C_0(G)\)} \mainref{oa:weyl-recognition-dual-spectral-lemma}
 \item \unitlink{oa:equivariant-central-inclusion-of-the-quotient-algebra-characterizes-induced-actions-with-conjugacy-of-fibers}{Characterization of induced von Neumann actions} \mainref{oa:equivariant-central-inclusion-of-the-quotient-algebra-characterizes-induced-actions-with-conjugacy-of-fibers}
 \item \unitlink{oa:stable-return-lifted-return-system}{Central suspensions and return algebras} \mainref{oa:stable-return-lifted-return-system}
+\item \unitlink{oa:mackey-description-of-irreducible-representations-of-group-extensions}{Mackey's theory of group extensions} \mainref{oa:mackey-description-of-irreducible-representations-of-group-extensions}
+\item \unitlink{oa:irreducible-representations-of-regular-semidirect-products}{The method of little groups} \mainref{oa:irreducible-representations-of-regular-semidirect-products}
 \end{mainresults}
 
 \section{Induced representations and imprimitivity}\label{oa:OA.5.05:g1}
@@ -1103,6 +1106,57 @@ of complex dimension two. The coset algebra acts by every diagonal matrix. In pa
 This calculation does not refute imprimitivity. It shows why its morphisms must preserve the coset multiplication action as well as the group action. Rieffel, \href{https://math.berkeley.edu/~rieffel/papers/rieffel-C-induced.pdf}{\emph{Induced representations of \(C^*\)-algebras}} (1974), Theorem 7.18, and Green, \href{https://projecteuclid.org/euclid.acta/1485889984}{\emph{The local structure of twisted covariance algebras}}, Acta Math. 140 (1978), Theorem 6, provide context; the \unitlink{oa:OA.5.05:s4}{converse imprimitivity theorem} is proved and \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/OA-FLOW/OA-FLOW-L46.html}{every covariant-system intertwiner} is identified in this reference. Both arguments retain the coset multiplication action.
 \end{example}
 \unitrefs{\cite[{§6, Theorem 6.23 and Corollary 6.25, pp. 239–240; §7, Theorem 7.18, pp. 252–253}]{OA.5.05:Rie74}; \cite[{X §4, Theorem 4.7, pp. 296–299, reconstruction and uniqueness from the full imprimitivity system}]{OA.5.05:Tak03a}}
+
+\section[{Representations of group extensions\finmark}]{Representations of group extensions}\label{oa:OA.5.05:n-mackeymachine}
+
+Let \(G\) be a second countable locally compact group and \(N\) a closed normal subgroup of type I. All representations are unitary and act on separable Hilbert spaces. \(G\) acts on the irreducible representations \(\sigma\) of \(N\) by \((g\sigma)(n)=\sigma(g^{-1}ng)\). The action is continuous for the topology of \(\widehat N\). So it is a Borel action on the standard Borel space \(\widehat N\), and \(N\) acts trivially. For \(\sigma\in\widehat N\) let \(G_\sigma=\{g:g\sigma\cong\sigma\}\) be the stabilizer. It is a subgroup of \(G\) that contains \(N\), and it is closed: the elements of its closure map the kernel of \(\sigma\) in \(C^*(N)\) onto itself, and \(\sigma\) is determined by its kernel (\unitnumber{oa:glimm-characterizations-of-type-one}{Theorem}). We say that \(N\) is \emph{regularly embedded} if there is a sequence of \(G\)-invariant Borel sets in \(\widehat N\) such that any two different orbits are separated by one of them.
+
+\begin{theorem}[{Irreducible representations of a group with a regularly embedded normal subgroup of type I (Mackey)}\unittag{0JVP}]\label{oa:mackey-description-of-irreducible-representations-of-group-extensions}
+Let \(N\) be regularly embedded.
+\begin{enumerate}
+\item[(a)] Let \(\sigma\in\widehat N\), and let \(\varrho\) be an irreducible representation of \(G_\sigma\) whose restriction to \(N\) is a multiple of \(\sigma\). Then \(\operatorname{Ind}_{G_\sigma}^G\varrho\) is irreducible. For two such representations \(\varrho\) and \(\varrho'\) of \(G_\sigma\) the induced representations are equivalent only if \(\varrho\) and \(\varrho'\) are equivalent.
+\item[(b)] Every irreducible representation of \(G\) is equivalent to a representation as in (a), and the orbit \(G\sigma\) is uniquely determined by it.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.5.05:Mac58}; \cite{OA.5.05:KT13}}
+\begin{proof}
+Let \(\pi\) be a representation of \(G\) on \(H\). By \unitnumber{oa:canonical-decomposition-of-representations-of-type-one-algebras}{Theorem} the restriction \(\pi|_N\) has the form \(\int^\oplus_{\widehat N}\tau\otimes1_{K_\tau}\,d\mu(\tau)\). Let \(P(B)\) be the diagonal operator with the function \(1_B\) for Borel sets \(B\subseteq\widehat N\). By the same theorem the projections \(P(B)\) belong to \(\pi(N)''\) and depend only on \(\pi|_N\), and \(P\) is natural with respect to equivalences. Since \(\pi(g)\) is an equivalence of the representations \(n\mapsto\pi(n)\) and \(n\mapsto\pi(gng^{-1})\), we have \(\pi(g)P(B)\pi(g)^{-1}=P(gB)\) for \(g\in G\).
+
+(b) Let \(\pi\) be irreducible. If \(B\) is invariant under \(G\), then \(P(B)\) commutes with \(\pi(G)\), and so it is \(0\) or \(1\). Let \(B_1,B_2,\dots\) be invariant Borel sets that separate the orbits. The intersection of the sets \(B_n\) with \(P(B_n)=1\) and of the complements of the sets \(B_n\) with \(P(B_n)=0\) has the measure \(1\) for \(P\), so it is not empty, and it is a single orbit \(G\sigma\). This orbit is a Borel set, it is determined by \(\pi\), and \(gG_\sigma\mapsto g\sigma\) is a Borel isomorphism of \(G/G_\sigma\) onto \(G\sigma\). So \(P\) defines a projection-valued measure on \(G/G_\sigma\) that is transformed by \(\pi\) in the natural way, that is, a covariant representation of \(C_0(G/G_\sigma)\). By Mackey's imprimitivity theorem (\unitnumber{oa:mackey-imprimitivity-classifies-entire-transitive-covariant-systems-by-subgroup-representations}{Theorem}) there is a representation \(\varrho\) of \(G_\sigma\) such that \(\pi\) is equivalent to \(\operatorname{Ind}\varrho\) and \(P(B)\) becomes the multiplication by the characteristic function of \(\{g:g\sigma\in B\}\). The passage from \(\varrho\) to the pair of \(\operatorname{Ind}\varrho\) and \(P\) is an equivalence of categories (\unitnumber{oa:green-induction-and-conjugate-induction-implement-inverse-representation-equivalences}{Proposition}). So \(\varrho\) is irreducible.
+
+We show that \(\varrho|_N\) is a multiple of \(\sigma\). The space of \(\operatorname{Ind}\varrho\) consists of functions \(f\) on \(G\) with values in the space of \(\varrho\) that satisfy \(f(gh)=\Delta(h)\varrho(h)^{-1}f(g)\) for \(h\in G_\sigma\) with a certain positive character \(\Delta\) of \(G_\sigma\), and \(n\in N\) acts by
+\[
+(\pi(n)f)(g)=f(n^{-1}g)=f(g\cdot g^{-1}n^{-1}g)=\varrho(g^{-1}ng)f(g).\tag{1}
+\]
+For \(\Delta\) is given by the modular functions of \(G\) and \(G_\sigma\), and both restrict to the modular function of \(N\), because \(N\) is normal in both groups. So \(\Delta\) is trivial on \(N\). So \(\pi|_N\) is the direct integral over \(G/G_\sigma\) of the representations \(n\mapsto\varrho(g^{-1}ng)\) with the diagonal algebra generated by \(P\). On the other hand, by the definition of \(P\), it is the direct integral over the same diagonal algebra of multiples of the representations \(g\sigma\). Since such a decomposition is unique (\unitnumber{oa:separable-c-star-representations-commuting-with-the-diagonal-disintegrate-uniquely-off-a-single-null-set}{Theorem}), \(n\mapsto\varrho(g^{-1}ng)\) is a multiple of \(g\sigma\) for almost all \(g\). For one such \(g\) this means that \(\varrho|_N\) is a multiple of \(\sigma\).
+
+(a) Let \(\varrho\) be as in (a) and \(\pi=\operatorname{Ind}\varrho\). By (1) \(\pi|_N\) is the direct integral over \(G/G_\sigma\) of multiples of \(g\sigma\). So the projection \(P(B)\) is the multiplication by the characteristic function of \(\{g:g\sigma\in B\}\), and it belongs to \(\pi(N)''\). Hence an operator that commutes with \(\pi(G)\) commutes with \(P\) as well, and by the equivalence of categories the commutant of \(\pi(G)\) is isomorphic to that of \(\varrho(G_\sigma)\), which consists of the numbers. In the same way an equivalence of \(\operatorname{Ind}\varrho\) and \(\operatorname{Ind}\varrho'\) transforms the projection-valued measures into each other, and so it comes from an equivalence of \(\varrho\) and \(\varrho'\).
+\end{proof}
+
+\subsection*{Semidirect products}
+
+\begin{corollary}[{Irreducible representations of regular semidirect products with an abelian normal subgroup}\unittag{0JVQ}]\label{oa:irreducible-representations-of-regular-semidirect-products}
+Let \(G=N\rtimes H\) with a closed abelian normal subgroup \(N\) that is regularly embedded. For \(\chi\in\widehat N\) let \(H_\chi=\{h\in H:h\chi=\chi\}\). For an irreducible representation \(\kappa\) of \(H_\chi\) let \((\chi\otimes\kappa)(nh)=\chi(n)\kappa(h)\). The representations \(\operatorname{Ind}_{N\rtimes H_\chi}^G(\chi\otimes\kappa)\) are irreducible. If \(\chi\) runs through a set of representatives of the orbits of \(H\) in \(\widehat N\) and \(\kappa\) through \(\widehat{H_\chi}\), then one obtains every irreducible representation of \(G\) exactly once, up to equivalence.
+\end{corollary}
+\unitrefs{\cite{OA.5.05:Mac58}; \cite{OA.5.05:KT13}}
+\begin{proof}
+We have \(G_\chi=N\rtimes H_\chi\). Since \(\chi(hnh^{-1})=\chi(n)\) for \(h\in H_\chi\), \(\chi\otimes\kappa\) is a representation of \(G_\chi\). A representation of \(G_\chi\) whose restriction to \(N\) is a multiple of \(\chi\) has this form with \(\kappa=\varrho|_{H_\chi}\). So the statement follows from the theorem.
+\end{proof}
+
+\begin{example}[{The affine group of the line, the motion group of the plane and the Heisenberg group}\unittag{0JVR}]\label{oa:affine-motion-and-heisenberg-groups-by-the-mackey-method}
+(a) Let \(G=\mathbb R\rtimes\mathbb R_{>0}\) be the group of the maps \(x\mapsto ax+b\) with \(a>0\). The dual group of \(\mathbb R\) has the orbits \(\{0\}\), \((0,\infty)\) and \((-\infty,0)\). The first one gives the characters \((b,a)\mapsto a^{is}\). The others have trivial stabilizers, and so there are up to equivalence exactly two irreducible representations of infinite dimension.
+
+(b) Let \(G=\mathbb R^2\rtimes SO(2)\) be the group of the proper motions of the plane. The orbits are the circles with radius \(r\ge0\). For \(r>0\) the stabilizers are trivial, and we get a representation on \(L^2(\mathbb T)\) for every \(r>0\). For \(r=0\) we get the characters of \(SO(2)\).
+
+(c) Let \(G\) be the Heisenberg group of the triples \((x,y,z)\in\mathbb R^3\) with \((x,y,z)(x',y',z')=(x+x',y+y',z+z'+xy')\). The triples with \(x=0\) form an abelian normal subgroup \(N\), and \(G=N\rtimes\mathbb R\). The element \(x\) maps the character \((y,z)\mapsto e^{i(\eta y+\zeta z)}\) to the one with \((\eta-x\zeta,\zeta)\). So the orbits are the lines \(\zeta=\text{const}\ne0\) and the points \((\eta,0)\). For every \(\zeta\ne0\) there is exactly one irreducible representation in which the element \((0,0,z)\) acts by \(e^{i\zeta z}\). This is the theorem of Stone and von Neumann (\unitnumber{oa:every-strongly-continuous-weyl-system-over-an-arbitrary-locally-compact-abelian-group-is-an-amplification-of}{Statement}, \unitnumber{oa:a-nonzero-weyl-system-is-irreducible-exactly-at-multiplicity-one}{Corollary}).
+\end{example}
+\unitrefs{\cite{OA.5.05:Mac58}; \cite{OA.5.05:KT13}}
+
+If \(N\) is not regularly embedded, there are other irreducible representations. An example is \(G=\mathbb C^2\rtimes\mathbb R\), where \(t\in\mathbb R\) acts by \((z,w)\mapsto(e^{it}z,e^{i\alpha t}w)\) with an irrational number \(\alpha\): the orbit of a point of the dual group with two nonzero coordinates is not closed in the torus that contains it, and every ergodic quasi-invariant measure on such a torus that is not concentrated on one orbit gives further representations. This group is not of type I.
+
+\subsection*{Notes}
+
+\unitnumber{oa:mackey-description-of-irreducible-representations-of-group-extensions}{Theorem} is from \cite{OA.5.05:Mac58}; a detailed account is \cite{OA.5.05:KT13}. For semidirect products with an abelian group the method goes back to Frobenius and to Wigner. If \(\sigma\) can be extended to a representation of \(G_\sigma\), then the representations \(\varrho\) in part (a) are the tensor products of the extension with the irreducible representations of \(G_\sigma/N\). In general \(\sigma\) has an extension to a projective representation of \(G_\sigma\), and one gets the projective representations of \(G_\sigma/N\) with the inverse cocycle.
 
 \section{Proper actions and orbit modules}\label{oa:OA.5.05:g2}
 
@@ -2206,7 +2260,7 @@ In the second model, \(P^{(2)}=R(\theta_{\delta_0,\delta_0}\otimes1)R^*\) is min
 Q=R(1\otimes\theta_{e_0,e_0})R^*
 \tag{WM31}
 \end{equation*}
-is the projection onto the even coordinates. It is minimal in the commutant but has infinite-dimensional range. This is a concrete instance of the two different factor-recovery statements \unitlink{oa:the-weyl-pair-generates-a-type-i-factor-whose-minimal-ranges-recover-multiplicity-and-whose-commutant-minimal}{(WM22)}--\unitlink{oa:the-weyl-pair-generates-a-type-i-factor-whose-minimal-ranges-recover-multiplicity-and-whose-commutant-minimal}{(WM23)}.
+is the projection onto the even coordinates. It is minimal in the commutant but has infinite-dimensional range. This is a concrete instance of the two different factor-recovery statements \unitlink{oa:commuting-generating-algebras-with-a-faithful-normal-product-state-split-as-their-normal-spatial-tensor-pr}{(WM22)}--\unitlink{oa:commuting-generating-algebras-with-a-faithful-normal-product-state-split-as-their-normal-spatial-tensor-pr}{(WM23)}.
 \end{proof}
 
 \begin{lemma}[{Ordered products of the integrated dual and physical Weyl actions span densely the represented compact-operator algebra}\unittag{0CI0}]\label{oa:ordered-products-of-the-integrated-dual-and-physical-weyl-actions-span-densely-the-represented-compact}
@@ -2689,9 +2743,9 @@ a\longmapsto
  \langle\pi(Q(f\overline g))a\xi,\eta\rangle,
 \tag{IW29}
 \end{equation*}
-which are normal concrete vector functionals. Approximate arbitrary vectors of \(\mathcal E\) in norm by elementary vectors and use (IW28); the pullbacks converge in functional norm. CP6's predual norm closure and then CP4's vector-series tests prove normality. The \unitlink{oa:a-faithful-ultraweakly-continuous-representation-has-ultraweakly-closed-image-globally-ultraweakly-continuous}{faithful normal-image theorem ST2} now shows that the map is isometric, its range is ultraweakly closed, and its inverse onto its range is normal.
+which are normal concrete vector functionals. Approximate arbitrary vectors of \(\mathcal E\) in norm by elementary vectors and use (IW28); the pullbacks converge in functional norm. CP6's predual norm closure and then CP4's vector-series tests prove normality. The \unitlink{oa:projection-automatic-normality-of-isomorphisms-and-closedness-of-normal-images}{faithful normal-image theorem ST2} now shows that the map is isometric, its range is ultraweakly closed, and its inverse onto its range is normal.
 
-Multiplication by \(g\in C_c(G)\) on \(\mathcal E\) is \(f\otimes\xi\mapsto gf\otimes\xi\), so it commutes with every \(\widehat a\). The scalar lemma and \unitlink{oa:the-commutant-of-scalar-multiplication-on-an-arbitrary-hilbert-multiplicity-is-the-full-tensor-algebra-of}{(IW8)} therefore put
+Multiplication by \(g\in C_c(G)\) on \(\mathcal E\) is \(f\otimes\xi\mapsto gf\otimes\xi\), so it commutes with every \(\widehat a\). The scalar lemma and \unitlink{oa:entrywise-commutants-of-amplified-operator-sets}{(IW8)} therefore put
 \begin{equation*}
 \widehat P\subseteq B(K)\bar\otimes D_G.
 \tag{IW30}
@@ -2700,7 +2754,7 @@ Multiplication by \(g\in C_c(G)\) on \(\mathcal E\) is \(f\otimes\xi\mapsto gf\o
 
 \begin{lemma}[{The Hilbert pullback intertwines left translations and is fixed by the subgroup right translation twisted by its inducing unitary}\unittag{0CH9}]\label{oa:the-hilbert-pullback-intertwines-left-translations-and-is-fixed-by-the-subgroup-right-translation-twisted-by}
 \insetting{oa:OA.5.05:e11}
-Multiplication by \(g\in C_c(G)\) on \(\mathcal E\) is \(f\otimes\xi\mapsto gf\otimes\xi\), so it commutes with every \(\widehat a\). The scalar lemma and \unitlink{oa:the-commutant-of-scalar-multiplication-on-an-arbitrary-hilbert-multiplicity-is-the-full-tensor-algebra-of}{(IW8)} therefore put
+Multiplication by \(g\in C_c(G)\) on \(\mathcal E\) is \(f\otimes\xi\mapsto gf\otimes\xi\), so it commutes with every \(\widehat a\). The scalar lemma and \unitlink{oa:entrywise-commutants-of-amplified-operator-sets}{(IW8)} therefore put
 \begin{equation*}
 \widehat P\subseteq B(K)\bar\otimes D_G.
 \tag{IW30}
@@ -3699,7 +3753,7 @@ The field map (SC7) is a faithful normal unital \(*\)-homomorphism into \(B(K)\b
 
 \begin{lemma}[{One countable family of global contractions has strong-star dense values in the fiber unit ball at every group point}\unittag{0CH5}]\label{oa:one-countable-family-of-global-contractions-has-strong-star-dense-values-in-the-fiber-unit-ball-at-every-group}
 \insetting{oa:OA.5.05:e14}
-Choose \(b_m\in A\) whose values \(b_m(e)\) generate \(N\). Here is the countability justification. On the unit ball of \(B(K)\), strong-star convergence is given by the actions of an operator and its adjoint on the countable basis \((e_j)\). That ball embeds in a countable product of separable metric spaces \(K\), so every subspace is separable and metrizable. \unitnumber{oa:bd-off-diagonal-block-norm}{Lemma} makes the unit ball of the evaluation algebra strong-star dense in \(N_1\). Countably many approximants suffice, by a countable neighborhood basis. They can be lifted to \(A\) and clipped to global contractions by the continuous transform used below, which leaves a contractive value at \(e\) unchanged. Thus a countable choice of \(b_m\) is possible.
+Choose \(b_m\in A\) whose values \(b_m(e)\) generate \(N\). Here is the countability justification. On the unit ball of \(B(K)\), strong-star convergence is given by the actions of an operator and its adjoint on the countable basis \((e_j)\). That ball embeds in a countable product of separable metric spaces \(K\), so every subspace is separable and metrizable. \unitnumber{oa:kd-kaplansky-density-three-balls}{Theorem} makes the unit ball of the evaluation algebra strong-star dense in \(N_1\). Countably many approximants suffice, by a countable neighborhood basis. They can be lifted to \(A\) and clipped to global contractions by the continuous transform used below, which leaves a contractive value at \(e\) unchanged. Thus a countable choice of \(b_m\) is possible.
 
 Let \(D\subseteq G\) be countable and dense, and let \(C\subseteq A\) be the unital \(C^*\) algebra generated by all \(\alpha_qb_m\), \(q\in D\). It is norm separable. For each fixed \(s\in G\), every value of \(C\) lies in \(N\), while
 
@@ -4739,7 +4793,7 @@ Indeed its right side at \(z\) is
 \(u(s,S_{-s}z)u(t,S_{-(s+t)}z)\).
 This is \(u(s+t,S_{-(s+t)}z)\), by applying the hitting law at the original source. It is generally wrong to replace \(S_{-t}z\) by \(S_tz\).
 
-The map \(U\) is strongly continuous. At almost every point of the open strip \(0<a<r(\omega)\), small positive and negative times cross no boundary, so \(n(t,S_{-t}z)=0\) eventually as \(t\to0\). The exceptional strip boundary is null by the product measure class. On each Hilbert vector the norm of the unitary difference is bounded by twice the vector norm. Dominated convergence gives \(U_t\to1\) strongly. Its adjoints converge too. The cocycle equation, with the fixed normal automorphism \(\theta_s\), gives continuity at every \(s\); normal representations preserve bounded strong-star convergence, as in \unitnumber{oa:a-faithful-ultraweakly-continuous-representation-has-ultraweakly-closed-image-globally-ultraweakly-continuous}{Statement} and \unitnumber{oa:nreg-the-canonical-standard-implementation-of-a-predual-continuous-group-action-is-strongly}{Statement}.
+The map \(U\) is strongly continuous. At almost every point of the open strip \(0<a<r(\omega)\), small positive and negative times cross no boundary, so \(n(t,S_{-t}z)=0\) eventually as \(t\to0\). The exceptional strip boundary is null by the product measure class. On each Hilbert vector the norm of the unitary difference is bounded by twice the vector norm. Dominated convergence gives \(U_t\to1\) strongly. Its adjoints converge too. The cocycle equation, with the fixed normal automorphism \(\theta_s\), gives continuity at every \(s\); normal representations preserve bounded strong-star convergence, as in \unitnumber{oa:projection-automatic-normality-of-isomorphisms-and-closedness-of-normal-images}{Theorem} and \unitnumber{oa:nreg-the-canonical-standard-implementation-of-a-predual-continuous-group-action-is-strongly}{Statement}.
 
 Under \unitlink{oa:stable-return-integer-translation-crossing}{(SR23)} the extended real action is
 \begin{equation*}
@@ -4813,8 +4867,10 @@ The two routes yield conjugate specified return systems. Compose their normal pr
 \bibitem[Ech10a]{OA.5.05:Ech10a} Siegfried Echterhoff, \emph{Crossed products and the Mackey-Rieffel-Green machine}, arXiv:1006.4975, 2010.
 \bibitem[Ech17]{OA.5.05:Ech17} Siegfried Echterhoff, \emph{Crossed products and the Mackey–Rieffel–Green machine}, 2017.
 \bibitem[Gre78]{OA.5.05:Gre78} Philip Green, \emph{The local structure of twisted covariance algebras}, 1978.
+\bibitem[KT13]{OA.5.05:KT13} E. Kaniuth and K. F. Taylor, \emph{Induced Representations of Locally Compact Groups}, Cambridge Tracts in Math. \textbf{197}, Cambridge Univ. Press, Cambridge, 2013.
 \bibitem[KW99]{OA.5.05:KW99} Eberhard Kirchberg and Simon Wassermann, \emph{Permanence properties of C*-exact groups}, Documenta Mathematica 4, 513–558, 1999.
 \bibitem[Lan98]{OA.5.05:Lan98} N. P. Landsman, \emph{Lecture notes on C*-algebras}, Hilbert C*-modules, and quantum mechanics, 1998.
+\bibitem[Mac58]{OA.5.05:Mac58} G. W. Mackey, \emph{Unitary representations of group extensions.~I}, Acta Math. \textbf{99} (1958), 265--311.
 \bibitem[Rie74]{OA.5.05:Rie74} Marc A. Rieffel, \emph{Induced representations of C*-algebras}, Advances in Mathematics 13, 1974.
 \bibitem[Tak03a]{OA.5.05:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \end{thebibliography}

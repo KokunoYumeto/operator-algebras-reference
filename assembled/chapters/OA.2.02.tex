@@ -4,6 +4,7 @@
 \begin{chapterintro}
 The chapter gives the basic theory of \(C^*\)-algebras: the order on self-adjoint elements, functional calculus, approximate units, ideals, quotients and the adjunction of a unit. Hereditary subalgebras, factorization, spectral permanence and the commutative case are included, with examples.
 \end{chapterintro}
+\begin{finished}Sections~\ref{oa:OA.2.02:n-russodye} and \ref{oa:OA.2.02:n-daunshofmann} of this chapter are finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:complete-forced-unitization-with-an-isometric-scalar-quotient}{Unitization of a \(C^*\)-algebra} \mainref{oa:complete-forced-unitization-with-an-isometric-scalar-quotient}
@@ -34,6 +35,8 @@ The chapter gives the basic theory of \(C^*\)-algebras: the order on self-adjoin
 \item \unitlink{oa:essential-multiplier-a-closed-essential-extension-has-a-unique-embedding-fixing-the-ideal-into-the-multiplie}{Universality of the multiplier algebra for essential extensions} \mainref{oa:essential-multiplier-a-closed-essential-extension-has-a-unique-embedding-fixing-the-ideal-into-the-multiplie}
 \item \unitlink{oa:the-multiplier-algebra-of-c0-x-is-c-b-x}{Multiplier algebra of \(C_{0}(X)\)} \mainref{oa:the-multiplier-algebra-of-c0-x-is-c-b-x}
 \item \unitlink{oa:kt-opk-15-closed-derivation-domain}{Domains of closed derivations and holomorphic calculus} \mainref{oa:kt-opk-15-closed-derivation-domain}
+\item \unitlink{oa:unit-ball-of-a-unital-c-star-algebra-is-the-closed-convex-hull-of-the-unitaries}{Russo–Dye theorem and the theorem of Kadison and Pedersen on means of unitaries} \mainref{oa:unit-ball-of-a-unital-c-star-algebra-is-the-closed-convex-hull-of-the-unitaries}
+\item \unitlink{oa:dauns-hofmann-centre-of-the-multiplier-algebra}{The Dauns–Hofmann theorem} \mainref{oa:dauns-hofmann-centre-of-the-multiplier-algebra}
 \end{mainresults}
 
 \section{Unitization and spectral permanence}\label{oa:OA.2.02:g1}
@@ -1161,7 +1164,7 @@ Linearity is clear. Since \(\bar\varphi_k\to\bar\varphi\), we get \[
 =\lim\langle\xi,\varphi_k(a)\eta\rangle\\
 =\langle\xi,\varphi(a)\eta\rangle,
 \end{gathered}
-\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:kd-bounded-strong-star-products}{Lemma}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
+\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:operator-topology-comparison}{Proposition}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
 \end{lemma}
 \unitrefs{\cite[{I.6.2.2–4, p. 27, normal spectral measure, dominated strong convergence, essential norm and projection criterion}]{OA.2.02:Bla17b}; \cite[{II.2.3.1–2, pp. 63–64, the continuous functional calculus of a normal generator and composition}]{OA.2.02:Bla17b}}
 
@@ -1174,7 +1177,7 @@ Linearity is clear. Since \(\bar\varphi_k\to\bar\varphi\), we get \[
 =\lim\langle\xi,\varphi_k(a)\eta\rangle\\
 =\langle\xi,\varphi(a)\eta\rangle,
 \end{gathered}
-\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:kd-bounded-strong-star-products}{Lemma}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
+\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:operator-topology-comparison}{Proposition}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
 \end{lemma}
 \unitrefs{\cite[{I.6.2.2–4, p. 27, normal spectral measure, dominated strong convergence, essential norm and projection criterion}]{OA.2.02:Bla17b}; \cite[{II.2.3.1–2, pp. 63–64, the continuous functional calculus of a normal generator and composition}]{OA.2.02:Bla17b}}
 
@@ -1187,13 +1190,13 @@ Linearity is clear. Since \(\bar\varphi_k\to\bar\varphi\), we get \[
 =\lim\langle\xi,\varphi_k(a)\eta\rangle\\
 =\langle\xi,\varphi(a)\eta\rangle,
 \end{gathered}
-\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:kd-bounded-strong-star-products}{Lemma}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
+\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:operator-topology-comparison}{Proposition}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
 \end{lemma}
 \unitrefs{\cite[{I.6.2.2–4, p. 27, normal spectral measure, dominated strong convergence, essential norm and projection criterion}]{OA.2.02:Bla17b}; \cite[{II.6.2.3(i)–(ii), p. 110, positive vector functionals and their measure representations}]{OA.2.02:Bla17b}}
 
 \begin{lemma}[{Pointwise calculus stays in containing von Neumann algebras and common commutants}\unittag{0364}]\label{oa:kd-pointwise-calculus-membership-and-commutants}
 \insetting{oa:OA.2.02:e10}
-A von Neumann algebra \(N\) that contains \(a\) contains \(1\), \(a^*\) and all norm limits of polynomials in \(a,a^*\), so it contains every \(\varphi_k(a)\); it is strongly closed, so it contains \(\varphi(a)\). An operator that commutes with \(a\) commutes with \(a^*\) (\unitnumber{oa:fuglede-bounded-normal-commutativity}{Theorem}), hence with every \(\varphi_k(a)\), hence with the strong limit \(\varphi(a)\). \(\square\)
+A von Neumann algebra \(N\) that contains \(a\) contains \(1\), \(a^*\) and all norm limits of polynomials in \(a,a^*\), so it contains every \(\varphi_k(a)\); it is strongly closed, so it contains \(\varphi(a)\). An operator that commutes with \(a\) commutes with \(a^*\) (\unitnumber{oa:fuglede-bounded-normal-commutativity}{Proposition}), hence with every \(\varphi_k(a)\), hence with the strong limit \(\varphi(a)\). \(\square\)
 \end{lemma}
 \unitrefs{\cite[{I.6.2.7–8, p. 28, Fuglede and commutation with every bounded Borel function}]{OA.2.02:Bla17b}; \cite[{III.5.2.13, p. 340, second paragraph, inclusion for every representation and equality under a cyclic quasi-equivalence hypothesis}]{OA.2.02:Bla17b}}
 
@@ -1239,9 +1242,9 @@ Linearity is clear. Since \(\bar\varphi_k\to\bar\varphi\), we get \[
 =\lim\langle\xi,\varphi_k(a)\eta\rangle\\
 =\langle\xi,\varphi(a)\eta\rangle,
 \end{gathered}
-\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:kd-bounded-strong-star-products}{Lemma}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
+\] so \(\bar\varphi(a)=\varphi(a)^*\). If \(\psi_k\to\psi\) as well, then \(\varphi_k\psi_k\to\varphi\psi\) with a uniform bound, and \((\varphi_k\psi_k)(a)=\varphi_k(a)\psi_k(a)\to\varphi(a)\psi(a)\) strongly by \unitnumber{oa:operator-topology-comparison}{Proposition}. So \((\varphi\psi)(a)=\varphi(a)\psi(a)\). If \(\varphi\ge0\), then \(\langle\varphi(a)\xi,\xi\rangle=\lim\int\varphi_k\,d\mu_\xi=\int\varphi\,d\mu_\xi\ge0\), by dominated convergence again.
 
-A von Neumann algebra \(N\) that contains \(a\) contains \(1\), \(a^*\) and all norm limits of polynomials in \(a,a^*\), so it contains every \(\varphi_k(a)\); it is strongly closed, so it contains \(\varphi(a)\). An operator that commutes with \(a\) commutes with \(a^*\) (\unitnumber{oa:fuglede-bounded-normal-commutativity}{Theorem}), hence with every \(\varphi_k(a)\), hence with the strong limit \(\varphi(a)\).
+A von Neumann algebra \(N\) that contains \(a\) contains \(1\), \(a^*\) and all norm limits of polynomials in \(a,a^*\), so it contains every \(\varphi_k(a)\); it is strongly closed, so it contains \(\varphi(a)\). An operator that commutes with \(a\) commutes with \(a^*\) (\unitnumber{oa:fuglede-bounded-normal-commutativity}{Proposition}), hence with every \(\varphi_k(a)\), hence with the strong limit \(\varphi(a)\).
 \end{proof}
 
 \begin{setting}{oa:OA.2.02:e16}
@@ -5578,7 +5581,7 @@ is a surjective unital star homomorphism with kernel precisely \(J\). The multip
 \end{setting}
 \begin{example}[{An oscillating principal ideal in \(C[0,1]\) fails adjoint closure}\unittag{076M}]\label{oa:concrete-bicommutant-oscillatory-principal-ideal}
 \insetting{oa:OA.2.02:e88}
-In the \(C^*\)-algebra \(C[0,1]\), let \(g(t)=te^{i/t}\) for \(t>0\) and \(g(0)=0\); \(g\) is continuous. The ideal \(gC[0,1]\) is two-sided, but it does not contain \(\bar g\). Indeed, \(\bar g=gk\) would force \(k(t)=e^{-2i/t}\) for \(t>0\), which has no limit as \(t\downarrow0\): it equals \(1\) at \(t=1/(\ell\pi)\) and \(-i\) at \(t=1/(\ell\pi+\pi/4)\) for every integer \(\ell\ge1\). In the von Neumann algebra \(L^\infty[0,1]\) of multiplication operators on \(L^2[0,1]\) (its full multiplication-commutant proof is \unitnumber{oa:multiplication-algebra-maximal-abelian}{Theorem} of \chapternumber{oa:OA.1.02}), the same ideal does contain \(\bar g\), because \(e^{-2i/t}\) is bounded and measurable. This matches \unitnumber{oa:concrete-bicommutant-algebraic-ideals-polar-moduli}{Corollary}(3).
+In the \(C^*\)-algebra \(C[0,1]\), let \(g(t)=te^{i/t}\) for \(t>0\) and \(g(0)=0\); \(g\) is continuous. The ideal \(gC[0,1]\) is two-sided, but it does not contain \(\bar g\). Indeed, \(\bar g=gk\) would force \(k(t)=e^{-2i/t}\) for \(t>0\), which has no limit as \(t\downarrow0\): it equals \(1\) at \(t=1/(\ell\pi)\) and \(-i\) at \(t=1/(\ell\pi+\pi/4)\) for every integer \(\ell\ge1\). In the von Neumann algebra \(L^\infty[0,1]\) of multiplication operators on \(L^2[0,1]\) (its full multiplication-commutant proof is \unitnumber{oa:multiplication-algebra-maximal-abelian}{Theorem} of \chapternumber{oa:OA.1.02}), the same ideal does contain \(\bar g\), because \(e^{-2i/t}\) is bounded and measurable. This matches \unitnumber{oa:cone-orientation-a-weak-star-closed-two-sided-star-ideal-of-a-von-neumann-algebra-is-generated-by-a-cent}{Proposition}.
 \end{example}
 \unitrefs{\cite[{II.5.2, algebraic ideals versus closed self-adjoint ideals; II.2.2.4, pointwise operations in abelian C*-algebras}]{OA.2.02:Bla17b}; \cite[{III §1, abelian von Neumann algebras realized as multiplication by essentially bounded functions}]{OA.2.02:Tak79}}
 
@@ -5912,7 +5915,7 @@ The right-handed statements (subspaces with \(VM\subseteq V\), and \(CM\)) follo
   \emph{Step 1: \(MC\cap M_*^+=C\).} Clearly \(C\subseteq MC\). If \(\varphi=a\omega\ge0\) with \(\omega\in C\), then \(\varphi=|a\omega|\le\|a\|\omega\) by \unitnumber{oa:support-sensitive-order-bound-for-the-modulus-of-a-left-multiple}{Corollary}, so \(\varphi\in C\).
 \end{enumerate}
 
-\emph{Step 2: \(MC\) is norm closed.} Let \(a_n\omega_n\to\varphi\) in norm, with \(\omega_n\in C\). If \(a_n\omega_n=u_n|a_n\omega_n|\), then \(|a_n\omega_n|=(u_n^*a_n)\omega_n\in MC\cap M_*^+=C\). By \unitnumber{oa:explicit-norm-modulus-for-absolute-values-of-cstar-functionals}{Theorem}, \(|a_n\omega_n|\to|\varphi|\), so \(|\varphi|\in C\) and \(\varphi=u|\varphi|\in MC\).
+\emph{Step 2: \(MC\) is norm closed.} Let \(a_n\omega_n\to\varphi\) in norm, with \(\omega_n\in C\). If \(a_n\omega_n=u_n|a_n\omega_n|\), then \(|a_n\omega_n|=(u_n^*a_n)\omega_n\in MC\cap M_*^+=C\). By \unitnumber{oa:explicit-norm-modulus-for-absolute-values-of-cstar-functionals}{Proposition}, \(|a_n\omega_n|\to|\varphi|\), so \(|\varphi|\in C\) and \(\varphi=u|\varphi|\in MC\).
 
 \emph{Step 3: for \(\chi\in M_*^+\), the norm closure of \(M\chi\) is \(M_*s(\chi)=\{\psi:\psi=\psi s(\chi)\}\).} The set \(M_*s(\chi)\) is norm closed and contains \(M\chi\), since \((a\chi)(s(\chi)x)=\chi(s(\chi)xa)=\chi(xa)\). If some \(\psi\in M_*s(\chi)\) were not in the closure of the subspace \(M\chi\), the Hahn--Banach theorem would give \(y\in M=(M_*)^*\) with \(\chi(ya)=0\) for all \(a\) and \(\psi(y)\ne0\). With \(a=y^*\), \(\chi(yy^*)=0\), so \(y^*s(\chi)=0\) (background fact 18) and \(s(\chi)y=0\). Then \(\psi(y)=\psi(s(\chi)y)=0\), a contradiction.
 
@@ -5974,7 +5977,7 @@ Let \(A\) be a \(C^*\)-algebra.
 \item
   The positive cone \(A^*_+\) is weak\(^*\) closed, and \unitnumber{oa:positive-generators-of-norm-closed-one-sided-cstar-dual-subspaces}{Corollary} applies to \(V\), which is norm closed.
 \item
-  \(C\) is norm closed, so by \unitnumber{oa:positive-generators-of-norm-closed-one-sided-cstar-dual-subspaces}{Corollary} (through \unitnumber{oa:norm-closed-hereditary-cones-and-one-sided-predual-modules}{Theorem} for \(\tilde A\)) \(V=\tilde AC\) is a left invariant subspace, closed in norm, with \(V\cap A^*_+=C\), and \(V=A^*e\) for a projection \(e\in\tilde A\) with \(s(\rho)\le e\) for every \(\rho\in C\). By \unitnumber{oa:krein-smulian-theorem}{Theorem} it suffices to show that \(V\cap B\) is weak\(^*\) closed, \(B\) being the unit ball of \(A^*\). Let \((f_i)\) be a net in \(V\cap B\) with weak\(^*\) limit \(f\). The functionals \(|f_i|\) lie in \(V\cap A^*_+=C\) and in \(B\). Passing to a subnet, \(|f_i|\to\rho\) weak\(^*\), and \(\rho\in C\) since \(C\) is weak\(^*\) closed. From \(|f_i(x)|^2\le|f_i|(xx^*)\) we get \(|f(x)|^2\le\rho(xx^*)\) for \(x\in A\). The argument in the general case of \unitnumber{oa:absolute-value-characterization-by-row-square-domination-and-norm}{Theorem} extends this inequality to \(\tilde A\): \(|f(X)|^2\le\rho(XX^*)\) for all \(X\in\tilde A\). Let \(f=w|f|\). Then \[
+  \(C\) is norm closed, so by \unitnumber{oa:positive-generators-of-norm-closed-one-sided-cstar-dual-subspaces}{Corollary} (through \unitnumber{oa:norm-closed-hereditary-cones-and-one-sided-predual-modules}{Theorem} for \(\tilde A\)) \(V=\tilde AC\) is a left invariant subspace, closed in norm, with \(V\cap A^*_+=C\), and \(V=A^*e\) for a projection \(e\in\tilde A\) with \(s(\rho)\le e\) for every \(\rho\in C\). By \unitnumber{oa:krein-smulian-theorem}{Theorem} it suffices to show that \(V\cap B\) is weak\(^*\) closed, \(B\) being the unit ball of \(A^*\). Let \((f_i)\) be a net in \(V\cap B\) with weak\(^*\) limit \(f\). The functionals \(|f_i|\) lie in \(V\cap A^*_+=C\) and in \(B\). Passing to a subnet, \(|f_i|\to\rho\) weak\(^*\), and \(\rho\in C\) since \(C\) is weak\(^*\) closed. From \(|f_i(x)|^2\le|f_i|(xx^*)\) we get \(|f(x)|^2\le\rho(xx^*)\) for \(x\in A\). The argument in the general case of \unitnumber{oa:bidual-polar-decomposition-of-arbitrary-bounded-cstar-functionals}{Theorem} extends this inequality to \(\tilde A\): \(|f(X)|^2\le\rho(XX^*)\) for all \(X\in\tilde A\). Let \(f=w|f|\). Then \[
   \begin{gathered}
   ||f|(X)|^2\\
   =|f(Xw^*)|^2\\
@@ -6651,6 +6654,65 @@ Let \(A\) be a unital \(C^*\)-algebra.
   As \(u\in S_+\), which lies in the unit ball, \(u\) is an extreme point of \(S_+\), so it is a projection \(p\) by (1). Now \(p=\frac12\big(1+(2p-1)\big)\), and \(2p-1\) is a self-adjoint unitary, so it lies in the unit ball. Extremality gives \(2p-1=1\), that is \(p=1\). \(\square\)
 \end{enumerate}
 \end{proof}
+
+\section[{Convex combinations of unitary operators\finmark}]{Convex combinations of unitary operators}\label{oa:OA.2.02:n-russodye}
+
+Let \(A\) be a unital \(C^*\)-algebra. Every element of \(A\) is a linear combination of four unitaries. For elements of the unit ball much more is true.
+
+\begin{theorem}[{The unit ball is the closed convex hull of the unitaries}\unittag{0JUA}]\label{oa:unit-ball-of-a-unital-c-star-algebra-is-the-closed-convex-hull-of-the-unitaries}
+Let \(A\) be a unital \(C^*\)-algebra.
+\begin{enumerate}
+\item[(a)] \emph{(Kadison and Pedersen)} If \(n\ge3\) and \(a\in A\) with \(\|a\|<1-\frac2n\), then there are unitaries \(u_1,\dots,u_n\in A\) with \(a=\frac1n(u_1+\dots+u_n)\).
+\item[(b)] \emph{(Russo and Dye)} The closed unit ball of \(A\) is the closed convex hull of the unitaries of \(A\). If \(\varphi\) is a linear map of \(A\) into a normed space, then \(\|\varphi\|=\sup\|\varphi(u)\|\), where \(u\) runs through the unitaries of \(A\). So \(\varphi\) is bounded if this supremum is finite.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.2.02:RD66}; \cite{OA.2.02:KP85}; \cite{OA.2.02:Gar84}; \cite{OA.2.02:HKP07}}
+
+\begin{lemma}[{A unitary plus a strict contraction is a sum of two unitaries}\unittag{0JUB}]\label{oa:unitary-plus-strict-contraction-is-a-sum-of-two-unitaries}
+Let \(b\in A\) with \(\|b\|<1\) and let \(v\in A\) be unitary. Then there are unitaries \(u,v'\in A\) with \(v+b=u+v'\).
+\end{lemma}
+\unitrefs{\cite{OA.2.02:Gar84}; \cite{OA.2.02:KP85}}
+\begin{proof}
+Since \(\|bv^*\|<1\), the element \(c=\frac12(v+b)=\frac12(1+bv^*)v\) is invertible, and \(\|c\|\le1\). So \(w=c|c|^{-1}\) is unitary. The element \(z=|c|+i(1-|c|^2)^{1/2}\) is unitary too, and \(|c|=\frac12(z+z^*)\). Therefore \(v+b=2w|c|=wz+wz^*\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:unit-ball-of-a-unital-c-star-algebra-is-the-closed-convex-hull-of-the-unitaries}{Theorem}]
+(a) Let \(b=\frac1{n-1}(na-1)\). Then \(\|b\|\le\frac{n\|a\|+1}{n-1}<1\) and \(na=1+(n-1)b\). By \unitnumber{oa:unitary-plus-strict-contraction-is-a-sum-of-two-unitaries}{Lemma} there are unitaries with
+\[
+1+b=u_1+v_1,\quad v_1+b=u_2+v_2,\quad\dots,\quad v_{n-2}+b=u_{n-1}+v_{n-1}.
+\]
+The sum of these equations is \(1+(n-1)b=u_1+\dots+u_{n-1}+v_{n-1}\).
+
+(b) By (a) every \(a\in A\) with \(\|a\|<1\) is a convex combination of unitaries. So \(\|\varphi(a)\|\le\sup\|\varphi(u)\|\) for these \(a\), and (b) follows.
+\end{proof}
+
+\begin{corollary}[{The norm of a positive map is the norm of its value at \(1\)}\unittag{0JUC}]\label{oa:norm-of-a-positive-map-is-attained-at-the-unit}
+Let \(A\) and \(B\) be unital \(C^*\)-algebras and \(\varphi:A\to B\) a linear map.
+\begin{enumerate}
+\item[(a)] If \(\varphi\) is positive, then \(\|\varphi\|=\|\varphi(1)\|\).
+\item[(b)] If \(\varphi(1)=1\) and \(\varphi\) maps unitaries to elements of norm at most \(1\), then \(\varphi\) is positive.
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{OA.2.02:RD66}}
+\begin{proof}
+(a) Let \(u\in A\) be unitary. The restriction of \(\varphi\) to the commutative \(C^*\)-algebra generated by \(u\) is completely positive (\unitnumber{oa:positive-maps-with-abelian-domain-are-completely-positive}{Theorem}), and so \(\|\varphi(u)\|\le\|\varphi(1)\|\). The claim follows from \unitnumber{oa:unit-ball-of-a-unital-c-star-algebra-is-the-closed-convex-hull-of-the-unitaries}{Theorem}.
+
+(b) By \unitnumber{oa:unit-ball-of-a-unital-c-star-algebra-is-the-closed-convex-hull-of-the-unitaries}{Theorem} \(\|\varphi\|\le1\). For a state \(\psi\) of \(B\) the functional \(\psi\circ\varphi\) has at most the norm \(1\) and the value \(1\) at \(1\). So it is a state, and \(\varphi\) is positive.
+\end{proof}
+
+The bound in part (a) of the theorem is optimal in the following sense.
+
+\begin{proposition}[{Multiples of isometries that are not unitary as means of unitaries}\unittag{0JUD}]\label{oa:multiples-of-nonunitary-isometries-as-means-of-unitaries}
+Let \(s\in A\) be an isometry that is not unitary and let \(t\ge0\). If \(ts\) is a mean of \(n\) unitaries, then \(t\le1-\frac2n\).
+\end{proposition}
+\unitrefs{\cite{OA.2.02:KP85}}
+\begin{proof}
+Let \(nts=u_1+\dots+u_n\). The element \(s'=u_1^*s\) is an isometry and not unitary. For \(|\lambda|<1\) we have \(\|(s'-\lambda)x\|\ge(1-|\lambda|)\|x\|\) for all \(x\in A\). So \(\lambda\) is not a boundary point of the spectrum of \(s'\). But \(0\) belongs to the spectrum. Hence the spectrum contains the open unit disc and also the point \(-1\), and \(\|nts'-1\|\ge nt+1\). On the other hand \(nts'-1\) is the sum of the \(n-1\) unitaries \(u_1^*u_i\), \(i\ge2\). So \(nt+1\le n-1\).
+\end{proof}
+
+\subsection*{Notes}
+
+Part (b) of \unitnumber{oa:unit-ball-of-a-unital-c-star-algebra-is-the-closed-convex-hull-of-the-unitaries}{Theorem} was proved by Russo and Dye \cite{OA.2.02:RD66}, and part (a) by Kadison and Pedersen \cite{OA.2.02:KP85}; the proof given here is theirs. \unitnumber{oa:multiples-of-nonunitary-isometries-as-means-of-unitaries}{Proposition} is from the same paper. \unitnumber{oa:unitary-plus-strict-contraction-is-a-sum-of-two-unitaries}{Lemma} is the main step in Gardner's short proof of the theorem of Russo and Dye \cite{OA.2.02:Gar84}. Haagerup showed that every \(a\) with \(\|a\|\le1-\frac2n\) is a mean of \(n\) unitaries; for a short proof see \cite{OA.2.02:HKP07}.
 
 \section{Matrix algebras over a \(C^*\)-algebra}\label{oa:OA.2.02:g10}
 
@@ -8324,6 +8386,40 @@ Every element of \(C\) lies in one such algebra by starting with its singleton. 
 Use the directed family from \unitnumber{oa:morita-invariance-of-k-theory-and-correspondence-maps-separable-full-subalgebras}{Lemma}. Every \(D\) is separable, hence \(\sigma\)-unital. Explicitly, rescale a dense sequence \((d_n)\) to make \(h=\sum_n2^{-n}(d_n^*d_n+d_nd_n^*)\) norm convergent. The inequalities \(d_n^*d_n,d_nd_n^*\leq c_n h\) show that \(e_m=h(h+1/m)^{-1}\) satisfies \(e_md_n,d_ne_m\to d_n\): sandwich those inequalities by \(1-e_m\) and use \(\|(1-e_m)h(1-e_m)\|\to0\). Density makes \((e_m)\) an approximate identity. \unitnumber{oa:morita-invariance-of-k-theory-and-correspondence-maps-sigma-unital-full-corner}{Theorem} therefore applies to \(pDp\to D\).
 \end{proof}
 
+\section[{The centre of the multiplier algebra\finmark}]{The centre of the multiplier algebra}\label{oa:OA.2.02:n-daunshofmann}
+
+Let \(A\) be a \(C^*\)-algebra and \(\operatorname{Prim}A\) the set of its primitive ideals with the hull--kernel topology: the open sets are \(\{P:J\not\subseteq P\}\) for the closed ideals \(J\) of \(A\). The intersection of all primitive ideals is \(0\), and \(\|a\|=\sup_P\|a+P\|\) for \(a\in A\).
+
+\begin{theorem}[{The centre of the multiplier algebra is \(C_b(\operatorname{Prim}A)\) (Dauns and Hofmann)}\unittag{0JVS}]\label{oa:dauns-hofmann-centre-of-the-multiplier-algebra}
+Let \(f\) be a bounded continuous function on \(\operatorname{Prim}A\) and \(a\in A\). There is exactly one element \(f\cdot a\in A\) with
+\[
+f\cdot a-f(P)a\in P\qquad(P\in\operatorname{Prim}A).
+\]
+The map \(a\mapsto f\cdot a\) is the multiplication by an element \(z_f\) of the centre of the multiplier algebra \(M(A)\), and \(f\mapsto z_f\) is an isomorphism of \(C_b(\operatorname{Prim}A)\) onto the centre of \(M(A)\).
+\end{theorem}
+\unitrefs{\cite{OA.2.02:DH68}; \cite{OA.2.02:EO74}}
+\begin{proof}
+The element is unique because \(\bigcap P=0\). For the existence we may assume that \(0\le f\le1\) and \(a\ge0\). Let \(n\ge1\). For \(k=0,\dots,n\) let \(J_k\) be the closed ideal that belongs to the open set \(\{P:|f(P)-\frac kn|<\frac1n\}\). These sets cover \(\operatorname{Prim}A\). So no primitive ideal contains the closed ideal \(J_0+\dots+J_n\), and it is equal to \(A\). Let \(a^{1/4}=\sum_kc_k\) with \(c_k\in J_k\), and let \(h_k=c_kc_k^*\) and \(h=\sum_kh_k\). Then
+\[
+a^{1/2}=\Bigl(\sum_kc_k\Bigr)\Bigl(\sum_kc_k\Bigr)^*\le(n+1)h .
+\]
+For \(\delta>0\) the elements \(a_k=a^{1/2}(h+\delta)^{-1/2}h_k(h+\delta)^{-1/2}a^{1/2}\) are positive and belong to \(J_k\). We have \(\sum_ka_k=a^{1/2}h(h+\delta)^{-1}a^{1/2}\le a\) and
+\[
+\Bigl\|a-\sum_ka_k\Bigr\|=\delta\,\|(h+\delta)^{-1/2}a(h+\delta)^{-1/2}\|\le\delta(n+1)\|a\|^{1/2},
+\]
+since \(a\le\|a\|^{1/2}a^{1/2}\le\|a\|^{1/2}(n+1)h\). We choose \(\delta\) such that this is at most \(\frac1n\), and put \(b_n=\sum_k\frac kna_k\). Let \(P\in\operatorname{Prim}A\). If \(|f(P)-\frac kn|\ge\frac1n\), then \(a_k\in P\). So modulo \(P\) the element \(b_n-f(P)\sum_ka_k=\sum_k(\frac kn-f(P))a_k\) lies between \(-\frac1n\sum_ka_k\) and \(\frac1n\sum_ka_k\). Hence \(\|b_n-f(P)a+P\|\le\frac1n(\|a\|+1)\) for all \(P\). It follows that \(\|b_n-b_m\|\le(\frac1n+\frac1m)(\|a\|+1)\). The limit of \((b_n)\) has the property of \(f\cdot a\).
+
+For \(a,c\in A\) the elements \((f\cdot a)c\), \(f\cdot(ac)\) and \(a(f\cdot c)\) are equal, because each differs from \(f(P)ac\) by an element of \(P\) for all \(P\). So \(a\mapsto f\cdot a\) is the multiplication by a central element \(z_f\) of \(M(A)\). The map \(f\mapsto z_f\) is a homomorphism of \(C^*\)-algebras. If \(z_f=0\), then \(f(P)a\in P\) for all \(a\) and \(P\), and \(f=0\).
+
+Conversely let \(z\) be a self-adjoint element of the centre of \(M(A)\). An irreducible representation \(\pi\) of \(A\) extends to \(M(A)\), and \(\pi(z)\) is a number. If \(P\) is the kernel of \(\pi\), then \(za-\pi(z)a\in P\) for all \(a\in A\). So \(\pi(z)\) depends only on \(P\); we denote it by \(f(P)\). For \(t\in\mathbb R\) let \(J\) be the closed ideal \(\overline{(z-t)_+A}\). Then \(f(P)>t\) if and only if \(J\not\subseteq P\). So the sets \(\{f>t\}\) are open, and so are the sets \(\{f<t\}\), by the same argument for \(-z\). Hence \(f\) is continuous, and \(z=z_f\).
+\end{proof}
+
+If \(A\) has a unit, then the centre of \(A\) is isomorphic to \(C(\operatorname{Prim}A)\). In general every closed ideal \(J\) of \(A\) is invariant under the elements \(z_f\), and \(A\) is in this way an algebra over \(C_b(\operatorname{Prim}A)\).
+
+\subsection*{Notes}
+
+The theorem is from \cite{OA.2.02:DH68}. The proof given here is a variant of that of Elliott and Olesen \cite{OA.2.02:EO74}. If \(\operatorname{Prim}A\) is a compact Hausdorff space or \(A\) has continuous trace, then the elements \(z_f\) are also constructed in \unitnumber{oa:kt-opk-18-continuous-functions-on-a-compact-hausdorff-primitive-ideal-space-act-through-uniq}{Lemma} and in \unitnumber{oa:oa-flow-l137-bounded-continuous-functions-on-a-continuous-trace-spectrum-have-a-unique-isometri}{Lemma}.
+
 \section{Hilbert modules, Morita equivalence and \(K\)-theory}\label{oa:OA.2.02:g15}
 
 \subsection{Finite frames and finite projective modules}\label{oa:OA.2.02:s61}
@@ -8804,7 +8900,7 @@ An everywhere-defined derivation preserves every closed two-sided ideal \(I\). I
 \end{proposition}
 \unitrefs{\cite[{II.5.5.16, definition and and automatic boundedness paragraph citing Sakai {[}Sak60{]}, pp. 105–106; II.5.1.1 closed ideals and approximate units}]{OA.2.02:Bla17b}}
 \begin{proof}
-The quotient seminorm is a norm because \(I\) is closed. Its triangle and scalar rules follow by choosing representatives; choosing representatives of both factors and taking infima also proves submultiplicativity. Thus the indicated quotient normed algebra is well defined. For \(x\in I\), both \((de_j)x\) and \(e_j(dx)\) lie in \(I\), so \(d(e_jx)\in I\). \unitnumber{oa:every-algebraic-derivation-of-a-possibly-nonunital-c-star-algebra-is-bounded}{Statement} and \unitnumber{oa:infinite-tensor-products-every-closed-two-sided-ideal-has-a-positive-contractive-two-sided-approximate-iden}{Theorem} give \(d(e_jx)\to dx\), and closedness yields \(dx\in I\). The induced map is well defined. For any representative \(x+y\) of \(x+I\),
+The quotient seminorm is a norm because \(I\) is closed. Its triangle and scalar rules follow by choosing representatives; choosing representatives of both factors and taking infima also proves submultiplicativity. Thus the indicated quotient normed algebra is well defined. For \(x\in I\), both \((de_j)x\) and \(e_j(dx)\) lie in \(I\), so \(d(e_jx)\in I\). \unitnumber{oa:every-algebraic-derivation-of-a-possibly-nonunital-c-star-algebra-is-bounded}{Theorem} and \unitnumber{oa:infinite-tensor-products-every-closed-two-sided-ideal-has-a-positive-contractive-two-sided-approximate-iden}{Theorem} give \(d(e_jx)\to dx\), and closedness yields \(dx\in I\). The induced map is well defined. For any representative \(x+y\) of \(x+I\),
 
 \[\|d(x)+I\|\le\|d(x+y)\|\le\|d\|\,\|x+y\|.\]
 
@@ -8816,10 +8912,10 @@ Taking the infimum over \(y\in I\) proves the quotient bound. The product and ad
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak54a}
 \bibitem[AK69]{OA.2.02:AK69} Johan F. Aarnes and Richard V. Kadison, \emph{Pure states and approximate identities}, Proceedings of the American Mathematical Society 21, 749–752, 1969.
-\bibitem[Arv77]{OA.2.02:Arv77} William Arveson, \emph{Notes on Extensions of C*-Algebras}, Duke Mathematical Journal 44, 329–355, 1977.
 \bibitem[AT07]{OA.2.02:AT07} Charalambos D. Aliprantis and Rabee Tourky, \emph{Cones and Duality}, Graduate Studies in Mathematics 84, AMS, 2007.
-\bibitem[BC91]{OA.2.02:BC91} Bruce Blackadar and Joachim Cuntz, \emph{Differential Banach algebra norms and smooth subalgebras of C*-algebras}, Journal of Operator Theory 26, 255–282, 1991.
+\bibitem[Arv77]{OA.2.02:Arv77} William Arveson, \emph{Notes on Extensions of C*-Algebras}, Duke Mathematical Journal 44, 329–355, 1977.
 \bibitem[Ber12]{OA.2.02:Ber12} Serge Bernstein, \emph{Démonstration du théorème de Weierstrass fondée sur le calcul des probabilités}, Original French paper, 1912 (Math-Net issue date; scanned volume headed 1913, commonly dated 1912–13).
+\bibitem[BC91]{OA.2.02:BC91} Bruce Blackadar and Joachim Cuntz, \emph{Differential Banach algebra norms and smooth subalgebras of C*-algebras}, Journal of Operator Theory 26, 255–282, 1991.
 \bibitem[Bla06a]{OA.2.02:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla17a]{OA.2.02:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.2.02:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
@@ -8832,35 +8928,39 @@ Taking the infimum over \(y\in I\) proves the quotient bound. The product and ad
 \bibitem[Dal89]{OA.2.02:Dal89} H. G. Dales, \emph{On norms on algebras}, Proceedings of the Centre for Mathematical Analysis, Australian National University 21, 61–96, 1989.
 \bibitem[DH68]{OA.2.02:DH68} John Dauns and Karl Heinrich Hofmann, \emph{Representation of rings by sections}, Memoirs of the American Mathematical Society 83, 1968.
 \bibitem[Ech10a]{OA.2.02:Ech10a} Siegfried Echterhoff, \emph{Crossed products and the Mackey-Rieffel-Green machine}, arXiv:1006.4975, 2010.
-\bibitem[FMT54]{OA.2.02:FMT54} M. Fukamiya, Y. Misonou, Z. Takeda, \emph{On order and commutativity of B*-algebras}, 1954.
+\bibitem[EO74]{OA.2.02:EO74} G. A. Elliott and D. Olesen, \emph{A simple proof of the Dauns--Hofmann theorem}, Math. Scand. \textbf{34} (1974), 231--234.
 \bibitem[Fug50]{OA.2.02:Fug50} Bent Fuglede, \emph{A commutativity theorem for normal operators}, 1950.
-\bibitem[GK13]{OA.2.02:GK13} Karlheinz Gröchenig and Andreas Klotz, \emph{Norm-controlled inversion in smooth Banach algebras, I}, Journal of the London Mathematical Society 88, 49–64, 2013.
+\bibitem[FMT54]{OA.2.02:FMT54} M. Fukamiya, Y. Misonou, Z. Takeda, \emph{On order and commutativity of B*-algebras}, 1954.
+\bibitem[Gar84]{OA.2.02:Gar84} L. T. Gardner, \emph{An elementary proof of the Russo--Dye theorem}, Proc. Amer. Math. Soc. \textbf{90} (1984), 171.
 \bibitem[GN43]{OA.2.02:GN43} Israel M. Gelfand, Mark A. Neumark, \emph{On the imbedding of normed rings into the ring of operators in Hilbert space}, 1943.
+\bibitem[GK13]{OA.2.02:GK13} Karlheinz Gröchenig and Andreas Klotz, \emph{Norm-controlled inversion in smooth Banach algebras, I}, Journal of the London Mathematical Society 88, 49–64, 2013.
+\bibitem[HKP07]{OA.2.02:HKP07} U. Haagerup, R. V. Kadison and G. K. Pedersen, \emph{Means of unitary operators, revisited}, Math. Scand. \textbf{100} (2007), 193--197.
+\bibitem[Toh54]{OA.2.02:Toh54} Tohoku Mathematical Journal, Second Series6, 1954.
+\bibitem[KP85]{OA.2.02:KP85} R. V. Kadison and G. K. Pedersen, \emph{Means and convex combinations of unitary operators}, Math. Scand. \textbf{57} (1985), 249--266.
 \bibitem[Kad51]{OA.2.02:Kad51} Richard V. Kadison, \emph{Isometries of Operator Algebras}, 1951.
-\bibitem[Kir25]{OA.2.02:Kir25} Eberhard Kirchberg, \emph{The Classification of Purely Infinite C*-Algebras Using Kasparov’s Theory}, 2025 (posthumous release, May).
 \bibitem[KR02]{OA.2.02:KR02} Eberhard Kirchberg and Mikael Rørdam, \emph{Infinite non-simple C*-algebras: absorbing the Cuntz algebra O∞}, 2002.
+\bibitem[Kir25]{OA.2.02:Kir25} Eberhard Kirchberg, \emph{The Classification of Purely Infinite C*-Algebras Using Kasparov’s Theory}, 2025 (posthumous release, May).
 \bibitem[Mar21]{OA.2.02:Mar21} Laurent W. Marcoux, \emph{An introduction to Banach algebras and operator algebras}, University of Waterloo course notes, April 30, 2021.
 \bibitem[MKX19]{OA.2.02:MKX19} M. S. Moslehian, M. Kian and Q. Xu, \emph{Positivity of 2×2 block matrices of operators}, Banach Journal of Mathematical Analysis 13, 726–743, 2019.
-\bibitem[MV21]{OA.2.02:MV21} Moritz Weber, Xin Li and Christian Voigt, \emph{C*-Algebras and Dynamics}, ISem24, 2021.
 \bibitem[Neu41]{OA.2.02:Neu41} John von Neumann, \emph{Ideal characterization communicated to Calkin and recorded in Calkin}, Two-Sided Ideals and Congruences, 1941.
 \bibitem[Ped69]{OA.2.02:Ped69} Gert Kjærgård Pedersen, \emph{Measure theory for C* algebras III}, Mathematica Scandinavica 25, 71–93, 1969.
 \bibitem[Ped79]{OA.2.02:Ped79} Gert K. Pedersen, \emph{C*-Algebras and their Automorphism Groups}, 1979.
-\bibitem[RD66]{OA.2.02:RD66} Bernard Russo and Henry A. Dye, \emph{A note on unitary operators in C*-algebras}, Duke Mathematical Journal 33(2), 413–416, 1966.
+\bibitem[RM19]{OA.2.02:RM19} A. Deb Ray and Atanu Mondal, \emph{On rings of Baire one functions}, 2019.
 \bibitem[Rep20]{OA.2.02:Rep20} Peter Repp, \emph{Ideals of compact operators}, Diplomarbeit, Technische Universität Wien, 2020.
 \bibitem[Ric15]{OA.2.02:Ric15} Serge Richard, \emph{K-theory for C*-algebras}, and beyond, 2015.
 \bibitem[Rie74]{OA.2.02:Rie74} Marc A. Rieffel, \emph{Induced representations of C*-algebras}, Advances in Mathematics 13, 1974.
-\bibitem[RM19]{OA.2.02:RM19} A. Deb Ray and Atanu Mondal, \emph{On rings of Baire one functions}, 2019.
 \bibitem[Roe17]{OA.2.02:Roe17} John Roe, \emph{Lectures on K-Theory and Operator Algebras}, 2017.
 \bibitem[Rud91]{OA.2.02:Rud91} Walter Rudin, \emph{Functional Analysis}, second edition, 1991.
+\bibitem[RD66]{OA.2.02:RD66} Bernard Russo and Henry A. Dye, \emph{A note on unitary operators in C*-algebras}, Duke Mathematical Journal 33(2), 413–416, 1966.
 \bibitem[Rya02]{OA.2.02:Rya02} Raymond A. Ryan, \emph{Introduction to Tensor Products of Banach Spaces}, 2002.
 \bibitem[Sak56]{OA.2.02:Sak56} Shoichiro Sakai, \emph{A characterization of W*-algebras}, 1956.
 \bibitem[Sch92]{OA.2.02:Sch92} Larry B. Schweitzer, \emph{A Short Proof that M\_n(A) is local if A is local and Fréchet}, 1992.
 \bibitem[Sch93]{OA.2.02:Sch93} Larry B. Schweitzer, \emph{Spectral invariance of dense subalgebras of operator algebras}, International Journal of Mathematics 4, 289–317, arXiv:funct-an/9211009, 1993.
 \bibitem[Shi21b]{OA.2.02:Shi21b} Vahid Shirbisheh, \emph{Lectures on C*-algebras}, arXiv:1211.3404v2, 2021.
-\bibitem[Tak03a]{OA.2.02:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak54a]{OA.2.02:Tak54a} Z. Takeda, \emph{On order and commutativity of B*-algebras}, 1954.
+\bibitem[Tak03a]{OA.2.02:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak79]{OA.2.02:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
 \bibitem[Tas25]{OA.2.02:Tas25} Vincent Tassion, \emph{Probability Theory}, 2025.
-\bibitem[Toh54]{OA.2.02:Toh54} Tohoku Mathematical Journal, Second Series6, 1954.
+\bibitem[MV21]{OA.2.02:MV21} Moritz Weber, Xin Li and Christian Voigt, \emph{C*-Algebras and Dynamics}, ISem24, 2021.
 \end{thebibliography}
 \endgroup

@@ -30,14 +30,18 @@ how the text was produced stands beside the mathematics.
   the licence.
 - **The tag is the identity of an entry.** It never changes and is never given to another entry. Numbers may change between editions.
 
-## On GitHub and on Hexagon
+## Draft and finished book
 
-- GitHub: the site, the whole book as one PDF, one PDF for each volume, the LaTeX source, the data.
-- Hexagon: **one post for each volume**, and one short guide for each subject with an index of its volumes. That is about twenty posts for OA and
-  MA together, in place of 148 chapters or two files too large to build. A part of more than about 2,600 pages is split where its chapters
-  divide it naturally (OA part I: functional analysis; spectral theory; measure and integration; groups and harmonic analysis. OA part X:
-  foliations apart). Title: subject, part, "a free reference with proofs". The abstract says that the text is AI-written, that it collects
-  known mathematics, and how far it was checked. Before a first post the moderators' rules are read again.
+- The old text is a draft: the mathematics is there, but a result can stand in several places. It is rewritten subject by subject into **books** of a few hundred
+  pages, which can be read from beginning to end. A book holds every result once, with a full proof. Where a classical proof teaches something else than a short one,
+  both are given, with a sentence that says what each of them shows.
+- The sections of a finished book stand first in the chapters of the reference, and the website marks them. They take the place of the old entries on their
+  subject. The old text of an entry stays readable at its old address.
+- A book is called finished after a second reading in which all its proofs were derived again.
+
+## On GitHub
+
+The site, every finished book as a PDF with its LaTeX source, the whole reference as one PDF and one PDF for each volume with the LaTeX source, and the data.
 
 ## Language
 

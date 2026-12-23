@@ -4,6 +4,7 @@
 \begin{chapterintro}
 Compact convex sets are studied through their affine functions, faces and extreme points. Probability measures on such a set, their barycentres and the Choquet order lead to integral representation by extreme points, in the metrizable case and in general. Gauges, polars and weakly compact convex hulls are included.
 \end{chapterintro}
+\begin{finished}Section~\ref{oa:OA.1.09:n-fixedpoints} of this chapter is finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:prerequisite-bridges-a-finite-dimensional-point-outside-an-open-convex-set-admits-strict-pointwise-sepa}{Strict separation of a point from an open convex set in finite dimensions} \mainref{oa:prerequisite-bridges-a-finite-dimensional-point-outside-an-open-convex-set-admits-strict-pointwise-sepa}
@@ -31,6 +32,7 @@ Compact convex sets are studied through their affine functions, faces and extrem
 \item \unitlink{oa:simplicial-measures-and-l-one-density}{Simplicial measures and density of affine functions} \mainref{oa:simplicial-measures-and-l-one-density}
 \item \unitlink{oa:fibre-equivalence-orthogonal-state-measures-correspond-to-abelian-gns-commutant-subalgebras-and-order-to}{Orthogonal state measures and abelian subalgebras of the commutant} \mainref{oa:fibre-equivalence-orthogonal-state-measures-correspond-to-abelian-gns-commutant-subalgebras-and-order-to}
 \item \unitlink{oa:polya-positivity-for-binary-forms-on-the-closed-simplex-after-multiplication-by-a-power-of-the-variable-sum}{Pólya positivity for binary forms} \mainref{oa:polya-positivity-for-binary-forms-on-the-closed-simplex-after-multiplication-by-a-power-of-the-variable-sum}
+\item \unitlink{oa:fixed-point-theorems-of-schauder-markov-and-ryll-nardzewski}{The fixed point theorems of Schauder–Tychonoff, Markov–Kakutani and Ryll-Nardzewski} \mainref{oa:fixed-point-theorems-of-schauder-markov-and-ryll-nardzewski}
 \end{mainresults}
 
 \section{Separation of convex sets}\label{oa:OA.1.09:g1}
@@ -1020,6 +1022,59 @@ for every \(n\), since \(T^nx_n,x_n\in K\). All evaluations of \(Tp-p\) vanish, 
 \end{proof}
 
 \unitrefs{\cite[{Theorem 1, p. 242; Section 2, Theorem 1 and the subsequent proof by commuting averages, p. 242}]{OA.1.09:Kak38}; \cite[{p. 1; unnumbered single-map lemma, pp. 1–2; finite-intersection reduction, p. 2}]{OA.1.09:Wer}}
+
+\section[{Fixed point theorems for compact convex sets\finmark}]{Fixed point theorems for compact convex sets}\label{oa:OA.1.09:n-fixedpoints}
+
+\begin{theorem}[{The fixed point theorems of Schauder–Tychonoff, Markov–Kakutani and Ryll-Nardzewski}\unittag{0JU7}]\label{oa:fixed-point-theorems-of-schauder-markov-and-ryll-nardzewski}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \emph{(Schauder and Tychonoff)} Let \(K\) be a nonempty compact convex subset of a locally convex Hausdorff space. Then every continuous map \(K\to K\) has a fixed point.
+\item[(b)] \emph{(Markov and Kakutani)} Let \(K\) be a nonempty compact convex subset of a Hausdorff topological vector space. Then every family of commuting continuous affine maps \(K\to K\) has a common fixed point.
+\item[(c)] \emph{(Ryll-Nardzewski)} Let \(K\) be a nonempty weakly compact convex subset of a locally convex Hausdorff space \(E\), and let \(S\) be a semigroup of weakly continuous affine maps \(K\to K\). Suppose that for all \(x\ne y\) in \(K\) there is a continuous seminorm \(p\) on \(E\) with \(\inf_{T\in S}p(Tx-Ty)>0\). Then the maps in \(S\) have a common fixed point.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.1.09:Sch30b}; \cite{OA.1.09:Tyc35b}; \cite{OA.1.09:Mar36}; \cite{OA.1.09:Kak38}; \cite{OA.1.09:RN67}; \cite{OA.1.09:NA67}}
+
+The condition in (c) is satisfied if \(E\) is a Banach space and the maps in \(S\) are isometric.
+
+\begin{proof}[Proof of \unitnumber{oa:fixed-point-theorems-of-schauder-markov-and-ryll-nardzewski}{Theorem}, parts (a) and (b)]
+(a) Let \(\Phi:K\to K\) be continuous, let \(p\) be a continuous seminorm and \(\varepsilon>0\). There are \(c_1,\dots,c_m\in K\) such that the functions \(h_j(x)=\max(0,\varepsilon-p(x-c_j))\) have no common zero in \(K\). The map \(\pi(x)=\sum_jh_j(x)c_j/\sum_jh_j(x)\) is continuous on \(K\), its values belong to the convex hull \(K_0\) of the \(c_j\), and \(p(\pi(x)-x)<\varepsilon\). By Brouwer's theorem the map \(\pi\circ\Phi:K_0\to K_0\) has a fixed point \(x\), and then \(p(\Phi(x)-x)<\varepsilon\). So the closed sets \(\{x\in K:p(\Phi(x)-x)\le\varepsilon\}\) are not empty, and any finitely many of them contain another one of them. By compactness they have a common point. This is a fixed point of \(\Phi\).
+
+(b) For a map \(T\) of the family \(\mathcal F\) and \(n\in\mathbb N\) let \(T^{(n)}=\frac1n(1+T+\dots+T^{n-1})\). These maps commute with each other. For \(T_1,\dots,T_k\in\mathcal F\) the intersection of the compact sets \(T_i^{(n_i)}(K)\) contains \(T_1^{(n_1)}\cdots T_k^{(n_k)}(K)\). So all sets \(T^{(n)}(K)\) with \(T\in\mathcal F\) and \(n\in\mathbb N\) have a common point \(x\). For \(T\in\mathcal F\) and \(n\in\mathbb N\) there is a \(y\in K\) with \(x=T^{(n)}y\), and
+\[
+Tx-x=\tfrac1n(T^ny-y)\in\tfrac1n(K-K).
+\]
+The set \(K-K\) is compact and therefore bounded. So every neighbourhood of \(0\) contains \(\frac1n(K-K)\) for large \(n\), and \(Tx=x\).
+\end{proof}
+
+The proof of (c) uses a property of weakly compact sets.
+
+\begin{lemma}[{Weakly compact convex sets have small caps (Namioka and Asplund)}\unittag{0JU8}]\label{oa:namioka-asplund-small-caps-of-weakly-compact-convex-sets}
+Let \(Q\) be a nonempty weakly compact convex subset of a locally convex Hausdorff space, let \(p\) be a continuous seminorm for which \(Q\) is separable, and let \(\varepsilon>0\). Then there is a closed convex subset \(C\ne Q\) of \(Q\) such that \(p(x-y)\le\varepsilon\) for all \(x,y\in Q\setminus C\).
+\end{lemma}
+\unitrefs{\cite{OA.1.09:NA67}}
+\begin{proof}
+Let \(P\) be the weak closure of the set of extreme points of \(Q\). The sets \(B_x=\{y:p(y-x)\le\frac\varepsilon4\}\) are convex and closed, and hence weakly closed. Countably many of them cover \(P\). The set \(P\) is weakly compact. By Baire's theorem there are an \(x\) and a weakly open set \(W\) with \(\emptyset\ne P\cap W\subseteq B_x\). Let \(K_1\) and \(K_2\) be the closed convex hulls of \(P\setminus W\) and \(P\cap W\). By the theorem of Krein and Milman \(Q\) is the closed convex hull of \(K_1\cup K_2\), and as \(K_1\) and \(K_2\) are weakly compact and convex, every point of \(Q\) has the form \(\lambda y_1+(1-\lambda)y_2\) with \(y_i\in K_i\) and \(0\le\lambda\le1\) (if \(P\setminus W\) is empty, then \(Q=K_2\) and we can take \(C=\emptyset\)). The extreme points of \(K_1\) belong to the weakly closed set \(P\setminus W\) by Milman's theorem. But \(W\) contains an extreme point of \(Q\). So \(K_1\ne Q\).
+
+For \(0<r\le1\) let \(C_r\) be the set of all \(\lambda y_1+(1-\lambda)y_2\) with \(y_i\in K_i\) and \(r\le\lambda\le1\). This is a weakly compact convex set. If \(C_r\) were equal to \(Q\), then for every extreme point of \(Q\) we would have \(\lambda y_1+(1-\lambda)y_2\) with \(\lambda>0\), so it would be \(y_1\in K_1\), and \(K_1\) would be \(Q\). So \(C_r\ne Q\). Let \(d\) be the supremum of \(p(x-y)\) for \(x,y\in Q\). This is finite, since weakly bounded sets are bounded. A point \(y\in Q\setminus C_r\) has the form \(\lambda y_1+(1-\lambda)y_2\) with \(\lambda<r\), and \(p(y-y_2)=\lambda p(y_1-y_2)\le rd\). Since \(K_2\subseteq B_x\), it follows that \(p(y-y')\le\frac\varepsilon2+2rd\) for \(y,y'\in Q\setminus C_r\). For small \(r\) this is at most \(\varepsilon\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:fixed-point-theorems-of-schauder-markov-and-ryll-nardzewski}{Theorem}, part (c)]
+The set of fixed points of each \(T\in S\) is weakly compact. So it suffices to show that any finitely many \(T_1,\dots,T_n\in S\) have a common fixed point, and we may assume that \(S\) is the countable semigroup that they generate. By (b), applied to the weak topology, the map \(T_0=\frac1n(T_1+\dots+T_n)\) has a fixed point \(x_0\). We show that \(T_ix_0=x_0\) for all \(i\). Suppose that this is false. We omit those \(T_i\) for which \(T_ix_0=x_0\); the vector \(x_0\) is also a fixed point of the mean of the others. So we may assume that \(T_ix_0\ne x_0\) for all \(i\). By the hypothesis there are a continuous seminorm \(p\) and an \(\varepsilon>0\) with
+\[
+p(TT_ix_0-Tx_0)>\varepsilon\qquad(T\in S,\ i=1,\dots,n),\tag{1}
+\]
+since we can take the maximum of finitely many seminorms. Let \(Q\) be the closed convex hull of \(\{Tx_0:T\in S\}\). It is weakly compact and separable. Let \(C\) be as in \unitnumber{oa:namioka-asplund-small-caps-of-weakly-compact-convex-sets}{Lemma}. Since \(C\) is closed and convex and \(C\ne Q\), there is a \(T\in S\) with \(Tx_0\notin C\). Now \(Tx_0=TT_0x_0=\frac1n\sum_iTT_ix_0\). As \(C\) is convex, there is an \(i\) with \(TT_ix_0\notin C\). So \(p(TT_ix_0-Tx_0)\le\varepsilon\), which contradicts (1).
+\end{proof}
+
+\begin{example}[{Functions with relatively weakly compact orbits}\unittag{0JU9}]\label{oa:weakly-almost-periodic-functions-have-invariant-means}
+Let \(G\) be a group and \(f\) a bounded function on \(G\) whose left translates \(f_g(h)=f(gh)\) form a relatively weakly compact subset of \(\ell^\infty(G)\). The closed convex hull \(K\) of the translates is weakly compact by the theorem of Krein (\unitnumber{oa:ws-krein-weakly-compact-convex-hull}{Theorem}), and \(G\) acts on it by isometries. So \(K\) contains a constant function. For the group \(\mathbb Z\) and \(f(n)=e^{in\alpha}\) with \(e^{i\alpha}\ne1\) this constant is \(0\).
+\end{example}
+\unitrefs{\cite{OA.1.09:RN67}}
+
+\subsection*{Notes}
+
+Schauder \cite{OA.1.09:Sch30b} proved (a) for Banach spaces and Tychonoff \cite{OA.1.09:Tyc35b} for locally convex spaces. Part (b) is due to Markov \cite{OA.1.09:Mar36} and Kakutani \cite{OA.1.09:Kak38}. Ryll-Nardzewski proved (c) in \cite{OA.1.09:RN67}; the proof given here is that of Namioka and Asplund \cite{OA.1.09:NA67}. Special cases of (b) and (c) are \unitnumber{oa:bcoc-commuting-continuous-affine-self-maps-of-a-nonempty-weak-star-compact-convex-set-have-a}{Theorem}, for weak\(^*\)-compact convex sets, and \unitnumber{oa:ryll-nardzewski-common-fixed-point-for-affine-isometry-groups}{Theorem}, for groups of affine isometries of weakly compact convex sets in Banach spaces. Applications of these theorems to operator algebras are the existence of traces on finite von Neumann algebras (\unitnumber{oa:finite-von-neumann-algebras-are-exactly-those-separated-by-finite-traces-and-have-normal-tracial-orbit}{Theorem}) and the theorem that derivations of von Neumann algebras are inner (\unitnumber{oa:automatic-continuity-of-c-star-derivations-and-bounded-inner-implementation-in-arbitrary-von-neumann-algebras}{Theorem}).
 
 \section{Polars and hereditary gauges}\label{oa:OA.1.09:g5}
 
@@ -2798,19 +2853,21 @@ For \(x\in[0,w]\), concavity of \(1-e^{-x}\) gives the lower chord bound \(1-e^{
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Tak03a}
-\bibitem[AA70]{OA.1.09:AA70} Erik M. Alfsen and Tage Bai Andersen, \emph{Split Faces of Compact Convex Sets}, 1970.
-\bibitem[AB06b]{OA.1.09:AB06b} Charalambos D. Aliprantis and Kim C. Border, \emph{Infinite Dimensional Analysis: A Hitchhiker’s Guide}, third edition, 2006.
-\bibitem[Alf66]{OA.1.09:Alf66} Erik M. Alfsen, \emph{Boundary Values for Homomorphisms of Compact Convex Sets}, 1966.
-\bibitem[And72]{OA.1.09:And72} Tage Bai Andersen, \emph{On Banach space valued extensions from split faces}, Pacific Journal of Mathematics 42, 1972.
+\begin{thebibliography}{Tyc35b}
 \bibitem[Ann59]{OA.1.09:Ann59} Annales de l’Institut Fourier 9, 1959.
+\bibitem[Stu40]{OA.1.09:Stu40} Studia Mathematica 9, 1940.
+\bibitem[AA70]{OA.1.09:AA70} Erik M. Alfsen and Tage Bai Andersen, \emph{Split Faces of Compact Convex Sets}, 1970.
 \bibitem[AS70]{OA.1.09:AS70} Erik M. Alfsen and Christian F. Skau, \emph{Simplicial Decomposition of Boundary Measures on Convex Compact Sets}, 1970.
+\bibitem[Alf66]{OA.1.09:Alf66} Erik M. Alfsen, \emph{Boundary Values for Homomorphisms of Compact Convex Sets}, 1966.
+\bibitem[AB06b]{OA.1.09:AB06b} Charalambos D. Aliprantis and Kim C. Border, \emph{Infinite Dimensional Analysis: A Hitchhiker’s Guide}, third edition, 2006.
 \bibitem[AT07]{OA.1.09:AT07} Charalambos D. Aliprantis and Rabee Tourky, \emph{Cones and Duality}, 2007.
+\bibitem[And72]{OA.1.09:And72} Tage Bai Andersen, \emph{On Banach space valued extensions from split faces}, Pacific Journal of Mathematics 42, 1972.
 \bibitem[Bal03a]{OA.1.09:Bal03a} Mircea Balaj, \emph{Compatibility of some systems of inequalities}, 2003.
 \bibitem[Bal23]{OA.1.09:Bal23} Ian Ball, \emph{Bauer’s Maximum Principle for Quasiconvex Functions}, 2023.
 \bibitem[Bau58]{OA.1.09:Bau58} Heinz Bauer, \emph{Un problème de Dirichlet pour la frontière de Šilov d’un espace compact}, 1958.
 \bibitem[Ber09]{OA.1.09:Ber09} Dimitri P. Bertsekas, \emph{Convex Optimization Theory}, 2009.
 \bibitem[BL59]{OA.1.09:BL59} Errett Bishop and Karel de Leeuw, \emph{The representations of linear functionals by measures on sets of extreme points}, 1959.
+\bibitem[BR24]{OA.1.09:BR24} Bruce Blackadar and Mikael Rørdam, \emph{The Space of Tracial States on a C*-Algebra}, 2024.
 \bibitem[Bla17a]{OA.1.09:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.1.09:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla25]{OA.1.09:Bla25} Bruce Blackadar, \emph{Classification of C*-Algebras}, 2025.
@@ -2818,16 +2875,15 @@ For \(x\in[0,w]\), concavity of \(1-e^{-x}\) gives the lower chord bound \(1-e^{
 \bibitem[Ble14]{OA.1.09:Ble14} David P. Blecher, \emph{Introduction to operator spaces}, Fields Institute lectures, 2014.
 \bibitem[Bor19]{OA.1.09:Bor19} Kim C. Border, \emph{Convex Analysis and Economic Theory}, Topic 19, Extreme sets, Ec 181, Topic 19, 2019–2020.
 \bibitem[Bou87]{OA.1.09:Bou87} N. Bourbaki, \emph{Topological Vector Spaces}, 1987.
-\bibitem[BR24]{OA.1.09:BR24} Bruce Blackadar and Mikael Rørdam, \emph{The Space of Tracial States on a C*-Algebra}, 2024.
-\bibitem[Bry13]{OA.1.09:Bry13} Rasmus Sylvester Bryder, \emph{Injective and semidiscrete von Neumann algebras}, 2013.
 \bibitem[BV04]{OA.1.09:BV04} Stephen Boyd and Lieven Vandenberghe, \emph{Convex Optimization}, 2004.
+\bibitem[Bry13]{OA.1.09:Bry13} Rasmus Sylvester Bryder, \emph{Injective and semidiscrete von Neumann algebras}, 2013.
 \bibitem[Cap71]{OA.1.09:Cap71} Michèle Capon, \emph{Densité de l’espace des fonctions affines continues sur un convexe compact X dans l’espace Lp d’une mesure maximale}, 24 June1971.
 \bibitem[CFM64]{OA.1.09:CFM64} Pierre Cartier, J. M. G. Fell and Paul-André Meyer, \emph{Comparaison des mesures portées par un ensemble convexe compact}, Bull. Soc. Math. France 92, 435–445, 1964.
 \bibitem[Che13]{OA.1.09:Che13} Patrick Cheridito, \emph{Convex Analysis}, 2013.
+\bibitem[CM63]{OA.1.09:CM63} Gustave Choquet and Paul-André Meyer, \emph{Existence et unicité des représentations intégrales dans les convexes compacts quelconques}, 1963.
 \bibitem[Cho56]{OA.1.09:Cho56} Gustave Choquet, \emph{Existence et unicité des représentations intégrales au moyen des points extrémaux dans les cônes convexes}, 1956.
 \bibitem[Cho60]{OA.1.09:Cho60} Baire pseudo-support interpretation independently stated by Choquet, 1960.
 \bibitem[Cla20]{OA.1.09:Cla20} Floris Claassens, \emph{The horofunction boundary and Denjoy-Wolff type theorems}, 2020.
-\bibitem[CM63]{OA.1.09:CM63} Gustave Choquet and Paul-André Meyer, \emph{Existence et unicité des représentations intégrales dans les convexes compacts quelconques}, 1963.
 \bibitem[Con90]{OA.1.09:Con90} John B. Conway, \emph{A Course in Functional Analysis}, second edition, 1990.
 \bibitem[Coo]{OA.1.09:Coo} J. B. Cooper, \emph{Riesz spaces}, n.d..
 \bibitem[Dava]{OA.1.09:Dava} Kenneth R. Davidson, \emph{Functional Analysis}, author manuscript, undated.
@@ -2841,17 +2897,18 @@ For \(x\in[0,w]\), concavity of \(1-e^{-x}\) gives the lower chord bound \(1-e^{
 \bibitem[Hei09]{OA.1.09:Hei09} Christopher Heil, \emph{The Fourier Transform on L1(R)}, 2009 (course notes).
 \bibitem[III71]{OA.1.09:III71} Oscar E. Lanford III, \emph{Selected Topics in Functional Analysis}, 1971.
 \bibitem[Kak38]{OA.1.09:Kak38} Shizuo Kakutani, \emph{Two Fixed-point Theorems Concerning Bicompact Convex Sets}, 1938.
-\bibitem[Kal05a]{OA.1.09:Kal05a} Ondřej F. K. Kalenda, \emph{Remark on the Abstract Dirichlet Problem for Baire-One Functions}, Bull. Polish Acad. Sci. Math. 53, 55–73, 2005.
-\bibitem[KM40]{OA.1.09:KM40} Mark Krein and David Milman, \emph{On extreme points of regular convex sets}, Studia Mathematica 9, 1940.
-\bibitem[Kra09]{OA.1.09:Kra09} Michal Kraus, \emph{A note on the uniform approximation of continuous affine functions}, 2009.
 \bibitem[KS15]{OA.1.09:KS15} Ondřej F. K. Kalenda and Jiří Spurný, \emph{Preserving affine Baire classes by perfect affine maps}, Author paper, 2015.
+\bibitem[Kal05a]{OA.1.09:Kal05a} Ondřej F. K. Kalenda, \emph{Remark on the Abstract Dirichlet Problem for Baire-One Functions}, Bull. Polish Acad. Sci. Math. 53, 55–73, 2005.
+\bibitem[Kra09]{OA.1.09:Kra09} Michal Kraus, \emph{A note on the uniform approximation of continuous affine functions}, 2009.
+\bibitem[KM40]{OA.1.09:KM40} Mark Krein and David Milman, \emph{On extreme points of regular convex sets}, Studia Mathematica 9, 1940.
+\bibitem[Mar40]{OA.1.09:Mar40} Mark Krein, David Milman, \emph{On extreme points of regular convex sets}, 1940.
 \bibitem[Kum21]{OA.1.09:Kum21} Shailesh Kumar, \emph{Topics in Signal Processing}, 2021–2022.
 \bibitem[Leb26b]{OA.1.09:Leb26b} Jiří Lebl, \emph{Basic Analysis I: Introduction to Real Analysis}, 2026.
 \bibitem[Lee59a]{OA.1.09:Lee59a} announcement identified in Bishop–de Leeuw, 1959.
 \bibitem[Lee59b]{OA.1.09:Lee59b} Karel de Leeuw, \emph{The representations of linear functionals by measures on sets of extreme points}, 1959.
 \bibitem[Lur11a]{OA.1.09:Lur11a} Jacob Lurie, \emph{Math 261y: von Neumann Algebras}, 2011.
 \bibitem[Mar11]{OA.1.09:Mar11} Giuseppe De Marco, \emph{Functional Analysis 1}, Functional Analysis 1, 2011–2012.
-\bibitem[Mar40]{OA.1.09:Mar40} Mark Krein, David Milman, \emph{On extreme points of regular convex sets}, 1940.
+\bibitem[Mar36]{OA.1.09:Mar36} A. Markov, \emph{Quelques th\'eor\`emes sur les ensembles ab\'eliens}, C. R. (Doklady) Acad. Sci. URSS (N.S.) \textbf{1} (1936), 311--313.
 \bibitem[Mey63]{OA.1.09:Mey63} Paul-André Meyer, \emph{Existence et unicité des représentations intégrales dans les convexes compacts quelconques}, 1963.
 \bibitem[Mil18]{OA.1.09:Mil18} Henning Olai Milhøj, \emph{AF-algebras and their invariants}, 2018.
 \bibitem[Mil40]{OA.1.09:Mil40} David Milman, \emph{On extreme points of regular convex sets}, 1940.
@@ -2873,14 +2930,16 @@ For \(x\in[0,w]\), concavity of \(1-e^{-x}\) gives the lower chord bound \(1-e^{
 \bibitem[Rud76a]{OA.1.09:Rud76a} Walter Rudin, \emph{Principles of Mathematical Analysis (3rd ed.)}, 1976.
 \bibitem[Rud76b]{OA.1.09:Rud76b} Walter Rudin, \emph{Principles of Mathematical Analysis}, third edition, 1976.
 \bibitem[Rud91]{OA.1.09:Rud91} Walter Rudin, \emph{Functional Analysis}, second edition, 1991.
+\bibitem[RN67]{OA.1.09:RN67} C. Ryll-Nardzewski, \emph{On fixed points of semigroups of endomorphisms of linear spaces}, Proc. Fifth Berkeley Sympos. Math. Statist. and Probability, vol. II, part 1, Univ. of California Press, 1967, 55--61.
 \bibitem[Ryl67a]{OA.1.09:Ryl67a} Czesław Ryll-Nardzewski, \emph{On fixed points of semigroups of endomorphisms of linear spaces}, 1967.
-\bibitem[Sch18]{OA.1.09:Sch18} Markus Schweighofer, \emph{Real Algebraic Geometry}, Positivity and Convexity, 2018.
+\bibitem[Sch30b]{OA.1.09:Sch30b} J. Schauder, \emph{Der Fixpunktsatz in Funktionalr\"aumen}, Studia Math. \textbf{2} (1930), 171--180.
 \bibitem[Sch23a]{OA.1.09:Sch23a} Thomas Schlumprecht, \emph{Course Notes for Functional Analysis I}, Math 655-601, Fall 2021, 2023.
+\bibitem[Sch18]{OA.1.09:Sch18} Markus Schweighofer, \emph{Real Algebraic Geometry}, Positivity and Convexity, 2018.
 \bibitem[Sci58]{OA.1.09:Sci58} Comptes rendus de l’Académie des sciences, Paris 247, 1958.
 \bibitem[SS07]{OA.1.09:SS07} Moshe Shaked and J. George Shanthikumar, \emph{Stochastic Orders}, Springer Series in Statistics, 2007.
-\bibitem[Stu40]{OA.1.09:Stu40} Studia Mathematica 9, 1940.
 \bibitem[Tak03a]{OA.1.09:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak79]{OA.1.09:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
+\bibitem[Tyc35b]{OA.1.09:Tyc35b} A. Tychonoff, \emph{Ein Fixpunktsatz}, Math. Ann. \textbf{111} (1935), 767--776.
 \bibitem[Wer]{OA.1.09:Wer} Dirk Werner, \emph{A proof of the Markov-Kakutani fixed point theorem via the Hahn-Banach theorem}, Single-map lemma, n.d..
 \bibitem[Wis20]{OA.1.09:Wis20} Andrzej Wiśnicki, \emph{Around the nonlinear Ryll-Nardzewski theorem}, 2020.
 \end{thebibliography}

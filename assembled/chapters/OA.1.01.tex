@@ -4,6 +4,7 @@
 \begin{chapterintro}
 This chapter collects the facts about Banach spaces that are used later: quotients, dual pairs, weak compactness, and the Baire category theorem with its consequences. It also treats tensor norms, finite-dimensional spaces and Fredholm defects of collectively compact families. One section gives the set theory that is needed on choice, well-ordering and cardinality.
 \end{chapterintro}
+\begin{finished}Sections~\ref{oa:OA.1.01:n-rosenthal}--\ref{oa:OA.1.01:n-attaining} and \ref{oa:OA.1.01:n-interpolation} of this chapter are finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:zorn-maximality-from-choice}{Zorn's lemma} \mainref{oa:zorn-maximality-from-choice}
@@ -50,6 +51,11 @@ This chapter collects the facts about Banach spaces that are used later: quotien
 \item \unitlink{oa:strong-fredholm-families-with-collectively-compact-two-sided-errors-have-locally-constant-index}{Local constancy of the index for strong Fredholm families} \mainref{oa:strong-fredholm-families-with-collectively-compact-two-sided-errors-have-locally-constant-index}
 \item \unitlink{oa:cp-positive-quantization-banach-distributions}{Fourier inversion for Banach-valued tempered distributions} \mainref{oa:cp-positive-quantization-banach-distributions}
 \item \unitlink{oa:completeness-and-the-hopf-rinow-theorem-hopf-rinow-cohn-vossen-for-length-spaces}{Hopf–Rinow–Cohn-Vossen theorem for length spaces} \mainref{oa:completeness-and-the-hopf-rinow-theorem-hopf-rinow-cohn-vossen-for-length-spaces}
+\item \unitlink{oa:rosenthal-dichotomy-for-bounded-sequences}{Rosenthal's theorem on ℓ¹-sequences} \mainref{oa:rosenthal-dichotomy-for-bounded-sequences}
+\item \unitlink{oa:open-sets-of-infinite-subsets-are-ramsey}{The theorem of Nash-Williams, Galvin and Prikry for open sets} \mainref{oa:open-sets-of-infinite-subsets-are-ramsey}
+\item \unitlink{oa:bishop-phelps-and-james-theorems-on-norm-attaining-functionals}{The theorems of Bishop–Phelps and of James} \mainref{oa:bishop-phelps-and-james-theorems-on-norm-attaining-functionals}
+\item \unitlink{oa:stein-interpolation-of-an-analytic-family-of-operators}{Stein's interpolation theorem} \mainref{oa:stein-interpolation-of-an-analytic-family-of-operators}
+\item \unitlink{oa:riesz-thorin-interpolation-theorem}{Riesz–Thorin theorem} \mainref{oa:riesz-thorin-interpolation-theorem}
 \end{mainresults}
 
 \section{Choice, well-ordering and cardinality}\label{oa:OA.1.01:g1}
@@ -5184,6 +5190,168 @@ belongs to \(T(Q)\). Indeed, if it did not, real finite-dimensional separation w
 Thus the closed subsets of \(Q\) defined by the equations \(\ell(x)=\int\ell(F(t))\,d\nu(t)\) have the finite-intersection property. Weak compactness of \(Q\) gives a point in their total intersection. It satisfies (2), and functionals separate points, so it is unique.
 \end{proof}
 
+\section[{Sequences that span \(\ell^1\)\finmark}]{Sequences that span \(\ell^1\)}\label{oa:OA.1.01:n-rosenthal}
+
+A sequence \((x_n)\) in a Banach space \(X\) is a \emph{weak Cauchy sequence} if the numbers \(f(x_n)\) converge for every \(f\in X^*\). A bounded sequence \((x_n)\) is \emph{equivalent to the unit vector basis of \(\ell^1\)} if there is a \(\delta>0\) with \(\|\sum_nc_nx_n\|\ge\delta\sum_n|c_n|\) for all finitely supported sequences \((c_n)\) of numbers. Such a sequence has no weak Cauchy subsequence. For if \((x_{n_k})\) is a subsequence, then \(\sum_kc_kx_{n_k}\mapsto\sum_k(-1)^kc_k\) is a bounded functional on the span of the \(x_{n_k}\). It extends to \(X\), and its values on the \(x_{n_k}\) do not converge.
+
+\begin{theorem}[{A bounded sequence has a weak Cauchy subsequence or a subsequence that spans \(\ell^1\) (Rosenthal)}\unittag{0JTO}]\label{oa:rosenthal-dichotomy-for-bounded-sequences}
+Every bounded sequence in a real or complex Banach space has a weak Cauchy subsequence or a subsequence that is equivalent to the unit vector basis of \(\ell^1\).
+\end{theorem}
+\unitrefs{\cite{OA.1.01:Ros74}; \cite{OA.1.01:Dor75}; \cite{OA.1.01:Far74}}
+
+So a Banach space contains no subspace isomorphic to \(\ell^1\) if and only if each of its bounded sequences has a weak Cauchy subsequence. The proof is combinatorial. For an infinite set \(M\subseteq\mathbb N\) let \([M]\) be the set of all infinite subsets of \(M\). A set \(\mathcal U\subseteq[\mathbb N]\) is \emph{open} if every \(L\in\mathcal U\) has a finite initial segment \(a\) such that all sets in \([\mathbb N]\) with the initial segment \(a\) belong to \(\mathcal U\).
+
+\begin{lemma}[{Open sets of infinite subsets of \(\mathbb N\) have the Ramsey property (Nash-Williams, Galvin)}\unittag{0JTP}]\label{oa:open-sets-of-infinite-subsets-are-ramsey}
+Let \(\mathcal U\subseteq[\mathbb N]\) be open. Then there is an \(M\in[\mathbb N]\) such that \([M]\subseteq\mathcal U\) or \([M]\cap\mathcal U=\emptyset\).
+\end{lemma}
+\unitrefs{\cite{OA.1.01:NW65}; \cite{OA.1.01:GP73}}
+\begin{proof}
+In this proof \(a\) denotes finite and \(A\), \(B\), \(C\) infinite subsets of \(\mathbb N\). We say that \(A\) \emph{accepts} \(a\) if \(a\cup B\in\mathcal U\) for all \(B\in[A]\) whose elements are larger than those of \(a\), and that \(A\) \emph{rejects} \(a\) if no \(B\in[A]\) accepts \(a\). If \(A\) accepts or rejects \(a\), then so does every \(B\in[A]\), and this depends only on the elements of \(A\) that are larger than those of \(a\). For all \(a\) and \(A\) there is a \(B\in[A]\) that accepts or rejects \(a\). So we can choose numbers \(n_1<n_2<\cdots\) and infinite sets \(\mathbb N\supseteq A_0\supseteq A_1\supseteq\cdots\) such that \(n_{k+1}\in A_k\) and \(A_k\) accepts or rejects every subset of \(\{n_1,\dots,n_k\}\), for all \(k\ge0\). The set \(A=\{n_1,n_2,\dots\}\) accepts or rejects each of its finite subsets. If \(A\) accepts \(\emptyset\), then \([A]\subseteq\mathcal U\).
+
+Suppose that \(A\) rejects \(\emptyset\). If \(A\) rejects \(a\subseteq A\), then it rejects \(a\cup\{n\}\) for all but finitely many \(n\in A\). Otherwise the set \(B\) of all \(n\in A\), larger than the elements of \(a\), for which \(A\) accepts \(a\cup\{n\}\) is infinite. For \(C\in[B]\) with the smallest element \(n\) we have \(a\cup C=(a\cup\{n\})\cup(C\setminus\{n\})\in\mathcal U\). So \(B\) accepts \(a\), a contradiction. Therefore we can choose \(m_1<m_2<\cdots\) in \(A\) such that \(A\) rejects all finite subsets of \(M=\{m_1,m_2,\dots\}\). If there were an \(L\in[M]\cap\mathcal U\), then \(A\) would accept a finite initial segment of \(L\), since \(\mathcal U\) is open. So \([M]\cap\mathcal U=\emptyset\).
+\end{proof}
+
+\begin{lemma}[{Independent subsequences of pairs of sets}\unittag{0JTQ}]\label{oa:independent-subsequences-of-pairs-of-sets}
+Let \(S\) be a set, and let \(A_n\), \(B_n\), \(n\in\mathbb N\), be subsets of \(S\). Suppose that for every \(L\in[\mathbb N]\) there is a point of \(S\) that belongs to \(A_n\) for infinitely many \(n\in L\) and to \(B_n\) for infinitely many \(n\in L\). Then there is an \(M\in[\mathbb N]\) such that
+\[
+\bigcap_{n\in F}A_n\cap\bigcap_{n\in G}B_n\ne\emptyset
+\]
+for all disjoint finite subsets \(F\), \(G\) of \(M\).
+\end{lemma}
+\unitrefs{\cite{OA.1.01:Ros74}; \cite{OA.1.01:Far74}}
+\begin{proof}
+For \(L=\{l_1<l_2<\cdots\}\) let \(C_j=A_{l_j}\) if \(j\) is odd and \(C_j=B_{l_j}\) if \(j\) is even. Let \(\mathcal U\) be the set of all \(L\) for which there is a \(k\) with \(C_1\cap\dots\cap C_k=\emptyset\). This set is open. By \unitnumber{oa:open-sets-of-infinite-subsets-are-ramsey}{Lemma} there is an \(L\in[\mathbb N]\) such that \([L]\subseteq\mathcal U\) or \([L]\cap\mathcal U=\emptyset\). The first case is impossible: there is a point \(s\) that belongs to infinitely many \(A_n\) and to infinitely many \(B_n\) with \(n\in L\), so there are \(l_1<l_2<\cdots\) in \(L\) with \(s\in A_{l_j}\) for odd \(j\) and \(s\in B_{l_j}\) for even \(j\). So \([L]\cap\mathcal U=\emptyset\). Let \(L=\{l_1<l_2<\cdots\}\) and \(M=\{l_2,l_4,l_6,\dots\}\). For disjoint finite sets \(F,G\subset M\) there is a set \(L'\in[L]\) in which the elements of \(F\) have odd places and those of \(G\) have even places: between two elements of \(M\), and before the first one, there is an element of \(L\) that we can insert if necessary. As \(L'\notin\mathcal U\), the intersection in the lemma is not empty.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:rosenthal-dichotomy-for-bounded-sequences}{Theorem}]
+Let \((x_n)\) be a bounded sequence without weak Cauchy subsequence, and let \(S\) be the unit ball of \(X^*\). We regard the \(x_n\) as functions on \(S\). Let \(\mathcal Q\) be the countable set of all pairs \((D_1,D_2)\) of closed discs in \(\mathbb C\) with rational centres \(d_1\ne d_2\) and rational radii that are at most \(\frac1{10}|d_1-d_2|\). For every \(L\in[\mathbb N]\) there is an \(s\in S\) such that the numbers \(x_n(s)\), \(n\in L\), do not converge. They have two different cluster points. So there is a pair \((D_1,D_2)\in\mathcal Q\) with \(x_n(s)\in D_1\) for infinitely many \(n\in L\) and \(x_n(s)\in D_2\) for infinitely many \(n\in L\). We say that this pair is good for \(L\).
+
+We claim that there are an \(L_0\in[\mathbb N]\) and a pair in \(\mathcal Q\) that is good for all \(L\in[L_0]\). Otherwise let \(\mathcal Q=\{q_1,q_2,\dots\}\). We can choose \(\mathbb N\supseteq L_1\supseteq L_2\supseteq\cdots\) such that \(q_j\) is not good for \(L_j\). Let \(n_1<n_2<\cdots\) with \(n_j\in L_j\). Some \(q_j\) is good for \(\{n_1,n_2,\dots\}\), and since all but finitely many of these numbers belong to \(L_j\), it is good for \(L_j\), a contradiction.
+
+After passing to a subsequence we may assume that \((D_1,D_2)\) is good for all \(L\in[\mathbb N]\). By \unitnumber{oa:independent-subsequences-of-pairs-of-sets}{Lemma}, applied to \(A_n=\{s:x_n(s)\in D_1\}\) and \(B_n=\{s:x_n(s)\in D_2\}\), we may assume after passing to a subsequence once more that for every finite set \(N\subset\mathbb N\) and every \(F\subseteq N\) there is an \(s\in S\) with \(x_n(s)\in D_1\) for \(n\in F\) and \(x_n(s)\in D_2\) for \(n\in N\setminus F\).
+
+Let \((c_n)\) be numbers that vanish outside of the finite set \(N\), let \(\rho=|d_1-d_2|\) and \(w=(d_1-d_2)/\rho\). The mean value of the function \(t\mapsto\max(0,\operatorname{Re}(e^{it}c))\) on \([0,2\pi]\) is \(\frac1\pi|c|\). So there is a number \(\zeta\) with \(|\zeta|=1\) and
+\[
+\sum_{n\in F}\operatorname{Re}(\zeta wc_n)\ge\frac1\pi\sum_n|c_n|,\qquad F=\{n\in N:\operatorname{Re}(\zeta wc_n)>0\}.
+\]
+There are \(s,s'\in S\) with \(x_n(s)\in D_1\) for \(n\in F\), \(x_n(s)\in D_2\) for \(n\in N\setminus F\) and \(x_n(s')\in D_2\) for all \(n\in N\). The number \(x_n(s)-x_n(s')\) differs from \(\rho w\) for \(n\in F\), and from \(0\) for \(n\in N\setminus F\), by at most \(\frac15\rho\). Hence
+\[
+2\Bigl\|\sum_nc_nx_n\Bigr\|\ge\operatorname{Re}\Bigl(\zeta\sum_nc_n\bigl(x_n(s)-x_n(s')\bigr)\Bigr)\ge\rho\Bigl(\frac1\pi-\frac15\Bigr)\sum_n|c_n| . 
+\]
+\end{proof}
+
+\subsection*{Notes}
+
+\unitnumber{oa:rosenthal-dichotomy-for-bounded-sequences}{Theorem} was proved by Rosenthal \cite{OA.1.01:Ros74} for real Banach spaces, and by Dor \cite{OA.1.01:Dor75} for complex ones. Farahat \cite{OA.1.01:Far74} observed that \unitnumber{oa:independent-subsequences-of-pairs-of-sets}{Lemma} follows from theorems of Ramsey type. Nash-Williams \cite{OA.1.01:NW65} proved that for two disjoint open sets there is an \(M\) such that \([M]\) does not meet one of them. The stronger \unitnumber{oa:open-sets-of-infinite-subsets-are-ramsey}{Lemma} was found by Galvin and independently by others. Galvin and Prikry \cite{OA.1.01:GP73} proved it for all Borel sets \(\mathcal U\); the notions of accepting and rejecting are theirs.
+
+\section[{Functionals that attain their norm\finmark}]{Functionals that attain their norm}\label{oa:OA.1.01:n-attaining}
+
+Let \(X\) be a Banach space with the closed unit ball \(B\). A functional \(f\in X^*\) \emph{attains its norm} if there is an \(x\in B\) with \(f(x)=\|f\|\). If \(X\) is reflexive, then every \(f\in X^*\) attains its norm, because \(B\) is weakly compact. In general there are functionals that do not: on \(c_0\) the functional \((x_n)\mapsto\sum_n2^{-n}x_n\) is an example.
+
+\begin{theorem}[{Functionals that attain their norm: the theorems of Bishop–Phelps and James}\unittag{0JTR}]\label{oa:bishop-phelps-and-james-theorems-on-norm-attaining-functionals}
+Let \(X\) be a real or complex Banach space.
+\begin{enumerate}
+\item[(a)] \emph{(Bishop and Phelps)} The functionals that attain their norm are dense in \(X^*\). More precisely, let \(0<\varepsilon<1\), \(\|f\|=1\) and \(x\in B\) with \(\operatorname{Re}f(x)\ge1-\frac{\varepsilon^2}4\). Then there are \(g\in X^*\) and \(y\in X\) with \(\|g\|=\|y\|=g(y)=1\), \(\|f-g\|\le\varepsilon\) and \(\|x-y\|\le\varepsilon\).
+\item[(b)] \emph{(James)} If every \(f\in X^*\) attains its norm, then \(X\) is reflexive.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.1.01:BP61}; \cite{OA.1.01:Bol70}; \cite{OA.1.01:Jam57}; \cite{OA.1.01:Jam64}; \cite{OA.1.01:Jam72}; \cite{OA.1.01:Pry66}}
+
+It is enough to prove the theorem for real Banach spaces. For if \(X\) is complex, then \(f\mapsto\operatorname{Re}f\) is an isometric real linear bijection of \(X^*\) onto the dual of the real Banach space \(X\), and \(f\) attains its norm if and only if \(\operatorname{Re}f\) does. Also \(X\) is reflexive if and only if \(B\) is weakly compact, and this is the same for both structures. In the following \(X\) is real.
+
+\subsection*{The theorem of Bishop and Phelps}
+
+\begin{proof}[Proof of \unitnumber{oa:bishop-phelps-and-james-theorems-on-norm-attaining-functionals}{Theorem}, part (a)]
+Let \(k=\frac\varepsilon2\). On \(B\) we consider the partial order
+\[
+u\le v\quad\Longleftrightarrow\quad k\|v-u\|\le f(v)-f(u).
+\]
+We define a sequence that begins with \(u_0=x\). If \(u_n\) is given, let \(m_n\) be the supremum of \(f\) on \(\{v\in B:v\ge u_n\}\), and let \(u_{n+1}\ge u_n\) with \(f(u_{n+1})\ge m_n-\frac1{n+1}\). Since \(f(u_n)\) increases and is bounded, \((u_n)\) is a Cauchy sequence. Its limit \(y\) satisfies \(y\ge u_n\) for all \(n\). If \(v\ge y\), then \(f(v)\le m_n\le f(u_{n+1})+\frac1{n+1}\le f(y)+\frac1{n+1}\) for all \(n\). So \(f(v)=f(y)\) and \(v=y\). Hence \(y\) is maximal, and
+\[
+\|y-x\|\le\frac1k\bigl(f(y)-f(x)\bigr)\le\frac1k\cdot\frac{\varepsilon^2}4=\frac\varepsilon2 .
+\]
+The set \(K=\{(v,t)\in X\times\mathbb R:t<f(v)-f(y)-k\|v-y\|\}\) is open and convex. Since \(y\) is maximal, it is disjoint from the convex set \(B\times[0,\infty)\). So there are \(h\in X^*\) and \(c\in\mathbb R\), not both \(0\), with
+\[
+h(v)+ct\ \ge\ h(v')+ct'\qquad\bigl((v,t)\in K,\ (v',t')\in B\times[0,\infty)\bigr).
+\]
+As \(t'\) can be arbitrarily large, \(c\le0\). If \(c=0\), then \(h(v)\ge h(v')\) for all \(v\in X\) and \(v'\in B\), and \(h=0\), which is excluded. So we may assume that \(c=-1\). With \((v',t')=(y,0)\) and with \(t\to f(v)-f(y)-k\|v-y\|\) we get
+\[
+h(v-y)\ge f(v-y)-k\|v-y\|\quad(v\in X),
+\]
+so that \(\|h-f\|\le k\). With \(v=y\) and \(t\to0\) we get \(h(y)\ge h(v')\) for \(v'\in B\), so that \(h(y)=\|h\|\). Since \(\|h\|\ge1-k>0\), we have \(\|y\|=1\). For \(g=h/\|h\|\) we have \(g(y)=1\) and \(\|f-g\|\le\|f-h\|+\bigl|\,\|h\|-1\bigr|\le2k=\varepsilon\).
+\end{proof}
+
+\subsection*{The theorem of James}
+
+For a bounded sequence \((f_n)\) in \(X^*\) let \(\Lambda(f_n)\) be the set of all \(w\in X^*\) with
+\[
+\liminf_nf_n(x)\le w(x)\le\limsup_nf_n(x)\qquad(x\in X).
+\]
+It contains all weak\(^*\) limit points of the sequence. If \((g_n)\) is a subsequence of \((f_n)\), or if every \(g_n\) is a convex combination of finitely many \(f_k\) with \(k\ge n\), then \(\Lambda(g_n)\subseteq\Lambda(f_n)\).
+
+\begin{lemma}[{A sequence of functionals in the dual of a space that is not reflexive}\unittag{0JTS}]\label{oa:sequence-of-functionals-with-distance-from-its-limit-points}
+Let \(X\) be a real Banach space that is not reflexive, and let \(0<\theta<1\). There is a sequence \((f_n)\) in the unit ball of \(X^*\) such that \(\|f-w\|\ge\theta\) for all \(f\) in the convex hull of \(\{f_n:n\in\mathbb N\}\) and all \(w\in\Lambda(f_n)\).
+\end{lemma}
+\unitrefs{\cite{OA.1.01:Jam64}; \cite{OA.1.01:Jam72}}
+\begin{proof}
+The space \(X\) is a proper closed subspace of \(X^{**}\). So there is an \(F\in X^{**}\) with \(\|F\|<1\) whose distance to \(X\) is larger than \(\theta\), and there is a \(\Phi\in X^{***}\) with \(\|\Phi\|<1\), \(\Phi(F)=\theta\) and \(\Phi|_X=0\). We construct \(f_n\in X^*\) and \(x_n\in B\) with \(\|f_n\|\le1\) and
+\[
+F(f_n)=\theta,\qquad f_n(x_k)=0\ (k<n),\qquad f_k(x_n)=\theta\ (k\le n).
+\]
+If \(x_1,\dots,x_{n-1}\) are given, then by Helly's theorem there is an \(f_n\) in the unit ball of \(X^*\) that takes the same values as \(\Phi\) on \(F,x_1,\dots,x_{n-1}\). If \(f_1,\dots,f_n\) are given, then by the same theorem there is an \(x_n\in B\) with \(f_k(x_n)=F(f_k)=\theta\) for \(k\le n\). Let \(f\) be a convex combination of \(f_1,\dots,f_m\) and \(w\in\Lambda(f_n)\). Then \(f(x_m)=\theta\) and \(w(x_m)\le\limsup_nf_n(x_m)=0\). So \(\|f-w\|\ge\theta\).
+\end{proof}
+
+\begin{lemma}[{Pryce's lemma on subsequences of functionals}\unittag{0JTT}]\label{oa:pryce-lemma-on-subsequences-of-functionals}
+Let \((f_n)\) be a bounded sequence in \(X^*\) and \(Y\) a separable subspace of \(X^*\). There is a subsequence \((h_n)\) of \((f_n)\) such that \(\|\varphi-w\|=\|\varphi-w'\|\) for all \(\varphi\in Y\) and all \(w,w'\in\Lambda(h_n)\).
+\end{lemma}
+\unitrefs{\cite{OA.1.01:Pry66}}
+\begin{proof}
+For a sequence \(h=(h_n)\) and \(\varphi\in Y\) let \(s_\varphi(h)=\sup_{x\in B}\bigl(\varphi(x)-\limsup_nh_n(x)\bigr)\). If \(h'\) is a subsequence of \(h\), or if this holds after omitting finitely many terms, then \(s_\varphi(h')\ge s_\varphi(h)\). Let \(\varphi_1,\varphi_2,\dots\) be a sequence in which each element of a countable dense subset of \(Y\) occurs infinitely often. We choose successive subsequences \(h^0=(f_n),h^1,h^2,\dots\) such that \(s_{\varphi_j}(h')\le s_{\varphi_j}(h^j)+\frac1j\) for all subsequences \(h'\) of \(h^{j-1}\). Let \(h\) be the diagonal sequence. For \(\varphi=\varphi_j\) and each subsequence \(h'\) of \(h\) we get \(s_\varphi(h')\le s_\varphi(h^j)+\frac1j\le s_\varphi(h)+\frac1j\). This holds for infinitely many \(j\). So \(s_\varphi(h')=s_\varphi(h)\). For \(x\in B\) there is a subsequence \(h'\) of \(h\) for which \(h'_n(x)\) converges to \(\liminf_nh_n(x)\). So \(\varphi(x)-\liminf_nh_n(x)\le s_\varphi(h')=s_\varphi(h)\). It follows that
+\[
+\begin{aligned}
+&\sup_{x\in B}\Bigl(\varphi(x)-\liminf_nh_n(x)\Bigr)\\
+&\qquad=\sup_{x\in B}\Bigl(\varphi(x)-\limsup_nh_n(x)\Bigr),
+\end{aligned}
+\]
+first for the dense set and then by continuity for all \(\varphi\in Y\). For \(w\in\Lambda(h_n)\) the number \(\|\varphi-w\|=\sup_{x\in B}(\varphi(x)-w(x))\) lies between the two sides.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:bishop-phelps-and-james-theorems-on-norm-attaining-functionals}{Theorem}, part (b)]
+Suppose that \(X\) is not reflexive. We construct a functional that does not attain its norm. Let \(0<\theta<1\), let \((f_n)\) be as in \unitnumber{oa:sequence-of-functionals-with-distance-from-its-limit-points}{Lemma}, and let \(Y\) be the closed linear span of the \(f_n\). The property in \unitnumber{oa:sequence-of-functionals-with-distance-from-its-limit-points}{Lemma} remains true for subsequences. So by \unitnumber{oa:pryce-lemma-on-subsequences-of-functionals}{Lemma} we may assume that for \(\varphi\in Y\) the number \(N(\varphi)=\|\varphi-w\|\) is the same for all \(w\in\Lambda(f_n)\). Let \(K_n\) be the convex hull of \(\{f_k:k\ge n\}\). Then \(\theta\le N(f)\le2\) for \(f\in K_1\). We choose \(\beta_n>0\) with \(\sum_n\beta_n=1\) and
+\[
+\sum_{i>n+1}\beta_i\le\frac{\theta^2}8\,\beta_{n+1}\qquad(n\ge0),\tag{1}
+\]
+and put \(r_n=\sum_{i>n}\beta_i\), \(r_0=1\). Let \(\varepsilon_n>0\) with \(\varepsilon_n\to0\) and \(\sum_n\bigl(\frac1{r_n}-\frac1{r_{n-1}}\bigr)\varepsilon_n<1-\theta\). One after the other we choose \(g_n\in K_n\) such that \(q_n=\sum_{i<n}\beta_ig_i+r_{n-1}g_n\) satisfies
+\[
+\alpha_n\le N(q_n)<\alpha_n(1+\varepsilon_n),\qquad\alpha_n=\inf_{g\in K_n}N\Bigl(\sum_{i<n}\beta_ig_i+r_{n-1}g\Bigr).
+\]
+For \(g\in K_{n+1}\) the functional \(r_{n-1}^{-1}(\beta_ng_n+r_ng)\) belongs to \(K_n\), and so \(\alpha_n\le\alpha_{n+1}\). Since \(q_n\) belongs to \(K_1\), we have \(\theta\le\alpha_n\le2\). Let \(\alpha=\lim_n\alpha_n\) and \(q=\sum_i\beta_ig_i\). Then \(\|q_n-q\|\to0\) and \(N(q)=\alpha\).
+
+Let \(w\) be a weak\(^*\) limit point of \((g_n)\). Then \(w\in\Lambda(g_n)\subseteq\Lambda(f_n)\), and so \(\|q-w\|=\alpha\). We show that the functional \(q-w\) does not attain its norm. Let \(p_n=\sum_{i\le n}\beta_i(g_i-w)\). Since \(q_n-w=p_{n-1}+r_{n-1}(g_n-w)\), we have
+\[
+\frac{p_n}{r_n}=\frac{p_{n-1}}{r_{n-1}}+\Bigl(\frac1{r_n}-\frac1{r_{n-1}}\Bigr)(q_n-w).
+\]
+With \(\|q_n-w\|=N(q_n)<\alpha(1+\varepsilon_n)\) and \(p_0=0\) this implies
+\[
+\begin{aligned}
+\|p_n\|&<r_n\,\alpha\sum_{k\le n}\Bigl(\frac1{r_k}-\frac1{r_{k-1}}\Bigr)(1+\varepsilon_k)\\
+&<\alpha\bigl((1-r_n)+r_n(1-\theta)\bigr)=\alpha(1-\theta r_n).
+\end{aligned}
+\]
+Let \(x\in B\). Since \(w\) is a limit point of the \(g_n\), there is an \(n\ge1\) with \((g_{n+1}-w)(x)<\frac{\theta^2}4\). With (1), \(\|g_i-w\|\le2\) and \(\alpha\ge\theta\) it follows that
+\[
+\begin{aligned}
+(q-w)(x)&\le\|p_n\|+\beta_{n+1}(g_{n+1}-w)(x)+2\sum_{i>n+1}\beta_i\\
+&<\alpha-\alpha\theta\beta_{n+1}+\frac{\theta^2}4\beta_{n+1}+\frac{\theta^2}4\beta_{n+1}<\alpha .
+\end{aligned}
+\]
+So \(q-w\) does not attain its norm \(\alpha\).
+\end{proof}
+
+\subsection*{Notes}
+
+Bishop and Phelps proved the density in \cite{OA.1.01:BP61}. The form in \unitnumber{oa:bishop-phelps-and-james-theorems-on-norm-attaining-functionals}{Theorem} with estimates for both \(g\) and \(y\) is due to Bollob\'as \cite{OA.1.01:Bol70}. The order in the proof is the one that they used; it is also the origin of the variational principle of Ekeland. James proved part (b) for separable spaces in \cite{OA.1.01:Jam57} and in general in \cite{OA.1.01:Jam64b}. In \cite{OA.1.01:Jam64} he showed more generally that a bounded weakly closed subset of a Banach space is weakly compact if every continuous linear functional attains its supremum on it. The proof given here follows a simplification by James \cite{OA.1.01:Jam72}, with the lemma of Pryce \cite{OA.1.01:Pry66}.
+
 \section{Fixed points on compact convex sets}\label{oa:OA.1.01:g14}
 
 \subsection{Fixed points on weakly compact convex sets}\label{oa:OA.1.01:s40}
@@ -7622,6 +7790,74 @@ a^{1-\theta}b^\theta|f(\theta)|
 Taking the infimum gives equality. This model verifies both exponents and the
 direction of the scaling in \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/OA-FOUND-REMAINDER/reader/orbit-proof-route/target-ci.html}{(CI.11)}.
 \end{proof}
+
+\section[{Interpolation between \(L^p\) spaces\finmark}]{Interpolation between \(L^p\) spaces}\label{oa:OA.1.01:n-interpolation}
+
+Let \((\Omega,\mu)\) and \((\Omega',\mu')\) be \(\sigma\)-finite measure spaces. A \emph{simple function} is a linear combination of characteristic functions of sets of finite measure. For \(1\le p\le\infty\) let \(p'\) be the exponent with \(\frac1p+\frac1{p'}=1\). Let \(p_0,p_1,q_0,q_1\in[1,\infty]\), \(0<\theta<1\) and
+\[
+\frac1p=\frac{1-\theta}{p_0}+\frac\theta{p_1},\qquad\frac1q=\frac{1-\theta}{q_0}+\frac\theta{q_1}.
+\]
+Let \(\mathbb S\) be the strip \(\{z\in\mathbb C:0\le\operatorname{Re}z\le1\}\). We consider linear maps \(T_z\), \(z\in\mathbb S\), that map simple functions on \(\Omega\) to measurable functions on \(\Omega'\) that are integrable on sets of finite measure. The family \((T_z)\) is \emph{admissible} if for all simple functions \(f\) on \(\Omega\) and \(g\) on \(\Omega'\) the function
+\[
+z\mapsto\int(T_zf)\,g\,d\mu'
+\]
+is continuous on \(\mathbb S\) and holomorphic in the interior, and if its absolute value is at most \(\exp(Ce^{a|\operatorname{Im}z|})\) with constants \(C<\infty\) and \(a<\pi\) that may depend on \(f\) and \(g\).
+
+\begin{theorem}[{Interpolation of an analytic family of operators (Stein)}\unittag{0JTU}]\label{oa:stein-interpolation-of-an-analytic-family-of-operators}
+Let \((T_z)\) be admissible, and let \(M_0,M_1>0\) be such that
+\[
+\|T_{iy}f\|_{q_0}\le M_0\|f\|_{p_0},\qquad\|T_{1+iy}f\|_{q_1}\le M_1\|f\|_{p_1}
+\]
+for all simple functions \(f\) and all \(y\in\mathbb R\). Then \(\|T_\theta f\|_q\le M_0^{1-\theta}M_1^\theta\|f\|_p\) for all simple functions \(f\).
+\end{theorem}
+\unitrefs{\cite{OA.1.01:Ste56}}
+
+If \(T_z=T\) does not depend on \(z\), we get the following theorem. For \(p<\infty\) the operator \(T\) then extends from the simple functions to \(L^p\) with the same bound.
+
+\begin{corollary}[{The interpolation theorem of Riesz and Thorin}\unittag{0JTV}]\label{oa:riesz-thorin-interpolation-theorem}
+Let \(T\) be a linear map with \(\|Tf\|_{q_0}\le M_0\|f\|_{p_0}\) and \(\|Tf\|_{q_1}\le M_1\|f\|_{p_1}\) for all simple functions \(f\). Then \(\|Tf\|_q\le M_0^{1-\theta}M_1^\theta\|f\|_p\).
+\end{corollary}
+\unitrefs{\cite{OA.1.01:Rie27}; \cite{OA.1.01:Tho48}}
+\begin{proof}
+By the hypothesis \(Tf\in L^{q_0}\) for simple functions \(f\), and so \(Tf\) is integrable on sets of finite measure. The constant family \(T_z=T\) is admissible, and we apply \unitnumber{oa:stein-interpolation-of-an-analytic-family-of-operators}{Theorem}.
+\end{proof}
+
+\begin{lemma}[{The three lines theorem for functions of admissible growth}\unittag{0JTW}]\label{oa:three-lines-theorem-with-admissible-growth}
+Let \(h\) be continuous on \(\mathbb S\) and holomorphic in the interior, with \(|h(z)|\le\exp(Ce^{a|\operatorname{Im}z|})\) for some \(C<\infty\) and \(a<\pi\). Let \(M_0,M_1>0\) be such that \(|h(iy)|\le M_0\) and \(|h(1+iy)|\le M_1\) for all \(y\in\mathbb R\). Then \(|h(\theta)|\le M_0^{1-\theta}M_1^\theta\) for \(0<\theta<1\).
+\end{lemma}
+\unitrefs{\cite{OA.1.01:Ste56}; \cite{OA.1.01:Tho48}}
+\begin{proof}
+We multiply \(h(z)\) by \(M_0^{z-1}M_1^{-z}\) and may assume that \(M_0=M_1=1\). Let \(\delta>0\), and let \(b\) be a positive number with \(a<b<\pi\). For \(z=x+iy\in\mathbb S\) we have
+\[
+\operatorname{Re}\cos\bigl(b(z-\tfrac12)\bigr)=\cos\bigl(b(x-\tfrac12)\bigr)\cosh(by)\ge\cos\tfrac b2\cosh(by)>0 .
+\]
+So the function \(h_\delta(z)=h(z)\exp\bigl(-\delta\cos(b(z-\frac12))\bigr)\) satisfies \(|h_\delta|\le1\) on the boundary of \(\mathbb S\), and it tends to \(0\) as \(|y|\to\infty\). By the maximum principle \(|h_\delta(\theta)|\le1\). The claim follows with \(\delta\to0\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:stein-interpolation-of-an-analytic-family-of-operators}{Theorem}]
+Let \(f\) and \(g\) be simple functions with \(\|f\|_p=1\) and \(\|g\|_{q'}=1\). For \(z\in\mathbb S\) let
+\[
+f_z=|f|^{p\left(\frac{1-z}{p_0}+\frac z{p_1}\right)}\frac f{|f|},\qquad g_z=|g|^{q'\left(\frac{1-z}{q_0'}+\frac z{q_1'}\right)}\frac g{|g|},
+\]
+where \(f_z=0\) at the points with \(f=0\), and in the same way for \(g_z\). If \(p=\infty\), then \(p_0=p_1=\infty\), and we put \(f_z=f\). If \(q'=\infty\), we put \(g_z=g\). If \(f=\sum_ja_j1_{E_j}\) with disjoint \(E_j\) and \(a_j\ne0\), then \(f_z=\sum_jc_j(z)1_{E_j}\) with entire functions \(c_j\) that are bounded on \(\mathbb S\), and \(g_z\) has the same form. So the function \(h(z)=\int(T_zf_z)g_z\,d\mu'\) satisfies the hypotheses of \unitnumber{oa:three-lines-theorem-with-admissible-growth}{Lemma}. For \(\operatorname{Re}z=0\) we have \(|f_z|=|f|^{p/p_0}\) on the support of \(f\), and so \(\|f_z\|_{p_0}\le1\). In the same way \(\|g_z\|_{q_0'}\le1\). By H\"older's inequality \(|h(iy)|\le M_0\), and the same argument gives \(|h(1+iy)|\le M_1\). Since \(f_\theta=f\) and \(g_\theta=g\), the lemma shows that
+\[
+\Bigl|\int(T_\theta f)\,g\,d\mu'\Bigr|\le M_0^{1-\theta}M_1^\theta .
+\]
+This holds for all simple \(g\) with \(\|g\|_{q'}=1\), and the theorem follows from the duality of \(L^q\) and \(L^{q'}\).
+\end{proof}
+
+\begin{example}[{The inequalities of Hausdorff–Young and Young by interpolation}\unittag{0JTX}]\label{oa:hausdorff-young-and-young-inequalities-by-interpolation}
+Let \(G\) be a locally compact abelian group, with Haar measures on \(G\) and \(\widehat G\) for which the Fourier transform is unitary on \(L^2\). Then \(\|\hat f\|_\infty\le\|f\|_1\) and \(\|\hat f\|_2=\|f\|_2\). With \((p_0,q_0)=(1,\infty)\) and \((p_1,q_1)=(2,2)\) we get the inequality \(\|\hat f\|_{p'}\le\|f\|_p\) of Hausdorff and Young for \(1\le p\le2\) (\unitnumber{oa:ha-hausdorff-young-arbitrary-lca}{Theorem}).
+
+Let \(G\) be a unimodular locally compact group and \(g\in L^q(G)\). The operator \(f\mapsto f*g\) satisfies \(\|f*g\|_q\le\|f\|_1\|g\|_q\), and \(\|f*g\|_\infty\le\|f\|_{q'}\|g\|_q\) by H\"older's inequality. With \((p_0,q_0)=(1,q)\) and \((p_1,q_1)=(q',\infty)\) we get the inequality \(\|f*g\|_r\le\|f\|_p\|g\|_q\) of Young for \(\frac1p+\frac1q=1+\frac1r\) (\unitnumber{oa:unimodular-young-convolution-inequality}{Theorem}): if \(\frac1p=1-\theta+\frac\theta{q'}=1-\frac\theta q\), then \(\frac{1-\theta}q=\frac1q-\bigl(1-\frac1p\bigr)=\frac1r\).
+
+\unitnumber{oa:riesz-thorin-interpolation-theorem}{Corollary} is about \(\sigma\)-finite measure spaces; the two entries treat all groups of the kinds considered here.
+\end{example}
+\unitrefs{\cite{OA.1.01:Rie27}; \cite{OA.1.01:Tho48}}
+
+\subsection*{Notes}
+
+\unitnumber{oa:riesz-thorin-interpolation-theorem}{Corollary} was proved by M. Riesz \cite{OA.1.01:Rie27} for a part of the exponents and by Thorin in general, first in a paper of 1938 and then in \cite{OA.1.01:Tho48}. The proof with the three lines theorem was first given by Tamarkin and Zygmund \cite{OA.1.01:TZ44}. \unitnumber{oa:stein-interpolation-of-an-analytic-family-of-operators}{Theorem} is due to Stein \cite{OA.1.01:Ste56}, who also allowed bounds that depend on \(y\). The abstract form of the argument is the complex method of interpolation (\unitnumber{oa:geometric-mean-endpoint-bound-for-complex-interpolation-of-linear-maps}{Theorem}).
 
 \section{Fredholm operators and collectively compact families}\label{oa:OA.1.01:g18}
 
@@ -10256,84 +10492,99 @@ Its rows are \((1,1,1)\), \((-1,0,1)\), and \((1,0,1)\), so the matrix agrees en
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tyc30a}
+\bibitem[Stu29]{OA.1.01:Stu29} Studia Mathematica 1, 1929.
+\bibitem[Mat35]{OA.1.01:Mat35} Mathematische Annalen 111, 1935.
+\bibitem[Jou27]{OA.1.01:Jou27} Journal für die reine und angewandte Mathematik 157, 1927.
+\bibitem[Stu30]{OA.1.01:Stu30} Studia Mathematica 2, 1930.
+\bibitem[Stu33]{OA.1.01:Stu33} Studia Mathematica 4, 1933.
+\bibitem[Mat04]{OA.1.01:Mat04} Mathematische Annalen 59, 1904.
+\bibitem[Mat15]{OA.1.01:Mat15} Mathematische Annalen 76, 1915.
+\bibitem[Fun27]{OA.1.01:Fun27} Fundamenta Mathematicae 9, 1927.
+\bibitem[AM09]{OA.1.01:AM09} Alberto Abbondandolo and Pietro Majer, \emph{Infinite dimensional Grassmannians}, 2009.
 \bibitem[Ahm17]{OA.1.01:Ahm17} Amir Ali Ahmadi, \emph{ORF 523 Convex and Conic Optimization}, 2017.
 \bibitem[Ait21]{OA.1.01:Ait21} Wayne Edward Aitken, \emph{A Review of General Topology}, 2021.
 \bibitem[Ala40]{OA.1.01:Ala40} Leon Alaoglu, \emph{Weak Topologies of Normed Linear Spaces}, 1940.
-\bibitem[AM09]{OA.1.01:AM09} Alberto Abbondandolo and Pietro Majer, \emph{Infinite dimensional Grassmannians}, 2009.
 \bibitem[AP68]{OA.1.01:AP68} Philip M. Anselone and Theodore W. Palmer, \emph{Collectively compact sets of linear operators}, 1968.
+\bibitem[SM25]{OA.1.01:SM25} Sahiba Arora, Jochen Glück and Jonathan Mui, \emph{Eventual Positivity}, 2025–26.
 \bibitem[Axl24a]{OA.1.01:Axl24a} Sheldon Axler, \emph{Linear Algebra Done Right}, fourth edition, 2024.
 \bibitem[Bai99]{OA.1.01:Bai99} René Baire, \emph{Sur les fonctions de variables réelles}, 1899.
+\bibitem[BBK22]{OA.1.01:BBK22} Federico Bambozzi, Oren Ben-Bassat and Kobi Kremnizer, \emph{Analytic Geometry over F₁ and the Fargues–Fontaine Curve}, 2022.
 \bibitem[Ban22]{OA.1.01:Ban22} Stefan Banach, \emph{Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales}, 1922.
 \bibitem[Ban29a]{OA.1.01:Ban29a} Stefan Banach, \emph{Sur les fonctionnelles linéaires}, 1929.
 \bibitem[Ban29b]{OA.1.01:Ban29b} Stefan Banach, \emph{Sur les fonctionnelles linéaires II}, 1929.
 \bibitem[Ban32]{OA.1.01:Ban32} Stefan Banach, \emph{Théorie des opérations linéaires}, 1932.
-\bibitem[BB76]{OA.1.01:BB76} H. Brézis and F. E. Browder, \emph{A General Principle on Ordered Sets in Nonlinear Functional Analysis}, 1976.
-\bibitem[BBK22]{OA.1.01:BBK22} Federico Bambozzi, Oren Ben-Bassat and Kobi Kremnizer, \emph{Analytic Geometry over F₁ and the Fargues–Fontaine Curve}, 2022.
-\bibitem[BD73]{OA.1.01:BD73} F. F. Bonsall and J. Duncan, \emph{Numerical Ranges II}, 1973.
-\bibitem[BDP+22]{OA.1.01:BDP+22} Stephen Boyd, John Duchi, Mert Pilanci and Lieven Vandenberghe, \emph{Subgradients}, Stanford EE364b, 2022.
+\bibitem[Ste27a]{OA.1.01:Ste27a} Stefan Banach, Hugo Steinhaus, \emph{Sur le principe de la condensation de singularités}, 1927.
+\bibitem[BP12]{OA.1.01:BP12} Viorel Barbu and Teodor Precupanu, \emph{Convexity and Optimization in Banach Spaces}, fourth edition, 2012.
+\bibitem[BG52]{OA.1.01:BG52} Robert G. Bartle and Lawrence M. Graves, \emph{Mappings between function spaces}, 1952.
+\bibitem[BPR06]{OA.1.01:BPR06} Saugata Basu, Richard Pollack and Marie-Françoise Roy, \emph{Algorithms in Real Algebraic Geometry}, second edition, 2006.
 \bibitem[Bec11]{OA.1.01:Bec11} Edward Beckenstein, \emph{Topological Vector Spaces}, second edition, 2011.
 \bibitem[Bel04a]{OA.1.01:Bel04a} Alexander C. R. Belton, \emph{Functional Analysis}, 2004.
-\bibitem[Ber12]{OA.1.01:Ber12} Serge Bernstein, \emph{Démonstration du théorème de Weierstrass fondée sur le calcul des probabilités}, Original French paper, 1912 (Math-Net issue date; scanned volume headed 1913, commonly dated 1912–13).
-\bibitem[Ber15]{OA.1.01:Ber15} George M. Bergman, \emph{An Invitation to General Algebra and Universal Constructions}, 2015.
 \bibitem[Ber84]{OA.1.01:Ber84} Sterling K. Berberian, \emph{General Topology}, 1984.
-\bibitem[BG52]{OA.1.01:BG52} Robert G. Bartle and Lawrence M. Graves, \emph{Mappings between function spaces}, 1952.
+\bibitem[Ber15]{OA.1.01:Ber15} George M. Bergman, \emph{An Invitation to General Algebra and Universal Constructions}, 2015.
+\bibitem[Ber12]{OA.1.01:Ber12} Serge Bernstein, \emph{Démonstration du théorème de Weierstrass fondée sur le calcul des probabilités}, Original French paper, 1912 (Math-Net issue date; scanned volume headed 1913, commonly dated 1912–13).
 \bibitem[Bia]{OA.1.01:Bia} Stefano Bianchini, \emph{Hahn–Banach Theorem}, undated lecture notes.
+\bibitem[BP61]{OA.1.01:BP61} E. Bishop and R. R. Phelps, \emph{A proof that every Banach space is subreflexive}, Bull. Amer. Math. Soc. \textbf{67} (1961), 97--98.
 \bibitem[Bla17a]{OA.1.01:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.1.01:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla26]{OA.1.01:Bla26} Bruce Blackadar, \emph{Real Analysis}, Incomplete Preliminary Edition, 2026.
 \bibitem[Bla98]{OA.1.01:Bla98} Bruce Blackadar, \emph{K-Theory for Operator Algebras}, 1998.
+\bibitem[Bol70]{OA.1.01:Bol70} B. Bollob\'as, \emph{An extension to the theorem of Bishop and Phelps}, Bull. London Math. Soc. \textbf{2} (1970), 181--182.
 \bibitem[Bol99]{OA.1.01:Bol99} Béla Bollobás, \emph{Linear Analysis: An Introductory Course}, 1999, second edition.
+\bibitem[BD73]{OA.1.01:BD73} F. F. Bonsall and J. Duncan, \emph{Numerical Ranges II}, 1973.
 \bibitem[Bor16]{OA.1.01:Bor16} Kim C. Border, \emph{Separating Hyperplane Theorems}, Version of 8 December 2016, 2016.
 \bibitem[Bor18]{OA.1.01:Bor18} K. C. Border, \emph{What to remember about metric spaces}, version of 15 October 2018, 2018.
-\bibitem[BP12]{OA.1.01:BP12} Viorel Barbu and Teodor Precupanu, \emph{Convexity and Optimization in Banach Spaces}, fourth edition, 2012.
-\bibitem[BPR06]{OA.1.01:BPR06} Saugata Basu, Richard Pollack and Marie-Françoise Roy, \emph{Algorithms in Real Algebraic Geometry}, second edition, 2006.
+\bibitem[BDP+22]{OA.1.01:BDP+22} Stephen Boyd, John Duchi, Mert Pilanci and Lieven Vandenberghe, \emph{Subgradients}, Stanford EE364b, 2022.
+\bibitem[BV04]{OA.1.01:BV04} Stephen Boyd and Lieven Vandenberghe, \emph{Convex Optimization}, 2004.
 \bibitem[Bry13]{OA.1.01:Bry13} Rasmus Sylvester Bryder, \emph{Injective and semidiscrete von Neumann algebras}, 2013.
+\bibitem[BB76]{OA.1.01:BB76} H. Brézis and F. E. Browder, \emph{A General Principle on Ordered Sets in Nonlinear Functional Analysis}, 1976.
 \bibitem[BS16]{OA.1.01:BS16} Theo Bühler and Dietmar A. Salamon, \emph{Functional Analysis}, 2016.
 \bibitem[BS17]{OA.1.01:BS17} Theo Bühler and Dietmar A. Salamon, \emph{Functional Analysis}, 8 June 2017.
-\bibitem[BV04]{OA.1.01:BV04} Stephen Boyd and Lieven Vandenberghe, \emph{Convex Optimization}, 2004.
 \bibitem[Cat82]{OA.1.01:Cat82} F. S. Cater, \emph{Certain functionals on the space of bounded sequences}, 1982.
 \bibitem[Cau]{OA.1.01:Cau} Ryan Causey, \emph{Lecture 2: The spaces of Schreier and Tsirelson}, undated.
-\bibitem[Cec37]{OA.1.01:Cec37} Eduard Čech, \emph{On bicompact spaces}, 1937.
 \bibitem[Chi12]{OA.1.01:Chi12} Ralph Chill, \emph{Skript zur Vorlesung Funktionalanalysis}, 10 July 2012.
 \bibitem[CM12]{OA.1.01:CM12} Cyril Cohen and Assia Mahboubi, \emph{Formal proofs in real algebraic geometry: from ordered fields to quantifier elimination}, 2012.
-\bibitem[Col18]{OA.1.01:Col18} course taught by Malabika Pramanik, University of British Columbia, \emph{MATH 421/510}, Assignment 5, Suggested Solutions, 2018.
 \bibitem[Cona]{OA.1.01:Cona} Keith Conrad, \emph{The Gaussian Integral}, n.d..
-\bibitem[Cos02]{OA.1.01:Cos02} Michel Coste, \emph{An Introduction to Semialgebraic Geometry}, 2002.
-\bibitem[CP23]{OA.1.01:CP23} Tiangang Cui and Friedrich Pillichshammer, \emph{Bernstein approximation and beyond: proofs by means of elementary probability theory}, arXiv:2307.11533v1, 2023.
 \bibitem[CR09]{OA.1.01:CR09} I. D. Coope and P. F. Renaud, \emph{Trace inequalities with applications to orthogonal regression and matrix nearness problems}, JIPAM 10(4), article 92, 2009.
 \bibitem[CS78a]{OA.1.01:CS78a} J. B. Cooper and W. Schachermayer, \emph{Saks spaces and vector valued measures}, 1978.
+\bibitem[Cos02]{OA.1.01:Cos02} Michel Coste, \emph{An Introduction to Semialgebraic Geometry}, 2002.
+\bibitem[CP23]{OA.1.01:CP23} Tiangang Cui and Friedrich Pillichshammer, \emph{Bernstein approximation and beyond: proofs by means of elementary probability theory}, arXiv:2307.11533v1, 2023.
 \bibitem[Dac73]{OA.1.01:Dac73} Didier Dacunha-Castelle, \emph{Contre-exemple à la propriété d’approximation uniforme dans les espaces de Banach [d’après Enflo et Davie]}, Séminaire Bourbaki, Exposé 433, June 1973, volume 15 (1974), 286–293.
 \bibitem[Dac74]{OA.1.01:Dac74} Didier Dacunha-Castelle, \emph{Contre-exemple à la propriété d’approximation uniforme dans les espaces de Banach}, Séminaire Bourbaki, exposé 433 (exposition of Davie’s method), 1974.
 \bibitem[Dava]{OA.1.01:Dava} Kenneth R. Davidson, \emph{Functional Analysis}, author manuscript, undated.
 \bibitem[Davb]{OA.1.01:Davb} Kenneth R. Davidson, \emph{Functional Analysis: Notes for Pure Math 453}, undated.
 \bibitem[Daw26]{OA.1.01:Daw26} Matt Daws, \emph{Inductive limits of Banach algebras}, 2026; original manuscriptJune2020.
-\bibitem[DB84]{OA.1.01:DB84} Jacques Dixmier and translation Sterling K. Berberian, \emph{General Topology}, Springer, Undergraduate Texts in Mathematics, 1984.
 \bibitem[DeM63]{OA.1.01:DeM63} Ralph DeMarr, \emph{Common fixed points for commuting contraction mappings}, Pacific Journal of Mathematics 13, 1963.
+\bibitem[JS08a]{OA.1.01:JS08a} Joe Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products}, Grothendieck’s Résumé Revisited, 2008.
 \bibitem[Die60]{OA.1.01:Die60} Jean Dieudonné, \emph{Foundations of Modern Analysis}, 1960.
 \bibitem[Din78]{OA.1.01:Din78} Ulisse Dini, \emph{Fondamenti per la teorica delle funzioni di variabili reali}, 1878.
+\bibitem[DB84]{OA.1.01:DB84} Jacques Dixmier and translation Sterling K. Berberian, \emph{General Topology}, Springer, Undergraduate Texts in Mathematics, 1984.
+\bibitem[Dor75]{OA.1.01:Dor75} L. E. Dor, \emph{On sequences spanning a complex \(l_1\) space}, Proc. Amer. Math. Soc. \textbf{47} (1975), 515--516.
 \bibitem[Dri13]{OA.1.01:Dri13} Bruce K. Driver, \emph{Rough Path Analysis}, Lecture notes, 22 February 2013.
-\bibitem[Ebe20]{OA.1.01:Ebe20} Johannes Ebert, \emph{A Lecture Course on Functional Analysis}, 2020–2021 course.
 \bibitem[Ebe47a]{OA.1.01:Ebe47a} W. F. Eberlein, \emph{Weak Compactness in Banach Spaces}, 1947.
+\bibitem[Ebe20]{OA.1.01:Ebe20} Johannes Ebert, \emph{A Lecture Course on Functional Analysis}, 2020–2021 course.
 \bibitem[Enf73]{OA.1.01:Enf73} Per Enflo, \emph{A counterexample to the approximation problem in Banach spaces}, 1973.
-\bibitem[Fek23]{OA.1.01:Fek23} Michael Fekete, \emph{Über die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen Koeffizienten}, 1923.
 \bibitem[FI25]{OA.1.01:FI25} Javier Falcó and Daniel Isert, \emph{G-strong subdifferentiability and applications to norm attaining subspaces}, 2025.
+\bibitem[Far74]{OA.1.01:Far74} J. Farahat, \emph{Espaces de Banach contenant \(\ell^1\), d'apr\`es H. P. Rosenthal}, S\'eminaire Maurey--Schwartz 1973--1974, Expos\'e 26, \'Ecole Polytechnique, Paris, 1974.
+\bibitem[Fek23]{OA.1.01:Fek23} Michael Fekete, \emph{Über die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen Koeffizienten}, 1923.
+\bibitem[FR11]{OA.1.01:FR11} Valentin Ferenczi and Christian Rosendal, \emph{Displaying Polish groups on separable Banach spaces}, arXiv:1110.2970, 2011.
 \bibitem[Flo91]{OA.1.01:Flo91} Klaus Floret, \emph{Representable Operators and the Dunford-Pettis Theorem}, IMECC, Universidade Estadual de Campinas, Relatório Técnico 42/91, September 1991.
 \bibitem[Fol99a]{OA.1.01:Fol99a} Gerald B. Folland, \emph{Real Analysis: Modern Techniques and Their Applications}, second edition, 1999.
-\bibitem[FR11]{OA.1.01:FR11} Valentin Ferenczi and Christian Rosendal, \emph{Displaying Polish groups on separable Banach spaces}, arXiv:1110.2970, 2011.
+\bibitem[Fre22]{OA.1.01:Fre22} Eberhard Freitag, \emph{Complex spaces}, Grauert’s finiteness theorem, 2022.
 \bibitem[Fre01a]{OA.1.01:Fre01a} D. H. Fremlin, \emph{Measure Theory}, 2001; online chapter versions as individually noted.
 \bibitem[Fre02]{OA.1.01:Fre02} D. H. Fremlin, \emph{Measure Theory}, 2002; individually dated online sections.
-\bibitem[Fre22]{OA.1.01:Fre22} Eberhard Freitag, \emph{Complex spaces}, Grauert’s finiteness theorem, 2022.
-\bibitem[Fun27]{OA.1.01:Fun27} Fundamenta Mathematicae 9, 1927.
+\bibitem[GQ26a]{OA.1.01:GQ26a} Jean Gallier and Jocelyn Quaintance, \emph{Algebra}, Topology, Differential Calculus, Version dated 16 November 2026, 2026.
+\bibitem[GP73]{OA.1.01:GP73} F. Galvin and K. Prikry, \emph{Borel sets and Ramsey's theorem}, J. Symbolic Logic \textbf{38} (1973), 193--198.
+\bibitem[GS05]{OA.1.01:GS05} H. G. Gebran and C. A. Stuart, \emph{Fredholm and properness properties of quasilinear elliptic systems of second order}, 2005.
 \bibitem[Glu22]{OA.1.01:Glu22} Jochen Glück, \emph{Functional Analysis 1: Advanced Spectral Theory and Functional Calculus}, Winter term 2022/23.
 \bibitem[Gol38]{OA.1.01:Gol38} H. H. Goldstine, \emph{Weakly complete Banach spaces}, 1938.
 \bibitem[Goo50]{OA.1.01:Goo50} Dwight B. Goodner, \emph{Projections in normed linear spaces}, Transactions of the American Mathematical Society 69, 89–108, 1950.
-\bibitem[GQ26a]{OA.1.01:GQ26a} Jean Gallier and Jocelyn Quaintance, \emph{Algebra}, Topology, Differential Calculus, Version dated 16 November 2026, 2026.
 \bibitem[Gro52]{OA.1.01:Gro52} Alexandre Grothendieck, \emph{Résumé des résultats essentiels dans la théorie des produits tensoriels topologiques et des espaces nucléaires}, 1952.
 \bibitem[Gru13]{OA.1.01:Gru13} Daniel Grubb, \emph{Topology lecture notes}, Northern Illinois University, 2013.
-\bibitem[GS05]{OA.1.01:GS05} H. G. Gebran and C. A. Stuart, \emph{Fredholm and properness properties of quasilinear elliptic systems of second order}, 2005.
+\bibitem[HP07]{OA.1.01:HP07} Don Hadwin and Vern I. Paulsen, \emph{Injectivity and Projectivity in Analysis and Topology}, arXiv:0706.2995v1, 2007.
 \bibitem[Hah27]{OA.1.01:Hah27} Hans Hahn, \emph{Über lineare Gleichungssysteme in linearen Räumen}, 1927.
 \bibitem[Hal12]{OA.1.01:Hal12} Stefan Haller, \emph{The Atiyah–Singer index theorem}, winter term 2012/13.
 \bibitem[Hal60]{OA.1.01:Hal60} Paul R. Halmos, \emph{Naive Set Theory}, 1960.
+\bibitem[HKP+19]{OA.1.01:HKP+19} Jan Hamhalter, Ondřej F. K. Kalenda, Antonio M. Peralta and Hermann Pfitzner, \emph{Measures of weak non-compactness in preduals of von Neumann algebras and JBW*-triples}, 2019.
 \bibitem[Har15a]{OA.1.01:Har15a} Friedrich Hartogs, \emph{Über das Problem der Wohlordnung}, Paul Taylor translation, 1915.
 \bibitem[Hat02]{OA.1.01:Hat02} Allen Hatcher, \emph{Algebraic Topology}, 2002.
 \bibitem[Hau14]{OA.1.01:Hau14} Felix Hausdorff, \emph{Grundzüge der Mengenlehre}, 1914.
@@ -10343,42 +10594,43 @@ Its rows are \((1,1,1)\), \((-1,0,1)\), and \((1,0,1)\), so the matrix agrees en
 \bibitem[Hel09]{OA.1.01:Hel09} Mario Hellmich, \emph{Decoherence in Infinite Quantum Systems}, 2009, Bielefeld dissertation.
 \bibitem[Hel11]{OA.1.01:Hel11} Mario Hellmich, \emph{Quantum Dynamical Semigroups and Decoherence}, 2011.
 \bibitem[Hin16]{OA.1.01:Hin16} Aicke Hinrichs, \emph{Funktionalanalysis und Integrationstheorie}, 2016.
-\bibitem[HKP+19]{OA.1.01:HKP+19} Jan Hamhalter, Ondřej F. K. Kalenda, Antonio M. Peralta and Hermann Pfitzner, \emph{Measures of weak non-compactness in preduals of von Neumann algebras and JBW*-triples}, 2019.
 \bibitem[Hoe63]{OA.1.01:Hoe63} Wassily Hoeffding, \emph{Probability Inequalities for Sums of Bounded Random Variables}, Journal of the American Statistical Association 58(301), 13–30, 1963.
-\bibitem[Hor07]{OA.1.01:Hor07} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III: Pseudo-Differential Operators}, 2007.
-\bibitem[Hor25]{OA.1.01:Hor25} Günther Hörmann, \emph{Advanced Functional Analysis}, summer semester 2025, 2025.
-\bibitem[Hor94]{OA.1.01:Hor94} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III}, corrected second printing, 1994.
-\bibitem[HP07]{OA.1.01:HP07} Don Hadwin and Vern I. Paulsen, \emph{Injectivity and Projectivity in Analysis and Topology}, arXiv:0706.2995v1, 2007.
 \bibitem[Hun11]{OA.1.01:Hun11} John K. Hunter, \emph{Measure Theory}, 2011.
 \bibitem[Hun14a]{OA.1.01:Hun14a} John K. Hunter, \emph{An Introduction to Real Analysis}, 2014.
+\bibitem[Hor07]{OA.1.01:Hor07} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III: Pseudo-Differential Operators}, 2007.
+\bibitem[Hor94]{OA.1.01:Hor94} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III}, corrected second printing, 1994.
+\bibitem[Hor25]{OA.1.01:Hor25} Günther Hörmann, \emph{Advanced Functional Analysis}, summer semester 2025, 2025.
 \bibitem[Inf17]{OA.1.01:Inf17} Maria Infusino, \emph{Topological Vector Spaces}, 2017.
 \bibitem[Inf18]{OA.1.01:Inf18} Maria Infusino, \emph{Topological Vector Spaces}, 2018–2019.
 \bibitem[Inf19]{OA.1.01:Inf19} Maria Infusino, \emph{Topological Vector Spaces}, winter semester 2018/2019, 2019.
+\bibitem[Jam57]{OA.1.01:Jam57} R. C. James, \emph{Reflexivity and the supremum of linear functionals}, Ann. of Math. (2) \textbf{66} (1957), 159--169.
+\bibitem[Jam64]{OA.1.01:Jam64} R. C. James, \emph{Weakly compact sets}, Trans. Amer. Math. Soc. \textbf{113} (1964), 129--140.
+\bibitem[Jam64b]{OA.1.01:Jam64b} R. C. James, \emph{Characterizations of reflexivity}, Studia Math. \textbf{23} (1964), 205--216.
+\bibitem[Jam72]{OA.1.01:Jam72} R. C. James, \emph{Reflexivity and the sup of linear functionals}, Israel J. Math. \textbf{13} (1972), 289--300.
+\bibitem[JK12]{OA.1.01:JK12} Svante Janson and Sten Kaijser, \emph{Higher moments of Banach space valued random variables}, 22 August 2012, corrected 25 August 2012.
 \bibitem[Jek25]{OA.1.01:Jek25} David Jekel, \emph{Information Geometry for Types in the Large-n Limit of Random Matrices}, 2025.
 \bibitem[Jia18]{OA.1.01:Jia18} Xiaodong Jia, \emph{Meet-continuity and Locally Compact Sober Dcpos}, 2018.
-\bibitem[JK12]{OA.1.01:JK12} Svante Janson and Sten Kaijser, \emph{Higher moments of Banach space valued random variables}, 22 August 2012, corrected 25 August 2012.
 \bibitem[Joh19]{OA.1.01:Joh19} P. Sam Johnson, \emph{Weak* Topology}, 2019.
 \bibitem[Jon14a]{OA.1.01:Jon14a} J. Jonges, \emph{Properties of radonifying operators}, 2014.
-\bibitem[Jou27]{OA.1.01:Jou27} Journal für die reine und angewandte Mathematik 157, 1927.
-\bibitem[JS08a]{OA.1.01:JS08a} Joe Diestel, Jan H. Fourie and Johan Swart, \emph{The Metric Theory of Tensor Products}, Grothendieck’s Résumé Revisited, 2008.
+\bibitem[KMM+20]{OA.1.01:KMM+20} Vladimir Kadets, Miguel Martín, Javier Merí, Antonio Pérez and Alicia Quero, \emph{On the numerical index with respect to an operator}, 2020.
 \bibitem[Kak38]{OA.1.01:Kak38} Shizuo Kakutani, \emph{Two Fixed-point Theorems Concerning Bicompact Convex Sets}, 1938.
+\bibitem[KS11]{OA.1.01:KS11} Ondřej F. K. Kalenda and Jiří Spurný, \emph{On a difference between quantitative weak sequential completeness and the quantitative Schur property}, 2011 preprint.
 \bibitem[Kal]{OA.1.01:Kal} Ondřej F. K. Kalenda, \emph{Functional Analysis II}, undated.
 \bibitem[Ker16]{OA.1.01:Ker16} Kyriakos Keremedis, \emph{On Sequential Compactness and Related Notions of Compactness of Metric Spaces in ZF}, 2016.
 \bibitem[Kha09]{OA.1.01:Kha09} Apoorva Khare, \emph{Vector spaces as unions of proper subspaces}, arXiv:0803.2746v4, 2009.
 \bibitem[Kha18a]{OA.1.01:Kha18a} Ivan Khatchatourian, \emph{Nets and filters (are better than sequences)}, 2018.
 \bibitem[Kir06]{OA.1.01:Kir06} Eberhard Kirchberg, \emph{Central sequences in C*-algebras and strongly purely infinite algebras}, 2006.
+\bibitem[KS99]{OA.1.01:KS99} Edward Kissin and Victor S. Shulman, \emph{Dual spaces and isomorphisms of some differential Banach *-algebras of operators}, 1999.
 \bibitem[Klu88]{OA.1.01:Klu88} Igor Kluvánek, \emph{Integration Structures}, Proceedings of the Centre for Mathematical Analysis, Australian National University 18 (1988).
-\bibitem[KMM+20]{OA.1.01:KMM+20} Vladimir Kadets, Miguel Martín, Javier Merí, Antonio Pérez and Alicia Quero, \emph{On the numerical index with respect to an operator}, 2020.
-\bibitem[KN79]{OA.1.01:KN79} Burkhard Kümmerer and Rainer Nagel, \emph{Mean ergodic semigroups on W*-algebras}, Acta Sci, 1979.
 \bibitem[Kna23]{OA.1.01:Kna23} Anthony W. Knapp, \emph{Lie Groups Beyond an Introduction}, second edition, digital edition, 2023.
 \bibitem[Koca]{OA.1.01:Koca} Tomasz Kochanek, \emph{Combinatorics in Banach space theory}, n.d..
 \bibitem[Kocb]{OA.1.01:Kocb} Tomasz Kochanek, \emph{Functional analysis — Exercises}, Discussion of finitely additive measures and their integration, n.d..
 \bibitem[Kocnda]{OA.1.01:Kocnda} Tomasz Kochanek, \emph{Combinatorics in Banach space theory}, n.d..
-\bibitem[KS11]{OA.1.01:KS11} Ondřej F. K. Kalenda and Jiří Spurný, \emph{On a difference between quantitative weak sequential completeness and the quantitative Schur property}, 2011 preprint.
-\bibitem[KS25]{OA.1.01:KS25} Michael Kunzinger and Roland Steinbauer, \emph{Metric Geometry}, 2025.
 \bibitem[KS40]{OA.1.01:KS40} Mark Krein and Vitold Šmulian, \emph{On Regularly Convex Sets in the Space Conjugate to a Banach Space}, 1940.
-\bibitem[KS99]{OA.1.01:KS99} Edward Kissin and Victor S. Shulman, \emph{Dual spaces and isomorphisms of some differential Banach *-algebras of operators}, 1999.
+\bibitem[KS25]{OA.1.01:KS25} Michael Kunzinger and Roland Steinbauer, \emph{Metric Geometry}, 2025.
 \bibitem[KZ08]{OA.1.01:KZ08} Olga Y. Kushel and Petr P. Zabreiko, \emph{Gantmakher–Krein theorem for 2-totally nonnegative operators in ideal spaces}, 2008, arXiv:0812.0902v1.
+\bibitem[KN79]{OA.1.01:KN79} Burkhard Kümmerer and Rainer Nagel, \emph{Mean ergodic semigroups on W*-algebras}, Acta Sci, 1979.
+\bibitem[LLN22]{OA.1.01:LLN22} Beatriz Lafferriere and Gerardo Lafferriere and Mau Nam Nguyen, \emph{Introduction to Mathematical Analysis I}, third edition, 2022.
 \bibitem[Lay80]{OA.1.01:Lay80} David C. Lay, \emph{Introduction to Functional Analysis}, second edition, 1980.
 \bibitem[Leb19]{OA.1.01:Leb19} Jiří Lebl, \emph{Basic Analysis I: Introduction to Real Analysis}, 2019.
 \bibitem[Leb26a]{OA.1.01:Leb26a} Jiří Lebl, \emph{Basic Analysis I}, online edition, 2026.
@@ -10387,32 +10639,29 @@ Its rows are \((1,1,1)\), \((-1,0,1)\), and \((1,0,1)\), so the matrix agrees en
 \bibitem[Leo23]{OA.1.01:Leo23} Giovanni Leoni, notes by Fan Pu Zeng, 2023.
 \bibitem[Li13]{OA.1.01:Li13} Liang Li, \emph{A Study of Stochastic Landau–Lifschitz Equations}, 2013.
 \bibitem[Lim21]{OA.1.01:Lim21} Lek-Heng Lim, \emph{Tensors in computations}, 2021, arXiv:2106.08090v1.
-\bibitem[LLN22]{OA.1.01:LLN22} Beatriz Lafferriere and Gerardo Lafferriere and Mau Nam Nguyen, \emph{Introduction to Mathematical Analysis I}, third edition, 2022.
-\bibitem[Low34]{OA.1.01:Low34} Heinrich Löwig, \emph{Komplexe euklidische Räume von beliebiger endlicher oder transfiniter Dimensionszahl}, 1934.
 \bibitem[Lur11a]{OA.1.01:Lur11a} Jacob Lurie, \emph{Math 261y: von Neumann Algebras}, 2011.
 \bibitem[Lur11b]{OA.1.01:Lur11b} Jacob Lurie, \emph{Math 261y}, von Neumann Algebras, Harvard, 3 October 2011.
+\bibitem[Low34]{OA.1.01:Low34} Heinrich Löwig, \emph{Komplexe euklidische Räume von beliebiger endlicher oder transfiniter Dimensionszahl}, 1934.
 \bibitem[Mac17]{OA.1.01:Mac17} Lars Raoul Machinek, \emph{Additive control and observation systems}, 2017, Karlsruhe Institute of Technology dissertation.
 \bibitem[Maj09]{OA.1.01:Maj09} Pietro Majer, \emph{Infinite dimensional Grassmannians}, 2009.
-\bibitem[Mat04]{OA.1.01:Mat04} Mathematische Annalen 59, 1904.
-\bibitem[Mat15]{OA.1.01:Mat15} Mathematische Annalen 76, 1915.
 \bibitem[Mat24]{OA.1.01:Mat24} Janusz Matkowski, \emph{Restrictive Lipschitz continuity}, basis property of a real sequence, and fixed-point principle in metrically convex spaces, 2024.
-\bibitem[Mat35]{OA.1.01:Mat35} Mathematische Annalen 111, 1935.
 \bibitem[Maz33]{OA.1.01:Maz33} Stanisław Mazur, \emph{Über konvexe Mengen in linearen normierten Räumen}, 1933.
 \bibitem[Meg98]{OA.1.01:Meg98} Robert E. Megginson, \emph{An Introduction to Banach Space Theory}, 1998.
+\bibitem[MV06]{OA.1.01:MV06} S. Mercourakis and G. Vassiliadis, \emph{An extension of Lorentz’s almost convergence and applications in Banach spaces}, Serdica Math. J. 32 (2006), 71–98.
 \bibitem[Mon24]{OA.1.01:Mon24} J. Donald Monk, \emph{Set theory following Jech}, 2024.
 \bibitem[Moo15]{OA.1.01:Moo15} G. Eric Moorhouse, \emph{Ultrafilters and Tychonoff’s Theorem}, 2015.
 \bibitem[Mor05]{OA.1.01:Mor05} Marianne Morillon, \emph{James sequences and Dependent Choices}, 2005.
 \bibitem[Mro59]{OA.1.01:Mro59} Stanisław Mrówka, \emph{Compactness and product spaces}, Colloquium Mathematicum 7, 1959.
-\bibitem[Mug22]{OA.1.01:Mug22} Michael Müger, \emph{Topology for the working mathematician}, version of 3 August 2022, 2022.
-\bibitem[Mug24]{OA.1.01:Mug24} Michael Müger, \emph{Introduction to Functional Analysis}, 24 February 2024.
 \bibitem[Mun00]{OA.1.01:Mun00} James R. Munkres, \emph{Topology}, second edition, 2000.
 \bibitem[Mut]{OA.1.01:Mut} T. Muthukumar, \emph{Riesz–Fredhölm Theory}, undated.
-\bibitem[MV06]{OA.1.01:MV06} S. Mercourakis and G. Vassiliadis, \emph{An extension of Lorentz’s almost convergence and applications in Banach spaces}, Serdica Math. J. 32 (2006), 71–98.
-\bibitem[NA67]{OA.1.01:NA67} Isaac Namioka and Edgar Asplund, \emph{A geometric proof of Ryll-Nardzewski’s fixed point theorem}, Bull, 1967.
+\bibitem[Mug22]{OA.1.01:Mug22} Michael Müger, \emph{Topology for the working mathematician}, version of 3 August 2022, 2022.
+\bibitem[Mug24]{OA.1.01:Mug24} Michael Müger, \emph{Introduction to Functional Analysis}, 24 February 2024.
 \bibitem[Nac01]{OA.1.01:Nac01} Bruno Nachtergaele, \emph{Applied Analysis}, 2001.
+\bibitem[NA67]{OA.1.01:NA67} Isaac Namioka and Edgar Asplund, \emph{A geometric proof of Ryll-Nardzewski’s fixed point theorem}, Bull, 1967.
 \bibitem[NB11]{OA.1.01:NB11} Lawrence Narici and Edward Beckenstein, \emph{Topological Vector Spaces}, second edition, 2011.
-\bibitem[Nee07a]{OA.1.01:Nee07a} Jan van Neerven, \emph{Integration in Banach spaces}, ISEM Lecture Notes 2007/08, verified complete-note title page; the separate lecture PDF metadata is dated 27 April 2010.
+\bibitem[NW65]{OA.1.01:NW65} C. St. J. A. Nash-Williams, \emph{On well-quasi-ordering transfinite sequences}, Proc. Cambridge Philos. Soc. \textbf{61} (1965), 33--39.
 \bibitem[Nee17]{OA.1.01:Nee17} Karl-Hermann Neeb, \emph{Operator Algebras}, 8 February 2017.
+\bibitem[Nee07a]{OA.1.01:Nee07a} Jan van Neerven, \emph{Integration in Banach spaces}, ISEM Lecture Notes 2007/08, verified complete-note title page; the separate lecture PDF metadata is dated 27 April 2010.
 \bibitem[Nee26]{OA.1.01:Nee26} Jan van Neerven, \emph{Functional Analysis}, second edition, 2026.
 \bibitem[Nel]{OA.1.01:Nel} Brent Nelson, \emph{Tomita–Takesaki Theory}, n.d..
 \bibitem[Osg97]{OA.1.01:Osg97} William F. Osgood, \emph{Non-Uniform Convergence and the Integration of Series Term by Term}, 1897.
@@ -10424,16 +10673,20 @@ Its rows are \((1,1,1)\), \((-1,0,1)\), and \((1,0,1)\), so the matrix agrees en
 \bibitem[Pet20]{OA.1.01:Pet20} Jesse Peterson, \emph{Notes on Operator Algebras}, spring 2020, 2020.
 \bibitem[Pfi85]{OA.1.01:Pfi85} Helmut Pfister, \emph{Continuity of the inverse}, 1985.
 \bibitem[Phi24]{OA.1.01:Phi24} Peter Philip, \emph{Functional Analysis}, 2024 revision of 2017 lecture notes.
-\bibitem[Por04]{OA.1.01:Por04} Claude Portenier, \emph{Analyse fonctionnelle}, 17 October 2004.
 \bibitem[Por25]{OA.1.01:Por25} Jim Portegies, \emph{Lecture notes analysis}, 2025.
+\bibitem[Por04]{OA.1.01:Por04} Claude Portenier, \emph{Analyse fonctionnelle}, 17 October 2004.
 \bibitem[Pou07]{OA.1.01:Pou07} Denis Poulin, \emph{Les ponts entre la cohomologie et la stabilité des équations fonctionnelles}, Mémoire de maîtrise, Université Laval, 2007.
+\bibitem[Col18]{OA.1.01:Col18} course taught by Malabika Pramanik, University of British Columbia, \emph{MATH 421/510}, Assignment 5, Suggested Solutions, 2018.
+\bibitem[Pry66]{OA.1.01:Pry66} J. D. Pryce, \emph{Weak compactness in locally convex spaces}, Proc. Amer. Math. Soc. \textbf{17} (1966), 148--155.
 \bibitem[Qar14]{OA.1.01:Qar14} Kristina Qarri, \emph{Eberlein–Šmulian theorem and some of its applications}, 2014.
 \bibitem[Raj05]{OA.1.01:Raj05} Matías Raja, \emph{On the dentability of weak-star H-delta sets}, 2005.
+\bibitem[RS80]{OA.1.01:RS80} Michael Reed and Barry Simon, \emph{Methods of Modern Mathematical Physics I: Functional Analysis}, 1980.
+\bibitem[Rie27]{OA.1.01:Rie27} M. Riesz, \emph{Sur les maxima des formes bilin\'eaires et sur les fonctionnelles lin\'eaires}, Acta Math. \textbf{49} (1927), 465--497.
 \bibitem[Rc25]{OA.1.01:Rc25} Tristan Rivière, ETH Zürich course, \emph{Functional Analysis I}, Sample Solutions Sheet 5, Functional Analysis I, sample solutions sheet 5, autumn 2025.
 \bibitem[Roc70]{OA.1.01:Roc70} R. Tyrrell Rockafellar, \emph{Convex Analysis}, 1970.
 \bibitem[Roe05]{OA.1.01:Roe05} John Roe, \emph{Lectures on Analysis}, 2005–2009.
 \bibitem[Roe17]{OA.1.01:Roe17} John Roe, \emph{Lectures on K-Theory and Operator Algebras}, 2017.
-\bibitem[RS80]{OA.1.01:RS80} Michael Reed and Barry Simon, \emph{Methods of Modern Mathematical Physics I: Functional Analysis}, 1980.
+\bibitem[Ros74]{OA.1.01:Ros74} H. P. Rosenthal, \emph{A characterization of Banach spaces containing \(\ell^1\)}, Proc. Nat. Acad. Sci. USA \textbf{71} (1974), 2411--2413.
 \bibitem[Rud76a]{OA.1.01:Rud76a} Walter Rudin, \emph{Principles of Mathematical Analysis (3rd ed.)}, 1976.
 \bibitem[Rud91]{OA.1.01:Rud91} Walter Rudin, \emph{Functional Analysis}, second edition, 1991.
 \bibitem[Rya02]{OA.1.01:Rya02} Raymond A. Ryan, \emph{Introduction to Tensor Products of Banach Spaces}, 2002.
@@ -10441,46 +10694,42 @@ Its rows are \((1,1,1)\), \((-1,0,1)\), and \((1,0,1)\), so the matrix agrees en
 \bibitem[Ryl67b]{OA.1.01:Ryl67b} Czesław Ryll-Nardzewski, \emph{Generalized random ergodic theorems and weakly almost periodic functions}, 1967.
 \bibitem[Sai18]{OA.1.01:Sai18} Norikazu Saito, \emph{Notes on the Banach–Nečas–Babuška theorem and Kato’s minimum modulus of operators}, 2018.
 \bibitem[Sch11a]{OA.1.01:Sch11a} Mathias Schacht, \emph{Ramsey Theory}, 2011.
-\bibitem[Sch21]{OA.1.01:Sch21} Issai Schur, \emph{Über lineare Transformationen in der Theorie der unendlichen Reihen}, 1921.
-\bibitem[Sch22]{OA.1.01:Sch22} Philip Ludwig Scheberan, \emph{Applications of Vector Measures with Tensor Products of Banach Spaces}, Diplomarbeit, TU Wien, 26 September 2022, doi:10.34726/hss.2022.101805.
-\bibitem[Sch23a]{OA.1.01:Sch23a} Thomas Schlumprecht, \emph{Course Notes for Functional Analysis I}, Math 655-601, Fall 2021, 2023.
 \bibitem[Sch30]{OA.1.01:Sch30} Juliusz Schauder, \emph{Über die Umkehrung linearer}, stetiger Funktionaloperationen, 1930.
+\bibitem[Sch22]{OA.1.01:Sch22} Philip Ludwig Scheberan, \emph{Applications of Vector Measures with Tensor Products of Banach Spaces}, Diplomarbeit, TU Wien, 26 September 2022, doi:10.34726/hss.2022.101805.
 \bibitem[Scha]{OA.1.01:Scha} Anton R. Schep, \emph{The Open Mapping Theorem and Related Theorems}, undated author notes.
+\bibitem[Sch23a]{OA.1.01:Sch23a} Thomas Schlumprecht, \emph{Course Notes for Functional Analysis I}, Math 655-601, Fall 2021, 2023.
+\bibitem[Sch21]{OA.1.01:Sch21} Issai Schur, \emph{Über lineare Transformationen in der Theorie der unendlichen Reihen}, 1921.
 \bibitem[Sha12]{OA.1.01:Sha12} Orr Moshe Shalit, \emph{Advanced Analysis}, 2 November 2012.
 \bibitem[Sim73]{OA.1.01:Sim73} Barry Simon, \emph{Uniform crossnorms}, 1973.
 \bibitem[Sin25]{OA.1.01:Sin25} Thomas Sinclair, \emph{A short proof of the existence of the injective envelope of an operator space}, 2025, arXiv:2507.10931 and author revision.
-\bibitem[SM25]{OA.1.01:SM25} Sahiba Arora, Jochen Glück and Jonathan Mui, \emph{Eventual Positivity}, 2025–26.
-\bibitem[Smu40]{OA.1.01:Smu40} V. Šmulian, \emph{Über lineare topologische Räume}, 1940.
 \bibitem[Sof]{OA.1.01:Sof} M. A. Sofi, \emph{Linear Functional Analysis}, undated lecture notes.
 \bibitem[Sok10]{OA.1.01:Sok10} Alan D. Sokal, \emph{A really simple elementary proof of the uniform boundedness theorem}, 2010, arXiv v2.
-\bibitem[SP21]{OA.1.01:SP21} Sĩ-Tiệp Đinh, Feng Guo and Tiến-Sơn Phạm, \emph{Global Łojasiewicz inequalities on comparing the rate of growth of polynomial functions}, 2021.
 \bibitem[Spu11]{OA.1.01:Spu11} Jiří Spurný, \emph{On a difference between quantitative weak sequential completeness and the quantitative Schur property}, 2011.
 \bibitem[Sri26a]{OA.1.01:Sri26a} Rajesh K. Srivastava, \emph{MA543: Functional Analysis}, updated 12 April 2026.
-\bibitem[Ste00]{OA.1.01:Ste00} Henrik Stetkær, \emph{Notes for Analysis II}, 2000.
+\bibitem[Ste56]{OA.1.01:Ste56} E. M. Stein, \emph{Interpolation of linear operators}, Trans. Amer. Math. Soc. \textbf{83} (1956), 482--492.
 \bibitem[Ste25]{OA.1.01:Ste25} Roland Steinbauer, \emph{Metric Geometry}, 2025.
-\bibitem[Ste27a]{OA.1.01:Ste27a} Stefan Banach, Hugo Steinhaus, \emph{Sur le principe de la condensation de singularités}, 1927.
 \bibitem[Ste27b]{OA.1.01:Ste27b} Hugo Steinhaus, \emph{Sur le principe de la condensation de singularités}, 1927.
+\bibitem[Ste00]{OA.1.01:Ste00} Henrik Stetkær, \emph{Notes for Analysis II}, 2000.
 \bibitem[Sto03]{OA.1.01:Sto03} Michael Stone, \emph{Mathematics for Physics II}, 2003.
-\bibitem[Stu29]{OA.1.01:Stu29} Studia Mathematica 1, 1929.
-\bibitem[Stu30]{OA.1.01:Stu30} Studia Mathematica 2, 1930.
-\bibitem[Stu33]{OA.1.01:Stu33} Studia Mathematica 4, 1933.
 \bibitem[Sut19]{OA.1.01:Sut19} Andrew V. Sutherland, 2019.
 \bibitem[Sza10]{OA.1.01:Sza10} Árpád Száz, \emph{The infimal convolution can be used to easily prove the classical Hahn–Banach theorem}, Rostocker Mathematisches Kolloquium 65 (2010), 2010.
 \bibitem[Tak03a]{OA.1.01:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.1.01:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak79]{OA.1.01:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
+\bibitem[TZ44]{OA.1.01:TZ44} J. D. Tamarkin and A. Zygmund, \emph{Proof of a theorem of Thorin}, Bull. Amer. Math. Soc. \textbf{50} (1944), 279--282.
 \bibitem[Tao11a]{OA.1.01:Tao11a} Terence Tao, \emph{Locally compact topological vector spaces}, 2011.
 \bibitem[Tao12a]{OA.1.01:Tao12a} Terence Tao, \emph{Hilbert’s fifth problem and related topics}, 2012 draft (published 2014).
 \bibitem[Tao14]{OA.1.01:Tao14} Terence Tao, \emph{Hilbert's Fifth Problem and Related Topics}, 2014.
 \bibitem[Tao17]{OA.1.01:Tao17} Terence Tao, \emph{Generalisations of the limit functional}, 2017.
+\bibitem[TL80]{OA.1.01:TL80} Angus E. Taylor and David C. Lay, \emph{Introduction to Functional Analysis}, second edition, 1980.
 \bibitem[Tes12]{OA.1.01:Tes12} Gerald Teschl, \emph{Ordinary Differential Equations and Dynamical Systems}, 2012.
+\bibitem[Tho48]{OA.1.01:Tho48} G. O. Thorin, \emph{Convexity theorems generalizing those of M. Riesz and Hadamard with some applications}, Comm. S\'em. Math. Univ. Lund \textbf{9} (1948), 1--58.
+\bibitem[TT16]{OA.1.01:TT16} Vlad Timofte and Aida Timofte, \emph{Generalized Dini theorems for nets of functions on arbitrary sets}, 2016.
 \bibitem[Tim14]{OA.1.01:Tim14} Richard M. Timoney, 2014.
 \bibitem[Tim17]{OA.1.01:Tim17} Richard M. Timoney, \emph{MA3422}, 22 March 2017.
-\bibitem[TL80]{OA.1.01:TL80} Angus E. Taylor and David C. Lay, \emph{Introduction to Functional Analysis}, second edition, 1980.
-\bibitem[Tom23]{OA.1.01:Tom23} Leonard Tomczak, notes, \emph{Functional Analysis}, Cambridge Part III, 2023.
 \bibitem[Tom97]{OA.1.01:Tom97} V. Toma, \emph{Strong convergence and Dini theorems for non-uniform spaces}, 1997.
+\bibitem[Tom23]{OA.1.01:Tom23} Leonard Tomczak, notes, \emph{Functional Analysis}, Cambridge Part III, 2023.
 \bibitem[Tre67]{OA.1.01:Tre67} François Trèves, \emph{Topological Vector Spaces}, Distributions and Kernels, 1967.
-\bibitem[TT16]{OA.1.01:TT16} Vlad Timofte and Aida Timofte, \emph{Generalized Dini theorems for nets of functions on arbitrary sets}, 2016.
 \bibitem[Tyc30a]{OA.1.01:Tyc30a} André Tychonoff, \emph{Über die topologische Erweiterung von Räumen}, Mathematische Annalen 102, 1930.
 \bibitem[Tyc35]{OA.1.01:Tyc35} A. Tychonoff, \emph{Über einen Funktionenraum}, 1935.
 \bibitem[Vog10]{OA.1.01:Vog10} Hendrik Vogt, \emph{An Eberlein–Šmulian type result for the weak-star topology}, 2010.
@@ -10492,9 +10741,12 @@ Its rows are \((1,1,1)\), \((-1,0,1)\), and \((1,0,1)\), so the matrix agrees en
 \bibitem[Wir25]{OA.1.01:Wir25} Melchior Wirth, \emph{Functional Analysis and Operator Theory}, 9 April 2025.
 \bibitem[Wis20]{OA.1.01:Wis20} Andrzej Wiśnicki, \emph{Around the nonlinear Ryll-Nardzewski theorem}, 2020.
 \bibitem[Wol99]{OA.1.01:Wol99} H. H. Schaefer with M. P. Wolff, \emph{Topological Vector Spaces}, second edition, Graduate Texts in Mathematics 3, 1999.
-\bibitem[Zel09]{OA.1.01:Zel09} Wiesław Żelazko, \emph{Banach’s school and topological algebras}, 2009.
 \bibitem[Zer04]{OA.1.01:Zer04} Ernst Zermelo, \emph{Beweis}, daß jede Menge wohlgeordnet werden kann, 1904.
 \bibitem[Zoc22]{OA.1.01:Zoc22} Abraham Rueda Zoca, \emph{Extremal structure in ultrapowers of Banach spaces}, arXiv:2109.01393v2, 2022.
 \bibitem[Zui25]{OA.1.01:Zui25} Jeroen Zuiddam, \emph{Asymptotic spectra: Theory}, applications and extensions, 2025.
+\bibitem[Cec37]{OA.1.01:Cec37} Eduard Čech, \emph{On bicompact spaces}, 1937.
+\bibitem[SP21]{OA.1.01:SP21} Sĩ-Tiệp Đinh, Feng Guo and Tiến-Sơn Phạm, \emph{Global Łojasiewicz inequalities on comparing the rate of growth of polynomial functions}, 2021.
+\bibitem[Smu40]{OA.1.01:Smu40} V. Šmulian, \emph{Über lineare topologische Räume}, 1940.
+\bibitem[Zel09]{OA.1.01:Zel09} Wiesław Żelazko, \emph{Banach’s school and topological algebras}, 2009.
 \end{thebibliography}
 \endgroup

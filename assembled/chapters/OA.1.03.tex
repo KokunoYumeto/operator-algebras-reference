@@ -4,6 +4,7 @@
 \begin{chapterintro}
 The subject is the spectral theorem for bounded and unbounded operators: spectral measures, polar decomposition, closed operators with their domains, and quadratic forms. A large part applies it to differential operators: elliptic Dirichlet problems and boundary potentials, totally characteristic operators on Sobolev spaces, and Weyl operators with changes of quantization.
 \end{chapterintro}
+\begin{finished}Sections~\ref{oa:OA.1.03:n-determinants}, \ref{oa:OA.1.03:n-dilations}, \ref{oa:OA.1.03:n-extensions}, \ref{oa:OA.1.03:n-berg} and \ref{oa:OA.1.03:n-crouzeix} of this chapter are finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:neumann-series-with-unnormalized-unit}{Neumann series} \mainref{oa:neumann-series-with-unnormalized-unit}
@@ -48,6 +49,16 @@ The subject is the spectral theorem for bounded and unbounded operators: spectra
 \item \unitlink{oa:affine-symplectic-covariance-and-phase-uniqueness-for-every-tempered-symbol}{Symplectic covariance of Weyl quantization} \mainref{oa:affine-symplectic-covariance-and-phase-uniqueness-for-every-tempered-symbol}
 \item \unitlink{oa:normalized-intrinsic-conormal-principal-half-density-and-its-symbol-exact-quotient}{Principal symbol of a conormal distribution} \mainref{oa:normalized-intrinsic-conormal-principal-half-density-and-its-symbol-exact-quotient}
 \item \unitlink{oa:totally-characteristic-operators-residual-lacunary-operators-are-exactly-the-supported-locally-integrable}{Kernels of residual lacunary operators} \mainref{oa:totally-characteristic-operators-residual-lacunary-operators-are-exactly-the-supported-locally-integrable}
+\item \unitlink{oa:von-neumann-description-of-self-adjoint-extensions}{Von Neumann's theorem on self-adjoint extensions (defect numbers)} \mainref{oa:von-neumann-description-of-self-adjoint-extensions}
+\item \unitlink{oa:krein-interval-of-positive-self-adjoint-extensions}{Krein's theorem on positive self-adjoint extensions (Friedrichs and Krein extension)} \mainref{oa:krein-interval-of-positive-self-adjoint-extensions}
+\item \unitlink{oa:kato-rellich-theorem-on-relatively-bounded-perturbations}{Kato–Rellich theorem} \mainref{oa:kato-rellich-theorem-on-relatively-bounded-perturbations}
+\item \unitlink{oa:lidskii-trace-is-the-sum-of-the-eigenvalues}{Lidskii's trace formula} \mainref{oa:lidskii-trace-is-the-sum-of-the-eigenvalues}
+\item \unitlink{oa:determinant-of-one-plus-a-trace-class-operator}{The determinant of 1+T (Fredholm, Grothendieck)} \mainref{oa:determinant-of-one-plus-a-trace-class-operator}
+\item \unitlink{oa:numerical-range-is-convex-and-its-closure-contains-the-spectrum}{Toeplitz–Hausdorff theorem} \mainref{oa:numerical-range-is-convex-and-its-closure-contains-the-spectrum}
+\item \unitlink{oa:unitary-dilations-of-one-two-and-three-contractions}{The dilation theorems of Sz.-Nagy and Andô and Parrott's example} \mainref{oa:unitary-dilations-of-one-two-and-three-contractions}
+\item \unitlink{oa:von-neumann-inequality-for-contractions}{Von Neumann's inequality for contractions} \mainref{oa:von-neumann-inequality-for-contractions}
+\item \unitlink{oa:berg-diagonalization-of-commuting-normal-operators-modulo-compacts}{The Weyl–von Neumann–Berg theorem} \mainref{oa:berg-diagonalization-of-commuting-normal-operators-modulo-compacts}
+\item \unitlink{oa:crouzeix-inequality-with-the-constant-two-for-matrix-polynomials}{Crouzeix's conjecture} \mainref{oa:crouzeix-inequality-with-the-constant-two-for-matrix-polynomials}
 \end{mainresults}
 
 \section{Nets, weak-star topologies and compact spaces}\label{oa:OA.1.03:g1}
@@ -5387,6 +5398,102 @@ For the spectrum, by the compact-operator spectral theorem, a nonzero point of \
 
 \unitrefs{\cite[{§188, p. 99, and Solutions 186–187, including corollary, pp. 298–300}]{OA.1.03:Hal82}}
 
+\section[{Determinants and the trace formula of Lidskii\finmark}]{Determinants and the trace formula of Lidskii}\label{oa:OA.1.03:n-determinants}
+
+Let \(H\) be a separable Hilbert space, and let \(T\) be a trace class operator on \(H\) with the singular numbers \(s_1(T)\ge s_2(T)\ge\cdots\) and the norm \(\|T\|_1=\sum_js_j(T)\). Every nonzero \(\lambda\in\mathbb C\) in the spectrum of \(T\) is an eigenvalue (\unitnumber{oa:riesz-schauder-compact-operator-alternative}{Theorem}). Its \emph{algebraic multiplicity} is the dimension of the space \(\bigcup_k\ker(T-\lambda)^k\). It is finite, as we shall see in the proof of \unitnumber{oa:determinant-of-one-plus-a-trace-class-operator}{Proposition}. Let \(\lambda_1(T),\lambda_2(T),\dots\) be the nonzero eigenvalues of \(T\), repeated according to their multiplicities.
+
+\begin{theorem}[{The trace is the sum of the eigenvalues (Lidskii)}\unittag{0JTB}]\label{oa:lidskii-trace-is-the-sum-of-the-eigenvalues}
+If \(T\) is a trace class operator, then \(\sum_j|\lambda_j(T)|\le\|T\|_1\) and
+\[
+\operatorname{Tr} T=\sum_j\lambda_j(T).
+\]
+In particular \(\operatorname{Tr} T=0\) if \(T\) has no eigenvalue except \(0\).
+\end{theorem}
+\unitrefs{\cite{OA.1.03:Lid59}; \cite{OA.1.03:Gro55}; \cite{OA.1.03:Sim05}}
+
+This is obvious for normal \(T\) and for finite matrices, but not in general: for an operator without nonzero eigenvalues one has to show that the diagonal elements in every orthonormal basis have the sum \(0\). The proof uses the determinant of \(1+T\).
+
+\subsection*{The determinant}
+
+Let \(\Lambda^kH\) be the \(k\)-th exterior power of \(H\) and \(\Lambda^kT\) the restriction of \(T\otimes\cdots\otimes T\) to it. If \(T=U|T|\) is the polar decomposition, then \(|\Lambda^kT|=\Lambda^k|T|\), and the eigenvalues of this operator are the products \(s_{j_1}(T)\cdots s_{j_k}(T)\) with \(j_1<\dots<j_k\). So \(\Lambda^kT\) is a trace class operator with
+\[
+\|\Lambda^kT\|_1=\sum_{j_1<\dots<j_k}s_{j_1}(T)\cdots s_{j_k}(T)\le\frac1{k!}\|T\|_1^k .\tag{1}
+\]
+The \emph{determinant} of \(1+T\) is
+\[
+\det(1+T)=\sum_{k=0}^\infty\operatorname{Tr}\Lambda^kT .
+\]
+
+\begin{proposition}[{The determinant of \(1+T\) for a trace class operator}\unittag{0JTC}]\label{oa:determinant-of-one-plus-a-trace-class-operator}
+Let \(S\) and \(T\) be trace class operators.
+\begin{enumerate}
+\item[(a)] \(T\mapsto\det(1+T)\) is continuous for the norm \(\|\cdot\|_1\), and \(|\det(1+T)|\le\prod_j(1+s_j(T))\). If \(T\) has finite rank and \(F\) is a finite-dimensional subspace that contains the range of \(T\), then \(\det(1+T)\) is the determinant of the restriction of \(1+T\) to \(F\).
+\item[(b)] \(\det\bigl((1+S)(1+T)\bigr)=\det(1+S)\det(1+T)\).
+\item[(c)] The function \(z\mapsto\det(1+zT)\) is entire, and for every \(\varepsilon>0\) there is a \(C\) with \(|\det(1+zT)|\le Ce^{\varepsilon|z|}\) for all \(z\in\mathbb C\). Its derivative at \(0\) is \(\operatorname{Tr} T\).
+\item[(d)] For \(z\ne0\) we have \(\det(1+zT)=0\) if and only if \(-1/z\) is an eigenvalue of \(T\), and the order of the zero is the algebraic multiplicity of \(-1/z\).
+\end{enumerate}
+\end{proposition}
+\unitrefs{\cite{OA.1.03:Gro56}; \cite{OA.1.03:Sim05}; \cite{OA.1.03:Fre03}}
+\begin{proof}
+(a) By (1) the series converges uniformly on bounded sets, and \(|\det(1+T)|\le\sum_k\sum_{j_1<\dots<j_k}s_{j_1}(T)\cdots s_{j_k}(T)=\prod_j(1+s_j(T))\). The operator \(T_1\otimes\cdots\otimes T_k\) on \(H\otimes\cdots\otimes H\) has the trace norm \(\|T_1\|_1\cdots\|T_k\|_1\). So \(T\mapsto T\otimes\cdots\otimes T\) is continuous for the trace norms, and so is \(T\mapsto\operatorname{Tr}\Lambda^kT\). Let \(T\) have finite rank and let \(F\) be as in (a). Then \(T\) is triangular with respect to \(F\oplus F^\perp\), with \(0\) as the second diagonal block. So \(\operatorname{Tr}\Lambda^kT=\operatorname{Tr}\Lambda^k(T|_F)\), and for matrices it is well known that \(\det(1+T|_F)=\sum_k\operatorname{Tr}\Lambda^k(T|_F)\).
+
+(b) For operators of finite rank this follows from (a), applied with a subspace \(F\) that contains the ranges of \(S\) and \(T\). In general we approximate \(S\) and \(T\) in the norm \(\|\cdot\|_1\) by operators of finite rank.
+
+(c) The function is \(\sum_kz^k\operatorname{Tr}\Lambda^kT\), and this series converges for all \(z\). For \(\varepsilon>0\) we choose \(n\) with \(\sum_{j>n}s_j(T)\le\frac\varepsilon2\). Then
+\[
+\prod_j(1+|z|s_j(T))\le e^{\varepsilon|z|/2}\prod_{j\le n}(1+|z|s_j(T))\le Ce^{\varepsilon|z|} .
+\]
+
+(d) If \(1+zT\) is invertible, then its inverse is \(1+S\) with the trace class operator \(S=-zT(1+zT)^{-1}\), and (b) shows that \(\det(1+zT)\ne0\). Let \(\lambda=-1/z_0\) be an eigenvalue of \(T\) with the algebraic multiplicity \(n\). Since \(\lambda\) is an isolated point of the spectrum of \(T\) (\unitnumber{oa:riesz-schauder-compact-operator-alternative}{Theorem}), the integral \(P=\frac1{2\pi i}\oint(\mu-T)^{-1}\,d\mu\) over a small circle around \(\lambda\) is an idempotent with \(PT=TP\), the spectrum of \(T\) on \(PH\) is \(\{\lambda\}\), and \(\lambda\) does not belong to the spectrum of \((1-P)T\) (\unitnumber{oa:hfc-holomorphic-functional-calculus-is-a-continuous-unital-homomorphism}{Theorem}). The integral of \(\mu^{-1}\) over this circle is \(0\), and \((\mu-T)^{-1}-\mu^{-1}=\mu^{-1}T(\mu-T)^{-1}\) is compact. So \(P\) is compact, and \(PH\) is finite-dimensional. Hence \(PH=\bigcup_k\ker(T-\lambda)^k\) and \(\dim PH=n<\infty\). By (b) and (a) we have
+\[
+\det(1+zT)=\det(1+zPT)\det(1+z(1-P)T)=(1+z\lambda)^n\det(1+z(1-P)T),
+\]
+and the second factor is not \(0\) at \(z=z_0\).
+\end{proof}
+
+\subsection*{Proof of the trace formula}
+
+\begin{lemma}[{Trace class operators without nonzero eigenvalues have trace zero}\unittag{0JTD}]\label{oa:quasinilpotent-trace-class-operators-have-trace-zero}
+Let \(T\) be a trace class operator without nonzero eigenvalues. Then \(\det(1+zT)=1\) for all \(z\in\mathbb C\), and \(\operatorname{Tr} T=0\).
+\end{lemma}
+\unitrefs{\cite{OA.1.03:Lid59}; \cite{OA.1.03:Sim05}}
+\begin{proof}
+By \unitnumber{oa:determinant-of-one-plus-a-trace-class-operator}{Proposition} the function \(\det(1+zT)\) has no zeros. So it is equal to \(e^{g(z)}\) with an entire function \(g(z)=\sum_{n\ge1}a_nz^n\), and for every \(\varepsilon>0\) there is a constant \(C\) with \(\operatorname{Re}g(z)\le\varepsilon|z|+C\). Let \(r>0\). We have \(\int_0^{2\pi}\operatorname{Re}g(re^{it})\,dt=0\) and
+\[
+\begin{aligned}
+|a_n|\,r^n&=\Bigl|\frac1\pi\int_0^{2\pi}\operatorname{Re}g(re^{it})\,e^{-int}\,dt\Bigr|\le\frac1\pi\int_0^{2\pi}\bigl|\operatorname{Re}g(re^{it})\bigr|\,dt\\
+&=\frac2\pi\int_0^{2\pi}\max\bigl(0,\operatorname{Re}g(re^{it})\bigr)\,dt\le4(\varepsilon r+C)
+\end{aligned}
+\]
+for \(n\ge1\). For \(r\to\infty\) we get \(a_n=0\) for \(n\ge2\) and \(|a_1|\le4\varepsilon\). Since \(\varepsilon\) was arbitrary, \(g=0\). The derivative at \(0\) is \(\operatorname{Tr} T\), so \(\operatorname{Tr} T=0\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:lidskii-trace-is-the-sum-of-the-eigenvalues}{Theorem}]
+Let \(E\) be the closed linear span of all generalized eigenspaces \(\bigcup_n\ker(T-\lambda)^n\) with \(\lambda\ne0\). These spaces are finite-dimensional and invariant under \(T\), and in each of them \(T\) has a triangular matrix in a suitable basis. We choose such bases one after the other and orthonormalize. This gives an orthonormal basis \((e_j)\) of \(E\) such that \(T\) maps the span of \(e_1,\dots,e_n\) into itself for every \(n\), and \(\langle Te_j,e_j\rangle=\lambda_j(T)\) for a suitable order of the eigenvalues. So
+\[
+\sum_j|\lambda_j(T)|=\sum_j|\langle Te_j,e_j\rangle|\le\|T\|_1 .
+\]
+Let \(Q\) be the projection onto \(E^\perp\) and \(T_2=QTQ\), regarded as an operator on \(E^\perp\). The trace of \(T\) is the sum of the diagonal elements in a basis that consists of the \(e_j\) and of a basis of \(E^\perp\). So \(\operatorname{Tr} T=\sum_j\lambda_j(T)+\operatorname{Tr} T_2\), and by \unitnumber{oa:quasinilpotent-trace-class-operators-have-trace-zero}{Lemma} it suffices to show that \(T_2\) has no eigenvalue \(\lambda\ne0\).
+
+Suppose that \(T_2x=\lambda x\) with \(\lambda\ne0\), \(x\in E^\perp\), \(x\ne0\). Then \((T-\lambda)x\in E\). Let \(P\) be the idempotent that belongs to \(\lambda\) and \(T\), as in the proof of \unitnumber{oa:determinant-of-one-plus-a-trace-class-operator}{Proposition}; if \(\lambda\) is not an eigenvalue of \(T\), then \(P=0\). It is an integral of resolvents of \(T\). Since the spectrum of \(T\) does not separate the plane, these are norm limits of polynomials in \(T\) by Runge's theorem. So \(P\) maps the closed invariant subspace \(E\) into itself. On \((1-P)E\) the operator \(T-\lambda\) is injective, and as \(T\) is compact, it is invertible there. Hence there is a \(y\in(1-P)E\) with \((T-\lambda)y=(1-P)(T-\lambda)x=(T-\lambda)(1-P)x\). So \((1-P)x-y\) belongs to \(\ker(T-\lambda)\subseteq PH\) and to \((1-P)H\), and it is \(0\). It follows that \(x=Px+y\in E\), because \(PH\subseteq E\). This is a contradiction.
+\end{proof}
+
+\begin{corollary}[{The determinant is the product over the eigenvalues}\unittag{0JTE}]\label{oa:determinant-as-the-product-over-the-eigenvalues}
+\(\det(1+zT)=\prod_j(1+z\lambda_j(T))\) for every trace class operator \(T\) and all \(z\in\mathbb C\).
+\end{corollary}
+\unitrefs{\cite{OA.1.03:Lid59}; \cite{OA.1.03:Sim05}}
+\begin{proof}
+Let \((e_j)\), \(Q\) and \(T_2\) be as in the last proof and let \(P_n\) be the projection onto the span of \(e_1,\dots,e_n\). The operators \(S_n=T(P_n+Q)\) converge to \(T\) in the norm \(\|\cdot\|_1\). We have
+\[
+1+zS_n=(1+zQTQ)\bigl(1+z(1-Q)TQ\bigr)(1+zTP_n),
+\]
+because \(TP_n=P_nTP_n\) and \(QTP_n=0\). The first factor has the determinant \(1\) by \unitnumber{oa:quasinilpotent-trace-class-operators-have-trace-zero}{Lemma}, and so has the second one, since \(((1-Q)TQ)^2=0\). The third one has the determinant \(\prod_{j\le n}(1+z\lambda_j(T))\). The corollary follows with \(n\to\infty\).
+\end{proof}
+
+\subsection*{Notes}
+
+\unitnumber{oa:lidskii-trace-is-the-sum-of-the-eigenvalues}{Theorem} is due to Lidskii \cite{OA.1.03:Lid59}. For the operators on Banach spaces that are nuclear of order \(\frac23\) Grothendieck had proved a trace formula of this kind before \cite{OA.1.03:Gro55}. The definition of the determinant by exterior powers is due to him \cite{OA.1.03:Gro56}. If a trace class operator on \(L^2(a,b)\) is given by a continuous kernel on \([a,b]\times[a,b]\), then the determinant is that of Fredholm \cite{OA.1.03:Fre03}. Not every continuous kernel gives a trace class operator. The inequality in \unitnumber{oa:lidskii-trace-is-the-sum-of-the-eigenvalues}{Theorem} is a special case of Weyl's inequalities \cite{OA.1.03:Wey49}. The proof with the entire function \(\det(1+zT)\) follows Simon's book \cite{OA.1.03:Sim05}.
+
 \section{Spectral measures and the spectral theorem}\label{oa:OA.1.03:g10}
 
 \subsection{Spectral measures on locally compact spaces}\label{oa:OA.1.03:s63}
@@ -8023,9 +8130,88 @@ The bands increase to \((0,\infty)\). Strong countable additivity gives \(P_n\to
 \begin{unit}[{Spectral projections of open sets meeting the spectrum are nonzero}\unittag{05V3}]\label{oa:left-right-hilbert-spectral-projections-of-open-sets-meeting-the-spectrum-are-nonzero}
 \insetting{oa:OA.1.03:e228}
 Let \(N\) be a von Neumann algebra, \(x\in N\) self-adjoint, and \(g\) a bounded Borel function on the spectrum of \(x\). Then \(g(x)\in N\). In particular every spectral projection \(1_\Omega(x)\) lies in \(N\), and it is nonzero when \(\Omega\) is open and meets the spectrum of \(x\). A projection \(p\in N\) is \emph{abelian} if \(pNp\) is abelian, and a factor is of \emph{type I} if it has a nonzero abelian projection. The function \(g(x)\) commutes with every operator commuting with \(x\) (The spectral theorem for bounded self-adjoint operators, \unitnumber{oa:bounded-borel-functional-calculus-f44c2908}{Theorem}(5)), so it lies in \(N''=N\); if \(\Omega\) is open and meets the spectrum, take a continuous function \(f\) supported in \(\Omega\) with \(f(\lambda)\ne0\) at a point \(\lambda\) of the spectrum; then \(f(x)\ne0\), because the continuous functional calculus is isometric (\(C^*\)-algebras: continuous functional calculus, automatic continuity, positive cones, approximate identities and quotients, Section 5), and \(f(x)=f(x)1_\Omega(x)\) by \unitnumber{oa:bounded-borel-functional-calculus-f44c2908}{Theorem}(1) and (2), so \(1_\Omega(x)\ne0\). The types are those of Projections and types of von Neumann algebras,
-\unitnumber{oa:projection-types-i-ii-iii-finite-and-infinite-type-ii-and-semifiniteness}{Definition}.
+\unitnumber{oa:type-decomposition-splits-finite-and-properly-infinite-central-parts-and-detects-semifiniteness-below-every}{Proposition}.
 \end{unit}
 \unitrefs{\cite[{I.6.1.3–5, p. 26; I.6.2.3–4, p. 27; I.9.2.1(iv), p. 51, membership assertion only}]{OA.1.03:Bla17b}; \cite[{I§4, Theorem 4.4 and Proposition 4.6 with proofs, pp. 18–19}]{OA.1.03:Tak79}}
+
+\section[{Numerical range and dilations\finmark}]{Numerical range and dilations}\label{oa:OA.1.03:n-dilations}
+
+\subsection*{The numerical range}
+
+The \emph{numerical range} of an operator \(T\in B(H)\) is the set \(W(T)=\{\langle Tx,x\rangle:x\in H,\ \|x\|=1\}\).
+
+\begin{theorem}[{The numerical range is convex (Toeplitz and Hausdorff)}\unittag{0JTF}]\label{oa:numerical-range-is-convex-and-its-closure-contains-the-spectrum}
+The numerical range is convex, and its closure contains the spectrum of \(T\).
+\end{theorem}
+\unitrefs{\cite{OA.1.03:Toe18}; \cite{OA.1.03:Hau19b}}
+\begin{proof}
+Let \(x,y\) be unit vectors with \(\langle Tx,x\rangle\ne\langle Ty,y\rangle\). Since \(W(\alpha T+\beta)=\alpha W(T)+\beta\), we may assume that these numbers are \(0\) and \(1\). We have to show that \([0,1]\subseteq W(T)\). Let \(T=A+iB\) with self-adjoint \(A\) and \(B\). We multiply \(x\) by a number of modulus \(1\) such that \(\operatorname{Re}\langle Bx,y\rangle=0\). The vectors \(x\) and \(y\) are linearly independent. For \(z_s=(1-s)x+sy\), \(0\le s\le1\), we get \(\langle Bz_s,z_s\rangle=0\), because \(\langle Bx,x\rangle=\langle By,y\rangle=0\). So \(\langle Tz_s,z_s\rangle/\|z_s\|^2\) is real. It is a continuous function of \(s\) with the values \(0\) and \(1\) at the end points, and it takes all values between them.
+
+If \(\lambda\) has a distance \(d>0\) to \(W(T)\), then \(\|(T-\lambda)x\|\ge|\langle(T-\lambda)x,x\rangle|\ge d\) for all unit vectors \(x\), and in the same way \(\|(T-\lambda)^*x\|\ge d\). So \(T-\lambda\) is invertible.
+\end{proof}
+
+\subsection*{Unitary dilations}
+
+Let \(T\) be a contraction on \(H\), that is, \(\|T\|\le1\). A \emph{unitary dilation} of \(T\) is a unitary operator \(U\) on a Hilbert space \(K\supseteq H\) such that \(T^n=P_HU^n|_H\) for all \(n\ge0\), where \(P_H\) is the projection onto \(H\). More generally, a unitary dilation of commuting contractions \(T_1,\dots,T_k\) consists of commuting unitary operators \(U_1,\dots,U_k\) on a space \(K\supseteq H\) with
+\[
+T_1^{n_1}\cdots T_k^{n_k}=P_HU_1^{n_1}\cdots U_k^{n_k}|_H\qquad(n_1,\dots,n_k\ge0).\tag{1}
+\]
+
+\begin{theorem}[{Unitary dilations of one, two and three commuting contractions}\unittag{0JTG}]\label{oa:unitary-dilations-of-one-two-and-three-contractions}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \emph{(Sz.-Nagy)} Every contraction has a unitary dilation.
+\item[(b)] \emph{(And\^o)} Two commuting contractions have a unitary dilation.
+\item[(c)] \emph{(Parrott)} There are three commuting contractions without a unitary dilation.
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.1.03:SzN53}; \cite{OA.1.03:And63}; \cite{OA.1.03:Par70}}
+
+\begin{corollary}[{Von Neumann's inequality}\unittag{0JTH}]\label{oa:von-neumann-inequality-for-contractions}
+If \(T\) is a contraction and \(p\) is a polynomial, then \(\|p(T)\|\le\max_{|z|=1}|p(z)|\). If \(T_1\) and \(T_2\) are commuting contractions and \(p\) is a polynomial in two variables, then \(\|p(T_1,T_2)\|\le\max_{|z|=|w|=1}|p(z,w)|\).
+\end{corollary}
+\unitrefs{\cite{OA.1.03:vN51}; \cite{OA.1.03:And63}}
+\begin{proof}
+We have \(p(T)=P_Hp(U)|_H\) and \(\|p(U)\|\le\max_{|z|=1}|p(z)|\) by the spectral theorem. The second statement follows in the same way.
+\end{proof}
+
+For the proof of the theorem we first dilate to isometries. Let \(V_1,\dots,V_k\) be commuting isometries on a space \(K_0\supseteq H\) with \(P_HV_j=T_jP_H\). Then \(P_HV_1^{n_1}\cdots V_k^{n_k}|_H=T_1^{n_1}\cdots T_k^{n_k}\).
+
+\begin{lemma}[{Commuting isometries extend to commuting unitaries}\unittag{0JTI}]\label{oa:commuting-isometries-extend-to-commuting-unitaries}
+Commuting isometries \(V_1,\dots,V_k\) on \(K_0\) have extensions to commuting unitary operators on a Hilbert space \(K\supseteq K_0\).
+\end{lemma}
+\unitrefs{\cite{OA.1.03:And63}}
+\begin{proof}
+Let \(V=V_1\cdots V_k\). The matrix \(\begin{pmatrix}V&1-VV^*\\0&V^*\end{pmatrix}\) is a unitary operator \(U\) on \(K_0\oplus K_0\) that extends \(V\). Let \(K\) be the closure of the union of the increasing sequence \(U^{-n}K_0\), \(n\ge0\). It is mapped onto itself by \(U\). For \(x\in K_0\) we put \(U_jU^{-n}x=U^{-n}V_jx\). This is well defined, because \(U^{-n}x=U^{-n-1}Vx\) and \(V_jV=VV_j\). So we get commuting isometries \(U_1,\dots,U_k\) of \(K\) that extend the \(V_j\). Their product is \(U\), which is surjective. So all \(U_j\) are surjective.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:unitary-dilations-of-one-two-and-three-contractions}{Theorem}]
+(a) Let \(D=(1-T^*T)^{1/2}\) and \(K_0=H\oplus H\oplus\cdots\), where \(H\) is identified with the first summand. The operator \(V(h_0,h_1,h_2,\dots)=(Th_0,Dh_0,h_1,h_2,\dots)\) is isometric, because \(\|Th\|^2+\|Dh\|^2=\|h\|^2\), and \(P_HV=TP_H\). The claim follows from \unitnumber{oa:commuting-isometries-extend-to-commuting-unitaries}{Lemma}.
+
+(b) Let \(D_j=(1-T_j^*T_j)^{1/2}\). Let \(K_0=H\oplus H^4\oplus H^4\oplus\cdots\), and define isometries \(W_1\), \(W_2\) on \(K_0\) by
+\[
+W_j(h_0,h_1,h_2,\dots)=(T_jh_0,\,D_jh_0,\,0,\,h_1,\,h_2,\dots)\qquad(h_i\in H).
+\]
+They satisfy \(P_HW_j=T_jP_H\), but they need not commute. For \(h_0\in H\) and \(g=(g_1,g_2,\dots)\) with \(g_i\in H^4\) we have
+\[
+\begin{aligned}
+W_1W_2(h_0,g)&=(T_1T_2h_0,\,x,\,g),&x&=(D_1T_2h_0,0,D_2h_0,0),\\
+W_2W_1(h_0,g)&=(T_2T_1h_0,\,y,\,g),&y&=(D_2T_1h_0,0,D_1h_0,0).
+\end{aligned}
+\]
+Both \(x\) and \(y\) have the norm \((\|h_0\|^2-\|T_1T_2h_0\|^2)^{1/2}\). So \(x\mapsto y\) defines an isometry between two subspaces of \(H^4\). Their orthogonal complements have the same dimension: this is clear if \(H\) has finite dimension, and otherwise both complements contain \(0\oplus H\oplus0\oplus H\). So there is a unitary operator \(v\) on \(H^4\) with \(vx=y\) for all \(h_0\). Let \(\hat v(h_0,g_1,g_2,\dots)=(h_0,vg_1,vg_2,\dots)\), \(V_1=\hat vW_1\) and \(V_2=W_2\hat v^{-1}\). These are isometries with \(P_HV_j=T_jP_H\), and
+\[
+V_1V_2(h_0,g)=\hat vW_1W_2\hat v^{-1}(h_0,g)=(T_1T_2h_0,vx,g)=W_2W_1(h_0,g),
+\]
+and \(V_2V_1=W_2W_1\) too. So \(V_1\) and \(V_2\) commute.
+Now we apply \unitnumber{oa:commuting-isometries-extend-to-commuting-unitaries}{Lemma}.
+
+(c) Let \(A_1=1\), and let \(A_2\), \(A_3\) be unitary operators on a Hilbert space \(L\) that do not commute. On \(H=L\oplus L\) let \(T_j(h,k)=(0,A_jh)\). All products \(T_iT_j\) are \(0\). Suppose that \(U_1,U_2,U_3\) is a unitary dilation on \(K\supseteq H\). For \(h\in L\) the projection of \(U_j(h,0)\) to \(H\) is \((0,A_jh)\), and it has the norm \(\|h\|\). So \(U_j(h,0)=(0,A_jh)\). In particular \(U_1(k,0)=(0,k)\) for \(k\in L\), and \(U_1^{-1}U_j(h,0)=(A_jh,0)\) for \(j=2,3\). But \(U_1^{-1}U_2\) and \(U_1^{-1}U_3\) commute. So \(A_2A_3h=A_3A_2h\) for all \(h\in L\), a contradiction.
+\end{proof}
+
+\subsection*{Notes}
+
+Toeplitz \cite{OA.1.03:Toe18} showed that the outer boundary of the numerical range is a convex curve, and Hausdorff \cite{OA.1.03:Hau19b} proved the convexity. \unitnumber{oa:von-neumann-inequality-for-contractions}{Corollary} for one operator is due to von Neumann \cite{OA.1.03:vN51}. Sz.-Nagy \cite{OA.1.03:SzN53} found the unitary dilation; the proof of \unitnumber{oa:unitary-dilations-of-one-two-and-three-contractions}{Theorem} (a) uses the construction of Sch\"affer \cite{OA.1.03:Sch55}. The dilation of two commuting contractions and the proof of (b) are due to And\^o \cite{OA.1.03:And63}. \unitnumber{oa:commuting-isometries-extend-to-commuting-unitaries}{Lemma} is a theorem of It\^o \cite{OA.1.03:Ito58} and Brehmer \cite{OA.1.03:Bre61}. The example with three operators is due to Parrott \cite{OA.1.03:Par70}. In this example the inequality of von Neumann is still true, but there are other triples of commuting contractions for which it fails; see \cite{OA.1.03:Var74} and \cite{OA.1.03:CD75}.
 
 \section{Spectral projections and threshold approximations}\label{oa:OA.1.03:g11}
 
@@ -8196,7 +8382,7 @@ For \(h=h^*\in M\) and \(t\in\mathbb R\), set
 \end{lemma}
 \unitrefs{\cite[{I§4, Theorem 4.4/Proposition 4.6, pp. 18–19; I§7, Lemma 7.2 with proof, pp. 26–27; II§4, Proposition 4.1/Lemmas 4.3–4.4, pp. 80–81}]{OA.1.03:Tak79}; \cite[{I.4.1.1–I.4.3.2, pp. 19–21; I.6.1.3–I.6.1.5, p. 26, bounded spectral/Borel calculus; I.9.2.1(iv), p. 51, membership in a von Neumann algebra}]{OA.1.03:Bla17b}}
 \begin{proof}
-where \(s(a)\) is the projection onto \(\overline{\operatorname{ran}a}\) supplied by \unitnumber{oa:regular-group-operator-foundations-positive-resolvent-kernel-projection}{Statement}. Continuous positive parts give
+where \(s(a)\) is the projection onto \(\overline{\operatorname{ran}a}\) supplied by \unitnumber{oa:concrete-bicommutant-polar-factors-inside}{Proposition}. Continuous positive parts give
 \[
  h-t1=a_t-b_t,\qquad a_tb_t=b_ta_t=0.
 \]
@@ -12733,7 +12919,7 @@ If \(M\) is finite, every closed symmetric operator affiliated with \(M\) is sel
 \begin{proof}
 Let \(R\) be a closed, densely defined operator affiliated with \(M\), and let \(e_{11}\in M_2(M)\) be the diagonal matrix with entries \(1\) and \(0\). The element \(x=e_{11}g(R)\) of \(M_2(M)\) maps \(G(R)\) onto \(D(R)\oplus0\), which is dense in \(H\oplus0\); so the projection onto the closure of the range of \(x\) is \(e_{11}\). If \(x\zeta=0\), then \(g(R)\zeta\) lies in \(G(R)\cap(0\oplus H)\), which is \(\{0\}\) because \(R0=0\); so the kernel of \(x\) is the kernel of \(g(R)\), and the projection onto \((\ker x)^\perp\) is \(g(R)\). By the polar decomposition in \(M_2(M)\), \(g(R)\sim e_{11}\).
 
-Now let \(T\) be closed, symmetric and affiliated with \(M\). As in \unitnumber{oa:projection-ranges-with-trace-small-complements-give-affiliated-graph-cores-and-self-adjointness}{Corollary}(3), \(T^*\) is closed, densely defined and affiliated with \(M\), and \(g(T)\le g(T^*)\) because \(T\subseteq T^*\). By the first paragraph, \(g(T)\sim e_{11}\sim g(T^*)\). Under the identification of \(H^2\) with \(H\otimes\mathbb C^2\), the algebra \(M_2(M)\) is \(M\bar\otimes B(\mathbb C^2)\), since both consist of the finite sums of the operators \(y\otimes e_{ij}\); so it is finite by \unitnumber{oa:finiteness-of-spatial-tensor-products-and-multiplication-of-faithful-finite-traces}{Proposition}(2). A finite projection is not equivalent to a proper subprojection, so \(g(T)=g(T^*)\), and \(T=T^*\).
+Now let \(T\) be closed, symmetric and affiliated with \(M\). As in \unitnumber{oa:projection-ranges-with-trace-small-complements-give-affiliated-graph-cores-and-self-adjointness}{Corollary}(3), \(T^*\) is closed, densely defined and affiliated with \(M\), and \(g(T)\le g(T^*)\) because \(T\subseteq T^*\). By the first paragraph, \(g(T)\sim e_{11}\sim g(T^*)\). Under the identification of \(H^2\) with \(H\otimes\mathbb C^2\), the algebra \(M_2(M)\) is \(M\bar\otimes B(\mathbb C^2)\), since both consist of the finite sums of the operators \(y\otimes e_{ij}\); so it is finite by \unitnumber{oa:the-three-central-type-projections-of-a-spatial-tensor-product-are-determined-by-those-of-its-factors}{Theorem}. A finite projection is not equivalent to a proper subprojection, so \(g(T)=g(T^*)\), and \(T=T^*\).
 \end{proof}
 
 \begin{example}[{The derivative with two zero boundary values is affiliated and symmetric without self-adjointness}\unittag{05JH}]\label{oa:the-derivative-with-two-zero-boundary-values-is-affiliated-and-symmetric-without-self-adjointness}
@@ -17874,7 +18060,7 @@ Put \(H=h^a,\quad K=k^a\). The width-one product \(H^{it}K^{-it}=u_{at}\) has ex
 
 On \(\operatorname{Ran}K\) define \(T_0(Kv)=Hv\) for \(v\in D(K)\). Injectivity makes this well defined, and the full domain inequality makes it a contraction. \(\operatorname{Ran}K\) is dense because its orthogonal complement is \(\ker K\). Consequently \(T_0\) has a unique bounded extension \(T\). The complete inverse domain is \(D(K^{-1})=\operatorname{Ran}K\); \(K^{-1}\) maps it onto \(D(K)\), which is contained in \(D(H)\). Thus the product \(HK^{-1}\), on all of its natural inverse domain, is \(T_0\) and its closure is \(T\).
 
-For each unitary \(w\) in \(M'\), the affiliation domains are invariant under \(w\) and the operators commute there. Hence \(TwKv=Hwv=wHv=wTKv\). Density proves \(Tw=wT\); the \unitlink{oa:commuting-with-all-unitaries-of-the-commutant-characterizes-membership-in-a-concrete-von-neumann-algebra}{commutant-unitary test} therefore puts \(T\) in \(M\). The two boundary curves
+For each unitary \(w\) in \(M'\), the affiliation domains are invariant under \(w\) and the operators commute there. Hence \(TwKv=Hwv=wHv=wTKv\). Density proves \(Tw=wT\); the \unitlink{oa:concrete-bicommutant-polar-factors-inside}{commutant-unitary test} therefore puts \(T\) in \(M\). The two boundary curves
 
 \begin{equation*}
 A(t)=H^{it}K^{-it},\qquad B(t)=H^{it}T K^{-it}
@@ -17907,7 +18093,7 @@ Thus both edge moduli are at most \(\|\xi\|\,\|\eta\|\). To pass that bound into
 
 For each \(z\) this form extends to all pairs of vectors and represents a contraction \(V(z)\). For clarity, the representation uses only Hilbert orthogonal projection: a nonzero bounded conjugate-linear functional has a closed kernel with one-dimensional orthogonal complement; its value on a unit vector spanning that complement determines its representing vector. Uniqueness makes that vector depend linearly on \(\xi\). At the two edges \(V\) is \(A\) and \(B\).
 
-Uniform contraction bounds allow each vector to be approximated by its own spectral bands, uniformly in \(z\). Hence all coefficients of \(V\) are continuous on the closed strip and holomorphic inside. Simultaneous application of a commutant unitary to \(\xi\), \(\eta\) leaves \unitlink{oa:affiliated-power-strips-coefficient-construction}{(PS4)} unchanged. The \unitlink{oa:commuting-with-all-unitaries-of-the-commutant-characterizes-membership-in-a-concrete-von-neumann-algebra}{commutant-unitary test} therefore makes \(V(z)\) commute with all of \(M'\), and puts it in \(M\). In bounded form, the construction says
+Uniform contraction bounds allow each vector to be approximated by its own spectral bands, uniformly in \(z\). Hence all coefficients of \(V\) are continuous on the closed strip and holomorphic inside. Simultaneous application of a commutant unitary to \(\xi\), \(\eta\) leaves \unitlink{oa:affiliated-power-strips-coefficient-construction}{(PS4)} unchanged. The \unitlink{oa:concrete-bicommutant-polar-factors-inside}{commutant-unitary test} therefore makes \(V(z)\) commute with all of \(M'\), and puts it in \(M\). In bounded form, the construction says
 
 \begin{equation*}
 e_m^H V(z)e_n^K
@@ -18015,7 +18201,7 @@ Finally take \(H=h^a,\ K=k^a\) and \(U(z)=V(z/a)\). The lower boundary becomes \
 \begin{proof}
 On \(\operatorname{Ran}K\) define \(T_0(Kv)=Hv\) for \(v\in D(K)\). Injectivity makes this well defined, and the full domain inequality makes it a contraction. \(\operatorname{Ran}K\) is dense because its orthogonal complement is \(\ker K\). Consequently \(T_0\) has a unique bounded extension \(T\). The complete inverse domain is \(D(K^{-1})=\operatorname{Ran}K\); \(K^{-1}\) maps it onto \(D(K)\), which is contained in \(D(H)\). Thus the product \(HK^{-1}\), on all of its natural inverse domain, is \(T_0\) and its closure is \(T\).
 
-For each unitary \(w\) in \(M'\), the affiliation domains are invariant under \(w\) and the operators commute there. Hence \(TwKv=Hwv=wHv=wTKv\). Density proves \(Tw=wT\); the \unitlink{oa:commuting-with-all-unitaries-of-the-commutant-characterizes-membership-in-a-concrete-von-neumann-algebra}{commutant-unitary test} therefore puts \(T\) in \(M\). The two boundary curves
+For each unitary \(w\) in \(M'\), the affiliation domains are invariant under \(w\) and the operators commute there. Hence \(TwKv=Hwv=wHv=wTKv\). Density proves \(Tw=wT\); the \unitlink{oa:concrete-bicommutant-polar-factors-inside}{commutant-unitary test} therefore puts \(T\) in \(M\). The two boundary curves
 
 \begin{equation*}
 A(t)=H^{it}K^{-it},\qquad B(t)=H^{it}T K^{-it}
@@ -18061,7 +18247,7 @@ Thus both edge moduli are at most \(\|\xi\|\,\|\eta\|\). To pass that bound into
 
 For each \(z\) this form extends to all pairs of vectors and represents a contraction \(V(z)\). For clarity, the representation uses only Hilbert orthogonal projection: a nonzero bounded conjugate-linear functional has a closed kernel with one-dimensional orthogonal complement; its value on a unit vector spanning that complement determines its representing vector. Uniqueness makes that vector depend linearly on \(\xi\). At the two edges \(V\) is \(A\) and \(B\).
 
-Uniform contraction bounds allow each vector to be approximated by its own spectral bands, uniformly in \(z\). Hence all coefficients of \(V\) are continuous on the closed strip and holomorphic inside. Simultaneous application of a commutant unitary to \(\xi\), \(\eta\) leaves (PS4) unchanged. The \unitlink{oa:commuting-with-all-unitaries-of-the-commutant-characterizes-membership-in-a-concrete-von-neumann-algebra}{commutant-unitary test} therefore makes \(V(z)\) commute with all of \(M'\), and puts it in \(M\). In bounded form, the construction says
+Uniform contraction bounds allow each vector to be approximated by its own spectral bands, uniformly in \(z\). Hence all coefficients of \(V\) are continuous on the closed strip and holomorphic inside. Simultaneous application of a commutant unitary to \(\xi\), \(\eta\) leaves (PS4) unchanged. The \unitlink{oa:concrete-bicommutant-polar-factors-inside}{commutant-unitary test} therefore makes \(V(z)\) commute with all of \(M'\), and puts it in \(M\). In bounded form, the construction says
 
 For a circle of radius \(r\) contained in the interior, define operator coefficients by applying the scalar Cauchy coefficient integral to every pair of vectors. Their norms are at most \(r^{-j}\); commutant invariance puts them in \(M\). Scalar Cauchy's formula and the geometric norm bound give an operator-norm power series for \(V\) on that circle's interior. Thus \(V\) is norm-holomorphic. The same argument shows that a locally bounded extension initially holomorphic only in all normal scalar coefficients has this stronger holomorphy. Normal vector coefficients are among those tests, and SF-2 gives the remaining normal coefficients by locally uniform summable series.
 \end{proof}
@@ -18828,6 +19014,125 @@ The core exports are the exact domain and graph formulas in \unitnumber{oa:close
 
 Representation applies once a proposed form is proved closed. The convergence theorem uses its exact finite-energy domain; a common algebraic domain alone is insufficient. Closability for a general form, spatial derivatives and modular identities require their own arguments. For the further closed-form tests, see Closability and lower semicontinuity on the given domain and One resolvent inequality recovers the whole form order.
 \end{unit}
+
+\section[{Self-adjoint extensions\finmark}]{Self-adjoint extensions}\label{oa:OA.1.03:n-extensions}
+
+Let \(T\) be a densely defined operator on a Hilbert space \(H\) with the domain \(D(T)\). It is \emph{symmetric} if \(\langle Tx,y\rangle=\langle x,Ty\rangle\) for \(x,y\in D(T)\), that is, if \(T\subseteq T^*\). Then \(T\) has a closure, and the closure is symmetric. A self-adjoint extension \(S\) of \(T\) satisfies \(T\subseteq S=S^*\subseteq T^*\). In this section we describe all self-adjoint extensions, and we give a criterion for the self-adjointness of sums. Let \(T\) be closed and symmetric. The closed subspaces
+\[
+N_+=\ker(T^*-i),\qquad N_-=\ker(T^*+i)
+\]
+are the \emph{defect spaces} of \(T\), and their dimensions \(n_+\) and \(n_-\) are the \emph{defect numbers}.
+
+\begin{theorem}[{Von Neumann's description of the self-adjoint extensions of a symmetric operator}\unittag{0JT5}]\label{oa:von-neumann-description-of-self-adjoint-extensions}
+Let \(T\) be a closed, densely defined, symmetric operator.
+\begin{enumerate}
+\item[(a)] \(D(T^*)=D(T)\oplus N_+\oplus N_-\), and the three subspaces are orthogonal for the scalar product \(\langle x,y\rangle+\langle T^*x,T^*y\rangle\).
+\item[(b)] Let \(V\) be an isometry of a closed subspace \(L\subseteq N_+\) into \(N_-\). The operator \(T_V\) with the domain \(\{x+\xi+V\xi:x\in D(T),\ \xi\in L\}\) and
+\[
+T_V(x+\xi+V\xi)=Tx+i\xi-iV\xi
+\]
+is a closed symmetric extension of \(T\), and every closed symmetric extension has this form with exactly one \(V\).
+\item[(c)] \(T_V\) is self-adjoint if and only if \(V\) is a unitary operator of \(N_+\) onto \(N_-\). So \(T\) has self-adjoint extensions if and only if \(n_+=n_-\), and \(T\) is self-adjoint if and only if \(n_+=n_-=0\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.1.03:vN30}}
+\begin{proof}
+(a) Since \(T\) is symmetric, \(\|(T\pm i)x\|^2=\|Tx\|^2+\|x\|^2\) for \(x\in D(T)\). As \(T\) is closed, the ranges of \(T\pm i\) are closed, and
+\[
+N_+=\bigl((T+i)D(T)\bigr)^\perp,\qquad N_-=\bigl((T-i)D(T)\bigr)^\perp .\tag{1}
+\]
+With the scalar product of (a) \(D(T^*)\) is a Hilbert space, and the three subspaces are closed in it. For \(x\in D(T)\) and \(\xi\in N_\pm\) we have \(\langle Tx,T^*\xi\rangle=\langle Tx,\pm i\xi\rangle=\langle x,\pm iT^*\xi\rangle=-\langle x,\xi\rangle\). For \(\xi\in N_+\) and \(\eta\in N_-\) we have \(\langle T^*\xi,T^*\eta\rangle=\langle i\xi,-i\eta\rangle=-\langle\xi,\eta\rangle\). So the subspaces are orthogonal. Let \(y\in D(T^*)\) be orthogonal to \(D(T)\). Then \(\langle Tx,T^*y\rangle=-\langle x,y\rangle\) for \(x\in D(T)\). So \(T^*y\in D(T^*)\) and \(T^*T^*y=-y\). It follows that \(y-iT^*y\in N_+\) and \(y+iT^*y\in N_-\), and \(y\) is half the sum of these two vectors.
+
+(b) A symmetric extension \(S\) of \(T\) satisfies \(S\subseteq S^*\subseteq T^*\). So the closed symmetric extensions are the restrictions of \(T^*\) to those subspaces \(D(T)\oplus E\) with closed \(E\subseteq N_+\oplus N_-\) on which the form \(\langle T^*u,v\rangle-\langle u,T^*v\rangle\) vanishes. For \(u=x+\xi+\eta\) and \(v=x'+\xi'+\eta'\) with \(x,x'\in D(T)\), \(\xi,\xi'\in N_+\) and \(\eta,\eta'\in N_-\) we have
+\[
+\langle T^*u,v\rangle-\langle u,T^*v\rangle=2i\bigl(\langle\xi,\xi'\rangle-\langle\eta,\eta'\rangle\bigr).\tag{2}
+\]
+By polarization the form vanishes on \(D(T)\oplus E\) if and only if \(\|\xi\|=\|\eta\|\) for all \(\xi+\eta\in E\), that is, if \(E=\{\xi+V\xi:\xi\in L\}\) with an isometry \(V\) of a subspace \(L\subseteq N_+\) into \(N_-\). Since \(\xi+V\xi\) has the norm \(2\|\xi\|\) in \(D(T^*)\), \(E\) is closed if and only if \(L\) is closed.
+
+(c) Let \(S=T_V\). Since \((S+i)(\xi+V\xi)=2i\xi\) and \((S-i)(\xi+V\xi)=-2iV\xi\), the ranges of \(S+i\) and \(S-i\) are the sums of the ranges of \(T+i\) and \(T-i\) with \(L\) and \(VL\). By (1) the defect spaces of \(S\) are \(N_+\ominus L\) and \(N_-\ominus VL\). By (a), applied to \(S\), \(S=S^*\) if and only if both are \(0\).
+\end{proof}
+
+\begin{proposition}[{The defect numbers are constant in each half-plane}\unittag{0JT6}]\label{oa:defect-numbers-are-constant-in-each-half-plane}
+Let \(T\) be closed and symmetric. Then \(\dim\ker(T^*-z)=n_+\) if \(\operatorname{Im}z>0\), and \(\dim\ker(T^*-z)=n_-\) if \(\operatorname{Im}z<0\). If there are a real number \(w\) and a \(c>0\) with \(\|(T-w)x\|\ge c\|x\|\) for all \(x\in D(T)\), or if there is a conjugation \(J\) (an antiunitary operator with \(J^2=1\)) such that \(JD(T)\subseteq D(T)\) and \(JT=TJ\) on \(D(T)\), then \(n_+=n_-\).
+\end{proposition}
+\unitrefs{\cite{OA.1.03:vN30}}
+\begin{proof}
+Let \(w\in\mathbb C\) and \(c>0\) be such that \(\|(T-\bar w)x\|\ge c\|x\|\) for \(x\in D(T)\). Then the range of \(T-\bar w\) is closed, and it is the orthogonal complement of \(\ker(T^*-w)\). If \(\dim\ker(T^*-z)>\dim\ker(T^*-w)\) for some \(z\), then there is a unit vector \(u\in\ker(T^*-z)\) that is orthogonal to \(\ker(T^*-w)\). Then \(u=(T-\bar w)x\) for some \(x\in D(T)\), and \(0=\langle u,(T-\bar z)x\rangle=1+\langle u,(\bar w-\bar z)x\rangle\). So \(1\le|w-z|\,\|x\|\le|w-z|/c\). For \(w\) in the upper or in the lower half-plane we can take \(c=|\operatorname{Im}w|\), because \(\|(T-\bar w)x\|^2=\|(T-\operatorname{Re}w)x\|^2+|\operatorname{Im}w|^2\|x\|^2\). So the dimension is locally constant in both half-planes. Let \(w\) be real and \(\|(T-w)x\|\ge c\|x\|\) for \(x\in D(T)\). If \(|z-w|<\frac c2\), then \(\|(T-\bar z)x\|\ge\frac c2\|x\|\). So the argument applies to \(w\) and \(z\) in both orders, and \(\dim\ker(T^*-z)=\dim\ker(T^*-w)\) for all \(z\) with \(|z-w|<\frac c2\), on both sides of the real axis. If \(J\) commutes with \(T\), then it commutes with \(T^*\), and \(T^*J\xi=JT^*\xi=J(i\xi)=-iJ\xi\) for \(\xi\in N_+\). So \(J\) maps \(N_+\) onto \(N_-\).
+\end{proof}
+
+For instance, if \(q\) is a real function in \(L^2_{\mathrm{loc}}(\mathbb R^n)\), then \(-\Delta+q\) with the domain \(C_c^\infty(\mathbb R^n)\) commutes with complex conjugation. So it has self-adjoint extensions.
+
+\begin{example}[{The self-adjoint extensions of \(-i\frac d{dx}\) on an interval}\unittag{0JT7}]\label{oa:self-adjoint-extensions-of-the-derivative-on-an-interval}
+On \(L^2(0,1)\) let \(T=-i\frac d{dx}\) with \(D(T)=\{f\in H^1(0,1):f(0)=f(1)=0\}\). Then \(T^*=-i\frac d{dx}\) with the domain \(H^1(0,1)\), the defect spaces are spanned by \(e^{-x}\) and \(e^x\), and
+\[
+\langle T^*f,g\rangle-\langle f,T^*g\rangle=-i\bigl(f(1)\overline{g(1)}-f(0)\overline{g(0)}\bigr).
+\]
+So the self-adjoint extensions of \(T\) are the restrictions of \(T^*\) to \(\{f\in H^1(0,1):f(1)=e^{i\alpha}f(0)\}\), \(0\le\alpha<2\pi\), and the spectrum of such an extension is \(\alpha+2\pi\mathbb Z\). On \(L^2(0,\infty)\) the operator \(-i\frac d{dx}\) with the domain \(\{f\in H^1(0,\infty):f(0)=0\}\) has \(N_+=\mathbb Ce^{-x}\) and \(N_-=0\). So it has no self-adjoint extension.
+\end{example}
+\unitrefs{\cite{OA.1.03:vN30}}
+
+\subsection*{Positive extensions}
+
+Let \(T\) be positive, that is, \(\langle Tx,x\rangle\ge0\) for \(x\in D(T)\). The form \(\langle Tx,y\rangle\) has a closure, and the positive self-adjoint operator \(T_F\) of the closed form is an extension of \(T\) (\unitnumber{oa:positive-symmetric-operator-has-a-form-closure-extension}{Theorem}). It is called the \emph{Friedrichs extension}. For positive self-adjoint operators \(S_1\), \(S_2\) we write \(S_1\le S_2\) if \((1+S_2)^{-1}\le(1+S_1)^{-1}\).
+
+\begin{theorem}[{The positive self-adjoint extensions form an interval (Krein)}\unittag{0JT8}]\label{oa:krein-interval-of-positive-self-adjoint-extensions}
+Let \(T\) be a densely defined positive symmetric operator. Among the positive self-adjoint extensions of \(T\) there is a smallest one, \(T_K\), and the largest one is \(T_F\). A positive self-adjoint operator \(S\) is an extension of \(T\) if and only if \(T_K\le S\le T_F\).
+\end{theorem}
+\unitrefs{\cite{OA.1.03:Kre47}; \cite{OA.1.03:Fri34}}
+\begin{proof}
+We may assume that \(T\) is closed. Then \(\|(1+T)x\|\ge\|x\|\), and \(E=(1+T)D(T)\) is closed. On \(E\) we define \(C=(1-T)(1+T)^{-1}=2(1+T)^{-1}-1\). For \(x\in D(T)\) we have \(\|(1+T)x\|^2-\|(1-T)x\|^2=4\langle Tx,x\rangle\ge0\). So \(C\) is a contraction of \(E\) into \(H\), and \(\langle Cu,v\rangle=\langle u,Cv\rangle\) for \(u,v\in E\). The map \(S\mapsto B=2(1+S)^{-1}-1\) is a bijection of the positive self-adjoint operators onto the self-adjoint contractions \(B\) for which \(-1\) is not an eigenvalue, and \(S\) is an extension of \(T\) if and only if \(B\) is an extension of \(C\). Conversely, let \(B\) be a self-adjoint contraction that extends \(C\), and let \(Bx=-x\). For \(u\in E\) we get \(\langle(1+C)u,x\rangle=\langle u,(1+B)x\rangle=0\). The range of \(1+C\) is \(D(T)\), and so \(x=0\). Therefore the positive self-adjoint extensions of \(T\) correspond to all self-adjoint contractions that extend \(C\).
+
+With respect to \(H=E\oplus E^\perp\) let \(C\) have the components \(A=A^*\in B(E)\) and \(G:E\to E^\perp\). As \(C\) is a contraction, \(G^*G\le1-A^2\). So \(G=K(1-A^2)^{1/2}\) with a contraction \(K:E\to E^\perp\) that vanishes on the kernel of \(1-A^2\). The self-adjoint extensions of \(C\) are
+\[
+B=\begin{pmatrix}A&G^*\\G&D\end{pmatrix},\qquad D=D^*\in B(E^\perp).
+\]
+We have \(1-B\ge0\) if and only if \(K(1+A)K^*\le1-D\). For \(1-B\) is the sum of \(\begin{pmatrix}0&0\\0&1-D-K(1+A)K^*\end{pmatrix}\) and of \(Y^*Y\) with \(Y=\bigl((1-A)^{1/2},\,-(1+A)^{1/2}K^*\bigr)\). The second operator is positive. The operator \((1+A)^{1/2}K^*\) maps \(E^\perp\) into the closure of the range of \((1-A)^{1/2}\). So for \(v\in E^\perp\) there are \(u_n\in E\) such that \(Y(u_n,v)\to0\), and the condition is necessary. In the same way \(1+B\ge0\) if and only if \(K(1-A)K^*\le1+D\). So the extensions with \(\|B\|\le1\) correspond to the operators \(D\) with
+\[
+K(1-A)K^*-1\ \le\ D\ \le\ 1-K(1+A)K^* .
+\]
+The difference of the two bounds is \(2(1-KK^*)\ge0\). So there are a smallest extension \(B_0\) and a largest one \(B_1\), and a self-adjoint operator \(B\) with \(B_0\le B\le B_1\) is a contraction and an extension of \(C\), because \(0\le B-B_0\le B_1-B_0\) and \(B_1-B_0\) vanishes on \(E\). Since \((1+S)^{-1}=\frac12(1+B)\), the extension \(T_K\) that belongs to \(B_1\) is the smallest one, and there is a largest one, which belongs to \(B_0\). It is \(T_F\): for every positive self-adjoint extension \(S\) the closed form of \(S\) is an extension of the closure of the form \(\langle Tx,y\rangle\), and so \(S\le T_F\) (\unitnumber{oa:closed-form-representation-inverse-order-and-reduction-by-modular-powers}{Theorem}).
+\end{proof}
+
+\subsection*{Perturbations}
+
+\begin{theorem}[{Relatively bounded perturbations of self-adjoint operators (Kato and Rellich)}\unittag{0JT9}]\label{oa:kato-rellich-theorem-on-relatively-bounded-perturbations}
+Let \(A\) be self-adjoint, and let \(B\) be a symmetric operator with \(D(A)\subseteq D(B)\) and
+\[
+\|Bx\|\le a\|Ax\|+b\|x\|\qquad(x\in D(A)),\tag{3}
+\]
+where \(a,b\ge0\).
+\begin{enumerate}
+\item[(a)] If \(a<1\), then \(A+B\) is self-adjoint on \(D(A)\), and every core of \(A\) is a core of \(A+B\). If moreover \(A\ge m\), then \(A+B\ge m-\max\bigl(\frac b{1-a},\,a|m|+b\bigr)\).
+\item[(b)] If \(a=1\), then \(A+B\) is essentially self-adjoint on \(D(A)\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.1.03:Rel39}; \cite{OA.1.03:Kat51}; \cite{OA.1.03:Wue71}}
+\begin{proof}
+(a) Let \(\mu>0\). From \(\|(A\pm i\mu)x\|^2=\|Ax\|^2+\mu^2\|x\|^2\) we get \(\|B(A\pm i\mu)^{-1}\|\le a+\frac b\mu\). For large \(\mu\) this is less than \(1\). Then
+\[
+A+B\pm i\mu=\bigl(1+B(A\pm i\mu)^{-1}\bigr)(A\pm i\mu)
+\]
+maps \(D(A)\) onto \(H\). So \(A+B\) is self-adjoint (\unitnumber{oa:symmetric-surjective-nonreal-resolvents}{Lemma}). Since \(\|(A+B)x\|\le(1+a)\|Ax\|+b\|x\|\), a sequence that converges in the graph norm of \(A\) also converges in the graph norm of \(A+B\), and the statement on cores follows. Let \(A\ge m\) and \(\lambda<m\). Then \(\|A(A-\lambda)^{-1}\|\le\max\bigl(1,\frac{|m|}{m-\lambda}\bigr)\) and \(\|(A-\lambda)^{-1}\|\le\frac1{m-\lambda}\). If \(m-\lambda\) is larger than \(\frac b{1-a}\) and \(a|m|+b\), then \(\|B(A-\lambda)^{-1}\|<1\), and \(A+B-\lambda\) is invertible. So the spectrum of \(A+B\) has the stated lower bound.
+
+(b) Let \(h\) be orthogonal to \((A+B+i)D(A)\). For \(0<t<1\) the operator \(A+tB\) is self-adjoint by (a). Let \(y_t=(A+tB+i)^{-1}h\) and \(h_t=h-(A+B+i)y_t=(t-1)By_t\). We have \(\|y_t\|\le\|h\|\) and \(\|(A+tB)y_t\|\le\|h\|\). By (3) \(\|Ay_t\|\le\|h\|+t\|Ay_t\|+tb\|h\|\), so that \((1-t)\|Ay_t\|\le(1+b)\|h\|\). It follows that \(\|h_t\|\le(1-t)\|By_t\|\le(1+2b)\|h\|\). For \(x\in D(A)\) we have \(\langle h_t,x\rangle=(t-1)\langle y_t,Bx\rangle\to0\) as \(t\to1\). So \(h_t\to0\) weakly. But \(\langle h_t,h\rangle=\|h\|^2\) for all \(t\), because \(h\) is orthogonal to \((A+B+i)y_t\). So \(h=0\). In the same way \((A+B-i)D(A)\) is dense.
+\end{proof}
+
+\begin{example}[{The Schrödinger operator with a Coulomb potential}\unittag{0JTA}]\label{oa:schroedinger-operator-with-a-coulomb-potential-is-self-adjoint}
+Let \(c\in\mathbb R\). The operator \(-\Delta+\frac c{|x|}\) on \(L^2(\mathbb R^3)\) is self-adjoint on the Sobolev space \(H^2(\mathbb R^3)\), bounded from below, and essentially self-adjoint on \(C_c^\infty(\mathbb R^3)\). For \(f\in C_c^\infty(\mathbb R^3)\) integration by parts with \(\operatorname{div}\frac x{|x|^2}=\frac1{|x|^2}\) gives
+\[
+0\le\int\Bigl|\nabla f+\frac{x}{2|x|^2}f\Bigr|^2dx=\int|\nabla f|^2dx-\frac14\int\frac{|f|^2}{|x|^2}\,dx .
+\]
+This is Hardy's inequality. So for every \(a>0\)
+\[
+\Bigl\|\frac c{|x|}f\Bigr\|\le2|c|\,\|\nabla f\|\le2|c|\,\|\Delta f\|^{1/2}\|f\|^{1/2}\le a\|\Delta f\|+\frac{c^2}a\|f\| ,
+\]
+and \unitnumber{oa:kato-rellich-theorem-on-relatively-bounded-perturbations}{Theorem} applies, since \(C_c^\infty(\mathbb R^3)\) is a core of \(\Delta\).
+\end{example}
+\unitrefs{\cite{OA.1.03:Kat51}}
+
+\subsection*{Notes}
+
+\unitnumber{oa:von-neumann-description-of-self-adjoint-extensions}{Theorem} is due to von Neumann \cite{OA.1.03:vN30}. The extension \(T_F\) was constructed by Friedrichs \cite{OA.1.03:Fri34}, and \unitnumber{oa:krein-interval-of-positive-self-adjoint-extensions}{Theorem} is due to Krein \cite{OA.1.03:Kre47}. Part (a) of \unitnumber{oa:kato-rellich-theorem-on-relatively-bounded-perturbations}{Theorem} was proved by Rellich \cite{OA.1.03:Rel39}. Kato \cite{OA.1.03:Kat51} rediscovered it and applied it to the Hamiltonians of atoms and molecules. Part (b) is due to W\"ust \cite{OA.1.03:Wue71}.
 
 \section{Graph norms of modular powers and multiplication cores}\label{oa:OA.1.03:g22}
 
@@ -20613,7 +20918,7 @@ where the derivatives are intrinsic \(\sigma\)-strong-star derivatives. Moreover
 \end{theorem}
 \unitrefs{\cite[{XII§5, Example 5.6(ii), pp. 422–423; bounded perturbation, full generator domains and integral/Dyson equations (3)–(5)}]{OA.1.03:Tak03a}; \cite[{§6.1, Lemmas 6.1–6.3, pp. 133–135; Theorem 6.4 and its complete printed Neumann-resolvent proof, p. 135}]{OA.1.03:Tes09b}}
 \begin{proof}
-\textbf{Construction and full-domain proof.} The \unitlink{oa:resolvent-reducing-sums-give-exact-spectral-domains-their-unitary-dynamics-and-positive-injective-graph-cores}{spectral calculus and domain derivative} give the strongly continuous unitary group \(e^{itH}\). Thus \(\alpha_t=\operatorname{Ad}(e^{itH})\) is a normal automorphism of \(B(\mathcal H)\) at each time, and its fixed-operator orbits are strongly-star continuous: expand the product on each vector, using the uniform bounds of the unitary factors. The \unitlink{oa:unitary-cocycles-bounded-products}{bounded vector-series comparison} gives point-ultraweak continuity as well.
+\textbf{Construction and full-domain proof.} The \unitlink{oa:resolvent-reducing-sums-give-exact-spectral-domains-their-unitary-dynamics-and-positive-injective-graph-cores}{spectral calculus and domain derivative} give the strongly continuous unitary group \(e^{itH}\). Thus \(\alpha_t=\operatorname{Ad}(e^{itH})\) is a normal automorphism of \(B(\mathcal H)\) at each time, and its fixed-operator orbits are strongly-star continuous: expand the product on each vector, using the uniform bounds of the unitary factors. The \unitlink{oa:operator-topology-comparison}{bounded vector-series comparison} gives point-ultraweak continuity as well.
 
 Apply the \unitlink{oa:real-action-domains-unitary-evolution}{evolution theorem} and \unitlink{oa:real-action-domains-orbit-cocycle}{cocycle construction} to \(a=ib\). They supply a unitary \(u_t\), intrinsically strongly-star differentiable, with \(u'_0=ib\) and the cocycle law. Set \(V_t=u_t e^{itH}\). It is strongly continuous, and
 \begin{equation*}
@@ -20647,7 +20952,7 @@ This proves \(D(L)\subseteq D(H)\). Hence the selfadjoint operator obtained from
 
 \begin{construction}[{Cocycle construction of the perturbed spectral group and full identification of its generator domain}\unittag{05NV}]\label{oa:real-action-domains-spectral-group-construction}
 \insetting{oa:OA.1.03:e411}
-The \unitlink{oa:resolvent-reducing-sums-give-exact-spectral-domains-their-unitary-dynamics-and-positive-injective-graph-cores}{spectral calculus and domain derivative} give the strongly continuous unitary group \(e^{itH}\). Thus \(\alpha_t=\operatorname{Ad}(e^{itH})\) is a normal automorphism of \(B(\mathcal H)\) at each time, and its fixed-operator orbits are strongly-star continuous: expand the product on each vector, using the uniform bounds of the unitary factors. The \unitlink{oa:unitary-cocycles-bounded-products}{bounded vector-series comparison} gives point-ultraweak continuity as well.
+The \unitlink{oa:resolvent-reducing-sums-give-exact-spectral-domains-their-unitary-dynamics-and-positive-injective-graph-cores}{spectral calculus and domain derivative} give the strongly continuous unitary group \(e^{itH}\). Thus \(\alpha_t=\operatorname{Ad}(e^{itH})\) is a normal automorphism of \(B(\mathcal H)\) at each time, and its fixed-operator orbits are strongly-star continuous: expand the product on each vector, using the uniform bounds of the unitary factors. The \unitlink{oa:operator-topology-comparison}{bounded vector-series comparison} gives point-ultraweak continuity as well.
 
 Apply the \unitlink{oa:real-action-domains-unitary-evolution}{evolution theorem} and \unitlink{oa:real-action-domains-orbit-cocycle}{cocycle construction} to \(a=ib\). They supply a unitary \(u_t\), intrinsically strongly-star differentiable, with \(u'_0=ib\) and the cocycle law. Set \(V_t=u_t e^{itH}\). It is strongly continuous, and
 \begin{equation*}
@@ -20754,6 +21059,42 @@ This also proves the assertion by normal resolvent calculus on the full affiliat
 \end{lemma}
 \unitrefs{\cite[{I§4, Theorem 4.4 and Proposition 4.6, pp. 18–19; II§4, Lemmas 4.6 and Theorem 4.7, p. 82; IV§5, Exercise 3, p. 229, affiliation convention}]{OA.1.03:Tak79}; \cite[{I.6.2.6–I.6.2.8, p. 28, Fuglede–Putnam theorem with its full proof and the bounded Borel commutation corollaries}]{OA.1.03:Bla17b}; \cite[{§3.1, resolution-of-identity construction, pp. 88–90; Theorems 3.1–3.2 and complete proofs, pp. 90–92; maximal-domain formula (3.25), p. 91}]{OA.1.03:Tes09b}}
 
+\section[{Diagonalization modulo compact operators\finmark}]{Diagonalization modulo compact operators}\label{oa:OA.1.03:n-berg}
+
+Let \(H\) be a separable Hilbert space of infinite dimension. By the theorem of Weyl and von Neumann every bounded self-adjoint operator on \(H\) is the sum of a diagonal operator and of a compact operator of arbitrarily small norm (\unitnumber{oa:weyl-von-neumann-hilbert-schmidt-diagonalization}{Theorem}). The same is true for normal operators. For a sequence of commuting normal operators there is a common orthonormal basis such that all differences are compact and any given finite number of them have small norms.
+
+\begin{theorem}[{Commuting normal operators are diagonal modulo compact operators (Berg)}\unittag{0JTJ}]\label{oa:berg-diagonalization-of-commuting-normal-operators-modulo-compacts}
+Let \(a_1,a_2,\dots\) be a finite or infinite sequence of commuting normal operators on \(H\), let \(n\in\mathbb N\) and \(\varepsilon>0\). There are an orthonormal basis of \(H\) and operators \(d_1,d_2,\dots\) that are diagonal in this basis such that \(a_j-d_j\) is compact for all \(j\) and \(\|a_j-d_j\|<\varepsilon\) for \(j\le n\).
+\end{theorem}
+\unitrefs{\cite{OA.1.03:Ber71}; \cite{OA.1.03:Hal72}; \cite{OA.1.03:Voi79}}
+\begin{proof}
+By Fuglede's theorem (\unitnumber{oa:fuglede-bounded-normal-commutativity}{Proposition}) the \(a_j\) generate a commutative von Neumann algebra. It contains the spectral projections of the \(a_j\). Let \((p_i)\) be a sequence that contains the spectral projections of all \(a_j\) for all squares \([\frac k{2^m},\frac{k+1}{2^m})\times[\frac l{2^m},\frac{l+1}{2^m})\) with \(k,l\in\mathbb Z\) and \(m\in\mathbb N\). The \(p_i\) commute, and every \(a_j\) is a norm limit of linear combinations of them. Let
+\[
+h=\sum_{i\ge1}3^{-i}p_i .
+\]
+The spectrum of \(h\) is contained in the compact set of all numbers \(\sum_i3^{-i}x_i\) with \(x_i\in\{0,1\}\). On this set the digits \(x_i\) are continuous functions of the number. So \(p_i=g_i(h)\) with a continuous function \(g_i\), and it follows that \(a_j=f_j(h)\) with continuous functions \(f_j\) on the spectrum of \(h\). We extend them to continuous functions on \(\mathbb R\) with compact support.
+
+For \(\delta>0\) there is a diagonal self-adjoint operator \(k\) such that \(h-k\) is compact with \(\|h-k\|<\delta\). Let \(d_j=f_j(k)\). The images of \(h\) and \(k\) in the Calkin algebra are equal, and so are the images of \(a_j=f_j(h)\) and \(d_j=f_j(k)\). So \(a_j-d_j\) is compact. For a fixed \(j\) the norm \(\|f_j(h)-f_j(k)\|\) is small if \(\|h-k\|\) is small, since \(f_j\) is a uniform limit of polynomials on a bounded interval that contains the spectra of \(h\) and \(k\). So we can choose \(\delta\) such that \(\|a_j-d_j\|<\varepsilon\) for \(j\le n\).
+\end{proof}
+
+The \emph{essential spectrum} \(\sigma_e(a)\) is the spectrum of the image of \(a\) in the Calkin algebra \(B(H)/K(H)\).
+
+\begin{corollary}[{Normal operators with the same essential spectrum}\unittag{0JTK}]\label{oa:normal-operators-with-the-same-essential-spectrum}
+Let \(a\) and \(b\) be normal operators on \(H\). There is a unitary operator \(w\) such that \(waw^*-b\) is compact if and only if \(\sigma_e(a)=\sigma_e(b)\).
+\end{corollary}
+\unitrefs{\cite{OA.1.03:Ber71}; \cite{OA.1.03:Wey09}; \cite{OA.1.03:vN35}}
+\begin{proof}
+The condition is clearly necessary. Let \(\sigma_e(a)=\sigma_e(b)\). By \unitnumber{oa:berg-diagonalization-of-commuting-normal-operators-modulo-compacts}{Theorem} we may assume that \(a\) and \(b\) are diagonal, with the diagonal elements \(\lambda_1,\lambda_2,\dots\) and \(\mu_1,\mu_2,\dots\) in orthonormal bases \((e_i)\) and \((e_i')\). The set \(X=\sigma_e(a)\) consists of the points \(z\) for which every neighbourhood contains \(\lambda_i\) for infinitely many \(i\). So the distance of \(\lambda_i\) to \(X\) tends to \(0\), and after a compact perturbation we may assume that \(\lambda_i\in X\) for all \(i\). The same holds for the \(\mu_i\). Now every neighbourhood of a point of \(X\) contains infinitely many \(\lambda_i\) and infinitely many \(\mu_i\). We construct a bijection \(\pi\) of \(\mathbb N\) such that \(|\lambda_i-\mu_{\pi(i)}|\to0\): in the odd steps we take the smallest \(i\) for which \(\pi(i)\) is not yet defined, and in step \(m\) we choose for it a number \(\pi(i)\) that is not yet used, with \(|\lambda_i-\mu_{\pi(i)}|<\frac1m\). In the even steps we take the smallest number that is not yet in the range of \(\pi\) and choose a preimage in the same way. The unitary operator \(w\) with \(we_i=e'_{\pi(i)}\) satisfies
+\[
+(waw^*-b)e'_{\pi(i)}=(\lambda_i-\mu_{\pi(i)})e'_{\pi(i)} .
+\]
+So \(waw^*-b\) is compact.
+\end{proof}
+
+\subsection*{Notes}
+
+Weyl \cite{OA.1.03:Wey09} proved the first result of this kind, and von Neumann \cite{OA.1.03:vN35} the version with a small Hilbert--Schmidt operator. \unitnumber{oa:berg-diagonalization-of-commuting-normal-operators-modulo-compacts}{Theorem} is due to Berg \cite{OA.1.03:Ber71}. The proof with an operator \(h\) whose spectrum is a subset of a Cantor set follows Halmos \cite{OA.1.03:Hal72}. Voiculescu \cite{OA.1.03:Voi79} showed that for \(n\ge2\) commuting self-adjoint operators the differences can even be chosen in the Schatten class with the exponent \(n\), with arbitrarily small norms, and he found the exact obstruction for smaller ideals. So for a normal operator one can take a small Hilbert--Schmidt operator. For operators that commute only modulo compact operators there is the theory of Brown, Douglas and Fillmore \cite{OA.1.03:BDF73}; see also \unitnumber{oa:extension-absorption-essentially-normal}{Corollary}.
+
 \section{Examples of spectra}\label{oa:OA.1.03:g26}
 
 \subsection{Spectra of Cayley graph operators}\label{oa:OA.1.03:s78}
@@ -20797,6 +21138,140 @@ The Rayleigh quotients tend to \(2\sqrt3\). This proves \unitlink{oa:a-four-gene
 On \(\mathbb C\oplus L^2(-1,1)\), take \(A=1\oplus M_{e^s}\). Its only eigenvalue is 1, since every level set of \(e^s\) has Lebesgue measure zero. Yet its full spectrum is \([e^{-1},e]\): outside this interval the pointwise reciprocal is a bounded inverse, while indicators of small intervals around any interior point give approximate eigenvectors, and the endpoints follow by closure. Thus 1 is isolated within the point spectrum but not within the full spectrum. A continuous cutoff cannot preserve one and remove all its neighboring spectral values. This is a spectral-operator diagnostic, not a proposed type III factor. The definition and the bounded Fourier estimate \unitlink{oa:lacunary-fourier-expectation}{(LAC6b)} require the full gap.
 \end{example}
 \unitrefs{\cite[{I§4, Theorem 4.4 and Proposition 4.6, pp. 18–19; II§4, Lemmas 4.6 and Theorem 4.7, p. 82; IV§5, Exercise 3, p. 229, affiliation convention}]{OA.1.03:Tak79}; \cite[{I.6.1.3–I.6.1.5, p. 26, spectrum and spectral projections of multiplication operators}]{OA.1.03:Bla17b}; \cite[{§3.1, resolution-of-identity construction, pp. 88–90; Theorems 3.1–3.2 and complete proofs, pp. 90–92; maximal-domain formula (3.25), p. 91}]{OA.1.03:Tes09b}}
+
+\section[{The numerical range as a spectral set\finmark}]{The numerical range as a spectral set}\label{oa:OA.1.03:n-crouzeix}
+
+Let \(T\) be a bounded operator on a Hilbert space \(H\) and \(\overline{W(T)}\) the closure of its numerical range \(W(T)=\{\langle T\xi,\xi\rangle:\|\xi\|=1\}\). This is a compact convex set that contains the spectrum of \(T\) (\unitnumber{oa:numerical-range-is-convex-and-its-closure-contains-the-spectrum}{Theorem}). For a polynomial \(f(z)=\sum_jz^ja_j\) with coefficients \(a_j\in M_m(\mathbb C)\) let \(f(T)\) be the operator \(\sum_jT^j\otimes a_j\) on \(H\otimes\mathbb C^m\). Then \((fg)(T)=f(T)g(T)\).
+
+\begin{theorem}[{Matrix polynomials of an operator are bounded by twice their maximum on the numerical range (OpenAI; Jin, Lorist and Schwenninger for $m=1$)}\unittag{0JWS}]\label{oa:crouzeix-inequality-with-the-constant-two-for-matrix-polynomials}
+For all \(m\ge1\) and all polynomials \(f\) with coefficients in \(M_m(\mathbb C)\)
+\[
+\|f(T)\|\le2\max_{z\in\overline{W(T)}}\|f(z)\| .
+\]
+\end{theorem}
+\unitrefs{\cite{OA.1.03:OAI26c}; \cite{OA.1.03:Jin26}; \cite{OA.1.03:LS26}; \cite{OA.1.03:Cro04}}
+
+This was conjectured by Crouzeix. For \(T=\begin{pmatrix}0&2\\0&0\end{pmatrix}\) the numerical range is the closed unit disc, and for \(f(z)=z\) we have \(\|f(T)\|=2\). So the constant \(2\) is the best possible one. By Runge's theorem (\unitnumber{oa:analytic-runge-polynomial-import}{Statement}) the inequality is true for all functions \(f\) that are holomorphic in a neighbourhood of \(\overline{W(T)}\) with values in \(M_m(\mathbb C)\).
+
+It is enough to prove the theorem if \(H\) has finite dimension. For let \(\xi=\sum_i\xi_i\otimes\varepsilon_i\) be a vector of \(H\otimes\mathbb C^m\), where \((\varepsilon_i)\) is the standard basis of \(\mathbb C^m\), let \(d\) be the degree of \(f\), and let \(T_0\) be the compression of \(T\) to the span of the vectors \(T^j\xi_i\) with \(0\le j\le d\). Then \(T_0^j\xi_i=T^j\xi_i\) for \(j\le d\). So \(f(T_0)\xi=f(T)\xi\), and \(W(T_0)\subseteq W(T)\).
+
+So let \(H\) have finite dimension. Then \(K=W(T)\) is compact. If \(K\) is contained in a line, then there are \(\alpha,\beta\in\mathbb C\) with \(|\beta|=1\) such that \(\beta(T-\alpha)\) is self-adjoint. In this case \(T\) is normal, and \(\|f(T)\|\) is the maximum of \(\|f(z)\|\) for the eigenvalues \(z\) of \(T\). From now on we assume that \(K\) is not contained in a line. Then the convex set \(K\) is the closure of its interior.
+
+\subsection*{The exterior of a convex set}
+
+Let \(\Delta=\{\lambda\in\mathbb C:|\lambda|>1\}\cup\{\infty\}\), and let \(\widehat{\mathbb C}\) be the Riemann sphere. For an interior point \(z_0\) of \(K\) the function \(z\mapsto1/(z-z_0)\) maps \(\widehat{\mathbb C}\setminus K\) onto a bounded domain that is star-shaped with respect to \(0\). So by the Riemann mapping theorem there is a holomorphic bijection \(h:\Delta\to\widehat{\mathbb C}\setminus K\) with \(h(\infty)=\infty\). It has an expansion \(h(\lambda)=c\lambda+c_0+c_1\lambda^{-1}+\cdots\) with \(c\ne0\). If \(|\lambda|\to1\), then the distance of \(h(\lambda)\) from \(K\) converges to \(0\), because for every \(\delta>0\) the points of \(\widehat{\mathbb C}\) whose distance from \(K\) is at least \(\delta\) form a compact subset of \(\widehat{\mathbb C}\setminus K\). Let \(q(\lambda)=\lambda h'(\lambda)\).
+
+\begin{lemma}[{Two inequalities for the exterior conformal map of a convex set}\unittag{0JWT}]\label{oa:two-inequalities-for-the-exterior-conformal-map-of-a-convex-set}
+For \(1<|\lambda|<\infty\) we have
+\[
+\operatorname{Re}\frac{q(\lambda)}{h(\lambda)-z}\ge0\quad(z\in K),\qquad\operatorname{Re}\frac{q(\lambda)}{h(\lambda)-h(\omega\lambda)}\ge0\quad(|\omega|=1,\ \omega\ne1).
+\]
+\end{lemma}
+\unitrefs{\cite{OA.1.03:OAI26c}}
+\begin{proof}
+Let \(k\) be the constant function with the value \(z\in K\) or the function \(k(\lambda)=h(\omega\lambda)\), and for \(\varepsilon\ge0\) let \(\psi_\varepsilon=h+\varepsilon(h-k)\). We show first that \(\psi_\varepsilon\) maps \(\Delta\) into \(\widehat{\mathbb C}\setminus K\).
+
+If \(k=z\) and \(\psi_\varepsilon(\lambda)\in K\), then \(h(\lambda)=(\psi_\varepsilon(\lambda)+\varepsilon z)/(1+\varepsilon)\) would belong to the convex set \(K\). This is not the case. Now let \(k(\lambda)=h(\omega\lambda)\), let \(z_0\) be an interior point of \(K\) and \(d>0\) its distance from \(\mathbb C\setminus K\). For \(1<|\lambda|<\infty\) let \(p\) and \(p'\) be the points of \(K\) that are nearest to \(h(\lambda)\) and \(k(\lambda)\), and let \(\delta\) be the larger one of the two distances. The point \(p\) is not an interior point of \(K\), and it is a convex combination of \(p+\varepsilon(p-p')\) and \(p'\in K\), in which the first point has a positive coefficient. So \(p+\varepsilon(p-p')\) is not an interior point of \(K\) either. Hence \(|\psi_\varepsilon(\lambda)-z_0|\ge d-(1+2\varepsilon)\delta\). Since \(\delta\to0\) for \(|\lambda|\to1\), there is for every \(\varepsilon_0>0\) a \(\varrho>1\) such that the functions \(\psi_\varepsilon-z_0\) with \(0\le\varepsilon\le\varepsilon_0\) have no zeros for \(1<|\lambda|\le\varrho\). The functions \(\lambda^{-1}(\psi_\varepsilon(\lambda)-z_0)\) are holomorphic on \(\Delta\), and their values \(c(1+\varepsilon(1-\omega))\) at \(\infty\) are not \(0\). By the argument principle the number of their zeros does not depend on \(\varepsilon\in[0,\varepsilon_0]\). For \(\varepsilon=0\) there are no zeros. So \(\psi_\varepsilon(\Delta)\) contains no interior point of \(K\). As \(\psi_\varepsilon(\Delta)\) is open and \(K\) is the closure of its interior, \(\psi_\varepsilon(\Delta)\cap K=\emptyset\).
+
+Now \(\varphi_\varepsilon=h^{-1}\circ\psi_\varepsilon\) is a holomorphic map of \(\Delta\) into itself with \(\varphi_\varepsilon(\infty)=\infty\). By Schwarz's lemma \(|\varphi_\varepsilon(\lambda)|\ge|\lambda|\), and \(\varphi_0(\lambda)=\lambda\). So the derivative of \(|\varphi_\varepsilon(\lambda)|^2\) with respect to \(\varepsilon\) is not negative at \(\varepsilon=0\). This means
+\[
+0\le\operatorname{Re}\Bigl(\bar\lambda\,\frac{h(\lambda)-k(\lambda)}{h'(\lambda)}\Bigr)=|\lambda|^2\operatorname{Re}\frac{h(\lambda)-k(\lambda)}{q(\lambda)} .
+\]
+The real parts of \(w\) and \(1/w\) have the same sign for every \(w\ne0\). So this is the statement of the lemma.
+\end{proof}
+
+We fix a number \(r>1\), and from now on we write \(h(\lambda)\) and \(q(\lambda)\) for \(h(r\lambda)\) and \(q(r\lambda)\). Then \(q(\lambda)=\lambda h'(\lambda)\) as before, \(h\) is an injective holomorphic map of \(\{|\lambda|>1/r\}\cup\{\infty\}\) into \(\widehat{\mathbb C}\setminus K\) with \(h(\infty)=\infty\), and the inequalities of \unitnumber{oa:two-inequalities-for-the-exterior-conformal-map-of-a-convex-set}{Lemma} hold for \(\lambda\in\mathbb T\).
+
+\subsection*{Expansions on the circle}
+
+For \(z\in\mathbb C\) let
+\[
+\frac{q(\lambda)}{h(\lambda)-z}=\sum_{k\ge0}b_k(z)\lambda^{-k}\tag{1}
+\]
+be the expansion at \(\lambda=\infty\). Then \(b_0=1\), and \(b_k\) is a polynomial of degree \(k\). So every polynomial \(g\) with coefficients in \(M_m(\mathbb C)\) is a finite sum \(g=\sum_kb_kC_k\) with unique matrices \(C_k\in M_m(\mathbb C)\). Let \(|C|_2=(\operatorname{Tr}C^*C)^{1/2}\). The integrals over \(\mathbb T\) belong to the normalized Haar measure.
+
+\begin{lemma}[{Faber polynomials of a convex set and mean squares on a level curve}\unittag{0JWU}]\label{oa:faber-polynomials-of-a-convex-set-and-mean-squares-on-a-level-curve}
+For every polynomial \(g=\sum_kb_kC_k\)
+\[
+\sum_{k\ge0}|C_k|_2^2\le\int_{\mathbb T}|g(h(\mu))|_2^2\,d\mu\le|C_0|_2^2+2\sum_{k\ge1}|C_k|_2^2 .
+\]
+\end{lemma}
+\unitrefs{\cite{OA.1.03:OAI26c}}
+\begin{proof}
+Let \(F(\lambda,\mu)=(h(\lambda)-h(\mu))/(\lambda-\mu)\) and \(F(\lambda,\lambda)=h'(\lambda)\). In the variables \(u=1/\lambda\) and \(v=1/\mu\) this is a holomorphic function for \(|u|,|v|<r\): if \(h(\lambda)=c\lambda+h_0(1/\lambda)\), then
+\[
+F=c-uv\,\frac{h_0(u)-h_0(v)}{u-v} .
+\]
+\(F\) has no zeros, because \(h\) is injective, and \(F=c\) for \(uv=0\). So the function
+\[
+s(\lambda,\mu)=\frac{\lambda\,\partial_\lambda F(\lambda,\mu)}{F(\lambda,\mu)}=\frac{q(\lambda)}{h(\lambda)-h(\mu)}-\frac\lambda{\lambda-\mu}
+\]
+is holomorphic in \(u\) and \(v\) too, and it is \(0\) for \(uv=0\). Hence \(s(\lambda,\mu)=\sum_{k,j\ge1}s_{kj}\lambda^{-k}\mu^{-j}\), and this series converges absolutely and uniformly for \(|\lambda|,|\mu|\ge1\). We take \(z=h(\mu)\) in (1), compare the coefficients of \(\lambda^{-k}\) and get
+\[
+b_k(h(\mu))=\mu^k+\sum_{j\ge1}s_{kj}\mu^{-j}\qquad(k\ge1,\ |\mu|\ge1).\tag{2}
+\]
+
+For \(\lambda,\mu\in\mathbb T\) let \(\kappa(\lambda,\mu)=1+2\operatorname{Re}s(\lambda,\mu)\). If \(\lambda\ne\mu\), then \(\operatorname{Re}\lambda/(\lambda-\mu)=\frac12\), and so \(\kappa(\lambda,\mu)=2\operatorname{Re}q(\lambda)/(h(\lambda)-h(\mu))\ge0\) by \unitnumber{oa:two-inequalities-for-the-exterior-conformal-map-of-a-convex-set}{Lemma}. The integrals of \(\kappa\) over \(\lambda\) and over \(\mu\) are \(1\). So by the Cauchy-Schwarz inequality \((Vu)(\mu)=\int_{\mathbb T}\kappa(\lambda,\mu)u(\lambda)\,d\lambda\) defines a contraction \(V\) on the space of the functions \(u:\mathbb T\to M_m(\mathbb C)\) with the norm \(\|u\|=(\int_{\mathbb T}|u|_2^2)^{1/2}\). For \(u(\lambda)=\sum_{k\ge1}\lambda^kC_k\) we have \((Vu)(\mu)=\sum_{j\ge1}\mu^{-j}\sum_{k\ge1}s_{kj}C_k\). So by (2) \(g\circ h=C_0+u+Vu\). The three summands are orthogonal, and \(\|Vu\|^2\le\|u\|^2=\sum_{k\ge1}|C_k|_2^2\). This proves the lemma.
+\end{proof}
+
+\subsection*{The proof of the theorem}
+
+\begin{proof}[Proof of \unitnumber{oa:crouzeix-inequality-with-the-constant-two-for-matrix-polynomials}{Theorem}]
+We show that \(\|f(T)\|\le2\) for every polynomial \(f\) with coefficients in \(M_m(\mathbb C)\) and \(\|f(z)\|\le1\) for all \(z\in h(\mathbb T)\). It follows that \(\|f(T)\|\le2\max_{z\in h(\mathbb T)}\|f(z)\|\) for all \(f\). The curve \(h(\mathbb T)\) depends on \(r\), and for \(r\to1\) the distance of its points from \(K\) converges uniformly to \(0\). So this proves the theorem.
+
+Let \(R(\lambda)=q(\lambda)(h(\lambda)-T)^{-1}\). The spectrum of \(T\) is contained in \(K\). So \(R\) is holomorphic for \(|\lambda|>1/r\) and at \(\infty\), and by (1) \(R(\lambda)=\sum_{k\ge0}\lambda^{-k}b_k(T)\). This series converges absolutely and uniformly on \(\mathbb T\). For \(\lambda\in\mathbb T\) we have \(R(\lambda)+R(\lambda)^*\ge0\). For if \(\zeta=(h(\lambda)-T)\eta\) with \(\|\eta\|=1\) and \(z=\langle T\eta,\eta\rangle\in K\), then
+\[
+\operatorname{Re}\langle R(\lambda)\zeta,\zeta\rangle=\operatorname{Re}\bigl(q(\lambda)\,\overline{(h(\lambda)-z)}\,\bigr)\ge0
+\]
+by \unitnumber{oa:two-inequalities-for-the-exterior-conformal-map-of-a-convex-set}{Lemma}.
+
+Let \(\|f(z)\|\le1\) for \(z\in h(\mathbb T)\) and \(\gamma=\|f(T)\|>0\). There are unit vectors \(x=\sum_ix_i\otimes\varepsilon_i\) and \(y=\sum_iy_i\otimes\varepsilon_i\) of \(H\otimes\mathbb C^m\) with \(f(T)x=\gamma y\) and \(f(T)^*y=\gamma x\). We define functions \(P,Q,M,L\) on \(\mathbb T\) with values in \(M_m(\mathbb C)\) by
+\[
+\begin{aligned}
+P(\lambda)_{ij}&=\langle R(\lambda)x_j,x_i\rangle,&M(\lambda)_{ij}&=\langle R(\lambda)x_j,y_i\rangle,\\
+Q(\lambda)_{ij}&=\langle R(\lambda)y_j,y_i\rangle,&L(\lambda)_{ij}&=\langle R(\lambda)y_j,x_i\rangle,
+\end{aligned}
+\]
+and we denote their coefficients at \(\lambda^{-k}\) by \(P_k,Q_k,M_k,L_k\). For example, \((M_k)_{ij}=\langle b_k(T)x_j,y_i\rangle\). So for every polynomial \(g=\sum_kb_kC_k\)
+\[
+\langle g(T)x,y\rangle=\sum_k\sum_{i,j}(C_k)_{ij}(M_k)_{ij} .\tag{3}
+\]
+In the same way \(\langle g(T)x,x\rangle\) belongs to the matrices \(P_k\) and \(\langle g(T)y,y\rangle\) to the \(Q_k\). Let \(a\ge0\) and \(a^2=\sum_{k\ge0}|M_k|_2^2\). By (3) and \unitnumber{oa:faber-polynomials-of-a-convex-set-and-mean-squares-on-a-level-curve}{Lemma}
+\[
+|\langle g(T)x,y\rangle|\le a\Bigl(\sum_k|C_k|_2^2\Bigr)^{1/2}\le a\Bigl(\int_{\mathbb T}|g(h(\mu))|_2^2\,d\mu\Bigr)^{1/2}.\tag{4}
+\]
+For \(g=f\) the left-hand side is \(\gamma\). So \(a>0\).
+
+We use (4) for \(fg\) and \(gf\) instead of \(g\). We have \(\langle f(T)g(T)x,y\rangle=\gamma\langle g(T)x,x\rangle\) and \(\langle g(T)f(T)x,y\rangle=\gamma\langle g(T)y,y\rangle\). For \(z\in h(\mathbb T)\) the numbers \(|f(z)g(z)|_2\) and \(|g(z)f(z)|_2\) are at most \(|g(z)|_2\). So with the second inequality of \unitnumber{oa:faber-polynomials-of-a-convex-set-and-mean-squares-on-a-level-curve}{Lemma} we get
+\[
+\gamma\max\bigl\{|\langle g(T)x,x\rangle|,|\langle g(T)y,y\rangle|\bigr\}\le a\Bigl(|C_0|_2^2+2\sum_{k\ge1}|C_k|_2^2\Bigr)^{1/2}.
+\]
+For \(N\ge1\) let \(C_0\) be the complex conjugate of the matrix \(P_0\), let \(C_k\) be half the complex conjugate of \(P_k\) for \(1\le k\le N\), and \(C_k=0\) for \(k>N\). Then \(\langle g(T)x,x\rangle\) and the sum on the right-hand side are both equal to \(|P_0|_2^2+\frac12\sum_{k=1}^N|P_k|_2^2\). So this number is at most \(a^2/\gamma^2\). The same argument works for the \(Q_k\). For \(N\to\infty\) we obtain
+\[
+|P_0|_2^2+\tfrac12\sum_{k\ge1}|P_k|_2^2\le\frac{a^2}{\gamma^2},\qquad|Q_0|_2^2+\tfrac12\sum_{k\ge1}|Q_k|_2^2\le\frac{a^2}{\gamma^2} .\tag{5}
+\]
+
+Since \(b_0=1\), we have \(P_0^*=P_0\), \(Q_0^*=Q_0\) and \(L_0^*=M_0\). So Parseval's formula and (5) give
+\[
+\begin{aligned}
+\int_{\mathbb T}|P+P^*|_2^2\,d\lambda&=4|P_0|_2^2+2\sum_{k\ge1}|P_k|_2^2\le\frac{4a^2}{\gamma^2},\\
+\int_{\mathbb T}|M+L^*|_2^2\,d\lambda&=4|M_0|_2^2+\sum_{k\ge1}\bigl(|M_k|_2^2+|L_k|_2^2\bigr)\ge a^2 ,
+\end{aligned}
+\]
+and \(\int_{\mathbb T}|Q+Q^*|_2^2\,d\lambda\le4a^2/\gamma^2\). For every \(\lambda\in\mathbb T\) the matrix
+\[
+X=\begin{pmatrix}P+P^*&L+M^*\\M+L^*&Q+Q^*\end{pmatrix}
+\]
+has the entries \(\langle(R(\lambda)+R(\lambda)^*)\zeta_j,\zeta_i\rangle\), where \(\zeta_1,\dots,\zeta_{2m}\) are the vectors \(x_1,\dots,x_m,y_1,\dots,y_m\) in this order. So \(X\ge0\). With \(J=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) we get
+\[
+0\le\operatorname{Tr}(X\,JXJ)=|P+P^*|_2^2+|Q+Q^*|_2^2-2|M+L^*|_2^2 .
+\]
+We integrate this over \(\mathbb T\) and obtain \(2a^2\le8a^2/\gamma^2\). So \(\gamma\le2\).
+\end{proof}
+
+\subsection*{Notes}
+
+Crouzeix conjectured the inequality for \(m=1\) in \cite{OA.1.03:Cro04}, where he proved it for operators on \(\mathbb C^2\), and for all \(m\) in \cite{OA.1.03:Cro16}. In \cite{OA.1.03:Cro07} he had proved it with the constant \(11.08\) for all \(m\). Crouzeix and Palencia \cite{OA.1.03:CP17} obtained the constant \(1+\sqrt2\), and Ransford and Schwenninger \cite{OA.1.03:RS18} shortened their proof. If \(\overline{W(T)}\) is a disc, then the inequality with the constant \(2\) goes back to Okubo and Ando \cite{OA.1.03:OA75}. In the summer of 2026 Jin \cite{OA.1.03:Jin26} and, independently and by another method, Lorist and Schwenninger \cite{OA.1.03:LS26} proved the conjecture for \(m=1\). The theorem for all \(m\) was proved in September 2026 by OpenAI \cite{OA.1.03:OAI26c}, and there is a formal proof in Lean. We have followed that paper. It approximates the numerical range by domains with analytic boundaries. With \unitnumber{oa:two-inequalities-for-the-exterior-conformal-map-of-a-convex-set}{Lemma} this is not necessary. The positive operators \(R(\lambda)+R(\lambda)^*\) go back to Delyon and Delyon \cite{OA.1.03:DD99}.
 
 \section{Elliptic Dirichlet problems and boundary potentials}\label{oa:OA.1.03:g27}
 
@@ -41672,44 +42147,49 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tes14a}
-\bibitem[AC21]{OA.1.03:AC21} Paolo Antonini and Fabio Cavalletti, \emph{Geometry of Grassmannians and optimal transport of quantum states}, Author manuscript, Appendix B.2, 2021.
-\bibitem[ACE13]{OA.1.03:ACE13} Robert F. Allen, Flavia Colonna and Glenn R. Easley, \emph{Multiplication operators on the weighted Lipschitz space of a tree}, Journal of Operator Theory 69(1), 209–231, 2013.
-\bibitem[ACS+15]{OA.1.03:ACS+15} Wolfgang Arendt and Ralph Chill and Christian Seifert and Hendrik Vogt and Jürgen Voigt, \emph{Form Methods for Evolution Equations}, and Applications, 2015.
 \bibitem[Agm59]{OA.1.03:Agm59} Shmuel Agmon, \emph{The Lp approach to the Dirichlet problem. Part I: regularity theorems}, Annali della Scuola Normale Superiore di Pisa 13(4), 405–448, 1959.
+\bibitem[ACE13]{OA.1.03:ACE13} Robert F. Allen, Flavia Colonna and Glenn R. Easley, \emph{Multiplication operators on the weighted Lipschitz space of a tree}, Journal of Operator Theory 69(1), 209–231, 2013.
 \bibitem[Alt10]{OA.1.03:Alt10} Francesco Altomare, \emph{Korovkin-type theorems and approximation by positive linear operators}, 2010.
-\bibitem[AN00]{OA.1.03:AN00} W. Arendt and N. Nikolski, \emph{Vector-valued holomorphic functions revisited}, 2000.
 \bibitem[AP19]{OA.1.03:AP19} Claire Anantharaman and Sorin Popa, \emph{An introduction to II₁ factors}, undated draft, supplied PDF generated 19 September 2019.
+\bibitem[And63]{OA.1.03:And63} T. And\^o, \emph{On a pair of commutative contractions}, Acta Sci. Math. (Szeged) \textbf{24} (1963), 88--90.
+\bibitem[AC21]{OA.1.03:AC21} Paolo Antonini and Fabio Cavalletti, \emph{Geometry of Grassmannians and optimal transport of quantum states}, Author manuscript, Appendix B.2, 2021.
 \bibitem[APT09]{OA.1.03:APT09} Pere Ara, Francesc Perera and Andrew S. Toms, \emph{K-Theory for operator algebras. Classification of C*-algebras}, arXiv:0902.3381, 2009.
-\bibitem[AR26a]{OA.1.03:AR26a} Richard A. Askey and Ranjan Roy, \emph{Gamma Function}, NIST Digital Library of Mathematical Functions, 2026.
 \bibitem[Ara74]{OA.1.03:Ara74} Huzihiro Araki, \emph{Some properties of modular conjugation operator of von Neumann algebras and a non-commutative Radon–Nikodym theorem with a chain rule}, Pacific Journal of Mathematics 50, 1974.
 \bibitem[Ara81]{OA.1.03:Ara81} Shigeru Yamagami Huzihiro Araki, \emph{An inequality for Hilbert-Schmidt norm}, Communications in Mathematical Physics 81, 89–96, 1981.
+\bibitem[ACS+15]{OA.1.03:ACS+15} Wolfgang Arendt and Ralph Chill and Christian Seifert and Hendrik Vogt and Jürgen Voigt, \emph{Form Methods for Evolution Equations}, and Applications, 2015.
+\bibitem[AN00]{OA.1.03:AN00} W. Arendt and N. Nikolski, \emph{Vector-valued holomorphic functions revisited}, 2000.
+\bibitem[AR26a]{OA.1.03:AR26a} Richard A. Askey and Ranjan Roy, \emph{Gamma Function}, NIST Digital Library of Mathematical Functions, 2026.
 \bibitem[AS68]{OA.1.03:AS68} M. F. Atiyah and I. M. Singer, \emph{The index of elliptic operators: I}, Annals of Mathematics 87(3), 484–530, 1968.
 \bibitem[Axl24b]{OA.1.03:Axl24b} Sheldon Axler, \emph{Linear Algebra Done Right (4th ed.; author PDF revised26November2026)}, 2024.
 \bibitem[Bal60]{OA.1.03:Bal60} A. V. Balakrishnan, \emph{Fractional powers of closed operators and the semigroups generated by them}, Pacific Journal of Mathematics 10, 419–437, 1960.
-\bibitem[Bam25]{OA.1.03:Bam25} Bassam Bamieh, \emph{Lecture Notes on Linear Algebra and Functional Analysis}, University of California Santa Barbara, December 20 version, 2025.
-\bibitem[BB11]{OA.1.03:BB11} Christian Bär and Werner Ballmann, \emph{Boundary Value Problems for Elliptic Differential Operators of First Order}, arXiv:1101.1196, 2011.
 \bibitem[BB22]{OA.1.03:BB22} Joseph A. Ball and Vladimir Bolotnikov, \emph{Noncommutative Function-Theoretic Operator Theory and Applications}, Cambridge University Press, 2022.
-\bibitem[BC94]{OA.1.03:BC94} Jean-Michel Bony and Jean-Yves Chemin, \emph{Espaces fonctionnels associés au calcul de Weyl–Hörmander}, Bulletin de la Société Mathématique de France 122(1), 77–118, 1994.
+\bibitem[Bam25]{OA.1.03:Bam25} Bassam Bamieh, \emph{Lecture Notes on Linear Algebra and Functional Analysis}, University of California Santa Barbara, December 20 version, 2025.
 \bibitem[Bec11]{OA.1.03:Bec11} Edward Beckenstein, \emph{Topological Vector Spaces}, second edition, 2011.
-\bibitem[Ber12]{OA.1.03:Ber12} Serge Bernstein, \emph{Démonstration du théorème de Weierstrass fondée sur le calcul des probabilités}, Original French paper, 1912 (Math-Net issue date; scanned volume headed 1913, commonly dated 1912–13).
-\bibitem[BL15]{OA.1.03:BL15} Christian Budde and Klaas Landsman, \emph{A bounded transform approach to self-adjoint operators: Functional calculus and affiliated von Neumann algebras}, \S 1, 27 August 2015 author version.
+\bibitem[Ber71]{OA.1.03:Ber71} I. D. Berg, \emph{An extension of the Weyl--von Neumann theorem to normal operators}, Trans. Amer. Math. Soc. \textbf{160} (1971), 365--371.
 \bibitem[BL76]{OA.1.03:BL76} Jöran Bergh and Jörgen Löfström, \emph{Interpolation Spaces. An Introduction}, Springer, Grundlehren der mathematischen Wissenschaften 223, 1976.
+\bibitem[Ber12]{OA.1.03:Ber12} Serge Bernstein, \emph{Démonstration du théorème de Weierstrass fondée sur le calcul des probabilités}, Original French paper, 1912 (Math-Net issue date; scanned volume headed 1913, commonly dated 1912–13).
 \bibitem[Bla06a]{OA.1.03:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla17a]{OA.1.03:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.1.03:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla26]{OA.1.03:Bla26} Bruce Blackadar, \emph{Real Analysis}, Incomplete Preliminary Edition, 2026.
 \bibitem[Bla98]{OA.1.03:Bla98} Bruce Blackadar, \emph{K-Theory for Operator Algebras}, 1998.
-\bibitem[Bon18]{OA.1.03:Bon18} Christian Bönicke, \emph{A Going-Down principle for ample groupoids and applications}, University of Münster, doctoral dissertation, 2018.
+\bibitem[BC94]{OA.1.03:BC94} Jean-Michel Bony and Jean-Yves Chemin, \emph{Espaces fonctionnels associés au calcul de Weyl–Hörmander}, Bulletin de la Société Mathématique de France 122(1), 77–118, 1994.
 \bibitem[Boy19]{OA.1.03:Boy19} Mike Boyle, \emph{Notes on the Perron–Frobenius theory of nonnegative matrices}, Author expository notes, seven pages, augmented 2019, 2019.
-\bibitem[Bre11]{OA.1.03:Bre11} Haim Brezis, \emph{Functional Analysis}, Sobolev Spaces and Partial Differential Equations, 2011.
+\bibitem[Bre61]{OA.1.03:Bre61} S. Brehmer, \emph{\"Uber vertauschbare Kontraktionen des Hilbertschen Raumes}, Acta Sci. Math. (Szeged) \textbf{22} (1961), 106--111.
 \bibitem[Bre17]{OA.1.03:Bre17} James Bremer, \emph{MAT218A Notes}, University course notes, 10 December 2017, 2017.
+\bibitem[Bre11]{OA.1.03:Bre11} Haim Brezis, \emph{Functional Analysis}, Sobolev Spaces and Partial Differential Equations, 2011.
+\bibitem[BDF73]{OA.1.03:BDF73} L. G. Brown, R. G. Douglas and P. A. Fillmore, \emph{Unitary equivalence modulo the compact operators and extensions of \(C^*\)-algebras}, Proceedings of a Conference on Operator Theory (Halifax, 1973), Lecture Notes in Math. \textbf{345}, Springer, 1973, 58--128.
+\bibitem[BL15]{OA.1.03:BL15} Christian Budde and Klaas Landsman, \emph{A bounded transform approach to self-adjoint operators: Functional calculus and affiliated von Neumann algebras}, \S 1, 27 August 2015 author version.
+\bibitem[BB11]{OA.1.03:BB11} Christian Bär and Werner Ballmann, \emph{Boundary Value Problems for Elliptic Differential Operators of First Order}, arXiv:1101.1196, 2011.
+\bibitem[Bon18]{OA.1.03:Bon18} Christian Bönicke, \emph{A Going-Down principle for ample groupoids and applications}, University of Münster, doctoral dissertation, 2018.
 \bibitem[BS16]{OA.1.03:BS16} Theo Bühler and Dietmar A. Salamon, \emph{Functional Analysis}, 2016.
+\bibitem[CV71]{OA.1.03:CV71} Alberto P. Calderón and Rémi Vaillancourt, \emph{On the boundedness of pseudo-differential operators}, Journal of the Mathematical Society of Japan 23(2), 374–378, 1971.
 \bibitem[Cha11a]{OA.1.03:Cha11a} Djalil Chafaï, \emph{The Hoffman–Wielandt inequality}, Author’s mathematical notes, 3 December, 2011.
 \bibitem[Cha26]{OA.1.03:Cha26} Antoine Chambert-Loir, \emph{On the theorem of Gelfand–Mazur}, Author manuscript, April 2026, 2026.
 \bibitem[CHM17]{OA.1.03:CHM17} S. N. Chandler-Wilde, D. P. Hewett and A. Moiola, \emph{Sobolev spaces on non-Lipschitz subsets of Euclidean space with application to boundary integral equations on fractal screens}, 2017.
-\bibitem[CM06]{OA.1.03:CM06} Branko Ćurgus and Vania Mascioni, \emph{Roots and polynomials as Homeomorphic spaces}, 2006.
-\bibitem[CM08]{OA.1.03:CM08} Alain Connes and Matilde Marcolli, \emph{Noncommutative Geometry}, Quantum Fields and Motives, published AMS edition, 2008.
+\bibitem[CZ76]{OA.1.03:CZ76} Ioana Ciorănescu and László Zsidó, \emph{Analytic generators for one-parameter groups}, 1976.
 \bibitem[Cob67]{OA.1.03:Cob67} L. A. Coburn, \emph{The C*-algebra generated by an isometry}, Bulletin of the American Mathematical Society 73(5), 722–726, 1967.
+\bibitem[CM08]{OA.1.03:CM08} Alain Connes and Matilde Marcolli, \emph{Noncommutative Geometry}, Quantum Fields and Motives, published AMS edition, 2008.
 \bibitem[Con73]{OA.1.03:Con73} Alain Connes, \emph{Une classification des facteurs de type III}, Ann, 1973.
 \bibitem[Con75a]{OA.1.03:Con75a} A. Connes, \emph{Outer conjugacy classes of automorphisms of factors}, 1975.
 \bibitem[Cona]{OA.1.03:Cona} Keith Conrad, \emph{The Gaussian Integral}, n.d..
@@ -41717,25 +42197,28 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \bibitem[Cor26]{OA.1.03:Cor26} Thiago Carvalho Corso, \emph{A Generalized Three Lines Lemma in Hardy-like Spaces}, 2026.
 \bibitem[Cos86]{OA.1.03:Cos86} Martin Costabel, \emph{Principles of Boundary Element Methods}, Lausanne summer school, 1–10 September 1986, Technische Hochschule Darmstadt, 1986.
 \bibitem[Cos88]{OA.1.03:Cos88} Martin Costabel, \emph{Boundary Integral Operators on Lipschitz Domains: Elementary Results}, SIAM Journal on Mathematical Analysis 19(3), 613–626, 1988.
-\bibitem[CV71]{OA.1.03:CV71} Alberto P. Calderón and Rémi Vaillancourt, \emph{On the boundedness of pseudo-differential operators}, Journal of the Mathematical Society of Japan 23(2), 374–378, 1971.
-\bibitem[CZ76]{OA.1.03:CZ76} Ioana Ciorănescu and László Zsidó, \emph{Analytic generators for one-parameter groups}, 1976.
+\bibitem[CD75]{OA.1.03:CD75} M. J. Crabb and A. M. Davie, \emph{Von Neumann's inequality for Hilbert space operators}, Bull. London Math. Soc. \textbf{7} (1975), 49--50.
+\bibitem[CP17]{OA.1.03:CP17} M. Crouzeix and C. Palencia, \emph{The numerical range is a \((1+\sqrt2)\)-spectral set}, SIAM J. Matrix Anal. Appl. \textbf{38} (2017), 649--655.
+\bibitem[Cro04]{OA.1.03:Cro04} M. Crouzeix, \emph{Bounds for analytical functions of matrices}, Integral Equations Operator Theory \textbf{48} (2004), 461--477.
+\bibitem[Cro07]{OA.1.03:Cro07} M. Crouzeix, \emph{Numerical range and functional calculus in Hilbert space}, J. Funct. Anal. \textbf{244} (2007), 668--690.
+\bibitem[Cro16]{OA.1.03:Cro16} M. Crouzeix, \emph{Some constants related to numerical ranges}, SIAM J. Matrix Anal. Appl. \textbf{37} (2016), 420--442.
 \bibitem[Dae77]{OA.1.03:Dae77} Alfons Van Daele, \emph{A bounded operator approach to Tomita–Takesaki theory}, 1977.
 \bibitem[Dal19]{OA.1.03:Dal19} H. G. Dales, \emph{Maximal left ideals in Banach algebras}, York Algebra Seminar, 20 February; joint work with M. Cabrera García and Á. Rodríguez Palacios, 2019.
-\bibitem[Der06]{OA.1.03:Der06} Jan Dereziński, \emph{Introduction to representations of the canonical commutation and anticommutation relations}, 2006.
+\bibitem[DD99]{OA.1.03:DD99} B. Delyon and F. Delyon, \emph{Generalization of von Neumann's spectral sets and integral representation of operators}, Bull. Soc. Math. France \textbf{127} (1999), 25--41.
 \bibitem[DG98]{OA.1.03:DG98} Jan Dereziński and Christian Gérard, \emph{Spectral and scattering theory of spatially cut-off P(φ)₂ Hamiltonians}, Author manuscript dated November 1998, 1998.
-\bibitem[DM22]{OA.1.03:DM22} Emma D’Aniello and Martina Maiuriello, \emph{On the spectrum of weighted shifts}, RACSAM 117, article 4, 2022.
-\bibitem[Dou66]{OA.1.03:Dou66} Ronald G. Douglas, \emph{On majorization}, factorization, and range inclusion of operators on Hilbert space, 1966.
 \bibitem[DP]{OA.1.03:DP} Jan Dereziński and Claude-Alain Pillet, \emph{Tomita–Takesaki theory}, undated author copy.
-\bibitem[Dra14]{OA.1.03:Dra14} Silvestru Sever Dragomir, \emph{Inequalities for Power Series in Banach Algebras}, SUT Journal of Mathematics, 50(1), 25–45, 2014.
+\bibitem[Der06]{OA.1.03:Der06} Jan Dereziński, \emph{Introduction to representations of the canonical commutation and anticommutation relations}, 2006.
+\bibitem[Dou66]{OA.1.03:Dou66} Ronald G. Douglas, \emph{On majorization}, factorization, and range inclusion of operators on Hilbert space, 1966.
 \bibitem[Dra18]{OA.1.03:Dra18} Borislav R. Draganov, \emph{Simultaneous approximation by Bernstein polynomials with integer coefficients}, arXiv:1804.08248v2, 2018.
+\bibitem[Dra14]{OA.1.03:Dra14} Silvestru Sever Dragomir, \emph{Inequalities for Power Series in Banach Algebras}, SUT Journal of Mathematics, 50(1), 25–45, 2014.
 \bibitem[Dun18]{OA.1.03:Dun18} Koen van den Dungen, \emph{Locally bounded perturbations and (odd) unbounded KK-theory}, Journal of Noncommutative Geometry 12, 1445–1467, arXiv:1608.02506v3, 2018.
 \bibitem[Dun25]{OA.1.03:Dun25} Koen van den Dungen, \emph{Dirac–Schrödinger operators, index theory and spectral flow}, Journal of the London Mathematical Society, 2025.
 \bibitem[Dya26a]{OA.1.03:Dya26a} Semyon Dyatlov, \emph{Lecture notes for18.155: distributions}, elliptic regularity, and applications to PDEs, 2026.
 \bibitem[Dya26b]{OA.1.03:Dya26b} Semyon Dyatlov, \emph{Lecture notes for 18.155}, 2026.
+\bibitem[DM22]{OA.1.03:DM22} Emma D’Aniello and Martina Maiuriello, \emph{On the spectrum of weighted shifts}, RACSAM 117, article 4, 2022.
 \bibitem[Eas13]{OA.1.03:Eas13} Glenn R. Easley, \emph{Multiplication operators on the weighted Lipschitz space of a tree}, 2013.
 \bibitem[Ebe47b]{OA.1.03:Ebe47b} William F. Eberlein, \emph{Weak Compactness in Banach Spaces I}, 1947.
 \bibitem[Eym64]{OA.1.03:Eym64} Pierre Eymard, \emph{L’algèbre de Fourier d’un groupe localement compact}, Bulletin de la Société Mathématique de France 92, 1964.
-\bibitem[FA18]{OA.1.03:FA18} Shmuel Friedland and Mohsen Aliabadi, \emph{Linear Algebra and Matrices}, 2018.
 \bibitem[Fan49]{OA.1.03:Fan49} Ky Fan, \emph{On a theorem of Weyl concerning eigenvalues of linear transformations I}, 1949.
 \bibitem[Far16]{OA.1.03:Far16} Shane Farnsworth, \emph{The graded product of real spectral triples}, 2016.
 \bibitem[Fej00]{OA.1.03:Fej00} L. Fejér, \emph{Sur les fonctions bornées et intégrables}, 1900.
@@ -41746,7 +42229,10 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \bibitem[Fol99a]{OA.1.03:Fol99a} Gerald B. Folland, \emph{Real Analysis: Modern Techniques and Their Applications}, second edition, 1999.
 \bibitem[Fol99b]{OA.1.03:Fol99b} Gerald B. Folland, \emph{Real Analysis}, Modern Techniques and Their Applications, second edition, 1999.
 \bibitem[Fox76]{OA.1.03:Fox76} David W. Fox, \emph{Spectral Measures and Separation of Variables}, 1976.
+\bibitem[Fre03]{OA.1.03:Fre03} I. Fredholm, \emph{Sur une classe d'\'equations fonctionnelles}, Acta Math. \textbf{27} (1903), 365--390.
 \bibitem[Fre01a]{OA.1.03:Fre01a} D. H. Fremlin, \emph{Measure Theory}, 2001; online chapter versions as individually noted.
+\bibitem[FA18]{OA.1.03:FA18} Shmuel Friedland and Mohsen Aliabadi, \emph{Linear Algebra and Matrices}, 2018.
+\bibitem[Fri34]{OA.1.03:Fri34} K. Friedrichs, \emph{Spektraltheorie halbbeschr\"ankter Operatoren und Anwendung auf die Spektralzerlegung von Differentialoperatoren}, Math. Ann. \textbf{109} (1934), 465--487.
 \bibitem[Fro12]{OA.1.03:Fro12} Ferdinand Georg Frobenius, \emph{Über Matrizen aus nicht negativen Elementen}, Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften, 1912.
 \bibitem[Gar14]{OA.1.03:Gar14} Paul Garrett, \emph{Review of metric spaces}, 2014.
 \bibitem[Gel41]{OA.1.03:Gel41} I. M. Gelfand, \emph{Normierte Ringe}, Matematicheskii Sbornik 9, 1941.
@@ -41754,48 +42240,58 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \bibitem[Glu20]{OA.1.03:Glu20} Jochen Glück, \emph{Topology}, winter term 2020/21.
 \bibitem[God24]{OA.1.03:God24} Emanuel József Godfried, \emph{The parametrix of the Laplace-Beltrami operator}, MSc thesis, University of Amsterdam, Korteweg-de Vries Institute, 2024.
 \bibitem[Gre11]{OA.1.03:Gre11} Martin Grensing, \emph{Homological functors on locally convex algebras and the Thom isomorphism}, Doctoral thesis, Université Paris Diderot and WWU Münster, 2011.
+\bibitem[Gro55]{OA.1.03:Gro55} A. Grothendieck, \emph{Produits tensoriels topologiques et espaces nucl\'eaires}, Mem. Amer. Math. Soc. \textbf{16} (1955).
+\bibitem[Gro56]{OA.1.03:Gro56} A. Grothendieck, \emph{La th\'eorie de Fredholm}, Bull. Soc. Math. France \textbf{84} (1956), 319--384.
 \bibitem[Gru09]{OA.1.03:Gru09} Gerd Grubb, \emph{Distributions and Operators}, 2009.
 \bibitem[Gru14a]{OA.1.03:Gru14a} Gerd Grubb, \emph{Fractional Laplacians on domains}, arXiv:1310.0951v5, 2014.
 \bibitem[Gru96]{OA.1.03:Gru96} Gerd Grubb, \emph{Functional Calculus of Pseudodifferential Boundary Problems}, Birkhäuser, Progress in Mathematics 65, second edition, 1996.
 \bibitem[GS10]{OA.1.03:GS10} Victor Guillemin and Shlomo Sternberg, \emph{Semi-classical analysis}, 13 January 2010.
+\bibitem[HS90]{OA.1.03:HS90} Uffe Haagerup and Erling Størmer, \emph{Equivalence of normal states on von Neumann algebras and the flow of weights}, 1990.
 \bibitem[Haa18]{OA.1.03:Haa18} Markus Haase, \emph{Lectures on Functional Calculus}, 2018.
 \bibitem[Haa20a]{OA.1.03:Haa20a} Markus Haase, \emph{The Functional Calculus Approach to the Spectral Theorem}, 2020.
+\bibitem[Hal72]{OA.1.03:Hal72} P. R. Halmos, \emph{Continuous functions of Hermitian operators}, Proc. Amer. Math. Soc. \textbf{31} (1972), 130--132.
 \bibitem[Hal82]{OA.1.03:Hal82} Paul R. Halmos, \emph{A Hilbert Space Problem Book}, second edition, revised and enlarged, 1982.
+\bibitem[HLP52]{OA.1.03:HLP52} G. H. Hardy, J. E. Littlewood and G. Pólya, \emph{Inequalities}, Cambridge University Press, second edition, 1952.
+\bibitem[Hau19b]{OA.1.03:Hau19b} F. Hausdorff, \emph{Der Wertvorrat einer Bilinearform}, Math. Z. \textbf{3} (1919), 314--316.
+\bibitem[HK15]{OA.1.03:HK15} Gerd Herzog and Peer Christian Kunstmann, \emph{Universally divergent Fourier series via Landau’s extremal functions}, Commentationes Mathematicae Universitatis Carolinae 56(2), 159–168, 2015.
 \bibitem[Hia20a]{OA.1.03:Hia20a} Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras}, 2020.
 \bibitem[Hia20b]{OA.1.03:Hia20b} Fumio Hiai, \emph{Lectures on Selected Topics in von Neumann Algebras}, arXiv:2004.02383v1, 2020.
-\bibitem[Hig20]{OA.1.03:Hig20} Nicholas J. Higham, \emph{What is the Cayley–Hamilton Theorem?}, Author mathematical article, 3 November 2020, 2020.
-\bibitem[Hir76]{OA.1.03:Hir76} Morris W. Hirsch, \emph{Differential Topology}, 1976.
-\bibitem[HK01]{OA.1.03:HK01} Nigel Higson and Gennadi Kasparov, \emph{E-theory and KK-theory for groups which act properly and isometrically on Hilbert space}, 2001.
-\bibitem[HK15]{OA.1.03:HK15} Gerd Herzog and Peer Christian Kunstmann, \emph{Universally divergent Fourier series via Landau’s extremal functions}, Commentationes Mathematicae Universitatis Carolinae 56(2), 159–168, 2015.
 \bibitem[HL13]{OA.1.03:HL13} Nicholas J. Higham and Lijing Lin, \emph{Matrix Functions: A Short Course}, MIMS EPrint 2013.73; version 20 November 2013, 2013.
-\bibitem[HLP52]{OA.1.03:HLP52} G. H. Hardy, J. E. Littlewood and G. Pólya, \emph{Inequalities}, Cambridge University Press, second edition, 1952.
+\bibitem[Hig20]{OA.1.03:Hig20} Nicholas J. Higham, \emph{What is the Cayley–Hamilton Theorem?}, Author mathematical article, 3 November 2020, 2020.
+\bibitem[HK01]{OA.1.03:HK01} Nigel Higson and Gennadi Kasparov, \emph{E-theory and KK-theory for groups which act properly and isometrically on Hilbert space}, 2001.
+\bibitem[Hir76]{OA.1.03:Hir76} Morris W. Hirsch, \emph{Differential Topology}, 1976.
+\bibitem[Hun14a]{OA.1.03:Hun14a} John K. Hunter, \emph{An Introduction to Real Analysis}, 2014.
+\bibitem[Hun14b]{OA.1.03:Hun14b} John K. Hunter, \emph{Notes on Partial Differential Equations}, 2014.
 \bibitem[Hor07]{OA.1.03:Hor07} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III: Pseudo-Differential Operators}, 2007.
 \bibitem[Hor65]{OA.1.03:Hor65} Lars Hörmander, \emph{L² estimates and existence theorems for the \ensuremath{\bar{∂}} operator}, Acta Mathematica 113, 1965.
 \bibitem[Hor65a]{OA.1.03:Hor65a} Lars Hörmander, \emph{L² estimates and existence theorems for the ∂ operator}, Acta Mathematica 113, 89–152, 1965.
 \bibitem[Hor66]{OA.1.03:Hor66} Lars Hörmander, \emph{Seminar Notes on Pseudo-Differential Operators and Boundary Problems}, IAS Princeton 1965–66, surviving chapters transcribed by Gerd Grubb; Lund digital edition, 2018, 1966.
 \bibitem[Hor70]{OA.1.03:Hor70} Lars Hörmander, translated by M. A. Shubin, \emph{On the index of pseudodifferential operators}, 1970.
 \bibitem[Hor94]{OA.1.03:Hor94} Lars Hörmander, \emph{The Analysis of Linear Partial Differential Operators III}, corrected second printing, 1994.
-\bibitem[HS90]{OA.1.03:HS90} Uffe Haagerup and Erling Størmer, \emph{Equivalence of normal states on von Neumann algebras and the flow of weights}, 1990.
-\bibitem[Hun14a]{OA.1.03:Hun14a} John K. Hunter, \emph{An Introduction to Real Analysis}, 2014.
-\bibitem[Hun14b]{OA.1.03:Hun14b} John K. Hunter, \emph{Notes on Partial Differential Equations}, 2014.
-\bibitem[JN35]{OA.1.03:JN35} P. Jordan and J. von Neumann, \emph{On Inner Products in Linear}, Metric Spaces, 1935.
+\bibitem[Ito58]{OA.1.03:Ito58} T. It\^o, \emph{On the commutative family of subnormal operators}, J. Fac. Sci. Hokkaido Univ. Ser. I \textbf{14} (1958), 1--15.
+\bibitem[Jin26]{OA.1.03:Jin26} S. Jin, \emph{The numerical range is a \(2\)-spectral set}, preprint, 2026, \url{https://doi.org/10.20944/preprints202607.1919.v4}.
 \bibitem[Joh11]{OA.1.03:Joh11} Jon Johnsen, \emph{Pointwise estimates of pseudo-differential operators}, 2011.
 \bibitem[Jon10]{OA.1.03:Jon10} Vaughan F. R. Jones, \emph{Von Neumann Algebras}, version of 29 November 2010, 2010.
+\bibitem[JN35]{OA.1.03:JN35} P. Jordan and J. von Neumann, \emph{On Inner Products in Linear}, Metric Spaces, 1935.
+\bibitem[KL12]{OA.1.03:KL12} Jens Kaad and Matthias Lesch, \emph{A Local Global Principle for Regular Operators in Hilbert C*-Modules}, 2012.
 \bibitem[Kaa17]{OA.1.03:Kaa17} Jens Kaad, \emph{Differentiable absorption of Hilbert C*-modules, connections, and lifts of unbounded operators}, Journal of Noncommutative Geometry 11, 1037–1068, arXiv:1407.1389, 2017.
 \bibitem[Kaa20]{OA.1.03:Kaa20} Jens Kaad, \emph{On the Unbounded Picture of KK-Theory}, arXiv:1901.05161v3, 2020.
+\bibitem[KL14]{OA.1.03:KL14} Richard V. Kadison and Zhe Liu, \emph{The Heisenberg Relation – Mathematical Formulations}, SIGMA10 (2014), 009, 40pp, 2014.
 \bibitem[Kak14]{OA.1.03:Kak14} Sôichi Kakeya, \emph{On approximate polynomials}, Tohoku Mathematical Journal 6, 182–186, 1914.
 \bibitem[Kan31]{OA.1.03:Kan31} Leonid V. Kantorovich, \emph{Quelques observations sur l’approximation de fonctions au moyen de polynômes à coefficients entiers}, Bulletin de l’Académie des Sciences de l’URSS, Classe des sciences mathématiques et naturelles, issue 9, 1163–1168, 1931.
+\bibitem[Kat51]{OA.1.03:Kat51} T. Kato, \emph{Fundamental properties of Hamiltonian operators of Schr\"odinger type}, Trans. Amer. Math. Soc. \textbf{70} (1951), 195--211.
 \bibitem[Kat57]{OA.1.03:Kat57} Tosio Kato, \emph{Perturbation of Continuous Spectra by Trace Class Operators}, 1957.
 \bibitem[Kat95]{OA.1.03:Kat95} Tosio Kato, \emph{Perturbation Theory for Linear Operators}, 1995.
 \bibitem[Kav06]{OA.1.03:Kav06} Ali Şamil Kavruk, \emph{Complete Positivity in Operator Algebras}, M.S. thesis, Bilkent University, July 2006, 2006.
 \bibitem[Kes59]{OA.1.03:Kes59} Harry Kesten, \emph{Symmetric random walks on groups}, Transactions of the American Mathematical Society 92, 1959.
+\bibitem[MW15]{OA.1.03:MW15} Michael Keyl, Jukka Kiukas and Reinhard F. Werner, \emph{Schwartz operators}, 2015 preprint, 2016 article.
 \bibitem[Kim95]{OA.1.03:Kim95} Hyoungsoon Kim, \emph{Strong semicontinuity for unbounded operators}, Rocky Mountain Journal of Mathematics 25(4), 1395–1415, 1995.
-\bibitem[KL12]{OA.1.03:KL12} Jens Kaad and Matthias Lesch, \emph{A Local Global Principle for Regular Operators in Hilbert C*-Modules}, 2012.
-\bibitem[KL14]{OA.1.03:KL14} Richard V. Kadison and Zhe Liu, \emph{The Heisenberg Relation – Mathematical Formulations}, SIGMA10 (2014), 009, 40pp, 2014.
 \bibitem[Kos98]{OA.1.03:Kos98} Hideki Kosaki, \emph{Characteristic matrix of the tensor product of operators}, 1998.
 \bibitem[Kow09]{OA.1.03:Kow09} Emmanuel Kowalski, \emph{Spectral theory in Hilbert spaces}, 2009.
+\bibitem[Kre47]{OA.1.03:Kre47} M. G. Krein, \emph{The theory of self-adjoint extensions of semi-bounded Hermitian transformations and its applications.~I} (in Russian), Mat. Sbornik \textbf{20 (62)} (1947), 431--495.
 \bibitem[Kur58]{OA.1.03:Kur58} Shige Toshi Kuroda, \emph{On a Theorem of Weyl–von Neumann}, 1958.
 \bibitem[Kwa17]{OA.1.03:Kwa17} Mateusz Kwaśnicki, \emph{Ten equivalent definitions of the fractional Laplace operator}, Fractional Calculus and Applied Analysis 20(1), 7–51, arXiv:1507.07356v2, 2017.
+\bibitem[LLN22]{OA.1.03:LLN22} Beatriz Lafferriere and Gerardo Lafferriere and Mau Nam Nguyen, \emph{Introduction to Mathematical Analysis I}, third edition, 2022.
 \bibitem[Lar13]{OA.1.03:Lar13} Julian Larcher, \emph{Multiplications and convolutions in L. Schwartz’ spaces of test functions and distributions and their continuity}, Analysis 33(4), 319–332, arXiv:1209.4174v2, 2013.
 \bibitem[Leb26b]{OA.1.03:Leb26b} Jiří Lebl, \emph{Basic Analysis I: Introduction to Real Analysis}, 2026.
 \bibitem[Leb26c]{OA.1.03:Leb26c} Jiří Lebl, \emph{Basic Analysis II: Introduction to Real Analysis}, version 6.3, 15 May 2026.
@@ -41803,57 +42299,61 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \bibitem[Lee13]{OA.1.03:Lee13} John M. Lee, \emph{Introduction to Smooth Manifolds}, second edition, 2013.
 \bibitem[Ler09]{OA.1.03:Ler09} Nicolas Lerner, \emph{Metrics on the Phase Space and Non-Selfadjoint Pseudo-Differential Operators}, author chapter files §§1.1 and 2.3, 2009.
 \bibitem[Ler14]{OA.1.03:Ler14} Nicolas Lerner, \emph{Elements of Graduate Analysis}, Université Pierre et Marie Curie author lecture notes, 2 October 2014, 2014.
-\bibitem[Lev06a]{OA.1.03:Lev06a} Eliahu Levy, \emph{Why Do Partitions Occur in Faà di Bruno’s Chain Rule for Higher Derivatives?}, 2006.
-\bibitem[LIH88]{OA.1.03:LIH88} Courbevoie: Chanove. Author bibliography: Annales de l’I.H.P., section A 49, 1988.
-\bibitem[LL01]{OA.1.03:LL01} Elliott H. Lieb and Michael Loss, \emph{Analysis}, second edition, 2001.
-\bibitem[LLN22]{OA.1.03:LLN22} Beatriz Lafferriere and Gerardo Lafferriere and Mau Nam Nguyen, \emph{Introduction to Mathematical Analysis I}, third edition, 2022.
 \bibitem[LM19]{OA.1.03:LM19} Matthias Lesch and Bram Mesland, \emph{Sums of regular self-adjoint operators in Hilbert C*-modules}, arXiv v2, 2019.
+\bibitem[Lev06a]{OA.1.03:Lev06a} Eliahu Levy, \emph{Why Do Partitions Occur in Faà di Bruno’s Chain Rule for Higher Derivatives?}, 2006.
+\bibitem[Lid59]{OA.1.03:Lid59} V. B. Lidskii, \emph{Non-self-adjoint operators with a trace} (in Russian), Dokl. Akad. Nauk SSSR \textbf{125} (1959), 485--487.
+\bibitem[LL01]{OA.1.03:LL01} Elliott H. Lieb and Michael Loss, \emph{Analysis}, second edition, 2001.
 \bibitem[Lon08]{OA.1.03:Lon08} Roberto Longo, \emph{Lectures on Conformal Nets}, 25 November 2008 author draft.
 \bibitem[Lon22]{OA.1.03:Lon22} Roberto Longo, \emph{Modular Structure of the Weyl Algebra}, 2022.
+\bibitem[LS26]{OA.1.03:LS26} E. Lorist and F. L. Schwenninger, \emph{A solution to Crouzeix's conjecture}, preprint, 2026, \href{https://arxiv.org/abs/2608.03841}{arXiv:2608.03841}.
 \bibitem[LY24]{OA.1.03:LY24} Haowen Lu and Liding Yao, \emph{On Seeley-type universal extension operators for the upper half space}, 2024.
+\bibitem[LIH88]{OA.1.03:LIH88} Courbevoie: Chanove. Author bibliography: Annales de l’I.H.P., section A 49, 1988.
 \bibitem[Mac19]{OA.1.03:Mac19} Lachlan E. MacDonald, \emph{Equivariant KK-theory for non-Hausdorff groupoids}, Author preprint, version 2, 30 December 2019, arXiv:1912.06965v2, 2019.
+\bibitem[MMMM06]{OA.1.03:MMMM06} D. Steven Mackey, Niloufer Mackey, Christian Mehl and Volker Mehrmann, \emph{Structured Polynomial Eigenvalue Problems: Good Vibrations from Good Linearizations}, SIAM Journal on Matrix Analysis and Applications 28(4), 1029–1051, 2006.
 \bibitem[Maj26]{OA.1.03:Maj26} Arup Majumdar, \emph{Unbounded Antilinear Operators on Hilbert Spaces}, 2026.
 \bibitem[Mal56]{OA.1.03:Mal56} Bernard Malgrange, \emph{Existence et approximation des solutions des équations aux dérivées partielles et des équations de convolution}, 1956.
+\bibitem[MMX19]{OA.1.03:MMX19} Vladimir Manuilov, Mohammad Sal Moslehian and Qingxiang Xu, \emph{Douglas factorization theorem revisited}, Proceedings of the American Mathematical Society 148 (2020), 1139–1151, 2019.
 \bibitem[Mar21]{OA.1.03:Mar21} Laurent W. Marcoux, \emph{An introduction to Banach algebras and operator algebras}, University of Waterloo course notes, April 30, 2021.
 \bibitem[Mar22]{OA.1.03:Mar22} Laurent W. Marcoux, \emph{PMATH 453: Functional Analysis}, University of Waterloo lecture notes, 2022.
+\bibitem[MR26]{OA.1.03:MR26} Ada Masters and Adam Rennie, \emph{Conformal transformations and equivariance in unbounded KK-theory}, 2026.
 \bibitem[Mat10]{OA.1.03:Mat10} Tomoo Matsumura, \emph{Introduction to Topology}, 2010.
+\bibitem[MV06a]{OA.1.03:MV06a} Vladimir G. Maz’ya and Igor E. Verbitsky, \emph{Form boundedness of the general second-order differential operator}, Communications on Pure and Applied Mathematics 59, arXiv:math/0411216, 2006.
 \bibitem[Mec19]{OA.1.03:Mec19} Mark W. Meckes, \emph{Lecture notes on matrix analysis}, Author manuscript, 27 April, 2019.
 \bibitem[Mel11]{OA.1.03:Mel11} Richard Melrose, \emph{A remark on distributions and the de Rham theorem}, Author manuscript, Massachusetts Institute of Technology, arXiv:1105.2597, 2011.
 \bibitem[Mel16]{OA.1.03:Mel16} Richard B. Melrose, \emph{Introduction to Functional Analysis}, 2016.
 \bibitem[Mes23]{OA.1.03:Mes23} Bram Mesland, \emph{Lecture notes on unbounded KK-theory}, 2023.
 \bibitem[Mey00]{OA.1.03:Mey00} Carl D. Meyer, \emph{Matrix Analysis and Applied Linear Algebra (first-edition electronic copy hosted at University of Chicago)}, 2000.
 \bibitem[Mey14]{OA.1.03:Mey14} Carl D. Meyer, \emph{Continuity of the Perron Root}, arXiv:1407.7564v1, 2014.
+\bibitem[MR23]{OA.1.03:MR23} Pedro J. Miana and Natalia Romero, \emph{Catalan generating functions for bounded operators}, Annals of Functional Analysis 14, article 69, 2023.
 \bibitem[Mik13]{OA.1.03:Mik13} Sergey E. Mikhailov, \emph{Solution regularity and co-normal derivatives for elliptic systems with non-smooth coefficients on Lipschitz domains}, 2013.
-\bibitem[MMMM06]{OA.1.03:MMMM06} D. Steven Mackey, Niloufer Mackey, Christian Mehl and Volker Mehrmann, \emph{Structured Polynomial Eigenvalue Problems: Good Vibrations from Good Linearizations}, SIAM Journal on Matrix Analysis and Applications 28(4), 1029–1051, 2006.
-\bibitem[MMX19]{OA.1.03:MMX19} Vladimir Manuilov, Mohammad Sal Moslehian and Qingxiang Xu, \emph{Douglas factorization theorem revisited}, Proceedings of the American Mathematical Society 148 (2020), 1139–1151, 2019.
 \bibitem[MNV24]{OA.1.03:MNV24} Gadadhar Misra, E. K. Narayanan and Cherian Varughese, \emph{Mackey Imprimitivity and commuting tuples of homogeneous normal operators}, Fullpp.1–4 for standing conventions, 2024, arXiv v1 of24 February2024.
 \bibitem[Mof74]{OA.1.03:Mof74} J. Moffat, \emph{Groups of Automorphisms of Operator Algebras}, 1974.
-\bibitem[MR23]{OA.1.03:MR23} Pedro J. Miana and Natalia Romero, \emph{Catalan generating functions for bounded operators}, Annals of Functional Analysis 14, article 69, 2023.
-\bibitem[MR26]{OA.1.03:MR26} Ada Masters and Adam Rennie, \emph{Conformal transformations and equivariance in unbounded KK-theory}, 2026.
 \bibitem[MS22]{OA.1.03:MS22} Eliakim Hastings Moore and Herman L. Smith, \emph{A General Theory of Limits}, American Journal of Mathematics 44 (2), 1922.
 \bibitem[Mug22]{OA.1.03:Mug22} Michael Müger, \emph{Topology for the working mathematician}, version of 3 August 2022, 2022.
 \bibitem[Mug24]{OA.1.03:Mug24} Michael Müger, \emph{Introduction to Functional Analysis}, 24 February 2024.
-\bibitem[MV06a]{OA.1.03:MV06a} Vladimir G. Maz’ya and Igor E. Verbitsky, \emph{Form boundedness of the general second-order differential operator}, Communications on Pure and Applied Mathematics 59, arXiv:math/0411216, 2006.
-\bibitem[MW15]{OA.1.03:MW15} Michael Keyl, Jukka Kiukas and Reinhard F. Werner, \emph{Schwartz operators}, 2015 preprint, 2016 article.
+\bibitem[NR23]{OA.1.03:NR23} Melvyn B. Nathanson and David A. Ross, \emph{Continuity of the roots of a polynomial}, v3, 2023.
 \bibitem[Nay21]{OA.1.03:Nay21} Soumyashant Nayak, \emph{The Douglas lemma for von Neumann algebras and some applications}, arXiv:1707.04378v2, 2021.
 \bibitem[Nee10]{OA.1.03:Nee10} Karl-Hermann Neeb, \emph{An Introduction to Unitary Representations of Lie Groups}, 2010.
+\bibitem[Nee25a]{OA.1.03:Nee25a} Karl-Hermann Neeb, \emph{Short notes on Nets of real subspaces on homogeneous spaces and Algebraic Quantum Field Theory}, Lecture notes, 16 March 2025, 2025.
 \bibitem[Nee22]{OA.1.03:Nee22} Jan van Neerven, \emph{Functional Analysis}, first edition, arXiv version 4, 2022.
 \bibitem[Nee25]{OA.1.03:Nee25} Jan van Neerven, \emph{Functional Analysis}, arXiv version 7, 2025.
-\bibitem[Nee25a]{OA.1.03:Nee25a} Karl-Hermann Neeb, \emph{Short notes on Nets of real subspaces on homogeneous spaces and Algebraic Quantum Field Theory}, Lecture notes, 16 March 2025, 2025.
 \bibitem[Nel]{OA.1.03:Nel} Brent Nelson, \emph{Tomita–Takesaki Theory}, n.d..
 \bibitem[Nelnd]{OA.1.03:Nelnd} Brent Nelson, \emph{Tomita–Takesaki Theory}, n.d..
+\bibitem[NNO21]{OA.1.03:NNO21} Gheorghe Nenciu, Irina Nenciu and Ryan Obermeyer, \emph{Essential self-adjointness of symmetric first-order differential systems and confinement of Dirac particles on bounded domains in ℝᵈ}, arXiv:2010.09816v3, 2021.
 \bibitem[Neu30]{OA.1.03:Neu30} John von Neumann, \emph{Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren}, 1930.
 \bibitem[Neu31a]{OA.1.03:Neu31a} John von Neumann, \emph{Die Eindeutigkeit der Schrödingerschen Operatoren}, Mathematische Annalen 104, 570–578, 1931.
 \bibitem[Neu32]{OA.1.03:Neu32} John von Neumann, \emph{Über adjungierte Funktionaloperatoren}, 1932.
 \bibitem[Neu35]{OA.1.03:Neu35} John von Neumann, \emph{Charakterisierung des Spektrums eines Integraloperators}, 1935.
+\bibitem[vN30]{OA.1.03:vN30} J. von Neumann, \emph{Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren}, Math. Ann. \textbf{102} (1930), 49--131.
+\bibitem[vN35]{OA.1.03:vN35} J. von Neumann, \emph{Charakterisierung des Spektrums eines Integraloperators}, Actualit\'es Sci. Indust. \textbf{229}, Hermann, Paris, 1935.
+\bibitem[vN51]{OA.1.03:vN51} J. von Neumann, \emph{Eine Spektraltheorie f\"ur allgemeine Operatoren eines unit\"aren Raumes}, Math. Nachr. \textbf{4} (1951), 258--281.
+\bibitem[NPV12]{OA.1.03:NPV12} Eleonora Di Nezza, Giampiero Palatucci and Enrico Valdinoci, \emph{Hitchhiker’s guide to the fractional Sobolev spaces}, Bulletin des Sciences Mathématiques 136, 521–573, arXiv:1104.4345v3, 2012.
 \bibitem[Nic03]{OA.1.03:Nic03} Fabio Nicola, \emph{K-theory of SG-pseudo-differential algebras}, Proceedings of the American Mathematical Society 131(9), 2841–2848, 2003.
 \bibitem[Nir59]{OA.1.03:Nir59} Louis Nirenberg, \emph{On elliptic partial differential equations}, Annali della Scuola Normale Superiore di Pisa 13(2), 115–162, 1959.
-\bibitem[NNO21]{OA.1.03:NNO21} Gheorghe Nenciu, Irina Nenciu and Ryan Obermeyer, \emph{Essential self-adjointness of symmetric first-order differential systems and confinement of Dirac particles on bounded domains in ℝᵈ}, arXiv:2010.09816v3, 2021.
-\bibitem[NPV12]{OA.1.03:NPV12} Eleonora Di Nezza, Giampiero Palatucci and Enrico Valdinoci, \emph{Hitchhiker’s guide to the fractional Sobolev spaces}, Bulletin des Sciences Mathématiques 136, 521–573, arXiv:1104.4345v3, 2012.
-\bibitem[NR23]{OA.1.03:NR23} Melvyn B. Nathanson and David A. Ross, \emph{Continuity of the roots of a polynomial}, v3, 2023.
-\bibitem[Ola09]{OA.1.03:Ola09} Gestur Ólafsson, \emph{Noncommutative Harmonic Analysis: An Introduction}, 2009 draft.
+\bibitem[OA75]{OA.1.03:OA75} K. Okubo and T. Ando, \emph{Constants related to operators of class \(C_\varrho\)}, Manuscripta Math. \textbf{16} (1975), 385--394.
+\bibitem[OAI26c]{OA.1.03:OAI26c} OpenAI, \emph{A direct proof of the complete Crouzeix inequality}, preprint, 2026, \url{https://github.com/openai/math}.
 \bibitem[Ost39]{OA.1.03:Ost39} Alexandre Ostrowski, \emph{Sur la continuité relative des racines d’équations algébriques}, Comptes rendus 209, 1939.
-\bibitem[Pan19]{OA.1.03:Pan19} Artur Płaneta, \emph{Multidimensional spectral order for selfadjoint operators}, arXiv:1907.02356v1, 2019.
+\bibitem[Par70]{OA.1.03:Par70} S. Parrott, \emph{Unitary dilations for commuting contractions}, Pacific J. Math. \textbf{34} (1970), 481--490.
 \bibitem[Pdf]{OA.1.03:Pdf} Author not stated in the PDF, \emph{Untitled handout on von Neumann algebras}, Saarland University course handout, six pages, undated.
 \bibitem[Pel16]{OA.1.03:Pel16} Vladimir V. Peller, \emph{Multiple operator integrals in perturbation theory}, Bulletin of Mathematical Sciences 6, 15–88, 2016.
 \bibitem[Per07]{OA.1.03:Per07} Oskar Perron, \emph{Zur Theorie der Matrices}, Mathematische Annalen 64, 1907.
@@ -41862,6 +42362,9 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \bibitem[Pet20]{OA.1.03:Pet20} Jesse Peterson, \emph{Notes on Operator Algebras}, spring 2020, 2020.
 \bibitem[Pop35]{OA.1.03:Pop35} Tiberiu Popoviciu, \emph{Sur l’approximation des fonctions convexes d’ordre supérieur (I)}, 1935.
 \bibitem[Pos08]{OA.1.03:Pos08} Olaf Post, \emph{Generalised discrete Laplacians on graphs and their relation to quantum graphs}, Ulmer Seminare 13, 145–173, 2008.
+\bibitem[Pan19]{OA.1.03:Pan19} Artur Płaneta, \emph{Multidimensional spectral order for selfadjoint operators}, arXiv:1907.02356v1, 2019.
+\bibitem[RS18]{OA.1.03:RS18} T. Ransford and F. L. Schwenninger, \emph{Remarks on the Crouzeix--Palencia proof that the numerical range is a \((1+\sqrt2)\)-spectral set}, SIAM J. Matrix Anal. Appl. \textbf{39} (2018), 342--345.
+\bibitem[Rel39]{OA.1.03:Rel39} F. Rellich, \emph{St\"orungstheorie der Spektralzerlegung.~III}, Math. Ann. \textbf{116} (1939), 555--570.
 \bibitem[RD77]{OA.1.03:RD77} Marc A. Rieffel, Alfons Van Daele, \emph{A bounded operator approach to Tomita–Takesaki theory}, 1977.
 \bibitem[Rie18]{OA.1.03:Rie18} Frigyes Riesz, \emph{Über lineare Funktionalgleichungen}, 1918.
 \bibitem[Rob18]{OA.1.03:Rob18} P. L. Robinson, \emph{Julia operators and Halmos dilations}, arXiv:1803.09329, 2018.
@@ -41875,23 +42378,26 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \bibitem[Sai17]{OA.1.03:Sai17} Norikazu Saito, \emph{Notes on the Banach–Nečas–Babuška theorem and Kato’s minimum modulus of operators}, 2017.
 \bibitem[Sal20]{OA.1.03:Sal20} Dietmar A. Salamon, \emph{Measure and Integration}, 2020.
 \bibitem[San08]{OA.1.03:San08} Adrian Sandovici, \emph{Characterizations of Nonnegative Selfadjoint Extensions}, 2008.
-\bibitem[Sch12a]{OA.1.03:Sch12a} Konrad Schmüdgen, \emph{Unbounded Self-adjoint Operators on Hilbert Space}, 2012.
+\bibitem[Sch55]{OA.1.03:Sch55} J. J. Sch\"affer, \emph{On unitary dilations of contractions}, Proc. Amer. Math. Soc. \textbf{6} (1955), 322.
 \bibitem[Sch13]{OA.1.03:Sch13} Benjamin Scharf, \emph{Atomic representations in function spaces and applications to pointwise multipliers and diffeomorphisms}, a new approach, 2013.
-\bibitem[Sch25]{OA.1.03:Sch25} Roland Schnaubelt, \emph{Spectral Theory: Lecture Notes of Summer Semester 2025}, 30 July 2025.
+\bibitem[Sch12a]{OA.1.03:Sch12a} Konrad Schmüdgen, \emph{Unbounded Self-adjoint Operators on Hilbert Space}, 2012.
 \bibitem[Sch26]{OA.1.03:Sch26} Konrad Schmüdgen, \emph{Antilinear Normal Operators on Hilbert Space}, 2026.
+\bibitem[Sch25]{OA.1.03:Sch25} Roland Schnaubelt, \emph{Spectral Theory: Lecture Notes of Summer Semester 2025}, 30 July 2025.
 \bibitem[Sch45]{OA.1.03:Sch45} Laurent Schwartz, \emph{Généralisation de la notion de fonction}, de dérivation, 1945.
-\bibitem[Sim14]{OA.1.03:Sim14} Aidan Sims, \emph{Unitizations and crossed products}, University of Wollongong honours course notes, 2014.
+\bibitem[SLL26a]{OA.1.03:SLL26a} Ricardo Correa da Silva, Gandalf Lechner and Roberto Longo, \emph{Standard Subspaces and Modular Theory – General Theory and Applications to QFT}, arXiv:2611.08668, 2026.
+\bibitem[Sim05]{OA.1.03:Sim05} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Math. Surveys Monogr. \textbf{120}, Amer. Math. Soc., Providence, 2005.
 \bibitem[Sim19]{OA.1.03:Sim19} Barry Simon, \emph{Tosio Kato’s work on non-relativistic quantum mechanics, Part2}, Bulletin of Mathematical Sciences 9(1), 1950005, 105pp, 2019.
 \bibitem[Sim77]{OA.1.03:Sim77} Barry Simon, \emph{Lower semicontinuity of positive quadratic forms}, 1977/78.
 \bibitem[Sim78]{OA.1.03:Sim78} Barry Simon, \emph{A canonical decomposition for quadratic forms with applications to monotone convergence theorems}, Journal of Functional Analysis 28(3), 377–385, 1978.
+\bibitem[Sim14]{OA.1.03:Sim14} Aidan Sims, \emph{Unitizations and crossed products}, University of Wollongong honours course notes, 2014.
 \bibitem[Siu24]{OA.1.03:Siu24} Yum-Tong Siu, \emph{Poisson Kernel}, Math 113, Spring 2024, Harvard University lecture notes, 2024.
-\bibitem[SLL26a]{OA.1.03:SLL26a} Ricardo Correa da Silva, Gandalf Lechner and Roberto Longo, \emph{Standard Subspaces and Modular Theory – General Theory and Applications to QFT}, arXiv:2611.08668, 2026.
 \bibitem[Smi]{OA.1.03:Smi} Hart F. Smith, \emph{Spectral theory for compact self-adjoint operators}, undated course notes.
 \bibitem[Smind]{OA.1.03:Smind} Hart F. Smith, \emph{Spectral theory for compact self-adjoint operators}, undated course notes.
 \bibitem[SS21]{OA.1.03:SS21} Abel B. Stern and Walter D. van Suijlekom, \emph{Schatten classes for Hilbert modules over commutative C*-algebras}, Journal of Functional Analysis 281, 109042, arXiv:2010.07372, 2021.
 \bibitem[Ste00]{OA.1.03:Ste00} Henrik Stetkær, \emph{Notes for Analysis II}, 2000.
 \bibitem[Sto48a]{OA.1.03:Sto48a} Marshall H. Stone, \emph{The Generalized Weierstrass Approximation Theorem}, Mathematics Magazine 21, 167–184 and 237–254, 1948.
 \bibitem[Str25]{OA.1.03:Str25} Neil P. Strickland, \emph{MAS61015 Algebraic Topology}, 2025.
+\bibitem[SzN53]{OA.1.03:SzN53} B. Sz.-Nagy, \emph{Sur les contractions de l'espace de Hilbert}, Acta Sci. Math. (Szeged) \textbf{15} (1953), 87--92.
 \bibitem[Tak02]{OA.1.03:Tak02} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 2002.
 \bibitem[Tak03a]{OA.1.03:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.1.03:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
@@ -41901,24 +42407,32 @@ For the explicitly negative winding unitary \(u(x)=e^{-ix}\), compress by the no
 \bibitem[Tay91]{OA.1.03:Tay91} Michael E. Taylor, \emph{Pseudodifferential Operators and Nonlinear PDE}, Birkhäuser, Progress in Mathematics 100, 1991.
 \bibitem[Tayb]{OA.1.03:Tayb} Michael E. Taylor, \emph{Lectures on Banach Algebras}, University of North Carolina lecture notes, undated.
 \bibitem[Tayc]{OA.1.03:Tayc} Michael E. Taylor, \emph{The Dirichlet-to-Neumann Map and Fractal Variants}, University of North Carolina, author lecture notes, undated.
+\bibitem[Tn14]{OA.1.03:Tn14} Georgia Institute of Technology, Michael Loss’s course notes, \emph{The spectral theorem for unitary operators}, 2014.
 \bibitem[Tes09a]{OA.1.03:Tes09a} Gerald Teschl, \emph{Mathematical Methods in Quantum Mechanics: With Applications to Schrödinger Operators}, 2009.
 \bibitem[Tes09b]{OA.1.03:Tes09b} Gerald Teschl, \emph{Mathematical Methods in Quantum Mechanics}, 2009.
 \bibitem[Tes12]{OA.1.03:Tes12} Gerald Teschl, \emph{Ordinary Differential Equations and Dynamical Systems}, 2012.
 \bibitem[Tes14a]{OA.1.03:Tes14a} Gerald Teschl, \emph{Mathematical Methods in Quantum Mechanics}, second edition, 2014.
 \bibitem[Tka93]{OA.1.03:Tka93} Fyodor V. Tkachov, \emph{Euclidean asymptotic expansions of Green functions of quantum fields. I}, Author preprint §§5.1–5.2, 1993.
-\bibitem[Tn14]{OA.1.03:Tn14} Georgia Institute of Technology, Michael Loss’s course notes, \emph{The spectral theorem for unitary operators}, 2014.
+\bibitem[Toe18]{OA.1.03:Toe18} O. Toeplitz, \emph{Das algebraische Analogon zu einem Satze von Fej\'er}, Math. Z. \textbf{2} (1918), 187--197.
 \bibitem[Top24]{OA.1.03:Top24} Peter Topping, \emph{MA3B8 Complex Analysis}, University of Warwick, lecture notes dated 29 July 2024, 2024.
 \bibitem[Uch00]{OA.1.03:Uch00} Mitsuru Uchiyama, \emph{Operator Monotone Functions which Are Defined Implicitly and Operator Inequalities}, Journal of Functional Analysis 175, 330–347, 2000.
+\bibitem[Var74]{OA.1.03:Var74} N. Th. Varopoulos, \emph{On an inequality of von Neumann and an application of the metric theory of tensor products to operators theory}, J. Funct. Anal. \textbf{16} (1974), 83--100, with an appendix by S. Kaijser and N. Th. Varopoulos.
 \bibitem[Ves23]{OA.1.03:Ves23} Sergio Vessella, \emph{Original author notes}, arXiv:2305.04765v1, 2023.
 \bibitem[Vig46]{OA.1.03:Vig46} Jean-Pierre Vigier, \emph{Étude sur les suites infinies d’opérateurs hermitiens}, 1946.
+\bibitem[Voi79]{OA.1.03:Voi79} D. Voiculescu, \emph{Some results on norm-ideal perturbations of Hilbert space operators}, J. Operator Theory \textbf{2} (1979), 3--37.
 \bibitem[Voi26]{OA.1.03:Voi26} Jürgen Voigt, \emph{Form Methods for Evolution Equations}, 2026.
 \bibitem[Wed34]{OA.1.03:Wed34} Joseph Henry Maclagan Wedderburn, \emph{Lectures on Matrices}, American Mathematical Society, Colloquium Publications, volume 17, 1934.
-\bibitem[Wei64]{OA.1.03:Wei64} André Weil, \emph{Sur certains groupes d’opérateurs unitaires}, Acta Mathematica 111, 143–211, 1964.
 \bibitem[Wei85]{OA.1.03:Wei85} Karl Weierstrass, \emph{Über die analytische Darstellbarkeit sogenannter willkürlicher Functionen einer reellen Veränderlichen}, Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin, 633–639 and 789–805, 1885.
+\bibitem[Wei64]{OA.1.03:Wei64} André Weil, \emph{Sur certains groupes d’opérateurs unitaires}, Acta Mathematica 111, 143–211, 1964.
+\bibitem[Wey09]{OA.1.03:Wey09} H. Weyl, \emph{\"Uber beschr\"ankte quadratische Formen, deren Differenz vollstetig ist}, Rend. Circ. Mat. Palermo \textbf{27} (1909), 373--392.
+\bibitem[Wey49]{OA.1.03:Wey49} H. Weyl, \emph{Inequalities between the two kinds of eigenvalues of a linear transformation}, Proc. Nat. Acad. Sci. USA \textbf{35} (1949), 408--411.
 \bibitem[Whi36]{OA.1.03:Whi36} Hassler Whitney, \emph{Differentiable manifolds}, 1936.
 \bibitem[Wig60]{OA.1.03:Wig60} Eugene P. Wigner, \emph{Normal Form of Antiunitary Operators}, Journal of Mathematical Physics 1, 409–413, 1960.
 \bibitem[Wil06]{OA.1.03:Wil06} Dana P. Williams, \emph{Crossed Products of C*-Algebras}, draft 3.1, 2006.
 \bibitem[Wit82]{OA.1.03:Wit82} Edward Witten, \emph{Supersymmetry and Morse theory}, Journal of Differential Geometry 17(4), 661–692, 1982.
+\bibitem[Wue71]{OA.1.03:Wue71} R. W\"ust, \emph{Generalisations of Rellich's theorem on perturbation of (essentially) selfadjoint operators}, Math. Z. \textbf{119} (1971), 276--280.
 \bibitem[Yos56]{OA.1.03:Yos56} Kōsaku Yosida, \emph{An operator-theoretical integration of the wave equation}, 1956.
+\bibitem[Ola09]{OA.1.03:Ola09} Gestur Ólafsson, \emph{Noncommutative Harmonic Analysis: An Introduction}, 2009 draft.
+\bibitem[CM06]{OA.1.03:CM06} Branko Ćurgus and Vania Mascioni, \emph{Roots and polynomials as Homeomorphic spaces}, 2006.
 \end{thebibliography}
 \endgroup

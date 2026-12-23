@@ -4,6 +4,7 @@
 \begin{chapterintro}
 The Peter–Weyl theorem and its consequences for characters and matrix coefficients are treated for compact groups. For compact Lie groups the chapter studies maximal tori, root systems, highest weights, Weyl's formulas for characters, dimensions and integrals, and spherical harmonics. Enveloping algebras, Coxeter groups and Hecke algebras supply the algebra.
 \end{chapterintro}
+\begin{finished}Section~\ref{oa:OA.1.08:n-highestweight} of this chapter is finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:compact-finite-dimensional-unitarization}{Invariant inner products by averaging} \mainref{oa:compact-finite-dimensional-unitarization}
@@ -31,7 +32,6 @@ The Peter–Weyl theorem and its consequences for characters and matrix coeffici
 \item \unitlink{oa:enveloping-full-1}{Poincaré–Birkhoff–Witt basis} \mainref{oa:enveloping-full-1}
 \item \unitlink{oa:finite-type-serre-presentation-and-simple-summands-by-connected-dynkin-component}{Serre presentation of finite type} \mainref{oa:finite-type-serre-presentation-and-simple-summands-by-connected-dynkin-component}
 \item \unitlink{oa:highest-weight-highest-weight-uniqueness}{Uniqueness of the representation with a given highest weight} \mainref{oa:highest-weight-highest-weight-uniqueness}
-\item \unitlink{oa:compact-lattice-finite-highest-weight-existence}{Existence of representations with dominant integral highest weight} \mainref{oa:compact-lattice-finite-highest-weight-existence}
 \item \unitlink{oa:weyl-int-weyl-integration-formula}{Weyl integration formula} \mainref{oa:weyl-int-weyl-integration-formula}
 \item \unitlink{oa:compact-weyl-existing-character-formula}{Weyl character formula} \mainref{oa:compact-weyl-existing-character-formula}
 \item \unitlink{oa:compact-weyl-kostant-multiplicity}{Kostant's multiplicity formula} \mainref{oa:compact-weyl-kostant-multiplicity}
@@ -7494,43 +7494,6 @@ The tensor subspace in Remark 2 of Section 3.4.2 retains the antisymmetry in eac
 \end{example}
 \unitrefs{\cite[{§31, type Cₙ fundamental representations, pp. 165–166, contraction, primitive exterior powers and the invariant bivector}]{OA.1.08:Eti22a}}
 
-\begin{setting}{oa:OA.1.08:e198}
-\item The field is \(C\) and \(g\) is finite-dimensional semisimple.
-\item A Cartan subalgebra, positive roots, simple-root sl2 triples and their root decomposition are fixed.
-\item The representation is a nonzero finite-dimensional complex module; the zero semisimple Lie algebra gives the one-dimensional trivial module.
-\item No compact analytic character lattice is a premise.
-\end{setting}
-\begin{theorem}[{Finite-dimensional highest-weight existence for every dominant integral weight}\unittag{02U9}]\label{oa:compact-lattice-finite-highest-weight-existence}
-\insetting{oa:OA.1.08:e198}
-For the simply connected compact semisimple group, the dimension formula makes its Witten series the specialization
-\[
-\zeta_G(s)=
-\left(\prod_{\alpha>0}\langle\rho,\alpha^\vee\rangle\right)^s
-Z_\Phi((s)_{\alpha>0}).
-\]
-For a quotient group one restricts the summation to the allowed shifted weights. No claim about analytic continuation or special values follows merely from this identity.
-\end{theorem}
-\unitrefs{\cite[{V, Theorems 5.5 and 5.16, existence from the simple highest-weight quotient}]{OA.1.08:Kna02}; \cite[{§25, Propositions 25.12–25.14, Lemmas 25.15–25.16 and Theorem 25.17, pp. 135–137}]{OA.1.08:Eti22a}}
-
-\begin{setting}{oa:OA.1.08:e199}
-\item \(G\) is compact, connected, simply connected, finite-dimensional and real; its Lie algebra is semisimple.
-\item \(T\) is a maximal torus, \(t=\operatorname{Lie}(T)\), \(\Lambda=\ker(\exp:t\to T)\).
-\item The trivial group is allowed.
-\item \(P\) consists of real covectors \(\lambda\) on \(t\) with \(\lambda (A_\alpha )\) integral for every normalized coroot period.
-\item Character weights use a factor \(2\pi i\) in their differential.
-\end{setting}
-\begin{theorem}[{The analytic weight lattice of a simply connected compact semisimple group}\unittag{02UA}]\label{oa:compact-lattice-analytic-equals-integral}
-\insetting{oa:OA.1.08:e199}
-For the simply connected compact semisimple group, the dimension formula makes its Witten series the specialization
-\[
-\zeta_G(s)=
-\left(\prod_{\alpha>0}\langle\rho,\alpha^\vee\rangle\right)^s
-Z_\Phi((s)_{\alpha>0}).
-\]
-For a quotient group one restricts the summation to the allowed shifted weights. No claim about analytic continuation or special values follows merely from this identity.
-\end{theorem}
-\unitrefs{\cite[{V, Lemma 5.106 and Theorem 5.107, algebraic forms are analytic for the simply connected compact semisimple group}]{OA.1.08:Kna02}; \cite[{§1, (1.2) and (1.5); §3, (3.1) and following paragraph, pp. 7–8, sum over L₊+ρ and L=P for the simply connected form}]{OA.1.08:KMT11}}
-
 \section{The Weyl integration formula}\label{oa:OA.1.08:g15}
 
 \label{oa:OA.1.08:s77}
@@ -9711,6 +9674,56 @@ Z_\Phi((s)_{\alpha>0}).
 \]
 For a quotient group one restricts the summation to the allowed shifted weights. No claim about analytic continuation or special values follows merely from this identity.
 \end{proof}
+
+\section[{The theorem of the highest weight\finmark}]{The theorem of the highest weight}\label{oa:OA.1.08:n-highestweight}
+
+Let \(G\) be a compact connected Lie group, \(T\) a maximal torus and \(W\) its Weyl group. We choose positive roots, and we write \(e^\mu\) for the character of \(T\) with the weight \(\mu\in\widehat T\), \(\rho\) for half the sum of the positive roots, and \(\operatorname{sgn}(w)\) for the determinant of \(w\in W\) on the Lie algebra of \(T\). A weight \(\lambda\in\widehat T\) is \emph{dominant} if \(\langle\lambda,\alpha\rangle\ge0\) for all positive roots \(\alpha\), where \(\langle\,\cdot\,,\,\cdot\,\rangle\) is a \(W\)-invariant inner product.
+
+Every irreducible representation of \(G\) has a highest weight in \(\widehat T\). This weight is dominant, and it determines the representation up to equivalence (\unitnumber{oa:highest-weight-highest-weight-of-existing-irrep}{Theorem}, \unitnumber{oa:highest-weight-highest-weight-uniqueness}{Theorem}). Conversely, every dominant weight \(\lambda\in\widehat T\) is the highest weight of an irreducible representation of \(G\) (\unitnumber{oa:compact-weyl-dominant-analytic-existence}{Theorem}). This is the theorem of the highest weight of Cartan and Weyl.
+
+The idea of Weyl's proof for the existence is the following. For every dominant weight \(\lambda\in\widehat T\) let
+\[
+\chi_\lambda=\frac{\sum_{w\in W}\operatorname{sgn}(w)\,e^{w(\lambda+\rho)-\rho}}{\prod_{\alpha>0}(1-e^{-\alpha})} .
+\]
+These functions extend to continuous class functions on \(G\) (\unitnumber{oa:compact-weyl-integral-cancellation}{Lemma}), and by Weyl's integration formula they are orthonormal in \(L^2(G)\) (\unitnumber{oa:compact-weyl-quotient-family-orthogonality}{Lemma}). If there is an irreducible representation with the highest weight \(\lambda\), then \(\chi_\lambda\) is its character (\unitnumber{oa:compact-weyl-existing-character-formula}{Theorem}). So a function \(\chi_\lambda\) that does not belong to a representation would be orthogonal to all characters. There is no such function, because the characters are an orthonormal basis of the space of the class functions in \(L^2(G)\) (\unitnumber{oa:compact-character-completeness-and-uniform-density}{Theorem}).
+
+So \(\widehat G\) can be identified with the set of the dominant weights in \(\widehat T\). For \(G=U(n)\) one gets the sequences \(\lambda_1\ge\dots\ge\lambda_n\) of integers (\unitnumber{oa:unitary-char-unitary-character-classification}{Theorem}).
+
+\subsection*{Semisimple Lie algebras and simply connected groups}
+
+Let \(\mathfrak g\) be a complex semisimple Lie algebra with a Cartan subalgebra \(\mathfrak h\) and a system of positive roots. Let \(\alpha_1,\dots,\alpha_r\) be the simple roots. There are elements \(e_i,h_i,f_i\) of \(\mathfrak g\) with
+\[
+[e_i,f_j]=\delta_{ij}h_i,\quad[h,e_i]=\alpha_i(h)e_i,\quad[h,f_i]=-\alpha_i(h)f_i\ (h\in\mathfrak h),\quad\alpha_i(h_i)=2,
+\]
+and the \(e_i\) generate the sum of the root spaces for the positive roots. A linear form \(\lambda\) on \(\mathfrak h\) is \emph{integral} if the numbers \(\lambda(h_i)\) are integers, and an integral form is dominant if these numbers are nonnegative.
+
+\begin{theorem}[{Irreducible modules of finite dimension for complex semisimple Lie algebras}\unittag{02U9}]\label{oa:compact-lattice-finite-highest-weight-existence}
+For every dominant integral linear form \(\lambda\) on \(\mathfrak h\) there is an irreducible \(\mathfrak g\)-module of finite dimension with the highest weight \(\lambda\).
+\end{theorem}
+\unitrefs{\cite{OA.1.08:Kna02}}
+\begin{proof}
+Let \(\mathfrak b\) be the sum of \(\mathfrak h\) and the root spaces for the positive roots, and let \(\mathbb C_\lambda\) be the \(\mathfrak b\)-module of dimension \(1\) on which \(\mathfrak h\) acts by \(\lambda\) and the root spaces act by \(0\). Let \(M=U(\mathfrak g)\otimes_{U(\mathfrak b)}\mathbb C_\lambda\) and \(v=1\otimes1\). By the theorem of Poincar\'e, Birkhoff and Witt (\unitnumber{oa:enveloping-full-1}{Theorem}) \(v\ne0\), and \(M\) is spanned by the vectors that we get from \(v\) by applying products of root vectors for negative roots. So the weights of \(M\) have the form \(\lambda-\sum_ik_i\alpha_i\) with integers \(k_i\ge0\), the weight spaces have finite dimension, and \(\mathbb Cv\) is the weight space of \(\lambda\). Every submodule is the sum of its weight spaces, and a proper submodule does not contain \(v\). So the sum of all proper submodules is a proper submodule. Let \(L\) be the quotient of \(M\) by it. It is irreducible, and we denote the image of \(v\) by \(v\) again.
+
+Let \(n_i=\lambda(h_i)\) and \(w=f_i^{n_i+1}v\). If \(j\ne i\), then \(e_j\) commutes with \(f_i\), and \(e_jw=0\). The formula \(e_if_i^{n+1}v=(n+1)(n_i-n)f_i^nv\), which follows by induction, gives \(e_iw=0\). So the submodule that \(w\) generates is spanned by \(w\) and vectors with smaller weights. It does not contain \(v\). Since \(L\) is irreducible, \(w=0\).
+
+Let \(\mathfrak s_i\) be the span of \(e_i,h_i,f_i\). If \(E\subseteq L\) is an \(\mathfrak s_i\)-submodule of finite dimension, then the span of \(\mathfrak gE\) is one too, because \(x(ye)=[x,y]e+y(xe)\). So the sum of these submodules is invariant under \(\mathfrak g\). It contains \(v\), because the span of the vectors \(f_i^kv\), \(0\le k\le n_i\), is invariant under \(\mathfrak s_i\). Hence it is \(L\). Let \(u\ne0\) be a vector with the weight \(\mu\) in \(L\) and \(m=\mu(h_i)\). In an \(\mathfrak s_i\)-module of finite dimension \(m\) is an integer (\unitnumber{oa:kk-lie-foundations-strings}{Theorem}), and \(f_i^mu\ne0\) if \(m\ge0\), \(e_i^{-m}u\ne0\) if \(m\le0\). So \(\mu-m\alpha_i\), the image of \(\mu\) under the reflection that belongs to \(\alpha_i\), is a weight of \(L\) too. Therefore the set of the weights of \(L\) is invariant under the Weyl group, and every orbit in it contains a dominant weight. If \(\mu=\lambda-\sum_ik_i\alpha_i\) is a dominant weight of \(L\), then
+\[
+\langle\lambda,\lambda\rangle-\langle\mu,\mu\rangle=\langle\lambda+\mu,\lambda-\mu\rangle=\sum_ik_i\langle\lambda+\mu,\alpha_i\rangle\ge0 .
+\]
+So \(\langle\mu,\mu\rangle\le\langle\lambda,\lambda\rangle\) for all weights \(\mu\) of \(L\). Only finitely many elements of \(\lambda+\sum_i\mathbb Z\alpha_i\) have this property. Hence \(L\) has finite dimension.
+\end{proof}
+
+\begin{corollary}[{The weight lattice of a simply connected compact Lie group}\unittag{02UA}]\label{oa:compact-lattice-analytic-equals-integral}
+Let \(G\) be simply connected. Then \(\widehat T\) consists of all integral weights. So the dominant weights in \(\widehat T\) are the sums \(\sum_im_i\omega_i\) with integers \(m_i\ge0\), where \(\omega_1,\dots,\omega_r\) are the fundamental weights, that is, \(\omega_i(h_j)=\delta_{ij}\).
+\end{corollary}
+\unitrefs{\cite{OA.1.08:BtD85}}
+\begin{proof}
+For every root there is a homomorphism of the circle group into \(T\) that belongs to its coroot (\unitnumber{oa:rt7-analytic-coroot-integrality}{Lemma}). So the weights in \(\widehat T\) are integral. The group \(G\) is semisimple. For otherwise its Lie algebra, which is the direct sum of the centre and a semisimple ideal, would have a nonzero homomorphism into \(\mathbb R\). Since \(G\) is simply connected, this would belong to a nontrivial homomorphism of \(G\) into \(\mathbb R\) (\unitnumber{oa:rt5-lie-integration-covering-descent}{Theorem}). But \(G\) is compact, and \(\{0\}\) is the only compact subgroup of \(\mathbb R\). Let \(\mathfrak g\) be the complexification of the Lie algebra of \(G\), let \(\lambda\) be dominant and integral, and let \(L\) be the module of \unitnumber{oa:compact-lattice-finite-highest-weight-existence}{Theorem}. Since \(G\) is simply connected, \(L\) belongs to a representation of \(G\) (\unitnumber{oa:rt5-lie-integration-covering-descent}{Theorem}). It contains a vector with the weight \(\lambda\). So \(\lambda\in\widehat T\). Every integral weight is the difference of two dominant ones.
+\end{proof}
+
+\subsection*{Notes}
+
+The theorem of the highest weight was proved by Cartan by algebraic methods. The analytic proof with the orthogonality relations and the completeness of the characters is due to Weyl \cite{OA.1.08:Wey25}. Peter and Weyl \cite{OA.1.08:PW27} gave a detailed proof of the completeness. The construction of the modules in the proof of \unitnumber{oa:compact-lattice-finite-highest-weight-existence}{Theorem} goes back to Chevalley and Harish-Chandra. See \cite[{Chapter~VI}]{OA.1.08:BtD85} for the compact groups and \cite[{Chapter~V}]{OA.1.08:Kna02} for the Lie algebras.
 
 \section{Unitary characters, tensor products and trace moments}\label{oa:OA.1.08:g17}
 
@@ -14080,43 +14093,44 @@ One way to check every component is the contraction identity
 
 \unitrefs{\cite{OA.1.08:Han15}}
 
+
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tao12a}
 \bibitem[ABS20]{OA.1.08:ABS20} Bobby S. Acharya, Robert L. Bryant and Simon Salamon, \emph{A circle quotient of a G₂ cone}, Differential Geometry and its Applications 73, article 101681, 2020.
-\bibitem[AK12]{OA.1.08:AK12} Allen Altman and Steven Kleiman, \emph{A Term of Commutative Algebra}, 3 September 2012.
-\bibitem[Ale08b]{OA.1.08:Ale08b} Alexander Kirillov, Jr., \emph{Introduction to Lie Groups and Lie Algebras}, 2008.
 \bibitem[All16]{OA.1.08:All16} Daniel Allcock, \emph{Spherical Space Forms Revisited}, 2016.
+\bibitem[AK12]{OA.1.08:AK12} Allen Altman and Steven Kleiman, \emph{A Term of Commutative Algebra}, 3 September 2012.
 \bibitem[Aut26j]{OA.1.08:Aut26j} The Stacks Project Authors, \emph{Commutative Algebra, §10.120, Factorization}, The Stacks Project, 2026.
 \bibitem[Bas68]{OA.1.08:Bas68} Hyman Bass, \emph{Algebraic K-Theory}, W. A. Benjamin, New York and Amsterdam, 1968.
-\bibitem[BB05]{OA.1.08:BB05} Anders Björner and Francesco Brenti, \emph{Combinatorics of Coxeter Groups}, Springer, Graduate Texts in Mathematics 231, 2005.
 \bibitem[BHV07a]{OA.1.08:BHV07a} Bachir Bekka, Pierre de la Harpe and Alain Valette, \emph{Kazhdan’s Property (T), author manuscript of23February2007}, Author manuscript; published Cambridge 2008 as New Mathematical Monographs 11, 2007.
-\bibitem[Bla17b]{OA.1.08:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
-\bibitem[Blu20]{OA.1.08:Blu20} Martin Blümlinger, \emph{Compact Lie Groups}, Technische Universität Wien, notes dated 1 January 2020, 2020.
 \bibitem[BP16]{OA.1.08:BP16} Christian Berg and Emilio Porcu, \emph{From Schoenberg coefficients to Schoenberg functions}, Constructive Approximation 45 (2017), 217–241, online 2016, arXiv:1505.05682, 2016.
 \bibitem[BPP18]{OA.1.08:BPP18} Christian Berg, Ana P. Peron, Emilio Porcu, \emph{Orthogonal expansions related to compact Gelfand pairs}, 2018.
-\bibitem[Chu20]{OA.1.08:Chu20} Ho Yiu Chung, \emph{Bieberbach groups and fibering flat manifolds of diagonal type}, Southampton doctoral thesis, 2020.
-\bibitem[CL18]{OA.1.08:CL18} Brian Conrad and Aaron Landesman, \emph{Math 210C: Compact Lie Groups}, Stanford University, Spring quarter course and appendices, 2018.
+\bibitem[BB05]{OA.1.08:BB05} Anders Björner and Francesco Brenti, \emph{Combinatorics of Coxeter Groups}, Springer, Graduate Texts in Mathematics 231, 2005.
+\bibitem[Bla17b]{OA.1.08:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
+\bibitem[Blu20]{OA.1.08:Blu20} Martin Blümlinger, \emph{Compact Lie Groups}, Technische Universität Wien, notes dated 1 January 2020, 2020.
+\bibitem[BtD85]{OA.1.08:BtD85} T. Br\"ocker and T. tom Dieck, \emph{Representations of Compact Lie Groups}, Grad. Texts in Math. \textbf{98}, Springer, New York, 1985.
 \bibitem[CLN17]{OA.1.08:CLN17} Yohann De Castro, Claire Lacour and Thanh Mai Pham Ngoc, \emph{Adaptive Estimation of Nonparametric Geometric Graphs}, arXiv:1708.02107, 2017.
-\bibitem[Con10a]{OA.1.08:Con10a} B R (MathOverflow contributor), \emph{Answer to Infinite dimensional unitary representations of SU(2) for non-half-integer j?}, MathOverflow, 11 June, answer beginning with the coefficient-map argument, 2010.
+\bibitem[Chu20]{OA.1.08:Chu20} Ho Yiu Chung, \emph{Bieberbach groups and fibering flat manifolds of diagonal type}, Southampton doctoral thesis, 2020.
+\bibitem[CS12]{OA.1.08:CS12} Andrew Clarke and Bianca Santoro, \emph{Holonomy Groups in Riemannian Geometry}, arXiv:1206.3170v1, 2012.
+\bibitem[CL18]{OA.1.08:CL18} Brian Conrad and Aaron Landesman, \emph{Math 210C: Compact Lie Groups}, Stanford University, Spring quarter course and appendices, 2018.
 \bibitem[Cond]{OA.1.08:Cond} Keith Conrad, \emph{Cyclotomic Extensions}, n.d..
 \bibitem[Conh]{OA.1.08:Conh} Keith Conrad, \emph{Consequences of Cauchy’s theorem}, n.d..
 \bibitem[Conndh]{OA.1.08:Conndh} Keith Conrad, \emph{Consequences of Cauchy’s theorem}, n.d..
-\bibitem[CS12]{OA.1.08:CS12} Andrew Clarke and Bianca Santoro, \emph{Holonomy Groups in Riemannian Geometry}, arXiv:1206.3170v1, 2012.
-\bibitem[DE01]{OA.1.08:DE01} Persi Diaconis and Steven N. Evans, \emph{Linear functionals of eigenvalues of random matrices}, Transactions of the American Mathematical Society 353, 2615–2633, 2001.
-\bibitem[DFG+18]{OA.1.08:DFG+18} Stéphane Demri, Alain Finkel, Jean Goubault-Larrecq, Sylvain Schmitz and Philippe Schnoebelen, \emph{Well-Quasi-Orders for Algorithms}, 2018/2019, revised lecture notes.
+\bibitem[Con10a]{OA.1.08:Con10a} B R (MathOverflow contributor), \emph{Answer to Infinite dimensional unitary representations of SU(2) for non-half-integer j?}, MathOverflow, 11 June, answer beginning with the coefficient-map argument, 2010.
 \bibitem[DX13]{OA.1.08:DX13} Feng Dai and Yuan Xu, \emph{Spherical Harmonics}, Chapter 1 of Approximation Theory and Harmonic Analysis on Spheres and Balls, Springer, arXiv:1304.2585, 2013.
-\bibitem[EGHL10]{OA.1.08:EGHL10} Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Elena Udovina and Dmitry Vaintrob, \emph{Introduction to representation theory}, Author manuscript, July 13, 2010, 2010.
+\bibitem[DFG+18]{OA.1.08:DFG+18} Stéphane Demri, Alain Finkel, Jean Goubault-Larrecq, Sylvain Schmitz and Philippe Schnoebelen, \emph{Well-Quasi-Orders for Algorithms}, 2018/2019, revised lecture notes.
+\bibitem[DE01]{OA.1.08:DE01} Persi Diaconis and Steven N. Evans, \emph{Linear functionals of eigenvalues of random matrices}, Transactions of the American Mathematical Society 353, 2615–2633, 2001.
 \bibitem[ES96]{OA.1.08:ES96} David Eisenbud and Bernd Sturmfels, \emph{Binomial ideals}, Duke Mathematical Journal 84, 1–45, arXiv:alg-geom/9401001, 1996.
+\bibitem[EGHL10]{OA.1.08:EGHL10} Pavel Etingof, Oleg Golberg, Sebastian Hensel, Tiankai Liu, Alex Schwendner, Elena Udovina and Dmitry Vaintrob, \emph{Introduction to representation theory}, Author manuscript, July 13, 2010, 2010.
 \bibitem[Eti22a]{OA.1.08:Eti22a} Pavel Etingof, \emph{Lie Groups and Lie Algebras}, 2022; arXiv v6, 1 December 2026.
 \bibitem[Eti22b]{OA.1.08:Eti22b} Pavel Etingof, \emph{Lie Groups and Lie Algebras I \& II}, 2022.
 \bibitem[Eti24a]{OA.1.08:Eti24a} Pavel Etingof, \emph{Lie Groups and Lie Algebras}, MIT 18.755, 2024.
 \bibitem[Etia]{OA.1.08:Etia} Pavel Etingof, \emph{18.745: Lie Groups and Lie Algebras, I}, Massachusetts Institute of Technology author lecture notes, undated.
+\bibitem[FS19]{OA.1.08:FS19} Żywilla Fechner and László Székelyhidi, \emph{Moment Functions on Affine Groups}, Results in Mathematics 74, article 5, 2019.
 \bibitem[Fol15]{OA.1.08:Fol15} Gerald B. Folland, \emph{A Course in Abstract Harmonic Analysis}, second edition, 2015.
 \bibitem[Fre16c]{OA.1.08:Fre16c} Eberhard Freitag, \emph{Unitary representations of the Poincaré group}, Author monograph, Heidelberg, 2016.
 \bibitem[Fro11]{OA.1.08:Fro11} Georg Frobenius, \emph{Über unitäre Matrizen}, 1911.
-\bibitem[FS19]{OA.1.08:FS19} Żywilla Fechner and László Székelyhidi, \emph{Moment Functions on Affine Groups}, Results in Mathematics 74, article 5, 2019.
 \bibitem[Gal11]{OA.1.08:Gal11} Jean Gallier, \emph{Geometric Methods and Applications: For Computer Science and Engineering, second edition}, Springer, Texts in Applied Mathematics 38, 2011.
 \bibitem[Gal20]{OA.1.08:Gal20} Jean Gallier, \emph{Clifford Algebras, Clifford Groups, and a Generalization of the Quaternions: The Pin and Spin Groups}, University of Pennsylvania author notes; 17 June 2020 version, arXiv:0805.0311, 2020.
 \bibitem[Gar07]{OA.1.08:Gar07} Skip Garibaldi, \emph{Orthogonal representations of twisted forms of SL2}, Author manuscript, arXiv:math/0702731, 2007.
@@ -14132,34 +14146,36 @@ One way to check every component is the contraction identity
 \bibitem[Hum90]{OA.1.08:Hum90} James E. Humphreys, \emph{Reflection Groups and Coxeter Groups}, 1990.
 \bibitem[Igu11]{OA.1.08:Igu11} Kiyoshi Igusa, \emph{Math 223a: Lie Algebras}, Brandeis University, Fall 2011, 2011.
 \bibitem[Kar26]{OA.1.08:Kar26} Chayan Karmakar, \emph{Characters of F4(C) at involutions}, arXiv:2610.05116v1, 2026.
+\bibitem[Ale08b]{OA.1.08:Ale08b} Alexander Kirillov, Jr., \emph{Introduction to Lie Groups and Lie Algebras}, 2008.
+\bibitem[Kna01]{OA.1.08:Kna01} Anthony W. Knapp, \emph{Branching theorems for compact symmetric spaces}, Representation Theory 5, 404–436, 2001.
+\bibitem[Kna02]{OA.1.08:Kna02} Anthony W. Knapp, \emph{Lie Groups Beyond an Introduction}, second edition, 2002; author digital second edition 2023.
 \bibitem[KMS93]{OA.1.08:KMS93} Ivan Kolář, Peter W. Michor, and Jan Slovák, \emph{Natural Operations in Differential Geometry}, 1993.
 \bibitem[KMT09]{OA.1.08:KMT09} Yasushi Komori, Kohji Matsumoto and Hirofumi Tsumura, \emph{On multiple Bernoulli polynomials and multiple L-functions of root systems}, RIMS Kôkyûroku 1665, 114–126, 2009.
 \bibitem[KMT11]{OA.1.08:KMT11} Yasushi Komori, Kohji Matsumoto and Hirofumi Tsumura, \emph{Zeta-functions of weight lattices of compact connected semisimple Lie groups}, Author manuscript, arXiv:1011.0323, 2011.
-\bibitem[Kna01]{OA.1.08:Kna01} Anthony W. Knapp, \emph{Branching theorems for compact symmetric spaces}, Representation Theory 5, 404–436, 2001.
-\bibitem[Kna02]{OA.1.08:Kna02} Anthony W. Knapp, \emph{Lie Groups Beyond an Introduction}, second edition, 2002; author digital second edition 2023.
 \bibitem[Kow11]{OA.1.08:Kow11} Emmanuel Kowalski, \emph{Representation Theory}, 23 September 2011.
 \bibitem[Kra20]{OA.1.08:Kra20} Linus Kramer, \emph{Locally Compact Groups and Lie Groups}, 2020; preliminary version 19 May 2020.
 \bibitem[Lac15]{OA.1.08:Lac15} Gilles Lachaud, \emph{On the distribution of the trace in the unitary symplectic group and the distribution of Frobenius}, Contemporary Mathematics 663, 2015.
+\bibitem[LL08]{OA.1.08:LL08} Michael Larsen and Alexander Lubotzky, \emph{Representation growth of linear groups}, Journal of the European Mathematical Society 10, 351–390, 2008.
 \bibitem[Lau18]{OA.1.08:Lau18} Emilio A. Lauret, \emph{The smallest Laplace eigenvalue of homogeneous 3-spheres}, Bulletin of the London Mathematical Society, 2018.
 \bibitem[Lau20a]{OA.1.08:Lau20a} Emilio A. Lauret, \emph{Diameter and Laplace eigenvalue estimates for left-invariant metrics on compact Lie groups}, arXiv:2004.00350, 2020.
 \bibitem[Lee13]{OA.1.08:Lee13} John M. Lee, \emph{Introduction to Smooth Manifolds}, second edition, 2013.
 \bibitem[Lei05]{OA.1.08:Lei05} Robert Barrington Leigh, \emph{An Introduction to Gelfand Pairs of Finite and Compact Groups}, University of Toronto, MAT445 paper, 2005.
-\bibitem[LL08]{OA.1.08:LL08} Michael Larsen and Alexander Lubotzky, \emph{Representation growth of linear groups}, Journal of the European Mathematical Society 10, 351–390, 2008.
 \bibitem[Mac95]{OA.1.08:Mac95} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, Oxford University Press, second edition, 1995.
 \bibitem[Mar25]{OA.1.08:Mar25} Bruno Martelli, \emph{An Introduction to Geometric Topology}, version 4, 2025.
 \bibitem[McK59]{OA.1.08:McK59} James H. McKay, \emph{Another Proof of Cauchy’s Group Theorem}, American Mathematical Monthly 66 (2), 1959.
 \bibitem[Mic08]{OA.1.08:Mic08} Peter W. Michor, \emph{Topics in Differential Geometry}, 2008.
 \bibitem[Mil25a]{OA.1.08:Mil25a} J. S. Milne, \emph{Group Theory (v4.01)}, 2025.
 \bibitem[Mol02]{OA.1.08:Mol02} Alexander I. Molev, \emph{Gelfand–Tsetlin bases for classical Lie algebras}, Handbook of Algebra survey, arXiv:math/0211289, 2002.
+\bibitem[MW22]{OA.1.08:MW22} Gustavo Amilcar Saldaña Moncada and Gregor Weingart, \emph{On Connections and their Curvatures}, arXiv:2207.06542v1, 2022.
+\bibitem[MW23]{OA.1.08:MW23} Gustavo Amílcar Saldaña Moncada and Gregor Weingart, \emph{Functoriality of principal bundles and connections}, Cahiers de Topologie et Géométrie Différentielle Catégoriques LXIV-3, 325–359, arXiv:1907.10231, 2023.
 \bibitem[Mos94]{OA.1.08:Mos94} Martin Moskowitz, \emph{The surjectivity of the exponential map for certain Lie groups}, Annali di Matematica Pura ed Applicata (4) 166, 129–143, 1994.
 \bibitem[Mun00]{OA.1.08:Mun00} James R. Munkres, \emph{Topology}, second edition, 2000.
 \bibitem[Mur]{OA.1.08:Mur} Timothy Murphy, \emph{Course 424}, Group Representations II, undated.
-\bibitem[MW22]{OA.1.08:MW22} Gustavo Amilcar Saldaña Moncada and Gregor Weingart, \emph{On Connections and their Curvatures}, arXiv:2207.06542v1, 2022.
-\bibitem[MW23]{OA.1.08:MW23} Gustavo Amílcar Saldaña Moncada and Gregor Weingart, \emph{Functoriality of principal bundles and connections}, Cahiers de Topologie et Géométrie Différentielle Catégoriques LXIV-3, 325–359, arXiv:1907.10231, 2023.
 \bibitem[Nic07]{OA.1.08:Nic07} Liviu I. Nicolaescu, \emph{Lectures on the Geometry of Manifolds}, 2007.
-\bibitem[Osu23]{OA.1.08:Osu23} Michael E. O’Sullivan, \emph{Math 620: Groups, Rings, and Fields, §§7–10}, San Diego State University, February 7, 2023, 2023.
 \bibitem[OSu23]{OA.1.08:OSu23} Michael E. O’Sullivan, \emph{Math 620: Groups}, Rings, and Fields, 2023.
+\bibitem[Osu23]{OA.1.08:Osu23} Michael E. O’Sullivan, \emph{Math 620: Groups, Rings, and Fields, §§7–10}, San Diego State University, February 7, 2023, 2023.
 \bibitem[Pdfa]{OA.1.08:Pdfa} BIMSA lecture slides (author not identified in the PDF), \emph{Finite Reflection Groups}, Beijing Institute of Mathematical Sciences and Applications, lecture slides, undated.
+\bibitem[PW27]{OA.1.08:PW27} F. Peter and H. Weyl, \emph{Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe}, Math. Ann. \textbf{97} (1927), 737--755.
 \bibitem[Que20]{OA.1.08:Que20} Michael Quellmalz, \emph{Reconstructing Functions on the Sphere from Circular Means}, Universitätsverlag Chemnitz, 2020.
 \bibitem[Rai97]{OA.1.08:Rai97} E. M. Rains, \emph{High powers of random elements of compact Lie groups}, Probability Theory and Related Fields 107, 219–241, 1997.
 \bibitem[Ric67]{OA.1.08:Ric67} Neil W. Rickert, \emph{Some properties of locally compact groups}, 1967.
@@ -14180,6 +14196,7 @@ One way to check every component is the contraction identity
 \bibitem[TO99]{OA.1.08:TO99} Ole L. Trinhammer and Gestur Ólafsson, \emph{The Full Laplace-Beltrami operator on U(N) and SU(N)}, arXiv:math-ph/9901002, 1999.
 \bibitem[Vai10]{OA.1.08:Vai10} Dmitry Vaintrob, \emph{Introduction to representation theory}, 2010.
 \bibitem[Wei22]{OA.1.08:Wei22} Gregor Weingart, \emph{On Connections and their Curvatures}, 2022.
+\bibitem[Wey25]{OA.1.08:Wey25} H. Weyl, \emph{Theorie der Darstellung kontinuierlicher halb-einfacher Gruppen durch lineare Transformationen.~I, II, III}, Math. Z. \textbf{23} (1925), 271--309; \textbf{24} (1926), 328--376, 377--395.
 \bibitem[Woi12]{OA.1.08:Woi12} Peter Woit, \emph{Induced Representations and Frobenius Reciprocity}, Columbia University Math G4344 notes, 2012.
 \end{thebibliography}
 \endgroup

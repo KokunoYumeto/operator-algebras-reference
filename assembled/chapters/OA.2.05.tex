@@ -4,6 +4,7 @@
 \begin{chapterintro}
 The minimal and the maximal norm on the tensor product of two \(C^*\)-algebras are constructed and compared. An algebra is nuclear when they always agree, and examples of both kinds are given. The chapter also contains projective and symmetric tensor norms and the noncommutative Grothendieck inequality.
 \end{chapterintro}
+\begin{finished}Section~\ref{oa:OA.2.05:n-freegroupfull} of this chapter is finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:tensor-norms-norm-definitions}{Spatial and maximal \(C^*\)-tensor norms} \mainref{oa:tensor-norms-norm-definitions}
@@ -29,6 +30,9 @@ The minimal and the maximal norm on the tensor product of two \(C^*\)-algebras a
 \item \unitlink{oa:tensor-completion-injectivity-and-state-domination-the-projective-and-symmetric-norms-on-the-completed-real}{Equivalence of the projective and symmetric norms on selfadjoint tensors} \mainref{oa:tensor-completion-injectivity-and-state-domination-the-projective-and-symmetric-norms-on-the-completed-real}
 \item \unitlink{oa:tensor-completion-injectivity-and-state-domination-the-projective-to-symmetric-completion-map-of-two-c}{Injectivity of the projective-to-symmetric completion map} \mainref{oa:tensor-completion-injectivity-and-state-domination-the-projective-to-symmetric-completion-map-of-two-c}
 \item \unitlink{oa:sharp-noncommutative-bilinear-inequality-sharp-four-state-domination}{Noncommutative Grothendieck inequality with four states} \mainref{oa:sharp-noncommutative-bilinear-inequality-sharp-four-state-domination}
+\item \unitlink{oa:full-free-group-algebras-are-residually-finite-dimensional-without-projections}{Choi's theorem on the full \(C^*\)-algebras of free groups} \mainref{oa:full-free-group-algebras-are-residually-finite-dimensional-without-projections}
+\item \unitlink{oa:kirchberg-tensor-product-of-the-free-group-algebra-with-b-h}{Kirchberg's theorem on \(C^*(\mathbb F)\otimes B(H)\)} \mainref{oa:kirchberg-tensor-product-of-the-free-group-algebra-with-b-h}
+\item \unitlink{oa:weak-expectation-property-and-the-free-group-algebra}{Kirchberg's characterization of the weak expectation property} \mainref{oa:weak-expectation-property-and-the-free-group-algebra}
 \end{mainresults}
 
 \section{The minimal and maximal \(C^*\)-tensor norms}\label{oa:OA.2.05:g1}
@@ -691,9 +695,9 @@ If both algebras are noncommutative, each has an irreducible representation of d
 \[
 \zeta=\sqrt{2/3}\,e_1\otimes f_1+\sqrt{1/3}\,e_2\otimes f_2.
 \]
-Its vector state is pure by \unitnumber{oa:bicommutant-of-the-spatial-cstar-tensor-representation}{Proposition}. If it were a product, all its mixed expectations would factor. Bounded strong density would give the same factorization for all operators in \(B(H)\) and \(B(K)\). But the rank-one projections onto \(e_1\) and \(f_2\) have joint expectation zero and marginal expectations \(2/3\) and \(1/3\), whose product is \(2/9\). Thus the state is not a product. This proves equivalence of 1 and 2.
+Its vector state is pure by \unitnumber{oa:spatial-tensor-product-of-concrete-von-neumann-algebras-as-the-bicommutant-of-their-algebraic-operator}{Definition}. If it were a product, all its mixed expectations would factor. Bounded strong density would give the same factorization for all operators in \(B(H)\) and \(B(K)\). But the rank-one projections onto \(e_1\) and \(f_2\) have joint expectation zero and marginal expectations \(2/3\) and \(1/3\), whose product is \(2/9\). Thus the state is not a product. This proves equivalence of 1 and 2.
 
-When \(A=C(X)\), \unitnumber{oa:compact-function-factor-unique-cstar-tensor-norm-and-continuous-functions}{Theorem} gives \(\|x\|_{\min}=\sup_t\|x(t)\|\). Evaluation at \(t\) followed by a norm-one functional of \(B\) gives \(\lambda(x)\ge\sup_t\|x(t)\|\); the reverse inequality follows from the vector-functional realization \unitlink{oa:bicommutant-of-the-spatial-cstar-tensor-representation}{(4.1)} in \emph{Tensor norms and independent systems}. Hence 1 implies 3.
+When \(A=C(X)\), \unitnumber{oa:compact-function-factor-unique-cstar-tensor-norm-and-continuous-functions}{Theorem} gives \(\|x\|_{\min}=\sup_t\|x(t)\|\). Evaluation at \(t\) followed by a norm-one functional of \(B\) gives \(\lambda(x)\ge\sup_t\|x(t)\|\); the reverse inequality follows from the vector-functional realization \unitlink{oa:spatial-tensor-product-of-concrete-von-neumann-algebras-as-the-bicommutant-of-their-algebraic-operator}{(4.1)} in \emph{Tensor norms and independent systems}. Hence 1 implies 3.
 
 Finally assume 3. The set
 \[
@@ -793,7 +797,7 @@ Applying the unital minimality theorem to this extension and restricting gives \
 \insetting{oa:OA.2.05:e7}
 \unitnumber{oa:commutative-factor-equivalent-to-product-purity-and-injective-tensor-norm}{Theorem} also holds for nonzero nonunital algebras. A pure state has a unique unital extension to its unitization, with the same irreducible GNS representation. Product representations extend similarly. The central-character argument and the entangled-vector argument apply in those representations. For the Banach norm, unitization is not needed: \(C_0(X)\otimes_{\min}B=C_0(X,B)\) follows by restricting \unitlink{oa:compact-function-factor-unique-cstar-tensor-norm-and-continuous-functions}{(1.1)} and using compactly supported partitions of unity, and its supremum norm is \(\lambda\).
 
-For the converse, a pure state is still extreme in the dual unit ball. Indeed, if \(\omega=(f+g)/2\) with \(\|f\|,\|g\|\le1\), a positive approximate identity satisfies \(\omega(e_i)\to1\), which forces \(f(e_i),g(e_i)\to1\). Realize \(f\) by vectors with product of norms \(\|f\|\), as in \unitlink{oa:bicommutant-of-the-spatial-cstar-tensor-representation}{(4.1)} of \emph{Tensor norms and independent systems}. The limit of \(f(e_i)\) is their inner product. Equality in Cauchy--Schwarz makes that functional positive of norm one; the same holds for \(g\). Purity then gives \(f=g=\omega\). The compact dual-ball argument therefore expresses \(\omega=f_1\otimes f_2\). Positivity on elementary positive tensors makes the two factors positive after opposite phase rescalings: fix a positive element on which one factor is nonzero to determine the phase of the other, then reverse the roles. Formula \unitlink{oa:bicommutant-of-the-spatial-cstar-tensor-representation}{(4.1)} gives \(\|f_1\|\|f_2\|=1\); rescale by opposite positive constants to make both norms one. They are states, and purity forces both to be pure.
+For the converse, a pure state is still extreme in the dual unit ball. Indeed, if \(\omega=(f+g)/2\) with \(\|f\|,\|g\|\le1\), a positive approximate identity satisfies \(\omega(e_i)\to1\), which forces \(f(e_i),g(e_i)\to1\). Realize \(f\) by vectors with product of norms \(\|f\|\), as in \unitlink{oa:spatial-tensor-product-of-concrete-von-neumann-algebras-as-the-bicommutant-of-their-algebraic-operator}{(4.1)} of \emph{Tensor norms and independent systems}. The limit of \(f(e_i)\) is their inner product. Equality in Cauchy--Schwarz makes that functional positive of norm one; the same holds for \(g\). Purity then gives \(f=g=\omega\). The compact dual-ball argument therefore expresses \(\omega=f_1\otimes f_2\). Positivity on elementary positive tensors makes the two factors positive after opposite phase rescalings: fix a positive element on which one factor is nonzero to determine the phase of the other, then reverse the roles. Formula \unitlink{oa:spatial-tensor-product-of-concrete-von-neumann-algebras-as-the-bicommutant-of-their-algebraic-operator}{(4.1)} gives \(\|f_1\|\|f_2\|=1\); rescale by opposite positive constants to make both norms one. They are states, and purity forces both to be pure.
 \end{corollary}
 \unitrefs{\cite[{111–122}]{OA.2.05:Tak64}}
 
@@ -1141,7 +1145,7 @@ If \(A,B\) are simple \(C^*\)-algebras, with or without units, then \(A\otimes_{
 \begin{proof}
 Let \(r\) be an irreducible nondegenerate representation of the tensor product. Recover commuting nondegenerate representations \(r_A,r_B\). Both are nonzero and hence faithful, by simplicity. Put \(M=r_A(A)''\). The algebra \(r_B(B)\) lies in \(M'\). Any central element of \(M\) commutes with both factor images, hence with \(r(A\otimes_{\min}B)\), so is scalar. Thus \(M\) is a factor.
 
-\unitnumber{oa:a-factor-and-its-commutant-multiply-faithfully-on-their-algebraic-tensor-product}{Theorem} shows that multiplication is injective on \(r_A(A)\odot r_B(B)\). Since both recovered maps are algebraically injective, \(r\) is injective on \(A\odot B\). Therefore \(\gamma(x)=\|r(x)\|\) is a \(C^*\)-norm on the algebraic tensor product. Minimality gives
+\unitnumber{oa:a-factor-and-its-commutant-multiply-faithfully-on-their-algebraic-tensor-product}{Proposition} shows that multiplication is injective on \(r_A(A)\odot r_B(B)\). Since both recovered maps are algebraically injective, \(r\) is injective on \(A\odot B\). Therefore \(\gamma(x)=\|r(x)\|\) is a \(C^*\)-norm on the algebraic tensor product. Minimality gives
 \[
 \|x\|_{\min}\le\|r(x)\|\le\|x\|_{\min}.
 \]
@@ -1929,7 +1933,7 @@ If \(A\) is unital, both factor maps may be chosen unital. If \(A\) is separable
 \begin{proof}
 The implication from 2 to 1 and the assertion about sequences were proved in \textbf{Completely positive finite models}. We prove 1 to 2 first for unital \(A\), including the normalization of both factor maps.
 
-The \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/OA-APPROX/abstract-tensor-and-universal-bidual-foundations.html\#abf-universal-predual}{universal predual and bidual product} identify every positive \(f\in A^*\) with its positive normal evaluation functional on \(A^{**}\), preserving its norm. Use \sectionnumber{oa:OA.4.01:s64} and \unitnumber{oa:standard-cone-geometry-a-positive-normal-functional-has-a-least-support-is-faithful-on-its-support-corner}{Lemma} for the standard representation and its cone, \unitnumber{oa:every-projection-corner-inherits-a-faithful-standard-representation-with-compressed-real-structure-and-cone}{Statement} for the complete dominated-functional inverse, and \unitnumber{oa:operator-density-positive-matrix-kaplansky}{Theorem} for the exact positive-matrix density used below. The reverse implication uses the complete commuting and nonunital dilations in finite-model \unitnumber{oa:tensoring-a-cpc-map-with-the-identity-is-contractive-for-both-extremal-c-tensor-norms}{Lemma}, its \unitlink{oa:finite-sums-of-matrix-algebras-have-coincident-minimal-and-maximal-tensor-norms}{matrix-unit proof}, and \unitnumber{oa:finite-dimensional-cpc-approximation-of-the-identity-implies-c-nuclearity}{Theorem}. \unitnumber{oa:finite-set-cpc-matrix-approximations-are-equivalent-to-a-pointwise-norm-approximating-net}{Proposition}--\unitlink{oa:a-separable-domain-permits-sequential-cpc-matrix-approximation}{\ref*{oa:a-separable-domain-permits-sequential-cpc-matrix-approximation}} supply the net and separable-sequence assertions.
+The \href{https://kokunoyumeto.github.io/open-math-courses-public/courses/OA-APPROX/abstract-tensor-and-universal-bidual-foundations.html\#abf-universal-predual}{universal predual and bidual product} identify every positive \(f\in A^*\) with its positive normal evaluation functional on \(A^{**}\), preserving its norm. Use \sectionnumber{oa:OA.4.01:s64} and \unitnumber{oa:standard-cone-geometry-a-positive-normal-functional-has-a-least-support-is-faithful-on-its-support-corner}{Lemma} for the standard representation and its cone, \unitnumber{oa:every-projection-corner-inherits-a-faithful-standard-representation-with-compressed-real-structure-and-cone}{Statement} for the complete dominated-functional inverse, and \unitnumber{oa:kd-kaplansky-density-three-balls}{Theorem} for the exact positive-matrix density used below. The reverse implication uses the complete commuting and nonunital dilations in finite-model \unitnumber{oa:tensoring-a-cpc-map-with-the-identity-is-contractive-for-both-extremal-c-tensor-norms}{Lemma}, its \unitlink{oa:finite-sums-of-matrix-algebras-have-coincident-minimal-and-maximal-tensor-norms}{matrix-unit proof}, and \unitnumber{oa:finite-dimensional-cpc-approximation-of-the-identity-implies-c-nuclearity}{Theorem}. \unitnumber{oa:finite-set-cpc-matrix-approximations-are-equivalent-to-a-pointwise-norm-approximating-net}{Proposition}--\unitlink{oa:a-separable-domain-permits-sequential-cpc-matrix-approximation}{\ref*{oa:a-separable-domain-permits-sequential-cpc-matrix-approximation}} supply the net and separable-sequence assertions.
 
 \textbf{Encode finitely many tests.} Let \(a_1,\ldots,a_r\in A\) and let \(f_1,\ldots,f_s\) be positive functionals on \(A\). Put \(w=\sum_j f_j\), viewed as a normal functional on \(M=A^{**}\). Represent \(M\) in standard form, and write \(\xi=\xi_w\). Set \(N=M'\). The formula
 \[
@@ -2509,6 +2513,89 @@ then \(\|z\|_{\min}=2\sqrt3\), while its joint representative \(C\) in \unitlink
 \end{proof}
 
 \unitrefs{\cite[{589–599}]{OA.2.05:AO75}}
+
+\section[{The full \(C^*\)-algebras of free groups\finmark}]{The full \(C^*\)-algebras of free groups}\label{oa:OA.2.05:n-freegroupfull}
+
+Let \(\mathbb F\) be the free group with the free generators \((s_i)_{i\in I}\) and \(u_i\in C^*(\mathbb F)\) the unitary that belongs to \(s_i\). For arbitrary unitaries \(v_i\) in a unital \(C^*\)-algebra \(B\) there is exactly one unital homomorphism \(C^*(\mathbb F)\to B\) with \(u_i\mapsto v_i\). This universal property has surprising consequences.
+
+\begin{theorem}[{Full \(C^*\)-algebras of free groups: representations of finite dimension, no projections (Choi; Cohen)}\unittag{0JWC}]\label{oa:full-free-group-algebras-are-residually-finite-dimensional-without-projections}
+\leavevmode
+\begin{enumerate}
+\item[(a)] The representations of \(C^*(\mathbb F)\) of finite dimension separate the points. If \(I\) is countable, then \(C^*(\mathbb F)\) has a faithful tracial state.
+\item[(b)] \(C^*(\mathbb F)\) contains no projections except \(0\) and \(1\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.2.05:Cho80}; \cite{OA.2.05:Coh79}}
+\begin{proof}
+Let \(\pi\) be a faithful unital representation of \(C^*(\mathbb F)\) on \(H\).
+
+(a) For a subspace \(E\subseteq H\) of finite dimension let \(x_i^E=P_E\pi(u_i)|_E\). This is a contraction on \(E\), and
+\[
+v_i^E=\begin{pmatrix}x_i^E&(1-x_i^E(x_i^E)^*)^{1/2}\\(1-(x_i^E)^*x_i^E)^{1/2}&-(x_i^E)^*\end{pmatrix}
+\]
+is a unitary operator on \(E\oplus E\). Let \(\pi_E\) be the representation of \(C^*(\mathbb F)\) on \(E\oplus E\) with \(\pi_E(u_i)=v_i^E\). If \(E\) increases to \(H\), then \(x_i^E\) and \((x_i^E)^*\) converge strongly to \(\pi(u_i)\) and \(\pi(u_i)^*\), where we put all operators equal to \(0\) on the complements. So \(v_i^E\) and \((v_i^E)^*\) converge strongly to \(\pi(u_i)\oplus(-\pi(u_i)^*)\) and its adjoint. Let \(\pi'\) be the representation on \(H\oplus H\) with \(\pi'(u_i)=\pi(u_i)\oplus(-\pi(u_i)^*)\). For all polynomials \(a\) in the \(u_i\) and \(u_i^*\) the operators \(\pi_E(a)\) converge strongly to \(\pi'(a)\). Therefore
+\[
+\|a\|=\|\pi(a)\|\le\|\pi'(a)\|\le\sup_E\|\pi_E(a)\| .
+\]
+By continuity \(\|a\|=\sup_E\|\pi_E(a)\|\) for all \(a\in C^*(\mathbb F)\). If \(I\) is countable, then \(C^*(\mathbb F)\) is separable, and there is a sequence \((\pi_n)\) of representations of finite dimensions \(d_n\) that separates the points. The trace \(\sum_n2^{-n}d_n^{-1}\operatorname{Tr}\circ\pi_n\) is faithful.
+
+(b) There are self-adjoint \(h_i\in B(H)\) with \(\pi(u_i)=e^{ih_i}\). For \(0\le t\le1\) let \(\pi_t\) be the representation with \(\pi_t(u_i)=e^{ith_i}\). For polynomials \(a\) and hence for all \(a\in C^*(\mathbb F)\) the function \(t\mapsto\pi_t(a)\) is continuous for the norm. Let \(p\) be a projection in \(C^*(\mathbb F)\). Since \(\pi_0\) has values in the multiples of \(1\), \(\pi_0(p)\) is \(0\) or \(1\). Two different commuting projections have the distance \(1\). So the projections \(\pi_t(p)\) are all equal to \(\pi_0(p)\), and \(\pi(p)=\pi_1(p)\) is \(0\) or \(1\).
+\end{proof}
+
+\subsection*{Kirchberg's theorem}
+
+\begin{theorem}[{\(C^*(\mathbb F)\otimes_{\max}B(H)=C^*(\mathbb F)\otimes_{\min}B(H)\) (Kirchberg)}\unittag{0JWD}]\label{oa:kirchberg-tensor-product-of-the-free-group-algebra-with-b-h}
+Let \(\mathbb F\) be a free group and \(H\) a Hilbert space. Then
+\[
+C^*(\mathbb F)\otimes_{\max}B(H)=C^*(\mathbb F)\otimes_{\min}B(H).
+\]
+\end{theorem}
+\unitrefs{\cite{OA.2.05:Kir93}; \cite{OA.2.05:Pis96}}
+
+\begin{lemma}[{Factorization of coefficients in the span of free unitaries}\unittag{0JWE}]\label{oa:factorization-of-contractions-in-the-span-of-free-unitaries}
+Let \(H\) have infinite dimension, let \(i_1,\dots,i_n\in I\) be different, and let \(x_0,\dots,x_n\in B(H)\) satisfy \(\|1\otimes x_0+\sum_ku_{i_k}\otimes x_k\|\le1\) in \(C^*(\mathbb F)\otimes_{\min}B(H)\). Then there are \(a_k,b_k\in B(H)\) with \(x_k=a_kb_k\) for \(k=0,\dots,n\), \(\|\sum_ka_ka_k^*\|\le1\) and \(\|\sum_kb_k^*b_k\|\le1\).
+\end{lemma}
+\unitrefs{\cite{OA.2.05:Pis96}}
+\begin{proof}
+Let \(\theta:\mathbb C^{n+1}\to B(H)\) be the linear map with \(\theta(e_k)=x_k\). We show that \(\theta\) is completely contractive. An element of the unit ball of \(\mathbb C^{n+1}\otimes M_m(\mathbb C)\) has the form \(\sum_ke_k\otimes c_k\) with \(\|c_k\|\le1\), and it is a convex combination of elements with unitary \(c_k\). If all \(c_k\) are unitary, then there is a representation of \(C^*(\mathbb F)\) with \(u_{i_k}\mapsto c_0^*c_k\), and
+\[
+\Bigl\|\sum_kc_k\otimes x_k\Bigr\|=\Bigl\|1\otimes x_0+\sum_{k\ge1}c_0^*c_k\otimes x_k\Bigr\|\le1 .
+\]
+By \unitnumber{oa:completely-bounded-extension-optimal-cb-extension-representation-coefficient}{Theorem} there are a representation \(\varpi\) of the \(C^*\)-algebra \(\mathbb C^{n+1}\) on a Hilbert space \(K\) and contractions \(R,S:H\to K\) with \(\theta(e_k)=R^*\varpi(e_k)S\). The operators \(p_k=\varpi(e_k)\) are orthogonal projections. We may replace \(K\) by the closed span of the ranges of all \(p_kR\) and \(p_kS\). Its dimension is not larger than that of \(H\), so there is an isometry \(Y:K\to H\). Then \(a_k=R^*p_kY^*\) and \(b_k=Yp_kS\) have the required properties.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:kirchberg-tensor-product-of-the-free-group-algebra-with-b-h}{Theorem}]
+If \(H\) has finite dimension, then \(B(H)\) is a matrix algebra and the statement is clear. Let \(H\) have infinite dimension, and let \(E\subseteq C^*(\mathbb F)\) be the linear span of \(1\) and all \(u_i\). For \(x=1\otimes x_0+\sum_ku_{i_k}\otimes x_k\in E\otimes B(H)\) with \(\|x\|_{\min}\le1\) let \(a_k\) and \(b_k\) be as in the lemma. If \(\sigma\) and \(\varrho\) are commuting representations of \(C^*(\mathbb F)\) and \(B(H)\) on the same Hilbert space, then with \(u_{i_0}=1\)
+\[
+\begin{aligned}
+\Bigl\|\sum_k\sigma(u_{i_k})\varrho(x_k)\Bigr\|&=\Bigl\|\sum_k\varrho(a_k)\sigma(u_{i_k})\varrho(b_k)\Bigr\|\\
+&\le\Bigl\|\sum_ka_ka_k^*\Bigr\|^{1/2}\Bigl\|\sum_kb_k^*b_k\Bigr\|^{1/2}\le1 .
+\end{aligned}
+\]
+So \(\|x\|_{\max}\le\|x\|_{\min}\) for \(x\in E\otimes B(H)\). We apply this to \(M_m(B(H))\cong B(H^m)\) in place of \(B(H)\), for all \(m\). It follows that the identity map of \(E\otimes B(H)\) is a unital complete contraction for the norms induced by \(C^*(\mathbb F)\otimes_{\min}B(H)\) and \(C^*(\mathbb F)\otimes_{\max}B(H)\subseteq B(L)\). By \unitnumber{oa:completely-bounded-extension-optimal-cb-extension-representation-coefficient}{Theorem} and \unitnumber{oa:ce-unital-contraction-positive}{Corollary} it has a unital completely positive extension \(\Phi:C^*(\mathbb F)\otimes_{\min}B(H)\to B(L)\). For every \(i\) and every unitary \(v\in B(H)\) the element \(u_i\otimes v\) is mapped to the unitary \(u_i\otimes v\). So these elements belong to the multiplicative domain of \(\Phi\). They generate \(C^*(\mathbb F)\otimes_{\min}B(H)\). Hence \(\Phi\) is a homomorphism of \(C^*(\mathbb F)\otimes_{\min}B(H)\) onto \(C^*(\mathbb F)\otimes_{\max}B(H)\), and it is inverse to the canonical one.
+\end{proof}
+
+\subsection*{The weak expectation property}
+
+A unital \(C^*\)-algebra \(A\subseteq B(H)\) has the \emph{weak expectation property} of Lance if there is a unital completely positive map \(\Phi:B(H)\to A^{**}\) with \(\Phi(a)=a\) for \(a\in A\). By Arveson's extension theorem this does not depend on the embedding of \(A\) into \(B(H)\). For example, nuclear algebras and injective von Neumann algebras have this property.
+
+\begin{theorem}[{The weak expectation property and tensor products with free group algebras (Kirchberg)}\unittag{0JWF}]\label{oa:weak-expectation-property-and-the-free-group-algebra}
+A unital \(C^*\)-algebra \(A\) has the weak expectation property if and only if \(A\otimes_{\max}C^*(\mathbb F)=A\otimes_{\min}C^*(\mathbb F)\) for all free groups \(\mathbb F\).
+\end{theorem}
+\unitrefs{\cite{OA.2.05:Kir93}}
+\begin{proof}
+Let \(A\subseteq B(H)\) and \(C=C^*(\mathbb F)\). Suppose that \(A\) has the property, and let \(\Phi\) be as above. A pair of commuting representations of \(A\) and \(C\) can be extended to a pair of commuting representations of \(A^{**}\) and \(C\). So the norm of \(A\otimes_{\max}C\) is the restriction of the norm of \(A^{**}\otimes_{\max}C\). Since \(\Phi\otimes\mathrm{id}\) is a contraction of \(B(H)\otimes_{\max}C\) into \(A^{**}\otimes_{\max}C\), we have for \(x\in A\otimes C\)
+\[
+\|x\|_{A\otimes_{\max}C}=\|x\|_{A^{**}\otimes_{\max}C}\le\|x\|_{B(H)\otimes_{\max}C}=\|x\|_{B(H)\otimes_{\min}C}=\|x\|_{A\otimes_{\min}C}
+\]
+by \unitnumber{oa:kirchberg-tensor-product-of-the-free-group-algebra-with-b-h}{Theorem}.
+
+Conversely let \(A^{**}\subseteq B(L)\) be the bicommutant of the universal representation. We choose a free group \(\mathbb F\) and a surjective homomorphism \(\sigma:C\to A'\), where \(A'\) is the commutant of \(A\) in \(B(L)\); this is possible because \(A'\) is generated by its unitary group. By the hypothesis \(a\otimes c\mapsto a\sigma(c)\) defines a representation of \(A\otimes_{\min}C\subseteq B(H)\otimes_{\min}C\) on \(L\). Let \(\Psi:B(H)\otimes_{\min}C\to B(L)\) be a unital completely positive extension. The elements \(1\otimes c\) belong to the multiplicative domain of \(\Psi\). So \(\Psi(x\otimes1)\sigma(c)=\Psi(x\otimes c)=\sigma(c)\Psi(x\otimes1)\) for \(x\in B(H)\) and \(c\in C\). Hence \(\Phi(x)=\Psi(x\otimes1)\) belongs to \((A')'=A^{**}\), and \(\Phi(a)=a\) for \(a\in A\).
+\end{proof}
+
+\subsection*{Notes}
+
+\unitnumber{oa:full-free-group-algebras-are-residually-finite-dimensional-without-projections}{Theorem} is due to Choi \cite{OA.2.05:Cho80} for the free group with two generators; he writes that the idea of the proof of (b) is from Cohen \cite{OA.2.05:Coh79}. Theorems~\unitlink{oa:kirchberg-tensor-product-of-the-free-group-algebra-with-b-h}{\ref*{oa:kirchberg-tensor-product-of-the-free-group-algebra-with-b-h}} and~\unitlink{oa:weak-expectation-property-and-the-free-group-algebra}{\ref*{oa:weak-expectation-property-and-the-free-group-algebra}} are due to Kirchberg \cite{OA.2.05:Kir93,OA.2.05:Kir94}, and the short proof of the first one is that of Pisier \cite{OA.2.05:Pis96}. The weak expectation property was introduced by Lance \cite{OA.2.05:Lan73}. In \cite{OA.2.05:Kir93} Kirchberg showed that the equality \(C^*(\mathbb F_2)\otimes_{\max}C^*(\mathbb F_2)=C^*(\mathbb F_2)\otimes_{\min}C^*(\mathbb F_2)\) is equivalent to a positive answer to Connes' question whether every factor of type \(\mathrm{II}_1\) with separable predual can be embedded into an ultrapower of the hyperfinite factor. By \cite{OA.2.05:JNVWY20} the answer to this question is negative.
 
 \section{Tensor products with operator systems}\label{oa:OA.2.05:g8}
 
@@ -3842,26 +3929,33 @@ Alternatively \(C_{k+1}=\sqrt{C_k\|V\|}\) starting at
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
-\begin{thebibliography}{Tak03b}
-\bibitem[AM03]{OA.2.05:AM03} Huzihiro Araki and Hajime Moriya, \emph{Joint extension of states of subsystems for a CAR system}, Communications in Mathematical Physics 237, 105–122, arXiv:math-ph/0306044, 2003.
+\begin{thebibliography}{JNVWY20}
 \bibitem[AO75]{OA.2.05:AO75} C. A. Akemann and P. A. Ostrand, \emph{On a tensor product C*-algebra associated with the free group on two generators}, Journal of the Mathematical Society of Japan 27, 1975.
+\bibitem[AM03]{OA.2.05:AM03} Huzihiro Araki and Hajime Moriya, \emph{Joint extension of states of subsystems for a CAR system}, Communications in Mathematical Physics 237, 105–122, arXiv:math-ph/0306044, 2003.
 \bibitem[Bla06a]{OA.2.05:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla06b]{OA.2.05:Bla06b} Bruce Blackadar, \emph{Operator Algebras}, 2006.
 \bibitem[Bla17b]{OA.2.05:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bro08]{OA.2.05:Bro08} Nathanial P. Brown, \emph{The symbiosis of C*- and W*-algebras}, arXiv:0812.1763v1, 2008.
 \bibitem[CE78]{OA.2.05:CE78} Man-Duen Choi and Edward G. Effros, \emph{Nuclear C*-algebras and the approximation property}, American Journal of Mathematics 100, 1978.
+\bibitem[Cho80]{OA.2.05:Cho80} M.-D. Choi, \emph{The full \(C^*\)-algebra of the free group on two generators}, Pacific J. Math. \textbf{87} (1980), 41--48.
+\bibitem[Coh79]{OA.2.05:Coh79} J. M. Cohen, \emph{\(C^*\)-algebras without idempotents}, J. Funct. Anal. \textbf{33} (1979), 211--216.
 \bibitem[Haa85a]{OA.2.05:Haa85a} Uffe Haagerup, \emph{The Grothendieck inequality for bilinear forms on C*-algebras}, Advances in Mathematics 56, 93–116, 1985.
-\bibitem[Hou13]{OA.2.05:Hou13} Cyril Houdayer, \emph{Von Neumann algebras with unique Cartan decomposition}, University of Copenhagen masterclass, October 2013, 2013.
 \bibitem[HP11]{OA.2.05:HP11} Kyung Hoon Han and Vern I. Paulsen, \emph{An approximation theorem for nuclear operator systems}, Journal of Functional Analysis 261, 999–1009, arXiv:1009.2541, 2011.
-\bibitem[Kat03]{OA.2.05:Kat03} Takeshi Katsura, \emph{On C*-algebras associated with C*-correspondences}, arXiv:math/0309088, 2003.
-\bibitem[Kir77]{OA.2.05:Kir77} Eberhard Kirchberg, \emph{C*-nuclearity implies CPAP}, Mathematische Nachrichten 76, 1977.
-\bibitem[KPTT11]{OA.2.05:KPTT11} Ali Şamil Kavruk, Vern I. Paulsen, Ivan G. Todorov and Mark Tomforde, \emph{Tensor products of operator systems}, Journal of Functional Analysis 261, 267–299, arXiv:0910.2210, 2011.
+\bibitem[Hou13]{OA.2.05:Hou13} Cyril Houdayer, \emph{Von Neumann algebras with unique Cartan decomposition}, University of Copenhagen masterclass, October 2013, 2013.
+\bibitem[JNVWY20]{OA.2.05:JNVWY20} Z. Ji, A. Natarajan, T. Vidick, J. Wright and H. Yuen, \emph{\(\mathrm{MIP}^*=\mathrm{RE}\)}, to appear in Ann. of Math., \href{https://arxiv.org/abs/2001.04383}{arXiv:2001.04383}.
 \bibitem[KS84]{OA.2.05:KS84} Sten Kaijser and Allan M. Sinclair, \emph{Projective tensor products of C*-algebras}, Mathematica Scandinavica 55, 161–187, 1984.
+\bibitem[Kat03]{OA.2.05:Kat03} Takeshi Katsura, \emph{On C*-algebras associated with C*-correspondences}, arXiv:math/0309088, 2003.
+\bibitem[KPTT11]{OA.2.05:KPTT11} Ali Şamil Kavruk, Vern I. Paulsen, Ivan G. Todorov and Mark Tomforde, \emph{Tensor products of operator systems}, Journal of Functional Analysis 261, 267–299, arXiv:0910.2210, 2011.
+\bibitem[Kir77]{OA.2.05:Kir77} Eberhard Kirchberg, \emph{C*-nuclearity implies CPAP}, Mathematische Nachrichten 76, 1977.
+\bibitem[Kir93]{OA.2.05:Kir93} E. Kirchberg, \emph{On nonsemisplit extensions, tensor products and exactness of group \(C^*\)-algebras}, Invent. Math. \textbf{112} (1993), 449--489.
+\bibitem[Kir94]{OA.2.05:Kir94} E. Kirchberg, \emph{Commutants of unitaries in UHF algebras and functorial properties of exactness}, J. Reine Angew. Math. \textbf{452} (1994), 39--77.
+\bibitem[Lan73]{OA.2.05:Lan73} E. C. Lance, \emph{On nuclear \(C^*\)-algebras}, J. Funct. Anal. \textbf{12} (1973), 157--176.
 \bibitem[MN79]{OA.2.05:MN79} F. J. Murray and J. von Neumann, \emph{Factor multiplication theorem}, Theory of Operator Algebras I, 1979.
 \bibitem[Pis13]{OA.2.05:Pis13} Gilles Pisier, \emph{Grothendieck’s Theorem}, past and present, expanded UNCUT version, 2013.
 \bibitem[Pis15]{OA.2.05:Pis15} Gilles Pisier, \emph{Grothendieck inequality}, random matrices and quantum expanders, Kyoto lectures, 2015.
-\bibitem[Sti55]{OA.2.05:Sti55} W. Forrest Stinespring, \emph{Positive functions on C*-algebras}, Proceedings of the American Mathematical Society 6, 1955.
+\bibitem[Pis96]{OA.2.05:Pis96} G. Pisier, \emph{A simple proof of a theorem of Kirchberg and related results on \(C^*\)-norms}, J. Operator Theory \textbf{35} (1996), 317--335.
 \bibitem[SW13]{OA.2.05:SW13} Aidan Sims and Dana P. Williams, \emph{An equivalence theorem for reduced Fell bundle C*-algebras}, New York Journal of Mathematics 19, 159–178, 2013.
+\bibitem[Sti55]{OA.2.05:Sti55} W. Forrest Stinespring, \emph{Positive functions on C*-algebras}, Proceedings of the American Mathematical Society 6, 1955.
 \bibitem[Tak03b]{OA.2.05:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak64]{OA.2.05:Tak64} Masamichi Takesaki, \emph{On the cross-norm of the direct product of C*-algebras}, Tôhoku Math. J. 16, 1964.
 \bibitem[Tak79]{OA.2.05:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.

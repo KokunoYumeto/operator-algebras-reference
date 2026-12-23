@@ -4,6 +4,7 @@
 \begin{chapterintro}
 The chapter develops calculus and holomorphy for functions with values in a Banach space, from power series and contour integrals to smooth inverses, fixed points and local flows. One-parameter groups are studied through their generators, analytic vectors and resolvents. Functions on a strip describe the analytic generator of such a group.
 \end{chapterintro}
+\begin{finished}Section~\ref{oa:OA.1.04:n-semigroups} of this chapter is finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:banach-riemann-integration-intervals-rectangles-parameters}{Riemann integration of Banach-valued functions and differentiation under the integral} \mainref{oa:banach-riemann-integration-intervals-rectangles-parameters}
@@ -37,6 +38,10 @@ The chapter develops calculus and holomorphy for functions with values in a Bana
 \item \unitlink{oa:spectral-power-domain-closed-strip-characterization}{Spectral power domains as closed-strip extension domains} \mainref{oa:spectral-power-domain-closed-strip-characterization}
 \item \unitlink{oa:closed-conjugate-involution-modular-polar-data}{Polar decomposition of a closed conjugate-linear involution} \mainref{oa:closed-conjugate-involution-modular-polar-data}
 \item \unitlink{oa:modft-the-norm-generator-of-real-line-fourier-modulation-has-exactly-the-functions-whose-coor}{Generator of Fourier modulation on the real line} \mainref{oa:modft-the-norm-generator-of-real-line-fourier-modulation-has-exactly-the-functions-whose-coor}
+\item \unitlink{oa:generators-of-contraction-semigroups}{Hille–Yosida theorem and Lumer–Phillips theorem} \mainref{oa:generators-of-contraction-semigroups}
+\item \unitlink{oa:chernoff-product-formula}{Chernoff's product formula} \mainref{oa:chernoff-product-formula}
+\item \unitlink{oa:trotter-product-formula-for-unbounded-generators}{Trotter's product formula} \mainref{oa:trotter-product-formula-for-unbounded-generators}
+\item \unitlink{oa:resolvent-convergence-implies-convergence-of-contraction-semigroups}{Trotter–Kato theorem on convergence of semigroups} \mainref{oa:resolvent-convergence-implies-convergence-of-contraction-semigroups}
 \end{mainresults}
 
 \section{Real analysis and calculus in normed spaces}\label{oa:OA.1.04:g1}
@@ -9265,6 +9270,111 @@ so \(B\xi_n\) converges. Closedness puts \(\xi\) in \(D(B)\) and identifies that
 \end{lemma}
 \unitrefs{\cite[{Definition 1.3 and Proposition 1.4 with proof p. 6; following bounded-closed-domain discussion p. 7; D017 bridge}]{OA.1.04:Sch12a}}
 
+\section[{Generators and product formulas\finmark}]{Generators and product formulas}\label{oa:OA.1.04:n-semigroups}
+
+A \emph{contraction semigroup} on a Banach space \(X\) is a family \((T_t)_{t\ge0}\) of operators with \(\|T_t\|\le1\), \(T_0=1\), \(T_sT_t=T_{s+t}\) and \(T_tx\to x\) as \(t\to0\) for all \(x\in X\). Its \emph{generator} \(G\) is defined by \(Gx=\lim_{t\to0}\frac1t(T_tx-x)\) on the subspace \(D(G)\) of those \(x\) for which the limit exists. The generator is closed and densely defined (\unitnumber{oa:semigroup-generator-density-invariance-closedness}{Proposition}), it determines the semigroup (\unitnumber{oa:strong-semigroup-determined-by-generator}{Proposition}), and we write \(T_t=e^{tG}\). For \(\lambda>0\) we have
+\[
+(\lambda-G)^{-1}x=\int_0^\infty e^{-\lambda t}T_tx\,dt\tag{1}
+\]
+(\unitnumber{oa:bounded-semigroup-laplace-resolvent}{Proposition}). An operator \(G\) with the domain \(D(G)\) is \emph{dissipative} if \(\|(\lambda-G)x\|\ge\lambda\|x\|\) for all \(x\in D(G)\) and \(\lambda>0\). This holds if for every \(x\in D(G)\) there is an \(f\in X^*\) with \(\|f\|=1\), \(f(x)=\|x\|\) and \(\operatorname{Re}f(Gx)\le0\), because then \(\|(\lambda-G)x\|\ge\operatorname{Re}f(\lambda x-Gx)\ge\lambda\|x\|\).
+
+\begin{theorem}[{The generators of contraction semigroups}\unittag{0JTY}]\label{oa:generators-of-contraction-semigroups}
+Let \(G\) be a densely defined operator on a Banach space \(X\). The following conditions are equivalent.
+\begin{enumerate}
+\item[(a)] \(G\) is the generator of a contraction semigroup.
+\item[(b)] \emph{(Hille and Yosida)} \(G\) is closed, every \(\lambda>0\) belongs to the resolvent set of \(G\), and \(\|\lambda(\lambda-G)^{-1}\|\le1\).
+\item[(c)] \emph{(Lumer and Phillips)} \(G\) is dissipative, and \(\lambda-G\) is surjective for some \(\lambda>0\).
+\end{enumerate}
+\end{theorem}
+\unitrefs{\cite{OA.1.04:Hil48}; \cite{OA.1.04:Yos48}; \cite{OA.1.04:LP61}}
+\begin{proof}
+(a) implies (b) by (1), and (b) implies (c).
+
+(c) implies (b): Let \(\lambda_0-G\) be surjective. Since \(G\) is dissipative, \(\lambda_0-G\) has an inverse with the norm at most \(1/\lambda_0\). So \(G\) is closed. Let \(\Lambda\) be the set of all \(\lambda>0\) in the resolvent set of \(G\). It is open, and \(\|(\lambda-G)^{-1}\|\le1/\lambda\) for \(\lambda\in\Lambda\). If \(\lambda\in\Lambda\) and \(|\mu-\lambda|<\lambda\), then \(\mu-G=(1+(\mu-\lambda)(\lambda-G)^{-1})(\lambda-G)\) is invertible. So \(\Lambda\) contains with \(\lambda\) the interval \((0,2\lambda)\), and hence \(\Lambda=(0,\infty)\).
+
+(b) implies (a): For \(\lambda>0\) let \(R_\lambda=(\lambda-G)^{-1}\) and
+\[
+G_\lambda=\lambda GR_\lambda=\lambda^2R_\lambda-\lambda .
+\]
+These are bounded operators that commute with each other, and \(\|e^{tG_\lambda}\|\le e^{-\lambda t}e^{\lambda t\|\lambda R_\lambda\|}\le1\). For \(x\in D(G)\) we have \(\lambda R_\lambda x-x=R_\lambda Gx\to0\) as \(\lambda\to\infty\). Since \(\|\lambda R_\lambda\|\le1\), it follows that \(\lambda R_\lambda x\to x\) for all \(x\in X\). So \(G_\lambda x=\lambda R_\lambda Gx\to Gx\) for \(x\in D(G)\). From
+\[
+e^{tG_\lambda}x-e^{tG_\mu}x=\int_0^te^{sG_\lambda}e^{(t-s)G_\mu}(G_\lambda-G_\mu)x\,ds
+\]
+we get \(\|e^{tG_\lambda}x-e^{tG_\mu}x\|\le t\|G_\lambda x-G_\mu x\|\). So for \(x\in D(G)\) the limit \(T_tx=\lim_\lambda e^{tG_\lambda}x\) exists, uniformly for \(t\) in bounded intervals. By continuity this is true for all \(x\in X\), and \((T_t)\) is a contraction semigroup. Let \(G'\) be its generator. For \(x\in D(G)\) we pass to the limit in \(e^{tG_\lambda}x-x=\int_0^te^{sG_\lambda}G_\lambda x\,ds\) and get \(T_tx-x=\int_0^tT_sGx\,ds\). So \(x\in D(G')\) and \(G'x=Gx\). Thus \(1-G'\) is an extension of \(1-G\). The first operator is injective and the second one is surjective. So they are equal.
+\end{proof}
+
+For example, let \(G\) be a closed densely defined operator on a Hilbert space such that \(\operatorname{Re}\langle Gx,x\rangle\le0\) for \(x\in D(G)\) and \(\operatorname{Re}\langle G^*y,y\rangle\le0\) for \(y\in D(G^*)\). Then \(G\) generates a contraction semigroup. For \(G\) is dissipative, the range of \(1-G\) is closed, and its orthogonal complement is the kernel of \(1-G^*\), which is \(0\). If \(A\) is self-adjoint, then this applies to \(iA\) and \(-iA\).
+
+\subsection*{Product formulas}
+
+\begin{theorem}[{Chernoff's product formula}\unittag{0JTZ}]\label{oa:chernoff-product-formula}
+Let \(G\) be the generator of a contraction semigroup on \(X\), let \(D\) be a core of \(G\), and let \(F(t)\), \(t\ge0\), be contractions on \(X\) with \(F(0)=1\) and
+\[
+\lim_{t\to0}\tfrac1t\bigl(F(t)x-x\bigr)=Gx\qquad(x\in D).
+\]
+Then \(\lim_nF(t/n)^nx=e^{tG}x\) for all \(x\in X\) and \(t\ge0\).
+\end{theorem}
+\unitrefs{\cite{OA.1.04:Che68}}
+
+\begin{corollary}[{Trotter's product formula}\unittag{0JU0}]\label{oa:trotter-product-formula-for-unbounded-generators}
+\leavevmode
+\begin{enumerate}
+\item[(a)] Let \(A\) and \(B\) be generators of contraction semigroups on \(X\). If the closure \(G\) of \(A+B\) with the domain \(D(A)\cap D(B)\) is the generator of a contraction semigroup, then \((e^{tA/n}e^{tB/n})^nx\to e^{tG}x\) for all \(x\in X\) and \(t\ge0\).
+\item[(b)] Let \(A\) and \(B\) be self-adjoint operators on a Hilbert space such that \(A+B\) is essentially self-adjoint on \(D(A)\cap D(B)\), and let \(C\) be the closure of \(A+B\). Then \((e^{itA/n}e^{itB/n})^n\to e^{itC}\) strongly for all \(t\in\mathbb R\). If \(A\) and \(B\) are bounded from below, then also \((e^{-tA/n}e^{-tB/n})^n\to e^{-tC}\) strongly for \(t\ge0\).
+\end{enumerate}
+\end{corollary}
+\unitrefs{\cite{OA.1.04:Tro59}; \cite{OA.1.04:Che68}}
+\begin{proof}
+(a) Let \(F(t)=e^{tA}e^{tB}\). For \(x\in D(A)\cap D(B)\) we have
+\[
+\tfrac1t(F(t)x-x)=e^{tA}\,\tfrac1t(e^{tB}x-x)+\tfrac1t(e^{tA}x-x)\to Bx+Ax .
+\]
+(b) We apply (a) to \(\pm iA\), \(\pm iB\) and \(\pm iC\), and to \(-A\), \(-B\), \(-C\), after adding constants to \(A\) and \(B\).
+\end{proof}
+
+\begin{lemma}[{Chernoff's lemma on powers of contractions}\unittag{0JU1}]\label{oa:chernoff-square-root-lemma}
+If \(S\) is a contraction on \(X\), then \(\|e^{n(S-1)}x-S^nx\|\le\sqrt n\,\|Sx-x\|\) for \(x\in X\) and \(n\in\mathbb N\).
+\end{lemma}
+\unitrefs{\cite{OA.1.04:Che68}}
+\begin{proof}
+We have \(\|S^kx-S^nx\|\le|k-n|\,\|Sx-x\|\) and \(e^{n(S-1)}x-S^nx=e^{-n}\sum_k\frac{n^k}{k!}(S^kx-S^nx)\). By the Cauchy--Schwarz inequality \(e^{-n}\sum_k\frac{n^k}{k!}|k-n|\le\bigl(e^{-n}\sum_k\frac{n^k}{k!}(k-n)^2\bigr)^{1/2}=\sqrt n\), because the Poisson distribution with the mean \(n\) has the variance \(n\).
+\end{proof}
+
+\begin{lemma}[{Convergence of the resolvents implies convergence of the semigroups (Trotter and Kato)}\unittag{0JU2}]\label{oa:resolvent-convergence-implies-convergence-of-contraction-semigroups}
+Let \(G\) be the generator of a contraction semigroup, and let \(G_s\), \(s>0\), be generators of contraction semigroups with \((1-G_s)^{-1}x\to(1-G)^{-1}x\) as \(s\to0\) for all \(x\in X\). Then \(e^{tG_s}x\to e^{tG}x\) for all \(x\in X\) and \(t\ge0\).
+\end{lemma}
+\unitrefs{\cite{OA.1.04:Tro58}; \cite{OA.1.04:Kat59}}
+\begin{proof}
+Let \(R=(1-G)^{-1}\) and \(R_s=(1-G_s)^{-1}\). The derivative of \(r\mapsto e^{(t-r)G_s}R_se^{rG}Rx\) is \(e^{(t-r)G_s}(R-R_s)e^{rG}x\), because
+\[
+-G_sR_sR+R_sGR=(1-R_s)R+R_s(R-1)=R-R_s .
+\]
+Hence \(R_s(e^{tG}-e^{tG_s})Rx=\int_0^te^{(t-r)G_s}(R-R_s)e^{rG}x\,dr\to0\) by dominated convergence. With \(z=Rx\) it follows that
+\[
+e^{tG}Rz-e^{tG_s}Rz=(R-R_s)e^{tG}z+R_s(e^{tG}-e^{tG_s})z+e^{tG_s}(R_s-R)z\to0 .
+\]
+The vectors \(Rz=R^2x\) are dense in \(X\), and all operators \(e^{tG_s}\) are contractions.
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:chernoff-product-formula}{Theorem}]
+We may assume that \(t>0\). For \(s>0\) let \(G_s=\frac1s(F(s)-1)\). Then \(\|e^{tG_s}\|\le e^{-t/s}e^{t\|F(s)\|/s}\le1\), and \(G_sx\to Gx\) for \(x\in D\). For \(x=(1-G)y\) with \(y\in D\) we get
+\[
+\begin{aligned}
+(1-G_s)^{-1}x-(1-G)^{-1}x&=(1-G_s)^{-1}\bigl((1-G)y-(1-G_s)y\bigr)\\
+&=(1-G_s)^{-1}(G_sy-Gy)\to0 .
+\end{aligned}
+\]
+These \(x\) are dense in \(X\), because \(D\) is a core. So the hypothesis of \unitnumber{oa:resolvent-convergence-implies-convergence-of-contraction-semigroups}{Lemma} is satisfied, and \(e^{tG_s}x\to e^{tG}x\) for all \(x\). Let \(s=t/n\) and \(S=F(t/n)\). Then \(e^{n(S-1)}=e^{tG_{t/n}}\), and \unitnumber{oa:chernoff-square-root-lemma}{Lemma} gives for \(x\in D\)
+\[
+\|e^{tG_{t/n}}x-F(t/n)^nx\|\le\sqrt n\,\|F(t/n)x-x\|=\frac t{\sqrt n}\,\|G_{t/n}x\|\to0 .
+\]
+So \(F(t/n)^nx\to e^{tG}x\) for \(x\in D\), and then for all \(x\in X\).
+\end{proof}
+
+\subsection*{Notes}
+
+\unitnumber{oa:generators-of-contraction-semigroups}{Theorem} was proved by Hille \cite{OA.1.04:Hil48} and Yosida \cite{OA.1.04:Yos48}; the proof with the operators \(G_\lambda\) is that of Yosida. The criterion (c) is due to Lumer and Phillips \cite{OA.1.04:LP61}. Trotter proved \unitnumber{oa:trotter-product-formula-for-unbounded-generators}{Corollary} in \cite{OA.1.04:Tro59}, and Chernoff \cite{OA.1.04:Che68} found the short proof given here. \unitnumber{oa:resolvent-convergence-implies-convergence-of-contraction-semigroups}{Lemma} is from \cite{OA.1.04:Tro58}, with a correction by Kato \cite{OA.1.04:Kat59}. If \(A\) and \(B\) are positive self-adjoint operators, then the second formula in part (b) is true for every pair and \(t>0\), with the closed sum of the quadratic forms in place of \(C\) \cite{OA.1.04:Kat78}. The domain of this sum need not be dense in the Hilbert space; then \(e^{-tC}\) stands for the semigroup on the closure of the domain, extended by \(0\) on the orthogonal complement.
+
 \section{Unitary groups and Stone's theorem}\label{oa:OA.1.04:g12}
 
 \subsection{Stone unitary groups}\label{oa:OA.1.04:s57}
@@ -9884,7 +9994,7 @@ On \(C_c^1(\mathbb R)\), \(Hf=if'\). For left rotation on \(L^2(\mathbb T)\), th
 \end{example}
 \unitrefs{\cite[{§7.1 equation (7.3) p. 187; Lemma 7.1 with proof pp. 187–188; Lemma 7.2 p. 188 is left as an exercise; Theorem 7.4 and full inversion proof p. 189}]{OA.1.04:Tes14a}; \cite[{Example 5.3 p. 93 and Proposition 6.1 with proof pp. 118–119; the classical real multiplication operator and its exact exponential derivative domain}]{OA.1.04:Sch12a}; \cite[{rescale the circle period from2π to1}]{OA.1.04:Rud87}}
 \begin{proof}
-\unitnumber{oa:abelian-group-von-neumann-fourier-model}{Theorem} gives (30)'s projection formula, because inversion on the dual coordinate is \(\xi\mapsto-\xi\). Integrating \(2\pi\eta\) against this reflected measure, with the truncations of \unitnumber{oa:real-pvm-integrals-full-generator-domain}{Lemma}, gives multiplication by \(-2\pi\xi\) and the displayed domain.
+\unitnumber{oa:abelian-measure-models-doubled-interval-multiplication}{Example} gives (30)'s projection formula, because inversion on the dual coordinate is \(\xi\mapsto-\xi\). Integrating \(2\pi\eta\) against this reflected measure, with the truncations of \unitnumber{oa:real-pvm-integrals-full-generator-domain}{Lemma}, gives multiplication by \(-2\pi\xi\) and the displayed domain.
 
 For \(f\in C_c^1(\mathbb R)\), both \(f\) and \(f'\) belong to \(L^1\cap L^2\). Integration by parts, as proved in real calculus \unitnumber{oa:lebesgue-parts-substitution-endpoint-limits}{Lemma}, gives
 \(\widehat{f'}(\xi)=2\pi i\xi\widehat f(\xi)\), with zero boundary terms. Plancherel then puts \(f\) in the domain in (30), and
@@ -9898,7 +10008,7 @@ For \(f\in C_c^1(\mathbb R)\), both \(f\) and \(f'\) belong to \(L^1\cap L^2\). 
 \end{setting}
 \begin{lemma}[{The integer-frequency diagonal unitaries form a weakly continuous family}\unittag{00RW}]\label{oa:diagonal-unitary-continuous-coefficient-family}
 \insetting{oa:OA.1.04:e159}
-Let \(\mathcal K=\ell^2(\mathbb Z)\) with basis \((\varepsilon_m)\), and for \(\gamma\in[0,1)\) let \(u_\gamma\) be the unitary with \(u_\gamma\varepsilon_m=e^{2\pi i\gamma m}\varepsilon_m\). Then \(\langle u_\gamma\xi,\eta\rangle=\sum_me^{2\pi i\gamma m}\langle\xi,\varepsilon_m\rangle\langle\varepsilon_m,\eta\rangle\) is continuous in \(\gamma\), so by \unitnumber{oa:effros-standard-von-neumann-algebra-structure}{Theorem}(3) the map \(\gamma\mapsto M(\gamma)=\{u_\gamma,u_\gamma^*\}''\) is Borel. Its values are these.
+Let \(\mathcal K=\ell^2(\mathbb Z)\) with basis \((\varepsilon_m)\), and for \(\gamma\in[0,1)\) let \(u_\gamma\) be the unitary with \(u_\gamma\varepsilon_m=e^{2\pi i\gamma m}\varepsilon_m\). Then \(\langle u_\gamma\xi,\eta\rangle=\sum_me^{2\pi i\gamma m}\langle\xi,\varepsilon_m\rangle\langle\varepsilon_m,\eta\rangle\) is continuous in \(\gamma\), so by \unitnumber{oa:von-neumann-algebras-standard-borel-space}{Theorem} the map \(\gamma\mapsto M(\gamma)=\{u_\gamma,u_\gamma^*\}''\) is Borel. Its values are these.
 \end{lemma}
 \unitrefs{\cite[{Opening characterization p. 1153; Theorem 3 and Corollaries 1–3 pp. 1158–1161, especially the countable Borel-generator characterization following Corollary 3 p. 1161}]{OA.1.04:Eff65a}}
 
@@ -18407,57 +18517,60 @@ As a positive-characteristic example, take \(K=\mathbb F_4((t))\). Its compact r
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Viz26b}
-\bibitem[AC72]{OA.1.04:AC72} Richard Aron and Joseph A. Cima, \emph{A theorem on holomorphic mappings into Banach spaces with basis}, 1972.
+\bibitem[Tra00]{OA.1.04:Tra00} Transactions of the American Mathematical Society 1, 1900.
+\bibitem[Feb20a]{OA.1.04:Feb20a} version 13 February 2020, file 241Functional\_2020\_Ver4.pdf.
+\bibitem[Feb20b]{OA.1.04:Feb20b} version 13 February 2020, \emph{Corollaries 2.15–2.16}, file 241Functional\_2020\_Ver4.pdf.
 \bibitem[Ahl79]{OA.1.04:Ahl79} Lars V. Ahlfors, \emph{Complex Analysis: An Introduction to the Theory of Analytic Functions of One Complex Variable}, third edition, 1979.
+\bibitem[AZ05]{OA.1.04:AZ05} Huzihiro Araki and László Zsidó, \emph{Extension of the structure theorem of Borchers and its application to half-sided modular inclusions}, 2005, arXiv:math/0412061v3, 14 September 2005.
 \bibitem[AN00]{OA.1.04:AN00} W. Arendt and N. Nikolski, \emph{Vector-valued holomorphic functions revisited}, 2000.
+\bibitem[AVV26]{OA.1.04:AVV26} Wolfgang Arendt and Hendrik Vogt and Jürgen Voigt, \emph{Form Methods for Evolution Equations}, 2026.
+\bibitem[WV26]{OA.1.04:WV26} Wolfgang Arendt, Hendrik Vogt and Jürgen Voigt, \emph{Form Methods for Evolution Equations}, 2026.
+\bibitem[AC72]{OA.1.04:AC72} Richard Aron and Joseph A. Cima, \emph{A theorem on holomorphic mappings into Banach spaces with basis}, 1972.
 \bibitem[AN04]{OA.1.04:AN04} Robert B. Ash and W. P. Novinger, \emph{Complex Variables}, 2004.
 \bibitem[Aur07]{OA.1.04:Aur07} Kartik Venkatram with Denis Auroux, \emph{Geometry of Manifolds}, MIT 18.966, lecture 17, 2007.
-\bibitem[AVV26]{OA.1.04:AVV26} Wolfgang Arendt and Hendrik Vogt and Jürgen Voigt, \emph{Form Methods for Evolution Equations}, 2026.
 \bibitem[Axl24b]{OA.1.04:Axl24b} Sheldon Axler, \emph{Linear Algebra Done Right (4th ed.; author PDF revised26November2026)}, 2024.
-\bibitem[AZ05]{OA.1.04:AZ05} Huzihiro Araki and László Zsidó, \emph{Extension of the structure theorem of Borchers and its application to half-sided modular inclusions}, 2005, arXiv:math/0412061v3, 14 September 2005.
 \bibitem[Bal06]{OA.1.04:Bal06} Werner Ballmann, \emph{Lectures on Kähler Manifolds}, 2006.
 \bibitem[BEH+16]{OA.1.04:BEH+16} Jussi Behrndt, Pavel Exner, Markus Holzmann and Vladimir Lotoreichik, \emph{On the spectral properties of Dirac operators with electrostatic δ-shell interactions}, 2016.
 \bibitem[Ber14]{OA.1.04:Ber14} Victor Beresnevich, \emph{Metric Number Theory: Year 4 Lecture Notes}, 2014.
-\bibitem[BFC+11]{OA.1.04:BFC+11} András Bátkai, Bálint Farkas, Petra Csomós and Alexander Ostermann, \emph{Operator Semigroups for Numerical Analysis}, 2011–2012.
 \bibitem[Bla06a]{OA.1.04:Bla06a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, 2006; author revision 2017.
 \bibitem[Bla17a]{OA.1.04:Bla17a} Bruce Blackadar, \emph{Operator Algebras: Theory of C*-Algebras and von Neumann Algebras}, revised author version, 2017.
 \bibitem[Bla17b]{OA.1.04:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bla26]{OA.1.04:Bla26} Bruce Blackadar, \emph{Real Analysis}, Incomplete Preliminary Edition, 2026.
 \bibitem[BM08]{OA.1.04:BM08} J. A. Bondy and U. S. R. Murty, \emph{Graph Theory}, 2008.
+\bibitem[BFC+11]{OA.1.04:BFC+11} András Bátkai, Bálint Farkas, Petra Csomós and Alexander Ostermann, \emph{Operator Semigroups for Numerical Analysis}, 2011–2012.
+\bibitem[Cal64]{OA.1.04:Cal64} Alberto P. Calderón, \emph{Intermediate spaces and interpolation, the complex method}, Studia Mathematica 24(2) (1964), 113–190; DOI 10.4064/sm-24-2-113-190, 1964.
 \bibitem[Cal22]{OA.1.04:Cal22} Danny Calegari, \emph{Introduction to Differential Geometry}, preliminary version, 26 May 2022.
 \bibitem[Cal22a]{OA.1.04:Cal22a} Danny Calegari, \emph{Introduction to Differential Geometry; preliminary version 26 May 2022}, University of Chicago author notes, 2022.
-\bibitem[Cal64]{OA.1.04:Cal64} Alberto P. Calderón, \emph{Intermediate spaces and interpolation, the complex method}, Studia Mathematica 24(2) (1964), 113–190; DOI 10.4064/sm-24-2-113-190, 1964.
 \bibitem[Cas20]{OA.1.04:Cas20} Bill Casselman, \emph{Variations on a theorem of Émile Borel}, 2020.
+\bibitem[Che68]{OA.1.04:Che68} P. R. Chernoff, \emph{Note on product formulas for operator semigroups}, J. Funct. Anal. \textbf{2} (1968), 238--242.
+\bibitem[CZ76]{OA.1.04:CZ76} Ioana Ciorănescu and László Zsidó, \emph{Analytic generators for one-parameter groups}, 1976.
 \bibitem[CM08]{OA.1.04:CM08} Alain Connes and Matilde Marcolli, \emph{Noncommutative Geometry}, Quantum Fields and Motives, published AMS edition, 2008.
 \bibitem[Con73]{OA.1.04:Con73} Alain Connes, \emph{Une classification des facteurs de type III}, Ann, 1973.
 \bibitem[Cona]{OA.1.04:Cona} Keith Conrad, \emph{The Gaussian Integral}, n.d..
 \bibitem[Cor25]{OA.1.04:Cor25} Thiago Carvalho Corso, \emph{A generalized three lines lemma in Hardy-like spaces}, arXiv version 2, 2025.
 \bibitem[Cor26]{OA.1.04:Cor26} Thiago Carvalho Corso, \emph{A Generalized Three Lines Lemma in Hardy-like Spaces}, 2026.
 \bibitem[Cra19a]{OA.1.04:Cra19a} Marius Crainic, \emph{Inleiding Topologie: Lecture Notes}, 2019.
-\bibitem[CZ76]{OA.1.04:CZ76} Ioana Ciorănescu and László Zsidó, \emph{Analytic generators for one-parameter groups}, 1976.
 \bibitem[Dae77]{OA.1.04:Dae77} Alfons Van Daele, \emph{A bounded operator approach to Tomita–Takesaki theory}, 1977.
 \bibitem[Daw21]{OA.1.04:Daw21} Matthew Daws, \emph{One-parameter isometry groups and inclusions between operator algebras}, 2021.
-\bibitem[Dix71]{OA.1.04:Dix71} John D. Dixon, \emph{A Brief Proof of Cauchy’s Integral Theorem}, Cauchy’s theorem (i)–(ii), 1971.
 \bibitem[DP06]{OA.1.04:DP06} Jan Dereziński and Claude-Alain Pillet, \emph{KMS states}, 2006.
+\bibitem[Dix71]{OA.1.04:Dix71} John D. Dixon, \emph{A Brief Proof of Cauchy’s Integral Theorem}, Cauchy’s theorem (i)–(ii), 1971.
 \bibitem[Dri20]{OA.1.04:Dri20} Bruce K. Driver, \emph{Functional Analysis Tools with Examples}, 2020.
 \bibitem[Eff65a]{OA.1.04:Eff65a} Edward G. Effros, \emph{The Borel space of von Neumann algebras on a separable Hilbert space}, 1965.
 \bibitem[EN00]{OA.1.04:EN00} Klaus-Jochen Engel and Rainer Nagel, \emph{One-Parameter Semigroups for Linear Evolution Equations}, 2000.
 \bibitem[Etia]{OA.1.04:Etia} Pavel Etingof, \emph{18.745: Lie Groups and Lie Algebras, I}, Massachusetts Institute of Technology author lecture notes, undated.
 \bibitem[Exe26]{OA.1.04:Exe26} Ruy Exel, \emph{Flows on uniform Roe algebras}, 2026, arXiv:2411.06999v2; inspected manuscript dated 13 November 2026.
 \bibitem[Far18]{OA.1.04:Far18} Gabriele Farina, \emph{Unconstrained Minima and Small Gradients}, 2018 (URL-dated).
-\bibitem[Feb20a]{OA.1.04:Feb20a} version 13 February 2020, file 241Functional\_2020\_Ver4.pdf.
-\bibitem[Feb20b]{OA.1.04:Feb20b} version 13 February 2020, \emph{Corollaries 2.15–2.16}, file 241Functional\_2020\_Ver4.pdf.
 \bibitem[Fol26a]{OA.1.04:Fol26a} Gerald B. Folland, \emph{Errata to Real Analysis}, second edition, sixth and later printings, 2026.
 \bibitem[Fol99a]{OA.1.04:Fol99a} Gerald B. Folland, \emph{Real Analysis: Modern Techniques and Their Applications}, second edition, 1999.
 \bibitem[Fol99b]{OA.1.04:Fol99b} Gerald B. Folland, \emph{Real Analysis}, Modern Techniques and Their Applications, second edition, 1999.
 \bibitem[Fre00]{OA.1.04:Fre00} David H. Fremlin, \emph{Measure Theory}, 2000.
 \bibitem[Fre01a]{OA.1.04:Fre01a} D. H. Fremlin, \emph{Measure Theory}, 2001; online chapter versions as individually noted.
 \bibitem[Fuk]{OA.1.04:Fuk} Lenny Fukshansky, \emph{Geometric Number Theory}, Author lecture notes, Claremont McKenna College, undated.
+\bibitem[GQ26b]{OA.1.04:GQ26b} Jean Gallier and Jocelyn Quaintance, \emph{Fundamentals of Optimization Theory With Applications to Machine Learning}, 2026.
+\bibitem[GQ26c]{OA.1.04:GQ26c} Jean Gallier and Jocelyn Quaintance, \emph{Fundamentals of Optimization Theory}, with Applications to Machine Learning, 2026.
 \bibitem[Gar22]{OA.1.04:Gar22} Paul Garrett, 2022.
 \bibitem[Glu26]{OA.1.04:Glu26} Jochen Glück, \emph{Functional Analysis 1: Advanced Spectral Theory and Functional Calculus}, 2026.
 \bibitem[Gou00]{OA.1.04:Gou00} Édouard Goursat, \emph{Sur la définition générale des fonctions analytiques}, d'après Cauchy, 1900.
-\bibitem[GQ26b]{OA.1.04:GQ26b} Jean Gallier and Jocelyn Quaintance, \emph{Fundamentals of Optimization Theory With Applications to Machine Learning}, 2026.
-\bibitem[GQ26c]{OA.1.04:GQ26c} Jean Gallier and Jocelyn Quaintance, \emph{Fundamentals of Optimization Theory}, with Applications to Machine Learning, 2026.
 \bibitem[GS25]{OA.1.04:GS25} Lars Grüne and Michael Stoll, \emph{Foundations of Higher Mathematics}, 2025–2026.
 \bibitem[Haa18]{OA.1.04:Haa18} Markus Haase, \emph{Lectures on Functional Calculus}, 2018.
 \bibitem[Haa20a]{OA.1.04:Haa20a} Markus Haase, \emph{The Functional Calculus Approach to the Spectral Theorem}, 2020.
@@ -18465,14 +18578,17 @@ As a positive-characteristic example, take \(K=\mathbb F_4((t))\). Its compact r
 \bibitem[Has16]{OA.1.04:Has16} Friedrich Haslinger, \emph{Complex Analysis: A Functional Analytic Approach (author manuscript)}, 2016 (manuscript PDF).
 \bibitem[Hat02]{OA.1.04:Hat02} Allen Hatcher, \emph{Algebraic Topology}, 2002.
 \bibitem[Hau14]{OA.1.04:Hau14} Felix Hausdorff, \emph{Grundzüge der Mengenlehre}, 1914.
+\bibitem[HW08]{OA.1.04:HW08} Sigurdur Helgason and Zuoqin Wang, \emph{Functions of a Complex Variable}, 2008.
 \bibitem[Hia20a]{OA.1.04:Hia20a} Fumio Hiai, \emph{Concise lectures on selected topics of von Neumann algebras}, 2020.
 \bibitem[Hia20c]{OA.1.04:Hia20c} Fumio Hiai, \emph{Lectures on von Neumann algebras}, arXiv:2004.02383v1, 2020.
-\bibitem[HN01]{OA.1.04:HN01} John K. Hunter and Bruno Nachtergaele, \emph{Applied Analysis}, 2001.
+\bibitem[Hil48]{OA.1.04:Hil48} E. Hille, \emph{Functional Analysis and Semi-Groups}, Amer. Math. Soc. Colloq. Publ. \textbf{31}, New York, 1948.
 \bibitem[Hol15]{OA.1.04:Hol15} Tyler Holden, \emph{MAT237 Lecture Notes}, 2015.
+\bibitem[HN01]{OA.1.04:HN01} John K. Hunter and Bruno Nachtergaele, \emph{Applied Analysis}, 2001.
 \bibitem[Hun14a]{OA.1.04:Hun14a} John K. Hunter, \emph{An Introduction to Real Analysis}, 2014.
-\bibitem[HW08]{OA.1.04:HW08} Sigurdur Helgason and Zuoqin Wang, \emph{Functions of a Complex Variable}, 2008.
 \bibitem[Jam24]{OA.1.04:Jam24} G. J. O. Jameson, \emph{Basic theory of the gamma function derived from Euler’s limit definition}, 2024.
 \bibitem[Kad51]{OA.1.04:Kad51} Richard V. Kadison, \emph{Isometries of Operator Algebras}, 1951.
+\bibitem[Kat59]{OA.1.04:Kat59} T. Kato, \emph{Remarks on pseudo-resolvents and infinitesimal generators of semi-groups}, Proc. Japan Acad. \textbf{35} (1959), 467--468.
+\bibitem[Kat78]{OA.1.04:Kat78} T. Kato, \emph{Trotter's product formula for an arbitrary pair of self-adjoint contraction semigroups}, Topics in Functional Analysis, Adv. in Math. Suppl. Stud. \textbf{3}, Academic Press, New York, 1978, 185--195.
 \bibitem[Kat95]{OA.1.04:Kat95} Tosio Kato, \emph{Perturbation Theory for Linear Operators}, 1995.
 \bibitem[Kus97a]{OA.1.04:Kus97a} Johan Kustermans, \emph{One-parameter representations on C*-algebras}, 1997, arXiv:funct-an/9707009v1.
 \bibitem[Leb21]{OA.1.04:Leb21} Jiří Lebl, \emph{Basic Analysis I: Introduction to Real Analysis}, 2021.
@@ -18486,20 +18602,22 @@ As a positive-characteristic example, take \(K=\mathbb F_4((t))\). Its compact r
 \bibitem[Lee03]{OA.1.04:Lee03} John M. Lee, \emph{Introduction to Smooth Manifolds}, first edition, 2003.
 \bibitem[Lee13]{OA.1.04:Lee13} John M. Lee, \emph{Introduction to Smooth Manifolds}, second edition, 2013.
 \bibitem[LS90]{OA.1.04:LS90} Lynn H. Loomis and Shlomo Sternberg, \emph{Advanced Calculus}, revised edition, 1990.
+\bibitem[LP61]{OA.1.04:LP61} G. Lumer and R. S. Phillips, \emph{Dissipative operators in a Banach space}, Pacific J. Math. \textbf{11} (1961), 679--698.
 \bibitem[Maj26]{OA.1.04:Maj26} Arup Majumdar, \emph{Unbounded Antilinear Operators on Hilbert Spaces}, 2026.
-\bibitem[Mar17]{OA.1.04:Mar17} Ioan Mărcuț, \emph{Manifolds: Lecture Notes}, Fall 2017, 2017.
 \bibitem[McM25]{OA.1.04:McM25} Curtis T. McMullen, \emph{Advanced Complex Analysis}, Course Notes, Harvard University, Math 213a, 2025.
 \bibitem[Mei]{OA.1.04:Mei} Eckhard Meinrenken, \emph{Principal bundles and connections}, n.d..
 \bibitem[Mil20]{OA.1.04:Mil20} James S. Milne, \emph{Algebraic Number Theory}, 2020.
 \bibitem[Mun00]{OA.1.04:Mun00} James R. Munkres, \emph{Topology}, second edition, 2000.
+\bibitem[Mar17]{OA.1.04:Mar17} Ioan Mărcuț, \emph{Manifolds: Lecture Notes}, Fall 2017, 2017.
 \bibitem[Nag00]{OA.1.04:Nag00} Rainer Nagel, \emph{One-Parameter Semigroups for Linear Evolution Equations}, 2000.
+\bibitem[NO17]{OA.1.04:NO17} Karl-Hermann Neeb and Gestur Ólafsson, \emph{Antiunitary representations and modular theory}, 2017.
 \bibitem[Nee10]{OA.1.04:Nee10} Karl-Hermann Neeb, \emph{An Introduction to Unitary Representations of Lie Groups}, 2010.
 \bibitem[Nee22]{OA.1.04:Nee22} Jan van Neerven, \emph{Functional Analysis}, first edition, arXiv version 4, 2022.
 \bibitem[Nel59]{OA.1.04:Nel59} Edward Nelson, \emph{Analytic Vectors}, 1959.
 \bibitem[Nik00]{OA.1.04:Nik00} N. Nikolski, \emph{Vector-valued holomorphic functions revisited}, 2000.
-\bibitem[NO17]{OA.1.04:NO17} Karl-Hermann Neeb and Gestur Ólafsson, \emph{Antiunitary representations and modular theory}, 2017.
 \bibitem[Olv26]{OA.1.04:Olv26} Frank W. J. Olver, \emph{Elementary Functions}, 2026.
 \bibitem[Por25]{OA.1.04:Por25} Jim Portegies, \emph{Lecture notes analysis}, 2025.
+\bibitem[RV99]{OA.1.04:RV99} Dinakar Ramakrishnan and Robert J. Valenza, \emph{Fourier Analysis on Number Fields}, Springer, Graduate Texts in Mathematics 186, 1999.
 \bibitem[RD77]{OA.1.04:RD77} Marc A. Rieffel, Alfons Van Daele, \emph{A bounded operator approach to Tomita–Takesaki theory}, 1977.
 \bibitem[RO26]{OA.1.04:RO26} Ranjan Roy and Frank W. J. Olver, \emph{Elementary Functions}, NIST Digital Library of Mathematical Functions, 2026.
 \bibitem[ROAW26]{OA.1.04:ROAW26} Ranjan Roy, Frank W. J. Olver, Richard A. Askey, Roderick Wong and William P. Reinhardt, \emph{Algebraic and Analytic Methods}, NIST Digital Library of Mathematical Functions, Chapter 1, version 1.2.8, 15 September 2026, 2026.
@@ -18507,25 +18625,24 @@ As a positive-characteristic example, take \(K=\mathbb F_4((t))\). Its compact r
 \bibitem[Rud76a]{OA.1.04:Rud76a} Walter Rudin, \emph{Principles of Mathematical Analysis (3rd ed.)}, 1976.
 \bibitem[Rud76b]{OA.1.04:Rud76b} Walter Rudin, \emph{Principles of Mathematical Analysis}, third edition, 1976.
 \bibitem[Rud87]{OA.1.04:Rud87} Walter Rudin, \emph{Real and Complex Analysis}, third edition, 1987.
-\bibitem[RV99]{OA.1.04:RV99} Dinakar Ramakrishnan and Robert J. Valenza, \emph{Fourier Analysis on Number Fields}, Springer, Graduate Texts in Mathematics 186, 1999.
 \bibitem[Ryz08a]{OA.1.04:Ryz08a} Lenya Ryzhik, \emph{Lecture notes for Math 205A}, 4 December 2008.
 \bibitem[Ryz08b]{OA.1.04:Ryz08b} Lenya Ryzhik, \emph{Lecture notes for Math205A}, 2008.
 \bibitem[Sal20]{OA.1.04:Sal20} Dietmar A. Salamon, \emph{Measure and Integration}, 2020.
-\bibitem[San07]{OA.1.04:San07} József Sándor, \emph{A Note on Certain Jordan Type Inequalities}, 2007.
 \bibitem[Sch11b]{OA.1.04:Sch11b} Pierre Schapira, \emph{Differential Calculus}, 2011.
-\bibitem[Sch12a]{OA.1.04:Sch12a} Konrad Schmüdgen, \emph{Unbounded Self-adjoint Operators on Hilbert Space}, 2012.
 \bibitem[Sch23a]{OA.1.04:Sch23a} Thomas Schlumprecht, \emph{Course Notes for Functional Analysis I}, Math 655-601, Fall 2021, 2023.
+\bibitem[Sch12a]{OA.1.04:Sch12a} Konrad Schmüdgen, \emph{Unbounded Self-adjoint Operators on Hilbert Space}, 2012.
 \bibitem[Sch26]{OA.1.04:Sch26} Konrad Schmüdgen, \emph{Antilinear Normal Operators on Hilbert Space}, 2026.
 \bibitem[Sha03]{OA.1.04:Sha03} Rami Shakarchi, \emph{Complex Analysis}, 2003; read camera-ready copy dated20October2007.
 \bibitem[Sha12]{OA.1.04:Sha12} Orr Moshe Shalit, \emph{Advanced Analysis}, 2 November 2012.
 \bibitem[Shu26]{OA.1.04:Shu26} Jerry Shurman, \emph{Compactness and Uniformity}, n.d.; current file modified 2026-06-07.
 \bibitem[Spi65]{OA.1.04:Spi65} Michael Spivak, \emph{Calculus on Manifolds}, 1965.
-\bibitem[SS03]{OA.1.04:SS03} Elias M. Stein and Rami Shakarchi, \emph{Complex Analysis}, Princeton Lectures in Analysis II, 2003.
 \bibitem[Sta21]{OA.1.04:Sta21} John Stalker, \emph{MAU22200 Lecture 19}, Slides 7 and 8, Properties and Two proofs (PDF pp. 7–8), 2021.
+\bibitem[SS03]{OA.1.04:SS03} Elias M. Stein and Rami Shakarchi, \emph{Complex Analysis}, Princeton Lectures in Analysis II, 2003.
 \bibitem[Ste90]{OA.1.04:Ste90} Shlomo Sternberg, \emph{Advanced Calculus}, revised edition, 1990.
 \bibitem[Sto07]{OA.1.04:Sto07} Michael Stoll, \emph{Introductory Complex Analysis}, 2007.
 \bibitem[Sto14]{OA.1.04:Sto14} Günter Stolz, \emph{Self-adjoint operators and solving the Schrödinger equation}, Author tutorial notes, 13 June 2014, 2014.
 \bibitem[Sto30]{OA.1.04:Sto30} M. H. Stone, \emph{Linear Transformations in Hilbert Space. III}, 1930.
+\bibitem[San07]{OA.1.04:San07} József Sándor, \emph{A Note on Certain Jordan Type Inequalities}, 2007.
 \bibitem[Tak03a]{OA.1.04:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak03b]{OA.1.04:Tak03b} Masamichi Takesaki, \emph{Theory of Operator Algebras III}, 2003.
 \bibitem[Tak79]{OA.1.04:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
@@ -18535,7 +18652,8 @@ As a positive-characteristic example, take \(K=\mathbb F_4((t))\). Its compact r
 \bibitem[Tes12]{OA.1.04:Tes12} Gerald Teschl, \emph{Ordinary Differential Equations and Dynamical Systems}, 2012.
 \bibitem[Tes14a]{OA.1.04:Tes14a} Gerald Teschl, \emph{Mathematical Methods in Quantum Mechanics}, second edition, 2014.
 \bibitem[Tes14b]{OA.1.04:Tes14b} Gerald Teschl, \emph{Mathematical Methods in Quantum Mechanics: With Applications to Schrödinger Operators}, second edition, 2014.
-\bibitem[Tra00]{OA.1.04:Tra00} Transactions of the American Mathematical Society 1, 1900.
+\bibitem[Tro58]{OA.1.04:Tro58} H. F. Trotter, \emph{Approximation of semi-groups of operators}, Pacific J. Math. \textbf{8} (1958), 887--919.
+\bibitem[Tro59]{OA.1.04:Tro59} H. F. Trotter, \emph{On the product of semi-groups of operators}, Proc. Amer. Math. Soc. \textbf{10} (1959), 545--551.
 \bibitem[Viz26a]{OA.1.04:Viz26a} Vizeff, \emph{Complex Analysis}, Berkeley Spring 2026, 2026.
 \bibitem[Viz26b]{OA.1.04:Viz26b} Vizeff, \emph{Lecture11: applications of Cauchy’s formula to analyticity}, 2026.
 \bibitem[Voi26]{OA.1.04:Voi26} Jürgen Voigt, \emph{Form Methods for Evolution Equations}, 2026.
@@ -18545,7 +18663,7 @@ As a positive-characteristic example, take \(K=\mathbb F_4((t))\). Its compact r
 \bibitem[Weh17]{OA.1.04:Weh17} Joachim Wehler, \emph{Lie Groups}, draft release 0.51, 2017.
 \bibitem[Wei22]{OA.1.04:Wei22} Gregor Weingart, \emph{On Connections and their Curvatures}, 2022.
 \bibitem[Whi43]{OA.1.04:Whi43} Hassler Whitney, \emph{Differentiable even functions}, 1943.
-\bibitem[WV26]{OA.1.04:WV26} Wolfgang Arendt, Hendrik Vogt and Jürgen Voigt, \emph{Form Methods for Evolution Equations}, 2026.
+\bibitem[Yos48]{OA.1.04:Yos48} K. Yosida, \emph{On the differentiability and the representation of one-parameter semi-group of linear operators}, J. Math. Soc. Japan \textbf{1} (1948), 15--21.
 \bibitem[Zsi76]{OA.1.04:Zsi76} László Zsidó, \emph{Analytic generators for one-parameter groups}, 1976.
 \end{thebibliography}
 \endgroup

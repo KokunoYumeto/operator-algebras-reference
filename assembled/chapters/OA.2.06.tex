@@ -4,6 +4,7 @@
 \begin{chapterintro}
 The second dual of a \(C^*\)-algebra is a von Neumann algebra, realized in the universal representation. The chapter uses it to study semicontinuous and universally measurable elements, ideals and dual \(C^*\)-algebras. Jordan homomorphisms and surjective isometries are described.
 \end{chapterintro}
+\begin{finished}Section~\ref{oa:OA.2.06:n-orderiso} of this chapter is finished; the others are a draft.\end{finished}
 
 \begin{mainresults}
 \item \unitlink{oa:the-universal-predual-transports-the-canonical-von-neumann-structure-to-the-bidual}{The bidual as a von Neumann algebra (Sherman–Takeda theorem)} \mainref{oa:the-universal-predual-transports-the-canonical-von-neumann-structure-to-the-bidual}
@@ -22,8 +23,9 @@ The second dual of a \(C^*\)-algebra is a von Neumann algebra, realized in the u
 \item \unitlink{oa:universal-measurable-universal-measurability-is-equivalent-to-one-sided-strong-approximation-in-faithful-nor}{Universal measurability through strong approximation} \mainref{oa:universal-measurable-universal-measurability-is-equivalent-to-one-sided-strong-approximation-in-faithful-nor}
 \item \unitlink{oa:tensor-jordan-stormer-decomposition}{Størmer's splitting theorem for Jordan homomorphisms} \mainref{oa:tensor-jordan-stormer-decomposition}
 \item \unitlink{oa:tensor-jordan-kadison-surjective}{Kadison's classification of surjective isometries} \mainref{oa:tensor-jordan-kadison-surjective}
-\item \unitlink{oa:tensor-jordan-affine-state-bijection}{Affine state space bijections and Jordan isomorphisms} \mainref{oa:tensor-jordan-affine-state-bijection}
 \item \unitlink{oa:completely-bounded-extension-surjective-two-isometry-multiplier-unitary}{Rigidity of isometries at matrix size two} \mainref{oa:completely-bounded-extension-surjective-two-isometry-multiplier-unitary}
+\item \unitlink{oa:tensor-jordan-order-jordan}{Kadison's theorem on order isomorphisms} \mainref{oa:tensor-jordan-order-jordan}
+\item \unitlink{oa:tensor-jordan-affine-state-bijection}{Affine state space bijections and Jordan isomorphisms} \mainref{oa:tensor-jordan-affine-state-bijection}
 \end{mainresults}
 
 \section{The universal representation and the bidual}\label{oa:OA.2.06:g1}
@@ -45,13 +47,13 @@ R:M_*\longrightarrow A^*,\qquad R(\rho)=\rho\circ\pi_u.
 \tag{UB.9}
 \end{equation*}
 
-It is contractive. For \(x\) in the unit ball of \(M\), take \unitlink{oa:universal-contractions-have-contractive-lifts-converging-strongly-star}{(UB.8)}.
+It is contractive. For \(x\) in the unit ball of \(M\), take \unitlink{oa:kd-kaplansky-density-three-balls}{(UB.8)}.
 \end{lemma}
 \unitrefs{\cite[{III.5.2.5–6 p. 338, the normal restriction map M\_*→A* is an isometry onto the entire dual, using Kaplansky density and vector states}]{OA.2.06:Bla17b}; \cite[{§2 Theorem 1 pp. 92–93, GNS direct sum over the states, extension via vector functionals, equality of norms from ball density, and identification of A** with the weak closure}]{OA.2.06:Tak54b}}
 
 \begin{lemma}[{Contractive ball density proves the exact universal restriction norm}\unittag{03G9}]\label{oa:contractive-ball-density-proves-the-exact-universal-restriction-norm}
 \insetting{oa:OA.2.06:e1}
-It is contractive. For \(x\) in the unit ball of \(M\), take \unitlink{oa:universal-contractions-have-contractive-lifts-converging-strongly-star}{(UB.8)}.
+It is contractive. For \(x\) in the unit ball of \(M\), take \unitlink{oa:kd-kaplansky-density-three-balls}{(UB.8)}.
 Ultraweak continuity gives
 
 \[
@@ -137,7 +139,7 @@ R:M_*\longrightarrow A^*,\qquad R(\rho)=\rho\circ\pi_u.
 \end{equation*}
 \end{theorem}
 \begin{proof}
-It is contractive. For \(x\) in the unit ball of \(M\), take \unitlink{oa:universal-contractions-have-contractive-lifts-converging-strongly-star}{(UB.8)}.
+It is contractive. For \(x\) in the unit ball of \(M\), take \unitlink{oa:kd-kaplansky-density-three-balls}{(UB.8)}.
 Ultraweak continuity gives
 
 \[
@@ -244,7 +246,7 @@ For nonunital \(A\), extend \(g\) by real Hahn--Banach to the self-adjoint part 
 
 \begin{remark}[{A single state summand realizes each bounded functional as a coefficient}\unittag{07RA}]\label{oa:state-normalization-in-the-universal-coefficient-representation}
 \insetting{oa:OA.2.06:e2}
-If \(\psi\ne0\), then \(\pi_\psi\) is unitarily equivalent to \(\pi_{\psi/\|\psi\|}\): the same space, with cyclic vector \(\|\psi\|^{-1/2}\xi_\psi\). Hence every \(f\in A^*\) is a vector coefficient of the universal representation of \sectionnumber{oa:OA.3.02:s21}, and even of the direct sum of the cyclic representations of the states. The decomposition in (1) is unique; see \unitnumber{oa:recovering-hermitian-jordan-parts-from-bidual-extremal-eigenspaces}{Proposition}.
+If \(\psi\ne0\), then \(\pi_\psi\) is unitarily equivalent to \(\pi_{\psi/\|\psi\|}\): the same space, with cyclic vector \(\|\psi\|^{-1/2}\xi_\psi\). Hence every \(f\in A^*\) is a vector coefficient of the universal representation of \sectionnumber{oa:OA.3.02:s21}, and even of the direct sum of the cyclic representations of the states. The decomposition in (1) is unique; see \unitnumber{oa:hermitian-polar-sign-jordan-parts-and-orthogonal-supports}{Theorem}.
 \end{remark}
 \unitrefs{\cite[{Chapter III §2 Proposition 2.1 pp. 120–121, norm-additive Jordan parts and construction of a single cyclic coefficient}]{OA.2.06:Tak79}; \cite[{§2 Theorem 1 pp. 92–93, GNS direct sum over the states, extension via vector functionals, equality of norms from ball density, and identification of A** with the weak closure}]{OA.2.06:Tak54b}; \cite[{Chapter III §4 Theorem 4.2(i)–(ii) pp. 140–141, polar decomposition and unique norm-additive Jordan decomposition, applied to the canonical normal extension}]{OA.2.06:Tak79}}
 
@@ -302,7 +304,7 @@ For an inclusion \(i:B\hookrightarrow A\), Hahn--Banach extends each \(f\in B^*\
 \end{setting}
 \begin{unit}[{Universal GNS representation and the unique positive normal extension}\unittag{07RZ}]\label{oa:projection-universal-gns-representation-and-the-unique-positive-normal-extension}
 \insetting{oa:OA.2.06:e5}
-For a nonzero \(C^*\)-algebra \(A\), take the Hilbert direct sum of its state GNS representations, denoted \(\{\pi_u,H_u\}\), and put \(\tilde A=\pi_u(A)''\). The full construction and its isometric predual pairing are proved in \unitlink{oa:the-universal-predual-transports-the-canonical-von-neumann-structure-to-the-bidual}{Section}; \sectionnumber{oa:OA.3.02:s21} identifies the universal algebra. Every positive functional \(\varphi\) has a unique positive normal extension \(\tilde\varphi\), with the same norm. For \(\varphi\ne0\), the state \(\varphi/\|\varphi\|\) supplies a cyclic summand and the vector \(\sqrt{\|\varphi\|}\xi_{\varphi/\|\varphi\|}\); for \(\varphi=0\), take the zero vector. We write \(s(\varphi)=s(\tilde\varphi)\). For \(A=0\) all these spaces and functionals are zero. The full \unitlink{oa:OA.3.01}{double commutant density theorem} proves strong and sigma-weak density for nondegenerate algebras; the norm-bounded \unitlink{oa:OA.3.01}{Kaplansky theorem}, together with the full bounded-topology comparison, \unitnumber{oa:bounded-set-operator-topology-identifications}{Lemma}, proves uniqueness of the normal extension.
+For a nonzero \(C^*\)-algebra \(A\), take the Hilbert direct sum of its state GNS representations, denoted \(\{\pi_u,H_u\}\), and put \(\tilde A=\pi_u(A)''\). The full construction and its isometric predual pairing are proved in \unitlink{oa:the-universal-predual-transports-the-canonical-von-neumann-structure-to-the-bidual}{Section}; \sectionnumber{oa:OA.3.02:s21} identifies the universal algebra. Every positive functional \(\varphi\) has a unique positive normal extension \(\tilde\varphi\), with the same norm. For \(\varphi\ne0\), the state \(\varphi/\|\varphi\|\) supplies a cyclic summand and the vector \(\sqrt{\|\varphi\|}\xi_{\varphi/\|\varphi\|}\); for \(\varphi=0\), take the zero vector. We write \(s(\varphi)=s(\tilde\varphi)\). For \(A=0\) all these spaces and functionals are zero. The full \unitlink{oa:OA.3.01}{double commutant density theorem} proves strong and sigma-weak density for nondegenerate algebras; the norm-bounded \unitlink{oa:OA.3.01}{Kaplansky theorem}, together with the full bounded-topology comparison, \unitnumber{oa:operator-topology-comparison}{Proposition}, proves uniqueness of the normal extension.
 \end{unit}
 \unitrefs{\cite[{§2 Theorem 1 pp. 92–93, GNS direct sum over the states, extension via vector functionals, equality of norms from ball density, and identification of A** with the weak closure}]{OA.2.06:Tak54b}; \cite[{III.5.2.5–6 p. 338, the normal restriction map M\_*→A* is an isometry onto the entire dual, using Kaplansky density and vector states}]{OA.2.06:Bla17b}; \cite[{Chapter III §4, support projections preceding Theorem 4.2 p. 140, least full-mass projection for a positive normal functional}]{OA.2.06:Tak79}}
 
@@ -364,7 +366,7 @@ the specified predual \(A^*\).
 
 \begin{lemma}[{The original algebra is weak star dense in the transported bidual}\unittag{03GI}]\label{oa:the-original-algebra-is-weak-star-dense-in-the-transported-bidual}
 \insetting{oa:OA.2.06:e6}
-The dense image assertion follows from \unitlink{oa:universal-contractions-have-contractive-lifts-converging-strongly-star}{(UB.8)} and the homeomorphism \(U\).
+The dense image assertion follows from \unitlink{oa:kd-kaplansky-density-three-balls}{(UB.8)} and the homeomorphism \(U\).
 \end{lemma}
 \unitrefs{\cite[{§2 Theorem 1 pp. 92–93, GNS direct sum over the states, extension via vector functionals, equality of norms from ball density, and identification of A** with the weak closure}]{OA.2.06:Tak54b}; \cite[{Theorem 1 pp. 227–228 and proof pp. 230–231, a self-adjoint algebra’s closed ball is strongly dense in its closure’s closed ball}]{OA.2.06:Kap51}; \cite[{Chapter III §2 Lemma 2.2 pp. 121–122 and Theorem 2.4 pp. 122–123, adjoint of coefficient restriction, exact image of the ball, universal weak-star homeomorphism}]{OA.2.06:Tak79}}
 
@@ -432,7 +434,7 @@ the specified predual \(A^*\).
 \end{theorem}
 \unitrefs{\cite[{§2 Theorem 1 pp. 92–93, GNS direct sum over the states, extension via vector functionals, equality of norms from ball density, and identification of A** with the weak closure}]{OA.2.06:Tak54b}; \cite[{§7 Theorem 7.1 pp. 869–870, regularity of the Arens product and compatibility with the weak closure of the state-GNS sum}]{OA.2.06:CY61}; \cite[{Chapter III §2 Lemma 2.2 pp. 121–122 and Theorem 2.4 pp. 122–123, adjoint of coefficient restriction, exact image of the ball, universal weak-star homeomorphism}]{OA.2.06:Tak79}}
 \begin{proof}
-The dense image assertion follows from \unitlink{oa:universal-contractions-have-contractive-lifts-converging-strongly-star}{(UB.8)} and the homeomorphism \(U\).
+The dense image assertion follows from \unitlink{oa:kd-kaplansky-density-three-balls}{(UB.8)} and the homeomorphism \(U\).
 
 For \(\omega\in A^*_+\), put \(\rho=R^{-1}\omega\in M_*^+\). Equation
 \unitlink{oa:the-universal-predual-adjoint-is-an-isometry-with-an-explicit-weak-star-inverse}{(UB.12)} reads
@@ -1027,7 +1029,7 @@ We do not ask \(\theta\) to be \(\sigma\)-weakly bicontinuous: every \(*\)-isomo
 \item
   \(\psi\mapsto\psi\circ\pi\) is an isometry of \(\mathcal M(\pi)_*\) onto \(V(\pi)\).
 \item
-  \(V(\pi)=A^*z(\pi)\): a functional \(f\) lies in \(V(\pi)\) exactly when \(\hat f=\hat f z(\pi)\). In particular \(V(\pi)\) is a norm-closed invariant subspace, and its support in the sense of \unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Theorem}(3) is \(z(\pi)\).
+  \(V(\pi)=A^*z(\pi)\): a functional \(f\) lies in \(V(\pi)\) exactly when \(\hat f=\hat f z(\pi)\). In particular \(V(\pi)\) is a norm-closed invariant subspace, and its support in the sense of \unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Proposition} is \(z(\pi)\).
 \item
   Every norm-closed invariant subspace \(V\subseteq A^*\) equals \(V(\rho)\) for some representation \(\rho\).
 \end{enumerate}
@@ -1048,9 +1050,9 @@ We do not ask \(\theta\) to be \(\sigma\)-weakly bicontinuous: every \(*\)-isomo
   \end{gathered}
   \]
 \item
-  If \(f=\psi\circ\pi\), then \(\hat f=\psi\circ\bar\pi\) vanishes on \(\ker\bar\pi=\tilde A(1-z(\pi))\), which says \(\hat f(X(1-z(\pi)))=0\) for all \(X\), that is \(\hat f=\hat fz(\pi)\). Conversely, if \(\hat f\) vanishes on \(\ker\bar\pi\), put \(\psi=\hat f\circ(\bar\pi|_{\tilde Az(\pi)})^{-1}\). This is normal because the inverse is normal (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}(4)), and \(\psi\circ\pi=f\) because \(\bar\pi(j(a)z(\pi))=\pi(a)\). The support statement follows from \unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Theorem}(3), \(z(\pi)\) being central.
+  If \(f=\psi\circ\pi\), then \(\hat f=\psi\circ\bar\pi\) vanishes on \(\ker\bar\pi=\tilde A(1-z(\pi))\), which says \(\hat f(X(1-z(\pi)))=0\) for all \(X\), that is \(\hat f=\hat fz(\pi)\). Conversely, if \(\hat f\) vanishes on \(\ker\bar\pi\), put \(\psi=\hat f\circ(\bar\pi|_{\tilde Az(\pi)})^{-1}\). This is normal because the inverse is normal (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}(4)), and \(\psi\circ\pi=f\) because \(\bar\pi(j(a)z(\pi))=\pi(a)\). The support statement follows from \unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Proposition}, \(z(\pi)\) being central.
 \item
-  By \unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Theorem}(3), \(V=A^*z\) for a central projection \(z\in\tilde A\). Realise \(\tilde A\) on \(H_u\) through \(\bar\pi_u\) (\unitnumber{oa:universal-von-neumann-envelope-via-all-positive-gns-summands}{Theorem}), let \(K=\bar\pi_u(z)H_u\), and let \(\rho(a)=\pi_u(a)|_K\). This is a representation because \(\bar\pi_u(z)\) commutes with \(\pi_u(A)\). It is nondegenerate: for an approximate unit, \(\rho(e_i)\to1_K\) strongly, since \(\pi_u(e_i)\to1\) strongly. The map \(X\mapsto\bar\pi_u(X)|_K\) is normal and extends \(\rho\), so it is \(\bar\rho\) (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}(2)). It vanishes exactly when \(\bar\pi_u(Xz)=0\), that is when \(Xz=0\). So \(z(\rho)=z\) and \(V(\rho)=A^*z=V\) by (2). If \(z=0\) this is the zero representation on the zero space. \(\square\)
+  By \unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Proposition}, \(V=A^*z\) for a central projection \(z\in\tilde A\). Realise \(\tilde A\) on \(H_u\) through \(\bar\pi_u\) (\unitnumber{oa:universal-von-neumann-envelope-via-all-positive-gns-summands}{Theorem}), let \(K=\bar\pi_u(z)H_u\), and let \(\rho(a)=\pi_u(a)|_K\). This is a representation because \(\bar\pi_u(z)\) commutes with \(\pi_u(A)\). It is nondegenerate: for an approximate unit, \(\rho(e_i)\to1_K\) strongly, since \(\pi_u(e_i)\to1\) strongly. The map \(X\mapsto\bar\pi_u(X)|_K\) is normal and extends \(\rho\), so it is \(\bar\rho\) (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}(2)). It vanishes exactly when \(\bar\pi_u(Xz)=0\), that is when \(Xz=0\). So \(z(\rho)=z\) and \(V(\rho)=A^*z=V\) by (2). If \(z=0\) this is the zero representation on the zero space. \(\square\)
 \end{enumerate}
 \end{proof}
 
@@ -1060,11 +1062,11 @@ For representations \(\pi_1,\pi_2\) of \(A\) the following are equivalent: (i) \
 \end{theorem}
 \unitrefs{\cite[{Chapter III §2 Theorem 2.7 pp. 123–124, Definitions 2.10–11 and Proposition 2.12 pp. 125–126, invariant subspaces A*z, support and quasi-equivalence}]{OA.2.06:Tak79}; \cite[{III.2.2.1–2 pp. 265–266, any onto *-isomorphism of von Neumann algebras preserves suprema in both directions and hence is ultraweakly bicontinuous}]{OA.2.06:Bla17b}}
 \begin{proof}
-(ii)\(\Leftrightarrow\)(iii): \(V(\pi_k)=A^*z(\pi_k)\), and the support of an invariant subspace is unique (\unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Theorem}(3)).
+(ii)\(\Leftrightarrow\)(iii): \(V(\pi_k)=A^*z(\pi_k)\), and the support of an invariant subspace is unique (\unitnumber{oa:annihilator-classification-of-one-sided-predual-invariant-subspaces}{Proposition}).
 
 (iii)\(\Rightarrow\)(i): let \(z=z(\pi_1)=z(\pi_2)\). By \unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}(4), each \(\bar\pi_k\) restricts to a \(*\)-isomorphism of \(\tilde Az\) onto \(\mathcal M(\pi_k)\), normal with normal inverse. Put \(\theta=\bar\pi_2\circ(\bar\pi_1|_{\tilde Az})^{-1}\). Since \(\bar\pi_k(j(a))=\bar\pi_k(j(a)z)\), we get \(\theta(\pi_1(a))=\pi_2(a)\).
 
-(i)\(\Rightarrow\)(iii): let \(\theta\) be a \(*\)-isomorphism with \(\theta\circ\pi_1=\pi_2\). A \(*\)-isomorphism between von Neumann algebras is normal, and so is its inverse: use \unitnumber{oa:wstar-isomorphisms-preserve-sigma-weak-strong-and-strong-star-topologies}{Corollary}, whose proof from predual uniqueness is independent of this quasi-equivalence theorem. Then \(\theta\circ\bar\pi_1\) is a normal \(*\)-homomorphism extending \(\pi_2\), so it equals \(\bar\pi_2\) (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}(2)). As \(\theta\) is injective, \(\ker\bar\pi_2=\ker\bar\pi_1\), and so \(z(\pi_1)=z(\pi_2)\). Uniqueness of \(\theta\): it is normal and determined on the \(\sigma\)-weakly dense set \(\pi_1(A)\).
+(i)\(\Rightarrow\)(iii): let \(\theta\) be a \(*\)-isomorphism with \(\theta\circ\pi_1=\pi_2\). A \(*\)-isomorphism between von Neumann algebras is normal, and so is its inverse: use \unitnumber{oa:projection-automatic-normality-of-isomorphisms-and-closedness-of-normal-images}{Theorem}, whose proof from predual uniqueness is independent of this quasi-equivalence theorem. Then \(\theta\circ\bar\pi_1\) is a normal \(*\)-homomorphism extending \(\pi_2\), so it equals \(\bar\pi_2\) (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}(2)). As \(\theta\) is injective, \(\ker\bar\pi_2=\ker\bar\pi_1\), and so \(z(\pi_1)=z(\pi_2)\). Uniqueness of \(\theta\): it is normal and determined on the \(\sigma\)-weakly dense set \(\pi_1(A)\).
 \end{proof}
 
 \begin{remark}[{The quasi-equivalence criterion for a degenerate representation uses its essential closure}\unittag{07RL}]\label{oa:essential-closure-required-for-degenerate-quasi-equivalence}
@@ -1079,7 +1081,7 @@ Let \(J\) be a closed two-sided ideal of \(A\) and \(\pi\) a representation of \
 \end{proposition}
 \unitrefs{\cite[{§2.10.4 p. 60, existence and uniqueness of extension for nondegenerate ideal representations, with the strong-density statement}]{OA.2.06:Dix77}}
 \begin{proof}
-Let \(i:J\to A\) be the inclusion. By the background fact on second adjoints, \(i^{**}:J^{**}\to\tilde A\) is an isometric normal \(*\)-homomorphism, and its range is the \(\sigma\)-weak closure of \(j_A(J)\). This closure is a two-sided ideal of \(\tilde A\): it is stable under multiplication by \(j_A(A)\) because \(J\) is an ideal and multiplication is separately continuous, and then under multiplication by \(\tilde A\) by density of \(j_A(A)\). By \unitnumber{oa:concrete-bicommutant-ideal-closures-and-supports}{Theorem} it equals \(\tilde Az\) for a central projection \(z\). Let \(\bar\pi:J^{**}\to\mathcal M(\pi)=\pi(J)''\) be the normal extension (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}). Define
+Let \(i:J\to A\) be the inclusion. By the background fact on second adjoints, \(i^{**}:J^{**}\to\tilde A\) is an isometric normal \(*\)-homomorphism, and its range is the \(\sigma\)-weak closure of \(j_A(J)\). This closure is a two-sided ideal of \(\tilde A\): it is stable under multiplication by \(j_A(A)\) because \(J\) is an ideal and multiplication is separately continuous, and then under multiplication by \(\tilde A\) by density of \(j_A(A)\). By \unitnumber{oa:cone-orientation-a-weak-star-closed-two-sided-star-ideal-of-a-von-neumann-algebra-is-generated-by-a-cent}{Proposition} it equals \(\tilde Az\) for a central projection \(z\). Let \(\bar\pi:J^{**}\to\mathcal M(\pi)=\pi(J)''\) be the normal extension (\unitnumber{oa:essential-corner-and-normal-inverse-of-the-bidual-extension}{Lemma}). Define
 \[
 \pi^A(a)=\bar\pi\big((i^{**})^{-1}(j_A(a)z)\big)\qquad(a\in A).
 \]
@@ -3452,9 +3454,9 @@ Let \(M\) be a von Neumann algebra, \(N\subseteq B(H)\) a von Neumann algebra an
 \end{theorem}
 \unitrefs{\cite[{§3 Lemmas 3.1–3.2 pp. 443–445 and Theorem 3.3 p. 445, splitting in the center of the generated von Neumann algebra}]{OA.2.06:Stø65}; \cite[{Chapter IV §1 Exercise 1(a)–(k) p. 187, Jordan identities, commuting inputs, corners of matrix units; For (j), centrality holds in the generated algebra}]{OA.2.06:Tak79}}
 \begin{proof}
-Take \(z_1,z_2,\ldots,z_\infty\) from \unitnumber{oa:tensor-jordan-central-matrix-cover}{Lemma}, and put \(Q_k=\pi(z_k)\). By \unitnumber{oa:tensor-jordan-commuting-projections}{Corollary}, the \(Q_k\) are mutually orthogonal projections that commute with \(\pi(M)\), and \(\pi(x)Q_k=\pi(xz_k)\). The finite partial sums of \(\sum_kz_k\) increase to \(1\) strongly, hence \(\sigma\)-weakly, and \(\pi\) is \(\sigma\)-weakly continuous. The partial sums of \(\sum_kQ_k\) increase strongly to their supremum, which is also their \(\sigma\)-weak limit. So \(\sum_kQ_k=\pi(1)\).
+Take \(z_1,z_2,\ldots,z_\infty\) from \unitnumber{oa:projection-unique-homogeneous-matrix-decomposition-of-a-type-i-algebra}{Theorem}, and put \(Q_k=\pi(z_k)\). By \unitnumber{oa:tensor-jordan-commuting-projections}{Corollary}, the \(Q_k\) are mutually orthogonal projections that commute with \(\pi(M)\), and \(\pi(x)Q_k=\pi(xz_k)\). The finite partial sums of \(\sum_kz_k\) increase to \(1\) strongly, hence \(\sigma\)-weakly, and \(\pi\) is \(\sigma\)-weakly continuous. The partial sums of \(\sum_kQ_k\) increase strongly to their supremum, which is also their \(\sigma\)-weak limit. So \(\sum_kQ_k=\pi(1)\).
 
-For each \(k\), the restriction of \(\pi\) to the unital \(C^*\)-algebra \(Mz_k\) is a Jordan \(*\)-homomorphism with \(z_k\mapsto Q_k\). If \(k=1\), \(Mz_1\) is commutative, so this restriction is a \(*\)-homomorphism by \unitnumber{oa:tensor-jordan-commuting-products}{Proposition}; put \(e_1=Q_1\) and \(f_1=0\). If \(k\ge2\), \unitnumber{oa:tensor-jordan-matrix-unit-splitting}{Theorem}, applied with the matrix units of \unitnumber{oa:tensor-jordan-central-matrix-cover}{Lemma}, gives orthogonal projections \(e_k,f_k\in C^*(\pi(Mz_k))\) with \(e_k+f_k=Q_k\) that commute with \(\pi(Mz_k)\), such that \(\pi(ab)e_k=\pi(a)\pi(b)e_k\) and \(\pi(ab)f_k=\pi(b)\pi(a)f_k\) for \(a,b\in Mz_k\).
+For each \(k\), the restriction of \(\pi\) to the unital \(C^*\)-algebra \(Mz_k\) is a Jordan \(*\)-homomorphism with \(z_k\mapsto Q_k\). If \(k=1\), \(Mz_1\) is commutative, so this restriction is a \(*\)-homomorphism by \unitnumber{oa:tensor-jordan-commuting-products}{Proposition}; put \(e_1=Q_1\) and \(f_1=0\). If \(k\ge2\), \unitnumber{oa:tensor-jordan-matrix-unit-splitting}{Theorem}, applied with the matrix units of \unitnumber{oa:projection-unique-homogeneous-matrix-decomposition-of-a-type-i-algebra}{Theorem}, gives orthogonal projections \(e_k,f_k\in C^*(\pi(Mz_k))\) with \(e_k+f_k=Q_k\) that commute with \(\pi(Mz_k)\), such that \(\pi(ab)e_k=\pi(a)\pi(b)e_k\) and \(\pi(ab)f_k=\pi(b)\pi(a)f_k\) for \(a,b\in Mz_k\).
 
 Each \(e_k\) commutes with all of \(\pi(M)\): for \(x\in M\), \(\pi(x)e_k=\pi(x)Q_ke_k=\pi(xz_k)e_k=e_k\pi(xz_k)=e_kQ_k\pi(x)=e_k\pi(x)\). Let \(e=\sum_ke_k\) and \(f=\sum_kf_k\), strong sums of mutually orthogonal projections. Then \(e\) commutes with \(\pi(M)\). It lies in \(\pi(M)''\), because every \(e_k\) does and \(\pi(M)''\) is strongly closed. As \(\pi(M)'=(\pi(M)'')'\), \(e\) is in the centre of \(\pi(M)''\). For \(x,y\in M\), since \(z_k\) is central and \(Q_k\) commutes with \(\pi(y)\),
 \[
@@ -3633,29 +3635,6 @@ for every \(f\in\mathcal D\). By Step 1, \(y=yu^*u\). Taking adjoints, \(y=u^*uy
 The inverse of a Jordan \(*\)-isomorphism is again one. For \(y\in B\), \(\pi(\pi^{-1}(y)^*)=y^*\), so \(\pi^{-1}(y^*)=\pi^{-1}(y)^*\). In particular \(h=\pi^{-1}(k)\) is self-adjoint for \(k\in B_h\), and \(\pi(h^2)=k^2\) gives \(\pi^{-1}(k^2)=\pi^{-1}(k)^2\).
 \end{lemma}
 \unitrefs{\cite{OA.2.06:Kad51}}
-
-
-\begin{lemma}[{Unital linear order isomorphisms preserve Jordan multiplication}\unittag{07P7}]\label{oa:tensor-jordan-order-jordan}
-\insetting{oa:OA.2.06:e33}
-\leavevmode
-\begin{itemize}
-\tightlist
-\item
-  A linear order isomorphism of one unital \(C^*\)-algebra onto another that maps \(1\) to \(1\) is a Jordan \(*\)-isomorphism. Also, for unital \(C^*\)-algebras \(A\) and \(B\), every weak\(^*\) continuous affine bijection of the state space of \(A\) onto the state space of \(B\) has the form \(\rho\mapsto\rho\circ\psi\) for a Jordan \(*\)-isomorphism \(\psi\) of \(B\) onto \(A\) (Kadison).
-\end{itemize}
-\end{lemma}
-\unitrefs{\cite[{Theorem 2.6 pp. 183–184, splitting onto a concrete C*-algebra; Corollary 4.7 and discussion pp. 191–192, state-space and unital-order characterization}]{OA.2.06:Kad65}; \cite[{Theorem 7 and Lemma 8 p. 330, classification and preservation of adjoints, with proof pp. 331–333}]{OA.2.06:Kad51}}
-
-\begin{theorem}[{Continuous affine state-space bijections arise from Jordan isomorphisms}\unittag{07P8}]\label{oa:tensor-jordan-affine-state-bijection}
-\insetting{oa:OA.2.06:e33}
-\leavevmode
-\begin{itemize}
-\tightlist
-\item
-  A linear order isomorphism of one unital \(C^*\)-algebra onto another that maps \(1\) to \(1\) is a Jordan \(*\)-isomorphism. Also, for unital \(C^*\)-algebras \(A\) and \(B\), every weak\(^*\) continuous affine bijection of the state space of \(A\) onto the state space of \(B\) has the form \(\rho\mapsto\rho\circ\psi\) for a Jordan \(*\)-isomorphism \(\psi\) of \(B\) onto \(A\) (Kadison).
-\end{itemize}
-\end{theorem}
-\unitrefs{\cite[{Theorem 2.6 pp. 183–184, splitting onto a concrete C*-algebra; Corollary 4.7 and discussion pp. 191–192, state-space and unital-order characterization}]{OA.2.06:Kad65}}
 
 \subsection{Jordan star isomorphisms}\label{oa:OA.2.06:s12}
 \begin{setting}{oa:OA.2.06:e34}
@@ -4000,7 +3979,7 @@ Its adjoint \(U=R^*:A^{**}\to M_U\) is an onto isometric \(*\)-isomorphism exten
 
 Put \(N_n=M_n(M_U)\subset B(H_U^n)\). Extracting an entry with the coordinate inclusion and projection is ultraweakly continuous. Indeed, a square-summable vector series for that entry becomes a square-summable series on \(H_U^n\) by putting the vectors in the selected coordinates. Since \(M_U\) is ultraweakly closed, these tests show \(N_n\) is ultraweakly closed. It is a unital \(*\)-algebra, so the concrete predual construction applies to it. Its normal functionals separate its points. For a square-summable coefficient series on \(H_U^n\), expand each coefficient into the finite sum over its row and column components. For each fixed pair \((i,j)\), the component vectors are square-summable because their squared norms are bounded by those of the original vectors. Thus the full functional is a finite sum of normal entry functionals. This proves that entrywise ultraweak convergence is ultraweak convergence in \(N_n\), including for nets without a common norm bound.
 
-The map \(j_A^{(n)}:M_n(A)\to N_n\) is isometric by \unitnumber{oa:scalar-gns-matrices-canonical-matrix-norm}{Construction}. Its entire contraction ball is ultraweakly dense in that of \(N_n\). To see the exact bound, \unitnumber{oa:operator-density-positive-matrix-kaplansky}{Theorem} identifies the generated matrix algebra with \(N_n\) using finite entry approximations and diagonal approximate units. Apply the \unitlink{oa:OA.3.01:s85}{off-diagonal contraction-ball argument} to this representation of \(M_n(A)\): the self-adjoint matrix \(\begin{pmatrix}0&Y\\Y^*&0\end{pmatrix}\) is approximated by self-adjoint contractions at size \(2n\), and their upper-right corners approximate \(Y\) with norm at most one. The coefficient-series tail estimate converts that bounded strong* convergence into ultraweak convergence. Thus the density assertion includes all contractions, not only positive ones.
+The map \(j_A^{(n)}:M_n(A)\to N_n\) is isometric by \unitnumber{oa:scalar-gns-matrices-canonical-matrix-norm}{Construction}. Its entire contraction ball is ultraweakly dense in that of \(N_n\). To see the exact bound, \unitnumber{oa:kd-kaplansky-density-three-balls}{Theorem} identifies the generated matrix algebra with \(N_n\) using finite entry approximations and diagonal approximate units. Apply the \unitlink{oa:OA.3.01}{off-diagonal contraction-ball argument} to this representation of \(M_n(A)\): the self-adjoint matrix \(\begin{pmatrix}0&Y\\Y^*&0\end{pmatrix}\) is approximated by self-adjoint contractions at size \(2n\), and their upper-right corners approximate \(Y\) with norm at most one. The coefficient-series tail estimate converts that bounded strong* convergence into ultraweak convergence. Thus the density assertion includes all contractions, not only positive ones.
 
 Consider restriction
 \[
@@ -4027,7 +4006,7 @@ These tests separate points. Thus \(U_n\) is exactly the entrywise map \(U^{(n)}
 \begin{lemma}[{Restriction from the entire predual of the universal matrix von Neumann algebra to \(M_{n}(A)^*\) is an onto isometry}\unittag{07PS}]\label{oa:completely-bounded-extension-matrix-universal-predual-restriction}
 Put \(N_n=M_n(M_U)\subset B(H_U^n)\). Extracting an entry with the coordinate inclusion and projection is ultraweakly continuous. Indeed, a square-summable vector series for that entry becomes a square-summable series on \(H_U^n\) by putting the vectors in the selected coordinates. Since \(M_U\) is ultraweakly closed, these tests show \(N_n\) is ultraweakly closed. It is a unital \(*\)-algebra, so the concrete predual construction applies to it. Its normal functionals separate its points. For a square-summable coefficient series on \(H_U^n\), expand each coefficient into the finite sum over its row and column components. For each fixed pair \((i,j)\), the component vectors are square-summable because their squared norms are bounded by those of the original vectors. Thus the full functional is a finite sum of normal entry functionals. This proves that entrywise ultraweak convergence is ultraweak convergence in \(N_n\), including for nets without a common norm bound.
 
-The map \(j_A^{(n)}:M_n(A)\to N_n\) is isometric by \unitnumber{oa:scalar-gns-matrices-canonical-matrix-norm}{Construction}. Its entire contraction ball is ultraweakly dense in that of \(N_n\). To see the exact bound, \unitnumber{oa:operator-density-positive-matrix-kaplansky}{Theorem} identifies the generated matrix algebra with \(N_n\) using finite entry approximations and diagonal approximate units. Apply the \unitlink{oa:OA.3.01:s85}{off-diagonal contraction-ball argument} to this representation of \(M_n(A)\): the self-adjoint matrix \(\begin{pmatrix}0&Y\\Y^*&0\end{pmatrix}\) is approximated by self-adjoint contractions at size \(2n\), and their upper-right corners approximate \(Y\) with norm at most one. The coefficient-series tail estimate converts that bounded strong* convergence into ultraweak convergence. Thus the density assertion includes all contractions, not only positive ones.
+The map \(j_A^{(n)}:M_n(A)\to N_n\) is isometric by \unitnumber{oa:scalar-gns-matrices-canonical-matrix-norm}{Construction}. Its entire contraction ball is ultraweakly dense in that of \(N_n\). To see the exact bound, \unitnumber{oa:kd-kaplansky-density-three-balls}{Theorem} identifies the generated matrix algebra with \(N_n\) using finite entry approximations and diagonal approximate units. Apply the \unitlink{oa:OA.3.01}{off-diagonal contraction-ball argument} to this representation of \(M_n(A)\): the self-adjoint matrix \(\begin{pmatrix}0&Y\\Y^*&0\end{pmatrix}\) is approximated by self-adjoint contractions at size \(2n\), and their upper-right corners approximate \(Y\) with norm at most one. The coefficient-series tail estimate converts that bounded strong* convergence into ultraweak convergence. Thus the density assertion includes all contractions, not only positive ones.
 
 Consider restriction
 \[
@@ -4074,6 +4053,32 @@ P(x^*x)=P(x)^*P(x)\quad(x\in A^{**}).
 \]
 \end{lemma}
 \unitrefs{\cite[{Theorem 2.4 and §3 Theorem 3.1 pp. 567–570, the Schwarz inequality for two-positive maps and multiplication at equality}]{OA.2.06:Cho74}; \cite[{Corollary 3.4 pp. 35–36 of preprint, specialize the full Hilbert modules X=A, Y=B over themselves}]{OA.2.06:Sol01}}
+
+\section[{Order isomorphisms and state spaces\finmark}]{Order isomorphisms and state spaces}\label{oa:OA.2.06:n-orderiso}
+
+A \emph{Jordan \(*\)-isomorphism} of \(C^*\)-algebras is a linear bijection \(\varphi\) with \(\varphi(a^*)=\varphi(a)^*\) and \(\varphi(a^2)=\varphi(a)^2\) for all \(a\). Isomorphisms and anti-isomorphisms have this property. We show that a unital \(C^*\)-algebra is determined up to Jordan \(*\)-isomorphism by its order, and also by the convex compact set of its states.
+
+\begin{theorem}[{Order isomorphisms of unital \(C^*\)-algebras are Jordan isomorphisms (Kadison)}\unittag{07P7}]\label{oa:tensor-jordan-order-jordan}
+Let \(A\) and \(B\) be unital \(C^*\)-algebras and \(\varphi:A\to B\) a linear bijection with \(\varphi(1)=1\) such that \(a\ge0\) if and only if \(\varphi(a)\ge0\). Then \(\varphi\) is a Jordan \(*\)-isomorphism.
+\end{theorem}
+\unitrefs{\cite{OA.2.06:Kad52}}
+\begin{proof}
+A positive map commutes with the involution. Let \(a=a^*\in A\). Since \(\varphi\) is positive and \(\varphi(1)=1\), we have \(\|\varphi\|=1\) (\unitnumber{oa:norm-of-a-positive-map-is-attained-at-the-unit}{Corollary}), and Kadison's inequality (\unitnumber{oa:cp-kadisons-inequality-for-a-positive-map-on-normal-elements}{Corollary}) gives \(\varphi(a)^2\le\varphi(a^2)\). For \(\varphi^{-1}\) and \(b=\varphi(a)\) it gives \(a^2=\varphi^{-1}(b)^2\le\varphi^{-1}(b^2)\), and therefore \(\varphi(a^2)\le\varphi(a)^2\). So \(\varphi(a^2)=\varphi(a)^2\). If we replace \(a\) by \(a+b\), we get \(\varphi(ab+ba)=\varphi(a)\varphi(b)+\varphi(b)\varphi(a)\) for self-adjoint \(a,b\). By linearity this holds for all \(a,b\in A\), and for \(a=b\) it is the statement.
+\end{proof}
+
+\begin{theorem}[{Affine homeomorphisms of state spaces come from Jordan isomorphisms (Kadison)}\unittag{07P8}]\label{oa:tensor-jordan-affine-state-bijection}
+Let \(A\) and \(B\) be unital \(C^*\)-algebras with the state spaces \(S(A)\) and \(S(B)\). For every weak\(^*\) continuous affine bijection \(\Psi\) of \(S(A)\) onto \(S(B)\) there is exactly one Jordan \(*\)-isomorphism \(\psi\) of \(B\) onto \(A\) with \(\Psi(\varrho)=\varrho\circ\psi\) for \(\varrho\in S(A)\).
+\end{theorem}
+\unitrefs{\cite{OA.2.06:Kad65}}
+\begin{proof}
+For \(a\in A\) let \(\hat a(\varrho)=\varrho(a)\). The map \(a\mapsto\hat a\) is an isometry of the self-adjoint part \(A_{sa}\) into the space of the real continuous affine functions on \(S(A)\), and \(a\ge0\) if and only if \(\hat a\ge0\). It is surjective: a continuous affine function on a compact convex set in a locally convex space is a uniform limit of restrictions of continuous affine functions on the space (\unitnumber{oa:ambient-affine-functions-are-uniformly-dense}{Lemma}). For \(S(A)\) in the dual space of \(A_{sa}\) with the weak\(^*\) topology these are the functions \(\hat a+c=\widehat{a+c1}\), and the image of \(A_{sa}\) is closed. For \(b\in B_{sa}\) the function \(\hat b\circ\Psi\) is continuous and affine. So there is exactly one \(\psi(b)\in A_{sa}\) with \(\varrho(\psi(b))=\Psi(\varrho)(b)\) for all \(\varrho\in S(A)\). The map \(\psi\) is linear, \(\psi(1)=1\), and \(b\ge0\) if and only if \(\psi(b)\ge0\). Since \(\Psi^{-1}\) is continuous too, \(\psi\) is bijective. The complex linear extension of \(\psi\) to \(B\) is a Jordan \(*\)-isomorphism by \unitnumber{oa:tensor-jordan-order-jordan}{Theorem}.
+\end{proof}
+
+A unital linear isometry \(\varphi\) of \(A\) onto \(B\) satisfies the hypothesis of \unitnumber{oa:tensor-jordan-order-jordan}{Theorem}. For \(\varrho\in S(B)\) the functional \(\varrho\circ\varphi\) has the norm \(1\) and the value \(1\) at \(1\), so it is a state. Hence \(\varphi\) is positive, and so is \(\varphi^{-1}\). So \(\varphi\) is a Jordan \(*\)-isomorphism; this is also \unitnumber{oa:tensor-jordan-kadison-unital}{Theorem}.
+
+\subsection*{Notes}
+
+\unitnumber{oa:tensor-jordan-order-jordan}{Theorem} is \cite[{Corollary~5}]{OA.2.06:Kad52}, where it is deduced from the inequality \(\varphi(a)^2\le\varphi(a^2)\) of the same paper. \unitnumber{oa:tensor-jordan-affine-state-bijection}{Theorem} is contained in \cite[{Corollary~4.7}]{OA.2.06:Kad65}. The theorem on isometries goes back to \cite{OA.2.06:Kad51}: a linear isometry of \(A\) onto \(B\) is a Jordan \(*\)-isomorphism followed by the multiplication by a unitary element (\unitnumber{oa:tensor-jordan-kadison-surjective}{Theorem}).
 
 \section{Order isomorphisms and cone unitaries in standard form}\label{oa:OA.2.06:g7}
 
@@ -4783,6 +4788,7 @@ A normal extension to one reference-product algebra \(M\), if it exists, is uniq
 The reverse bound is two because both are states. They would form an uncountable family at pairwise distance two in \(M_*\). But each one-mode GNS space has dimension at most four; a countable finite-support basis makes the reference-product Hilbert space separable. Its trace-class space is separable, and its quotient \(M_*\) is separable, by the concrete-predual calculation in Section 2. A separable normed space cannot contain that separated family. Hence the binary states cannot all extend normally to one reference product, although they all extend normally to \(A^{**}\). Consequently a normal state extension to the universal bidual need not factor through the chosen normal quotient \(A^{**}\to M\): factoring all of them would give precisely the impossible family of normal extensions just considered.
 \end{proof}
 
+
 \begingroup
 \let\chapter\section
 \renewcommand{\bibname}{References}
@@ -4792,21 +4798,22 @@ The reverse bound is two because both are states. They would form an uncountable
 \bibitem[Bro14a]{OA.2.06:Bro14a} L. G. Brown, \emph{Semicontinuity and closed faces of C*-algebras}, arXiv:1312.3624v2, 2014.
 \bibitem[Bro14b]{OA.2.06:Bro14b} Lawrence G. Brown, \emph{Large C*-algebras of universally measurable operators}, Quarterly Journal of Mathematics 65, 2014.
 \bibitem[Cho74]{OA.2.06:Cho74} Man-Duen Choi, \emph{A Schwarz inequality for positive linear maps on C*-algebras}, Illinois Journal of Mathematics 18, 1974.
-\bibitem[Con74a]{OA.2.06:Con74a} Alain Connes, \emph{Caractérisation des espaces vectoriels ordonnés sous-jacents aux algèbres de von Neumann}, Annales de l’Institut Fourier 24 (4), 121–155, 1974.
 \bibitem[CY61]{OA.2.06:CY61} Paul Civin and Bertram Yood, \emph{The second conjugate space of a Banach algebra as an algebra}, Pacific Journal of Mathematics 11, 847–870, 1961.
+\bibitem[Con74a]{OA.2.06:Con74a} Alain Connes, \emph{Caractérisation des espaces vectoriels ordonnés sous-jacents aux algèbres de von Neumann}, Annales de l’Institut Fourier 24 (4), 121–155, 1974.
 \bibitem[Dix77]{OA.2.06:Dix77} Jacques Dixmier, \emph{C*-algebras}, North-Holland Mathematical Library 15, English edition, 1977.
 \bibitem[Fol99b]{OA.2.06:Fol99b} Gerald B. Folland, \emph{Real Analysis}, Modern Techniques and Their Applications, second edition, 1999.
 \bibitem[Haa75a]{OA.2.06:Haa75a} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
 \bibitem[JR50]{OA.2.06:JR50} Nathan Jacobson and Charles E. Rickart, \emph{Jordan homomorphisms of rings}, 1950.
 \bibitem[Kad51]{OA.2.06:Kad51} Richard V. Kadison, \emph{Isometries of Operator Algebras}, 1951.
+\bibitem[Kad52]{OA.2.06:Kad52} R. V. Kadison, \emph{A generalized Schwarz inequality and algebraic invariants for operator algebras}, Ann. of Math. (2) \textbf{56} (1952), 494--503.
 \bibitem[Kad65]{OA.2.06:Kad65} Richard V. Kadison, \emph{Transformations of states in operator theory and dynamics}, Topology 3, supplement 2, 177–198, 1965.
-\bibitem[Kap51]{OA.2.06:Kap51} Irving Kaplansky, \emph{A theorem on rings of operators}, 1951.
 \bibitem[KS23]{OA.2.06:KS23} M. Kaneda and T. Schick, \emph{Open projections and Murray–von Neumann equivalence}, Bulletin of the London Mathematical Society 55, 2023.
+\bibitem[Kap51]{OA.2.06:Kap51} Irving Kaplansky, \emph{A theorem on rings of operators}, 1951.
 \bibitem[Pet20]{OA.2.06:Pet20} Jesse Peterson, \emph{Notes on Operator Algebras}, spring 2020, 2020.
 \bibitem[Sol01]{OA.2.06:Sol01} Baruch Solel, \emph{Isometries of Hilbert C*-modules}, Author preprint, April 2001, arXiv:math/0104188, 2001.
 \bibitem[Stø65]{OA.2.06:Stø65} Erling Størmer, \emph{On the Jordan structure of C*-algebras}, 1965.
-\bibitem[Tak03a]{OA.2.06:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak54b]{OA.2.06:Tak54b} Ziro Takeda, \emph{Conjugate Spaces of Operator Algebras}, 1954.
+\bibitem[Tak03a]{OA.2.06:Tak03a} Masamichi Takesaki, \emph{Theory of Operator Algebras II}, 2003.
 \bibitem[Tak79]{OA.2.06:Tak79} Masamichi Takesaki, \emph{Theory of Operator Algebras I}, 1979.
 \bibitem[Tao11b]{OA.2.06:Tao11b} Terence Tao, \emph{An Introduction to Measure Theory}, 2011.
 \bibitem[Tom72]{OA.2.06:Tom72} B. J. Tomiuk, \emph{Duality and the existence of weakly completely continuous elements in a B*-algebra}, Glasgow Mathematical Journal 13, 56–60, 1972.
