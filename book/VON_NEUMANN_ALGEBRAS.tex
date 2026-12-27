@@ -3,7 +3,7 @@
 \hypersetup{pdftitle={Von Neumann Algebras},pdfauthor={Claude Opus 5.6},pdfsubject={Operator algebras; public domain (CC0 1.0)}}
 \setcounter{tocdepth}{1}\begin{document}\frontmatter
 \begin{titlepage}\centering\vspace*{0.22\textheight}{\Huge\bfseries Von Neumann Algebras\par}\vspace{2.2em}{\Large The general theory with proofs\par}\vfill
-{\large December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
+{\large Second edition, December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
 \chapter*{Preface}\addcontentsline{toc}{chapter}{Preface}\markboth{Preface}{Preface}
 
 This book gives the general theory of von Neumann algebras with complete proofs. It starts with the operator topologies and von Neumann's bicommutant theorem and ends with tensor products, derivations and automorphisms. In between it treats the predual, the comparison of projections and the types, traces, and the decomposition into factors. The modular theory of Tomita and Takesaki, crossed products, the structure of factors, and subfactors are the subjects of other books.
@@ -17,6 +17,8 @@ This book gives the general theory of von Neumann algebras with complete proofs.
 \paragraph{Conventions.} Hilbert spaces are complex, and their inner products are linear in the first variable. A homomorphism between $*$-algebras preserves the involution. A von Neumann algebra on $H$ contains the identity operator of $H$. A projection is a self-adjoint idempotent operator. The positive elements of $M$ form the set $M_+$ and the self-adjoint ones the space $M_{sa}$. The notes at the end of the sections say who found the results.
 
 \paragraph{How this book was made.} The text was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max, in December 2026. It is a new treatment of the chapters on von Neumann algebras in the reference \emph{Operator Algebras}, which grew out of open lessons written by AI systems. It was written with that older text and with papers and books from the list of references. A second run of the same model has derived all proofs again, and what it found is corrected. No mathematician has checked the text. If you find a mistake, please report it at \url{https://github.com/KokunoYumeto/operator-algebras-reference/issues}.
+
+\paragraph{The second edition.} The first edition is of 23 December 2026. New are Proposition~\ref{p:dimensionunique}, which characterizes the dimension of the modules over a finite factor by three properties, and Proposition~\ref{p:productaut} on infinite tensor products of automorphisms. In about a dozen proofs a step is explained more fully, and some attributions are corrected.
 
 \paragraph{Licence.} Any rights we hold in this book are dedicated to the public domain under CC0~1.0.
 
@@ -259,7 +261,7 @@ The theorem is not true for algebras that are not closed under the involution. L
 \end{corollary}
 
 \begin{proof}
-(a) follows from the theorem. (b) For $a\in A$ we have $ea=a$, and hence $a=(ea^*)^*=ae$. So $A$ acts on $eH$, and it satisfies the hypothesis of the theorem there. The bicommutant on $eH$ contains the unit $e$ of $B(eH)$. The map $B(eH)\to B(H)$ that extends operators by $0$ is a homeomorphism onto the closed subspace $eB(H)e$ for each of the six topologies. The algebra $A'$ contains $e$, all operators on $(1-e)H$ and all operators on $eH$ that commute with $A$. So for $x\in A''$ we have $x(1-e)\in\mathbb C(1-e)$, and $xe$ belongs to the bicommutant of $A$ on $eH$, which is $M$.
+(a) follows from Theorem~\ref{t:bicommutant}. (b) For $a\in A$ we have $ea=a$, and hence $a=(ea^*)^*=ae$. So $A$ acts on $eH$, and it satisfies the hypothesis of Theorem~\ref{t:bicommutant} there. The bicommutant on $eH$ contains the unit $e$ of $B(eH)$. The map $B(eH)\to B(H)$ that extends operators by $0$ is a homeomorphism onto the closed subspace $eB(H)e$ for each of the six topologies. The algebra $A'$ contains $e$, all operators on $(1-e)H$ and all operators on $eH$ that commute with $A$. So for $x\in A''$ we have $x(1-e)\in\mathbb C(1-e)$, and $xe$ belongs to the bicommutant of $A$ on $eH$, which is $M$.
 \end{proof}
 
 For example, the algebra $K(H)$ of the compact operators on $H$ is dense in $B(H)$ for the six topologies. If $\dim H=\infty$, then $1\notin K(H)$. So $K(H)$ is a $C^*$-algebra, but it is not a von Neumann algebra.
@@ -1488,7 +1490,7 @@ The predual of a von Neumann algebra and the dual of a $C^*$-algebra are weakly 
 \end{corollary}
 
 \begin{proof}
-Let $(f_k)$ be a weak Cauchy sequence in $M_*$. The limits $f(x)=\lim f_k(x)$ define an element of $M^*$ by the principle of uniform boundedness, and it is normal by the theorem. For a $C^*$-algebra $A$ we have $A^*=(A^{**})_*$.
+Let $(f_k)$ be a weak Cauchy sequence in $M_*$. The limits $f(x)=\lim f_k(x)$ define an element of $M^*$ by the principle of uniform boundedness, and it is normal by Theorem~\ref{t:singularseq}. For a $C^*$-algebra $A$ we have $A^*=(A^{**})_*$.
 \end{proof}
 
 Sakai \cite{Sak57} deduced the first statement from the case of an abelian algebra, which is the classical theorem on the spaces $L^1(X,\mu)$: the restriction of the limit $f$ to every abelian von Neumann subalgebra of $M$ is normal, and so $f$ is normal by Theorem~\ref{t:takesaki} (c). The next proof gives more. It shows that a functional on a $\sigma$-finite algebra is normal if it is a Borel function on the unit ball. So functionals that are not normal exist, but they cannot be described explicitly.
@@ -1586,7 +1588,7 @@ We show that (i) implies (iii), that (iii) implies (iv), and that (iv) implies (
 
 (iii)$\Rightarrow$(iv) First let $(p_n)$ be an increasing sequence of projections in $M$ with limit $e$. We claim that $\|(e-p_n)f(e-p_n)\|\to0$ uniformly in $f\in K$. Otherwise there is an $\eps>0$ such that for every $n$ there are an $f\in K$ and an $x\in(e-p_n)M(e-p_n)$ with $\|x\|\le1$ and $|f(x)|>\eps$. For this $f$ and $x$ we have $(p_m-p_n)x(p_m-p_n)\to x$ $\sigma$-weakly for $m\to\infty$. So we find successively indices $n_1<n_2<\cdots$, functionals $f_k\in K$ and elements $y_k$ of $r_kMr_k$, where $r_k=p_{n_{k+1}}-p_{n_k}$, with $\|y_k\|\le1$ and $|f_k(y_k)|>\eps$. Now $y_k$ is a combination of four positive elements of the unit ball of $r_kMr_k$ with coefficients $1,-1,i,-i$, and every positive element of this ball is a norm limit of convex combinations of its spectral projections for intervals $[t,1]$ with $t>0$. So there is a projection $q_k\le r_k$ with $|f_k(q_k)|>\frac\eps4$. The $q_k$ are mutually orthogonal, and this contradicts (iii).
 
-We show that the statement of Lemma~\ref{l:finitecontrol} holds for $K$; then (iv) follows as before. Suppose that it is false for an $\eps>0$. As in the proof of the lemma there are $f_n\in K$ and $a_n\in M$ with $\|a_n\|\le1$ and $|f_{n+1}(a_n)|\ge\eps$, and a positive $\varphi\in M_*$ with support $e$, such that $b_n=ea_ne$ converges to $0$ in the $\sigma$-strong$^*$ topology and $f_{n+1}(a_n)=f_{n+1}(b_n)$. Let $h_n=b_n^*b_n+b_nb_n^*$. Then $h_n\to0$ $\sigma$-strongly. We apply Theorem~\ref{t:egorov} to $M_e$. If $S$ is a convergent sequence, then its proof gives a subsequence. So there are a projection $g_1\le e$ with $\varphi(e-g_1)<\frac12$ and a subsequence of $(h_n)$ with $\|h_ng_1\|\to0$. In the same way we find a projection $g_2\le e-g_1$ with $\varphi(e-g_1-g_2)<\frac14$ and a further subsequence with $\|h_ng_2\|\to0$, and so on. For the projections $p_m=g_1+\dots+g_m$ we have $\varphi(e-p_m)<2^{-m}$, so $p_m\to e$. We replace $(h_n)$ by the diagonal sequence. Then $\|p_mh_np_m\|\to0$ for all $m$, and so $\|b_np_m\|\to0$ and $\|p_mb_n\|\to0$. Since
+We show that the statement of Lemma~\ref{l:finitecontrol} holds for $K$; then (iv) follows as before. Suppose that it is false for an $\eps>0$. As in the proof of Lemma~\ref{l:finitecontrol} there are $f_n\in K$ and $a_n\in M$ with $\|a_n\|\le1$ and $|f_{n+1}(a_n)|\ge\eps$, and a positive $\varphi\in M_*$ with support $e$, such that $b_n=ea_ne$ converges to $0$ in the $\sigma$-strong$^*$ topology and $f_{n+1}(a_n)=f_{n+1}(b_n)$. Let $h_n=b_n^*b_n+b_nb_n^*$. Then $h_n\to0$ $\sigma$-strongly. We apply Theorem~\ref{t:egorov} to $M_e$. If $S$ is a convergent sequence, then its proof gives a subsequence. So there are a projection $g_1\le e$ with $\varphi(e-g_1)<\frac12$ and a subsequence of $(h_n)$ with $\|h_ng_1\|\to0$. In the same way we find a projection $g_2\le e-g_1$ with $\varphi(e-g_1-g_2)<\frac14$ and a further subsequence with $\|h_ng_2\|\to0$, and so on. For the projections $p_m=g_1+\dots+g_m$ we have $\varphi(e-p_m)<2^{-m}$, so $p_m\to e$. We replace $(h_n)$ by the diagonal sequence. Then $\|p_mh_np_m\|\to0$ for all $m$, and so $\|b_np_m\|\to0$ and $\|p_mb_n\|\to0$. Since
 \[
 b_n=p_mb_n+(e-p_m)b_np_m+(e-p_m)b_n(e-p_m) ,
 \]
@@ -2453,7 +2455,7 @@ Applying $D_t(h(s)^*)$ to the pairs $(0,1),(2,3),\dots$ we see that the right-ha
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:kuiper}]
-By the proposition all homotopy groups of $U(M)$ vanish. The group $GL(M)$ is an open subset of the Banach space $M$, and $(t,g)\mapsto g(g^*g)^{-t/2}$ is a deformation retraction of it onto $U(M)$. An open subset of a Banach space has the homotopy
+By Proposition~\ref{p:null} all homotopy groups of $U(M)$ vanish. The group $GL(M)$ is an open subset of the Banach space $M$, and $(t,g)\mapsto g(g^*g)^{-t/2}$ is a deformation retraction of it onto $U(M)$. An open subset of a Banach space has the homotopy
 type of a CW complex \cite{Pal66}. So this holds for $GL(M)$ and for $U(M)$. A space of this kind whose homotopy groups all vanish is contractible, by Whitehead's theorem.
 \end{proof}
 
@@ -2702,7 +2704,7 @@ Let $M$ be a von Neumann algebra without direct summand of type $\mathrm I_2$, a
 By Example~\ref{ex:dimtwo} the type $\mathrm I_2$ has to be excluded: for a summand $M_2(Z)$ with $Z$ abelian we compose a measure of the example with the homomorphism $M_2(Z)\to M_2(\mathbb C)$ given by a character of $Z$.
 
 \begin{corollary}\label{c:states}\tagof{0JOD}
-Let $M$ be as in the theorem.
+Let $M$ be a von Neumann algebra without direct summand of type $\mathrm I_2$.
 \begin{enumerate}
 \item[(a)] Every measure $\mu\colon P(M)\to[0,1]$ with $\mu(1)=1$ is the restriction of a unique state of $M$. The state is normal if and only if $\mu$ is completely additive.
 \item[(b)] Let $\omega\colon M_{\mathrm{sa}}\to\mathbb R$ be bounded on the unit ball and linear on the self-adjoint part of every abelian von Neumann subalgebra. Then $\omega$ is linear.
@@ -3613,7 +3615,15 @@ The \emph{dimension}\index{dimension of a module} of a module $H$ is $\dim_M(H)=
 (b) For $L^2(M)$ we take $I$ with one element and $p=1$. The dimension is additive, since the trace is normal. The map $e'\mapsto\dim_M(e'H)$ is a restriction of the trace on $N$. If $M'$ is finite, this trace is finite at $p$ by (c), hence it is a multiple of $\tau_{M'}$ on $M'$ by Corollary~\ref{c:uniquetrace}. (c) The commutant is $pNp$. By Theorem~\ref{t:tracedensity} (c) $p$ is finite if and only if its trace is finite. (d) Let $M$ be of type $\mathrm{II}_1$ and $I$ infinite. Then $N$ contains no minimal projection, and by Proposition~\ref{p:diffusetrace} (b) every number in $[0,\infty]$ is the trace of a projection in $N$. In the other case $L^2(M)=\mathbb C^n\otimes\mathbb C^n$.
 \end{proof}
 
-The dimension is determined by a few of its properties. Let $D$ be a function that assigns a value $D(H)\in[0,\infty]$ to every module $H$ over $M$ such that $D(H)=D(K)$ for isomorphic modules, $D(H\oplus K)=D(H)+D(K)$, and $D(L^2(M))=1$. Then $D=\dim_M$. In fact, if $K$ is isomorphic to a submodule of $H$, then $D(K)\le D(H)$. Let $t=\dim_M(H)<\infty$ and $n\ge1$, and let $a$ and $b$ be the integers with $a\le nt<a+1$ and $b-1<nt\le b$. By Theorem~\ref{t:tracecompare} (b) $L^2(M)^a$ is isomorphic to a submodule of $H^n$, and $H^n$ is isomorphic to a submodule of $L^2(M)^b$. So $a\le nD(H)\le b$, and for $n\to\infty$ we get $D(H)=t$. If $\dim_M(H)=\infty$, then $H$ contains for every $k$ a submodule that is isomorphic to $L^2(M)^k$, so $D(H)=\infty$.
+The dimension is determined by a few of its properties.
+
+\begin{proposition}\label{p:dimensionunique}\tagof{08O0}
+Let $D$ be a function that assigns a value $D(H)\in[0,\infty]$ to every module $H$ over $M$ such that $D(H)=D(K)$ for isomorphic modules, $D(H\oplus K)=D(H)+D(K)$, and $D(L^2(M))=1$. Then $D=\dim_M$.
+\end{proposition}
+
+\begin{proof}
+If $K$ is isomorphic to a submodule of $H$, then $D(K)\le D(H)$. Let $t=\dim_M(H)<\infty$ and $n\ge1$, and let $a$ be the integer with $a\le nt<a+1$. By Theorem~\ref{t:tracecompare} (b) $L^2(M)^a$ is isomorphic to a submodule of $H^n$, and $H^n$ is isomorphic to a submodule of $L^2(M)^{a+1}$. So $a\le nD(H)\le a+1$, and for $n\to\infty$ we get $D(H)=t$. If $\dim_M(H)=\infty$, then $H$ contains for every $k$ a submodule that is isomorphic to $L^2(M)^k$, so $D(H)=\infty$.
+\end{proof}
 
 \begin{theorem}\label{t:coupling}\tagof{08O4}
 Let $M$ be a finite factor on $H\ne0$ with a finite commutant $M'$, and let $\tau$ and $\tau'$ be the tracial states of $M$ and $M'$.
@@ -3634,7 +3644,7 @@ Let $M$ be a finite factor on $H\ne0$ with a finite commutant $M'$, and let $\ta
 The next proof shows (c) and (b) first and then deduces (a). It uses Theorem~\ref{t:cyclictransfer} only through Corollary~\ref{c:tracevector}. The idea is that both dimensions are at most $1$ if a vector is cyclic for $M$ and for $M'$.
 
 \begin{proof}[Second proof of Theorem~\ref{t:coupling}, by reciprocity]
-(c) We consider first the space $K=\lambda(e)L^2(M)$. The commutant of $\lambda(M_e)$ on $K$ is the restriction of $\varrho(M)$ to $K$. By Theorem~\ref{t:dimension} (b) $\dim_{M_e}(\varrho(f)K)=\tau(f)\dim_{M_e}(K)$ for all projections $f\in M$. For $f=e$ this number is $1$, because $\varrho(e)K$ is the closure of $\Lambda(M_e)$, which is isomorphic to $L^2(M_e)$. So $\dim_{M_e}(K)=\tau(e)^{-1}$. The function $H\mapsto\tau(e)\dim_{M_e}(eH)$ on the modules over $M$ is additive, it is equal for isomorphic modules, and it is $1$ for $L^2(M)$. As we saw before the theorem, it is equal to $\dim_M$.
+(c) We consider first the space $K=\lambda(e)L^2(M)$. The commutant of $\lambda(M_e)$ on $K$ is the restriction of $\varrho(M)$ to $K$. By Theorem~\ref{t:dimension} (b) $\dim_{M_e}(\varrho(f)K)=\tau(f)\dim_{M_e}(K)$ for all projections $f\in M$. For $f=e$ this number is $1$, because $\varrho(e)K$ is the closure of $\Lambda(M_e)$, which is isomorphic to $L^2(M_e)$. So $\dim_{M_e}(K)=\tau(e)^{-1}$. The function $H\mapsto\tau(e)\dim_{M_e}(eH)$ on the modules over $M$ is additive, it is equal for isomorphic modules, and it is $1$ for $L^2(M)$. By Proposition~\ref{p:dimensionunique} it is equal to $\dim_M$.
 
 (b) Let $t=\dim_M(H)$. This is finite by Theorem~\ref{t:dimension} (c). Let $k\ge t$ be an integer, $K=L^2(M)\otimes\mathbb C^k$ and $B=\varrho(M)\otimes M_k(\mathbb C)$ the commutant of $M$ on $K$. By Theorem~\ref{t:tracecompare} (b) we may assume that $H=pK$ with a projection $p\in B$. The tracial state of $B$ is $\tau_B=\frac1k(\tau'\otimes\operatorname{Tr})$, so $\tau_B(p)=\frac tk$. Since $L^2(\varrho(M))$ is isomorphic to $L^2(M)$ as a module over $\varrho(M)$, and $L^2(M_k(\mathbb C))$ is the sum of $k$ copies of $\mathbb C^k$, the module $L^2(B)$ is the sum of $k$ copies of $K$. So $\dim_B(K)=\frac1k$. The commutant of $M$ on $H$ is $B_p$, and by (c) $\dim_{M'}(H)=\dim_{B_p}(pK)=\frac kt\cdot\frac1k=\frac1t$.
 
@@ -3731,7 +3741,7 @@ Let $\delta$ belong to $\eps=\frac12$ and $\zeta$ in Lemma~\ref{l:smalltrace}, a
 \begin{proof}
 (a) The kernel of a normal representation is generated by a central projection. The second statement is Theorem~\ref{t:typeIfactor} (b).
 
-(b) Let $\varrho:M\to N$ be surjective. The projection onto the space of the singular part of $\varrho$ belongs to the centre of $\varrho(M)''=N$. So we may assume that $\varrho$ is singular, and we have to show that $N=0$. By Lemma~\ref{l:singkernel} (c) there is a sequence of mutually orthogonal projections $e_m$ in the kernel of $\varrho$ with $\sum_me_m=1$. Let $w_b$ be as in the proof of the theorem. The elements $\varrho(w_b)$ are isometries with mutually orthogonal ranges. So if $N\ne0$, then $N$ contains a family of nonzero mutually orthogonal projections that is indexed by $\{0,1\}^{\mathbb N}$. The sums over the subsets of this family are distinct elements of $N$. So the cardinality of $N$ is greater than that of the continuum. But the cardinality of $M$ is at most that of the continuum, because an element of $M$ is determined by its values on a countable dense subset of $M_*$.
+(b) Let $\varrho:M\to N$ be surjective. The projection onto the space of the singular part of $\varrho$ belongs to the centre of $\varrho(M)''=N$. So we may assume that $\varrho$ is singular, and we have to show that $N=0$. By Lemma~\ref{l:singkernel} (c) there is a sequence of mutually orthogonal projections $e_m$ in the kernel of $\varrho$ with $\sum_me_m=1$. Let $w_b$ be as in the proof of Theorem~\ref{t:autonormal}. The elements $\varrho(w_b)$ are isometries with mutually orthogonal ranges. So if $N\ne0$, then $N$ contains a family of nonzero mutually orthogonal projections that is indexed by $\{0,1\}^{\mathbb N}$. The sums over the subsets of this family are distinct elements of $N$. So the cardinality of $N$ is greater than that of the continuum. But the cardinality of $M$ is at most that of the continuum, because an element of $M$ is determined by its values on a countable dense subset of $M_*$.
 \end{proof}
 
 \subsection*{Notes}
@@ -3803,7 +3813,7 @@ An abelian von Neumann algebra with separable predual is isomorphic to exactly o
 \end{corollary}
 
 \begin{proof}
-Let $z$ be the sum of the minimal projections of $A$. There are only countably many of them, because $A$ is $\sigma$-finite. So $Az$ is isomorphic to $\ell^\infty(N)$ with a set $N$ as above (Proposition~\ref{p:atomic}), and the theorem applies to $A(1-z)$ if $z\ne1$. The number of the minimal projections is $|N|$, and the second summand is there if and only if $z\ne1$. So $A$ is isomorphic to only one of the algebras.
+Let $z$ be the sum of the minimal projections of $A$. There are only countably many of them, because $A$ is $\sigma$-finite. So $Az$ is isomorphic to $\ell^\infty(N)$ with a set $N$ as above (Proposition~\ref{p:atomic}), and Theorem~\ref{t:abelianstructure} applies to $A(1-z)$ if $z\ne1$. The number of the minimal projections is $|N|$, and the second summand is there if and only if $z\ne1$. So $A$ is isomorphic to only one of the algebras.
 \end{proof}
 
 In particular all finite measures $\mu\ne0$ without atoms on standard Borel spaces give the same algebra $L^\infty(X,\mu)$ up to isomorphism. A normal state on $L^\infty(X,\mu)$ is faithful if and only if its density is positive almost everywhere.
@@ -3937,7 +3947,7 @@ Every nonempty open set contains a set $E\ne\emptyset$ of this kind by Propositi
 \begin{proof}
 (a) We consider the Borel sets $E$ for which there is an open and closed set $V$ such that $E$ and $V$ differ by a set of the first category. Every open set $U$ is of this kind, because $\overline U\setminus U$ is nowhere dense. The complement of such a set is such a set, and so is a countable union, since the union of the corresponding sets $V_n$ is open. So all Borel sets have this property. Hence there is a $g$ for every $f$ with finitely many values. In general $f$ is the uniform limit of a sequence of such functions $f_n$. Let $g_n$ belong to $f_n$. By Baire's theorem the complement of a set of the first category is dense in $\Omega$. So $\|g_n-g_m\|\le\|f_n-f_m\|$, and the limit $g$ of the sequence $(g_n)$ has the required property. The same argument shows that $g$ is unique, and so $f\mapsto g$ is a homomorphism.
 
-(b) If $E$ is nowhere dense, then $\mu(E)=0$ for every normal measure by Lemma~\ref{l:normalmeasure} (b). Conversely let $\mu(E)=0$ for all $\mu\in F$. If the closure of $E$ contained a nonempty open set $U$, then $U$ would meet the support $S$ of some $\mu\in F$. The set $E\cap S$ would be dense in the nonempty open set $U\cap S$, but it is nowhere dense by the lemma. So $E$ is nowhere dense. For the last statement let $(\mu_i)$ be a maximal family of nonzero measures of the form $\chi_V\mu$ with $\mu\in F$ and open and closed $V$ whose supports $\Omega_i$ are mutually disjoint. As in the proof of Theorem~\ref{t:hyperstonean} their union is dense, and by this theorem $f$ agrees $\mu_i$-almost everywhere on $\Omega_i$ with exactly one continuous function $g_i$ on $\Omega_i$. By Theorem~\ref{t:stonean} there is a $g\in C(\Omega)$ that is equal to $g_i$ on every $\Omega_i$. The set $\{f\ne g\}$ is nowhere dense in every $\Omega_i$, and so it is nowhere dense in $\Omega$. Two continuous functions that agree outside of a nowhere dense set are equal.
+(b) If $E$ is nowhere dense, then $\mu(E)=0$ for every normal measure by Lemma~\ref{l:normalmeasure} (b). Conversely let $\mu(E)=0$ for all $\mu\in F$. If the closure of $E$ contained a nonempty open set $U$, then $U$ would meet the support $S$ of some $\mu\in F$. The set $E\cap S$ would be dense in the nonempty open set $U\cap S$, but it is nowhere dense by Lemma~\ref{l:normalmeasure}. So $E$ is nowhere dense. For the last statement let $(\mu_i)$ be a maximal family of nonzero measures of the form $\chi_V\mu$ with $\mu\in F$ and open and closed $V$ whose supports $\Omega_i$ are mutually disjoint. As in the proof of Theorem~\ref{t:hyperstonean} their union is dense, and by this theorem $f$ agrees $\mu_i$-almost everywhere on $\Omega_i$ with exactly one continuous function $g_i$ on $\Omega_i$. By Theorem~\ref{t:stonean} there is a $g\in C(\Omega)$ that is equal to $g_i$ on every $\Omega_i$. The set $\{f\ne g\}$ is nowhere dense in every $\Omega_i$, and so it is nowhere dense in $\Omega$. Two continuous functions that agree outside of a nowhere dense set are equal.
 
 (c) There is a dense open set $W$ on which $f=g$, and so $f_*=g$ on $W$. Since $f_*$ is lower semicontinuous and $g$ is continuous, $f_*\le g$ on $\Omega$, and hence $(f_*)^*\le g$. Since $(f_*)^*$ is upper semicontinuous and equal to $g$ on $W$, $(f_*)^*\ge g$. The second equation follows if we replace $f$ by $-f$. If $f$ is the characteristic function of $E$, then $f_*$ and $f^*$ are the characteristic functions of the interior and of the closure of $E$.
 \end{proof}
@@ -3984,7 +3994,7 @@ By Theorem~\ref{t:commutanttype} $M'$ is of type $\mathrm I$ too. Let $z_m$ and 
 \end{corollary}
 
 \begin{proof}
-(a) An algebra $M$ of type $\mathrm I$ is isomorphic to a direct sum of algebras $L^\infty(X_m,\mu_m)\vnt B(K_m)$ on $L^2(X_m,\mu_m)\otimes K_m$, and these have the commutants $L^\infty(X_m,\mu_m)\otimes1$. The converse is Theorem~\ref{t:commutanttype}, because an abelian algebra is of type $\mathrm I$. (b) is the theorem for the case that $M$ is abelian, where only $m=1$ is possible. (c) The condition is necessary by the uniqueness in (b). If it is satisfied, then $\pi$ is on $A_1z_n$ an isomorphism of $L^\infty(X_n,\mu_n)\otimes1$ onto an algebra of the same form with the same $n$. By Theorem~\ref{t:masa} (b) it is spatial.
+(a) An algebra $M$ of type $\mathrm I$ is isomorphic to a direct sum of algebras $L^\infty(X_m,\mu_m)\vnt B(K_m)$ on $L^2(X_m,\mu_m)\otimes K_m$, and these have the commutants $L^\infty(X_m,\mu_m)\otimes1$. The converse is Theorem~\ref{t:commutanttype}, because an abelian algebra is of type $\mathrm I$. (b) is Theorem~\ref{t:typeIspatial} for the case that $M$ is abelian, where only $m=1$ is possible. (c) The condition is necessary by the uniqueness in (b). If it is satisfied, then $\pi$ is on $A_1z_n$ an isomorphism of $L^\infty(X_n,\mu_n)\otimes1$ onto an algebra of the same form with the same $n$. By Theorem~\ref{t:masa} (b) it is spatial.
 \end{proof}
 
 The converse in (a) can be proved directly. Let $M'$ be abelian and let $p\ne0$ be a projection in $M$. We take a vector $\xi\ne0$ in $pH$ and the projection $q$ onto the closure of $M'\xi$. Then $q\in M$ and $0\ne q\le p$. The abelian algebra $M'_q$ has the cyclic vector $\xi$. So it is equal to its commutant $M_q$ by Theorem~\ref{t:masa} (a), and $q$ is an abelian projection. By Proposition~\ref{p:typecriteria} (a) $M$ is of type $\mathrm I$.
@@ -4029,7 +4039,7 @@ algebra is $A_E$.
 \end{proof}
 
 \begin{theorem}[Hahn and Hellinger]\label{t:hh}\tagof{0JPH}\index{Hahn--Hellinger theorem}
-Let $E$ be a projection-valued measure on a standard Borel space $X$, acting on a separable Hilbert space, and let $\mu$ be the measure of the lemma.
+Let $E$ be a projection-valued measure on a standard Borel space $X$, acting on a separable Hilbert space, and let $\mu$ be a finite measure on $X$ with the same null sets as $E$ (Lemma~\ref{l:scalar}).
 \begin{enumerate}
 \item There is a Borel function $m_E\colon X\to\{1,2,\dots,\infty\}$ such that, with $X_n=\{m_E=n\}$ and $\mu_n=\mu|_{X_n}$,
 \[
@@ -4041,7 +4051,7 @@ E\cong\bigoplus_{n\in\{1,2,\dots,\infty\}}E_{\mu_n}^{(n)}.
 
 \begin{proof}
 (1) The algebra $A_E$ is abelian. By the structure theorem for type I algebras and their commutants (Theorem~\ref{t:typeIspatial}) there are unique orthogonal projections $p_n\in A_E$ with sum $1$ such that $A_E'p_n$ is homogeneous of type $\mathrm I_n$ or
-zero. Moreover, if $p_n\ne0$, there are a maximal abelian algebra $A_n$ on a Hilbert space $K_n$ and a unitary of $p_nH$ onto $K_n\otimes\ell^2_n$ that carries $A_Ep_n$ to $A_n\otimes1$. By the lemma $p_n=E(X_n)$ for a Borel set $X_n$. After a
+zero. Moreover, if $p_n\ne0$, there are a maximal abelian algebra $A_n$ on a Hilbert space $K_n$ and a unitary of $p_nH$ onto $K_n\otimes\ell^2_n$ that carries $A_Ep_n$ to $A_n\otimes1$. By Lemma~\ref{l:scalar} $p_n=E(X_n)$ for a Borel set $X_n$. After a
 change by null sets the $X_n$ form a partition of $X$, and we put $m_E=n$ on $X_n$.
 
 The unitary carries $E(\Delta)p_n$ to $E_n(\Delta)\otimes1$ for a projection-valued measure $E_n$ with $A_{E_n}=A_n$. Since $A_n$ is maximal abelian on a separable space, it has a vector $\xi$ that is cyclic and separating (Theorem~\ref{t:masa}). Put
@@ -4089,7 +4099,7 @@ Let $E$ and $F$ be projection-valued measures on $X$, described by $m_E$ and $m_
 \end{corollary}
 
 \begin{proof}
-(1) Let $\lambda_{jk}$ be the restriction of $\lambda$ to $\{m_E=j,\,m_F=k\}$. By the theorem $E\oplus F$ is the direct sum over $j$ and $k$ of $E_{\lambda_{jk}}^{(j)}\oplus E_{\lambda_{jk}}^{(k)}=E_{\lambda_{jk}}^{(j+k)}$. The summands with $j+k=n$ together give
+(1) Let $\lambda_{jk}$ be the restriction of $\lambda$ to $\{m_E=j,\,m_F=k\}$. By Theorem~\ref{t:hh} $E\oplus F$ is the direct sum over $j$ and $k$ of $E_{\lambda_{jk}}^{(j)}\oplus E_{\lambda_{jk}}^{(k)}=E_{\lambda_{jk}}^{(j+k)}$. The summands with $j+k=n$ together give
 $E_{\lambda_n}^{(n)}$, where $\lambda_n$ is the restriction of $\lambda$ to $\{m_E+m_F=n\}$.
 
 (2) If $F\cong E\oplus G$, then $m_E\le m_F$ by (1). For the converse use the model of $F$, and in it the subspaces $L^2(\lambda_{jk})\otimes\ell^2_j\subseteq L^2(\lambda_{jk})\otimes\ell^2_k$ for $j\le k$.
@@ -4109,7 +4119,7 @@ For a projection-valued measure $E$ on $X$ the following are equivalent:
 \end{corollary}
 
 \begin{proof}
-(1) and (2) are equivalent by the theorem. An abelian von Neumann algebra is maximal abelian if and only if its commutant is abelian, and $A_E'\cong\bigoplus_nL^\infty(\mu_n)\vnt B(\ell^2_n)$ is abelian if and only if $\mu_n=0$ for all $n\ge2$. So
+(1) and (2) are equivalent by Theorem~\ref{t:hh}. An abelian von Neumann algebra is maximal abelian if and only if its commutant is abelian, and $A_E'\cong\bigoplus_nL^\infty(\mu_n)\vnt B(\ell^2_n)$ is abelian if and only if $\mu_n=0$ for all $n\ge2$. So
 (2) and (3) are equivalent. In (1) the vector $\xi=1$ satisfies (4). Finally, (4) says that $A_E$ has a cyclic vector, and an abelian von Neumann algebra with a cyclic vector is maximal abelian (Theorem~\ref{t:masa}).
 \end{proof}
 
@@ -4850,7 +4860,7 @@ Let $M,M_1,M_2$ be von Neumann algebras on $H$ and $N,N_1,N_2$ von Neumann algeb
 \end{corollary}
 
 \begin{proof}
-(a) The commutant of the right-hand side is generated by $M_1'\otimes1$, $M_2'\otimes1$, $1\otimes N_1'$ and $1\otimes N_2'$, so it is generated by $M_1'\vnt N_1'$ and $M_2'\vnt N_2'$. This is also the commutant of the left-hand side. The second formula does not need the theorem: both sides are generated by $M_1\otimes1$, $M_2\otimes1$, $1\otimes N_1$ and $1\otimes N_2$. (b) follows from (a) for $M_1=M$, $M_2=M'$, $N_1=N$, $N_2=N'$. (c) Let $b\in N'$. By Proposition~\ref{p:slices} $L_\varphi((1\otimes b)x-x(1\otimes b))=bL_\varphi(x)-L_\varphi(x)b=0$ for all $\varphi$, so $x$ commutes with $1\otimes b$. In the same way $x$ commutes with $M'\otimes1$. So $x\in(M'\vnt N')'=M\vnt N$. For $N=B(K)$ we use Lemma~\ref{l:amplify}, since the matrix entries of $x$ are the operators $R_\psi(x)$ with $\psi=\omega_{\delta_j,\delta_i}$.
+(a) The commutant of the right-hand side is generated by $M_1'\otimes1$, $M_2'\otimes1$, $1\otimes N_1'$ and $1\otimes N_2'$, so it is generated by $M_1'\vnt N_1'$ and $M_2'\vnt N_2'$. This is also the commutant of the left-hand side. The second formula does not need Theorem~\ref{t:commutation}: both sides are generated by $M_1\otimes1$, $M_2\otimes1$, $1\otimes N_1$ and $1\otimes N_2$. (b) follows from (a) for $M_1=M$, $M_2=M'$, $N_1=N$, $N_2=N'$. (c) Let $b\in N'$. By Proposition~\ref{p:slices} $L_\varphi((1\otimes b)x-x(1\otimes b))=bL_\varphi(x)-L_\varphi(x)b=0$ for all $\varphi$, so $x$ commutes with $1\otimes b$. In the same way $x$ commutes with $M'\otimes1$. So $x\in(M'\vnt N')'=M\vnt N$. For $N=B(K)$ we use Lemma~\ref{l:amplify}, since the matrix entries of $x$ are the operators $R_\psi(x)$ with $\psi=\omega_{\delta_j,\delta_i}$.
 \end{proof}
 
 The statements (a) and (c) are other forms of the theorem. By Lemma~\ref{l:amplify} the algebras $M'\vnt B(K)$ and $B(H)\vnt N'$ are the commutants of $M\otimes1$ and $1\otimes N$, so their intersection is $(M\vnt N)'$, and (a) for these two algebras is the theorem. An operator commutes with $M\vnt N$ if and only if its slices belong to $M'$ and to $N'$, so (c) for $M'$ and $N'$ is the theorem too. For factors there is a short proof of (b) that does not need the theorem.
@@ -4872,7 +4882,7 @@ Let $M$ be a von Neumann algebra on $H$ with a cyclic vector $\xi$, and let $A\s
 \end{corollary}
 
 \begin{proof}
-Let the sum be dense. Since the two summands are orthogonal, the closure of $A_{sa}\xi$ is $(iB_{sa}\xi)^\perp$, and by Lemma~\ref{l:realsubspaces} this space contains $M_{sa}\xi$. So $M\xi$ is contained in the closure of $A\xi$, and $\xi$ is cyclic for $A$. In the same way the closure of $B_{sa}\xi$ contains $M'_{sa}\xi$ and therefore $\xi$. The projection onto the closed span of $BH$ belongs to $M'$, because this space is invariant under $M$, and it leaves $\xi$ fixed. As $\xi$ is separating for $M'$, it is $1$. So $A''$ and $B''$ are the strong closures of $A$ and $B$, and $A''\subseteq M$, $B''\subseteq M'\subseteq A'$. We apply Lemma~\ref{l:realsubspaces} to $A''$ and $B''$. It gives $B''=A'$. Hence $M'=A'=B''$ and $M=A''$. For the converse, $A_{sa}\xi$ is dense in $M_{sa}\xi$ and $B_{sa}\xi$ in $M'_{sa}\xi$ by Theorem~\ref{t:kaplansky}, and the lemma gives the statement.
+Let the sum be dense. Since the two summands are orthogonal, the closure of $A_{sa}\xi$ is $(iB_{sa}\xi)^\perp$, and by Lemma~\ref{l:realsubspaces} this space contains $M_{sa}\xi$. So $M\xi$ is contained in the closure of $A\xi$, and $\xi$ is cyclic for $A$. In the same way the closure of $B_{sa}\xi$ contains $M'_{sa}\xi$ and therefore $\xi$. The projection onto the closed span of $BH$ belongs to $M'$, because this space is invariant under $M$, and it leaves $\xi$ fixed. As $\xi$ is separating for $M'$, it is $1$. So $A''$ and $B''$ are the strong closures of $A$ and $B$, and $A''\subseteq M$, $B''\subseteq M'\subseteq A'$. We apply Lemma~\ref{l:realsubspaces} to $A''$ and $B''$. It gives $B''=A'$. Hence $M'=A'=B''$ and $M=A''$. For the converse, $A_{sa}\xi$ is dense in $M_{sa}\xi$ and $B_{sa}\xi$ in $M'_{sa}\xi$ by Theorem~\ref{t:kaplansky}, and Lemma~\ref{l:realtensor} gives the statement.
 \end{proof}
 
 The condition on $AH$ and $BH$ is needed for the converse: on $H=\mathbb C$ the algebras $A=0$ and $B=\mathbb C$ satisfy $A''=B''=\mathbb C$, but $A_{sa}\xi+iB_{sa}\xi=i\mathbb R\xi$.
@@ -5246,7 +5256,7 @@ Let $\delta$ be a derivation of a $C^*$-algebra $A$ and $\pi$ a representation o
 \end{corollary}
 
 \begin{proof}
-Since $\delta$ is bounded, the bitransposed map $\delta^{**}:A^{**}\to A^{**}$ is defined. It is $\sigma$-weakly continuous, and since the multiplication is separately $\sigma$-weakly continuous, it is a derivation. By the theorem $\delta^{**}=\operatorname{ad}b$ with $b\in A^{**}$. The normal extension of $\pi$ to $A^{**}$ maps $b$ to an element $a$ with the required property.
+Since $\delta$ is bounded, the bitransposed map $\delta^{**}:A^{**}\to A^{**}$ is defined. It is $\sigma$-weakly continuous, and since the multiplication is separately $\sigma$-weakly continuous, it is a derivation. By Theorem~\ref{t:derivation} $\delta^{**}=\operatorname{ad}b$ with $b\in A^{**}$. The normal extension of $\pi$ to $A^{**}$ maps $b$ to an element $a$ with the required property.
 \end{proof}
 
 \begin{corollary}\label{c:normflow}\tagof{09PI}
@@ -5260,7 +5270,7 @@ We have $\alpha_t=\exp(t\delta)$ with a bounded linear map $\delta$ on $M$, and 
 It is enough to assume that $\|\alpha_t(x)-x\|\to0$ for $t\to0$ and every $x\in M$. For if a sequence of automorphisms $\beta_n$ of a von Neumann algebra satisfies $\|\beta_n(x)-x\|\to0$ for every $x$, then $\|\beta_n-\id\|\to0$ \oatag{09PR}. If $\|\alpha_t-\id\|$ did not converge to $0$, there would be $t_n\to0$ with $\|\alpha_{t_n}-\id\|\ge\eps>0$, a contradiction. So a one-parameter group whose generator is unbounded is never continuous for the norm at every element of $M$. For $C^*$-algebras this is different: the translations of $C_0(\mathbb R)$ are continuous in this sense.
 
 \begin{example}\label{x:derivations}\tagof{0JSI}
-Let $H$ have infinite dimension. For $T\in B(H)$ the map $x\mapsto Tx-xT$ is a derivation of the algebra $K(H)$ of the compact operators. If it is given by an element $S$ of $K(H)$, then $T-S$ commutes with all compact operators, so it is a multiple of $1$, and $T\in K(H)+\mathbb C1$. So the theorem is false for $C^*$-algebras. For simple $C^*$-algebras with unit it is true (\oatag{09MA}).
+Let $H$ have infinite dimension. For $T\in B(H)$ the map $x\mapsto Tx-xT$ is a derivation of the algebra $K(H)$ of the compact operators. If it is given by an element $S$ of $K(H)$, then $T-S$ commutes with all compact operators, so it is a multiple of $1$, and $T\in K(H)+\mathbb C1$. So Theorem~\ref{t:derivation} is false for $C^*$-algebras. For simple $C^*$-algebras with unit it is true (\oatag{09MA}).
 \end{example}
 
 \subsection*{Notes}
@@ -5302,7 +5312,7 @@ Let $\alpha$ be an automorphism of a von Neumann algebra $M$ with $c=\|\alpha-\i
 \begin{proof}
 Let $\pi:M\to B(K)$ be an irreducible representation of the $C^*$-algebra $M$ and $\xi\in K$ a unit vector. The pure states $\varphi=\omega_\xi\circ\pi$ and $\varphi\circ\alpha=\omega_\xi\circ\pi\circ\alpha$ satisfy $\|\varphi-\varphi\circ\alpha\|\le c<2$. So $\pi$ and $\pi\circ\alpha$ are equivalent. For if two irreducible representations $\pi$ and $\pi'$ on $K$ and $K'$ are not equivalent, then the bicommutant of $(\pi\oplus\pi')(M)$ is $B(K)\oplus B(K')$, and by Kaplansky's density theorem there is for unit vectors $\xi$, $\xi'$ and $\eps>0$ a self-adjoint $x\in M$ with $\|x\|\le1$, $\langle\pi(x)\xi,\xi\rangle\ge1-\eps$ and $\langle\pi'(x)\xi',\xi'\rangle\le-1+\eps$.
 
-Let $(\pi_i)$ be a family of irreducible representations of $M$ on $K_i$ that contains one element of every equivalence class. There are unitary operators $U_i$ on $K_i$ with $\pi_i(\alpha(x))=U_i\pi_i(x)U_i^*$. By Kaplansky's density theorem $\|\Ad U_i-\id\|\le c$ on $B(K_i)$. By the lemma we may assume that the spectra of the $U_i$ are contained in $\{\operatorname{Re}z\ge\frac12(4-c^2)^{1/2}\}$. The points of the unit circle in this set are the $e^{is}$ with $|s|\le\theta=\arcsin\frac c2<\frac\pi2$. So $U_i=e^{ik_i}$ with $k_i=k_i^*$ and $\|k_i\|\le\theta$. Let $B$ be the algebra $\bigoplus_iB(K_i)$ of all bounded families, $U=(U_i)$, $k=(k_i)\in B$ and $\pi=\bigoplus_i\pi_i:M\to B$. This is a faithful representation, $\Ad U=\exp(\operatorname{ad}(ik))$ on $B$, and $\Ad U$ and its inverse map $\pi(M)$ onto itself.
+Let $(\pi_i)$ be a family of irreducible representations of $M$ on $K_i$ that contains one element of every equivalence class. There are unitary operators $U_i$ on $K_i$ with $\pi_i(\alpha(x))=U_i\pi_i(x)U_i^*$. By Kaplansky's density theorem $\|\Ad U_i-\id\|\le c$ on $B(K_i)$. By Lemma~\ref{l:adnorm} we may assume that the spectra of the $U_i$ are contained in $\{\operatorname{Re}z\ge\frac12(4-c^2)^{1/2}\}$. The points of the unit circle in this set are the $e^{is}$ with $|s|\le\theta=\arcsin\frac c2<\frac\pi2$. So $U_i=e^{ik_i}$ with $k_i=k_i^*$ and $\|k_i\|\le\theta$. Let $B$ be the algebra $\bigoplus_iB(K_i)$ of all bounded families, $U=(U_i)$, $k=(k_i)\in B$ and $\pi=\bigoplus_i\pi_i:M\to B$. This is a faithful representation, $\Ad U=\exp(\operatorname{ad}(ik))$ on $B$, and $\Ad U$ and its inverse map $\pi(M)$ onto itself.
 
 The map $\operatorname{ad}(ik)$ is the difference of the left and the right multiplication by $ik$. These commute, so the spectrum of $\operatorname{ad}(ik)$ is contained in $i[-2\theta,2\theta]$, and that of $\Ad U$ in the arc $S=\{e^{is}:|s|\le2\theta\}$. Since $2\theta<\pi$, the principal value of the logarithm is holomorphic in a neighbourhood of $S$, and the complement of $S$ is connected. By Runge's theorem there are polynomials $f_n$ that converge to $\log$ uniformly in a neighbourhood of $S$. So $f_n(\Ad U)\to\log(\Ad U)=\operatorname{ad}(ik)$ in norm. Therefore $\operatorname{ad}(ik)$ maps $\pi(M)$ into itself. This defines a $*$-derivation $\delta$ of $M$ with $\alpha=\exp(\delta)$ and $\|\delta\|\le2\|k\|\le2\theta$. By Theorem~\ref{t:derivation} $\delta=\operatorname{ad}(ih)$ with $h=h^*\in M$ and $\|h\|=\frac12\|\delta\|\le\theta$. Hence $\alpha=\Ad e^{ih}$.
 \end{proof}
@@ -5440,14 +5450,28 @@ d(uU(C),vU(C))=\inf_{z\in U(C)}D(u,vz)
 \]
 is a metric on $U(M)/U(C)$ that defines the quotient topology; it is $0$ only if the classes are equal, because $U(C)$ is closed. It is complete: a Cauchy sequence of classes has a subsequence with successive distances less than $2^{-n}$, and we can choose representatives $u_n$ one after the other with $D(u_n,u_{n+1})<2^{-n}$. So $U(M)/U(C)$ is a Polish group. By (c) the map $u\mapsto\Ad u$ defines an injective continuous homomorphism of this group onto $\operatorname{Inn}(M)$. In general its inverse is not continuous for the $u$-topology, since $\operatorname{Inn}(M)$ need not be closed in $\Aut(M)$.
 
-Part (e) has two variants. Let $M=\bigotimes_n(M_n,\varphi_n)$ with faithful normal states $\varphi_n$, and let $\alpha_n\in\Aut(M_n)$ with $\varphi_n\circ\alpha_n=\varphi_n$. Then $U_na\xi_n=\alpha_n(a)\xi_n$ defines a unitary operator on $H_n$ with $U_n\xi_n=\xi_n$ and $\alpha_n=\Ad U_n$. The operators $U_1\otimes\dots\otimes U_n\otimes1$ converge strongly to a unitary operator $U$ on $H$, because on the vectors of $H_{\le m}\otimes\xi_{>m}$ they do not change for $n\ge m$. So $\alpha=\Ad U$ is an automorphism of $M$ with $\alpha(a_1\otimes\dots\otimes a_n\otimes1)=\alpha_1(a_1)\otimes\dots\otimes\alpha_n(a_n)\otimes1$, and $\alpha_1\otimes\dots\otimes\alpha_n\otimes\id\to\alpha$ in the $u$-topology by (c). Second, if $(x_i)$ is a bounded net in $N$ with $\|x_i\psi-\psi x_i\|\to0$ for all $\psi\in N_*$, then the net $1\otimes x_i$ in $M\vnt N$ has the same property. For $(1\otimes x_i)(\varphi\otimes\psi)-(\varphi\otimes\psi)(1\otimes x_i)=\varphi\otimes(x_i\psi-\psi x_i)$, and the functionals $\varphi\otimes\psi$ span a dense subspace.
+For part (e) there is a variant with infinitely many factors.
+
+\begin{proposition}\label{p:productaut}\tagof{09Q4}
+Let $M=\bigotimes_n(M_n,\varphi_n)$ with normal states $\varphi_n$ whose GNS representations are faithful, for example faithful states, and let $\alpha_n\in\Aut(M_n)$ with $\varphi_n\circ\alpha_n=\varphi_n$. There is exactly one $\alpha\in\Aut(M)$ with
+\[
+\alpha(a_1\otimes\dots\otimes a_n\otimes1)=\alpha_1(a_1)\otimes\dots\otimes\alpha_n(a_n)\otimes1\qquad(n\ge1,\ a_k\in M_k),
+\]
+and $\alpha_1\otimes\dots\otimes\alpha_n\otimes\id\to\alpha$ in the $u$-topology.
+\end{proposition}
+
+\begin{proof}
+By normality there is at most one such automorphism. Let $M_n$ act on $H_n$ with the cyclic vector $\xi_n$ of $\varphi_n$, so that $M$ acts on $H=\bigotimes_n(H_n,\xi_n)$. Then $U_na\xi_n=\alpha_n(a)\xi_n$ defines a unitary operator on $H_n$ with $U_n\xi_n=\xi_n$ and $\alpha_n=\Ad U_n$. The operators $U_1\otimes\dots\otimes U_n\otimes1$ converge strongly to a unitary operator $U$ on $H$, because for $n\ge m$ they map $H_{\le m}\otimes\xi_{>m}$ onto itself and do not depend on $n$ there. So $\alpha=\Ad U$ is an automorphism of $M$ with this property, and $\alpha_1\otimes\dots\otimes\alpha_n\otimes\id\to\alpha$ in the $u$-topology by Theorem~\ref{t:utopology} (c).
+\end{proof}
+
+There is another variant for approximately central nets. If $(x_i)$ is a bounded net in $N$ with $\|x_i\psi-\psi x_i\|\to0$ for all $\psi\in N_*$, then the net $1\otimes x_i$ in $M\vnt N$ has the same property. For $(1\otimes x_i)(\varphi\otimes\psi)-(\varphi\otimes\psi)(1\otimes x_i)=\varphi\otimes(x_i\psi-\psi x_i)$, and the functionals $\varphi\otimes\psi$ span a dense subspace.
 
 \begin{example}\label{x:automorphisms}\tagof{09KV}
 (a) In Theorem~\ref{t:utopology} (a) the terms with the inverse maps cannot be omitted. Let $u_n$ be the unitary operator on $\ell^2(\mathbb N)$ with $u_n\delta_k=\delta_{k+1}$ for $k<n$, $u_n\delta_n=\delta_1$ and $u_n\delta_k=\delta_k$ for $k>n$. Then $u_n$ converges strongly to the shift $s$. For $f=\omega_{\xi,\eta}$ we have $f\circ\Ad u_n^*=\omega_{u_n\xi,u_n\eta}\to\omega_{s\xi,s\eta}$ in norm. But the limit $x\mapsto s^*xs$ of the maps $\Ad u_n^*$ is not an automorphism.
 
 (b) For a function $f\in L^1(\mathbb R)$ the translates $f_t(x)=f(x-t)$ depend continuously on $t$ in $L^1(\mathbb R)$. So the translations are a one-parameter group of automorphisms of $L^\infty(\mathbb R)$ that is continuous for the $u$-topology. But $\|\alpha_t-\id\|=2$ for all $t\ne0$. On $B(H)$ too, continuity in the $u$-topology says nothing about the norm. Let $H=\ell^2(\mathbb N)$ and let $s$ be the shift, $s\delta_k=\delta_{k+1}$. The unitary operators $v_n$ with $v_n\delta_n=-\delta_n$ and $v_n\delta_k=\delta_k$ for $k\ne n$ converge strongly to $1$, so $\Ad v_n\to\id$ in the $u$-topology. But $(v_{n+1}sv_{n+1}^*-s)\delta_n=-2\delta_{n+1}$, so $\|\Ad v_{n+1}(s)-s\|=2$. The operators $U_t\delta_k=e^{ikt}\delta_k$ form a strongly continuous group, so $\alpha_t=\Ad U_t$ is a one-parameter group that is continuous for the $u$-topology. For the isometry $w$ with $w\delta_k=\delta_{k^2}$ we have $\alpha_t(w)\delta_k=e^{i(k^2-k)t}\delta_{k^2}$. With $t_k=\pi/(k^2-k)$ we get $t_k\to0$ and $\|\alpha_{t_k}(w)-w\|=2$. So this group does not satisfy the condition of Corollary~\ref{c:normflow}, not even for the single element $w$.
 
-(c) The group $\operatorname{Inn}(M)$ need not be closed in $\Aut(M)$. Let $\tau_n$ be the tracial state of $M_n=M_2(\mathbb C)$, $R=\bigotimes_n(M_n,\tau_n)$ and $u=\operatorname{diag}(1,-1)$. By the paragraph before this example there is an automorphism $\alpha=\bigotimes_n\Ad u$ of $R$, and it is the limit of the inner automorphisms given by $u\otimes\dots\otimes u\otimes1$. Suppose that $\alpha=\Ad v$ with a unitary $v\in R$. For the norm of the tracial state $\bigotimes_n\tau_n$ there are an $m$ and a $v_0\in M_1\otimes\dots\otimes M_m\otimes1$ with $\|v-v_0\|_2<1$. Let $y\in R$ be the matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ in the factor $M_{m+1}$. It commutes with $v_0$, so $\|vy-yv\|_2=\|(v-v_0)y-y(v-v_0)\|_2<2$. But $vy=\alpha(y)v=-yv$, and $\|2yv\|_2=2$. So $\alpha$ is not inner. For this algebra, the hyperfinite factor $R$ of type $\mathrm{II}_1$, the group $\operatorname{Inn}(R)$ is even dense in $\Aut(R)$. For $L(\mathbb F_2)$ it is closed.
+(c) The group $\operatorname{Inn}(M)$ need not be closed in $\Aut(M)$. Let $\tau_n$ be the tracial state of $M_n=M_2(\mathbb C)$, $R=\bigotimes_n(M_n,\tau_n)$ and $u=\operatorname{diag}(1,-1)$. By Proposition~\ref{p:productaut} there is an automorphism $\alpha=\bigotimes_n\Ad u$ of $R$, and it is the limit of the inner automorphisms given by $u\otimes\dots\otimes u\otimes1$. Suppose that $\alpha=\Ad v$ with a unitary $v\in R$. For the norm of the tracial state $\bigotimes_n\tau_n$ there are an $m$ and a $v_0\in M_1\otimes\dots\otimes M_m\otimes1$ with $\|v-v_0\|_2<1$. Let $y\in R$ be the matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ in the factor $M_{m+1}$. It commutes with $v_0$, so $\|vy-yv\|_2=\|(v-v_0)y-y(v-v_0)\|_2<2$. But $vy=\alpha(y)v=-yv$, and $\|2yv\|_2=2$. So $\alpha$ is not inner. For this algebra, the hyperfinite factor $R$ of type $\mathrm{II}_1$, the group $\operatorname{Inn}(R)$ is even dense in $\Aut(R)$. For $L(\mathbb F_2)$ it is closed.
 \end{example}
 
 \subsection*{Notes}
@@ -5513,7 +5537,7 @@ The isomorphism also decides two questions about numbers that belong to groups a
 
 \section{Open questions}
 
-Peterson keeps a list of open problems on operator algebras \cite{Pet26}. In its version of May 2026 it begins with twelve general problems. Ten of them have been answered since, and all of these are described above. The other two are the first and the last of the following questions. As far as we know, the four questions were open on 22 December 2026.
+Peterson keeps a list of open problems on operator algebras \cite{Pet26}. In its version of May 2026 it begins with twelve general problems. Ten of them have been answered since, and all of these are described above. The other two are the first and the last of the following questions. As far as we know, the four questions were open on 27 December 2026.
 \begin{enumerate}
 \item Which numbers are indices of subfactors $N\subseteq R$ with $N'\cap R=\mathbb C1$? All the numbers $4\cos^2\frac\pi n$ with $n\ge3$ and all numbers $\ge16$ occur \cite{Jon83}, \cite{WW26}. For the numbers between $4$ and $16$ only some cases are known.
 \item Is every subfactor of $L(F_2)$ that is not amenable isomorphic to $L(F_2)$?

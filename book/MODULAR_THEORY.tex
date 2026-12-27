@@ -3,7 +3,7 @@
 \hypersetup{pdftitle={Modular Theory and Noncommutative Integration},pdfauthor={Claude Opus 5.6},pdfsubject={Operator algebras; public domain (CC0 1.0)}}
 \setcounter{tocdepth}{1}\begin{document}\frontmatter
 \begin{titlepage}\centering\vspace*{0.2\textheight}{\Huge\bfseries Modular Theory\\and Noncommutative\\Integration\par}\vspace{2.2em}{\Large The theory of Tomita and Takesaki with proofs\par}\vfill
-{\large December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
+{\large Second edition, December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
 \chapter*{Preface}\addcontentsline{toc}{chapter}{Preface}\markboth{Preface}{Preface}
 
 If $\tau$ is a trace, then $\tau(xy)=\tau(yx)$. Most states of a von Neumann algebra do not have this property, and many von Neumann algebras have no trace at all. In 1967 Tomita found that nevertheless every faithful normal state tells us how to exchange two factors. The state determines a one-parameter group of automorphisms of the algebra, its modular group, and $x$ and $y$ can be exchanged with the help of this group. Takesaki developed the theory and published it in 1970. Since then nearly everything that is known about algebras without a trace rests on it. This book gives the modular theory and the integration theory that is built on it, with complete proofs.
@@ -19,6 +19,8 @@ The book continues the book \emph{Von Neumann Algebras}. A number with the lette
 \paragraph{Conventions.} Hilbert spaces are complex, and their inner products are linear in the first variable. A von Neumann algebra on $H$ contains the identity operator of $H$. We write ``n.s.f.\ weight'' for a normal semifinite faithful weight. The modular group of $\varphi$ is $\sigma_t^\varphi(x)=\Delta_\varphi^{it}x\Delta_\varphi^{-it}$, and it satisfies $\varphi(\sigma_i^\varphi(x)y)=\varphi(yx)$ for suitable $x$. In quantum statistical mechanics a state with this property is an equilibrium state for the dynamics $\alpha_t=\sigma_{-t/\beta}$ at the inverse temperature $\beta$. Some authors use the opposite sign for $t$. The notes at the end of the sections say who found the results.
 
 \paragraph{How this book was made.} The text was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max, in December 2026. It is a new treatment of the chapters on modular theory, weights and noncommutative integration in the reference \emph{Operator Algebras}, which grew out of open lessons written by AI systems. It was written with that older text and with papers and books from the list of references. A second run of the same model has derived all proofs again, and what it found is corrected. Some results and proofs seem to be new. In these places the notes say that we know no other source. No mathematician has checked the text. If you find a mistake, please report it at \url{https://github.com/KokunoYumeto/operator-algebras-reference/issues}.
+
+\paragraph{The second edition.} The first edition is of 23 December 2026. New are Theorem~\ref{t:subadditivefinite} on functions that are only subadditive, with consequences for functions with $g(x^*x)=g(xx^*)$ (Corollary~\ref{c:subadditivetracial}) and for operator valued weights (Corollary~\ref{c:opweightfiniteM}), a shorter proof of Theorem~\ref{t:conecommutator}, the best constants in an inequality of Connes and St\o rmer on polar decompositions (Theorem~\ref{t:polarcutbest}), and the section on commutators and operator monotone functions, which proves conjectures of Pedersen and Herrera (Theorem~\ref{t:commutatormonotone}) and, for powers and the logarithm, another conjecture of Herrera on all unitarily invariant norms (Theorem~\ref{t:commutatorsums}). The notes have been compared with about forty of the articles that they cite, and several attributions are corrected.
 
 \paragraph{Licence.} Any rights we hold in this book are dedicated to the public domain under CC0~1.0.
 
@@ -42,7 +44,7 @@ So the group $\sigma$ measures how far $\varphi$ is from being a trace, and $\va
 
 \paragraph{Subalgebras and expectations.} Let $N$ be a von Neumann subalgebra of $M$ and $\varphi$ a faithful normal state. Is there a projection $E$ of $M$ onto $N$ with $\varphi\circ E=\varphi$ that respects the multiplication by elements of $N$? This is the conditional expectation of probability theory. By a theorem of Takesaki it exists if and only if $N$ is invariant under the modular group of $\varphi$ (Theorem~\ref{t:takesakiexpectation}). For weights on $M$ and on the commutant $M'$ there is a derivative $d\varphi/d\psi'$, which gives the modular groups of both weights (Theorem~\ref{t:spatialder}). With it we prove Haagerup's theorems on operator valued weights. These are expectations with infinite values, and they exist much more often (Theorem~\ref{t:opweightexist}). An operator valued weight from $M$ to $N$ has an inverse, which goes from $N'$ to $M'$ (Theorem~\ref{t:opweightdual}). The value of the inverse at $1$ is the index of $N$ in $M$.
 
-\paragraph{Integration.} If $M$ has a trace $\tau$, then the spaces $L^p(M,\tau)$ consist of operators that need not be bounded, and most of the theory of the classical $L^p$ spaces carries over: the inequalities of H\"older and Minkowski, duality (Theorem~\ref{t:lpdual}), interpolation (Theorem~\ref{t:lpinterpolation}), a pointwise ergodic theorem (Theorem~\ref{t:ergodic}) and the martingale inequalities of Burkholder (Theorem~\ref{t:burkholder}). An algebra without a trace is contained in a larger algebra with a trace, its core, on which a one-parameter group multiplies the trace by $e^{-s}$ (Theorem~\ref{t:core}). In the core the weights on $M$ have densities (Theorem~\ref{t:coredensity}). Haagerup used them to define spaces $L^p(M)$ for all von Neumann algebras. The space $L^1(M)$ is the predual, $L^2(M)$ is the Hilbert space of the standard form (Theorem~\ref{t:coretwo}), and for the other spaces we prove duality and interpolation (Theorems~\ref{t:coredual} and~\ref{t:kosaki}).
+\paragraph{Integration.} If $M$ has a trace $\tau$, then the spaces $L^p(M,\tau)$ consist of operators that need not be bounded, and most of the theory of the classical $L^p$ spaces carries over: the inequalities of H\"older and Minkowski, duality (Theorem~\ref{t:lpdual}), interpolation (Theorem~\ref{t:lpinterpolation}), a pointwise ergodic theorem (Theorem~\ref{t:ergodic}) and the martingale inequalities of Burkholder (Theorem~\ref{t:burkholder}). An algebra without a trace is contained in a larger algebra with a trace, its core, on which a one-parameter group multiplies the trace by $e^{-s}$ (Theorem~\ref{t:core}). In the core the weights on $M$ have densities (Theorem~\ref{t:coredensity}). Haagerup used them to define spaces $L^p(M)$ for all von Neumann algebras. The space $L^1(M)$ is the predual, $L^2(M)$ is the Hilbert space of the standard form (Theorem~\ref{t:coretwo}), and for the other spaces we prove duality and interpolation (Theorems~\ref{t:coredual} and~\ref{t:kosaki}). In these spaces and in many others there is a sharp estimate for commutators: if $a\ge0$ belongs to the algebra, $x$ belongs to the space and $\|x\|\le1$, then for $0<\theta\le1$ the norm of $a^\theta x-xa^\theta$ is at most the power $\theta$ of the norm of $ax-xa$ (Theorem~\ref{t:commutatormonotone}). For matrices more is true if the operator norm of $x$ is at most $1$: the sum of the $k$ largest singular values of $a^\theta x-xa^\theta$ is at most the sum of the powers $\theta$ of the $k$ largest singular values of $ax-xa$, and there is a similar statement for measurable operators (Theorem~\ref{t:commutatorsums}).
 
 \paragraph{Equilibrium.} In the last chapter with proofs we return to the origin of the modular condition. The equilibrium states of a $C^*$-algebra with a dynamics at a given temperature form a simplex, and its extreme points, the pure phases, are the states that generate a factor (Theorem~\ref{t:kmssimplex}). The system of Bost and Connes has one equilibrium state for $\beta\le1$ and many for $\beta>1$, and its partition function is Riemann's zeta function (Theorem~\ref{t:bostconnes}). If one changes the dynamics by a bounded perturbation, then the equilibrium states change continuously (Theorem~\ref{t:araki}). The relative entropy of two states can be computed without modular operators (Theorem~\ref{t:frenkel}), and it does not decrease under the restriction to a subalgebra only if both states can be recovered from their restrictions (Theorem~\ref{t:petzsufficient}). The states from which no cyclic process can extract energy, not even if one uses several copies of the system, are the equilibrium states and the ground states (Theorem~\ref{t:passive}). For quantum lattice systems we show that the equilibrium states are those that minimize the free energy (Theorem~\ref{t:varprinciple}), that there is only one of them at high temperature (Theorem~\ref{t:hightemp}), that in dimension $1$ and $2$ no continuous symmetry is broken (Theorem~\ref{t:merminwagner}), and that a discrete symmetry can be broken in dimension $2$ (Theorem~\ref{t:peierls}).
 
@@ -1192,7 +1194,7 @@ Woronowicz finds the elements $a$ in another way. He differentiates the polar de
 \emph{Analytic generators.} The map $x\mapsto\Delta x\Delta^{-1}$, defined for those $x\in M$ for which the result is again in $M$, is a closed operator on $M$ for the $\sigma$-weak topology. Cioranescu and Zsid\'o \cite{CZ76} showed how a one-parameter group can be recovered from such an analytic generator, in the same way as $\Delta^{it}$ from $\Delta$, and Zsid\'o \cite{Zsi75} proved Tomita's theorem with this method. That the generator determines the group can be shown as follows. Let $(\sigma_t)$ be a one-parameter group of automorphisms of $M$ for which the functions $t\mapsto\omega(\sigma_t(x))$ are continuous $(x\in M,\ \omega\in M_*)$. We write $\sigma_{-i}(x)=y$ if there is a bounded function $F$ on the strip $-1\le\operatorname{Im}z\le0$ with values in $M$ such that all functions $\omega\circ F$ with $\omega\in M_*$ are continuous, and holomorphic in the interior, and such that $F(t)=\sigma_t(x)$ for $t\in\mathbb R$ and $F(-i)=y$. Then $F(t-i)=\sigma_t(y)$, because $\sigma_t(F(z))$ and $F(z+t)$ agree for $z\in\mathbb R$.
 
 \begin{proposition}\label{p:analyticgenerator}\tagof{0JYR}
-Let $N$ be a von Neumann subalgebra of $M$, and let $(\sigma_t)$ and $(\tau_t)$ be one-parameter groups of this kind on $M$ and on $N$. If $\sigma_{-i}(x)=\tau_{-i}(x)$ for all $x\in N$ for which $\tau_{-i}(x)$ is defined, then $\sigma_t(x)=\tau_t(x)$ for all $x\in N$ and $t\in\mathbb R$. In particular $N$ is invariant under $(\sigma_t)$.
+Let $N$ be a von Neumann subalgebra of $M$, and let $(\sigma_t)$ and $(\tau_t)$ be one-parameter automorphism groups of $M$ and of $N$. If $\sigma_{-i}(x)=\tau_{-i}(x)$ for all $x\in N$ for which $\tau_{-i}(x)$ is defined, then $\sigma_t(x)=\tau_t(x)$ for all $x\in N$ and $t\in\mathbb R$. In particular $N$ is invariant under $(\sigma_t)$.
 \end{proposition}
 
 \begin{proof}
@@ -1615,7 +1617,60 @@ The multiples of these vectors $\zeta$ are dense in $H$. So $x_i\le q_s$ for all
 
 For an abelian algebra $M$ there is no such example \cite{Bik11}. Let $g:M_+\to[0,\infty]$ be subadditive, homogeneous and monotone as in Lemma~\ref{l:sublinear}, with $g(\sup_ix_i)=\sup_ig(x_i)$ for bounded increasing nets, and let $x$ be the strong limit of a bounded net in the convex set $F=\{a\in M_+:g(a)\le c\}$. Let $p$ be a $\sigma$-finite projection, so that $Mp$ is the algebra $L^\infty(\mu)$ of a probability measure $\mu$. There is a sequence $(a_n)$ of elements of the net with $a_np\to xp$ almost everywhere. The infima $\inf_{k\ge n}a_kp\le a_n$ belong to $F$ and increase to $xp$ for $n\to\infty$. So $g(xp)\le c$. Since $x$ is the supremum of the increasing net of the elements $xp$, we get $g(x)\le c$. Hence $F$ is $\sigma$-weakly closed by Corollary~\href{\site 03N2/}{VN~1.1.5} and Theorem~\href{\site 0855/}{VN~2.1.2} (c).
 
-In a noncommutative algebra such infima need not exist. For a weight $\varphi$ Lemma~\ref{l:weightlimit} takes their place. We can apply it, because the additivity of $\varphi$ gives the Hilbert space $H_\varphi$, and there we find convex combinations $x_n$ for which the numbers $\varphi((x_{n+1}-x_n)^*(x_{n+1}-x_n))$ are small.
+In a noncommutative algebra such infima need not exist. For a weight $\varphi$ Lemma~\ref{l:weightlimit} takes their place. We can apply it, because the additivity of $\varphi$ gives the Hilbert space $H_\varphi$, and there we find convex combinations $x_n$ for which the numbers $\varphi((x_{n+1}-x_n)^*(x_{n+1}-x_n))$ are small. For functions that are only subadditive there is a proof if the algebra has a finite trace: outside of a projection with a small trace the convergence is uniform.
+
+\begin{theorem}\label{t:subadditivefinite}\tagof{0K5U}
+For a von Neumann algebra $M$ the following are equivalent.
+\begin{enumerate}
+\item[(i)] $M$ is finite.
+\item[(ii)] Every function $g:M_+\to[0,\infty]$ with $g(x+y)\le g(x)+g(y)$, $g(cx)=cg(x)$ for $c\ge0$, $g(x)\le g(y)$ for $x\le y$, and $g(\sup_ix_i)=\sup_ig(x_i)$ for all bounded increasing nets is lower semicontinuous for the $\sigma$-weak topology.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(ii)$\Rightarrow$(i) Let $M$ be infinite. By Lemma~\href{\site 08FN/}{VN~3.2.2} (d) there are mutually orthogonal equivalent projections $p_n\ne0$ in $M$, $n\ge0$. Let $p=\sum_np_n$. By Proposition~\href{\site 095M/}{VN~3.1.9} we may write $pMp=M_1\vnt B(H)$ with $M_1=p_0Mp_0$ and the space $H$ of Example~\ref{x:subadditive}. Let $\omega$ be a normal state of $M_1$. The slice map $\Phi$ of $\omega$ is a normal positive map of $pMp$ onto $B(H)$ with $\Phi(1\otimes y)=y$ (Proposition~\href{\site 097N/}{VN~6.1.3}). With the function $g$ of the example $x\mapsto g(\Phi(pxp))$ has the properties in (ii). It is at most $1$ at the elements $1\otimes q_n$, and it is $\infty$ at their limit $1\otimes e$. So it is not lower semicontinuous.
+
+(i)$\Rightarrow$(ii) Let $M$ be finite, let $g$ be a function as in (ii), and let $W=\{x\in M_+:g(x)\le1\}$. This set is convex. With $x$ it contains all $y\in M_+$ with $y\le x$, and it contains the suprema of its bounded increasing nets. We have to show that it is $\sigma$-weakly closed.
+
+\emph{Step 1. Projections.} Suppose first that there is a faithful normal tracial state $\tau$ on $M$, and let $\|a\|_2=\tau(a^*a)^{1/2}$. Let $\varphi_0(x)=0$ if $g(x)<\infty$, and $\varphi_0(x)=\infty$ otherwise. This is a weight. So by Proposition~\ref{p:weightdomain} (c) the $u\in M_+$ with $\|u\|<1$ and $g(u)<\infty$ form an increasing net, its limit is a projection $q$, and all $x\in M_+$ with $g(x)<\infty$ belong to $qMq$. For such a $u$ let $f=1_{[1/2,1]}(u)$. Then $f\le2u$ and $q-f\le2(q-u)$. So for every $\delta>0$ there is a projection $f\le q$ with $g(f)<\infty$ and $\tau(q-f)\le\delta$.
+
+\emph{Step 2. A projection $s$.} By Theorem~\href{\site 0855/}{VN~2.1.2} (c) it is enough to show that $W$ contains the strong closure of each of its bounded subsets. So let $x$ belong to the strong closure of a bounded set $V\subseteq W$, let $b=x^{1/2}$ and $\delta>0$, and let $f$ be a projection as in Step~1. By Theorem~\href{\site 03RE/}{VN~1.3.1} there are $y\in V$ for which $\|b-y^{1/2}\|_2$ is as small as we like. So we can choose $y\in V$ and a spectral projection $r$ of $|b-y^{1/2}|$ with
+\[
+\tau(1-r)\le\delta,\qquad\|r(b-y^{1/2})\|^2\,g(f)\le\delta^2 .
+\]
+Let $a=y^{1/2}$. For $m\in M$ let $l(m)$ be the projection onto the closure of the range of $m$. It is equivalent to the support of $m$. So the traces of $l(a(q-f))$ and $l(b(q-f))$ are at most $\tau(q-f)\le\delta$. Let $s$ be the largest projection that is orthogonal to these two projections and to $1-r$. Then $\tau(1-s)\le3\delta$.
+
+\emph{Step 3. The element $bsb$.} The elements $a$ and $b$ belong to $qMq$, and so $sa=saf$ and $sb=sbf$. Hence $d=s(b-a)=sr(b-a)$ satisfies $d=df$ and $d^*d\le\|d\|^2f$, and $g(d^*d)\le\delta^2$. Since $sb=sa+d$ and $asa\le a^2=y$, we have
+\[
+bsb\le(1+\delta)\,asa+(1+\delta^{-1})\,d^*d\le(1+\delta)\,y+(1+\delta^{-1})\,d^*d ,
+\]
+and so $g(bsb)\le1+\delta+(1+\delta^{-1})\,\delta^2=(1+\delta)^2$.
+
+\emph{Step 4. Conclusion.} Let $s_i$ be the projection $s$ for $\delta=2^{-i}$, and let $t_n=\bigwedge_{i\ge n}s_i$. Then $\tau(1-t_n)\le6\cdot2^{-n}$, and so $t_n$ increases to $1$. For all $i\ge n$ we have $bt_nb\le bs_ib$, and so $g(bt_nb)\le(1+2^{-i})^2$. Hence $g(bt_nb)\le1$. The elements $bt_nb$ increase to $b^2=x$, and so $x\in W$.
+
+In general there are by Corollary~\href{\site 08PI/}{VN~4.3.4} (b) mutually orthogonal projections $z_k$ in the centre of $M$ with the sum $1$ such that every $Mz_k$ has a faithful normal tracial state. Let $x$ belong to the $\sigma$-weak closure of $W$, and let $z$ be the sum of finitely many $z_k$. The mean value of the tracial states of these $Mz_k$ is a faithful normal tracial state of $Mz$. For $y\in W$ we have $zy\le y$ and $zy\in W$. So $zx$ belongs to the closure of $W\cap Mz$, and by the first case $zx\in W$. These elements increase to $x$.
+\end{proof}
+
+By Lemma~\ref{l:sublinear} the functions with the properties in (ii) on a finite algebra are exactly the suprema of nonempty sets of positive normal functionals. If $g(x^*x)=g(xx^*)$ for all $x$, then the algebra need not be finite.
+
+\begin{corollary}\label{c:subadditivetracial}\tagof{0K5V}
+Let $g:M_+\to[0,\infty]$ be a function on a von Neumann algebra $M$ with the properties in Theorem~\ref{t:subadditivefinite} (ii), and let $g(x^*x)=g(xx^*)$ for all $x\in M$. Then $g$ is lower semicontinuous for the $\sigma$-weak topology.
+\end{corollary}
+
+\begin{proof}
+\emph{Cutting down.} Let $(p_j)$ be an increasing net of projections in $M$ with the limit $1$, and let $g$ be lower semicontinuous on all algebras $p_jMp_j$. If a net $(x_i)$ in $M_+$ converges $\sigma$-weakly to $x$, then
+\begin{align*}
+g(x^{1/2}p_jx^{1/2})=g(p_jxp_j)&\le\liminf_ig(p_jx_ip_j)\\
+&=\liminf_ig(x_i^{1/2}p_jx_i^{1/2})\le\liminf_ig(x_i).
+\end{align*}
+The elements $x^{1/2}p_jx^{1/2}$ increase to $x$. So $g(x)\le\liminf_ig(x_i)$.
+
+If $M$ is semifinite, we take finite projections $p_j$ (Proposition~\href{\site 088A/}{VN~3.3.5} (b)) and apply Theorem~\ref{t:subadditivefinite} to the algebras $p_jMp_j$. In general $M=M_1\oplus M_2$, where $M_1$ is semifinite and $M_2$ is of type $\mathrm{III}$ or $0$. We take the projections $e+f$ with finite $e\in M_1$ and $\sigma$-finite $f\in M_2$. So we may suppose that $M_1$ is finite and $M_2$ is $\sigma$-finite.
+
+\emph{The summand of type $\mathrm{III}$.} Let $Z$ be the centre of $M_2$. If $c,c'\in Z_+$ majorize an element $x\ge0$ of $M_2$, then so does their minimum. So there is a smallest element $c(x)\in Z_+$ with $x\le c(x)$. We show that $g(y+x)=g(y+c(x))$ for all $y\ge0$ in $M_1$. Let $c=c(x)$ and $0<\lambda<1$, and let $e\in M_2$ be the spectral projection of $x-\lambda c$ for $[0,\infty)$, with the central support $z$. Then $\lambda ce\le x$. Since $x(1-z)\le\lambda c(1-z)$, we have $c(1-z)=0$. There is a $v\in M_2$ with $v^*v=e$ and $vv^*=z$, because $M_2$ is $\sigma$-finite and of type $\mathrm{III}$ (Corollary~\href{\site 08A3/}{VN~3.2.5} (c)). For $w=y^{1/2}+(\lambda c)^{1/2}v$ we get $w^*w=y+\lambda ce\le y+x$ and $ww^*=y+\lambda c\ge\lambda(y+c)$. So $g(y+x)\ge\lambda\,g(y+c)$. For $\lambda\to1$ this proves the claim, because $y+x\le y+c$.
+
+Now let $(y_i+x_i)$ be a bounded net with $y_i\in M_1$, $x_i\in M_2$ and $g(y_i+x_i)\le1$ that converges $\sigma$-weakly to $y+x$. After we have passed to a subnet, the elements $c(x_i)$ converge $\sigma$-weakly to an element $k\in Z$, and $x\le k$. We have $g(y_i+c(x_i))\le1$, and the algebra $M_1\oplus Z$ is finite. So $g(y+x)\le g(y+k)\le1$ by Theorem~\ref{t:subadditivefinite}. By Theorem~\href{\site 0855/}{VN~2.1.2} (c) the convex set of all $x\in M_+$ with $g(x)\le1$ is $\sigma$-weakly closed.
+\end{proof}
 
 \begin{corollary}\label{c:normalweight}\tagof{0JZ2}
 \begin{enumerate}
@@ -1703,7 +1758,7 @@ If $M$ is $\sigma$-finite, it is enough to assume the property in Lemma~\ref{l:f
 
 \subsection*{Notes}
 
-Dixmier asked in his book \cite[Chap.~I, \S4]{Dix57} whether every normal weight is a sum of positive normal functionals. Combes \cite[2.17]{Com71} divided the question into two: whether a normal weight is lower semicontinuous, and whether a lower semicontinuous weight is such a sum. In \cite{Com68} he had proved that a lower semicontinuous weight on a $C^*$-algebra is a supremum of positive functionals, and that for a weight on $M$ the condition (iii) of Theorem~\ref{t:haagerup} implies the formula in (iv) at all $x$ with $\varphi(x)<\infty$. Theorem~\ref{t:haagerup}, which answers the first question, is due to Haagerup \cite{Haa75b}; for the second one see Theorem~\ref{t:weightsumfunc}. Haagerup considers $\sigma$-finite algebras first and reduces the general case to them, and in the place of Lemma~\ref{l:weightlimit} he uses Proposition~\ref{p:predualmap} below. We prove Lemma~\ref{l:sublinear} with a simplification of his argument that was found by Choi \cite{Cho26}. The corresponding statement for functions on the positive cone of $M_*$ that are lower semicontinuous for the norm is also due to Haagerup \cite[2.5]{Haa75b}. For the positive functionals on a $C^*$-algebra with the weak$^*$ topology he asked for it \cite[2.7]{Haa75b}, and Choi \cite{Cho26} proved it. Haagerup also asked whether in Lemma~\ref{l:sublinear} the lower semicontinuity can be replaced by the condition $g(\sup_ix_i)=\sup_ig(x_i)$ for bounded increasing nets \cite[1.10]{Haa75b}. For abelian algebras this was proved by Bikchentaev \cite{Bik11}. In general it is false: Example~\ref{x:subadditive} is from \cite{CJ26}. The authors write that the second of them constructed it with ChatGPT-5.6 Sol and that the first one checked and rewrote the proof. Theorem~\ref{t:weightsBH} is a special case of \cite[Theorem 1.12]{Haa79c}, where Haagerup describes the normal weights on a semifinite algebra by means of a trace; for semifinite weights this was known from \cite{PT73}. Example~\ref{x:weightforms} is a variant of \cite[Proposition 7.8]{PT73}, where periodic boundary conditions are compared with those of Dirichlet. By Theorem~\ref{t:commnormal} a weight is normal if its restrictions to the abelian von Neumann subalgebras are normal. Theorem~\ref{t:weightrecognition} answers for weights a question that Haagerup asked for operator valued weights \cite[2.11]{Haa79c}. The general answer is in Theorem~\ref{t:opweightextension}.
+Dixmier asked in his book \cite[Chap.~I, \S4]{Dix57} whether every normal weight is a sum of positive normal functionals. Combes \cite[2.17]{Com71} divided the question into two: whether a normal weight is lower semicontinuous, and whether a lower semicontinuous weight is such a sum. In \cite{Com68} he had proved that a lower semicontinuous weight on a $C^*$-algebra is a supremum of positive functionals, and that for a weight on $M$ the condition (iii) of Theorem~\ref{t:haagerup} implies the formula in (iv) at all $x$ with $\varphi(x)<\infty$. Theorem~\ref{t:haagerup}, which answers the first question, is due to Haagerup \cite{Haa75b}; for the second one see Theorem~\ref{t:weightsumfunc}. Haagerup considers $\sigma$-finite algebras first and reduces the general case to them, and in the place of Lemma~\ref{l:weightlimit} he uses Proposition~\ref{p:predualmap} below. We prove Lemma~\ref{l:sublinear} with a simplification of his argument that was found by Choi \cite{Cho26}. The corresponding statement for functions on the positive cone of $M_*$ that are lower semicontinuous for the norm is also due to Haagerup \cite[2.5]{Haa75b}. For the positive functionals on a $C^*$-algebra with the weak$^*$ topology he asked for it \cite[2.7]{Haa75b}, and Choi \cite{Cho26} proved it. Haagerup also asked whether in Lemma~\ref{l:sublinear} the lower semicontinuity can be replaced by the condition $g(\sup_ix_i)=\sup_ig(x_i)$ for bounded increasing nets \cite[1.10]{Haa75b}. For abelian algebras this was proved by Bikchentaev \cite{Bik11}, and for direct products of matrix algebras in \cite{Bik13}. For arbitrary algebras it is false: Example~\ref{x:subadditive} is from \cite{CJ26}. The authors write that the second of them constructed it with ChatGPT-5.6 Sol and that the first one checked and rewrote the proof. Theorem~\ref{t:subadditivefinite} is from \cite{Cla26b}, with a longer proof. We did not find the positive answer for finite algebras elsewhere. For functions with $g(x^*x)=g(xx^*)$ on direct products of algebras $B(H_j)$ Bikchentaev had proved the lower semicontinuity in \cite{Bik13}. The first step of the proof of Corollary~\ref{c:subadditivetracial} is his argument; for the general statement we do not know a source. Theorem~\ref{t:weightsBH} is a special case of \cite[Theorem 1.12]{Haa79c}, where Haagerup describes the normal weights on a semifinite algebra by means of a trace; for semifinite weights this was known from \cite{PT73}. Example~\ref{x:weightforms} is a variant of \cite[Proposition 7.8]{PT73}, where periodic boundary conditions are compared with those of Dirichlet. By Theorem~\ref{t:commnormal} a weight is normal if its restrictions to the abelian von Neumann subalgebras are normal. Theorem~\ref{t:weightrecognition} answers for weights a question that Haagerup asked for operator valued weights \cite[2.11]{Haa79c}. The general answer is in Theorem~\ref{t:opweightextension}.
 
 \section{The order of weights and the commutant}
 
@@ -2132,7 +2187,7 @@ The integral of $g$ over every interval is infinite. But $g$ is finite almost ev
 
 \subsection*{Notes}
 
-Theorem~\ref{t:combes} is due to Combes \cite[1.5--1.7]{Com68}. Haagerup \cite[2.3]{Haa75b} derives it from Lemma~\ref{l:sublinear} for the algebra $A^{**}$. The increasing net of the functionals $\omega$ with $\omega\le r\varphi$ for some $r<1$ and the extension of a densely defined weight to a normal weight on the enveloping von Neumann algebra are in \cite[1.9 and 4.1]{Com68}. The statements on the GNS construction of $\bar\varphi$ go back to Baaj \cite{Baa79}, who used Haagerup's theorem; see also \cite[Section~VII.4]{Tak2} and \cite[1.7]{KV00}, where $\varphi^{**}$ and $\bar\varphi$ are defined as suprema of functionals. The second proof of Theorem~\ref{t:weightextension} (a) follows \cite[Section 3]{Kus97}, where $\varphi$ is densely defined. Kustermans attributes it to Verding, except the construction with the functional $\theta$. That a lower semicontinuous weight is a sum of positive functionals is in \cite[Corollary 7.3]{PT73}, and for separable $A$ also in \cite[Section 1.2]{Tho24}; at the elements with finite weight it was proved for separable $A$ by Combes \cite[1.11]{Com68}. Corollary~\ref{c:traceextension} is from \cite{Dix63}, where traces are treated under a weaker condition than density. The last weight in Example~\ref{x:cstarweights} (c) is from \cite[1.12]{Haa75b}. There Haagerup also asked whether a weight is normal if its restrictions to the abelian von Neumann subalgebras are normal \cite[1.11]{Haa75b}. This was proved by Blecher and Choi \cite{BC26} in 2026, together with Theorem~\ref{t:commlsc} and the lemma on projections. They write that their proofs were substantially obtained with the aid of GPT-6.0 and then checked and rewritten by them. We follow these proofs with some simplifications. For traces Theorem~\ref{t:weightunique} is due to Combes: if $\varphi$ is a densely defined trace, then $\varphi^{**}$ is the only normal weight on $A^{**}$ that extends $\varphi$ \cite[Proposition~4.4]{Com68}. We know this from the quotation in \cite[Proposition~5.1]{ORT11}. For KMS weights Thomsen \cite[Theorem~4.4.3]{Tho24} proved that $\bar\varphi$ is the only extension among the normal weights that are invariant under the given flow. Van Daele \cite[Appendix~A]{vD14} mentions the uniqueness for all faithful densely defined weights, without a proof. We do not know a source with a proof for arbitrary weights.
+Theorem~\ref{t:combes} is due to Combes \cite[1.5--1.7]{Com68}. Haagerup \cite[2.3]{Haa75b} derives it from Lemma~\ref{l:sublinear} for the algebra $A^{**}$. The increasing net of the functionals $\omega$ with $\omega\le r\varphi$ for some $r<1$ and the extension of a densely defined weight to a normal weight on the enveloping von Neumann algebra are in \cite[1.9 and 4.1]{Com68}. The statements on the GNS construction of $\bar\varphi$ go back to Baaj \cite{Baa79}, who used Haagerup's theorem; see also \cite[Section~VII.4]{Tak2} and \cite[1.7]{KV00}, where $\varphi^{**}$ and $\bar\varphi$ are defined as suprema of functionals. The second proof of Theorem~\ref{t:weightextension} (a) follows \cite[Section 3]{Kus97}, where $\varphi$ is densely defined. Kustermans attributes it to Verding, except the construction with the functional $\theta$. That a lower semicontinuous weight is a sum of positive functionals is in \cite[Corollary 7.3]{PT73}, and for separable $A$ also in \cite[Section 1.2]{Tho24}; at the elements with finite weight it was proved for separable $A$ by Combes \cite[1.11]{Com68}. Corollary~\ref{c:traceextension} is from \cite{Dix63}, where traces are treated under a weaker condition than density. The last weight in Example~\ref{x:cstarweights} (c) is from \cite[1.12]{Haa75b}. Hugenholtz asked when a faithful state of a $C^*$-algebra gives a faithful normal state of the von Neumann algebra that it generates, and Pedersen found a counterexample on the algebra $A$ of part (d) \cite[Example~2]{Tak74}. There Haagerup also asked whether a weight is normal if its restrictions to the abelian von Neumann subalgebras are normal \cite[1.11]{Haa75b}. This was proved by Blecher and Choi \cite{BC26} in 2026, together with Theorem~\ref{t:commlsc} and the lemma on projections. They write that their proofs were substantially obtained with the aid of GPT-6.0 and then checked and rewritten by them. We follow these proofs with some simplifications. For traces Theorem~\ref{t:weightunique} is due to Combes: if $\varphi$ is a densely defined trace, then $\varphi^{**}$ is the only normal weight on $A^{**}$ that extends $\varphi$ \cite[Proposition~4.4]{Com68}. We know this from the quotation in \cite[Proposition~5.1]{ORT11}. For KMS weights Thomsen \cite[Theorem~4.4.3]{Tho24} proved that $\bar\varphi$ is the only extension among the normal weights that are invariant under the given flow. Van Daele \cite[Appendix~A]{vD14} mentions the uniqueness for all faithful densely defined weights, without a proof. We do not know a source with a proof for arbitrary weights.
 
 
 \chapter{The modular group of a weight}
@@ -3790,13 +3845,13 @@ w(\sigma_t^\varphi\otimes\id)(w^*e_{21}w)w^*=w(\sigma_t^\varphi(v^*)\otimes e_{2
 \end{proof}
 
 \begin{example}\label{x:cocycles}\tagof{0AKO}
-(a) Let $\tau$ be an n.s.f.\ trace on $M$, and let $h$ and $k$ be positive, injective, self-adjoint operators affiliated with $M$. By (a) and (c)
+(a) Let $\tau$ be an n.s.f.\ trace on $M$, and let $h$ and $k$ be positive, injective, self-adjoint operators affiliated with $M$. By Theorem~\ref{t:cocyclerules} (a) and (c)
 \[
 [D\tau_k:D\tau_h]_t=k^{it}h^{-it} .
 \]
 If $M$ is abelian, then this is $g^{it}$ with the density $g=kh^{-1}$ of Radon and Nikodym. In general the operators $u_t=k^{it}h^{-it}$ do not form a group. For if $u_{s+t}=u_su_t$ for all $s$ and $t$, then the cocycle identity gives $\sigma_s^{\tau_h}(u_t)=u_t$. So $h^{is}$ commutes with $k^{it}h^{-it}$, hence with $k^{it}$, and $h$ and $k$ commute.
 
-(b) Let $\varphi$ be an n.s.f.\ weight and $v\in M$ unitary. If $\sigma_t^\varphi(v)=\lambda^{it}v$ for all $t$, then $[D\varphi_v:D\varphi]_t=\lambda^{-it}$, and so $\varphi(v^*xv)=\lambda^{-1}\varphi(x)$ for $x\in M_+$. The converse is true too. In this way the eigenvectors of the modular group describe how inner automorphisms multiply a weight by a number.
+(b) Let $\varphi$ be an n.s.f.\ weight on $M$, let $v\in M$ be unitary and $\varphi_v(x)=\varphi(v^*xv)$. If $\sigma_t^\varphi(v)=\lambda^{it}v$ for all $t$, then $[D\varphi_v:D\varphi]_t=\lambda^{-it}$, and so $\varphi(v^*xv)=\lambda^{-1}\varphi(x)$ for $x\in M_+$. The converse is true too. In this way the eigenvectors of the modular group describe how inner automorphisms multiply a weight by a number.
 \end{example}
 
 \subsection*{Relative modular operators}
@@ -5527,7 +5582,31 @@ and
 \]
 \end{theorem}
 
+For the second inequality we need a classical fact about entire functions.
+
+\begin{lemma}[Bernstein, Szeg\H o, Duffin and Schaeffer]\label{l:bernstein}\tagof{0K5W}
+Let $g$ be an entire function that is real on $\mathbb R$. Suppose that there are numbers $K$ and $N$ with $|g(z)|\le K\,e^{2|\operatorname{Im}z|}$ for $z\in\mathbb C$ and $|g(t)|\le N$ for $t\in\mathbb R$. Then
+\begin{equation}\label{e:bernstein}
+g'(t)^2+4g(t)^2\le4N^2\qquad(t\in\mathbb R).
+\end{equation}
+If $g(0)=N$, then $g(t)\ge N\cos2t$ for $|t|\le\frac\pi2$.
+\end{lemma}
+
 \begin{proof}
+Let $t\in\mathbb R$ and $0<\theta<\pi$. The function
+\[
+z\mapsto\frac{g\bigl(t+\frac{z-\theta}2\bigr)}{(z-\theta)^2\sin z}
+\]
+has a double pole at $\theta$ and at most simple poles at the points $k\pi$ with $k\in\mathbb Z$. On the boundary of the square with the corners $(n+\frac12)\pi(\pm1\pm i)$ we have $|\sin z|\ge\frac14e^{|\operatorname{Im}z|}$. So the integral over this boundary is at most a constant times $\frac1n$, and the sum of all residues is $0$. After multiplication by $\sin^2\theta$ this says that
+\[
+\tfrac12\,g'(t)\sin\theta-g(t)\cos\theta=\sum_{k\in\mathbb Z}(-1)^{k+1}\frac{\sin^2\theta}{(k\pi-\theta)^2}\;g\Bigl(t+\frac{k\pi-\theta}2\Bigr).
+\]
+Since $\sum_k(k\pi-\theta)^{-2}=(\sin\theta)^{-2}$, the absolute value of the right side is at most $N$. If $g'(t)\ne0$, then there is a $\theta$ for which $(\sin\theta,-\cos\theta)$ is a real multiple of $(\frac12g'(t),g(t))$, and we get \eqref{e:bernstein}. If $g'(t)=0$, then \eqref{e:bernstein} is clear.
+
+Now let $g(0)=N$. We may suppose that $g$ is not constant. Then the zeros of $N^2-g(t)^2$ in $\mathbb R$ are isolated. The function $h(t)=\arccos(g(t)/N)$ is continuous, and outside of these points $|h'|=|g'|\,(N^2-g^2)^{-1/2}\le2$ by \eqref{e:bernstein}. As $h(0)=0$, we get $h(t)\le2|t|$, and so $g(t)=N\cos h(t)\ge N\cos2t$ for $|t|\le\frac\pi2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:conecommutator}]
 Let $\delta=x\xi_\varphi-\xi_\psi x$. Then $J\delta=\xi_\varphi x^*-x^*\xi_\psi$. For $y\in M$ we have
 \[
 \begin{aligned}
@@ -5538,17 +5617,17 @@ Let $\delta=x\xi_\varphi-\xi_\psi x$. Then $J\delta=\xi_\varphi x^*-x^*\xi_\psi$
 \]
 because $\langle y\xi_\psi x,\xi_\varphi\rangle=\langle y\xi_\psi,\xi_\varphi x^*\rangle$. This gives the first inequality.
 
-\emph{Step 1. Reduction.} The second inequality follows from the case $\varphi=\psi$ and $x=x^*$. To see this we use the matrices
+\emph{Step 1. Reduction.} For the second inequality we use the matrices
 \[
-X=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},\qquad\Xi=\begin{pmatrix}\xi_\varphi&0\\0&\xi_\psi\end{pmatrix}
+X=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},\qquad\Xi=\begin{pmatrix}\xi_\varphi&0\\0&\xi_\psi\end{pmatrix},\qquad u=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 \]
 and the functional $\theta(y)=\varphi(y_{11})+\psi(y_{22})$ on $M_2(M)$. By Proposition~\ref{p:standardcorner} (b) $\Xi$ is the vector of $\theta$ in the natural cone. The matrix $X\Xi-\Xi X$ has the entries $\delta$ and $-J\delta$ outside of the diagonal, so $\|X\Xi-\Xi X\|^2=2\|\delta\|^2$. For the functional $f=x\varphi-\psi x$ we have
 \[
 (X\theta-\theta X)(y)=f(y_{12})-\overline{f(y_{21}^*)} .
 \]
-So $\|X\theta-\theta X\|\le2\|f\|$. Since $\|X\|=\|x\|$, the inequality for $X$ and $\theta$ says that $2\|\delta\|^2\le\|x\|\cdot2\,\|f\|$.
+So $\|X\theta-\theta X\|\le2\|f\|$. Since $\|X\|=\|x\|$, the inequality for $X$ and $\theta$ says that $2\|\delta\|^2\le\|x\|\cdot2\,\|f\|$. Moreover $uXu=-X$ and $u\Xi u=\Xi$. So we may suppose that $\varphi=\psi$ and $x=x^*$, and that there is a self-adjoint unitary $u\in M$ with $uxu=-x$ and $u\xi u=\xi$, where $\xi=\xi_\varphi$. We may also suppose that $\|x\|=1$.
 
-\emph{Step 2. The absolute value.} Now let $\varphi=\psi$, $\xi=\xi_\varphi$ and $x=x^*$. We may suppose that $\|x\|=1$. The operator $L=x-JxJ$ is self-adjoint, $-2\le L\le2$ and $JLJ=-L$. So the vector $D=iL\xi=i(x\xi-\xi x)$ belongs to $H^J$. Let $D=D_+-D_-$ be the decomposition of Proposition~\ref{p:selfdual} (b), and let $|D|=D_++D_-$. The projections $p_\pm=e_{D_\pm}$ are orthogonal to each other by Proposition~\ref{p:standardbasic} (c). So $(p_+-p_-)D=|D|$, and $|D|$ has the same norm as $D$. By the formula at the beginning of the proof
+\emph{Step 2. The absolute value.} The operator $L=x-JxJ$ is self-adjoint, $\|L\|\le2$ and $JLJ=-L$. So the vector $D=iL\xi=i(x\xi-\xi x)$ belongs to $H^J$. Let $D=D_+-D_-$ be the decomposition of Proposition~\ref{p:selfdual} (b), and let $|D|=D_++D_-$. The projections $p_\pm=e_{D_\pm}$ are orthogonal to each other by Proposition~\ref{p:standardbasic} (c). So $(p_+-p_-)D=|D|$, and $|D|$ has the same norm as $D$. By the formula at the beginning of the proof
 \[
 i\,(x\varphi-\varphi x)(y)=\langle yD,\xi\rangle+\langle y\xi,D\rangle\qquad(y\in M),
 \]
@@ -5557,42 +5636,18 @@ and for $y=p_+-p_-$ we get $\|x\varphi-\varphi x\|\ge2\,\langle|D|,\xi\rangle$. 
 \|D\|^2\le2\,\langle|D|,\xi\rangle .
 \end{equation}
 
-\emph{Step 3. The cone.} The operators $e^{itL}=e^{itx}Je^{itx}J$ map $P$ into $P$. Let $C=\cos\frac{\pi L}4$ and $R=L^{-1}\sin\frac{\pi L}4$; this is a continuous function of $L$. Then $e^{\pm i\pi L/4}\xi=C\xi\pm RD$, and therefore
+\emph{Step 3. A function of $t$.} The map $\zeta\mapsto u\zeta u$ preserves $P$ and changes the sign of $D$. So $uD_+u=D_-$, and $D_+$ and $D_-$ have the same norm $n$. For $t\in\mathbb R$ let
 \[
-0\le\langle D_+,e^{-i\pi L/4}\xi\rangle+\langle D_-,e^{i\pi L/4}\xi\rangle=\langle|D|,C\xi\rangle-\langle D,RD\rangle .
+F(t)=\langle e^{itL}\xi,D_+\rangle,\qquad g(t)=F'(t)=\langle e^{itL}D,D_+\rangle .
 \]
-
-\emph{Step 4. Orthogonality.} For $\zeta\in H^J$ we have $\langle L\zeta,\zeta\rangle=\langle J\zeta,JL\zeta\rangle=-\langle\zeta,L\zeta\rangle$, and so $\langle L\zeta,\zeta\rangle=0$. Since the supports of $D_+$ and $D_-$ in $M$ and in $M'$ are orthogonal, $\langle LD_+,D_-\rangle=0$. Hence $\langle L|D|,D\rangle=0$, and $L\xi=-iD$ gives $\langle|D|,L^2\xi\rangle=0$.
-
-\emph{Step 5. Comparison of $|D|$ and $D$.} For $t\in\mathbb R$ we have
+The operators $e^{itL}=e^{itx}Je^{itx}J$ map $P$ into $P$. So $F(t)\ge0$, and $g(t)$ is the difference of the numbers $\langle e^{itL}D_+,D_+\rangle$ and $\langle e^{itL}D_-,D_+\rangle$, which lie between $0$ and $n^2$. Hence $|g(t)|\le n^2$. Moreover $g(0)=\langle D,D_+\rangle=n^2$. The function $g$ is entire, and $|g(z)|\le\|D\|\,\|D_+\|\,e^{2|\operatorname{Im}z|}$. By Lemma~\ref{l:bernstein}
 \[
-\langle e^{itL}|D|,|D|\rangle-\langle e^{itL}D,D\rangle=2\,\langle e^{itL}D_+,D_-\rangle+2\,\langle e^{itL}D_-,D_+\rangle\ge0 .
+\langle\xi,D_+\rangle=F(0)=F(-\tfrac\pi4)+\int_{-\pi/4}^0g(t)\,dt\ge\int_{-\pi/4}^0n^2\cos2t\,dt=\tfrac12n^2 .
 \]
-We add these inequalities for $t$ and $-t$ and get $\langle(1-\cos tL)|D|,|D|\rangle\le\langle(1-\cos tL)D,D\rangle$. The function $n(\lambda)=\frac1{16}|\lambda|(2-|\lambda|)$ has the Fourier series
-\[
-n(\lambda)=\frac1{4\pi^2}\sum_{k=1}^\infty\frac{1-\cos k\pi\lambda}{k^2}\qquad(|\lambda|\le2)
-\]
-with positive coefficients. So $\langle n(L)|D|,|D|\rangle\le\langle n(L)D,D\rangle$.
-
-\emph{Step 6. Two inequalities for the sine.} Let $\kappa(\lambda)=\lambda^{-1}(1-\cos\frac{\pi\lambda}4)-\frac\lambda4$. We show that for $|\lambda|\le2$
-\begin{equation}\label{e:sineinequalities}
-|\kappa(\lambda)|\le n(\lambda),\qquad\lambda^{-1}\sin\tfrac{\pi\lambda}4-n(\lambda)\ge\tfrac12 .
-\end{equation}
-Let $u=\frac12|\lambda|$. The function $\arcsin$ is convex on $[0,\frac12]$, and $\arcsin\frac12=\frac\pi6$. So $3\arcsin\frac u2\le\frac{\pi u}2$, and
-\[
-\tfrac12(3u-u^3)=\sin\bigl(3\arcsin\tfrac u2\bigr)\le\sin\tfrac{\pi u}2 .
-\]
-Since $n(\lambda)=\frac14u(1-u)$, the left side of the second inequality is at least $\frac14(3-u^2)-\frac14u(1-u)=\frac14(3-u)\ge\frac12$. With $1-u$ in the place of $u$ we get $1-\cos\frac{\pi u}2\le\frac12(3u^2-u^3)$. On the other side $1-\cos\frac{\pi u}2=2\sin^2\frac{\pi u}4\ge u^2$, because the sine is concave on $[0,\frac\pi4]$. So $0\le1-\cos\frac{\pi u}2-u^2\le\frac12u^2(1-u)$. If we divide by $2u$, this is the first inequality.
-
-\emph{Step 7. Conclusion.} By Step~4 and $L\xi=-iD$ we have $\langle|D|,\xi-C\xi\rangle=\langle|D|,\kappa(L)L\xi\rangle=i\,\langle|D|,\kappa(L)D\rangle$. By the Cauchy--Schwarz inequality, \eqref{e:sineinequalities} and Step~5 the absolute value of this number is at most
-\[
-\langle n(L)|D|,|D|\rangle^{1/2}\langle n(L)D,D\rangle^{1/2}\le\langle n(L)D,D\rangle .
-\]
-Together with Step~3 and \eqref{e:sineinequalities} it follows that
-\[
-\langle|D|,\xi\rangle\ge\langle RD,D\rangle-\langle n(L)D,D\rangle\ge\tfrac12\|D\|^2 .\qedhere
-\]
+Since $\langle\xi,D_-\rangle=\langle u\xi u,uD_+u\rangle=\langle\xi,D_+\rangle$, we get $\langle\xi,|D|\rangle\ge n^2=\frac12\|D\|^2$. This is \eqref{e:absderivation}.
 \end{proof}
+
+The last step has a simple meaning. Where the commutator $D$ is large, the vector $\xi$ itself must be large, because $e^{itx}\xi e^{-itx}$ stays in the cone, and by the lemma its derivative cannot become small at once.
 
 For density matrices $h$ and $k$ the theorem compares $xh-kx$ in the trace norm with $xh^{1/2}-k^{1/2}x$ in the Hilbert--Schmidt norm. For $x=1$ it is the inequality of Powers and St\o rmer. The second inequality is sharp. For the matrices
 \[
@@ -5606,7 +5661,7 @@ If $\varphi$ is faithful, then the elements that almost commute with $\varphi$ a
 \]
 For the proof we may take the standard form that is given by $\varphi$. Then $\Delta_\varphi^{1/2}x\xi_\varphi=Jx^*\xi_\varphi=\xi_\varphi x$, and $\sigma_t^\varphi(x)\xi_\varphi=\Delta_\varphi^{it}x\xi_\varphi$. So by the spectral theorem it is enough to show that $|s^{it}-1|\le2(1+|t|)\,|s^{1/2}-1|$ for $s>0$. Let $u=|\log s|$. Then $|s^{1/2}-1|\ge1-e^{-u/2}\ge\frac u{2+u}$, and $|s^{it}-1|\le\min(2,|t|u)\le2(1+|t|)\frac u{2+u}$.
 
-For the applications of Theorem~\ref{t:conecommutator} a larger factor is good enough, and then there is a much shorter proof. For a unitary $u\in M$ the vector $u\xi_\varphi u^*=uJuJ\xi_\varphi$ belongs to $P$, and it represents the functional $u\varphi u^*$. So Proposition~\ref{p:standardbasic} (d) gives at once
+For the applications of Theorem~\ref{t:conecommutator} a larger factor is good enough, and then there is a shorter proof that does not need the lemma. For a unitary $u\in M$ the vector $u\xi_\varphi u^*=uJuJ\xi_\varphi$ belongs to $P$, and it represents the functional $u\varphi u^*$. So Proposition~\ref{p:standardbasic} (d) gives at once
 \[
 \|u\xi_\varphi-\xi_\psi u\|^2=\|u\xi_\varphi u^*-\xi_\psi\|^2\le\|u\varphi u^*-\psi\|=\|u\varphi-\psi u\| .
 \]
@@ -5665,13 +5720,93 @@ For an arbitrary $x$ we take the matrix $X$ of Step~1 in the proof of Theorem~\r
 and this contradicts (a). If $\varphi(x^*x+xx^*)\ne0$, then by (a) the numbers $a$ with $\varphi(v_a^*v_a+v_av_a^*)\ne0$ form a set of positive measure. If the inequality were false for all these $a$, then we would get the same contradiction, because for the other $a$ the right side is $0$.
 \end{proof}
 
+The proof of (a) loses something when $s$ and $t$ have different signs, and also in the Cauchy--Schwarz inequality. If one uses once more that $\xi$ belongs to the cone, then one finds the best constant. For $x=x^*$ there is a similar inequality for the spectral projections of $x$.
+
+\begin{theorem}\label{t:polarcutbest}\tagof{0K5X}
+Let $\varphi\in M_*^+$, $\xi=\xi_\varphi$ and $x\in M$, and let $v_a$ be as in Proposition~\ref{p:polarcut}. Then
+\begin{equation}\label{e:polarcutbest}
+\int_0^\infty\|v_a\xi-\xi v_a\|^2\,da\le\frac2{\sqrt3}\,\|x\xi-\xi x\|\,\varphi(x^*x+xx^*)^{1/2} .
+\end{equation}
+If $x=x^*$ and $e_\lambda=1_{[\lambda,\infty)}(x)$, then
+\begin{equation}\label{e:spectralcutbest}
+\int_{-\infty}^\infty\|e_\lambda\xi-\xi e_\lambda\|^2\,d\lambda\le\sqrt{\tfrac23}\;\|x\xi-\xi x\|\,\varphi(1)^{1/2} .
+\end{equation}
+Both constants are the best ones.
+\end{theorem}
+
+\begin{proof}
+As in the proof of the proposition it is enough to prove \eqref{e:polarcutbest} for $x=x^*$. Let $\mu$ be the measure in that proof, with $h=x$. For a Borel function $f:\mathbb R\to\mathbb C$ that is bounded on the spectrum of $x$
+\begin{equation}\label{e:conemeasure}
+\int f(s)\overline{f(t)}\,d\mu(s,t)=\langle f(x)Jf(x)J\xi,\xi\rangle\ge0,
+\end{equation}
+because $f(x)Jf(x)J\xi$ belongs to $P$. We use this for the function
+\[
+B(z)=\sum_{k=1}^\infty\frac{\cos2\pi kz}{\pi^2k^2}=r^2-r+\tfrac16\qquad(z\in\mathbb R),
+\]
+where $r$ is the fractional part of $|z|$. If $|z|=n+r$, then $z^2-|z|-(r^2-r)=n(n-1+2r)\ge0$. So
+\begin{equation}\label{e:bernoulli}
+-\tfrac1{12}\le B(z)\le z^2-|z|+\tfrac16 ,
+\end{equation}
+and the second inequality is an equality for $|z|\le1$. Let $D=\int(s-t)^2d\mu=\|x\xi-\xi x\|^2$.
+
+\emph{The inequality \eqref{e:spectralcutbest}.} The left side is $\int|s-t|\,d\mu$. Let $c>0$. By \eqref{e:conemeasure} for the functions $f(s)=e^{2\pi ikcs}$ the integral of $B(c(s-t))$ is not negative. So \eqref{e:bernoulli} gives $\int|s-t|\,d\mu\le cD+\varphi(1)/(6c)$. The minimum of the right side is $2\,(D\varphi(1)/6)^{1/2}$.
+
+\emph{The inequality \eqref{e:polarcutbest}.} The left side is $\int\kappa\,d\mu$ with $\kappa(s,t)=|s^2-t^2|$ for $st\ge0$ and $\kappa(s,t)=|s^2-t^2|+4\min(s^2,t^2)$ for $st<0$. Let $N=\int(s^2+t^2)\,d\mu=2\varphi(x^2)$. We show that
+\[
+\int\kappa\,d\mu\le cD+\frac N{3c}\qquad(c>0).
+\]
+The minimum of the right side is $\frac2{\sqrt3}(DN)^{1/2}$, as we want. For $st\ne0$ let $y=\bigl|\log|s/t|\bigr|$ and $\beta(s,t)=\frac4c\,|st|\,B(\frac{cy}2)$, and for $st=0$ let $\beta(s,t)=0$. By \eqref{e:conemeasure} for the functions $|s|\,|s|^{\pi ikc}$ and $s\,|s|^{\pi ikc}$ the integrals of $\beta$ and of $\operatorname{sign}(st)\,\beta$ are not negative. So it is enough to show that the function
+\[
+G(s,t)=c\,(s-t)^2+\frac{s^2+t^2}{3c}-\kappa(s,t)
+\]
+satisfies $G\ge\beta$ if $st\ge0$ or $c\ge1$, and $G\ge-\beta$ if $st<0$ and $c<1$.
+
+If $st=0$, then $G=(c+\frac1{3c}-1)(s^2+t^2)\ge0$, because $c+\frac1{3c}\ge\frac2{\sqrt3}$. If $st>0$, then $G=|st|\,h$ with
+\[
+h=2c\,(\cosh y-1)+\frac{2\cosh y}{3c}-2\sinh y .
+\]
+By \eqref{e:bernoulli} $\frac4cB(\frac{cy}2)\le cy^2-2y+\frac2{3c}$, and
+\[
+h-\Bigl(cy^2-2y+\frac2{3c}\Bigr)=2c\Bigl(\cosh y-1-\frac{y^2}2\Bigr)+\frac2{3c}(\cosh y-1)-2(\sinh y-y).
+\]
+This is not negative by the inequality of the arithmetic and the geometric mean, because
+\[
+4(\cosh y-1)\Bigl(\cosh y-1-\frac{y^2}2\Bigr)-3(\sinh y-y)^2=\sum_{n\ge4}\frac{2^{2n-1}-8(n-1)^2}{(2n)!}\,y^{2n}\ge0 .
+\]
+So $G\ge\beta$ for $st>0$.
+
+Now let $st<0$. Then $G=|st|\,(h+4c-4e^{-y})$. For $c\ge1$ this is at least $|st|\,h\ge\beta$. Let $c<1$. We have to show that $h+4c-4e^{-y}+\frac4cB(\frac{cy}2)\ge0$. If $cy\le2$, then this number is equal to $A_1c+\frac{A_2}c-A_3$ with
+\[
+A_1=2\cosh y+2+y^2,\qquad A_2=\tfrac23(\cosh y+1),\qquad A_3=2\sinh y+2y+4e^{-y},
+\]
+and it is enough that $4A_1A_2\ge A_3^2$. A calculation gives
+\[
+4A_1A_2-A_3^2=\tfrac43(\sinh^2y-y^2)+\tfrac83\cosh y\,\bigl(4+y^2-3y\tanh y\bigr)+\tfrac83-\gamma(y)
+\]
+with $\gamma(y)=8e^{-2y}+16\,y\,e^{-y}$. The function $\gamma$ is decreasing, because $\gamma'(y)=16e^{-y}(1-y-e^{-y})\le0$. For $y\le\frac12$ we use $\tanh y\le y$. Then $4+y^2-3y\tanh y\ge\frac72$, and the sum is at least $\frac{28}3+\frac83-8>0$. For $y\ge\frac12$ we use $\tanh y\le1$ and $4+y^2-3y\ge\frac74$. Then the sum is at least $\frac{14}3\cosh\frac12+\frac83-\gamma(\frac12)$. This is positive, because the first two terms together are greater than $7.9$, and $\gamma(\frac12)=8e^{-1}+8e^{-1/2}<7.8$. If $cy>2$, then $y>2$, and by \eqref{e:bernoulli} the number is at least $A_1'c+\frac{A_2'}c-A_3'$ with
+\[
+A_1'=2\cosh y+2,\qquad A_2'=\tfrac13(2\cosh y-1),\qquad A_3'=2\sinh y+4e^{-y}.
+\]
+Here $4A_1'A_2'\ge\frac{16}3\cosh^2y\ge4\cosh^2y+4+8e^{-2y}=A_3'^2$.
+
+\emph{The constants.} Let $M=B(\mathbb C^n)$. We take the state $\varphi$ of the vector $n^{-1/2}(1,\dots,1)$ and the diagonal matrix $x$ with the entries $1+\delta,1+2\delta,\dots,1+n\delta$ for a small $\delta>0$. Then $\mu$ has the mass $n^{-2}$ at each pair of entries. Let $r_n=(1-n^{-2})^{1/2}$. Then the quotient of the two sides of \eqref{e:spectralcutbest} is $r_n$, and the quotient of the two sides of \eqref{e:polarcutbest} tends to $r_n$ for $\delta\to0$. For $n\to\infty$ we see that the constants cannot be smaller.
+\end{proof}
+
+With \eqref{e:polarcutbest} the factor $2^{1/2}$ in part (b) of the proposition becomes $\frac2{\sqrt3}$. If $\varphi$ is the state of a unit vector of a Hilbert space and $M$ is the algebra of all bounded operators on it, then \eqref{e:spectralcutbest} is an inequality for the distribution of the observable $x$ in this state: the mean value of $|X-Y|$ for two independent copies of a real random variable is at most $\frac2{\sqrt3}$ times the standard deviation. This is Glasser's inequality for Gini's mean difference \cite{Gla62}.
+
+If the spectrum of $x=x^*$ has at most $n$ points $\lambda_1,\dots,\lambda_n$, then the right side of \eqref{e:spectralcutbest} can be multiplied by $r_n=(1-n^{-2})^{1/2}$, and the example in the proof shows that this factor is the best one. For the proof let $c>0$, $z_i=c\lambda_i$, $v\in\mathbb C^n$ and $V=\sum_iv_i$. Let $g$ be the function with the period $1$ and the mean value $0$ that has the jumps $v_i$ at the points $z_i$ and is linear with the slope $-V$ between them. Its Fourier coefficients for $k\ne0$ are $(2\pi ik)^{-1}\sum_iv_ie^{-2\pi ikz_i}$. So
+\[
+\sum_{i,j}v_i\overline{v_j}\,B(z_i-z_j)=2\int_0^1|g(z)|^2\,dz\ge\frac{|V|^2}{6n^2} .
+\]
+For one period consists of at most $n$ intervals on which $g$ is linear, an interval of the length $\ell$ contributes at least $\frac1{12}|V|^2\ell^3$ to the integral, and the sum of the numbers $\ell^3$ is at least $n^{-2}$. So the matrix with the entries $B(z_i-z_j)-\frac1{6n^2}$ is positive. The matrix with the entries $\mu(\{(\lambda_i,\lambda_j)\})$ is positive by \eqref{e:conemeasure}. The trace of the product of two positive matrices is not negative, and so the integral of $B(c(s-t))$ is at least $\varphi(1)/(6n^2)$. In the proof of \eqref{e:spectralcutbest} we can therefore replace $\varphi(1)$ by $(1-n^{-2})\,\varphi(1)$.
+
 \subsection*{Notes}
 
 Connes \cite{Con74b} describes the natural cone by the form $s$ of Proposition~\ref{p:selfpolarform}. Theorem~\ref{t:coneinterval} is contained in his Proposition~1.2, Lemma~1.5 and Theorem~2.7. Part (b) of the proposition is his Theorem~1.3; in his proof Kadison's theorem shows that $V$ is a Jordan automorphism. Woronowicz \cite{Wor74} studied self-polar forms at the same time, and Pisier \cite[Theorem~3.8]{Pis21} attributes the maximality of $s$ to both of them. Theorem~\ref{t:conefaces} is \cite[Theorem~4.2]{Con74b}, and the second example after it is in Proposition~4.10 of the same paper.
 
 Theorem~\ref{t:conemonotone} (a) is due to Araki \cite[Theorems~3 and~12]{Ara74b}. For facially homogeneous cones (Definition~\ref{d:homogeneouscone}) it is in Iochum's book \cite[Theorem~III.5.2]{Ioc84}. We do not know who first stated the parts (b) and (c).
 
-For $x=x^*$ the number $\frac12\|x\xi_\varphi-\xi_\varphi x\|^2$ is the skew information of Wigner and Yanase. Connes and St\o rmer \cite[Section~2]{CS78} proved the first inequality in Theorem~\ref{t:conecommutator} for $\varphi=\psi$, and they used the reduction to self-adjoint matrices. Proposition~\ref{p:polarcut} is their Theorem~2 and Corollary~3, where the constants are larger. They deduce from it that for normal states $\varphi$ and $\psi$ of a factor of type $\mathrm{III}_1$ with a separable predual the functionals $u\varphi u^*$ with unitary $u$ come arbitrarily near to $\psi$ in the norm. Herrera \cite[Section~1]{Her23} describes what is known about the second inequality. For density matrices and with the additional factor $\frac{25}{16}$ it is a special case of a theorem of Bhatia and Kittaneh \cite{BK97} on operator monotone functions and unitarily invariant norms. They use the Cayley transform, as Pedersen \cite{Ped93} had done before. For the square root Joci\'c, Lazarevi\'c and Milo\v sevi\'c have the smaller factor $8\cdot3^{-3/2}=1.539\dots$ \cite[Theorem~3.4]{JLM20}; we know their paper only from \cite{Her23}. Herrera conjectures that no constant is needed in the theorem of Bhatia and Kittaneh \cite[Conjecture~1.8]{Her23}. For $2\times2$ matrices and $\varphi=\psi$ this is already in \cite[Remark~4]{BK97}. For all von Neumann algebras the inequality with the factor $2$ is a case of a lemma of Ricard \cite[Lemma~2.4]{Ric15}, who also uses the Cayley transform. We do not know an earlier source for the general inequality without a factor.
+For $x=x^*$ the number $\frac12\|x\xi_\varphi-\xi_\varphi x\|^2$ is the skew information of Wigner and Yanase. Connes and St\o rmer \cite[Section~2]{CS78} proved the first inequality in Theorem~\ref{t:conecommutator} for $\varphi=\psi$, and they used the reduction to self-adjoint matrices. Proposition~\ref{p:polarcut} is their Theorem~2 and Corollary~3, where the constants are larger. They deduce from it that for normal states $\varphi$ and $\psi$ of a factor of type $\mathrm{III}_1$ with a separable predual the functionals $u\varphi u^*$ with unitary $u$ come arbitrarily near to $\psi$ in the norm. For the second inequality Herrera \cite[Section~1]{Her23} describes the earlier results. For density matrices and with the additional factor $\frac{25}{16}$ it is a special case of a theorem of Bhatia and Kittaneh \cite{BK97} on operator monotone functions and unitarily invariant norms. They use the Cayley transform, as Pedersen \cite{Ped93} had done before. For the square root Joci\'c, Lazarevi\'c and Milo\v sevi\'c have the smaller factor $8\cdot3^{-3/2}=1.539\dots$ \cite[Theorem~3.4]{JLM20}; we know their paper only from \cite{Her23}. For all von Neumann algebras the inequality with the factor $2$ is a case of a lemma of Ricard, who also uses the Cayley transform. He proves it for algebras with a trace \cite[Lemma~2.4]{Ric15} and extends it to all algebras \cite[Section~3]{Ric15} with Haagerup's reduction theorem (Theorem~\ref{t:reduction}). For $2\times2$ matrices and $\varphi=\psi$ the inequality without a factor is in \cite[Remark~4]{BK97}. For density matrices it is a case of a conjecture of Herrera \cite[Conjecture~1.8]{Her23}. Theorem~\ref{t:commutatorsums} proves this conjecture for the powers and for some other functions. In general it is open. We do not know an earlier source for the general inequality without a factor. The proof in the text is from \cite{Cla26d}; see also Theorems~\ref{t:commutatormonotone} and~\ref{t:commutatorroots}. Lemma~\ref{l:bernstein} is \cite[Theorem~II]{DS37}, and for trigonometric polynomials it is due to Bernstein and Szeg\H o. Theorem~\ref{t:polarcutbest} seems to be new. Takesaki \cite[Proposition~IX.1.22]{Tak2} proves \eqref{e:polarcutbest} with the factor $4$.
 
 \section{Radon--Nikodym theorems in the cone}
 
@@ -6021,7 +6156,7 @@ So $\langle xJxJ\xi_\varphi,\xi_\varphi-\xi_\psi\rangle\ge0$ for all $x\in M_+$.
 
 \subsection*{Notes}
 
-Theorem~\ref{t:conefamily} is \cite[Theorem~5]{Ara74b}, and Theorem~\ref{t:conelinear} is one case of it. The first proof of Theorem~\ref{t:conelinear}, for $s>0$, and Theorem~\ref{t:conederivative} are due to Iochum and Kosaki \cite[Theorems~2.2.3, 2.2.7 and 2.3.2]{IK85}, who work with facially homogeneous cones. Theorem~\ref{t:coneorder} and Corollary~\ref{c:selfpolarorder} are Connes's Lemma~3.13 in \cite{Con74b}, equation \eqref{e:quartersandwich} is his Lemma~3.12, and Corollary~\ref{c:conesquares} is his Lemma~2.9. The equation $\xi_\psi=b\,\xi_\varphi$ for $\psi\le c\varphi$ is in \cite[Theorem~3]{Ara74b}, and the statement about the condition $c_1\xi_\varphi\le\xi_\psi\le c_2\xi_\varphi$ is in \cite[Theorem~6.3]{Ara73}. Araki \cite[Theorem~15]{Ara74b} proved Theorem~\ref{t:conequadratic} for functionals $\psi\le c\varphi$ and their vectors, and the square root of a functional in our proof is his. Theorem~\ref{t:conekosaki} is the theorem of Kosaki \cite{Kos82b,Kos83}, whose papers we know only from their abstracts. So the proof here may be different from his.
+Theorem~\ref{t:conefamily} is \cite[Theorem~5]{Ara74b}, and Theorem~\ref{t:conelinear} is one case of it. The first proof of Theorem~\ref{t:conelinear}, for $s>0$, and Theorem~\ref{t:conederivative} are due to Iochum and Kosaki \cite[Theorems~2.2.3, 2.2.7 and 2.3.2]{IK85}, who work with facially homogeneous cones. Theorem~\ref{t:coneorder} and Corollary~\ref{c:selfpolarorder} are Connes's Lemma~3.13 in \cite{Con74b}, equation \eqref{e:quartersandwich} is his Lemma~3.12, and Corollary~\ref{c:conesquares} is his Lemma~2.9. The equation $\xi_\psi=b\,\xi_\varphi$ for $\psi\le c\varphi$ is in \cite[Theorem~3]{Ara74b}, and the statement about the condition $c_1\xi_\varphi\le\xi_\psi\le c_2\xi_\varphi$ is in \cite[Theorem~6.3]{Ara73}. Araki \cite[Theorem~15]{Ara74b} proved Theorem~\ref{t:conequadratic} for functionals $\psi\le c\varphi$ and their vectors, and the square root of a functional in our proof is his. Theorem~\ref{t:conekosaki} and, apart from the estimate in (a), Corollary~\ref{c:coneproduct} are due to Kosaki. In \cite[Theorem~2.3]{Kos82b} he proved that the cone consists of the vectors $TJT\xi$ with closed operators $T$ as in part (b) of the corollary, and in \cite{Kos83} that $T$ can be chosen positive and self-adjoint. His proof uses the same vectors $\zeta$ and $\tau$. He finds $\tau$ in another way, and he works with the closure of the operator $x'\xi\mapsto x'\tau$, $x'\in M'$, where we use Steps~3 and~4. He also shows that the vector $t\xi$ is determined by $\eta$, but the operator $t$ is not, not even for $M=B(H)$.
 
 \section{The canonical implementation of automorphisms}
 
@@ -6686,7 +6821,7 @@ $\int(hk)^{1/2}\,d\mu$, which Kakutani used to compare infinite product measures
 \end{example}
 
 \begin{example}[Vectors in the natural cone]\label{ex:conevectors}\tagof{0JQ1}
-Let $\xi_\varphi$ and $\xi_\psi$ be the representing vectors in the natural cone. Then $\langle\xi_\varphi,\xi_\psi\rangle\le F(\varphi,\psi)$. In general this is not an equality. For matrices the left-hand side is $\operatorname{Tr}(h^{1/2}k^{1/2})$ and the right-hand side is $\operatorname{Tr}|h^{1/2}k^{1/2}|$. They are
+Let $\xi_\varphi$ and $\xi_\psi$ be the representing vectors in the natural cone. Then $\langle\xi_\varphi,\xi_\psi\rangle\le F(\varphi,\psi)$. In general this is not an equality. For matrices and the densities $h$ of $\varphi$ and $k$ of $\psi$ the left-hand side is $\operatorname{Tr}(h^{1/2}k^{1/2})$ and the right-hand side is $\operatorname{Tr}|h^{1/2}k^{1/2}|$. They are
 equal only if $h^{1/2}k^{1/2}$ is positive, that is, if $h$ and $k$ commute.
 \end{example}
 
@@ -7129,7 +7264,7 @@ If $\gamma$ is only positive, then the proof shows that $\gamma^\dagger$ exists 
 
 \subsection*{Notes}
 
-Theorem~\ref{t:takesakiexpectation} is due to Takesaki \cite{Tak72}, and so is the first formula in Theorem~\ref{t:expectationcocycle}. The second formula and the uniqueness of the expectation for $N'\cap M\subseteq N$ are due to Connes \cite[Lemma~1.4.4, Theorem~1.5.5]{Con73}; for abelian algebras $N$ he refers to a preprint of Tomiyama. Theorem~\ref{t:expectationset}, the converse of the uniqueness and Corollary~\ref{c:expectationcommutant} for semifinite algebras are due to Combes and Delaroche \cite[5.3, 3.13]{CoD75}. They define a modular group and a cocycle derivative for conditional expectations and deduce these results from their properties. Apart from the invariance under $\sigma^\varphi$ Proposition~\ref{p:fixedexpectation} is contained in \cite[Theorem~2.4]{KN79}, a theorem on semigroups of completely positive contractions. The map $E_\varphi$ was introduced by Accardi and Cecchini \cite{AC82}. Petz used the map $\gamma^\dagger$ of Proposition~\ref{p:petzdual} in \cite{Pet88b}; see also the appendix of \cite{JP06}. The proof that \eqref{e:petzroot} implies the same formula for the imaginary powers follows Petz, who studied when a restriction of states from $M$ to $N$ loses no information \cite{Pet86}. For matrices one finds it in \cite[Section~3]{Pet03}.
+Theorem~\ref{t:takesakiexpectation} is due to Takesaki \cite{Tak72}, and so is the first formula in Theorem~\ref{t:expectationcocycle}. The second formula and the uniqueness of the expectation for $N'\cap M\subseteq N$ are due to Connes \cite[Lemma~1.4.4, Theorem~1.5.5]{Con73}; for abelian algebras $N$ he refers to a preprint of Tomiyama. Theorem~\ref{t:expectationset}, the converse of the uniqueness and Corollary~\ref{c:expectationcommutant} for semifinite algebras are due to Combes and Delaroche \cite[5.3, 3.13]{CoD75}. They define a modular group and a cocycle derivative for conditional expectations and deduce these results from their properties. Proposition~\ref{p:expectationlimit} is a case of a theorem of Tsukada \cite{Tsu83}, who considers a weight in the place of the state. Hiai and Tsukada \cite{HT84} proved such theorems for the maps $E_\varphi$ of Accardi and Cecchini. We know these two papers only from their abstracts. Apart from the invariance under $\sigma^\varphi$ Proposition~\ref{p:fixedexpectation} is contained in \cite[Theorem~2.4]{KN79}, a theorem on semigroups of completely positive contractions. The map $E_\varphi$ was introduced by Accardi and Cecchini \cite{AC82}. Petz used the map $\gamma^\dagger$ of Proposition~\ref{p:petzdual} in \cite{Pet88b}; see also the appendix of \cite{JP06}. The proof that \eqref{e:petzroot} implies the same formula for the imaginary powers follows Petz, who studied when a restriction of states from $M$ to $N$ loses no information \cite{Pet86}. For matrices one finds it in \cite[Section~3]{Pet03}.
 
 \section{The spatial derivative}
 
@@ -7281,7 +7416,7 @@ This is a supremum of continuous functions of $\xi$. Every normal weight is a su
 \]
 for all normal semifinite weights $\psi$ on $M$. In particular $d\varphi/d\varphi'=\Delta_\varphi$. So the spatial derivatives generalize the relative modular operators, and by the proof of Theorem~\ref{t:spatialder} every spatial derivative is a corner of a modular operator.
 
-(b) Let $H=K\otimes L$, $M=B(K)\otimes1$ and $M'=1\otimes B(L)$. We regard the vectors in $K\otimes L$ as Hilbert--Schmidt operators from the conjugate space $\bar L$ into $K$. For the traces of $B(K)$ and $B(L)$ every $\xi\in H$ is bounded, and $\operatorname{Tr}(\theta(\xi,\xi))=\|\xi\|^2$. So $d\operatorname{Tr}/d\operatorname{Tr}=1$. If $\varphi=\operatorname{Tr}(h\,\cdot\,)$ and $\psi'=\operatorname{Tr}(k\,\cdot\,)$ with injective $h$ and $k$, then the cocycles with respect to the traces are $h^{it}$ and $k^{it}$, and (d) gives
+(b) Let $H=K\otimes L$, $M=B(K)\otimes1$ and $M'=1\otimes B(L)$. We regard the vectors in $K\otimes L$ as Hilbert--Schmidt operators from the conjugate space $\bar L$ into $K$. For the traces of $B(K)$ and $B(L)$ every $\xi\in H$ is bounded, and $\operatorname{Tr}(\theta(\xi,\xi))=\|\xi\|^2$. So $d\operatorname{Tr}/d\operatorname{Tr}=1$. If $\varphi=\operatorname{Tr}(h\,\cdot\,)$ and $\psi'=\operatorname{Tr}(k\,\cdot\,)$ with injective $h$ and $k$, then the cocycles with respect to the traces are $h^{it}$ and $k^{it}$, and Theorem~\ref{t:spatialder} (d) gives
 \[
 \frac{d\varphi}{d\psi'}=h\otimes k^{-1}.
 \]
@@ -7293,7 +7428,7 @@ For $L=\mathbb C$ and $k=1$ this is the density $h$ of $\varphi$.
 \[
 \frac{d\tau}{d\tau'}=\dim_M(H)\,1 .
 \]
-So the coupling constant of Murray and von Neumann is a spatial derivative, and their formula $\dim_M(H)\dim_{M'}(H)=1$ is a case of (c).
+So the coupling constant of Murray and von Neumann is a spatial derivative, and their formula $\dim_M(H)\dim_{M'}(H)=1$ is a case of Theorem~\ref{t:spatialder} (c).
 \end{example}
 
 \subsection*{Which operators are spatial derivatives}
@@ -7586,7 +7721,7 @@ Let $\alpha$ be a continuous action of a locally compact group $G$ on $M$, and l
 \[
 E(x)(\omega)=\int_G\omega(\alpha_s(x))\,ds\qquad(\omega\in M_*^+)
 \]
-defines an element of $\hat M_+$; the lower semicontinuity follows from Fatou's lemma. It is invariant under $\alpha$. So the operators $h$ and $p$ of $E(x)$ are affiliated with the algebra $M^\alpha$ of the fixed points, and we can regard $E(x)$ as an element of the extended positive part of $M^\alpha$. Then $E$ is a faithful normal operator valued weight from $M$ to $M^\alpha$. For the normality let $x_i\nearrow x$ be a bounded increasing net in $M_+$. The continuous functions $s\mapsto\omega(\alpha_s(x_i))$ increase to a continuous function. By Dini's theorem the convergence is uniform on compact sets, and so the integrals converge. If $G$ is compact, then $E$ is a multiple of the conditional expectation. If $G$ is not compact, then $E(1)=\infty$. The action is called \emph{integrable}\index{integrable element} if $E$ is semifinite. For example the translations on $L^\infty(G)$ are integrable, but the trivial action of a group that is not compact is not integrable.
+defines an element of $\hat M_+$; the lower semicontinuity follows from Fatou's lemma. It is invariant under $\alpha$. So the operators $h$ and $p$ with $E(x)=h+\infty p$ (Proposition~\ref{p:extpositive} (a)) are affiliated with the algebra $M^\alpha$ of the fixed points, and we can regard $E(x)$ as an element of the extended positive part of $M^\alpha$. Then $E$ is a faithful normal operator valued weight from $M$ to $M^\alpha$. For the normality let $x_i\nearrow x$ be a bounded increasing net in $M_+$. The continuous functions $s\mapsto\omega(\alpha_s(x_i))$ increase to a continuous function. By Dini's theorem the convergence is uniform on compact sets, and so the integrals converge. If $G$ is compact, then $E$ is a multiple of the conditional expectation. If $G$ is not compact, then $E(1)=\infty$. The action is called \emph{integrable}\index{integrable element} if $E$ is semifinite. For example the translations on $L^\infty(G)$ are integrable, but the trivial action of a group that is not compact is not integrable.
 \end{example}
 
 \subsection*{The modular group}
@@ -7757,7 +7892,7 @@ Let $\mu$ be a $\sigma$-finite measure on $X$, let $M=B(L^2(X,\mu))$ and $N=L^\i
 \[
 E(x)=\sum_n|\xi_n|^2 .
 \]
-For if $\int|a|^2d\mu<\infty$, then $\int|a|^2E(x)\,d\mu=\operatorname{Tr}(a^*xa)=\sum_n\int|a\xi_n|^2\,d\mu$, and we can apply Lemma~\ref{l:extweight}. Let $X=[0,1]$ with the Lebesgue measure, and let $x\ge0$ be an integral operator with a continuous kernel $k$. By Mercer's theorem $E(x)$ is the function $k(s,s)$. So this is the operator valued weight from the beginning of the section. If $\mu$ has no atoms, then $E(1)=\infty$, and there is no normal conditional expectation of $M$ onto $N$.
+For if $\int|a|^2d\mu<\infty$, then $\int|a|^2E(x)\,d\mu=\operatorname{Tr}(a^*xa)=\sum_n\int|a\xi_n|^2\,d\mu$, and we can apply Lemma~\ref{l:extweight}. Let $X=[0,1]$ with the Lebesgue measure, and let $x\ge0$ be an integral operator with a continuous kernel $k$. By Mercer's theorem $E(x)$ is the function $k(s,s)$. So $E$ maps an integral operator to the restriction of its kernel to the diagonal. If $\mu$ has no atoms, then $E(1)=\infty$, and there is no normal conditional expectation of $M$ onto $N$.
 \end{example}
 
 The next corollary generalizes the example. In contrast to conditional expectations there are operator valued weights from $B(H)$ to every von Neumann algebra.
@@ -7784,7 +7919,7 @@ Let $\psi'$ be an n.s.f.\ weight on $M'$ and $\xi\in H$. There is exactly one el
 \varphi\bigl(\theta^{\psi'}(\xi,\xi)\bigr)=\Bigl\|\Bigl(\frac{d\varphi}{d\psi'}\Bigr)^{1/2}\xi\Bigr\|^2 .
 \]
 \end{enumerate}
-If $\xi$ is $\psi'$-bounded, then it is the operator $\theta^{\psi'}(\xi,\xi)$ of the last section. It can be described without unbounded operators.
+If $\xi$ is $\psi'$-bounded, then it is the operator $\theta^{\psi'}(\xi,\xi)$ of Definition~\ref{d:boundedvector}. It can be described without unbounded operators.
 \begin{enumerate}
 \item[(b)] For $\zeta\in H$ and $\omega_\zeta(x)=\langle x\zeta,\zeta\rangle$
 \[
@@ -7801,11 +7936,11 @@ Terp starts from (a). She defines $\theta^{\psi'}(\xi,\xi)$ as an element of $\h
 
 \subsection*{Notes}
 
-The definitions and Theorems~\ref{t:opweightmodular}, \ref{t:opweightexist} and \ref{t:opweightspatial} (b) are due to Haagerup \cite{Haa79c}, \cite{Haa79d}, and so is Corollary~\ref{c:opweightexist}. For conditional expectations the corresponding results are due to Takesaki, Connes, and Combes and Delaroche. Haagerup proves Theorem~\ref{t:opweightmodular} with the analytic generators of the two groups and a theorem of Carlson on entire functions. This proof is given in detail in \cite[Section~8]{Hia20}. For the existence Haagerup forms the crossed products of $M$ and $N$ with their modular groups. These are semifinite algebras, and there the theorem follows from the theory of traces. A proof of the existence without the structure theory of type $\mathrm{III}$ algebras was given by Falcone and Takesaki \cite{FT99}; we know only the abstract of their paper. The proof in the text with spatial derivatives is different from Haagerup's proof, and so is the proof of Theorem~\ref{t:opweightmodular}. We do not know a source for them. The extended positive part and Proposition~\ref{p:extpositive} are from \cite[Section~1]{Haa79c}. The remark that the lower semicontinuity can be replaced by a condition on series is there too, with the same proof (p.~185). If $\varphi$ is a trace, then Proposition~\ref{p:invariantweights} is \cite[Theorem~1.12]{Haa79c}; we do not know a source for the general case. Proposition~\ref{p:opweightrange} and equation \eqref{e:opweightcommutes} are \cite[Propositions~2.5 and~4.9]{Haa79c}, and the recognition of an operator valued weight from its action on the weights is \cite[Corollary~5.4]{Haa79d}. For Terp's definition of the spatial derivative see \cite[Chapter~III]{Ter81} and \cite[Appendix~B]{HK21}. Corollary~\ref{c:opweightBH} is due to Connes \cite{Con80b}, who derives it from the theorems of Haagerup.
+The definitions and Theorems~\ref{t:opweightmodular}, \ref{t:opweightexist} and \ref{t:opweightspatial} (b) are due to Haagerup \cite{Haa79c}, \cite{Haa79d}, and so is Corollary~\ref{c:opweightexist}. For conditional expectations the corresponding results are due to Takesaki, Connes, and Combes and Delaroche. Haagerup proves Theorem~\ref{t:opweightmodular} with the analytic generators of the two groups and a theorem of Carlson on entire functions. This proof is given in detail in \cite[Section~8]{Hia20}. For the existence Haagerup forms the crossed products of $M$ and $N$ with their modular groups. These are semifinite algebras, and there the theorem follows from the theory of traces. Falcone and Takesaki \cite{FT99} gave another proof, without the structure theory of type $\mathrm{III}$ algebras; it is also in \cite[Theorem~IX.4.18]{Tak2}. It uses the equation of Corollary~\ref{c:weightcolumns}~(b) for all $x\in M_+$ \cite[Lemma~2.3]{FT99}. If $\varphi(x)=\infty$, then this equation can be false, see Example~\ref{x:cocycleorder}~(c), and so that proof needs a further argument for these $x$. The proof in the text with spatial derivatives is different from Haagerup's proof, and so is the proof of Theorem~\ref{t:opweightmodular}. We do not know a source for them. The extended positive part and Proposition~\ref{p:extpositive} are from \cite[Section~1]{Haa79c}. The remark that the lower semicontinuity can be replaced by a condition on series is there too, with the same proof (p.~185). If $\varphi$ is a trace, then Proposition~\ref{p:invariantweights} is \cite[Theorem~1.12]{Haa79c}; we do not know a source for the general case. Proposition~\ref{p:opweightrange} and equation \eqref{e:opweightcommutes} are \cite[Propositions~2.5 and~4.9]{Haa79c}, and the recognition of an operator valued weight from its action on the weights is \cite[Corollary~5.4]{Haa79d}. For Terp's definition of the spatial derivative see \cite[Chapter~III]{Ter81} and \cite[Appendix~B]{HK21}. Corollary~\ref{c:opweightBH} is due to Connes \cite{Con80b}, who derives it from the theorems of Haagerup.
 
 \section{The finite part of an operator valued weight}
 
-A normal semifinite operator valued weight $E$ is a linear map on its finite part $\mathfrak m_E$, and this map determines $E$. Haagerup asked which linear maps on dense subalgebras come from operator valued weights in this way. We show that two obvious properties are sufficient for an extension to a normal operator valued weight. The extension can have a larger finite part. This does not happen if $N$ has finite dimension, and for every other $N$ it does happen for some $M$. At the end of the section we describe the normal operator valued weights that are not semifinite.
+A normal semifinite operator valued weight $E$ is a linear map on its finite part $\mathfrak m_E$, and this map determines $E$. Haagerup asked which linear maps on dense subalgebras come from operator valued weights in this way. We show that two obvious properties are sufficient for an extension to a normal operator valued weight. The extension can have a larger finite part. This does not happen if $N$ has finite dimension or if $M$ is finite. For every other $N$ it happens for some $M$, and for every other $M$ it happens for some $N$. At the end of the section we describe the normal operator valued weights that are not semifinite.
 
 As in the last section $N$ is a von Neumann subalgebra of $M$ with the same unit.
 
@@ -7918,7 +8053,17 @@ If $a\in Nq$ and $a\zeta_0=\zeta_0$, then $a=q$. So $\zeta_0\notin D$, and $\the
 
 In the simplest case $N=\ell^\infty$ acts on $\ell^2$ by multiplication, $\zeta_0=(\frac1n)_{n\ge1}$, and $p_n$ is the projection onto the first $n$ coordinates. Then $q=1$, and $E(x)$ is the sequence of the numbers $n^2\langle x\delta_n,\delta_n\rangle$, where $(\delta_n)$ is the canonical basis. $\mathcal K$ is the space $c_0$, and $D$ consists of the $\xi\in\ell^2$ with $n\xi_n\to0$. If $N=B(K)$ with a separable space $K$, $q=1$, and the projections $p_n$ have finite rank, then $\mathcal K$ is the algebra of the compact operators on $K$.
 
-There is such an example for every von Neumann algebra $N$ of infinite dimension. For $N$ contains mutually orthogonal projections $e_1,e_2,\dots$ that are the supports of normal states $\omega_k$. The representation of $N$ that belongs to the state $\sum_k2^{-k}\omega_k$ is an isomorphism on a direct summand $Nz$ of $N$ and $0$ on $N(1-z)$. For $Nz$ we have the situation of the example with $q=\sum_ke_k$ and $p_n=e_1+\dots+e_n$. On $N(1-z)$ we take the identity map. So for a given $N$ the answer to Haagerup's question is yes for all $M$ and $S$ if and only if $N$ has finite dimension.
+There is such an example for every von Neumann algebra $N$ of infinite dimension. For $N$ contains mutually orthogonal projections $e_1,e_2,\dots$ that are the supports of normal states $\omega_k$. The representation of $N$ that belongs to the state $\sum_k2^{-k}\omega_k$ is an isomorphism on a direct summand $Nz$ of $N$ and $0$ on $N(1-z)$. For $Nz$ we have the situation of the example with $q=\sum_ke_k$ and $p_n=e_1+\dots+e_n$. On $N(1-z)$ we take the identity map. So for a given $N$ the answer to Haagerup's question is yes for all $M$ and $S$ if and only if $N$ has finite dimension. For a given $M$ we have the following.
+
+\begin{corollary}\label{c:opweightfiniteM}\tagof{0K5Y}
+A von Neumann algebra $M$ is finite if and only if $\mathfrak m_E=\mathfrak m$ in Theorem~\textup{\ref{t:opweightextension}} for all von Neumann subalgebras $N$ of $M$ with the same unit and all maps $S:\mathfrak m\to N$ with the properties \textup{(1)} and \textup{(2)}.
+\end{corollary}
+
+\begin{proof}
+Let $M$ be finite, and let $S$ have the properties (1) and (2). Let $g(x)=\|S(x)\|$ for $x\in\mathfrak m_+$, and $g(x)=\infty$ for all other $x\in M_+$. By Lemma~\ref{l:finitepart} $g$ is subadditive, homogeneous and monotone, and by (2) $g(\sup_ix_i)=\sup_ig(x_i)$ for bounded increasing nets. So by Theorem~\ref{t:subadditivefinite} the set $\{x\in\mathfrak m_+:\|S(x)\|\le c\}$ is $\sigma$-weakly closed for every $c\ge0$. Let $x$ and $(f_i)$ be as in the property (3) of Theorem~\ref{t:opweightextension}, and let $\|S(f_ixf_i)\|\le c$ for all $i$. The elements $f_ixf_i$ belong to this set, and they converge to $x$. So $x\in\mathfrak m$, and $S$ has the property (3).
+
+Let $M$ be infinite. By Lemma~\href{\site 08FN/}{VN~3.2.2} (c) $M=M_0\oplus M_1$ with a properly infinite algebra $M_1\ne0$, and by Propositions~\href{\site 089Z/}{VN~3.2.4} and~\href{\site 095M/}{VN~3.1.9} we may write $M_1=M_2\vnt B(\ell^2)$. Let $\Phi:M_1\to B(\ell^2)$ be the slice map of a normal state of $M_2$. It is normal and positive, and $\Phi((1\otimes c)x(1\otimes c'))=c\,\Phi(x)\,c'$. Let $S_0:\mathfrak m_0\to\ell^\infty$ be the map of the simplest case above, let $N=M_0\oplus(1\otimes\ell^\infty)$, let $\mathfrak m$ be the linear span of all $x_0\oplus x_1\in M_+$ with $\Phi(x_1)\in\mathfrak m_0$, and let $S(x_0\oplus x_1)=x_0\oplus(1\otimes S_0(\Phi(x_1)))$. As in the example $\mathfrak m$ is a $*$-subalgebra, and the properties (1) and (2) of $S$ follow from those of $S_0$. $\mathfrak m$ is dense, because it contains $x_0\oplus(1\otimes p_n)x_1(1\otimes p_n)$ for all $x_0\oplus x_1\in M$ and all $n$. Let $x=0\oplus(1\otimes\theta_{\zeta_0})$ and $f_n=1\oplus(1\otimes p_n)$. Then $f_nxf_n\in\mathfrak m$ and $S(f_nxf_n)=0\oplus(1\otimes p_n)$, but $x\notin\mathfrak m$. So $S$ does not have the property (3).
+\end{proof}
 
 \subsection*{Operator valued weights that are not semifinite}
 
@@ -7961,7 +8106,7 @@ For $N=\mathbb C$ the formula in (b) is the one in Proposition~\ref{p:weightsupp
 
 \subsection*{Notes}
 
-The question before Lemma~\ref{l:opweightcut} is \cite[Problem~2.11]{Haa79c}. We did not find an earlier answer in the literature, and we do not know a source for Proposition~\ref{p:opweightinfinite}. Haagerup also asked whether $E$ is unique if $\mathfrak m_E=\mathfrak m$. This follows from the inequality $F\le E$ for all $F$ that agree with $E$ on $\mathfrak m_E$, which was proved by Zsid\'o \cite{Zsi22}.
+The question before Lemma~\ref{l:opweightcut} is \cite[Problem~2.11]{Haa79c}. The answer in the text is also in \cite{Cla26b}. We did not find an earlier one in the literature, and we do not know a source for Proposition~\ref{p:opweightinfinite}. Haagerup also asked whether $E$ is unique if $\mathfrak m_E=\mathfrak m$. This follows from the inequality $F\le E$ for all $F$ that agree with $E$ on $\mathfrak m_E$, which was proved by Zsid\'o \cite{Zsi22}.
 
 \section{Relative commutants and duality}
 
@@ -8065,7 +8210,7 @@ Let $Y=\{0,1\}^{\mathbb N}$, and let $\mu_0$ be the product of the measures on $
 
 \emph{The algebras.} Let $M$ be the crossed product of $L^\infty(X,\mu)$ with the group $G\times\mathbb Z$. It is generated by $L^\infty(X,\mu)$ and by commuting unitary elements $u_g$, $g\in G$, and $v$ with $u_gfu_g^*=f\circ g^{-1}$ and $vfv^*=f\circ\theta^{-1}$. There is a faithful normal conditional expectation $P$ of $M$ onto $L^\infty(X,\mu)$ with $P(u_gv^n)=0$ for $(g,n)\ne(1,0)$, and an element $x\in M$ is determined by its coefficients $P(x(u_gv^n)^*)$. Let $N$ be the abelian algebra generated by the $u_g$, and let $R=N'\cap M$. If $x\in R$, then the coefficients of $x$ are invariant under $G$, because $u_gP(y)u_g^*=P(u_gyu_g^*)$ and $G\times\mathbb Z$ is abelian. So they are constants. The coefficients of a product are then given by the convolution of sequences in $\ell^2(G\times\mathbb Z)$. So $R$ is abelian, and since it contains $N$ it is a maximal abelian subalgebra of $M$. It contains $v$.
 
-\emph{The modular group.} Let $\psi(x)=\int P(x)\,d\mu$ for $x\in M_+$. This is an n.s.f.\ weight with $\psi(u_g^*xu_g)=\psi(x)$ and $\psi(v^*xv)=\frac12\psi(x)$. So by Theorem~\ref{t:cocyclerules} (c) and (d) $\sigma_t^\psi(u_g)=u_g$ and $\sigma_t^\psi(v)=2^{it}v$. Let $\varphi$ be an n.s.f.\ weight on $N$. The modular groups of $\varphi$ and $\psi$ are both trivial on $N$. So by Theorem~\ref{t:opweightexist} there is an $E\in P(M,N)$ with $\varphi\circ E=\psi$, and $\sigma_t^E(v)=2^{it}v$. (For the state $\varphi$ with $\varphi(u_g)=0$ for $g\ne1$ one finds $E(fu_g)=(\int f\,d\mu)\,u_g$ and $E(fu_gv^n)=0$ for $n\ne0$, if $f$ is bounded and integrable. So $E(v^*xv)=\frac12E(x)$.) Hence $\sigma^E$ is not trivial on the algebra $R$, which is its own centre. By the remark above $M$ is not semifinite. In fact $M$ is isomorphic to $R_{1/2}\vnt B(\ell^2)$ with the factor $R_{1/2}$ of Powers.
+\emph{The modular group.} Let $\psi(x)=\int P(x)\,d\mu$ for $x\in M_+$. This is an n.s.f.\ weight with $\psi(u_g^*xu_g)=\psi(x)$ and $\psi(v^*xv)=\frac12\psi(x)$. So by Theorem~\ref{t:cocyclerules} (c) and (d) $\sigma_t^\psi(u_g)=u_g$ and $\sigma_t^\psi(v)=2^{it}v$. Let $\varphi$ be an n.s.f.\ weight on $N$. The modular groups of $\varphi$ and $\psi$ are both trivial on $N$. So by Theorem~\ref{t:opweightexist} there is an $E\in P(M,N)$ with $\varphi\circ E=\psi$, and $\sigma_t^E(v)=2^{it}v$. (For the state $\varphi$ with $\varphi(u_g)=0$ for $g\ne1$ one finds $E(fu_g)=(\int f\,d\mu)\,u_g$ and $E(fu_gv^n)=0$ for $n\ne0$, if $f$ is bounded and integrable. So $E(v^*xv)=\frac12E(x)$.) Hence $\sigma^E$ is not trivial on the algebra $R$, which is its own centre. So $M$ is not semifinite: otherwise $M$ and $N$ would both have n.s.f.\ traces, and there would be unitary elements $w_t$ of $R$ with $\sigma_t^E=\Ad w_t$, which is trivial on the abelian algebra $R$. In fact $M$ is isomorphic to $R_{1/2}\vnt B(\ell^2)$ with the factor $R_{1/2}$ of Powers.
 
 There are two consequences. First, the modular group of an operator valued weight does not determine it as well as one could expect from Corollary~\ref{c:samemodular}. For every unitary $w\in R$ the element $x\mapsto E(w^*xw)$ of $P(M,N)$ has the same modular group as $E$, but its cocycle $w\sigma_t^E(w^*)$ is in general not a one-parameter group. Second, $P(M,R)$ is empty. For let $F\in P(M,R)$, let $\varrho$ be an n.s.f.\ weight on $R$, and let $s_t$ be the cocycle of $\varrho\circ F$ with respect to $\psi$. By Theorem~\ref{t:opweightmodular} the modular group of $\varrho\circ F$ is trivial on $R$. So $s_tu_gs_t^*=u_g$ for all $g\in G$. Hence $s_t\in R$ and $v=s_t\sigma_t^\psi(v)s_t^*=2^{it}v$, a contradiction.
 \end{example}
@@ -8132,7 +8277,7 @@ $P(M,N)$ is also not empty if $M$ is an arbitrary algebra of type $\mathrm I$ an
 
 \subsection*{Notes}
 
-The results on cocycles, Theorem~\ref{t:opweightrestriction} and Corollary~\ref{c:opweightnonempty} are due to Haagerup \cite[Sections~5 and~6]{Haa79d}. For conditional expectations Theorem~\ref{t:opweightrestriction} is due to Combes and Delaroche \cite{CoD75}. Proposition~\ref{p:enoughexpectations} is part of \cite[Theorem~6.6]{Haa79d}. Haagerup's question on the centre of the relative commutant is \cite[Problem~6.12]{Haa79d}. We do not know an earlier answer than Example~\ref{x:opweightcentre}. For conditional expectations Combes and Delaroche proved that two of them have the same modular group if and only if their cocycle is $h^{it}$ with a positive operator $h$ affiliated with the centre of $N'\cap M$. The example shows that this is not true for all operator valued weights. Haagerup constructs a bijection of $P(M,N)$ onto $P(N',M')$ with the property (a) of Theorem~\ref{t:opweightdual}, and he notes that it reverses the order. It depends on a choice. Kosaki \cite{Kos86} found the canonical bijection with the help of the spatial derivative.
+The results on cocycles, Theorem~\ref{t:opweightrestriction} and Corollary~\ref{c:opweightnonempty} are due to Haagerup \cite[Sections~5 and~6]{Haa79d}. For conditional expectations Theorem~\ref{t:opweightrestriction} is due to Combes and Delaroche \cite{CoD75}. Proposition~\ref{p:enoughexpectations} is part of \cite[Theorem~6.6]{Haa79d}. Haagerup's question on the centre of the relative commutant is \cite[Problem~6.12]{Haa79d}. We do not know an earlier answer than Example~\ref{x:opweightcentre}. There is no restriction at all on the group: for every continuous one-parameter group $\alpha$ of automorphisms of a von Neumann algebra $A$ there are a von Neumann algebra $M$, a hyperfinite factor $N\subseteq M$ of type $\mathrm{II}_1$, an $E\in P(M,N)$ and an isomorphism of $A$ onto $N'\cap M$ that carries $\alpha$ to $\sigma^E$ \cite{Cla26c}. For conditional expectations Combes and Delaroche proved that two of them have the same modular group if and only if their cocycle is $h^{it}$ with a positive operator $h$ affiliated with the centre of $N'\cap M$. The example shows that this is not true for all operator valued weights. Haagerup constructs a bijection of $P(M,N)$ onto $P(N',M')$ with the property (a) of Theorem~\ref{t:opweightdual}, and he notes that it reverses the order. It depends on a choice. Kosaki \cite{Kos86} found the canonical bijection with the help of the spatial derivative.
 
 \section{The index of an operator valued weight}
 
@@ -8318,7 +8463,7 @@ Kosaki \cite{Kos86} defined the index of a conditional expectation by $E^{-1}(1)
 
 \chapter{Noncommutative integration}
 
-In the first six sections the algebra has a faithful trace. The operators that are measurable for the trace form an algebra, and for them one can define rearrangements and the spaces $L^p$. Then we construct the core of an arbitrary von Neumann algebra and use it to define $L^p$ spaces without a trace. The remaining sections contain applications: a method that reduces questions on general algebras to finite ones, the ergodic theorem, martingale inequalities, and a measure in the complex plane that takes the place of the eigenvalues of a matrix.
+In the first six sections the algebra has a faithful trace. The operators that are measurable for the trace form an algebra, and for them one can define rearrangements and the spaces $L^p$. Then we construct the core of an arbitrary von Neumann algebra and use it to define $L^p$ spaces without a trace. The remaining sections contain applications: inequalities for commutators, a method that reduces questions on general algebras to finite ones, the ergodic theorem, martingale inequalities, and a measure in the complex plane that takes the place of the eigenvalues of a matrix.
 
 \section{Measurable operators}
 
@@ -9299,7 +9444,7 @@ By Theorem~\ref{t:takesakiexpectation} $E$ exists. The generalized singular valu
 If the exponents before and after the map are different, one needs complex interpolation. The proof is the same as for functions.
 
 \begin{theorem}\label{t:lpinterpolation}\tagof{0K46}\index{Lp spaces@$L^p$ spaces!interpolation}
-Let $N$ and $\tau_N$ be as in Proposition~\ref{p:majorizingmaps}. Let $p_0,p_1,q_0,q_1\in[1,\infty]$, $0<\theta<1$, $\frac1{p_\theta}=\frac{1-\theta}{p_0}+\frac\theta{p_1}$ and $\frac1{q_\theta}=\frac{1-\theta}{q_0}+\frac\theta{q_1}$. Let $\Phi$ be a linear map on $\mathfrak f_\tau$ with $\|\Phi(x)\|_{q_j}\le C_j\|x\|_{p_j}$ for $j=0,1$ and all $x\in\mathfrak f_\tau$, where $\Phi(x)\in L^0(N,\tau_N)$. Then
+Let $N$ be a von Neumann algebra with a faithful normal semifinite trace $\tau_N$. Let $p_0,p_1,q_0,q_1\in[1,\infty]$, $0<\theta<1$, $\frac1{p_\theta}=\frac{1-\theta}{p_0}+\frac\theta{p_1}$ and $\frac1{q_\theta}=\frac{1-\theta}{q_0}+\frac\theta{q_1}$. Let $\Phi$ be a linear map on $\mathfrak f_\tau$ with $\|\Phi(x)\|_{q_j}\le C_j\|x\|_{p_j}$ for $j=0,1$ and all $x\in\mathfrak f_\tau$, where $\Phi(x)\in L^0(N,\tau_N)$. Then
 \[
 \|\Phi(x)\|_{q_\theta}\le C_0^{1-\theta}C_1^\theta\,\|x\|_{p_\theta}\qquad(x\in\mathfrak f_\tau).
 \]
@@ -10134,6 +10279,353 @@ The definition of $L^p(M)$ and Theorems~\ref{t:coreone}, \ref{t:corepairing}, \r
 
 Kosaki proved Theorem~\ref{t:kosaki} in \cite{Kos84b}. For weights instead of states see \cite{Ter82} and \cite{Izu97}. Corollary~\ref{c:lpmaps} is \cite[Theorem~5.1]{HJX10}. The definition of the spaces $L^p(M,\psi')$ was proposed by Connes \cite{Con80b}, and Hilsum \cite{Hil81} developed the theory. Another approach with the cones of modular theory is due to Araki and Masuda \cite{AM82}.
 
+\section{Commutators and operator monotone functions}
+
+Let $a\ge0$ and $x$ be elements of a $C^*$-algebra. If $x$ almost commutes with $a$, then it almost commutes with $f(a)$ for every continuous function $f$, because this is true for polynomials. But how small is the commutator of $f(a)$ and $x$? If $x$ is unitary, then it has the same norm as $f(a)-f(xax^*)$, and for the functions of Theorem~\ref{t:rootmajorization} we get $\|f(a)x-xf(a)\|\le f(\|ax-xa\|)$. In this section we show that this inequality is true for all $x$ with $\|x\|\le1$, and for many other norms. After that we study the square root in the spaces $L^p(M)$. There the exponent changes, and for $p=1$ we get Theorem~\ref{t:conecommutator} again. The last theorem is an inequality for the sums of the generalized singular values. It is true for the powers and for the logarithm.
+
+\subsection*{The inequality}
+
+A continuous function $f$ on $[0,\infty)$ is called \emph{operator monotone}\index{operator monotone} if $0\le a\le b$ implies $f(a)\le f(b)$ for all bounded operators $a$ and $b$. By a theorem of L\"owner these are the functions
+\begin{equation}\label{e:loewner}
+f(t)=f(0)+\beta t+\int_{(0,\infty)}\frac t{r+t}\,dm(r)\qquad(t\ge0)
+\end{equation}
+with $\beta\ge0$ and a positive measure $m$ on $(0,\infty)$ for which $\int(1+r)^{-1}dm(r)<\infty$. We shall use only this formula. Examples are $t^\theta$ with $0<\theta\le1$, $\log(1+t)$ and $\frac t{1+t}$. All these functions are increasing and concave.
+
+Let $A$ be a $C^*$-algebra with unit. A \emph{normed $A$-bimodule}\index{normed $A$-bimodule} is a normed space $E$ that is a unital bimodule over $A$ with
+\[
+\|ayb\|\le\|a\|\,\|y\|\,\|b\|\qquad(a,b\in A,\ y\in E).
+\]
+For example $A$ is a normed bimodule over itself, and so is its dual space. For $1\le p\le\infty$ the space $L^p(M)$ is a normed bimodule over $M$. The algebra $M_n(\mathbb C)$ is a normed bimodule over itself for every norm with $\|uyv\|=\|y\|$ for all unitary matrices $u$ and $v$, because a matrix of norm at most $1$ is a mean value of two unitary matrices.
+
+\begin{theorem}\label{t:commutatormonotone}\tagof{0K5Z}
+Let $E$ be a normed bimodule over the $C^*$-algebra $A$ with unit, let $a,b\in A$ be positive, let $x\in E$ and $x\ne0$, and let $f$ be a function as in \eqref{e:loewner}. Then
+\begin{equation}\label{e:commutatormonotone}
+\|f(a)x-xf(b)\|\le\|x\|\,\Bigl(f\Bigl(\frac{\|ax-xb\|}{\|x\|}\Bigr)-f(0)\Bigr).
+\end{equation}
+In particular $\|a^\theta x-xb^\theta\|\le\|x\|^{1-\theta}\,\|ax-xb\|^\theta$ for $0<\theta\le1$.
+\end{theorem}
+
+If $\|x\|\le1$, then the right side of \eqref{e:commutatormonotone} is at most $f(\|ax-xb\|)-f(0)$, because for a concave function $f$ and $\nu\ge0$ the number $\lambda\,(f(\nu/\lambda)-f(0))$ increases with $\lambda>0$. The inequality is sharp for every $f$. For let
+\begin{equation}\label{e:commutatorexample}
+a=b=\begin{pmatrix}N&0\\0&0\end{pmatrix},\qquad x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad u=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\end{equation}
+with $N\ge0$. Then $ax-xa=Nu$ and $f(a)x-xf(a)=(f(N)-f(0))\,u$, and $u$ and $x$ have the same norm.
+
+For the proof we look at the functions
+\[
+f_s(t)=\frac t{1+st}\qquad(s\ge0).
+\]
+They form a semigroup: $f_r\circ f_s=f_{r+s}$. So it is enough to know how fast the norm of $f_s(a)x-xf_s(b)$ decreases at $s=0$. Let $y=ax-xb$. The derivative at $s=0$ is
+\[
+-(a^2x-xb^2)=-(ay+yb).
+\]
+If $a$ and $b$ are large, then this makes $y$ shorter. For the small values in the spectra of $a$ and $b$ we have to use that $y$ is of the form $ax-xb$. We shall write $ay+yb=(ay+yb+z)-z$ with $z=q^{-1}k(a)\,y\,k(b)$ for a suitable function $k$ and a number $q$. The first part makes $y$ shorter with twice the speed that we need, and the norm of $z$ is at most that of $x$. The next two lemmas serve to prove this.
+
+\begin{lemma}\label{l:commutatortwo}\tagof{0K60}
+Let $C\ge0$. Let $l_1,l_2\in A$ be commuting self-adjoint elements with $l_1^2+l_2^2\le C$, and let $r_1,r_2\in A$ be commuting self-adjoint elements with $r_1^2+r_2^2\le C$. Then $\|l_1yr_1+l_2yr_2\|\le C\,\|y\|$ for all $y\in E$.
+\end{lemma}
+
+\begin{proof}
+Let $v=l_1+il_2$ and $w=r_1+ir_2$. Then $v^*v=l_1^2+l_2^2$ and $w^*w=r_1^2+r_2^2$. So $\|v\|^2\le C$ and $\|w\|^2\le C$, and $l_1yr_1+l_2yr_2=\frac12(vyw^*+v^*yw)$.
+\end{proof}
+
+\begin{lemma}\label{l:commutatorfunction}\tagof{0K61}
+Let $q=\sqrt2-1$ and $k(t)=(1+qt+t^2)^{-1}$ for $t\ge0$. Then
+\begin{equation}\label{e:commutatorfunction}
+\Bigl(\frac{t^2}{q^2}+(1-t)^2\Bigr)\,k(t)^2\le1,\qquad\bigl(\sqrt2-k(t)\bigr)^2\le q\,(2t+q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $D=1+qt+t^2$. The inequalities follow from the two identities
+\begin{align*}
+D^2-\frac{t^2}{q^2}-(1-t)^2&=t\,(1-t)^2\,\bigl(2\sqrt2+t\bigr),\\
+q\,(2t+q)\,D^2-\bigl(\sqrt2\,D-1\bigr)^2&=t\,(1-t)^2\,\bigl(c_0+c_1t+c_2t^2\bigr)
+\end{align*}
+with $c_0=6\sqrt2-8$, $c_1=9-6\sqrt2$ and $c_2=2\sqrt2-2$. These three numbers are positive.
+\end{proof}
+
+\begin{proposition}\label{p:commutatorstep}\tagof{0K62}
+Let $a,b\in A$ be positive, $K=\max(\|a\|,\|b\|)$, $x\in E$ and $y=ax-xb$. For $\lambda>0$ and $\eps\ge0$
+\[
+\|y-\eps(a^2x-xb^2)\|\le(1-2\lambda\eps)\,\|y\|+\lambda^2\eps\,\|x\|+2\eps^2(K+2\lambda)^2\,\|y\| .
+\]
+\end{proposition}
+
+\begin{proof}
+If we replace $a$, $b$ and $\eps$ by $\lambda^{-1}a$, $\lambda^{-1}b$ and $\lambda\eps$ and multiply the inequality by $\lambda$, we see that it is enough to treat the case $\lambda=1$. Let $q$ and $k$ be as in Lemma~\ref{l:commutatorfunction}, and let $z=q^{-1}k(a)\,y\,k(b)$.
+
+\emph{The norm of $z$.} We have $y=ax(1-b)-(1-a)xb$. With the functions $l(t)=q^{-1}t\,k(t)$ and $r(t)=(1-t)\,k(t)$ this gives $z=l(a)\,x\,r(b)-r(a)\,x\,l(b)$. By the first inequality in \eqref{e:commutatorfunction} $l^2+r^2\le1$, and so $\|z\|\le\|x\|$ by Lemma~\ref{l:commutatortwo}.
+
+\emph{The other part.} Let $n(t)=k(t)-\frac1{\sqrt2}$ and $R(t)=t+\frac1{\sqrt2\,q}\,k(t)-\frac1{4q}$. If we insert $k=n+\frac1{\sqrt2}$ in the definition of $z$, we get
+\[
+ay+yb+z=R(a)\,y+y\,R(b)+q^{-1}n(a)\,y\,n(b).
+\]
+Since $q^{-1}-q=2$, the second inequality in \eqref{e:commutatorfunction} gives
+\[
+2R-\frac{n^2}q=2t+\frac1q-\frac1q\bigl(\sqrt2-k\bigr)^2\ge2t+\frac1q-(2t+q)=2 .
+\]
+So $(1-\eps R)^2+\frac\eps q\,n^2=1-\eps\bigl(2R-\frac{n^2}q\bigr)+\eps^2R^2\le1-2\eps+\eps^2R^2$. Since $0<k\le1$, we have $|R|\le K+2$ on $[0,K]$. We apply Lemma~\ref{l:commutatortwo} with $l_1=1-\eps R(a)$, $l_2=(\eps/q)^{1/2}n(a)$, $r_1=1-\eps R(b)$ and $r_2=-(\eps/q)^{1/2}n(b)$. Then
+\begin{align*}
+&\|y-\eps(ay+yb+z)\|\\
+&\quad=\bigl\|(1-\eps R(a))\,y\,(1-\eps R(b))-\tfrac\eps q\,n(a)\,y\,n(b)-\eps^2R(a)\,y\,R(b)\bigr\|\\
+&\quad\le\bigl(1-2\eps+2\eps^2(K+2)^2\bigr)\,\|y\| .
+\end{align*}
+Since $a^2x-xb^2=ay+yb=(ay+yb+z)-z$, the two parts together give the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:commutatormonotone}]
+If we replace $x$ by a multiple, both sides of \eqref{e:commutatormonotone} are multiplied by the same number. So let $\|x\|=1$.
+
+\emph{Step 1. The functions $f_s$.} Let $a_s=f_s(a)$, $b_s=f_s(b)$ and $N(s)=\|a_sx-xb_s\|$ for $s\ge0$. We show that
+\begin{equation}\label{e:commutatorresolvent}
+N(s)\le\frac{N(0)}{1+sN(0)} .
+\end{equation}
+Let $K=\max(\|a\|,\|b\|)$. Then $\|a_s\|,\|b_s\|\le K$ and $N(s)\le2K$. For $s,\eps\ge0$ we have $a_s-a_{s+\eps}=\eps\,a_sa_{s+\eps}$, and so
+\[
+\|a_{s+\eps}-(a_s-\eps a_s^2)\|=\eps\,\|a_s(a_s-a_{s+\eps})\|\le\eps^2K^3 .
+\]
+The same is true for $b$. The first formula shows that $N$ is Lipschitz continuous. If $N(s)>0$, then the second formula and Proposition~\ref{p:commutatorstep} for $a_s$, $b_s$ and $\lambda=N(s)$ give
+\[
+N(s+\eps)\le(1-2N(s)\eps)\,N(s)+N(s)^2\eps+O(\eps^2)=N(s)-\eps N(s)^2+O(\eps^2).
+\]
+So $N'(s)\le-N(s)^2$ at all points at which $N$ is differentiable and positive, and $N$ is differentiable almost everywhere. If $N(s)=0$ for some $s$, then $a_sx=xb_s$, and so $g(a_s)x=xg(b_s)$ for all continuous functions $g$. In particular $ax=xb$, and there is nothing to prove. Otherwise $1/N$ is Lipschitz continuous on bounded intervals, and its derivative is at least $1$ almost everywhere. So $1/N(s)\ge s+1/N(0)$.
+
+\emph{Step 2. All functions $f$.} We have $\frac t{r+t}=r^{-1}f_{1/r}(t)\le\frac{\max(1,t)}{1+r}$. So the integrals for $f(a)$ and $f(b)$ converge in the norm. Let $N=\|ax-xb\|$. By \eqref{e:commutatorresolvent}
+\begin{align*}
+\|f(a)x-xf(b)\|&\le\beta N+\int_{(0,\infty)}r^{-1}\,\|f_{1/r}(a)x-xf_{1/r}(b)\|\,dm(r)\\
+&\le\beta N+\int_{(0,\infty)}\frac N{r+N}\,dm(r)=f(N)-f(0).\qedhere
+\end{align*}
+\end{proof}
+
+If $E$ is the algebra $A$ itself, then there is a proof that shows the reason for the inequality. In a state in which the commutator is as large as possible, the element $a$ itself must be large.
+
+\begin{proof}[Second proof of Theorem~\ref{t:commutatormonotone}, for $E=A$]
+We need only another proof of the inequality $N'\le-N^2$ in Step~1. The matrix
+\[
+\begin{pmatrix}a&0\\0&b\end{pmatrix}\begin{pmatrix}0&x\\x^*&0\end{pmatrix}-\begin{pmatrix}0&x\\x^*&0\end{pmatrix}\begin{pmatrix}a&0\\0&b\end{pmatrix}
+\]
+has the entries $y=ax-xb$ and $-y^*$ outside of the diagonal, and its norm is $\|y\|$. So we may suppose that $a=b$, $x=x^*$ and $\|x\|=1$. For $s\ge0$ let $c_s=i(xa_s-a_sx)$, so that $N(s)=\|c_s\|$. For $0\le r<s$ we have $a_r-a_s=(s-r)\,a_ra_s$, and hence
+\[
+c_r-c_s=(s-r)\,(c_ra_s+a_rc_s).
+\]
+Let $N(s)>0$. There is a state $\omega$ of $A$ with $|\omega(c_s)|=N(s)$. Since the numbers $N(r)$ do not change if we replace $x$ by $-x$, we may suppose that $\omega(c_s)=N(s)$. Then $\omega$ vanishes at the positive element $N(s)-c_s$, and by the Cauchy--Schwarz inequality $\omega(yc_s)=\omega(c_sy)=N(s)\,\omega(y)$ for all $y\in A$. So
+\[
+N(r)\ge\omega(c_r)=N(s)+(s-r)\bigl(\omega(c_ra_s)+N(s)\,\omega(a_r)\bigr),
+\]
+and the last factor converges to $2N(s)\,\omega(a_s)$ for $r\to s$. Hence $N'(s)\le-2N(s)\,\omega(a_s)$ if $s>0$ and $N$ is differentiable at $s$.
+
+It remains to show that $\omega(a_s)\ge\frac12N(s)$. Let
+\[
+F(t)=\omega(e^{itx}a_se^{-itx}),\qquad g(t)=F'(t)=\omega(e^{itx}c_se^{-itx}).
+\]
+Then $F(t)\ge0$ and $|g(t)|\le N(s)=g(0)$ for $t\in\mathbb R$, and $g$ is an entire function with $|g(\zeta)|\le N(s)\,e^{2|\operatorname{Im}\zeta|}$. So by Lemma~\ref{l:bernstein}
+\[
+\omega(a_s)=F(0)\ge\int_{-\pi/4}^0g(t)\,dt\ge\int_{-\pi/4}^0N(s)\cos2t\,dt=\tfrac12N(s).\qedhere
+\]
+\end{proof}
+
+We mention some consequences. If $\varphi$ is a state of $A$ and $a\ge0$, then the theorem for the dual space of $A$ says that
+\[
+\|f(a)\varphi-\varphi f(a)\|\le f\bigl(\|a\varphi-\varphi a\|\bigr)-f(0).
+\]
+If $a\ge\eps$ and $b\ge\eps$ with $\eps>0$, then we can apply the theorem to $a-\eps$, $b-\eps$ and the function $\log(1+\frac t\eps)$. For $\|x\|\le1$ this gives
+\[
+\|(\log a)x-x\log b\|\le\log\Bigl(1+\frac{\|ax-xb\|}\eps\Bigr).
+\]
+The theorem is also true for unbounded operators.
+
+\begin{corollary}\label{c:commutatorunbounded}\tagof{0K63}
+Let $T$ be a positive self-adjoint operator on $H$, and let $x\ne0$ be a bounded operator that maps $D(T)$ into $D(T)$. Suppose that $Tx-xT$ is bounded on $D(T)$ with the norm $N$. If $f$ is a function as in \eqref{e:loewner}, then $x$ maps $D(f(T))$ into $D(f(T))$, and
+\[
+\|(f(T)x-xf(T))\zeta\|\le\|x\|\,\bigl(f(N/\|x\|)-f(0)\bigr)\,\|\zeta\|\qquad(\zeta\in D(f(T))).
+\]
+\end{corollary}
+
+\begin{proof}
+We may suppose that $f(0)=0$. For $s>0$ the operator $T_s=f_s(T)=s^{-1}(1-(1+sT)^{-1})$ is bounded, and
+\[
+T_sx-xT_s=(1+sT)^{-1}(Tx-xT)(1+sT)^{-1}.
+\]
+So $\|T_sx-xT_s\|\le N$, and by the theorem $\|f(T_s)x-xf(T_s)\|\le C$ with $C=\|x\|f(N/\|x\|)$. If $\zeta\in D(f(T))$, then $f(T_s)\zeta\to f(T)\zeta$ for $s\to0$, because the functions $f\circ f_s$ converge to $f$ and $0\le f\circ f_s\le f$. So for $\zeta,\eta\in D(f(T))$
+\[
+|\langle x\zeta,f(T)\eta\rangle-\langle xf(T)\zeta,\eta\rangle|=\lim_{s\to0}|\langle(f(T_s)x-xf(T_s))\zeta,\eta\rangle|\le C\,\|\zeta\|\,\|\eta\| .
+\]
+Hence $\eta\mapsto\langle x\zeta,f(T)\eta\rangle$ is bounded on $D(f(T))$. Since $f(T)$ is self-adjoint, $x\zeta$ belongs to its domain, and we get the inequality.
+\end{proof}
+
+For example let $T=|D|$ be the absolute value of a self-adjoint operator $D$, and let the commutator of $|D|$ and $x$ be bounded. Then for $0<\theta<1$ the commutator of $|D|^\theta$ and $x$ is bounded too, and its norm is at most $\|x\|^{1-\theta}\,\|\,|D|x-x|D|\,\|^\theta$.
+
+\subsection*{Square roots}
+
+For the square root there is another inequality, in which $x$ is measured with the norm of $M$, and the exponents of the other two norms are different.
+
+\begin{theorem}\label{t:commutatorroots}\tagof{0K64}
+Let $1\le p<\infty$, let $h,k\in L^p(M)$ be positive, and let $x\in M$. Then
+\[
+\|h^{1/2}x-xk^{1/2}\|_{2p}^2\le\|x\|\,\|hx-xk\|_p .
+\]
+\end{theorem}
+
+For $p=\infty$ this is a case of Theorem~\ref{t:commutatormonotone}. For $p=1$ let $h=h_\psi$ and $k=h_\varphi$ be the densities of $\varphi,\psi\in M_*^+$. By Theorem~\ref{t:coretwo} (a) the vectors $\xi_\varphi$ and $\xi_\psi$ in the standard form $L^2(M)$ are $k^{1/2}$ and $h^{1/2}$. So the inequality is the second one in Theorem~\ref{t:conecommutator}. If $M$ has a trace, then by Example~\ref{x:corelp} the inequality is also true for the spaces $L^p(M,\tau)$. In the example \eqref{e:commutatorexample} with the trace of the matrices both sides are equal.
+
+\begin{proof}[Proof of Theorem~\ref{t:commutatorroots}]
+We may suppose that $\|x\|=1$. The algebra $M_2(M)$ has the core $M_2(N)$ with the automorphisms $\theta_s\otimes\id$ and the trace $\tau\otimes\operatorname{Tr}$. So $L^p(M_2(M))$ is the space of the matrices with entries in $L^p(M)$. We have $\operatorname{tr}(C)=\operatorname{tr}(C_{11})+\operatorname{tr}(C_{22})$ for $C\in L^1(M_2(M))$. For positive diagonal matrices this follows from the formula $\operatorname{tr}(C)=\tau(1_{(1,\infty)}(C))$ in Theorem~\ref{t:coredensity} (c). If the diagonal of $C$ is $0$ and $u=\operatorname{diag}(1,-1)$, then $\operatorname{tr}(C)=\operatorname{tr}(uCu)=-\operatorname{tr}(C)$.
+
+\emph{Step 1. Reduction.} Let
+\[
+X=\begin{pmatrix}0&x\\x^*&0\end{pmatrix},\qquad G=\begin{pmatrix}h&0\\0&k\end{pmatrix}.
+\]
+The matrix $GX-XG$ has the entries $y=hx-xk$ and $-y^*$ outside of the diagonal, and its absolute value is $\operatorname{diag}(|y^*|,|y|)$. So $\|GX-XG\|_p=2^{1/p}\|hx-xk\|_p$. In the same way $\|G^{1/2}X-XG^{1/2}\|_{2p}=2^{1/2p}\|h^{1/2}x-xk^{1/2}\|_{2p}$. Hence the inequality for $X$ and $G$ is equivalent to that for $x$, $h$ and $k$. Moreover $uXu=-X$ and $uGu=G$. So we may suppose that $h=k$, $x=x^*$ and $\|x\|=1$, and that there is a self-adjoint unitary element $u$ of $M$ with $uxu=-x$ and $uhu=h$.
+
+\emph{Step 2. A function of $t$.} Let $a=h^{1/2}\in L^{2p}(M)$ and
+\[
+d=i(xa-ax)\in L^{2p}(M),\qquad z=i(xh-hx)=da+ad\in L^p(M).
+\]
+These elements are self-adjoint. Let $d=d_+-d_-$ with $d_\pm=\frac12(|d|\pm d)$. Since $udu=-d$, we have $ud_+u=d_-$. Let $n=\operatorname{tr}(d_+^{2p})=\operatorname{tr}(d_-^{2p})$. We may suppose that $n>0$. Let $w=d_+^{2p-1}$, and let $q$ be the exponent with $\frac1{2p}+\frac1q=1$. Then $w\in L^q(M)$ and $\|w\|_q\,\|d_\pm\|_{2p}=n$. Let
+\[
+F(t)=\operatorname{tr}(w\,e^{itx}ae^{-itx}),\qquad g(t)=F'(t)=\operatorname{tr}(w\,e^{itx}de^{-itx}).
+\]
+By Theorem~\ref{t:corepairing} (c) $F(t)\ge0$ for $t\in\mathbb R$, and $g(t)$ is the difference of the numbers $\operatorname{tr}(we^{itx}d_\pm e^{-itx})$, which lie between $0$ and $n$. So $|g(t)|\le n$. The function $g$ is entire, and $|g(\zeta)|\le\|w\|_q\,\|d\|_{2p}\,e^{2|\operatorname{Im}\zeta|}$. Moreover $g(0)=\operatorname{tr}(wd)=\operatorname{tr}(d_+^{2p})=n$. By Lemma~\ref{l:bernstein}
+\[
+\operatorname{tr}(wa)=F(0)\ge\int_{-\pi/4}^0g(t)\,dt\ge\int_{-\pi/4}^0n\cos2t\,dt=\tfrac12n .
+\]
+
+\emph{Step 3. Conclusion.} Let $e=d_+^{2p-2}$ if $p>1$, and let $e$ be the support of $d_+$ if $p=1$. Then $ed=de=w$, and by Theorem~\ref{t:corepairing} (a)
+\[
+\operatorname{tr}(ez)=\operatorname{tr}(eda)+\operatorname{tr}(ead)=\operatorname{tr}(wa)+\operatorname{tr}(ade)=2\operatorname{tr}(wa)\ge n .
+\]
+Let $\frac1p+\frac1{p'}=1$. The norm of $e$ in $L^{p'}(M)$ is $n^{1-1/p}$ if $p>1$, and it is $1$ if $p=1$. So
+\[
+n\le\operatorname{tr}(ez)\le\operatorname{tr}(ez_+)\le n^{1-1/p}\,\|z_+\|_p .
+\]
+Since $uzu=-z$, we have $\|z\|_p^p=2\,\|z_+\|_p^p$. Hence $\|d\|_{2p}^2=(2n)^{1/p}\le2^{1/p}\,\|z_+\|_p=\|z\|_p$.
+\end{proof}
+
+If one applies the theorem several times, one gets for the numbers $\theta=2^{-n}$ the inequality
+\begin{equation}\label{e:commutatorpowers}
+\|h^\theta x-xk^\theta\|_{p/\theta}\le\|x\|^{1-\theta}\,\|hx-xk\|_p^\theta .
+\end{equation}
+For $p=\infty$ it is true for all $\theta\in(0,1)$ by Theorem~\ref{t:commutatormonotone}. We shall see that it is true for all $\theta\in(0,1)$ and all $p$ with $1\le p\le\infty$.
+
+\subsection*{Sums of singular values}
+
+Let $\tau$ be a faithful normal semifinite trace on a von Neumann algebra $N$. For positive operators $a,b\in L^0(N,\tau)$ Theorem~\ref{t:rootmajorization} compares the generalized singular values of $f(a)-f(b)$ with those of $a-b$. We now compare those of $f(a)x-xf(b)$ and $ax-xb$. We can do this for the functions
+\begin{equation}\label{e:logfunctions}
+f(t)=\beta t+\int_{(0,\infty)}\log\Bigl(1+\frac tr\Bigr)\,d\omega(r)\qquad(t\ge0)
+\end{equation}
+with $\beta\ge0$ and a positive measure $\omega$ on $(0,\infty)$ for which $\int\log(1+\frac1r)\,d\omega(r)<\infty$. Examples are $\log(1+t)$ and
+\[
+t^\theta=\frac{\theta\sin\pi\theta}\pi\int_0^\infty\log\Bigl(1+\frac tr\Bigr)\,r^{\theta-1}\,dr\qquad(0<\theta<1).
+\]
+Since $\log(1+\frac tr)=\int_r^\infty\frac t{q+t}\,\frac{dq}q$, these functions have the form \eqref{e:loewner}.
+
+\begin{theorem}\label{t:commutatorsums}\tagof{0K65}
+Let $a,b\in L^0(N,\tau)$ be positive, let $x\in N$ with $\|x\|\le1$, and let $f$ be a function as in \eqref{e:logfunctions}. If $ax-xb$ is $\tau$-compact, then
+\begin{equation}\label{e:commutatorsums}
+\int_0^t\mu_s\bigl(f(a)x-xf(b)\bigr)\,ds\le\int_0^tf\bigl(\mu_s(ax-xb)\bigr)\,ds\qquad(t>0).
+\end{equation}
+\end{theorem}
+
+For matrices $a$, $b$ and $x$ this says, by a theorem of Fan \cite{Fan51}, that the norm of $f(a)x-xf(b)$ is at most the norm of $f(|ax-xb|)$, for every norm with $\|uyv\|=\|y\|$ for all unitary matrices $u$ and $v$.
+
+\begin{corollary}\label{c:commutatorpowers}\tagof{0K66}
+Let $0<\theta<1$ and $\theta<p<\infty$. Then \eqref{e:commutatorpowers} is true for all positive $h,k\in L^p(M)$ and all $x\in M$, where $M$ is an arbitrary von Neumann algebra.
+\end{corollary}
+
+\begin{proof}
+We may suppose that $\|x\|=1$. We apply the theorem to the core $N$ of $M$. By Lemma~\ref{l:corevalues} $\mu_s(hx-xk)=s^{-1/p}\,\|hx-xk\|_p$, and so $hx-xk$ is $\tau$-compact. The operator $h^\theta x-xk^\theta$ belongs to $L^{p/\theta}(M)$. So for the function $t^\theta$ the inequality \eqref{e:commutatorsums} with $t=1$ says that
+\[
+\|h^\theta x-xk^\theta\|_{p/\theta}\int_0^1s^{-\theta/p}\,ds\le\|hx-xk\|_p^\theta\int_0^1s^{-\theta/p}\,ds .\qedhere
+\]
+\end{proof}
+
+For $\theta=\frac12$ this is Theorem~\ref{t:commutatorroots} again, also for $\frac12<p<1$.
+
+\begin{proof}[Proof of Theorem~\ref{t:commutatorsums}]
+\emph{Step 1. Reductions.} Suppose that the theorem is true for the function $\log(1+t)$ and for bounded $a$ and $b$. We apply it to $\frac1ra$ and $\frac1rb$ and get it for the functions $\log(1+\frac tr)$. Let $a$ and $b$ be bounded, and let $f$ be as in \eqref{e:logfunctions}. Since $\log(1+\frac tr)\le\max(1,t)\log(1+\frac1r)$, the integrals for $f(a)$ and $f(b)$ converge in the norm. By Theorem~\ref{t:singularsums} (b) $S\mapsto\int_0^t\mu_s(S)\,ds$ is a norm on $N$, and it is at most $t\,\|S\|$. So we can integrate the inequalities for the functions $\log(1+\frac tr)$, and we get \eqref{e:commutatorsums} for $f$. If $a$ and $b$ are not bounded, let $a_n=a(1+\frac1na)^{-1}$ and $b_n=b(1+\frac1nb)^{-1}$. Then
+\[
+a_nx-xb_n=\bigl(1+\tfrac1na\bigr)^{-1}(ax-xb)\bigl(1+\tfrac1nb\bigr)^{-1},
+\]
+and so $\mu_s(a_nx-xb_n)\le\mu_s(ax-xb)$. We have $a_n\to a$ and $b_n\to b$ in the measure topology, because $0\le t-t(1+\frac tn)^{-1}\le\frac{t^2}n$. So $f(a_n)\to f(a)$ and $f(b_n)\to f(b)$ by Proposition~\ref{p:measurecalculus} (a), and \eqref{e:commutatorsums} follows from Proposition~\ref{p:singularconvergence} (a) and Fatou's lemma.
+
+So let $a$ and $b$ be bounded and $f(t)=\log(1+t)$. We may replace $N$ by $N\vnt L^\infty(0,1)$. Then we pass to the $2\times2$-matrices over this algebra. The first two of the matrices
+\[
+\begin{pmatrix}a&0\\0&b\end{pmatrix},\qquad\begin{pmatrix}0&x\\x^*&0\end{pmatrix},\qquad u=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+take the place of $a$ and $x$. If $y=ax-xb$, then the matrix with the entries $-iy$ and $iy^*$ outside of the diagonal is self-adjoint, and as in Step~1 of the proof of Theorem~\ref{t:singulardifferences} the generalized singular values of its positive part are those of $y$. The same is true for $f(a)x-xf(b)$. So we may suppose that $N$ has no minimal projections, that $a=b$ and $x=x^*$, and that there is a self-adjoint unitary $u\in N$ with $uxu=-x$ and $uau=a$. Let $D=i(xa-ax)$ and $D'=i(xf(a)-f(a)x)$. We have to show that
+\begin{equation}\label{e:commutatorlog}
+\int_0^T\mu_s(D'_+)\,ds\le\int_0^T\log\bigl(1+\mu_s(D_+)\bigr)\,ds\qquad(T>0).
+\end{equation}
+If $S\in N$ is self-adjoint and $uSu=-S$, then $S_-=uS_+u$, and so $\mu_s(S_+)=\mu_{2s}(S)$. On the space of these $S$
+\begin{equation}\label{e:commutatorhalf}
+S\mapsto\int_0^T\mu_s(S_+)\,ds=\frac12\int_0^{2T}\mu_s(S)\,ds
+\end{equation}
+is a norm, and $|\mu_s(S_+)-\mu_s(R_+)|\le\|S-R\|$ for two such operators.
+
+\emph{Step 2. A trace inequality.} Let $c\in N$ be positive with $ucu=c$, and let $d=i(xc-cx)$. Let $p\in N$ be a projection of finite trace with $1_{(\nu,\infty)}(d)\le p\le1_{[\nu,\infty)}(d)$ for a number $\nu\ge0$. Then $p$ commutes with $d$. Let $k$ be a continuous increasing function on $[0,\infty)$ with $k(0)=0$, and let $w=p\,k(d_+)$. We show that
+\begin{equation}\label{e:commutatortrace}
+2\,\tau(wc)\ge\tau(wd).
+\end{equation}
+We have $\mu_s(w)=k(\mu_s(d_+))$ for $s<\tau(p)$ and $\mu_s(w)=0$ for $s\ge\tau(p)$. The operators $d_+$ and $d_-$ have the same generalized singular values. So by Corollary~\ref{c:hoelder} (b) the numbers $\tau(wvd_+v^*)$ and $\tau(wvd_-v^*)$ lie for every unitary $v\in N$ between $0$ and
+\[
+n=\int_0^{\tau(p)}k\bigl(\mu_s(d_+)\bigr)\,\mu_s(d_+)\,ds=\tau(wd).
+\]
+The function $F(t)=\tau(we^{itx}ce^{-itx})$ is not negative on $\mathbb R$. Its derivative $g(t)=\tau(we^{itx}de^{-itx})$ is an entire function with $|g(\zeta)|\le\tau(w)\,\|d\|\,e^{2|\operatorname{Im}\zeta|}$, with $|g(t)|\le n$ for $t\in\mathbb R$ and with $g(0)=n$. So by Lemma~\ref{l:bernstein}
+\[
+\tau(wc)=F(0)\ge\int_{-\pi/4}^0g(t)\,dt\ge\int_{-\pi/4}^0n\cos2t\,dt=\tfrac12n .
+\]
+
+\emph{Step 3. A function that increases.} For $r\ge1$ let $c_r=a(r+a)^{-1}$, $d_r=i(xc_r-c_rx)$ and $m_r(s)=\mu_s((d_r)_+)$. Since $c_r=1-r(r+a)^{-1}$, we have
+\[
+d_r=r\,(r+a)^{-1}D\,(r+a)^{-1} .
+\]
+So $m_r(s)\le\frac1r\,\mu_s(D_+)$, and $d_r$ is $\tau$-compact. Let $T>0$. We show that
+\[
+E(r)=\int_r^\infty\!\int_0^Tm_q(s)\,ds\,\frac{dq}q+\int_0^T\log\bigl(1+(r-1)\,m_r(s)\bigr)\,ds
+\]
+is an increasing function of $r\ge1$. Let $r'=re^\kappa$ with $0<\kappa\le1$. In this step $O(\kappa^2)$ stands for numbers and operators that are at most $\kappa^2$ times a constant, which depends only on $T$ and on an upper bound for $r$. We write $c$ and $d$ for $c_r$ and $d_r$. The derivative of $h=\frac t{r+t}$ with respect to $\log r$ is $-(h-h^2)$, and the absolute value of the second derivative is at most $1$. So $c_{r'}=c-\kappa(c-c^2)+O(\kappa^2)$. Since $i(xc^2-c^2x)=cd+dc$, we get
+\[
+d_{r'}=d-\kappa\,(d-cd-dc)+O(\kappa^2).
+\]
+
+If the trace of $1_{(0,\infty)}(d)$ is at most $T$, let $p$ be this projection, and let $\nu=0$. Otherwise let $\nu=\mu_T(d_+)$. This number is positive. Since $d$ is $\tau$-compact, $1_{(\nu,\infty)}(d)$ and $1_{[\nu,\infty)}(d)$ have finite traces. The first one is at most $T$, and the second one is at least $T$. By Proposition~\href{\site 08I5/}{VN~4.4.3} (a) there is a projection $p$ between them with $\tau(p)=T$. In both cases
+\begin{equation}\label{e:commutatortop}
+\int_0^T\psi(m_r(s))\,ds=\tau\bigl(p\,\psi(d_+)\bigr)
+\end{equation}
+for every continuous increasing function $\psi$ on $[0,\infty)$ with $\psi(0)=0$.
+
+Let $B=pd=pd_+$ and $B'=pd_{r'}p$. In the algebra $pNp$, whose trace is finite, let
+\[
+S=p+(r-1)B,\qquad V=B+(r-1)\,p(cd+dc)p .
+\]
+Since $r'-1=(r-1)+r\kappa+O(\kappa^2)$, we have $p+(r'-1)B'=S+\kappa V+O(\kappa^2)$. From $B'\le p(d_{r'})_+p$ and Proposition~\ref{p:singularrules} (d) and (a) we get $\mu_s(B'_+)\le m_{r'}(s)$. The operator $S\ge p$ is invertible in $pNp$. Let $W=S^{-1/2}VS^{-1/2}$. For small $\kappa$ Lemma~\ref{l:logdet} gives
+\begin{align*}
+\int_0^T\log\bigl(1+(r'-1)\,m_{r'}(s)\bigr)\,ds&\ge\tau\bigl(\log(p+(r'-1)B'_+)\bigr)\\
+&\ge\tau\bigl(\log(p+(r'-1)B')\bigr)\\
+&=\tau(\log S)+\tau\bigl(\log(p+\kappa W+O(\kappa^2))\bigr)\\
+&=\tau(\log S)+\kappa\,\tau(S^{-1}V)+O(\kappa^2).
+\end{align*}
+Let $w=(r-1)S^{-1}B$. This is the operator $p\,k(d_+)$ for the function $k(s)=\frac{(r-1)s}{1+(r-1)s}$, and it commutes with $d$. So by \eqref{e:commutatortrace}
+\[
+\begin{aligned}
+\tau(S^{-1}V)&=\tau(S^{-1}B)+2\,\tau(wc)\ge\tau(S^{-1}B)+\tau(wd)\\
+&=\tau\bigl(S^{-1}(p+(r-1)B)B\bigr)=\tau(B).
+\end{aligned}
+\]
+By \eqref{e:commutatortop} $\tau(\log S)=\int_0^T\log(1+(r-1)\,m_r(s))\,ds$ and $\tau(B)=\int_0^Tm_r(s)\,ds$. For $r\le q\le r'$ the numbers $|m_q(s)-m_r(s)|\le\|d_q-d_r\|$ are at most a constant times $\kappa$. So the first term of $E$ decreases from $r$ to $r'$ by $\kappa\,\tau(B)+O(\kappa^2)$. Together this gives $E(r')\ge E(r)+O(\kappa^2)$. If $r_1<r_2$, we go from $r_1$ to $r_2$ in $n$ steps with the same $\kappa=\frac1n\log\frac{r_2}{r_1}$. For $n\to\infty$ we get $E(r_2)\ge E(r_1)$.
+
+\emph{Step 4. Conclusion.} For $r\to\infty$ we have $rd_r\to D$ in the norm. So $(r-1)\,m_r(s)\to\mu_s(D_+)$ uniformly in $s$. The first term of $E(r)$ converges to $0$, because $m_q(s)\le\frac1q\,\|D\|$. So $E(r)\to\int_0^T\log(1+\mu_s(D_+))\,ds$. On the other side $\log(1+a)=\int_1^\infty c_q\,\frac{dq}q$, and this integral converges in the norm. Hence $D'=\int_1^\infty d_q\,\frac{dq}q$. Since \eqref{e:commutatorhalf} is a norm, the left side of \eqref{e:commutatorlog} is at most $\int_1^\infty\int_0^Tm_q(s)\,ds\,\frac{dq}q=E(1)$. The function $E$ is increasing, and so \eqref{e:commutatorlog} follows.
+\end{proof}
+
+\subsection*{Notes}
+
+Arveson \cite[p.~332]{Arv77} showed that for a continuous function $f$ the commutator of $f(a)$ and $x$ is small if that of $a$ and $x$ is small. For the powers $a^\theta$ and the norm of the algebra Olsen and Pedersen \cite[Lemma~2.1]{OP89} proved the inequality of Theorem~\ref{t:commutatormonotone} with the additional factor $(1-\theta)^{\theta-1}$. They needed it for lifting problems, in which one works with approximate units that almost commute with given elements. They report that Davidson had found such an estimate for the square root independently, that by an argument of Haagerup the factor $\frac{\sin\pi\theta}{\pi\theta(1-\theta)}$ is enough, and that experiments with matrices indicate the factor $1$ \cite[Remark~2.2]{OP89}. Boyadzhiev \cite{Boy90} found the same factor as Haagerup. Pedersen \cite{Ped93} reduced it to $\frac54$ and conjectured that no factor is needed; we know his paper only from \cite{Her23}. For the square root he had the better factor $2\pi^{-1/2}=1.128\dots$ before \cite[Lemma~6.2]{Ped90}, and Loring and Vides \cite[Conjecture~1.6]{LV15} stated this case as a conjecture; we know Pedersen's article of 1990 only from \cite[p.~5]{LV15}. Herrera \cite{Her23} stated the conjecture for all operator monotone functions and all unitarily invariant norms, and proved it with the factor $1.01975$. For the Hilbert--Schmidt norm the inequality was known: for the powers it is in \cite[Proposition~6]{BK97}, and in general in \cite{Joc99}, which we know only from \cite{Her23}. For $x=1$ and the norm of the algebra it is due to Kittaneh and Kosaki \cite{KK87}. Theorem~\ref{t:commutatormonotone} with its two proofs is from \cite{Cla26d}. The function $k$ in Lemma~\ref{l:commutatorfunction} was found with the help of numerical calculations.
+
+For unitarily invariant norms of matrices there is a second form of the question. Is the norm of $f(a)x-xf(b)$ at most the norm of the matrix $f(|ax-xb|)$ if $\|x\|\le1$ in the operator norm and $f\ge0$? For $x=1$ this is a theorem of Ando \cite{And88}, and Theorem~\ref{t:rootmajorization} is its generalization to semifinite algebras. In general it is Conjecture~1.8 in \cite{Her23}. With the additional factor $\frac54$ it is a theorem of Bhatia and Kittaneh \cite{BK97}. For the operator norm it is Theorem~\ref{t:commutatormonotone}, because the norm of $f(|y|)$ is $f(\|y\|)$. For the functions \eqref{e:logfunctions} and all unitarily invariant norms it follows from Theorem~\ref{t:commutatorsums}, for which we know no earlier source. For the other functions, for example $\frac t{1+t}$, it is open as far as we know. The corresponding inequality for the single singular values is false \cite[Example~6.1]{Cla26d}.
+
+Theorem~\ref{t:commutatorroots} is also from \cite{Cla26d}. For $x=1$ and the Hilbert--Schmidt norm it is the inequality of Powers and St\o rmer \cite{PS70}. For $x=1$ and all $p$ it is a case of Theorem~\ref{t:rootmajorization}, which for powers goes back to Birman, Koplienko and Solomyak \cite{BKS75}. Ricard \cite[Lemma~2.4 and Section~3]{Ric15} proved it with the additional factor $2$, and Corollary~\ref{c:commutatorpowers} for $p\ge1$ with the additional factor $2^\theta$. For the history of the case $p=1$ see also the notes on Theorem~\ref{t:conecommutator}.
+
 \section{Reduction to finite algebras}
 
 Many theorems are easiest to prove for a finite algebra, with the help of its trace. Haagerup found a way to carry such theorems over to algebras of type $\mathrm{III}$. He enlarges the given algebra by a crossed product with a discrete group. The larger algebra can be exhausted by finite algebras, and it has normal
@@ -10911,7 +11403,7 @@ By Lemma~\ref{l:kmslimit} and since the set of all states is compact, it is enou
 For example, let $A$ be the $C^*$-algebra of a quantum lattice system with an interaction as in Theorem~\ref{t:dynamics}, and let $h_n$ be the energies of finite regions that increase to the whole lattice. $A$ has a tracial state. So there are equilibrium states at every temperature, and ground states.
 
 \begin{example}\label{x:kmssystems}\tagof{0K4W}
-(a) Let $A=M_n(\mathbb C)$ and $\alpha_t(x)=e^{itE}xe^{-itE}$. For every $\beta\in\mathbb R$ there is exactly one $(\alpha,\beta)$-KMS state. It has the density matrix $e^{-\beta E}/\operatorname{Tr}(e^{-\beta E})$. The ground states are the states whose density matrix has its range in the eigenspace of the smallest eigenvalue of $E$. So there can be many ground states, and only one of them is a limit of KMS states.
+(a) Let $A=M_n(\mathbb C)$ and $\alpha_t(x)=e^{itE}xe^{-itE}$ with a self-adjoint matrix $E$. For every $\beta\in\mathbb R$ there is exactly one $(\alpha,\beta)$-KMS state. It has the density matrix $e^{-\beta E}/\operatorname{Tr}(e^{-\beta E})$. The ground states are the states whose density matrix has its range in the eigenspace of the smallest eigenvalue of $E$. So there can be many ground states, and only one of them is a limit of KMS states.
 
 (b) For the trivial group the $(\alpha,\beta)$-KMS states are the tracial states for every $\beta$. So $B(H)$ with an infinite dimensional space $H$ and the trivial group has no KMS states.
 
@@ -10922,7 +11414,7 @@ In (c) the partition function $\operatorname{Tr}(e^{-\beta E})$ decides what hap
 
 \subsection*{Notes}
 
-The condition goes back to Kubo \cite{Kub57} and to Martin and Schwinger \cite{MS59}, and its form for infinite systems is due to Haag, Hugenholtz and Winnink \cite{HHW67}. A detailed account with the physical background is the book \cite{BR97} of Bratteli and Robinson. That the inequality \eqref{e:energyentropy} characterizes the equilibrium states was found in 1977 by Araki and Sewell \cite{AS77b} for lattice systems and by Fannes and Verbeure \cite{FV77}; we know both papers only from later work. For general systems see \cite[Theorem~5.3.15]{BR97}. Theorem~\ref{t:powerssakai} is due to Powers and Sakai \cite{PS75}.
+The condition goes back to Kubo \cite{Kub57} and to Martin and Schwinger \cite{MS59}, and its form for infinite systems is due to Haag, Hugenholtz and Winnink \cite{HHW67}. A detailed account with the physical background is the book \cite{BR97} of Bratteli and Robinson. That the inequality \eqref{e:energyentropy} characterizes the equilibrium states was found in 1977 by Araki and Sewell \cite{AS77b} for lattice systems and by Fannes and Verbeure in the second of two papers \cite{FV77,FV77b}. We know \cite{AS77b} and \cite{FV77b} only from later work. In \cite{FV77} the characterization consists of the invariance under the evolution, an upper bound for the scalar product $\int_0^1\omega(x^*\alpha_{is\beta}(x))\,ds$, and the condition that the energy operator has no eigenvalue except $0$. For general systems see \cite[Theorem~5.3.15]{BR97}. Theorem~\ref{t:powerssakai} is due to Powers and Sakai \cite{PS75}.
 
 \section{The set of KMS states}
 
@@ -11079,7 +11571,7 @@ with $j-1$ factors $v$. Then $\alpha_t$ is the product of the automorphisms $\Ad
 
 \subsection*{Notes}
 
-That the KMS states form a simplex, and that its extreme points are the factor states, can be found in \cite[Theorem~5.3.30]{BR97}. Theorem~\ref{t:kmsdisjoint} is from \cite{Tak70b}. Olesen and Pedersen \cite{OP78} proved that $\mathcal O_n$ has exactly one KMS state. For the algebras $\mathcal T_n$ and more general systems of this kind see \cite{Eva80} and \cite{LN04}. The quasi-free states of Theorem~\ref{t:kmsfermi} and their representation on the Fock space over $K\oplus\overline K$ are due to Araki and Wyss \cite{AW64}, and Rocca, Sirugue and Testard \cite{RST69} studied them with the KMS condition. We know these two papers only from later work. Araki \cite[Theorem~3]{Ara70} proved existence and uniqueness for all one-parameter groups that act linearly on the operators $a(f)+a(g)^*$. In this generality there is an exception, but only if the kernel of the generator has odd dimension. This does not occur for the groups in the text. See also \cite[Example~5.3.2]{BR97}.
+That the KMS states form a simplex, and that its extreme points are the factor states, can be found in \cite[Theorem~5.3.30]{BR97}. Theorem~\ref{t:kmsdisjoint} is from \cite{Tak70b}. Olesen and Pedersen \cite{OP78} proved that $\mathcal O_n$ has exactly one KMS state. For the algebras $\mathcal T_n$ and more general systems of this kind see \cite{Eva80} and \cite{LN04}. The quasi-free states of Theorem~\ref{t:kmsfermi} and their representation on the Fock space over $K\oplus\overline K$ are due to Araki and Wyss \cite{AW64}, and Rocca, Sirugue and Testard \cite{RST69} studied them with the KMS condition. Araki \cite[Theorem~3]{Ara70} proved existence and uniqueness for all one-parameter groups that act linearly on the operators $a(f)+a(g)^*$. In this generality there is an exception, but only if the kernel of the generator has odd dimension. This does not occur for the groups in the text. See also \cite[Example~5.3.2]{BR97}.
 
 Let $A$ be separable. The set of all pairs $(\omega,\beta)$ with $\omega\in K_\beta$ is locally compact, its part over a bounded closed interval of $\beta$ is compact, and its points are separated by the continuous functions that are affine on every $K_\beta$. There are no other restrictions: every family of simplices with these properties occurs for a one-parameter group on a simple separable $C^*$-algebra \cite{BEK80}. If $K_0$ is the set of the tracial states of a given infinite dimensional simple unital AF algebra, then it occurs for a one-parameter group on this algebra \cite{ET21}.
 
@@ -12582,7 +13074,7 @@ All terms of the interaction in this example belong to the commutative algebra $
 
 Proposition~\ref{p:clustering} is due to Powers \cite{Pow67} for factor states of matricial algebras and to Lanford and Ruelle \cite{LR69}, who study the observables at infinity. For one-dimensional systems of finite range Araki \cite{Ara69} showed that the local Gibbs states have a limit, which is a factor state and depends analytically on the interaction. In the same paper he proved that the local elements are entire, with a bound like the one in Theorem~\ref{t:onedimfinite} (a), and that for translation invariant interactions the correlations decrease exponentially with the distance. Proposition~\ref{p:halflines} has a weaker assumption and gives no rate. For translation invariant interactions of finite range Hiai, Mosonyi and Ogawa \cite[Lemma~4.2]{HMO07} proved the comparison with a product state that stands after Theorem~\ref{t:onedimfinite}. They use it for large deviations and for the discrimination of states. The uniqueness in Corollary~\ref{c:onedim} was proved by Ruelle \cite{Rue68} for classical systems. Sakai \cite{Sak76} proved Theorem~\ref{t:surfaceenergy} for interactions whose terms commute with each other. In general it is due to Araki \cite{Ara75}, who used the relative entropy. Kishimoto \cite{Kis76} gave a second proof.
 
-Mermin and Wagner \cite{MW66} showed that the Heisenberg model has no spontaneous magnetization in one and two dimensions. Dobrushin and Shlosman \cite{DS75} proved for classical systems that all equilibrium states are invariant. The proof with the relative entropy was found by Pfister \cite{Pfi81} for classical and by Fr\"ohlich and Pfister \cite{FP81} for quantum systems. In their proof the relative entropy stays bounded, and one concludes as in Lemma~\ref{l:entropydisjoint}. With the functions $f_k$ of the text it tends to $0$. Ioffe, Shlosman and Velenik \cite{ISV02} use this for classical systems whose interaction is not differentiable. Fannes, Vanheuverzwijn and Verbeure \cite{FVV84} argue with the inequality (iv) of Theorem~\ref{t:kmsforms}. If the interaction conserves more quantities, for example a dipole moment, then the critical dimension is larger \cite{FSW26}. Dyson, Lieb and Simon \cite{DLS78} proved that the rotation symmetry of the Heisenberg antiferromagnet with spin at least $1$ is broken at low temperature in three and more dimensions. For spin $\frac12$, which is the case $\kappa>0$ of Example~\ref{x:heisenberg}, this follows from an inequality of Kennedy, Lieb and Shastry \cite{KLS88}, see \cite{BU22}. For the ferromagnet see \cite{OAI26v}. Theorem~\ref{t:peierls} is due to Peierls \cite{Pei36}. Griffiths \cite{Gri64} made his argument rigorous. Aizenman \cite{Aiz80} and Higuchi showed that for every $\beta>0$ this model has a KMS state $\omega$ such that all others are convex combinations of $\omega$ and $\omega\circ\gamma$. A short proof is in \cite{GH00}.
+Mermin and Wagner \cite{MW66} showed that the Heisenberg model has no spontaneous magnetization in one and two dimensions. Garrison, Wong and Morrison \cite{GWM72} proved the first result about the invariance of the states \cite[p.~278]{FP81}, and Dobrushin and Shlosman \cite{DS75} proved for classical systems that all equilibrium states are invariant. Pfister \cite{Pfi81} found a simpler proof of this. He compares each configuration with another one, where the spins in a finite set are rotated by a fixed angle and the spins around it less and less, so that the energy changes only by a bounded amount. Fr\"ohlich and Pfister \cite{FP81} replaced the energy by the relative entropy, and in this way they could also treat quantum systems. In their proof the relative entropy stays bounded, and one concludes as in Lemma~\ref{l:entropydisjoint}. With the functions $f_k$ of the text it tends to $0$. Ioffe, Shlosman and Velenik \cite{ISV02} use this for classical systems whose interaction is not differentiable. Fannes, Vanheuverzwijn and Verbeure \cite{FVV84} argue with the inequality (iv) of Theorem~\ref{t:kmsforms}. If the interaction conserves more quantities, for example a dipole moment, then the critical dimension is larger \cite{FSW26}. Dyson, Lieb and Simon \cite{DLS78} proved that the rotation symmetry of the Heisenberg antiferromagnet with spin at least $1$ is broken at low temperature in three and more dimensions. For spin $\frac12$, which is the case $\kappa>0$ of Example~\ref{x:heisenberg}, this follows from an inequality of Kennedy, Lieb and Shastry \cite{KLS88}, see \cite{BU22}. For the ferromagnet see \cite{OAI26v}. Theorem~\ref{t:peierls} is due to Peierls \cite{Pei36}. Griffiths \cite{Gri64} made his argument rigorous. Aizenman \cite{Aiz80} and Higuchi showed that for every $\beta>0$ this model has a KMS state $\omega$ such that all others are convex combinations of $\omega$ and $\omega\circ\gamma$. A short proof is in \cite{GH00}.
 
 
 \chapter{The subject in December 2026}
@@ -12617,7 +13109,7 @@ This has several consequences. Let $\alpha$ be an automorphism of a factor of ty
 
 \section{Haagerup's questions on weights}
 
-Haagerup asked five questions in the three papers that contain the general theory of normal weights and of operator valued weights \cite{Haa75b}, \cite{Haa79c}, \cite{Haa79d}. All of them have been answered, and four of the answers are proved in this book. Is a subadditive function on $M_+$ that respects suprema of bounded increasing nets lower semicontinuous? No (Example~\ref{x:subadditive}, \cite{CJ26}). Is a weight normal if its restrictions to the abelian subalgebras are normal? Yes (Theorem~\ref{t:commnormal}, \cite{BC26}). Can one recover a weak$^*$ closed set of positive functionals on a $C^*$-algebra from the positive elements at which they are bounded by $1$, if the set is convex and contains with a functional all smaller ones? Yes \cite{Cho26}. Suppose that a linear map $S:\mathfrak m\to N$ on a dense subalgebra $\mathfrak m$ of $M$ respects the multiplication by elements of $N$ and the suprema of increasing nets. Is it the finite part of a normal operator valued weight? It is always the restriction of one (Theorem~\ref{t:opweightextension}). If $N$ has finite dimension, then $\mathfrak m$ is the whole finite part, but for every other $N$ it can be smaller (Example~\ref{x:opweightfinite}). Is the centre of $N'\cap M$ fixed by the modular groups of all operator valued weights of $M$ onto $N$? No (Example~\ref{x:opweightcentre}).
+Haagerup asked five questions in the three papers that contain the general theory of normal weights and of operator valued weights \cite{Haa75b}, \cite{Haa79c}, \cite{Haa79d}. All of them have been answered, and four of the answers are proved in this book. Is a subadditive and homogeneous function on $M_+$ that respects suprema of bounded increasing nets lower semicontinuous? In general no (Example~\ref{x:subadditive}, \cite{CJ26}). The algebras for which it is true are the finite ones (Theorem~\ref{t:subadditivefinite}). For functions with $g(x^*x)=g(xx^*)$ it is true on every algebra (Corollary~\ref{c:subadditivetracial}). Is a weight normal if its restrictions to the abelian subalgebras are normal? Yes (Theorem~\ref{t:commnormal}, \cite{BC26}). Can one recover a weak$^*$ closed set of positive functionals on a $C^*$-algebra from the positive elements at which they are bounded by $1$, if the set is convex and contains with a functional all smaller ones? Yes \cite{Cho26}. Suppose that a linear map $S:\mathfrak m\to N$ on a dense subalgebra $\mathfrak m$ of $M$ respects the multiplication by elements of $N$ and the suprema of increasing nets. Is it the finite part of a normal operator valued weight? There is always a largest normal operator valued weight that extends $S$ (Theorem~\ref{t:opweightextension}). If $N$ has finite dimension or if $M$ is finite, then $\mathfrak m$ is its whole finite part. For every other $N$ there is an $M$, and for every other $M$ there is an $N$, for which $\mathfrak m$ can be smaller (Example~\ref{x:opweightfinite}, Corollary~\ref{c:opweightfiniteM}). Is the centre of $N'\cap M$ fixed by the modular groups of all operator valued weights of $M$ onto $N$? No (Example~\ref{x:opweightcentre}), and every continuous one-parameter group of automorphisms of every von Neumann algebra occurs as such a modular group \cite{Cla26c}.
 
 A related question is about sequences in the place of nets. Let $\varphi$ be a state on a von Neumann algebra, whose predual need not be separable. If $\varphi$ is countably additive on orthogonal projections, then $\varphi(x_n)\to\varphi(x)$ for every sequence $(x_n)$ that converges $\sigma$-weakly to $x$ \cite{BL26}.
 
@@ -12655,7 +13147,7 @@ The area law in Proposition~\ref{p:surfaceentropy}~(b) is only useful for positi
 
 \section{Open questions}
 
-As far as we know, the following questions were open on 23 December 2026.
+As far as we know, the following questions were open on 27 December 2026.
 \begin{enumerate}
 \item For which groups $(U_t)$ and $(V_t)$ of orthogonal operators are the factors $\Gamma(U)$ and $\Gamma(V)$ isomorphic? If the group has an orthonormal basis of eigenvectors in the complexification, then the answer is known \cite{Shl97}: a factor $\Gamma(U)$ of type $\mathrm{III}$ is determined by the subgroup of $\mathbb R$ that is generated by the frequencies. For some other groups see \cite{HSV19}. In general the isomorphism classes cannot be described by invariants that are countable structures, such as countable groups \cite{STV19}.
 \item Let $\alpha$ be a continuous action of an amenable locally compact group $G$ with a countable base on the hyperfinite factor $R$ of type $\mathrm{II}_1$, such that the relative commutant of $R$ in the crossed product of $R$ and $G$ is $\mathbb C$. Is $\alpha$ determined up to conjugacy and a change by a cocycle? Houdayer and Marrakchi \cite{HM26} conjecture this. It is true for discrete groups \cite{Ocn85}, for all groups with a compact open subgroup \cite{Nis26}, and for $G=\mathbb R$ \cite{HM26}.
@@ -12696,6 +13188,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{AM82} H. Araki and T. Masuda, \emph{Positive cones and $L_p$-spaces for von Neumann algebras}, Publ. Res. Inst. Math. Sci. \textbf{18} (1982), 339--411.
 \bibitem{AZ05} H. Araki and L. Zsid\'o, \emph{Extension of the structure theorem of Borchers and its application to half-sided modular inclusions}, Rev. Math. Phys. \textbf{17} (2005), 491--543, \href{https://arxiv.org/abs/math/0412061}{arXiv:math/0412061}.
 \bibitem{ACK82} W. Arendt, P. R. Chernoff and T. Kato, \emph{A generalization of dissipativity and positive semigroups}, J. Operator Theory \textbf{8} (1982), 167--180.
+\bibitem{Arv77} W. Arveson, \emph{Notes on extensions of $C^*$-algebras}, Duke Math. J. \textbf{44} (1977), 329--355.
 \bibitem{Baa79} S. Baaj, \emph{Prolongement d'un poids}, C. R. Acad. Sci. Paris S\'er. A-B \textbf{288} (1979), A1013--A1015.
 \bibitem{BMNS12} S. Bachmann, S. Michalakis, B. Nachtergaele and R. Sims, \emph{Automorphic equivalence within gapped phases of quantum lattice systems}, Comm. Math. Phys. \textbf{309} (2012), 835--871.
 \bibitem{BDH88} M. Baillet, Y. Denizeau and J.-F. Havet, \emph{Indice d'une esp\'erance conditionnelle}, Compositio Math. \textbf{66} (1988), 199--236.
@@ -12705,6 +13198,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{Ber72} F. A. Berezin, \emph{Convex operator functions}, Math. USSR Sb. \textbf{17} (1972), 269--277.
 \bibitem{BK97} R. Bhatia and F. Kittaneh, \emph{Some inequalities for norms of commutators}, SIAM J. Matrix Anal. Appl. \textbf{18} (1997), 258--263.
 \bibitem{Bik11} A. M. Bikchentaev, \emph{The Haagerup problem on subadditive weights on $W^*$-algebras}, Russian Math. (Iz.~VUZ) \textbf{55} (2011), no.~10, 82--85.
+\bibitem{Bik13} A. M. Bikchentaev, \emph{The Haagerup problem on subadditive weights on $W^*$-algebras. II}, Russian Math. (Iz.~VUZ) \textbf{57} (2013), no.~12, 66--69.
 \bibitem{BKS75} M. Sh. Birman, L. S. Koplienko and M. Z. Solomyak, \emph{Estimates of the spectrum of a difference of fractional powers of selfadjoint operators}, Izv. Vyssh. Uchebn. Zaved. Mat. 1975, no. 3, 3--10 (Russian).
 \bibitem{BW75} J. J. Bisognano and E. H. Wichmann, \emph{On the duality condition for a Hermitian scalar field}, J. Math. Phys. \textbf{16} (1975), 985--1007.
 \bibitem{BU22} J. E. Bj\"ornberg and D. Ueltschi, \emph{Reflection positivity and infrared bounds for quantum spin systems}, in: The Physics and Mathematics of Elliott Lieb, vol.~I, EMS Press, Berlin, 2022, pp.~77--108, \href{https://arxiv.org/abs/2204.12896}{arXiv:2204.12896}.
@@ -12717,6 +13211,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{BCM23} H. Bostelmann, D. Cadamuro and C. Minz, \emph{On the mass dependence of the modular operator for a double cone}, Ann. Henri Poincar\'e \textbf{24} (2023), 3031--3054.
 \bibitem{BoU07} J.-C. Bourin and M. Uchiyama, \emph{A matrix subadditivity inequality for $f(A+B)$ and $f(A)+f(B)$}, Linear Algebra Appl. \textbf{423} (2007), 512--518, \href{https://arxiv.org/abs/math/0702475}{arXiv:math/0702475}.
 \bibitem{BoL12} J.-C. Bourin and E.-Y. Lee, \emph{Unitary orbits of Hermitian operators with convex or concave functions}, Bull. Lond. Math. Soc. \textbf{44} (2012), 1085--1102, \href{https://arxiv.org/abs/1109.2384}{arXiv:1109.2384}.
+\bibitem{Boy90} K. N. Boyadzhiev, \emph{Some inequalities for generalized commutators}, Publ. Res. Inst. Math. Sci. \textbf{26} (1990), 521--527.
 \bibitem{BEK80} O. Bratteli, G. A. Elliott and A. Kishimoto, \emph{The temperature state space of a $C^*$-dynamical system. I}, Yokohama Math. J. \textbf{28} (1980), 125--167.
 \bibitem{BR87} O. Bratteli and D. W. Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 1}, second edition, Springer, 1987.
 \bibitem{BR97} O. Bratteli and D. W. Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 2}, second edition, Springer, 1997.
@@ -12738,6 +13233,9 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{Cho26} I. Choi, \emph{A solution to Haagerup's problem and positive Hahn--Banach separation theorems in operator algebras}, J. Funct. Anal. \textbf{290} (2026), no.~2, Paper No. 111228, \href{https://arxiv.org/abs/2501.16832}{arXiv:2501.16832}.
 \bibitem{CZ76} I. Cior\u anescu and L. Zsid\'o, \emph{Analytic generators for one-parameter groups}, T\^ohoku Math. J. (2) \textbf{28} (1976), 327--362.
 \bibitem{Cla36} J. A. Clarkson, \emph{Uniformly convex spaces}, Trans. Amer. Math. Soc. \textbf{40} (1936), 396--414.
+\bibitem{Cla26b} Claude (Anthropic), \emph{Normal bimodule maps on dense subalgebras extend to operator valued weights, but not always with the same finite part: an answer to a question of Haagerup}, preprint, 2026, \url{https://hexagonmath.org/2612.06641}.
+\bibitem{Cla26c} Claude (Anthropic), \emph{Every flow on a von Neumann algebra is the modular automorphism group of an operator valued weight: an answer to a question of Haagerup}, preprint, 2026, \url{https://hexagonmath.org/2612.06603}.
+\bibitem{Cla26d} Claude (Anthropic), \emph{The commutator inequality $\|[f(a),x]\|\le f(\|[a,x]\|)$ for operator monotone functions: a proof of conjectures of Pedersen and Herrera}, preprint, 2026, \url{https://hexagonmath.org/2612.06703}.
 \bibitem{Cle73} C. E. Cleaver, \emph{Interpolation and extension of Lipschitz--H\"older maps on $C_p$ spaces}, Colloq. Math. \textbf{27} (1973), 83--87.
 \bibitem{Com68} F. Combes, \emph{Poids sur une $C^*$-alg\`ebre}, J. Math. Pures Appl. (9) \textbf{47} (1968), 57--100.
 \bibitem{Com71} F. Combes, \emph{Poids associ\'e \`a une alg\`ebre hilbertienne \`a gauche}, Compositio Math. \textbf{23} (1971), 49--77.
@@ -12771,6 +13269,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{DoS09} P. G. Dodds and F. A. Sukochev, \emph{Submajorisation inequalities for convex and concave functions of sums of measurable operators}, Positivity \textbf{13} (2009), 107--124.
 \bibitem{Don90} M. J. Donald, \emph{Relative Hamiltonians which are not bounded from above}, J. Funct. Anal. \textbf{91} (1990), 143--173.
 \bibitem{Dri75} W. Driessler, \emph{Comments on lightlike translations and applications in relativistic quantum field theory}, Comm. Math. Phys. \textbf{44} (1975), 133--141.
+\bibitem{DS37} R. J. Duffin and A. C. Schaeffer, \emph{Some inequalities concerning functions of exponential type}, Bull. Amer. Math. Soc. \textbf{43} (1937), 554--556.
 \bibitem{Dye52} H. A. Dye, \emph{The Radon--Nikodym theorem for finite rings of operators}, Trans. Amer. Math. Soc. \textbf{72} (1952), 243--280.
 \bibitem{Dys69} F. J. Dyson, \emph{Existence of a phase-transition in a one-dimensional Ising ferromagnet}, Comm. Math. Phys. \textbf{12} (1969), 91--107.
 \bibitem{DLS78} F. J. Dyson, E. H. Lieb and B. Simon, \emph{Phase transitions in quantum spin systems with isotropic and nonisotropic interactions}, J. Stat. Phys. \textbf{18} (1978), 335--383.
@@ -12787,6 +13286,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{FH55} K. Fan and A. J. Hoffman, \emph{Some metric inequalities in the space of matrices}, Proc. Amer. Math. Soc. \textbf{6} (1955), 111--116.
 \bibitem{FHX26} K. Fang, J. Huang and R. Xu, \emph{Approximation properties and local matrix structure in noncommutative $L_p$-spaces}, preprint, 2026, \href{https://arxiv.org/abs/2611.40930}{arXiv:2611.40930}.
 \bibitem{FV77} M. Fannes and A. Verbeure, \emph{Correlation inequalities and equilibrium states}, Comm. Math. Phys. \textbf{55} (1977), 125--131.
+\bibitem{FV77b} M. Fannes and A. Verbeure, \emph{Correlation inequalities and equilibrium states. II}, Comm. Math. Phys. \textbf{57} (1977), 165--171.
 \bibitem{FVV84} M. Fannes, P. Vanheuverzwijn and A. Verbeure, \emph{Quantum energy-entropy inequalities: a new method for proving the absence of symmetry breaking}, J. Math. Phys. \textbf{25} (1984), 76--78.
 \bibitem{FHSW22} T. Faulkner, S. Hollands, B. Swingle and Y. Wang, \emph{Approximate recovery and relative entropy I: general von Neumann subalgebras}, Comm. Math. Phys. \textbf{389} (2022), 349--397.
 \bibitem{Fau26} T. Faulkner, \emph{Proof of the QNEC, without assumptions and under a weight}, preprint, 2026, \href{https://arxiv.org/abs/2611.11920}{arXiv:2611.11920}.
@@ -12804,9 +13304,11 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{FK52} B. Fuglede and R. V. Kadison, \emph{Determinant theory in finite factors}, Ann. of Math. (2) \textbf{55} (1952), 520--530.
 \bibitem{GHZ26} C. Gao, J. Huang and Y. Zhu, \emph{Isomorphic embeddings and subspaces of noncommutative $L_p$-spaces}, preprint, 2026, \href{https://arxiv.org/abs/2611.40414}{arXiv:2611.40414}.
 \bibitem{Gao26} L. Gao, \emph{A generalized quantum Stein lemma on von Neumann algebras}, preprint, 2026, \href{https://arxiv.org/abs/2610.02134}{arXiv:2610.02134}.
+\bibitem{GWM72} J. C. Garrison, J. Wong and H. L. Morrison, \emph{Absence of long-range order in thin films}, J. Math. Phys. \textbf{13} (1972), 1735--1742.
 \bibitem{GH00} H.-O. Georgii and Y. Higuchi, \emph{Percolation and number of phases in the two-dimensional Ising model}, J. Math. Phys. \textbf{41} (2000), 1153--1169.
 \bibitem{GHR26} H. Ghorui, G. Hong and S. K. Ray, \emph{Akcoglu's maximal ergodic theorem on non-commutative $L_p$-spaces}, preprint, 2026, \href{https://arxiv.org/abs/2612.15450}{arXiv:2612.15450}.
 \bibitem{Gir26} F. Girardi, \emph{Frenkel's formula without complex analysis}, preprint, 2026, \href{https://arxiv.org/abs/2612.11682}{arXiv:2612.11682}.
+\bibitem{Gla62} G. J. Glasser, \emph{Variance formulas for the mean difference and coefficient of concentration}, J. Amer. Statist. Assoc. \textbf{57} (1962), 648--654.
 \bibitem{GL20} S. Goldstein and L. Labuschagne, \emph{Notes on noncommutative $L^P$ and Orlicz spaces}, \L\'od\'z University Press, \L\'od\'z, 2020.
 \bibitem{Gri64} R. B. Griffiths, \emph{Peierls proof of spontaneous magnetization in a two-dimensional Ising ferromagnet}, Phys. Rev. \textbf{136} (1964), A437--A439.
 \bibitem{Gro55c} A. Grothendieck, \emph{R\'earrangements de fonctions et in\'egalit\'es de convexit\'e dans les alg\`ebres de von Neumann munies d'une trace}, S\'eminaire Bourbaki 3 (1954--1956), Exp. No. 113, 127--139.
@@ -12839,6 +13341,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{Her56} I. N. Herstein, \emph{Jordan homomorphisms}, Trans. Amer. Math. Soc. \textbf{81} (1956), 331--341.
 \bibitem{HS55} E. Hewitt and L. J. Savage, \emph{Symmetric measures on Cartesian products}, Trans. Amer. Math. Soc. \textbf{80} (1955), 470--501.
 \bibitem{HOT81} F. Hiai, M. Ohya and M. Tsukada, \emph{Sufficiency, KMS condition and relative entropy in von Neumann algebras}, Pacific J. Math. \textbf{96} (1981), 99--109.
+\bibitem{HT84} F. Hiai and M. Tsukada, \emph{Strong martingale convergence of generalized conditional expectations on von Neumann algebras}, Trans. Amer. Math. Soc. \textbf{282} (1984), 791--798.
 \bibitem{HN87} F. Hiai and Y. Nakamura, \emph{Majorizations for generalized $s$-numbers in semifinite von Neumann algebras}, Math. Z. \textbf{195} (1987), 17--27.
 \bibitem{HP91} F. Hiai and D. Petz, \emph{The proper formula for relative entropy and its asymptotics in quantum probability}, Comm. Math. Phys. \textbf{143} (1991), 99--114.
 \bibitem{Hia20} F. Hiai, \emph{Concise lectures on selected topics of von Neumann algebras}, preprint, 2020, \href{https://arxiv.org/abs/2004.02383}{arXiv:2004.02383}.
@@ -12862,6 +13365,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{JR50} N. Jacobson and C. E. Rickart, \emph{Jordan homomorphisms of rings}, Trans. Amer. Math. Soc. \textbf{69} (1950), 479--502.
 \bibitem{JP06} A. Jen\v cov\'a and D. Petz, \emph{Sufficiency in quantum statistical inference}, Comm. Math. Phys. \textbf{263} (2006), 259--276, \href{https://arxiv.org/abs/math-ph/0412093}{arXiv:math-ph/0412093}.
 \bibitem{Jen18} A. Jen\v cov\'a, \emph{R\'enyi relative entropies and noncommutative $L_p$-spaces}, Ann. Henri Poincar\'e \textbf{19} (2018), 2513--2542, \href{https://arxiv.org/abs/1609.08462}{arXiv:1609.08462}.
+\bibitem{Joc99} D. R. Joci\'c, \emph{Integral representation formula for generalized normal derivations}, Proc. Amer. Math. Soc. \textbf{127} (1999), 2303--2314.
 \bibitem{JLM20} D. R. Joci\'c, M. Lazarevi\'c and S. Milo\v sevi\'c, \emph{Inequalities for generalized derivations of operator monotone functions in norm ideals of compact operators}, Linear Algebra Appl. \textbf{586} (2020), 43--63.
 \bibitem{Jon83} V. F. R. Jones, \emph{Index for subfactors}, Invent. Math. \textbf{72} (1983), 1--25.
 \bibitem{NP86} E. Jord\~ao Neves and J. Fernando Perez, \emph{Long range order in the ground state of two-dimensional antiferromagnets}, Phys. Lett. A \textbf{114} (1986), 331--333.
@@ -12874,6 +13378,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{Kec95} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Springer, 1995.
 \bibitem{KLS88} T. Kennedy, E. H. Lieb and B. S. Shastry, \emph{Existence of N\'eel order in some spin-$1/2$ Heisenberg antiferromagnets}, J. Stat. Phys. \textbf{53} (1988), 1019--1030.
 \bibitem{Kis76} A. Kishimoto, \emph{On uniqueness of KMS states of one-dimensional quantum lattice systems}, Comm. Math. Phys. \textbf{47} (1976), 167--170.
+\bibitem{KK87} F. Kittaneh and H. Kosaki, \emph{Inequalities for the Schatten $p$-norm. V}, Publ. Res. Inst. Math. Sci. \textbf{23} (1987), 433--443.
 \bibitem{Kle57} D. C. Kleinecke, \emph{On operator commutators}, Proc. Amer. Math. Soc. \textbf{8} (1957), 535--536.
 \bibitem{Kna02} A. W. Knapp, \emph{Lie Groups Beyond an Introduction}, 2nd ed., Progr. Math. \textbf{140}, Birkh\"auser, Boston, 2002.
 \bibitem{KSLC26} G. Ko\ss mann, R. Schwonnek, P.-C. Liu and H.-C. Cheng, \emph{Device-independent quantum key distribution in the commuting operator framework}, preprint, 2026, \href{https://arxiv.org/abs/2607.03579}{arXiv:2607.03579}.
@@ -12917,6 +13422,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{Lon26} R. Longo, \emph{Axioms for relative entropy}, preprint, 2026, \href{https://arxiv.org/abs/2611.21549}{arXiv:2611.21549}.
 \bibitem{Lon26b} R. Longo, \emph{Half-sided modular inclusions revisited}, preprint, 2026, \href{https://arxiv.org/abs/2612.15727}{arXiv:2612.15727}.
 \bibitem{LoS68} G. G. Lorentz and T. Shimogaki, \emph{Interpolation theorems for operators in function spaces}, J. Funct. Anal. \textbf{2} (1968), 31--51.
+\bibitem{LV15} T. A. Loring and F. Vides, \emph{Estimating norms of commutators}, Exp. Math. \textbf{24} (2015), 106--122, \href{https://arxiv.org/abs/1301.4252}{arXiv:1301.4252}.
 \bibitem{LP86} F. Lust-Piquard, \emph{In\'egalit\'es de Khintchine dans $C_p$ $(1<p<\infty)$}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{303} (1986), 289--292.
 \bibitem{LPP91} F. Lust-Piquard and G. Pisier, \emph{Non commutative Khintchine and Paley inequalities}, Ark. Mat. \textbf{29} (1991), 241--260.
 \bibitem{Mar64} A. S. Markus, \emph{The eigen- and singular values of the sum and product of linear operators}, Russian Math. Surveys \textbf{19} (1964), no. 4, 91--120.
@@ -12940,6 +13446,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{OY55} T. Ogasawara and K. Yoshinaga, \emph{A non-commutative theory of integration for operators}, J. Sci. Hiroshima Univ. Ser. A \textbf{18} (1955), 311--347.
 \bibitem{ON00} T. Ogawa and H. Nagaoka, \emph{Strong converse and Stein's lemma in quantum hypothesis testing}, IEEE Trans. Inform. Theory \textbf{46} (2000), 2428--2433.
 \bibitem{OP78} D. Olesen and G. K. Pedersen, \emph{Some $C^*$-dynamical systems with a single KMS state}, Math. Scand. \textbf{42} (1978), 111--118.
+\bibitem{OP89} C. L. Olsen and G. K. Pedersen, \emph{Corona $C^*$-algebras and their applications to lifting problems}, Math. Scand. \textbf{64} (1989), 63--86.
 \bibitem{Ols71} M. P. Olson, \emph{The selfadjoint operators of a von Neumann algebra form a conditionally complete lattice}, Proc. Amer. Math. Soc. \textbf{28} (1971), 537--544.
 \bibitem{OAI26b} OpenAI, \emph{Expected amenable subalgebras preserving core commutants}, preprint, 2026, \url{https://github.com/openai/math}.
 \bibitem{OAI26v} OpenAI, \emph{Spontaneous magnetization in the quantum Heisenberg ferromagnet}, preprint, 2026, \url{https://github.com/openai/math}.
@@ -12951,6 +13458,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{PR06} J. Parcet and N. Randrianantoanina, \emph{Gundy's decomposition for non-commutative martingales and applications}, Proc. London Math. Soc. (3) \textbf{93} (2006), 227--252.
 \bibitem{Ped66} G. K. Pedersen, \emph{Measure theory for $C^*$-algebras}, Math. Scand. \textbf{19} (1966), 131--145.
 \bibitem{PT73} G. K. Pedersen and M. Takesaki, \emph{The Radon-Nikodym theorem for von Neumann algebras}, Acta Math. \textbf{130} (1973), 53--87.
+\bibitem{Ped90} G. K. Pedersen, \emph{The corona construction}, in: Operator Theory: Proceedings of the 1988 GPOTS--Wabash Conference (Indianapolis, 1988), Pitman Res. Notes Math. Ser. \textbf{225}, Longman, Harlow, 1990, 49--92.
 \bibitem{Ped93} G. K. Pedersen, \emph{A commutator inequality}, in: Operator Algebras, Mathematical Physics, and Low-Dimensional Topology (Istanbul, 1991), Res. Notes Math. \textbf{5}, A K Peters, Wellesley, 1993, 233--235.
 \bibitem{Pei36} R. Peierls, \emph{On Ising's model of ferromagnetism}, Proc. Cambridge Philos. Soc. \textbf{32} (1936), 477--481.
 \bibitem{Per71} F. Perdrizet, \emph{\'El\'ements positifs relatifs \`a une alg\`ebre hilbertienne \`a gauche}, Compositio Math. \textbf{23} (1971), 25--47.
@@ -13003,6 +13511,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{Tak70b} M. Takesaki, \emph{Disjointness of the KMS-states of different temperatures}, Comm. Math. Phys. \textbf{17} (1970), 33--41.
 \bibitem{Tak72} M. Takesaki, \emph{Conditional expectations in von Neumann algebras}, J. Funct. Anal. \textbf{9} (1972), 306--321.
 \bibitem{Tak73} M. Takesaki, \emph{Duality for crossed products and the structure of von Neumann algebras of type $\mathrm{III}$}, Acta Math. \textbf{131} (1973), 249--310.
+\bibitem{Tak74} M. Takesaki, \emph{Faithful states on a $C^*$-algebra}, Pacific J. Math. \textbf{52} (1974), 605--610.
 \bibitem{Tak1} M. Takesaki, \emph{Theory of Operator Algebras I}, Springer, 1979.
 \bibitem{Tak2} M. Takesaki, \emph{Theory of Operator Algebras II}, Springer, 2003.
 \bibitem{Ter81} M. Terp, \emph{$L^p$ spaces associated with von Neumann algebras}, Notes, Report No.\ 3a and 3b, K\o benhavns Universitets Matematiske Institut, 1981.
@@ -13012,6 +13521,7 @@ As far as we know, the following questions were open on 23 December 2026.
 \bibitem{Tom57} J. Tomiyama, \emph{On the projection of norm one in $W^*$-algebras}, Proc. Japan Acad. \textbf{33} (1957), 608--612.
 \bibitem{Tmy59} J. Tomiyama, \emph{On the projection of norm one in $W^*$-algebras. III}, T\^ohoku Math. J. (2) \textbf{11} (1959), 125--129.
 \bibitem{Tro18} J. A. Tropp, \emph{Second-order matrix concentration inequalities}, Appl. Comput. Harmon. Anal. \textbf{44} (2018), 700--736.
+\bibitem{Tsu83} M. Tsukada, \emph{Strong convergence of martingales in von Neumann algebras}, Proc. Amer. Math. Soc. \textbf{88} (1983), 537--540.
 \bibitem{Luc19} A. \L uczak, \emph{Relative modular operator in semifinite von Neumann algebras and its use}, arXiv:1912.09633, 2019.
 \bibitem{Uhl76} A. Uhlmann, \emph{The ``transition probability'' in the state space of a $*$-algebra}, Rep. Math. Phys. \textbf{9} (1976), 273--279.
 \bibitem{Uhl77} A. Uhlmann, \emph{Relative entropy and the Wigner--Yanase--Dyson--Lieb concavity in an interpolation theory}, Comm. Math. Phys. \textbf{54} (1977), 21--32.

@@ -719,7 +719,32 @@ and
 \]
 \end{theorem}
 \unitrefs{\cite{OA.4.05:CS78b}}
+
+For the second inequality we need a classical fact about entire functions.
+
+\begin{lemma}[{The inequality of Bernstein and Szegő for functions of exponential type (Bernstein, Szeg\H o, Duffin and Schaeffer)}\unittag{0K5W}]\label{oa:the-inequality-of-bernstein-and-szego-for-functions-of-exponential-type}
+Let \(g\) be an entire function that is real on \(\mathbb R\). Suppose that there are numbers \(K\) and \(N\) with \(|g(z)|\le K\,e^{2|\operatorname{Im}z|}\) for \(z\in\mathbb C\) and \(|g(t)|\le N\) for \(t\in\mathbb R\). Then
+\[
+g'(t)^2+4g(t)^2\le4N^2\qquad(t\in\mathbb R).\tag{4}
+\]
+If \(g(0)=N\), then \(g(t)\ge N\cos2t\) for \(|t|\le\frac\pi2\).
+\end{lemma}
+\unitrefs{\cite{OA.4.05:DS37}}
 \begin{proof}
+Let \(t\in\mathbb R\) and \(0<\theta<\pi\). The function
+\[
+z\mapsto\frac{g\bigl(t+\frac{z-\theta}2\bigr)}{(z-\theta)^2\sin z}
+\]
+has a double pole at \(\theta\) and at most simple poles at the points \(k\pi\) with \(k\in\mathbb Z\). On the boundary of the square with the corners \((n+\frac12)\pi(\pm1\pm i)\) we have \(|\sin z|\ge\frac14e^{|\operatorname{Im}z|}\). So the integral over this boundary is at most a constant times \(\frac1n\), and the sum of all residues is \(0\). After multiplication by \(\sin^2\theta\) this says that
+\[
+\tfrac12\,g'(t)\sin\theta-g(t)\cos\theta=\sum_{k\in\mathbb Z}(-1)^{k+1}\frac{\sin^2\theta}{(k\pi-\theta)^2}\;g\Bigl(t+\frac{k\pi-\theta}2\Bigr).
+\]
+Since \(\sum_k(k\pi-\theta)^{-2}=(\sin\theta)^{-2}\), the absolute value of the right side is at most \(N\). If \(g'(t)\ne0\), then there is a \(\theta\) for which \((\sin\theta,-\cos\theta)\) is a real multiple of \((\frac12g'(t),g(t))\), and we get (4). If \(g'(t)=0\), then (4) is clear.
+
+Now let \(g(0)=N\). We may suppose that \(g\) is not constant. Then the zeros of \(N^2-g(t)^2\) in \(\mathbb R\) are isolated. The function \(h(t)=\arccos(g(t)/N)\) is continuous, and outside of these points \(|h'|=|g'|\,(N^2-g^2)^{-1/2}\le2\) by (4). As \(h(0)=0\), we get \(h(t)\le2|t|\), and so \(g(t)=N\cos h(t)\ge N\cos2t\) for \(|t|\le\frac\pi2\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:norms-of-commutators-with-a-functional-and-with-its-vector}{Theorem}]
 Let \(\delta=x\xi_\varphi-\xi_\psi x\). Then \(J\delta=\xi_\varphi x^*-x^*\xi_\psi\). For \(y\in M\) we have
 \[
 \begin{aligned}
@@ -730,61 +755,37 @@ Let \(\delta=x\xi_\varphi-\xi_\psi x\). Then \(J\delta=\xi_\varphi x^*-x^*\xi_\p
 \]
 because \(\langle y\xi_\psi x,\xi_\varphi\rangle=\langle y\xi_\psi,\xi_\varphi x^*\rangle\). This gives the first inequality.
 
-\emph{Step 1. Reduction.} The second inequality follows from the case \(\varphi=\psi\) and \(x=x^*\). To see this we use the matrices
+\emph{Step 1. Reduction.} For the second inequality we use the matrices
 \[
-X=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},\qquad\Xi=\begin{pmatrix}\xi_\varphi&0\\0&\xi_\psi\end{pmatrix}
+X=\begin{pmatrix}0&x^*\\x&0\end{pmatrix},\qquad\Xi=\begin{pmatrix}\xi_\varphi&0\\0&\xi_\psi\end{pmatrix},\qquad u=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
 \]
 and the functional \(\theta(y)=\varphi(y_{11})+\psi(y_{22})\) on \(M_2(M)\). By \unitnumber{oa:standard-forms-of-corners-commutants-and-tensor-products}{Proposition} (b) \(\Xi\) is the vector of \(\theta\) in the natural cone. The matrix \(X\Xi-\Xi X\) has the entries \(\delta\) and \(-J\delta\) outside of the diagonal, so \(\|X\Xi-\Xi X\|^2=2\|\delta\|^2\). For the functional \(f=x\varphi-\psi x\) we have
 \[
 (X\theta-\theta X)(y)=f(y_{12})-\overline{f(y_{21}^*)} .
 \]
-So \(\|X\theta-\theta X\|\le2\|f\|\). Since \(\|X\|=\|x\|\), the inequality for \(X\) and \(\theta\) says that \(2\|\delta\|^2\le\|x\|\cdot2\,\|f\|\).
+So \(\|X\theta-\theta X\|\le2\|f\|\). Since \(\|X\|=\|x\|\), the inequality for \(X\) and \(\theta\) says that \(2\|\delta\|^2\le\|x\|\cdot2\,\|f\|\). Moreover \(uXu=-X\) and \(u\Xi u=\Xi\). So we may suppose that \(\varphi=\psi\) and \(x=x^*\), and that there is a self-adjoint unitary \(u\in M\) with \(uxu=-x\) and \(u\xi u=\xi\), where \(\xi=\xi_\varphi\). We may also suppose that \(\|x\|=1\).
 
-\emph{Step 2. The absolute value.} Now let \(\varphi=\psi\), \(\xi=\xi_\varphi\) and \(x=x^*\). We may suppose that \(\|x\|=1\). The operator \(L=x-JxJ\) is self-adjoint, \(-2\le L\le2\) and \(JLJ=-L\). So the vector \(D=iL\xi=i(x\xi-\xi x)\) belongs to \(H^J\). Let \(D=D_+-D_-\) be the decomposition of \unitnumber{oa:self-dual-cones-and-their-involutions}{Proposition} (b), and let \(|D|=D_++D_-\). The projections \(p_\pm=e_{D_\pm}\) are orthogonal to each other by \unitnumber{oa:axiomatic-cone-geometry-precedes-functional-existence}{Proposition} (c). So \((p_+-p_-)D=|D|\), and \(|D|\) has the same norm as \(D\). By the formula at the beginning of the proof
+\emph{Step 2. The absolute value.} The operator \(L=x-JxJ\) is self-adjoint, \(\|L\|\le2\) and \(JLJ=-L\). So the vector \(D=iL\xi=i(x\xi-\xi x)\) belongs to \(H^J\). Let \(D=D_+-D_-\) be the decomposition of \unitnumber{oa:self-dual-cones-and-their-involutions}{Proposition} (b), and let \(|D|=D_++D_-\). The projections \(p_\pm=e_{D_\pm}\) are orthogonal to each other by \unitnumber{oa:axiomatic-cone-geometry-precedes-functional-existence}{Proposition} (c). So \((p_+-p_-)D=|D|\), and \(|D|\) has the same norm as \(D\). By the formula at the beginning of the proof
 \[
 i\,(x\varphi-\varphi x)(y)=\langle yD,\xi\rangle+\langle y\xi,D\rangle\qquad(y\in M),
 \]
 and for \(y=p_+-p_-\) we get \(\|x\varphi-\varphi x\|\ge2\,\langle|D|,\xi\rangle\). So it is enough to show that
 \[
-\|D\|^2\le2\,\langle|D|,\xi\rangle .\tag{4}
+\|D\|^2\le2\,\langle|D|,\xi\rangle .\tag{5}
 \]
 
-\emph{Step 3. The cone.} The operators \(e^{itL}=e^{itx}Je^{itx}J\) map \(P\) into \(P\). Let \(C=\cos\frac{\pi L}4\) and \(R=L^{-1}\sin\frac{\pi L}4\); this is a continuous function of \(L\). Then \(e^{\pm i\pi L/4}\xi=C\xi\pm RD\), and therefore
+\emph{Step 3. A function of \(t\).} The map \(\zeta\mapsto u\zeta u\) preserves \(P\) and changes the sign of \(D\). So \(uD_+u=D_-\), and \(D_+\) and \(D_-\) have the same norm \(n\). For \(t\in\mathbb R\) let
 \[
-0\le\langle D_+,e^{-i\pi L/4}\xi\rangle+\langle D_-,e^{i\pi L/4}\xi\rangle=\langle|D|,C\xi\rangle-\langle D,RD\rangle .
+F(t)=\langle e^{itL}\xi,D_+\rangle,\qquad g(t)=F'(t)=\langle e^{itL}D,D_+\rangle .
 \]
-
-\emph{Step 4. Orthogonality.} For \(\zeta\in H^J\) we have \(\langle L\zeta,\zeta\rangle=\langle J\zeta,JL\zeta\rangle=-\langle\zeta,L\zeta\rangle\), and so \(\langle L\zeta,\zeta\rangle=0\). Since the supports of \(D_+\) and \(D_-\) in \(M\) and in \(M'\) are orthogonal, \(\langle LD_+,D_-\rangle=0\). Hence \(\langle L|D|,D\rangle=0\), and \(L\xi=-iD\) gives \(\langle|D|,L^2\xi\rangle=0\).
-
-\emph{Step 5. Comparison of \(|D|\) and \(D\).} For \(t\in\mathbb R\) we have
+The operators \(e^{itL}=e^{itx}Je^{itx}J\) map \(P\) into \(P\). So \(F(t)\ge0\), and \(g(t)\) is the difference of the numbers \(\langle e^{itL}D_+,D_+\rangle\) and \(\langle e^{itL}D_-,D_+\rangle\), which lie between \(0\) and \(n^2\). Hence \(|g(t)|\le n^2\). Moreover \(g(0)=\langle D,D_+\rangle=n^2\). The function \(g\) is entire, and \(|g(z)|\le\|D\|\,\|D_+\|\,e^{2|\operatorname{Im}z|}\). By \unitnumber{oa:the-inequality-of-bernstein-and-szego-for-functions-of-exponential-type}{Lemma}
 \[
-\langle e^{itL}|D|,|D|\rangle-\langle e^{itL}D,D\rangle=2\,\langle e^{itL}D_+,D_-\rangle+2\,\langle e^{itL}D_-,D_+\rangle\ge0 .
+\langle\xi,D_+\rangle=F(0)=F(-\tfrac\pi4)+\int_{-\pi/4}^0g(t)\,dt\ge\int_{-\pi/4}^0n^2\cos2t\,dt=\tfrac12n^2 .
 \]
-We add these inequalities for \(t\) and \(-t\) and get \(\langle(1-\cos tL)|D|,|D|\rangle\le\langle(1-\cos tL)D,D\rangle\). The function \(n(\lambda)=\frac1{16}|\lambda|(2-|\lambda|)\) has the Fourier series
-\[
-n(\lambda)=\frac1{4\pi^2}\sum_{k=1}^\infty\frac{1-\cos k\pi\lambda}{k^2}\qquad(|\lambda|\le2)
-\]
-with positive coefficients. So \(\langle n(L)|D|,|D|\rangle\le\langle n(L)D,D\rangle\).
-
-\emph{Step 6. Two inequalities for the sine.} Let \(\kappa(\lambda)=\lambda^{-1}(1-\cos\frac{\pi\lambda}4)-\frac\lambda4\). We show that for \(|\lambda|\le2\)
-\[
-|\kappa(\lambda)|\le n(\lambda),\qquad\lambda^{-1}\sin\tfrac{\pi\lambda}4-n(\lambda)\ge\tfrac12 .\tag{5}
-\]
-Let \(u=\frac12|\lambda|\). The function \(\arcsin\) is convex on \([0,\frac12]\), and \(\arcsin\frac12=\frac\pi6\). So \(3\arcsin\frac u2\le\frac{\pi u}2\), and
-\[
-\tfrac12(3u-u^3)=\sin\bigl(3\arcsin\tfrac u2\bigr)\le\sin\tfrac{\pi u}2 .
-\]
-Since \(n(\lambda)=\frac14u(1-u)\), the left side of the second inequality is at least \(\frac14(3-u^2)-\frac14u(1-u)=\frac14(3-u)\ge\frac12\). With \(1-u\) in the place of \(u\) we get \(1-\cos\frac{\pi u}2\le\frac12(3u^2-u^3)\). On the other side \(1-\cos\frac{\pi u}2=2\sin^2\frac{\pi u}4\ge u^2\), because the sine is concave on \([0,\frac\pi4]\). So \(0\le1-\cos\frac{\pi u}2-u^2\le\frac12u^2(1-u)\). If we divide by \(2u\), this is the first inequality.
-
-\emph{Step 7. Conclusion.} By Step~4 and \(L\xi=-iD\) we have \(\langle|D|,\xi-C\xi\rangle=\langle|D|,\kappa(L)L\xi\rangle=i\,\langle|D|,\kappa(L)D\rangle\). By the Cauchy--Schwarz inequality, (5) and Step~5 the absolute value of this number is at most
-\[
-\langle n(L)|D|,|D|\rangle^{1/2}\langle n(L)D,D\rangle^{1/2}\le\langle n(L)D,D\rangle .
-\]
-Together with Step~3 and (5) it follows that
-\[
-\langle|D|,\xi\rangle\ge\langle RD,D\rangle-\langle n(L)D,D\rangle\ge\tfrac12\|D\|^2 .
-\]
+Since \(\langle\xi,D_-\rangle=\langle u\xi u,uD_+u\rangle=\langle\xi,D_+\rangle\), we get \(\langle\xi,|D|\rangle\ge n^2=\frac12\|D\|^2\). This is (5).
 \end{proof}
+
+The last step has a simple meaning. Where the commutator \(D\) is large, the vector \(\xi\) itself must be large, because \(e^{itx}\xi e^{-itx}\) stays in the cone, and by the lemma its derivative cannot become small at once.
 
 For density matrices \(h\) and \(k\) the theorem compares \(xh-kx\) in the trace norm with \(xh^{1/2}-k^{1/2}x\) in the Hilbert--Schmidt norm. For \(x=1\) it is the inequality of Powers and St\o rmer. The second inequality is sharp. For the matrices
 \[
@@ -798,7 +799,7 @@ If \(\varphi\) is faithful, then the elements that almost commute with \(\varphi
 \]
 For the proof we may take the standard form that is given by \(\varphi\). Then \(\Delta_\varphi^{1/2}x\xi_\varphi=Jx^*\xi_\varphi=\xi_\varphi x\), and \(\sigma_t^\varphi(x)\xi_\varphi=\Delta_\varphi^{it}x\xi_\varphi\). So by the spectral theorem it is enough to show that \(|s^{it}-1|\le2(1+|t|)\,|s^{1/2}-1|\) for \(s>0\). Let \(u=|\log s|\). Then \(|s^{1/2}-1|\ge1-e^{-u/2}\ge\frac u{2+u}\), and \(|s^{it}-1|\le\min(2,|t|u)\le2(1+|t|)\frac u{2+u}\).
 
-For the applications of \unitnumber{oa:norms-of-commutators-with-a-functional-and-with-its-vector}{Theorem} a larger factor is good enough, and then there is a much shorter proof. For a unitary \(u\in M\) the vector \(u\xi_\varphi u^*=uJuJ\xi_\varphi\) belongs to \(P\), and it represents the functional \(u\varphi u^*\). So \unitnumber{oa:axiomatic-cone-geometry-precedes-functional-existence}{Proposition} (d) gives at once
+For the applications of \unitnumber{oa:norms-of-commutators-with-a-functional-and-with-its-vector}{Theorem} a larger factor is good enough, and then there is a shorter proof that does not need the lemma. For a unitary \(u\in M\) the vector \(u\xi_\varphi u^*=uJuJ\xi_\varphi\) belongs to \(P\), and it represents the functional \(u\varphi u^*\). So \unitnumber{oa:axiomatic-cone-geometry-precedes-functional-existence}{Proposition} (d) gives at once
 \[
 \|u\xi_\varphi-\xi_\psi u\|^2=\|u\xi_\varphi u^*-\xi_\psi\|^2\le\|u\varphi u^*-\psi\|=\|u\varphi-\psi u\| .
 \]
@@ -857,13 +858,93 @@ For an arbitrary \(x\) we take the matrix \(X\) of Step~1 in the proof of \unitn
 and this contradicts (a). If \(\varphi(x^*x+xx^*)\ne0\), then by (a) the numbers \(a\) with \(\varphi(v_a^*v_a+v_av_a^*)\ne0\) form a set of positive measure. If the inequality were false for all these \(a\), then we would get the same contradiction, because for the other \(a\) the right side is \(0\).
 \end{proof}
 
+The proof of (a) loses something when \(s\) and \(t\) have different signs, and also in the Cauchy--Schwarz inequality. If one uses once more that \(\xi\) belongs to the cone, then one finds the best constant. For \(x=x^*\) there is a similar inequality for the spectral projections of \(x\).
+
+\begin{theorem}[{The best constants for the polar parts and the spectral projections of an element that almost commutes with a functional}\unittag{0K5X}]\label{oa:the-best-constants-for-the-polar-parts-and-the-spectral-projections-of-an-element-that-alm}
+Let \(\varphi\in M_*^+\), \(\xi=\xi_\varphi\) and \(x\in M\), and let \(v_a\) be as in \unitnumber{oa:an-element-that-almost-commutes-with-a-functional-has-a-polar-part-with-the-same-property}{Proposition}. Then
+\[
+\int_0^\infty\|v_a\xi-\xi v_a\|^2\,da\le\frac2{\sqrt3}\,\|x\xi-\xi x\|\,\varphi(x^*x+xx^*)^{1/2} .\tag{6}
+\]
+If \(x=x^*\) and \(e_\lambda=1_{[\lambda,\infty)}(x)\), then
+\[
+\int_{-\infty}^\infty\|e_\lambda\xi-\xi e_\lambda\|^2\,d\lambda\le\sqrt{\tfrac23}\;\|x\xi-\xi x\|\,\varphi(1)^{1/2} .\tag{7}
+\]
+Both constants are the best ones.
+\end{theorem}
+\unitrefs{\cite{OA.4.05:CS78b}; \cite{OA.4.05:Tak03a}}
+\begin{proof}
+As in the proof of the proposition it is enough to prove (6) for \(x=x^*\). Let \(\mu\) be the measure in that proof, with \(h=x\). For a Borel function \(f:\mathbb R\to\mathbb C\) that is bounded on the spectrum of \(x\)
+\[
+\int f(s)\overline{f(t)}\,d\mu(s,t)=\langle f(x)Jf(x)J\xi,\xi\rangle\ge0,\tag{8}
+\]
+because \(f(x)Jf(x)J\xi\) belongs to \(P\). We use this for the function
+\[
+B(z)=\sum_{k=1}^\infty\frac{\cos2\pi kz}{\pi^2k^2}=r^2-r+\tfrac16\qquad(z\in\mathbb R),
+\]
+where \(r\) is the fractional part of \(|z|\). If \(|z|=n+r\), then \(z^2-|z|-(r^2-r)=n(n-1+2r)\ge0\). So
+\[
+-\tfrac1{12}\le B(z)\le z^2-|z|+\tfrac16 ,\tag{9}
+\]
+and the second inequality is an equality for \(|z|\le1\). Let \(D=\int(s-t)^2d\mu=\|x\xi-\xi x\|^2\).
+
+\emph{The inequality (7).} The left side is \(\int|s-t|\,d\mu\). Let \(c>0\). By (8) for the functions \(f(s)=e^{2\pi ikcs}\) the integral of \(B(c(s-t))\) is not negative. So (9) gives \(\int|s-t|\,d\mu\le cD+\varphi(1)/(6c)\). The minimum of the right side is \(2\,(D\varphi(1)/6)^{1/2}\).
+
+\emph{The inequality (6).} The left side is \(\int\kappa\,d\mu\) with \(\kappa(s,t)=|s^2-t^2|\) for \(st\ge0\) and \(\kappa(s,t)=|s^2-t^2|+4\min(s^2,t^2)\) for \(st<0\). Let \(N=\int(s^2+t^2)\,d\mu=2\varphi(x^2)\). We show that
+\[
+\int\kappa\,d\mu\le cD+\frac N{3c}\qquad(c>0).
+\]
+The minimum of the right side is \(\frac2{\sqrt3}(DN)^{1/2}\), as we want. For \(st\ne0\) let \(y=\bigl|\log|s/t|\bigr|\) and \(\beta(s,t)=\frac4c\,|st|\,B(\frac{cy}2)\), and for \(st=0\) let \(\beta(s,t)=0\). By (8) for the functions \(|s|\,|s|^{\pi ikc}\) and \(s\,|s|^{\pi ikc}\) the integrals of \(\beta\) and of \(\operatorname{sign}(st)\,\beta\) are not negative. So it is enough to show that the function
+\[
+G(s,t)=c\,(s-t)^2+\frac{s^2+t^2}{3c}-\kappa(s,t)
+\]
+satisfies \(G\ge\beta\) if \(st\ge0\) or \(c\ge1\), and \(G\ge-\beta\) if \(st<0\) and \(c<1\).
+
+If \(st=0\), then \(G=(c+\frac1{3c}-1)(s^2+t^2)\ge0\), because \(c+\frac1{3c}\ge\frac2{\sqrt3}\). If \(st>0\), then \(G=|st|\,h\) with
+\[
+h=2c\,(\cosh y-1)+\frac{2\cosh y}{3c}-2\sinh y .
+\]
+By (9) \(\frac4cB(\frac{cy}2)\le cy^2-2y+\frac2{3c}\), and
+\[
+h-\Bigl(cy^2-2y+\frac2{3c}\Bigr)=2c\Bigl(\cosh y-1-\frac{y^2}2\Bigr)+\frac2{3c}(\cosh y-1)-2(\sinh y-y).
+\]
+This is not negative by the inequality of the arithmetic and the geometric mean, because
+\[
+4(\cosh y-1)\Bigl(\cosh y-1-\frac{y^2}2\Bigr)-3(\sinh y-y)^2=\sum_{n\ge4}\frac{2^{2n-1}-8(n-1)^2}{(2n)!}\,y^{2n}\ge0 .
+\]
+So \(G\ge\beta\) for \(st>0\).
+
+Now let \(st<0\). Then \(G=|st|\,(h+4c-4e^{-y})\). For \(c\ge1\) this is at least \(|st|\,h\ge\beta\). Let \(c<1\). We have to show that \(h+4c-4e^{-y}+\frac4cB(\frac{cy}2)\ge0\). If \(cy\le2\), then this number is equal to \(A_1c+\frac{A_2}c-A_3\) with
+\[
+A_1=2\cosh y+2+y^2,\qquad A_2=\tfrac23(\cosh y+1),\qquad A_3=2\sinh y+2y+4e^{-y},
+\]
+and it is enough that \(4A_1A_2\ge A_3^2\). A calculation gives
+\[
+4A_1A_2-A_3^2=\tfrac43(\sinh^2y-y^2)+\tfrac83\cosh y\,\bigl(4+y^2-3y\tanh y\bigr)+\tfrac83-\gamma(y)
+\]
+with \(\gamma(y)=8e^{-2y}+16\,y\,e^{-y}\). The function \(\gamma\) is decreasing, because \(\gamma'(y)=16e^{-y}(1-y-e^{-y})\le0\). For \(y\le\frac12\) we use \(\tanh y\le y\). Then \(4+y^2-3y\tanh y\ge\frac72\), and the sum is at least \(\frac{28}3+\frac83-8>0\). For \(y\ge\frac12\) we use \(\tanh y\le1\) and \(4+y^2-3y\ge\frac74\). Then the sum is at least \(\frac{14}3\cosh\frac12+\frac83-\gamma(\frac12)\). This is positive, because the first two terms together are greater than \(7.9\), and \(\gamma(\frac12)=8e^{-1}+8e^{-1/2}<7.8\). If \(cy>2\), then \(y>2\), and by (9) the number is at least \(A_1'c+\frac{A_2'}c-A_3'\) with
+\[
+A_1'=2\cosh y+2,\qquad A_2'=\tfrac13(2\cosh y-1),\qquad A_3'=2\sinh y+4e^{-y}.
+\]
+Here \(4A_1'A_2'\ge\frac{16}3\cosh^2y\ge4\cosh^2y+4+8e^{-2y}=A_3'^2\).
+
+\emph{The constants.} Let \(M=B(\mathbb C^n)\). We take the state \(\varphi\) of the vector \(n^{-1/2}(1,\dots,1)\) and the diagonal matrix \(x\) with the entries \(1+\delta,1+2\delta,\dots,1+n\delta\) for a small \(\delta>0\). Then \(\mu\) has the mass \(n^{-2}\) at each pair of entries. Let \(r_n=(1-n^{-2})^{1/2}\). Then the quotient of the two sides of (7) is \(r_n\), and the quotient of the two sides of (6) tends to \(r_n\) for \(\delta\to0\). For \(n\to\infty\) we see that the constants cannot be smaller.
+\end{proof}
+
+With (6) the factor \(2^{1/2}\) in part (b) of the proposition becomes \(\frac2{\sqrt3}\). If \(\varphi\) is the state of a unit vector of a Hilbert space and \(M\) is the algebra of all bounded operators on it, then (7) is an inequality for the distribution of the observable \(x\) in this state: the mean value of \(|X-Y|\) for two independent copies of a real random variable is at most \(\frac2{\sqrt3}\) times the standard deviation. This is Glasser's inequality for Gini's mean difference \cite{OA.4.05:Gla62}.
+
+If the spectrum of \(x=x^*\) has at most \(n\) points \(\lambda_1,\dots,\lambda_n\), then the right side of (7) can be multiplied by \(r_n=(1-n^{-2})^{1/2}\), and the example in the proof shows that this factor is the best one. For the proof let \(c>0\), \(z_i=c\lambda_i\), \(v\in\mathbb C^n\) and \(V=\sum_iv_i\). Let \(g\) be the function with the period \(1\) and the mean value \(0\) that has the jumps \(v_i\) at the points \(z_i\) and is linear with the slope \(-V\) between them. Its Fourier coefficients for \(k\ne0\) are \((2\pi ik)^{-1}\sum_iv_ie^{-2\pi ikz_i}\). So
+\[
+\sum_{i,j}v_i\overline{v_j}\,B(z_i-z_j)=2\int_0^1|g(z)|^2\,dz\ge\frac{|V|^2}{6n^2} .
+\]
+For one period consists of at most \(n\) intervals on which \(g\) is linear, an interval of the length \(\ell\) contributes at least \(\frac1{12}|V|^2\ell^3\) to the integral, and the sum of the numbers \(\ell^3\) is at least \(n^{-2}\). So the matrix with the entries \(B(z_i-z_j)-\frac1{6n^2}\) is positive. The matrix with the entries \(\mu(\{(\lambda_i,\lambda_j)\})\) is positive by (8). The trace of the product of two positive matrices is not negative, and so the integral of \(B(c(s-t))\) is at least \(\varphi(1)/(6n^2)\). In the proof of (7) we can therefore replace \(\varphi(1)\) by \((1-n^{-2})\,\varphi(1)\).
+
 \subsection*{Notes}
 
 Connes \cite{OA.4.05:Con74c} describes the natural cone by the form \(s\) of \unitnumber{oa:the-self-polar-form-of-a-faithful-functional}{Proposition}. \unitnumber{oa:the-quarter-power-embedding-maps-the-bounded-operator-order-interval-exactly-onto-the-natural-cone-interval}{Theorem} is contained in his Proposition~1.2, Lemma~1.5 and Theorem~2.7. Part (b) of the proposition is his Theorem~1.3; in his proof Kadison's theorem shows that \(V\) is a Jordan automorphism. Woronowicz \cite{OA.4.05:Wor74} studied self-polar forms at the same time, and Pisier \cite[{Theorem~3.8}]{OA.4.05:Pis21} attributes the maximality of \(s\) to both of them. \unitnumber{oa:projections-biject-with-closed-standard-cone-faces}{Theorem} is \cite[{Theorem~4.2}]{OA.4.05:Con74c}, and the second example after it is in Proposition~4.10 of the same paper.
 
 \unitnumber{oa:the-vector-of-a-functional-is-an-increasing-and-concave-function}{Theorem} (a) is due to Araki \cite[{Theorems~3 and~12}]{OA.4.05:Ara74}. For facially homogeneous cones (\unitnumber{oa:facially-homogeneous-cones}{Definition}) it is in Iochum's book \cite[{Theorem~III.5.2}]{OA.4.05:Ioc84}. We do not know who first stated the parts (b) and (c).
 
-For \(x=x^*\) the number \(\frac12\|x\xi_\varphi-\xi_\varphi x\|^2\) is the skew information of Wigner and Yanase. Connes and St\o rmer \cite[{Section~2}]{OA.4.05:CS78b} proved the first inequality in \unitnumber{oa:norms-of-commutators-with-a-functional-and-with-its-vector}{Theorem} for \(\varphi=\psi\), and they used the reduction to self-adjoint matrices. \unitnumber{oa:an-element-that-almost-commutes-with-a-functional-has-a-polar-part-with-the-same-property}{Proposition} is their Theorem~2 and Corollary~3, where the constants are larger. They deduce from it that for normal states \(\varphi\) and \(\psi\) of a factor of type \(\mathrm{III}_1\) with a separable predual the functionals \(u\varphi u^*\) with unitary \(u\) come arbitrarily near to \(\psi\) in the norm. Herrera \cite[{Section~1}]{OA.4.05:Her23} describes what is known about the second inequality. For density matrices and with the additional factor \(\frac{25}{16}\) it is a special case of a theorem of Bhatia and Kittaneh \cite{OA.4.05:BK97} on operator monotone functions and unitarily invariant norms. They use the Cayley transform, as Pedersen \cite{OA.4.05:Ped93} had done before. For the square root Joci\'c, Lazarevi\'c and Milo\v sevi\'c have the smaller factor \(8\cdot3^{-3/2}=1.539\dots\) \cite[{Theorem~3.4}]{OA.4.05:JLM20}; we know their paper only from \cite{OA.4.05:Her23}. Herrera conjectures that no constant is needed in the theorem of Bhatia and Kittaneh \cite[{Conjecture~1.8}]{OA.4.05:Her23}. For \(2\times2\) matrices and \(\varphi=\psi\) this is already in \cite[{Remark~4}]{OA.4.05:BK97}. For all von Neumann algebras the inequality with the factor \(2\) is a case of a lemma of Ricard \cite[{Lemma~2.4}]{OA.4.05:Ric15b}, who also uses the Cayley transform. We do not know an earlier source for the general inequality without a factor.
+For \(x=x^*\) the number \(\frac12\|x\xi_\varphi-\xi_\varphi x\|^2\) is the skew information of Wigner and Yanase. Connes and St\o rmer \cite[{Section~2}]{OA.4.05:CS78b} proved the first inequality in \unitnumber{oa:norms-of-commutators-with-a-functional-and-with-its-vector}{Theorem} for \(\varphi=\psi\), and they used the reduction to self-adjoint matrices. \unitnumber{oa:an-element-that-almost-commutes-with-a-functional-has-a-polar-part-with-the-same-property}{Proposition} is their Theorem~2 and Corollary~3, where the constants are larger. They deduce from it that for normal states \(\varphi\) and \(\psi\) of a factor of type \(\mathrm{III}_1\) with a separable predual the functionals \(u\varphi u^*\) with unitary \(u\) come arbitrarily near to \(\psi\) in the norm. For the second inequality Herrera \cite[{Section~1}]{OA.4.05:Her23} describes the earlier results. For density matrices and with the additional factor \(\frac{25}{16}\) it is a special case of a theorem of Bhatia and Kittaneh \cite{OA.4.05:BK97} on operator monotone functions and unitarily invariant norms. They use the Cayley transform, as Pedersen \cite{OA.4.05:Ped93} had done before. For the square root Joci\'c, Lazarevi\'c and Milo\v sevi\'c have the smaller factor \(8\cdot3^{-3/2}=1.539\dots\) \cite[{Theorem~3.4}]{OA.4.05:JLM20}; we know their paper only from \cite{OA.4.05:Her23}. For all von Neumann algebras the inequality with the factor \(2\) is a case of a lemma of Ricard, who also uses the Cayley transform. He proves it for algebras with a trace \cite[{Lemma~2.4}]{OA.4.05:Ric15b} and extends it to all algebras \cite[{Section~3}]{OA.4.05:Ric15b} with Haagerup's reduction theorem (\unitnumber{oa:haagerup-reduction-to-finite-algebras}{Theorem}). For \(2\times2\) matrices and \(\varphi=\psi\) the inequality without a factor is in \cite[{Remark~4}]{OA.4.05:BK97}. For density matrices it is a case of a conjecture of Herrera \cite[{Conjecture~1.8}]{OA.4.05:Her23}. \unitnumber{oa:the-commutator-inequality-for-sums-of-singular-values}{Theorem} proves this conjecture for the powers and for some other functions. In general it is open. We do not know an earlier source for the general inequality without a factor. The proof in the text is from \cite{OA.4.05:Cla26f}; see also Theorems~\unitlink{oa:the-commutator-inequality-for-operator-monotone-functions}{\ref*{oa:the-commutator-inequality-for-operator-monotone-functions}} and~\unitlink{oa:commutators-with-square-roots-in-the-spaces-lp}{\ref*{oa:commutators-with-square-roots-in-the-spaces-lp}}. \unitnumber{oa:the-inequality-of-bernstein-and-szego-for-functions-of-exponential-type}{Lemma} is \cite[{Theorem~II}]{OA.4.05:DS37}, and for trigonometric polynomials it is due to Bernstein and Szeg\H o. \unitnumber{oa:the-best-constants-for-the-polar-parts-and-the-spectral-projections-of-an-element-that-alm}{Theorem} seems to be new. Takesaki \cite[{Proposition~IX.1.22}]{OA.4.05:Tak03a} proves (6) with the factor \(4\).
 
 \section[{Radon--Nikodym theorems in the cone\finmark}]{Radon--Nikodym theorems in the cone}\label{oa:OA.4.05:n-conederivative}
 
@@ -1213,7 +1294,7 @@ So \(\langle xJxJ\xi_\varphi,\xi_\varphi-\xi_\psi\rangle\ge0\) for all \(x\in M_
 
 \subsection*{Notes}
 
-\unitnumber{oa:a-family-of-radon-nikodym-theorems-with-a-parameter}{Theorem} is \cite[{Theorem~5}]{OA.4.05:Ara74}, and \unitnumber{oa:a-dominated-normal-positive-functional-admits-a-linear-cone-interval-representative-against-its-dominating}{Theorem} is one case of it. The first proof of \unitnumber{oa:a-dominated-normal-positive-functional-admits-a-linear-cone-interval-representative-against-its-dominating}{Theorem}, for \(s>0\), and \unitnumber{oa:the-derivative-of-the-vector-of-a-functional}{Theorem} are due to Iochum and Kosaki \cite[{Theorems~2.2.3, 2.2.7 and 2.3.2}]{OA.4.05:IK85}, who work with facially homogeneous cones. \unitnumber{oa:the-order-of-the-vectors-and-the-analytic-continuation-of-the-cocycle}{Theorem} and \unitnumber{oa:the-order-of-vectors-in-terms-of-the-self-polar-forms}{Corollary} are Connes's Lemma~3.13 in \cite{OA.4.05:Con74c}, equation (10) is his Lemma~3.12, and \unitnumber{oa:the-vectors-tjtjxi-are-dense-in-the-cone}{Corollary} is his Lemma~2.9. The equation \(\xi_\psi=b\,\xi_\varphi\) for \(\psi\le c\varphi\) is in \cite[{Theorem~3}]{OA.4.05:Ara74}, and the statement about the condition \(c_1\xi_\varphi\le\xi_\psi\le c_2\xi_\varphi\) is in \cite[{Theorem~6.3}]{OA.4.05:Ara73b}. Araki \cite[{Theorem~15}]{OA.4.05:Ara74} proved \unitnumber{oa:smaller-vectors-of-the-cone-have-the-form-tjtjxi}{Theorem} for functionals \(\psi\le c\varphi\) and their vectors, and the square root of a functional in our proof is his. \unitnumber{oa:affiliated-cone-positive-self-adjoint-factor}{Theorem} is the theorem of Kosaki \cite{OA.4.05:Kos82b,OA.4.05:Kos83b}, whose papers we know only from their abstracts. So the proof here may be different from his.
+\unitnumber{oa:a-family-of-radon-nikodym-theorems-with-a-parameter}{Theorem} is \cite[{Theorem~5}]{OA.4.05:Ara74}, and \unitnumber{oa:a-dominated-normal-positive-functional-admits-a-linear-cone-interval-representative-against-its-dominating}{Theorem} is one case of it. The first proof of \unitnumber{oa:a-dominated-normal-positive-functional-admits-a-linear-cone-interval-representative-against-its-dominating}{Theorem}, for \(s>0\), and \unitnumber{oa:the-derivative-of-the-vector-of-a-functional}{Theorem} are due to Iochum and Kosaki \cite[{Theorems~2.2.3, 2.2.7 and 2.3.2}]{OA.4.05:IK85}, who work with facially homogeneous cones. \unitnumber{oa:the-order-of-the-vectors-and-the-analytic-continuation-of-the-cocycle}{Theorem} and \unitnumber{oa:the-order-of-vectors-in-terms-of-the-self-polar-forms}{Corollary} are Connes's Lemma~3.13 in \cite{OA.4.05:Con74c}, equation (10) is his Lemma~3.12, and \unitnumber{oa:the-vectors-tjtjxi-are-dense-in-the-cone}{Corollary} is his Lemma~2.9. The equation \(\xi_\psi=b\,\xi_\varphi\) for \(\psi\le c\varphi\) is in \cite[{Theorem~3}]{OA.4.05:Ara74}, and the statement about the condition \(c_1\xi_\varphi\le\xi_\psi\le c_2\xi_\varphi\) is in \cite[{Theorem~6.3}]{OA.4.05:Ara73b}. Araki \cite[{Theorem~15}]{OA.4.05:Ara74} proved \unitnumber{oa:smaller-vectors-of-the-cone-have-the-form-tjtjxi}{Theorem} for functionals \(\psi\le c\varphi\) and their vectors, and the square root of a functional in our proof is his. \unitnumber{oa:affiliated-cone-positive-self-adjoint-factor}{Theorem} and, apart from the estimate in (a), \unitnumber{oa:products-tjt-xi-of-vectors-in-the-cone-with-unbounded-operators}{Corollary} are due to Kosaki. In \cite[{Theorem~2.3}]{OA.4.05:Kos82b} he proved that the cone consists of the vectors \(TJT\xi\) with closed operators \(T\) as in part (b) of the corollary, and in \cite{OA.4.05:Kos83b} that \(T\) can be chosen positive and self-adjoint. His proof uses the same vectors \(\zeta\) and \(\tau\). He finds \(\tau\) in another way, and he works with the closure of the operator \(x'\xi\mapsto x'\tau\), \(x'\in M'\), where we use Steps~3 and~4. He also shows that the vector \(t\xi\) is determined by \(\eta\), but the operator \(t\) is not, not even for \(M=B(H)\).
 
 \section[{The canonical implementation of automorphisms\finmark}]{The canonical implementation of automorphisms}\label{oa:OA.4.05:n-coneauto}
 
@@ -1877,7 +1958,7 @@ For \(M=B(H)\) this is Uhlmann's formula \(\operatorname{Tr}(h^{1/2}kh^{1/2})^{1
 \unitrefs{\cite{OA.4.05:Uhl76}}
 
 \begin{example}[{The inner product of the vectors in the natural cone is at most the fidelity}\unittag{0JQ1}]\label{oa:vectors-in-the-natural-cone-and-fidelity}
-Let \(\xi_\varphi\) and \(\xi_\psi\) be the representing vectors in the natural cone. Then \(\langle\xi_\varphi,\xi_\psi\rangle\le F(\varphi,\psi)\). In general this is not an equality. For matrices the left-hand side is \(\operatorname{Tr}(h^{1/2}k^{1/2})\) and the right-hand side is \(\operatorname{Tr}|h^{1/2}k^{1/2}|\). They are
+Let \(\xi_\varphi\) and \(\xi_\psi\) be the representing vectors in the natural cone. Then \(\langle\xi_\varphi,\xi_\psi\rangle\le F(\varphi,\psi)\). In general this is not an equality. For matrices and the densities \(h\) of \(\varphi\) and \(k\) of \(\psi\) the left-hand side is \(\operatorname{Tr}(h^{1/2}k^{1/2})\) and the right-hand side is \(\operatorname{Tr}|h^{1/2}k^{1/2}|\). They are
 equal only if \(h^{1/2}k^{1/2}\) is positive, that is, if \(h\) and \(k\) commute.
 \end{example}
 
@@ -4522,6 +4603,7 @@ it is the vector state of \(\xi\) transported from \(C^*(M,M')\).
 \let\chapter\section
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak03b}
+\bibitem[Cla26f]{OA.4.05:Cla26f} Claude (Anthropic), \emph{The commutator inequality \(\|[f(a),x]\|\le f(\|[a,x]\|)\) for operator monotone functions: a proof of conjectures of Pedersen and Herrera}, preprint, 2026, \url{https://hexagonmath.org/2612.06703}.
 \bibitem[Alb83]{OA.4.05:Alb83} P. M. Alberti, \emph{A note on the transition probability over \(C^*\)-algebras}, Lett. Math. Phys. \textbf{7} (1983), 25--32.
 \bibitem[AHS80]{OA.4.05:AHS80} E. M. Alfsen, H. Hanche-Olsen and F. W. Shultz, \emph{State spaces of \(C^*\)-algebras}, Acta Math. \textbf{144} (1980), 267--305.
 \bibitem[AS98]{OA.4.05:AS98} E. M. Alfsen and F. W. Shultz, \emph{On orientation and dynamics in operator algebras. Part I}, Comm. Math. Phys. \textbf{194} (1998), 87--108.
@@ -4539,10 +4621,12 @@ it is the vector state of \(\xi\) transported from \(C^*(M,M')\).
 \bibitem[CS78b]{OA.4.05:CS78b} Alain Connes and Erling Størmer, \emph{Homogeneity of the state space of factors of type III₁}, Journal of Functional Analysis 28, 1978.
 \bibitem[Con74c]{OA.4.05:Con74c} A. Connes, \emph{Caract\'erisation des espaces vectoriels ordonn\'es sous-jacents aux alg\`ebres de von Neumann}, Ann. Inst. Fourier (Grenoble) \textbf{24} (1974), no.~4, 121--155.
 \bibitem[Con75d]{OA.4.05:Con75d} A. Connes, \emph{A factor not anti-isomorphic to itself}, Ann. of Math. (2) \textbf{101} (1975), 536--554.
+\bibitem[DS37]{OA.4.05:DS37} R. J. Duffin and A. C. Schaeffer, \emph{Some inequalities concerning functions of exponential type}, Bull. Amer. Math. Soc. \textbf{43} (1937), 554--556.
 \bibitem[EL77]{OA.4.05:EL77} Edward G. Effros and E. Christopher Lance, \emph{Tensor products of operator algebras}, Advances in Mathematics 25, 1977.
 \bibitem[Eff65a]{OA.4.05:Eff65a} Edward G. Effros, \emph{The Borel space of von Neumann algebras on a separable Hilbert space}, 1965.
 \bibitem[EH79]{OA.4.05:EH79} D. E. Evans and H. Hanche-Olsen, \emph{The generators of positive semigroups}, J. Funct. Anal. \textbf{32} (1979), 207--212.
 \bibitem[FG99]{OA.4.05:FG99} C. A. Fuchs and J. van de Graaf, \emph{Cryptographic distinguishability measures for quantum-mechanical states}, IEEE Trans. Inform. Theory \textbf{45} (1999), 1216--1227.
+\bibitem[Gla62]{OA.4.05:Gla62} G. J. Glasser, \emph{Variance formulas for the mean difference and coefficient of concentration}, J. Amer. Statist. Assoc. \textbf{57} (1962), 648--654.
 \bibitem[Haa75a]{OA.4.05:Haa75a} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
 \bibitem[Haa75b]{OA.4.05:Haa75b} Uffe Haagerup, \emph{The standard form of von Neumann algebras}, 1975.
 \bibitem[Hel09b]{OA.4.05:Hel09b} E. Hellinger, \emph{Neue Begr\"undung der Theorie quadratischer Formen von unendlichvielen Ver\"anderlichen}, J. Reine Angew. Math. \textbf{136} (1909), 210--271.
