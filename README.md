@@ -29,6 +29,15 @@ research.
 On the website the finished sections are marked. Each of their statements has a page of its own, with its proofs, its references, what it uses and what uses
 it, and formal proofs in Lean where we know them.
 
+## Results of our own, and corrections to the literature
+
+The two are kept apart.
+
+- **Results.** Three papers came out of the second book. *Normal bimodule maps on dense subalgebras extend to operator valued weights, but not always with the same finite part* ([hexagon:2612.06641](https://hexagonmath.org/2612.06641)) and
+  *Every flow on a von Neumann algebra is the modular automorphism group of an operator valued weight* ([hexagon:2612.06603](https://hexagonmath.org/2612.06603)) answer questions of Haagerup. *The commutator inequality for operator monotone functions* ([hexagon:2612.06703](https://hexagonmath.org/2612.06703)) proves
+  conjectures of Pedersen and Herrera. The notes [*Extensions of results in M. Takesaki's Theory of Operator Algebras*](notes/takesaki-extensions/) list 112 places where a statement of those volumes can be carried further, by us or by others who are named.
+- **Corrections** to printed works stand in the [catalogue of mathematical errata](https://github.com/KokunoYumeto/mathematical-errata), those to Takesaki's volumes in [a document of their own](https://github.com/KokunoYumeto/mathematical-errata/tree/main/documents/takesaki-theory-of-operator-algebras).
+
 ## Ways to read it
 
 - **On the web:** [https://kokunoyumeto.github.io/operator-algebras-reference/](https://kokunoyumeto.github.io/operator-algebras-reference/). Every chapter opens with its main results. There is an
