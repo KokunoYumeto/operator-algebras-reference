@@ -1728,127 +1728,6 @@ Finally apply \href{https://kokunoyumeto.github.io/open-math-courses-public/cour
 \(\Lambda_\theta(xa_i)\to\Lambda_\theta(x)\) for every \(x\) in the full finite left ideal.
 \end{proof}
 
-\subsection{Relative commutants in the core and continuous decomposition}\label{oa:OA.4.03:s49}
-\begin{setting}{oa:OA.4.03:e107}
-\item \(Q\) is a nonzero von Neumann algebra with faithful normal semifinite weight \(\varphi\).
-\item Its regular core \(C_\varphi\) acts by \(\pi_\varphi(x)\xi(r)=\sigma^\varphi_{-r}(x)\xi(r)\) and left translations on \(L^{2}(\mathbb R,H)\) in a faithful normal representation.
-\item Fourier transform has kernel \(e^{-irq}/\sqrt{2\pi}\), the dual character is \(e^{-ist}\) and the paired Haar measures are \(dt\) and \(ds/(2\pi)\).
-\end{setting}
-\begin{proposition}[{Dual-weight modular conjugation of the modular core sends regular coefficients to the constant commutant algebra}\unittag{0A75}]\label{oa:rcc-core-modular-conjugation}
-\insetting{oa:OA.4.03:e107}
-First take the faithful normal GNS representation of an arbitrary faithful normal semifinite \(\varphi\). Denote its modular objects by \(J_\varphi,\Delta_\varphi\), and identify \(Q\) with its GNS image. \unitnumber{oa:opposite-weight-the-modular-group-of-a-faithful-normal-semifinite-weight-transports-its-full-finite-ide}{Proposition} gives
-\begin{equation*}
-\varphi\circ\sigma_t^\varphi=\varphi,\qquad
- \Lambda_\varphi(\sigma_t^\varphi(a))
-        =\Delta_\varphi^{it}\Lambda_\varphi(a)
-        \quad(a\in\mathfrak n_\varphi).
-\tag{RCC4.a}
-\end{equation*}
-
-\begin{equation*}
-\mathcal J_\varphi C_\varphi(Q)\mathcal J_\varphi
-       =C_\varphi(Q)'.
-\tag{RCC4.d}
-\end{equation*}
-Thus (RCC4.c) identifies the commutant of the full generated von Neumann algebra.
-\end{proposition}
-\unitrefs{\cite[{X §1 Lemma 1.15 and Theorem 1.17, pp. 248–251, polar data of the full dual weight in the regular representation}]{OA.4.03:Tak03a}; \cite[{VI §1 Theorem 1.19 and Lemmas 1.20–1.22, pp. 13–17, modular conjugation, normalization and the resolvent proof}]{OA.4.03:Tak03a}; \cite[{§10.2 Theorems 10.12–10.13, regular crossed products and dual weights}]{OA.4.03:Hia20a}}
-\begin{proof}
-We need the modular conjugation of the dual weight on the entire regular Hilbert space. \unitnumber{oa:dualgraph-balanced-relative-graph-products-give-a-continuous-pointwise-core-and-closability-of-th}{Statement} constructs, for a general action, the unitary
-\begin{equation*}
-V_r\Lambda_{\psi_r}(a)
-      =\Lambda_\varphi(\alpha_{-r}(a)),
- \qquad \psi_r=\varphi\circ\alpha_{-r}.
-\tag{RCC4.b}
-\end{equation*}
-For \(\alpha=\sigma^\varphi\), (RCC4.a) makes \(\psi_r=\varphi\) on the whole positive cone and \(V_r=\Delta_\varphi^{-ir}\) on a dense finite ideal, hence on all of \(H_\varphi\). The relative closed involution is now the ordinary \(S_\varphi\); its antiunitary polar factor is \(J_\varphi\). The real group has modular function \(1\). Substituting these facts in \unitlink{oa:dualgraph-the-full-dual-weight-involution-adjoint-positive-operator-and-borel-calculus-have-maxim}{full polar formula} gives
-\begin{equation*}
-[\mathcal J_\varphi\xi](r)
-       =\Delta_\varphi^{-ir}J_\varphi\xi(-r).
-\tag{RCC4.c}
-\end{equation*}
-This is an everywhere-defined antiunitary on \(L^2(\mathbb R,H_\varphi)\). The measurability and entire graph identification are part of GDW5: its involution is the closure of the full compact graph core, with both domain inclusions proved. \unitnumber{oa:dualgraph-the-full-left-multiplier-weight-recovers-the-exact-finite-ideal-and-normalizes-every-co}{Statement} identifies this graph with the GNS involution of the complete dual weight, including its whole finite ideal. The modular commutant theorem, proved in \unitnumber{oa:modular-full-algebra-provider-6}{Theorem} and applied to weights in \chapternumber{oa:OA.4.03}, therefore implies
-
-The antiunitary spectral identity in \unitnumber{oa:ci-section-3-source-bound-container}{Statement} is
-\begin{equation*}
-J_\varphi\Delta_\varphi^{it}
-       =\Delta_\varphi^{it}J_\varphi .
-\tag{RCC4.e}
-\end{equation*}
-The sign follows from \(J_\varphi\Delta_\varphi^zJ_\varphi
-=\Delta_\varphi^{-\overline z}\); for \(z=it\), the exponent is \(it\). Hence \(\mathcal J_\varphi^2=I\). To compute a conjugated coefficient, use (RCC4.c) twice:
-\begin{equation*}
-\begin{aligned}
- \bigl[\mathcal J_\varphi\pi_\varphi(x)\mathcal J_\varphi\xi\bigr](r)
- &=\Delta_\varphi^{-ir}J_\varphi
-        \sigma_r^\varphi(x)\Delta_\varphi^{ir}J_\varphi\xi(r)\\
- &=\Delta_\varphi^{-ir}J_\varphi
-        \Delta_\varphi^{ir}x\Delta_\varphi^{-ir}
-        \Delta_\varphi^{ir}J_\varphi\xi(r)\\
- &=J_\varphi xJ_\varphi\,\xi(r).
- \end{aligned}
-\tag{RCC4.f}
-\end{equation*}
-All modular powers here are bounded imaginary powers. The commutant theorem for \(Q\) now gives
-\begin{equation*}
-\mathcal J_\varphi\pi_\varphi(Q)\mathcal J_\varphi
-         =Q'\otimes1.
-\tag{RCC4.g}
-\end{equation*}
-\end{proof}
-
-\subsection{Sampling modular time in a discrete crossing}\label{oa:OA.4.03:s34}
-\begin{setting}{oa:OA.4.03:e108}
-\item \(M\) is a von Neumann algebra with faithful normal state \(\varphi\), \(T>0\), \(N=M\rtimes\mathbb Z\) for the automorphism \(\sigma_T^\varphi\), \(V\) the positive discrete shift, \(\psi=\varphi E\).
-\item The real dual action uses \(e^{-ist}\), real Haar measure \(dt\) and circle Haar probability.
-\end{setting}
-\begin{unit}[{The full Tomita operator reverses integer coordinates with a modular twist, and its positive part is coordinatewise}\unittag{0A76}]\label{oa:modular-integer-crossing-tomita-domain}
-\insetting{oa:OA.4.03:e108}
-Let \(S_\varphi\) and \(S_\psi\) denote the closed Tomita operators. A vector \(I_n a\xi\), with \(a\in M\), is the polynomial vector in (10) for \(x=\alpha^n(a)\). Taking its adjoint polynomial gives
-
-\begin{equation*}
-S_\psi(I_n a\xi)
-   =I_{-n}\alpha^n(a^*)\xi
-   =I_{-n}U_{nT}S_\varphi(a\xi).
-\tag{13}
-\end{equation*}
-
-The complete domain, including infinite coordinate families, is
-
-\begin{equation*}
-\begin{split}
- D(S_\psi)=\bigl\{\eta=(\eta_n):\;&\eta_n\in D(S_\varphi),\\
-                 &\sum_n\|S_\varphi\eta_n\|^2<\infty\bigr\},\\
- (S_\psi\eta)_{-n}&=U_{nT}S_\varphi\eta_n.
- \end{split}
-\tag{14}
-\end{equation*}
-
-Here \(\eta\in K\) already means \(\sum_n\|\eta_n\|^2<\infty\).
-\end{unit}
-\unitrefs{\cite[{X §1 Lemma 1.15 and Theorem 1.17, pp. 248–251, polar data of the full dual weight in the regular representation}]{OA.4.03:Tak03a}; \cite[{VI §1 closed conjugate-linear involution, its adjoint and polar decomposition preceding Definition 1.7, pp. 2–6}]{OA.4.03:Tak03a}}
-\begin{proof}
-To prove this domain equality, the operator displayed in (14) is closed: convergence in its graph implies convergence in every coordinate graph, and the proposed limit has the stated square-summable image. Truncating to finitely many coordinates converges in its graph norm. In each remaining coordinate, \(M\xi\) is a graph core for \(S_\varphi\), by FS03. Thus the finite vectors used in (13) are a graph core for (14). They are also a graph core for \(S_\psi\) by (12), proving equality.
-
-Define
-
-\begin{equation*}
-A=\bigoplus_{n\in\mathbb Z}\Delta_\varphi^{1/2},
- \qquad J_\psi(I_n\eta)=I_{-n}U_{nT}J_\varphi\eta.
-\tag{15}
-\end{equation*}
-
-The second map is an onto antiunitary. It squares to the identity since \(J_\varphi U_t=U_tJ_\varphi\), with this same time sign, as proved in FS04. The direct sum \(A\) is positive self-adjoint on its square-summable spectral domain: the spectral projections act coordinatewise, and their squared-integral domain test is exactly (14). Formula (13) and graph closure give \(S_\psi=J_\psi A\). Uniqueness of the full polar decomposition in FS04 now proves
-
-\begin{equation*}
-\Delta_\psi=\bigoplus_n\Delta_\varphi,
- \qquad \Delta_\psi^{it}=\bigoplus_n U_t.
-\tag{16}
-\end{equation*}
-
-In particular the domain of \(\Delta_\psi\) is the set of \(\eta\) with every \(\eta_n\in D(\Delta_\varphi)\) and \(\sum_n\|\Delta_\varphi\eta_n\|^2<\infty\). No boundedness of either modular operator has been assumed.
-\end{proof}
-
 \subsection{Central sequences for the dual action of a modular crossing}\label{oa:OA.4.03:s35}
 \begin{setting}{oa:OA.4.03:e109}
 \item \(A\) denotes an arbitrary von Neumann algebra with faithful normal state \(\rho\) in its standard representation.
@@ -2511,13 +2390,13 @@ elements; by (B5), \(\sigma^\varphi_t\) is the product of the \(\operatorname{Ad
 \bibitem[Ara63]{OA.4.03:Ara63} H. Araki, \emph{A lattice of von Neumann algebras associated with the quantum theory of a free Bose field}, J. Math. Phys. \textbf{4} (1963), 1343--1362.
 \bibitem[Ara64]{OA.4.03:Ara64} H. Araki, \emph{Von Neumann algebras of local observables for free scalar field}, J. Math. Phys. \textbf{5} (1964), 1--13.
 \bibitem[Ara74]{OA.4.03:Ara74} H. Araki, \emph{Some properties of modular conjugation operator of von Neumann algebras and a non-commutative Radon--Nikodym theorem with a chain rule}, Pacific J. Math. \textbf{50} (1974), 309--354.
-\bibitem[Arv74]{OA.4.03:Arv74} William Arveson, \emph{On groups of automorphisms of operator algebras}, Journal of Functional Analysis 15, 1974.
+\bibitem[Arv74]{OA.4.03:Arv74} W. Arveson, \emph{On groups of automorphisms of operator algebras}, J. Funct. Anal. \textbf{15} (1974), 217--243.
 \bibitem[BW75]{OA.4.03:BW75} J. J. Bisognano and E. H. Wichmann, \emph{On the duality condition for a Hermitian scalar field}, J. Math. Phys. \textbf{16} (1975), 985--1007.
 \bibitem[Bla17b]{OA.4.03:Bla17b} Bruce Blackadar, \emph{Operator Algebras}, Theory of C*-Algebras and von Neumann Algebras, Author revision, 8 February 2017.
 \bibitem[Bor92]{OA.4.03:Bor92} H.-J. Borchers, \emph{The CPT-theorem in two-dimensional theories of local observables}, Comm. Math. Phys. \textbf{143} (1992), 315--332.
 \bibitem[BR87]{OA.4.03:BR87} O. Bratteli and D. W. Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 1}, second edition, Springer, 1987.
 \bibitem[BGL02]{OA.4.03:BGL02} R. Brunetti, D. Guido and R. Longo, \emph{Modular localization and Wigner particles}, Rev. Math. Phys. \textbf{14} (2002), 759--785.
-\bibitem[CZ76]{OA.4.03:CZ76} Ioana Ciorănescu and László Zsidó, \emph{Analytic generators for one-parameter groups}, 1976.
+\bibitem[CZ76]{OA.4.03:CZ76} I. Cior\u anescu and L. Zsid\'o, \emph{Analytic generators for one-parameter groups}, T\^ohoku Math. J. (2) \textbf{28} (1976), 327--362.
 \bibitem[Com71]{OA.4.03:Com71} François Combes, \emph{Poids associé à une algèbre hilbertienne à gauche}, Compositio Mathematica 23, 1971.
 \bibitem[AS85a]{OA.4.03:AS85a} Alain Connes, Uffe Haagerup and Erling Størmer, \emph{Diameters of state spaces of type III factors}, 1985.
 \bibitem[CNT87]{OA.4.03:CNT87} Alain Connes, Heide Narnhofer and Walter Thirring, \emph{Dynamical entropy of C* algebras and von Neumann algebras}, Communications in Mathematical Physics 112, 1987.

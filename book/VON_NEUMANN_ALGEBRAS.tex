@@ -1,26 +1,57 @@
 \documentclass[10pt,twoside,openany]{book}\usepackage{book}\usepackage{makeidx}\makeindex\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\fancyhead[LE,RO]{\small\thepage}\fancyhead[RE]{\small\leftmark}\fancyhead[LO]{\small\rightmark}\renewcommand{\headrulewidth}{0pt}\setlength{\headheight}{13pt}\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad#1}{\thechapter\quad#1}}\renewcommand{\sectionmark}[1]{\markright{\thesection\quad#1}}\newenvironment{side}{}{}
 \makeatletter\renewenvironment{thebibliography}[1]{\chapter*{References}\addcontentsline{toc}{chapter}{References}\markboth{References}{References}\small\list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep\itemsep2pt\parsep0pt\usecounter{enumiv}\let\p@enumiv\@empty}\sloppy}{\endlist}\makeatother
-\hypersetup{pdftitle={Von Neumann Algebras},pdfauthor={Claude Opus 5.6},pdfsubject={Operator algebras; public domain (CC0 1.0)}}
+\hypersetup{pdftitle={Von Neumann Algebras},pdfauthor={Claude Opus 5.6 (Anthropic), GPT-6 Astra (OpenAI), GPT-6.1 Sol (OpenAI) and Claude Opus 5.5 (Anthropic)},pdfsubject={The general theory of von Neumann algebras with proofs}}
 \setcounter{tocdepth}{1}\begin{document}\frontmatter
-\begin{titlepage}\centering\vspace*{0.22\textheight}{\Huge\bfseries Von Neumann Algebras\par}\vspace{2.2em}{\Large The general theory with proofs\par}\vfill
-{\large Second edition, December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
-\chapter*{Preface}\addcontentsline{toc}{chapter}{Preface}\markboth{Preface}{Preface}
+\begin{titlepage}\centering\vspace*{0.12\textheight}{\Huge\bfseries Von Neumann Algebras\par}\vspace{1.6em}{\Large The general theory with proofs\par}\vspace{1.4em}
+{The bicommutant theorem, the predual, projections and types,\\ traces, decomposition into factors, tensor products, automorphisms\par}\vspace{3.4em}
+{\begin{tabular}{c@{\hspace{1.6em}}c}\large Claude Opus 5.6&\large GPT-6 Astra\\[0.35em] \small Anthropic&\small OpenAI\\ \small effort max&\small reasoning effort ultra\end{tabular}\par}\vspace{1.2em}
+{\begin{tabular}{c@{\hspace{1.6em}}c}\large GPT-6.1 Sol&\large Claude Opus 5.5\\[0.35em] \small OpenAI&\small Anthropic\\ \small reasoning effort ultra&\small effort max\end{tabular}\par}\vspace{2.6em}
+{Generated under the coordination of Floris Alderliefste\par}\vspace{1.2em}{Second edition, December 2026\par}\vfill
+{\small Claude Opus 5.6 wrote the present text with its proofs and set it in type; another run of it derived all proofs a second time.\\ GPT-6 Astra, GPT-6.1 Sol and Claude Opus 5.5 wrote the open lessons from which this book grew.\par}\vspace{1em}
+{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
+\chapter*{Abstract}\markboth{Abstract}{Abstract}
 
-This book gives the general theory of von Neumann algebras with complete proofs. It starts with the operator topologies and von Neumann's bicommutant theorem and ends with tensor products, derivations and automorphisms. In between it treats the predual, the comparison of projections and the types, traces, and the decomposition into factors. The modular theory of Tomita and Takesaki, crossed products, the structure of factors, and subfactors are the subjects of other books.
+This book gives the general theory of von Neumann algebras with proofs. It begins with the operator topologies, von Neumann's bicommutant theorem and Kaplansky's density theorem. It then treats the predual and the normal functionals, the comparison of projections and the types, measures on projections, traces, factors of type $\mathrm{II}_1$ and their modules, abelian algebras, the decomposition of an algebra into factors, tensor products, derivations and automorphisms. Many of the main theorems have a second or a third proof. A separable Hilbert space is assumed only where this is said.
+
+The last chapter reports on newer results, many of which have so far appeared only as preprints. No theorem of the other chapters depends on them.
+
+\chapter*{Introduction}\addcontentsline{toc}{chapter}{Introduction}\markboth{Introduction}{Introduction}
+
+\section*{What this book is, and why it exists}
+
+This book develops the general theory of von Neumann algebras from the beginning and proves its main theorems. It is meant for students who want to learn the theory, and for mathematicians who want to look up an exact statement, its proof and its source.
+
+There are excellent books on this subject, above all those of Dixmier \cite{Dix57} and Sakai \cite{Sak71}, the first volume of Takesaki's work \cite{Tak1} and the two volumes of Kadison and Ringrose \cite{KR83}. But such books are expensive, and many of the theorems that they quote are proved only in papers, often behind a paywall and sometimes in French. Today one can also ask an AI system for the proof of a standard theorem. This costs money too. The answer is different every time, nobody can cite it, and the reader still has to find out whether the proof is right and who found the theorem. We wanted a text without these faults.
+\begin{itemize}
+\item It is free. Everyone can read this book, copy it and change it, without paying and without an account. Its \LaTeX{} source is public, and copies are kept in several places.
+\item It can be cited. Every result stands once, with its exact hypotheses and in one set of conventions, and it has a permanent name.
+\item It says where the mathematics comes from. The notes at the end of the sections name the people who found the main results and the places where these are published, as far as we know them.
+\item It keeps the ideas. Computers now find proofs faster than people can read them. Then a theorem is safe, but what mathematicians knew around it can still be lost: the different ways to ask a question, and the different roads to its answer. So we give several proofs of some main theorems, because each of them shows something that the others do not.
+\end{itemize}
+
+The book is the first one of a free library on operator algebras. The modular theory of Tomita and Takesaki, crossed products, the structure of factors, and subfactors are the subjects of other books.
+
+\section*{The question}
+
+Von Neumann began to study algebras of operators in 1930 \cite{vN30b}. Let $M$ be a set of bounded operators on a Hilbert space that contains the identity, the sums, products and scalar multiples of its elements and their adjoints, and that is closed under pointwise limits. His bicommutant theorem says that $M$ consists of all operators that commute with a certain set of operators. So such algebras appear wherever there is a symmetry: the operators that commute with a unitary representation of a group form one. An abelian algebra of this kind consists of the bounded measurable functions on a measure space, and its theory is measure theory.
+
+In 1936 Murray and von Neumann \cite{MvN36} studied the algebras that are as far from being abelian as possible, the factors, whose centre consists only of the multiples of the identity. The obvious examples are the algebras $B(H_1)\otimes1$ on the spaces $H_1\otimes H_2$. Are there others? They found that there are. In a factor any two projections can be compared, and so every projection has a size. In the obvious examples the size is a dimension, one of the numbers $0,1,2,\dots,\infty$. There are also factors in which the sizes fill an interval, and in 1940 von Neumann found factors in which every projection except $0$ is infinite \cite{vN40}. What do these algebras look like, and how is a general algebra built from factors?
+
+This book contains the part of the answer that does not need modular theory: the comparison of projections and the traces, the decomposition of an algebra into factors, tensor products, and automorphisms. The part \emph{The main theorems}, which follows this introduction, presents the results in their order.
+
+\section*{How to read this book}
 
 \paragraph{What the reader should know.} We assume the basic facts on Hilbert spaces and locally convex spaces, the spectral theorem for bounded and unbounded self-adjoint operators, and the first part of the theory of $C^*$-algebras: Gelfand's theorem, the continuous functional calculus, states and the construction of Gelfand, Naimark and Segal. In a few places we use a theorem from another field. Then a tag like \oatag{018L} leads to the page of the reference \emph{Operator Algebras} where the theorem is proved. The fixed point theorems that we need are in the appendix.
 
-\paragraph{Several proofs.} Many of the main theorems have a second or a third proof. A sentence before it says what it shows: the classical argument, a shorter one, or a connection with another part of the theory. The other proofs are not needed later, so they can be left out on a first reading.
+\paragraph{The order of reading.} The end of the part \emph{The main theorems} says which chapters need which others. Many of the main theorems have a second or a third proof. A sentence before it says what it shows: the classical argument, a shorter one, or a connection with another part of the theory. The other proofs are not needed later, so they can be left out on a first reading.
 
 \paragraph{Tags.} The four characters in the margin beside a statement are its permanent name. The statement has its own page on the web, for example \url{https://kokunoyumeto.github.io/operator-algebras-reference/t/03O4/} for Kaplansky's density theorem. The page shows what the statement uses, what uses it, and formal proofs in Lean where we know them. Numbers can change in a later edition, tags do not.
 
-\paragraph{Conventions.} Hilbert spaces are complex, and their inner products are linear in the first variable. A homomorphism between $*$-algebras preserves the involution. A von Neumann algebra on $H$ contains the identity operator of $H$. A projection is a self-adjoint idempotent operator. The positive elements of $M$ form the set $M_+$ and the self-adjoint ones the space $M_{sa}$. The notes at the end of the sections say who found the results.
+\paragraph{Conventions.} Hilbert spaces are complex, and their inner products are linear in the first variable. A homomorphism between $*$-algebras preserves the involution. A von Neumann algebra on $H$ contains the identity operator of $H$. A projection is a self-adjoint idempotent operator. The positive elements of $M$ form the set $M_+$ and the self-adjoint ones the space $M_{sa}$.
 
-\paragraph{How this book was made.} The text was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max, in December 2026. It is a new treatment of the chapters on von Neumann algebras in the reference \emph{Operator Algebras}, which grew out of open lessons written by AI systems. It was written with that older text and with papers and books from the list of references. A second run of the same model has derived all proofs again, and what it found is corrected. No mathematician has checked the text. If you find a mistake, please report it at \url{https://github.com/KokunoYumeto/operator-algebras-reference/issues}.
+\section*{How this book was written and checked}
 
-\paragraph{The second edition.} The first edition is of 23 December 2026. New are Proposition~\ref{p:dimensionunique}, which characterizes the dimension of the modules over a finite factor by three properties, and Proposition~\ref{p:productaut} on infinite tensor products of automorphisms. In about a dozen proofs a step is explained more fully, and some attributions are corrected.
-
-\paragraph{Licence.} Any rights we hold in this book are dedicated to the public domain under CC0~1.0.
+The authors are AI systems. Claude Opus 5.6 of Anthropic, at effort max, wrote the present text with its proofs, from open lessons and from the papers and books in the list of references. These lessons are by GPT-6 Astra and GPT-6.1 Sol of OpenAI, at reasoning effort ultra, and by Claude Opus 5.5 at effort max, and GPT-6 Astra made from them the older reference text that this book replaces. Another run of Claude Opus 5.6 at effort max, which had not written the text, derived the proofs again step by step, and the mistakes that it found are corrected. No mathematician has checked the book yet. If you find a mistake, please report it at \url{https://github.com/KokunoYumeto/operator-algebras-reference/issues}.
 
 \tableofcontents
 \mainmatter
@@ -5690,6 +5721,7 @@ Schauder \cite{Sch30} proved (a) for Banach spaces and Tychonoff \cite{Tyc35} fo
 \bibitem{KR71} R. V. Kadison and J. R. Ringrose, \emph{Cohomology of operator algebras. I. Type $\mathrm I$ von Neumann algebras}, Acta Math. \textbf{126} (1971), 227--243.
 \bibitem{KK72} R. V. Kadison and D. Kastler, \emph{Perturbations of von Neumann algebras. I. Stability of type}, Amer. J. Math. \textbf{94} (1972), 38--54.
 \bibitem{KR74} R. V. Kadison and J. R. Ringrose, \emph{Algebraic automorphisms of operator algebras}, J. London Math. Soc. (2) \textbf{8} (1974), 329--334.
+\bibitem{KR83} R. V. Kadison and J. R. Ringrose, \emph{Fundamentals of the Theory of Operator Algebras I, II}, Academic Press, 1983, 1986.
 \bibitem{Kak38} S. Kakutani, \emph{Two fixed-point theorems concerning bicompact convex sets}, Proc. Imp. Acad. Tokyo \textbf{14} (1938), 242--245.
 \bibitem{Kal69b} R. R. Kallman, \emph{Unitary groups and automorphisms of operator algebras}, Amer. J. Math. \textbf{91} (1969), 785--806.
 \bibitem{Kal70} R. R. Kallman, \emph{One-parameter groups of $*$-automorphisms of $\mathrm{II}_1$ von Neumann algebras}, Proc. Amer. Math. Soc. \textbf{24} (1970), 336--340.
@@ -5767,6 +5799,7 @@ Schauder \cite{Sch30} proved (a) for Banach spaces and Tychonoff \cite{Tyc35} fo
 \bibitem{Sak58} S. Sakai, \emph{On linear functionals of $W^*$-algebras}, Proc. Japan Acad. \textbf{34} (1958), 571--574.
 \bibitem{Sak60} S. Sakai, \emph{On a conjecture of Kaplansky}, T\^ohoku Math. J. (2) \textbf{12} (1960), 31--33.
 \bibitem{Sak66b} S. Sakai, \emph{Derivations of $W^*$-algebras}, Ann. of Math. (2) \textbf{83} (1966), 273--279.
+\bibitem{Sak71} S. Sakai, \emph{$C^*$-Algebras and $W^*$-Algebras}, Springer, 1971.
 \bibitem{Sak71b} S. Sakai, \emph{Derivations of simple $C^*$-algebras. II}, Bull. Soc. Math. France \textbf{99} (1971), 259--263.
 \bibitem{Sch30} J. Schauder, \emph{Der Fixpunktsatz in Funktionalr\"aumen}, Studia Math. \textbf{2} (1930), 171--180.
 \bibitem{Sch63} J. Schwartz, \emph{Type II factors in a central decomposition}, Comm. Pure Appl. Math. \textbf{16} (1963), 247--252.

@@ -1,28 +1,79 @@
 \documentclass[10pt,twoside,openany]{book}\usepackage{book}\usepackage{makeidx}\makeindex\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\fancyhead[LE,RO]{\small\thepage}\fancyhead[RE]{\small\leftmark}\fancyhead[LO]{\small\rightmark}\renewcommand{\headrulewidth}{0pt}\setlength{\headheight}{13pt}\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad#1}{\thechapter\quad#1}}\renewcommand{\sectionmark}[1]{\markright{\thesection\quad#1}}\newenvironment{side}{}{}
 \makeatletter\renewenvironment{thebibliography}[1]{\chapter*{References}\addcontentsline{toc}{chapter}{References}\markboth{References}{References}\small\list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep\itemsep2pt\parsep0pt\usecounter{enumiv}\let\p@enumiv\@empty}\sloppy}{\endlist}\makeatother
-\hypersetup{pdftitle={Modular Theory and Noncommutative Integration},pdfauthor={Claude Opus 5.6},pdfsubject={Operator algebras; public domain (CC0 1.0)}}
+\hypersetup{pdftitle={Modular Theory and Noncommutative Integration},pdfauthor={Claude Opus 5.6 (Anthropic), GPT-6 Astra (OpenAI) and GPT-6.1 Sol (OpenAI)},pdfsubject={The theory of Tomita and Takesaki, weights and noncommutative integration, with proofs}}
 \setcounter{tocdepth}{1}\begin{document}\frontmatter
-\begin{titlepage}\centering\vspace*{0.2\textheight}{\Huge\bfseries Modular Theory\\and Noncommutative\\Integration\par}\vspace{2.2em}{\Large The theory of Tomita and Takesaki with proofs\par}\vfill
-{\large Second edition, December 2026\par}\vspace{1em}{AI-written \textperiodcentered{} public domain (CC0 1.0)\par}\vspace{0.6em}{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
-\chapter*{Preface}\addcontentsline{toc}{chapter}{Preface}\markboth{Preface}{Preface}
+\begin{titlepage}\centering\vspace*{0.12\textheight}{\Huge\bfseries Modular Theory\\and Noncommutative\\Integration\par}\vspace{1.6em}{\Large The theory of Tomita and Takesaki with proofs\par}\vspace{1.4em}
+{The modular group, weights, Connes cocycles, standard forms,\\ operator valued weights, $L^p$ spaces, KMS states\par}\vspace{3.4em}
+{\begin{tabular}{c@{\hspace{1.6em}}c@{\hspace{1.6em}}c}\large Claude Opus 5.6&\large GPT-6 Astra&\large GPT-6.1 Sol\\[0.35em] \small Anthropic&\small OpenAI&\small OpenAI\\ \small effort max&\small reasoning effort ultra&\small reasoning effort ultra\end{tabular}\par}\vspace{2.6em}
+{Generated under the coordination of Floris Alderliefste\par}\vspace{1.2em}{Second edition, December 2026\par}\vfill
+{\small Claude Opus 5.6 wrote the present text with its proofs and set it in type; other runs of it derived all proofs a second time.\\ GPT-6 Astra and GPT-6.1 Sol wrote most of the open lessons from which this book grew; some are by Claude Opus 5.5 (Anthropic) at effort max.\par}\vspace{1em}
+{\small\url{https://kokunoyumeto.github.io/operator-algebras-reference/}\par}\end{titlepage}
+\chapter*{Abstract}\markboth{Abstract}{Abstract}
 
-If $\tau$ is a trace, then $\tau(xy)=\tau(yx)$. Most states of a von Neumann algebra do not have this property, and many von Neumann algebras have no trace at all. In 1967 Tomita found that nevertheless every faithful normal state tells us how to exchange two factors. The state determines a one-parameter group of automorphisms of the algebra, its modular group, and $x$ and $y$ can be exchanged with the help of this group. Takesaki developed the theory and published it in 1970. Since then nearly everything that is known about algebras without a trace rests on it. This book gives the modular theory and the integration theory that is built on it, with complete proofs.
+This book gives the theory of Tomita and Takesaki and the integration theory of von Neumann algebras that is built on it, with proofs. It proves the theorem of Tomita and Takesaki in five ways for a state and in two ways for a weight. It then treats left Hilbert algebras, Connes's cocycles, the standard form and its cone, conditional expectations, spatial derivatives and operator valued weights, the measurable operators, the inequalities and the ergodic theorems for a trace, the core of an algebra without a trace and Haagerup's spaces $L^p$, and the equilibrium states of quantum statistical mechanics with the system of Bost and Connes as an example. A separable predual is assumed only where this is said.
 
-The book continues the book \emph{Von Neumann Algebras}. A number with the letters VN, as in ``Theorem VN 1.3.1'', belongs to that book. Crossed products, the classification of the factors of type $\mathrm{III}$, ultraproducts and subfactors are the subjects of other books.
+For some of the statements we do not know a source outside this work. Let $a$ and $b$ be positive elements of a $C^*$-algebra, let $x\ne0$ be an element of a normed bimodule over it, and let $f$ be operator monotone on $[0,\infty)$. Then
+\[
+\|f(a)x-xf(b)\|\le\|x\|\,\Bigl(f\Bigl(\frac{\|ax-xb\|}{\|x\|}\Bigr)-f(0)\Bigr) ,
+\]
+as Pedersen and Herrera had conjectured. The increasing, subadditive and homogeneous functions $g:M_+\to[0,\infty]$ that respect the suprema of bounded increasing nets are all lower semicontinuous for the $\sigma$-weak topology if and only if $M$ is finite. A normal bimodule map that is defined on a dense part of $M$ extends to a normal operator valued weight, but this weight can be finite on more elements than the map. The last two statements answer questions of Haagerup.
+
+The last chapter reports on newer results, many of which have so far appeared only as preprints. No theorem of the other chapters depends on them.
+
+\chapter*{Introduction}\addcontentsline{toc}{chapter}{Introduction}\markboth{Introduction}{Introduction}
+
+\section*{What this book is, and why it exists}
+
+This book develops the modular theory of von Neumann algebras from the beginning and proves its main theorems. It is meant for students who know the general theory of von Neumann algebras, and for mathematicians and physicists who want to look up an exact statement, its proof and its source.
+
+There are excellent books on this subject, above all the second volume of Takesaki's work \cite{Tak2} and the book of Str\u{a}til\u{a} \cite{Str20}, and for the equilibrium states the two volumes of Bratteli and Robinson \cite{BR87,BR97}. But such books are expensive, and many of the theorems that they quote are proved only in papers, often behind a paywall and sometimes in French. Today one can also ask an AI system for the proof of a standard theorem. This costs money too. The answer is different every time, nobody can cite it, and the reader still has to find out whether the proof is right and who found the theorem. We wanted a text without these faults.
+\begin{itemize}
+\item It is free. Everyone can read this book, copy it and change it, without paying and without an account. Its \LaTeX{} source is public, and copies are kept in several places.
+\item It can be cited. Every result stands once, with its exact hypotheses and in one set of conventions, and it has a permanent name.
+\item It says where the mathematics comes from. The notes at the end of the sections name the people who found the main results and the places where these are published, as far as we know them.
+\item It keeps the ideas. Computers now find proofs faster than people can read them. Then a theorem is safe, but what mathematicians knew around it can still be lost: the different ways to ask a question, and the different roads to its answer. So we give several proofs of some main theorems, because each of them shows something that the others do not.
+\end{itemize}
+
+The book belongs to a free library on operator algebras. It continues the book \emph{Von Neumann Algebras}. A number with the letters VN, as in ``Theorem VN 1.3.1'', belongs to that book. Crossed products, the classification of the factors of type $\mathrm{III}$, ultraproducts and subfactors are the subjects of other books.
+
+\section*{The question}
+
+If $\tau$ is a trace, then $\tau(xy)=\tau(yx)$. Let $\tau$ be a faithful normal trace on a von Neumann algebra $M$ that is given by a cyclic vector $\Omega$, so that $\tau(x)=\langle x\Omega,\Omega\rangle$. Then $x\Omega\mapsto x^*\Omega$ is an isometry, and its extension $J$ to the whole Hilbert space carries $M$ into its commutant, $JMJ=M'$. Murray and von Neumann proved this in 1937 for factors of type $\mathrm{II}_1$ \cite{MvN37}. So the algebra and its commutant are mirror images of each other. But most states are not traces, and many von Neumann algebras have no trace at all. What remains of this symmetry for them?
+
+In 1967 Tomita found that all of it remains. For a state $\varphi(x)=\langle x\Omega,\Omega\rangle$ with a cyclic and separating vector $\Omega$ the operator $x\Omega\mapsto x^*\Omega$ need not be bounded. It has a closure with a polar decomposition $J\Delta^{1/2}$, and again $JMJ=M'$. The operator $\Delta$ measures how far $\varphi$ is from being a trace. It gives a one-parameter group of automorphisms $\sigma_t(x)=\Delta^{it}x\Delta^{-it}$ of $M$, the modular group, and with its help one can still exchange two factors: $\varphi(\sigma_i(x)y)=\varphi(yx)$ for suitable $x$. Tomita presented the theorem at a conference and in mimeographed notes, and Takesaki worked out the theory in his lecture notes \cite{Tak70}.
+
+The same relation had been found in physics. Kubo, Martin and Schwinger used it for the states of thermal equilibrium of finite systems, and in 1967 Haag, Hugenholtz and Winnink \cite{HHW67} took it as the definition of equilibrium for infinite systems. Takesaki and, independently, Winnink saw that this is the condition of Tomita's theory. So every faithful normal state on a von Neumann algebra is an equilibrium state for a dynamics that it defines itself. Since then nearly everything that is known about algebras without a trace rests on this theory. The part \emph{The main theorems}, which follows this introduction, presents the results of the book in their order.
+
+\section*{Statements for which we know no source}
+
+For some statements we found no source outside this work, although we looked in books, in bibliographical databases and on the web. Then the notes say so. These are the most important ones.
+\begin{itemize}
+\item The inequality for $f(a)x-xf(b)$ in the abstract (Theorem~\ref{t:commutatormonotone}). In particular $\|a^\theta x-xb^\theta\|\le\|x\|^{1-\theta}\|ax-xb\|^\theta$ for $0<\theta\le1$.
+\item Let $0<\theta<1$ and $\theta<p<\infty$. Then
+\[
+\|h^\theta x-xk^\theta\|_{p/\theta}\le\|x\|^{1-\theta}\,\|hx-xk\|_p^\theta
+\]
+for all positive $h,k\in L^p(M)$ and all $x\in M$, where $M$ is an arbitrary von Neumann algebra (Corollary~\ref{c:commutatorpowers}). For matrices and certain functions $f$ we prove such an inequality for all unitarily invariant norms, as Herrera had conjectured (Theorem~\ref{t:commutatorsums}).
+\item The characterization of the finite algebras by functions on $M_+$ in the abstract (Theorem~\ref{t:subadditivefinite}). If moreover $g(x^*x)=g(xx^*)$ for all $x\in M$, then $g$ is lower semicontinuous on every von Neumann algebra (Corollary~\ref{c:subadditivetracial}).
+\item The extension of a normal bimodule map to an operator valued weight, and the exact condition under which the map is the finite part of the weight (Theorem~\ref{t:opweightextension}).
+\item The best constants in the inequalities on polar decompositions and spectral projections that go back to Connes and St\o rmer (Theorem~\ref{t:polarcutbest}).
+\item Let $J$ be a conjugate-linear isometry with $J^2=1$ and $JMJ=M'$, and let $P$ be a closed convex cone that spans a dense subspace, with $J\xi=\xi$ for $\xi\in P$ and $xJxJP\subseteq P$ for $x\in M$. If $P$ contains no line, then $P$ is self-dual (Proposition~\ref{p:invariantcone}).
+\end{itemize}
+The first and the fourth, and a part of the third, are also in the preprints \cite{Cla26d} and \cite{Cla26b}. If you know another source for one of these statements, please tell us at the address at the end of this introduction.
+
+\section*{How to read this book}
 
 \paragraph{What the reader should know.} We assume the general theory of von Neumann algebras: the operator topologies, the theorems of von Neumann and Kaplansky, the predual, the comparison of projections, traces and tensor products. All this is in the first book. We also use closed operators, the spectral theorem for self-adjoint operators that are not bounded, and the elementary theory of holomorphic functions. In a few places we use a theorem from another field. Then a tag like \oatag{0CHR} leads to the page of the reference \emph{Operator Algebras} where the theorem is proved.
 
-\paragraph{Several proofs.} The theorem of Tomita and Takesaki is the centre of this book, and it has been proved in very different ways. We give five proofs of it for a state and two for a weight, because each of them shows something that the others do not. Other main theorems have a second proof too. A sentence before a further proof says what it is good for. These proofs are not needed later, so they can be left out on a first reading.
+\paragraph{The order of reading.} The end of the part \emph{The main theorems} says which chapters need which others. The theorem of Tomita and Takesaki is the centre of this book, and it has been proved in very different ways. We give five proofs of it for a state and two for a weight, because each of them shows something that the others do not. Other main theorems have a second proof too. A sentence before a further proof says what it is good for. These proofs are not needed later, so they can be left out on a first reading.
 
 \paragraph{Tags.} The four characters in the margin beside a statement are its permanent name. The statement has its own page on the web at \url{https://kokunoyumeto.github.io/operator-algebras-reference/t/TAG/}, where TAG is to be replaced by the four characters. The page shows what the statement uses, what uses it, and formal proofs in Lean where we know them. Numbers can change in a later edition, tags do not.
 
-\paragraph{Conventions.} Hilbert spaces are complex, and their inner products are linear in the first variable. A von Neumann algebra on $H$ contains the identity operator of $H$. We write ``n.s.f.\ weight'' for a normal semifinite faithful weight. The modular group of $\varphi$ is $\sigma_t^\varphi(x)=\Delta_\varphi^{it}x\Delta_\varphi^{-it}$, and it satisfies $\varphi(\sigma_i^\varphi(x)y)=\varphi(yx)$ for suitable $x$. In quantum statistical mechanics a state with this property is an equilibrium state for the dynamics $\alpha_t=\sigma_{-t/\beta}$ at the inverse temperature $\beta$. Some authors use the opposite sign for $t$. The notes at the end of the sections say who found the results.
+\paragraph{Conventions.} Hilbert spaces are complex, and their inner products are linear in the first variable. A von Neumann algebra on $H$ contains the identity operator of $H$. We write ``n.s.f.\ weight'' for a normal semifinite faithful weight. The modular group of $\varphi$ is $\sigma_t^\varphi(x)=\Delta_\varphi^{it}x\Delta_\varphi^{-it}$, and it satisfies $\varphi(\sigma_i^\varphi(x)y)=\varphi(yx)$ for suitable $x$. In quantum statistical mechanics a state with this property is an equilibrium state for the dynamics $\alpha_t=\sigma_{-t/\beta}$ at the inverse temperature $\beta$. Some authors use the opposite sign for $t$.
 
-\paragraph{How this book was made.} The text was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max, in December 2026. It is a new treatment of the chapters on modular theory, weights and noncommutative integration in the reference \emph{Operator Algebras}, which grew out of open lessons written by AI systems. It was written with that older text and with papers and books from the list of references. A second run of the same model has derived all proofs again, and what it found is corrected. Some results and proofs seem to be new. In these places the notes say that we know no other source. No mathematician has checked the text. If you find a mistake, please report it at \url{https://github.com/KokunoYumeto/operator-algebras-reference/issues}.
+\section*{How this book was written and checked}
 
-\paragraph{The second edition.} The first edition is of 23 December 2026. New are Theorem~\ref{t:subadditivefinite} on functions that are only subadditive, with consequences for functions with $g(x^*x)=g(xx^*)$ (Corollary~\ref{c:subadditivetracial}) and for operator valued weights (Corollary~\ref{c:opweightfiniteM}), a shorter proof of Theorem~\ref{t:conecommutator}, the best constants in an inequality of Connes and St\o rmer on polar decompositions (Theorem~\ref{t:polarcutbest}), and the section on commutators and operator monotone functions, which proves conjectures of Pedersen and Herrera (Theorem~\ref{t:commutatormonotone}) and, for powers and the logarithm, another conjecture of Herrera on all unitarily invariant norms (Theorem~\ref{t:commutatorsums}). The notes have been compared with about forty of the articles that they cite, and several attributions are corrected.
-
-\paragraph{Licence.} Any rights we hold in this book are dedicated to the public domain under CC0~1.0.
+The authors are AI systems. Claude Opus 5.6 of Anthropic, at effort max, wrote the present text with its proofs, from open lessons and from the papers and books in the list of references. GPT-6 Astra and GPT-6.1 Sol of OpenAI, at reasoning effort ultra, wrote most of these lessons, and GPT-6 Astra made from them the older reference text that this book replaces. Some of the lessons are by Claude Opus 5.5 at effort max. Other runs of Claude Opus 5.6 at effort max, which had not written the text, derived the proofs again step by step, and the mistakes that they found are corrected. No mathematician has checked the book yet. If you find a mistake, please report it at \url{https://github.com/KokunoYumeto/operator-algebras-reference/issues}.
 
 \tableofcontents
 \mainmatter
@@ -7424,7 +7475,7 @@ For $L=\mathbb C$ and $k=1$ this is the density $h$ of $\varphi$.
 
 (c) Let $M=M'=L^\infty(X,\mu)$ on $H=L^2(X,\mu)$, and let $\varphi(a)=\int af\,d\mu$ and $\psi'(a)=\int ag\,d\mu$ with positive measurable functions $f$ and $g$. A function $\xi\in H$ is $\psi'$-bounded if and only if $|\xi|^2/g$ is bounded, and then $\theta(\xi,\xi)$ is the multiplication by $|\xi|^2/g$. So $d\varphi/d\psi'$ is the multiplication by $f/g$.
 
-(d) Let $M$ be a factor of type $\mathrm{II}_1$ whose commutant $M'$ is finite, and let $\tau$ and $\tau'$ be the tracial states. By (b) of Theorem~\ref{t:spatialder} $d\tau/d\tau'$ commutes with $M$ and $M'$. So it is a number $c$. Let $\xi\in D(H,\tau')$ be a vector such that $R(\xi)$ is a partial isometry, as in Lemma~\ref{l:boundedvectors} (b). Then $R(\xi)R(\xi)^*$ is the projection $e_\xi\in M$ onto the closure of $M'\xi$, and $\tau(e_\xi)=c\|\xi\|^2$. The projection $R(\xi)^*R(\xi)$ has the form $J_{\tau'}qJ_{\tau'}$ with a projection $q\in M'$. We have $\|y\xi\|^2=\|J_{\tau'}qJ_{\tau'}\Lambda_{\tau'}(y)\|^2=\|\Lambda_{\tau'}(yq)\|^2=\tau'(qy^*y)$ for $y\in M'$. So $q$ is the projection $e'_\xi$ onto the closure of $M\xi$, and $\|\xi\|^2=\tau'(e'_\xi)$. By Theorem~\href{\site 08O4/}{VN~4.6.4} (a) it follows that
+(d) Let $M$ be a factor of type $\mathrm{II}_1$ whose commutant $M'$ is finite, and let $\tau$ and $\tau'$ be the tracial states. By (b) of Theorem~\ref{t:spatialder} $d\tau/d\tau'$ commutes with $M$ and $M'$. So it is a number $c$. Let $\xi\in D(H,\tau')$ be a vector such that $R(\xi)$ is a partial isometry, as in Lemma~\ref{l:boundedvectors} (b). Then $R(\xi)R(\xi)^*$ is the projection $e_\xi\in M$ onto the closure of $M'\xi$, and $\tau(e_\xi)=c\|\xi\|^2$. The projection $R(\xi)^*R(\xi)$ has the form $J_{\tau'}qJ_{\tau'}$ with a projection $q\in M'$. We have $\|y\xi\|^2=\|J_{\tau'}qJ_{\tau'}\Lambda_{\tau'}(y)\|^2=\|\Lambda_{\tau'}(yq)\|^2=\tau'(qy^*y)$ for $y\in M'$. So $q$ is the projection $e'_\xi$ onto the closure of $M\xi$, and $\|\xi\|^2=\tau'(e'_\xi)$. By Theorem~\href{\site 08O4/}{VN~4.6.5} (a) it follows that
 \[
 \frac{d\tau}{d\tau'}=\dim_M(H)\,1 .
 \]
@@ -13434,6 +13485,7 @@ As far as we know, the following questions were open on 27 December 2026.
 \bibitem{MW66} N. D. Mermin and H. Wagner, \emph{Absence of ferromagnetism or antiferromagnetism in one- or two-dimensional isotropic Heisenberg models}, Phys. Rev. Lett. \textbf{17} (1966), 1133--1136.
 \bibitem{MHR17} A. M\"uller-Hermes and D. Reeb, \emph{Monotonicity of the quantum relative entropy under positive maps}, Ann. Henri Poincar\'e \textbf{18} (2017), 1777--1788, \href{https://arxiv.org/abs/1512.06117}{arXiv:1512.06117}.
 \bibitem{MvN36} F. J. Murray and J. von Neumann, \emph{On rings of operators}, Ann. of Math. (2) \textbf{37} (1936), 116--229.
+\bibitem{MvN37} F. J. Murray and J. von Neumann, \emph{On rings of operators. II}, Trans. Amer. Math. Soc. \textbf{41} (1937), 208--248.
 \bibitem{NOS06} B. Nachtergaele, Y. Ogata and R. Sims, \emph{Propagation of correlations in quantum lattice systems}, J. Stat. Phys. \textbf{124} (2006), 1--13.
 \bibitem{NS06} B. Nachtergaele and R. Sims, \emph{Lieb--Robinson bounds and the exponential clustering theorem}, Comm. Math. Phys. \textbf{265} (2006), 119--130.
 \bibitem{NTU60} M. Nakamura, M. Takesaki and H. Umegaki, \emph{A remark on the expectations of operator algebras}, K\=odai Math. Sem. Rep. \textbf{12} (1960), 82--90.
@@ -13505,6 +13557,7 @@ As far as we know, the following questions were open on 27 December 2026.
 \bibitem{Smi57} M. F. Smiley, \emph{Jordan homomorphisms onto prime rings}, Trans. Amer. Math. Soc. \textbf{84} (1957), 426--429.
 \bibitem{Sor24} J. Sorce, \emph{A short proof of Tomita's theorem}, J. Funct. Anal. \textbf{286} (2024), no. 12, 110420; corrigendum, \textbf{288} (2025), no. 7, 110806.
 \bibitem{Sti59} W. F. Stinespring, \emph{Integration theorems for gages and duality for unimodular groups}, Trans. Amer. Math. Soc. \textbf{90} (1959), 15--56.
+\bibitem{Str20} \c S. Str\u{a}til\u{a}, \emph{Modular Theory in Operator Algebras}, 2nd ed., Cambridge University Press, 2020.
 \bibitem{Sto69} E. St\o rmer, \emph{Symmetric states of infinite tensor products of $C^*$-algebras}, J. Funct. Anal. \textbf{3} (1969), 48--68.
 \bibitem{Sto72} E. St\o rmer, \emph{Invariant states of von Neumann algebras}, Math. Scand. \textbf{30} (1972), 253--256.
 \bibitem{Tak70} M. Takesaki, \emph{Tomita's Theory of Modular Hilbert Algebras and Its Applications}, Lecture Notes in Mathematics 128, Springer, Berlin, 1970.
