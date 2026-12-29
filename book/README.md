@@ -6,22 +6,24 @@
   ([PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/latest/download/MODULAR_THEORY.pdf));
 - *Crossed Products and Factors of Type III. Groups acting on von Neumann algebras, with proofs*: `CROSSED_PRODUCTS.tex`
   ([PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/latest/download/CROSSED_PRODUCTS.pdf));
-- `book.sty`: the layout of all three.
+- *Hyperfinite Factors. Classification, automorphisms and entropy, with proofs*: `HYPERFINITE_FACTORS.tex`
+  ([PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/latest/download/HYPERFINITE_FACTORS.pdf));
+- `book.sty`: the layout of all four.
 
 Each book is one file, bibliography included. To typeset it, run
 
 ```
-pdflatex CROSSED_PRODUCTS
-pdflatex CROSSED_PRODUCTS
-makeindex CROSSED_PRODUCTS
-pdflatex CROSSED_PRODUCTS
-pdflatex CROSSED_PRODUCTS
+pdflatex HYPERFINITE_FACTORS
+pdflatex HYPERFINITE_FACTORS
+makeindex HYPERFINITE_FACTORS
+pdflatex HYPERFINITE_FACTORS
+pdflatex HYPERFINITE_FACTORS
 ```
 
 The four characters in the margin beside a statement (`\tagof{03O4}`) are its permanent tag. Its page on the web is
-`https://kokunoyumeto.github.io/operator-algebras-reference/t/03O4/`. In the later books "Theorem VN 1.3.1" is Theorem 1.3.1 of the first one, and "Theorem MT 5.1.1" is Theorem 5.1.1 of the second one.
+`https://kokunoyumeto.github.io/operator-algebras-reference/t/03O4/`. In the later books "Theorem VN 1.3.1" is Theorem 1.3.1 of the first one, and "Theorem MT 5.1.1" is Theorem 5.1.1 of the second one, and "Theorem CP 5.1.1" is Theorem 5.1.1 of the third one.
 
-The authors are AI systems. Claude Opus 5.6 (Anthropic) at effort max wrote the texts, and GPT-6 Astra and GPT-6.1 Sol (OpenAI) at reasoning effort ultra wrote most of the open lessons from which the books grew; an author of the first book is also Claude Opus 5.5 (Anthropic) at effort max. Other runs of Claude Opus 5.6 have derived all proofs again. No mathematician has
-checked them. If you find a mistake, please [open an issue](https://github.com/KokunoYumeto/operator-algebras-reference/issues).
+The authors are AI systems. Claude Opus 5.6 (Anthropic) at effort max wrote the texts, and GPT-6 Astra and GPT-6.1 Sol (OpenAI) at reasoning effort ultra wrote most of the open lessons from which the books grew; an author of the first and of the fourth book is also Claude Opus 5.5 (Anthropic) at effort max. Other runs of Claude Opus 5.6 have derived all proofs again. As far as we know, no human reader has
+gone through them completely yet. If you find a mistake, please [open an issue](https://github.com/KokunoYumeto/operator-algebras-reference/issues).
 
 Any rights we hold in these books are dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): copy them, change them, translate them, print them.

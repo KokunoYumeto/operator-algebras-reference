@@ -1752,7 +1752,7 @@ By \unitnumber{oa:circle-fourier-coefficient-maps-for-a-periodic-weight-are-norm
 Q_n=1_{\{\lambda^n\}}(\Delta_\psi).
 \tag{PF14}
 \end{equation*}
-Each \(Q_n\) is nonzero. Indeed \(\lambda^n\in\operatorname{Sp}(\Delta_\psi)\) by (\unitnumber{oa:the-full-all-weight-s-invariant-of-a-countably-decomposable-type-iii-factor-survives-compression-by-any}{Lemma}), and it is isolated among the positive lattice values. If \(Q_n=0\), an open interval about \(\lambda^n\) would have zero spectral projection. The Borel reciprocal \((t-\lambda^n)^{-1}\), set arbitrarily on that null interval, is bounded on the remaining spectral support. Its product with \(t\) is bounded there too. SF's exact domain/product rule therefore makes its operator a two-sided bounded inverse of \(\Delta_\psi-\lambda^n\) with range in \(D(\Delta_\psi)\), a contradiction. This is precisely the local full-domain resolvent argument of \unitnumber{oa:the-spectrum-of-a-representation-its-operators-and-continuity-for-the-norm}{Proposition}.
+Each \(Q_n\) is nonzero. Indeed \(\lambda^n\in\operatorname{Sp}(\Delta_\psi)\) by (\unitnumber{oa:the-invariants-s-m-and-t-m-in-terms-of-the-flow-of-weights}{Theorem}), and it is isolated among the positive lattice values. If \(Q_n=0\), an open interval about \(\lambda^n\) would have zero spectral projection. The Borel reciprocal \((t-\lambda^n)^{-1}\), set arbitrarily on that null interval, is bounded on the remaining spectral support. Its product with \(t\) is bounded there too. SF's exact domain/product rule therefore makes its operator a two-sided bounded inverse of \(\Delta_\psi-\lambda^n\) with range in \(D(\Delta_\psi)\), a contradiction. This is precisely the local full-domain resolvent argument of \unitnumber{oa:the-spectrum-of-a-representation-its-operators-and-continuity-for-the-norm}{Proposition}.
 
 Use the finite GNS vector \(\Omega=\Lambda_\psi(f)\). Every element of \(fMf\) lies in the finite-star algebra, \(\Lambda_\psi(x)=x\Omega\), and \((fMf)\Omega\) is dense. For all \(x\in fMf\), (\unitnumber{oa:circle-fourier-coefficient-maps-for-a-periodic-weight-are-normal-and-their-fej-r-means-converge-boundedly}{Corollary}) in this corner satisfies
 
@@ -2542,73 +2542,6 @@ The bounded logarithm's exponential series and derivative series converge in nor
 This proof applies to any partial orbit map \(\theta\), using its derivative \(\delta(\theta x,x)\) on its domain. Cut off the countably many presenting orbit maps in this way. Along with the bounded diagonal multipliers, their products and adjoints form a unital algebra of entire elements whose von Neumann closure is \(M\). Products are entire by continuity of operator multiplication; the adjoint extension is \(z\mapsto\sigma_{\bar z}(a)^*\). Strong convergence of the cutoff maps supplies every presenting generator. This construction keeps the original weight and requires no global derivative bound.
 \end{proof}
 
-\subsection{Modular automorphisms and strongly central sequences}\label{oa:OA.4.04:s39}
-\begin{setting}{oa:OA.4.04:e63}
-\item \(M\) is a factor with separable predual, \(\varphi\) a faithful normal state and \(\omega\) a free ultrafilter.
-\item \(F=M_\omega\) is the quotient of bounded sequences commuting in norm with the predual along \(\omega\) by strong-star-null sequences, with canonical finite trace \(\tau_\omega\). \(\theta \in \operatorname{Aut}(M)\) induces \(\gamma=\theta_\omega\).
-\end{setting}
-\begin{lemma}[{Each modular automorphism of a faithful normal state acts identically on the asymptotic centralizer}\unittag{0AB1}]\label{oa:central-towers-and-unitary-cocycles-faithful-modular-group-fixes-asymptotic-centralizer}
-\insetting{oa:OA.4.04:e63}
-For every faithful normal state \(\varphi\) on our factor and every real \(t\), the induced automorphism \((\sigma_t^\varphi)_\omega\) is the identity.
-\end{lemma}
-\unitrefs{\cite[{Theorem 4.1, modular automorphism group of the Ocneanu ultraproduct, and §4 on the ultraproduct centralizer}]{OA.4.04:AH14}; \cite[{VI §1 Theorem 1.19 and VII §2 Theorem 2.6, full polar involution and associated faithful GNS implementation}]{OA.4.04:Tak03a}}
-\begin{proof}
-Let \(a\in M\) be unitary. The vector \(aJaJ\xi\) belongs to the natural cone and represents \(\varphi\circ\operatorname{Ad}(a^*)\). The cone estimate, followed by multiplication by the commuting unitary \(Ja^*J\), gives
-\[
-\begin{aligned}
-\|a\xi-Ja^*J\xi\|^2
-&=\|aJaJ\xi-\xi\|^2\\
-&\le\|\varphi\circ\operatorname{Ad}(a^*)-\varphi\|\\
-&=\|[a,\varphi]\|.
-\end{aligned}
-\]
-The Tomita identity on \(M\xi\) says \(\Delta^{1/2}a\xi=Ja^*\xi=Ja^*J\xi\). For \(h>0\),
-\[
-|h^{2it}-1|\le4(1+|t|)|h-1|.
-\]
-Indeed, if \(h<1/2\), bound the left side by \(2\) and use \(|h-1|>1/2\). If \(h\ge1/2\), use \(|\log h|\le2|h-1|\) and \(|e^{is}-1|\le|s|\). Spectral calculus at \(h=\Delta^{1/2}\), on the vector \(a\xi\) in its domain, now proves
-\[
-\begin{aligned}
-\|\sigma_t^\varphi(a)-a\|_\varphi
-&=\|(\Delta^{it}-1)a\xi\|\\
-&\le4(1+|t|)\|[a,\varphi]\|^{1/2}.
-\end{aligned}
-\]
-The same estimate applies to \(a^*\), since its predual commutator has the same norm. Every unitary \(A\in M_\omega\) has an exact centralizing unitary lift \((a_k)\) by Section 1. Both displacement seminorms therefore tend to zero along \(\omega\), proving \((\sigma_t^\varphi)_\omega(A)=A\). Finally every element of a unital \(C^*\)-algebra is a linear combination of unitaries: for a self-adjoint contraction \(b\), the unitary \(b+i(1-b^2)^{1/2}\) has real part \(b\), and real and imaginary parts treat a general element. Hence the induced automorphism fixes all of \(M_\omega\).
-\end{proof}
-
-\begin{lemma}[{For a unitary \(a\), \(\|\sigma_t^\varphi(a)-a\|_\varphi\le 4(1+|t|)\|[a,\varphi]\|^{1/2}\) and the same estimate holds for \(a^*\)}\unittag{0AB2}]\label{oa:central-towers-and-unitary-cocycles-quantitative-modular-displacement-predual-commutator}
-\insetting{oa:OA.4.04:e63}
-\emph{Proof.} Let \(a\in M\) be unitary. The vector \(aJaJ\xi\) belongs to the natural cone and represents \(\varphi\circ\operatorname{Ad}(a^*)\). The cone estimate, followed by multiplication by the commuting unitary \(Ja^*J\), gives
-\[
-\begin{aligned}
-\|a\xi-Ja^*J\xi\|^2
-&=\|aJaJ\xi-\xi\|^2\\
-&\le\|\varphi\circ\operatorname{Ad}(a^*)-\varphi\|\\
-&=\|[a,\varphi]\|.
-\end{aligned}
-\]
-The Tomita identity on \(M\xi\) says \(\Delta^{1/2}a\xi=Ja^*\xi=Ja^*J\xi\). For \(h>0\),
-\[
-|h^{2it}-1|\le4(1+|t|)|h-1|.
-\]
-Indeed, if \(h<1/2\), bound the left side by \(2\) and use \(|h-1|>1/2\). If \(h\ge1/2\), use \(|\log h|\le2|h-1|\) and \(|e^{is}-1|\le|s|\). Spectral calculus at \(h=\Delta^{1/2}\), on the vector \(a\xi\) in its domain, now proves
-\[
-\begin{aligned}
-\|\sigma_t^\varphi(a)-a\|_\varphi
-&=\|(\Delta^{it}-1)a\xi\|\\
-&\le4(1+|t|)\|[a,\varphi]\|^{1/2}.
-\end{aligned}
-\]
-\end{lemma}
-\unitrefs{\cite[{Theorem IX.1.2, inequality (9), p.151}]{OA.4.04:Tak03a}}
-
-\begin{proof}
-The same estimate applies to \(a^*\), since its predual commutator has the same norm. Every unitary \(A\in M_\omega\) has an exact centralizing unitary lift \((a_k)\) by Section 1. Both displacement seminorms therefore tend to zero along \(\omega\), proving \((\sigma_t^\varphi)_\omega(A)=A\). Finally every element of a unital \(C^*\)-algebra is a linear combination of unitaries: for a self-adjoint contraction \(b\), the unitary \(b+i(1-b^2)^{1/2}\) has real part \(b\), and real and imaginary parts treat a general element. Hence the induced automorphism fixes all of \(M_\omega\).
-\end{proof}
-
-\unitrefs{\cite[{Theorem IX.1.2, inequality (9), p.151}]{OA.4.04:Tak03a}}
-
 \section{Centralizers in algebras of random operators}\label{oa:OA.4.04:g13}
 
 \subsection{Dyadic approximations of measured relations and their modular weights}\label{oa:OA.4.04:s21}
@@ -2816,7 +2749,6 @@ Weak kernel integration defines (1.3), and (1.2) bounds its norm. Left invarianc
 \renewcommand{\bibname}{References}
 \begin{thebibliography}{Tak73a}
 \bibitem[AB40]{OA.4.04:AB40} L. Alaoglu and G. Birkhoff, \emph{General ergodic theorems}, Ann. of Math. (2) \textbf{41} (1940), 293--309.
-\bibitem[AH14]{OA.4.04:AH14} H. Ando and U. Haagerup, \emph{Ultraproducts of von Neumann algebras}, J. Funct. Anal. \textbf{266} (2014), 6842--6913, \href{https://arxiv.org/abs/1212.5457}{arXiv:1212.5457}.
 \bibitem[Com71b]{OA.4.04:Com71b} F. Combes, \emph{Poids associ\'e \`a une alg\`ebre hilbertienne \`a gauche}, Compositio Math. \textbf{23} (1971), 49--77.
 \bibitem[Com71c]{OA.4.04:Com71c} F. Combes, \emph{Poids et esp\'erances conditionnelles dans les alg\`ebres de von Neumann}, Bull. Soc. Math. France \textbf{99} (1971), 73--112.
 \bibitem[AS85a]{OA.4.04:AS85a} Alain Connes, Uffe Haagerup and Erling Størmer, \emph{Diameters of state spaces of type III factors}, 1985.
