@@ -2,7 +2,7 @@
 
 **Read it here: [kokunoyumeto.github.io/operator-algebras-reference](https://kokunoyumeto.github.io/operator-algebras-reference/)**
 
-**Three finished books (PDF): [*Von Neumann Algebras*](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/VON_NEUMANN_ALGEBRAS.pdf), 255 pages, [*Modular Theory and Noncommutative Integration*](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/MODULAR_THEORY.pdf), 506 pages (both in the second edition of December 2026), and [*Crossed Products and Factors of Type III*](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/CROSSED_PRODUCTS.pdf), 272 pages (28 December 2026)**
+**Three finished books (PDF): [*Von Neumann Algebras*](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/VON_NEUMANN_ALGEBRAS.pdf), 255 pages, [*Modular Theory and Noncommutative Integration*](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/MODULAR_THEORY.pdf), 506 pages (both in the second edition of December 2026), and [*Crossed Products and Factors of Type III*](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/CROSSED_PRODUCTS.pdf), 272 pages (28 December 2026)**
 
 ## What this is
 
@@ -12,25 +12,28 @@ literature the result comes from, and follow what it uses and what uses it. The 
 
 ## Why it exists
 
-Most of this mathematics is in expensive books, for example those of Takesaki and of Kadison and Ringrose, and in papers from many decades, often behind a paywall. One can ask an AI
-system for the proof of a standard theorem. This costs money too, the answer is different every time, and nobody can cite it. So we make a text that
+The key results of operator algebras are spread over many books and over papers from many decades. Here they stand in one place, extended a little, and each of them is easy to
+find, to read and to cite. That is the main idea. The text
 
-- is free for everyone, without an account, and may be copied and changed;
 - gives exact statements with their proofs, which stay where they are and can be cited;
 - says who found the results and where they are published, as far as we know it;
-- keeps different proofs of a theorem if they show different things, because not only the theorems should stay known, but also the ideas around them.
+- keeps different proofs of a theorem if they show different things, because not only the theorems should stay known, but also the ideas around them;
+- can be read, copied and changed by everyone.
+
+It has a second use. To write such a text, an AI system goes through a large body of work and sees all of it together. This brings out things that are easy to miss in single papers: gaps and
+misprints, shorter proofs, and results that belong together. What has come out of it so far is [below](#results-of-our-own-and-corrections).
 
 ## What is finished, and what is a draft
 
 - **Finished: the book *Von Neumann Algebras*.** The general theory, from the operator topologies to tensor products, derivations and
   automorphisms: 274 definitions, theorems and examples in 43 sections. Every result stands once, with a full proof, and many of the main
-  theorems have a second or a third one. [PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/VON_NEUMANN_ALGEBRAS.pdf), [LaTeX](book/).
+  theorems have a second or a third one. [PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/VON_NEUMANN_ALGEBRAS.pdf), [LaTeX](book/).
 - **Finished: the book *Modular Theory and Noncommutative Integration*.** The theorem of Tomita and Takesaki with its different proofs, weights, Connes
   cocycles, standard forms, conditional expectations and operator valued weights, integration without a trace, and KMS states: 473 definitions, theorems
-  and examples in 58 sections. [PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/MODULAR_THEORY.pdf), [LaTeX](book/).
+  and examples in 58 sections. [PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/MODULAR_THEORY.pdf), [LaTeX](book/).
 - **Finished: the book *Crossed Products and Factors of Type III*.** Actions of locally compact groups on von Neumann algebras, crossed products and duality, the
   algebras between an algebra and its crossed product, the spectra of Arveson and Connes, the core and the flow of weights, the decompositions of the algebras of type III, dominant
-  weights and the distance between normal states: 268 definitions, theorems and examples in 29 sections. [PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/CROSSED_PRODUCTS.pdf), [LaTeX](book/).
+  weights and the distance between normal states: 268 definitions, theorems and examples in 29 sections. [PDF](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/CROSSED_PRODUCTS.pdf), [LaTeX](book/).
 - **Finished: 56 more sections** with 264 entries, on subjects that were missing before: free probability and the free group factors, property (T)
   and the Haagerup property, the Kadison-Singer problem, operator systems and boundary representations, C\*-algebras of type I and the Plancherel theorem,
   and others.
@@ -56,22 +59,22 @@ The two are kept apart.
 - **On the web:** [https://kokunoyumeto.github.io/operator-algebras-reference/](https://kokunoyumeto.github.io/operator-algebras-reference/). Every chapter opens with its main results. There is an
   [index of all main results](https://kokunoyumeto.github.io/operator-algebras-reference/names/), a search, and a [bibliography](https://kokunoyumeto.github.io/operator-algebras-reference/bib/) that shows for each book and paper where its
   theorems stand here.
-- **The finished books:** [VON_NEUMANN_ALGEBRAS.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/VON_NEUMANN_ALGEBRAS.pdf) (255 pages), [MODULAR_THEORY.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/MODULAR_THEORY.pdf) (506 pages) and [CROSSED_PRODUCTS.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/CROSSED_PRODUCTS.pdf) (272 pages).
-- **Everything, drafts included, as one PDF:** [OA_REFERENCE.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA_REFERENCE.pdf) (15,159 pages).
+- **The finished books:** [VON_NEUMANN_ALGEBRAS.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/VON_NEUMANN_ALGEBRAS.pdf) (255 pages), [MODULAR_THEORY.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/MODULAR_THEORY.pdf) (506 pages) and [CROSSED_PRODUCTS.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/CROSSED_PRODUCTS.pdf) (272 pages).
+- **Everything, drafts included, as one PDF:** [OA_REFERENCE.pdf](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA_REFERENCE.pdf) (15,159 pages).
 - **As one PDF for each part.** Chapters and results have the same numbers in all of them:
 
 | Part | Volume | Chapters | Pages |
 |---|---|---|---|
-| I | [Analytic preliminaries](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-01.pdf) | 9 | 4,774 |
-| II | [C*-algebras](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-02.pdf) | 8 | 806 |
-| III | [Von Neumann algebras](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-03.pdf) | 9 | 1,181 |
-| IV | [Weights and modular theory](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-04.pdf) | 11 | 868 |
-| V | [Actions, crossed products and duality](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-05.pdf) | 9 | 681 |
-| VI | [Approximation and classification of factors](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-06.pdf) | 8 | 1,039 |
-| VII | [Measured groupoids and orbit equivalence](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-07.pdf) | 5 | 746 |
-| VIII | [Subfactors](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-08.pdf) | 7 | 961 |
-| IX | [K-theory and KK-theory of operator algebras](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-09.pdf) | 13 | 1,583 |
-| X | [Noncommutative geometry](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-28/OA-part-10.pdf) | 6 | 2,553 |
+| I | [Analytic preliminaries](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-01.pdf) | 9 | 4,774 |
+| II | [C*-algebras](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-02.pdf) | 8 | 806 |
+| III | [Von Neumann algebras](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-03.pdf) | 9 | 1,181 |
+| IV | [Weights and modular theory](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-04.pdf) | 11 | 868 |
+| V | [Actions, crossed products and duality](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-05.pdf) | 9 | 681 |
+| VI | [Approximation and classification of factors](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-06.pdf) | 8 | 1,039 |
+| VII | [Measured groupoids and orbit equivalence](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-07.pdf) | 5 | 746 |
+| VIII | [Subfactors](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-08.pdf) | 7 | 961 |
+| IX | [K-theory and KK-theory of operator algebras](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-09.pdf) | 13 | 1,583 |
+| X | [Noncommutative geometry](https://github.com/KokunoYumeto/operator-algebras-reference/releases/download/pdf-2026-12-29/OA-part-10.pdf) | 6 | 2,553 |
 
 - **As data:** [every entry, reference, use and check](https://kokunoyumeto.github.io/operator-algebras-reference/data/), as CSV and JSON.
 
