@@ -1,0 +1,452 @@
+\chapter{Entropy of group actions}
+\chaptermark{Entropy of group actions}
+\label{oa:OA.7.07}
+\begin{chapterintro}
+Bernoulli actions with bases of the same entropy are isomorphic, for every countably infinite group. For sofic groups the entropy of the base is an invariant.
+\end{chapterintro}
+\begin{finished}All sections of this chapter are finished.\end{finished}
+
+\begin{mainresults}
+\item \unitlink{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}{Ornstein's isomorphism theorem for Bernoulli actions of all countably infinite groups} \mainref{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}
+\item \unitlink{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Relative isomorphism theorem for Bernoulli extensions} \mainref{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}
+\item \unitlink{oa:two-probability-measures-on-finite-sets-have-a-coupling-with-given-support-whose-graph-has}{Couplings without cycles} \mainref{oa:two-probability-measures-on-finite-sets-have-a-coupling-with-given-support-whose-graph-has}
+\item \unitlink{oa:a-sequence-of-couplings-on-finite-classes-in-which-every-colouring-of-one-side-almost-dete}{The main step in the proof of the isomorphism theorem for Bernoulli extensions} \mainref{oa:a-sequence-of-couplings-on-finite-classes-in-which-every-colouring-of-one-side-almost-dete}
+\item \unitlink{oa:for-every-sofic-approximation-the-sofic-entropy-of-a-bernoulli-action-is-the-entropy-of-it}{The entropy of Bernoulli actions of sofic groups} \mainref{oa:for-every-sofic-approximation-the-sofic-entropy-of-a-bernoulli-action-is-the-entropy-of-it}
+\item \unitlink{oa:bernoulli-actions-of-an-infinite-sofic-group-are-isomorphic-if-and-only-if-their-bases-hav}{Classification of the Bernoulli actions of sofic groups by entropy} \mainref{oa:bernoulli-actions-of-an-infinite-sofic-group-are-isomorphic-if-and-only-if-their-bases-hav}
+\item \unitlink{oa:for-a-free-group-with-two-generators-the-bernoulli-action-with-m-equal-points-has-the-one}{The example of Ornstein and Weiss: a factor with larger entropy} \mainref{oa:for-a-free-group-with-two-generators-the-bernoulli-action-with-m-equal-points-has-the-one}
+\end{mainresults}
+\section[{Bernoulli actions and their entropy\finmark}]{Bernoulli actions and their entropy}\label{oa:OA.7.07:n-bernoulliactions}
+
+\label{s:bernoulliactions}
+
+Kolmogorov introduced the entropy in 1958 in order to show that the shifts on the products \(\{0,1\}^{\mathbb Z}\) and \(\{0,1,2\}^{\mathbb Z}\) with the uniform distributions are not isomorphic, although both have the same spectrum. Ornstein proved in 1970 that conversely two such shifts are isomorphic if they have the same entropy. Today this is known for all countably infinite groups in place of \(\mathbb Z\). We prove the theorem in this generality, and the language of equivalence relations makes the proof short. We look at the orbits of a common factor of two Bernoulli actions. Along an orbit both actions are given by independent colourings, and the orbit relation contains an ergodic hyperfinite relation, whose finite parts grow like the intervals in \(\mathbb Z\).
+
+Let \(G\) be a countable group and \((K,\kappa)\) a standard probability space. The \emph{Bernoulli action} of \(G\) with base \((K,\kappa)\) is the action \((gx)(h)=x(g^{-1}h)\) on the space \((K^G,\kappa^G)\). Let \(H(\kappa)=-\sum_k\kappa(\{k\})\log\kappa(\{k\})\) if \(\kappa\) is concentrated on a countable set, and \(H(\kappa)=\infty\) otherwise. Two actions of \(G\) that preserve probability measures are \emph{isomorphic} if there is an isomorphism of the measure spaces that commutes with the actions, up to null sets.
+
+\begin{theorem}[{Bernoulli actions of a countably infinite group with bases of the same entropy are isomorphic (Ornstein; Ornstein, Weiss; Bowen; Seward)}\unittag{0KK1}]\label{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}
+Let \(G\) be a countably infinite group, and let \((K,\kappa)\) and \((L,\lambda)\) be standard probability spaces with \(H(\kappa)=H(\lambda)\). Then the Bernoulli actions of \(G\) with bases \((K,\kappa)\) and \((L,\lambda)\) are isomorphic.
+\end{theorem}
+\unitrefs{\cite{OA.7.07:Orn70a}; \cite{OA.7.07:Orn70b}; \cite{OA.7.07:OW87}; \cite{OA.7.07:Bow12o}; \cite{OA.7.07:Sew22}}
+
+\subsection*{Bernoulli extensions}
+
+Let \((Z,\zeta)\) be a standard probability space without atoms, and let \(R\) be an ergodic relation with infinite classes on \(Z\) that preserves \(\zeta\). In this section we write \(R[z]\) for the class of \(z\). Let \(A\) be a standard Borel space and let \(z\mapsto\kappa_z\) be a Borel map of \(Z\) into the space of the probability measures on \(A\). We colour the points \(w\) of a class \(C\) of \(R\) independently of each other, and \(w\) gets its colour with the distribution \(\kappa_w\). A colouring of \(C\) is an element of the space \(A^C\) of the maps of \(C\) into \(A\), and its distribution is the measure \(\kappa^C=\bigotimes_{w\in C}\kappa_w\). Let \(Z*A\) be the set of all pairs \((z,a)\) where \(z\in Z\) and \(a\) is a colouring of the class \(R[z]\) of \(z\), with the measure
+\[
+\tilde\kappa=\int_Z\delta_z\otimes\kappa^{R[z]}\,d\zeta(z)
+\]
+and with the equivalence relation for which \((z,a)\) and \((w,b)\) are equivalent if \(w\in R[z]\) and \(b=a\). We call this the \emph{Bernoulli extension} of \(R\) with the data \(\kappa\). Let \(z\mapsto\lambda_z\) be the data of another Bernoulli extension, with colours in a space \(B\). An \emph{isomorphism} of the two extensions is an isomorphism of the measure spaces \(Z*A\) and \(Z*B\) that is the identity on \(Z\) and carries equivalence classes onto equivalence classes. It is of the form \((z,a)\mapsto(z,\theta_{R[z]}(a))\), where \(\theta_C\) is an isomorphism of \((A^C,\kappa^C)\) onto \((B^C,\lambda^C)\) for almost all classes \(C\).
+
+\begin{theorem}[{Independent random colourings of the classes of an ergodic relation are isomorphic over the relation if their mean entropies are the same (Thouvenot; Bowen, Hoff, Ioana)}\unittag{0KK2}]\label{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}
+If \(\int_ZH(\kappa_z)\,d\zeta(z)=\int_ZH(\lambda_z)\,d\zeta(z)\), finite or infinite, then the two Bernoulli extensions of \(R\) are isomorphic.
+\end{theorem}
+\unitrefs{\cite{OA.7.07:Tho75}; \cite{OA.7.07:BHI18}}
+
+The idea of the proof is the following. We can assume that \(R\) is the union of finite relations \(P_0\subseteq P_1\subseteq\cdots\). We use finite partitions of \(A\) and of \(B\) that become finer and finer. For the classes \(c\) of \(P_n\) we construct couplings of the distributions of the two random colourings of \(c\) by the atoms of the \(n\)th partitions, one \(n\) after the other. The supports of the earlier couplings tell us which pairs of colourings of \(c\) are admitted. Among the couplings with admitted pairs we take one with the smallest possible support. If we regard this support as the set of edges of a graph, then the graph has no cycles. The partitions are chosen such that for odd \(n\) the mean entropy \(q\) on the side of \(A\) is larger than the mean entropy \(q'\) on the side of \(B\). If \(c\) is large, then by the law of large numbers there are only about \(e^{q'|c|}\) colourings on the side of \(B\), up to a set of small measure, but almost all colourings on the side of \(A\) have measures of only about \(e^{-q|c|}\). Since a graph without cycles has fewer edges than vertices, almost all colourings on the side of \(A\) are joined with only one typical colouring on the side of \(B\). For even \(n\) the two sides change their roles, and nothing of what has been reached is lost. In the limit each of the two colourings is a function of the other one.
+
+\subsection*{Averages over finite relations}
+
+\begin{lemma}[{An ergodic relation with a finite invariant measure contains an ergodic hyperfinite relation}\unittag{0KK3}]\label{oa:an-ergodic-relation-with-a-finite-invariant-measure-contains-an-ergodic-hyperfinite-relati}
+Let \(R\) be an ergodic relation with infinite classes on a standard probability space \((Z,\zeta)\) that preserves \(\zeta\). Then \(R\) contains an ergodic hyperfinite relation with infinite classes.
+\end{lemma}
+\begin{proof}
+We construct finite relations \(R_0\subseteq R_1\subseteq\cdots\subseteq R\), where \(R_0\) is the equality and all classes of \(R_n\) have the same number \(N_n\) of elements. Let \(B_1,B_2,\dots\) be Borel sets that are dense in the Borel sets of \(Z\) for the distance \(\zeta(B\mathbin{\triangle}B')\). Let \(R_{n-1}\) be given, and let \(T\) be a Borel set that contains exactly one point of every class of \(R_{n-1}\). For \(z\in T\) and \(j\le n\) let \(F_j(z)=N_{n-1}^{-1}|R_{n-1}[z]\cap B_j|\). The vector \((F_1(z),\dots,F_n(z))\) has only finitely many values, say \(r\). We choose an \(N\ge rn\) with \(N\ge2\), and we divide \(T\) into sets \(T_1,\dots,T_N\) of equal measure such that the vector is constant on all but at most \(r\) of them. By \unitnumber{oa:two-sets-can-be-compared-on-the-two-parts-of-an-invariant-partition-and-for-an-ergodic-rel}{Proposition} (b) there are \(\psi_i\in[[R]]\) that map \(T_1\) onto \(T_i\), up to null sets. Let \(R_n\) be generated by \(R_{n-1}\) and the pairs \((\psi_i(z),z)\), \(z\in T_1\), \(i\le N\). For \(z\in T_1\) and \(j\le n\) the part of the class \(R_n[z]\) that belongs to \(B_j\) is the average of the numbers \(F_j(\psi_i(z))\), \(i\le N\). For all but \(r\) indices \(i\) the number \(F_j(\psi_i(z))\) is the mean of \(F_j\) over \(T_i\), and the mean of \(F_j\) over \(T\) is \(\zeta(B_j)\). So the part of every class of \(R_n\) that belongs to \(B_j\) differs from \(\zeta(B_j)\) by at most \(r/N\le1/n\).
+
+The relation \(R'=\bigcup_nR_n\) is hyperfinite and has infinite classes. Let \(B\) be a union of classes of \(R'\) and \(\varepsilon>0\). We choose \(B_j\) with \(\zeta(B\mathbin{\triangle}B_j)\le\varepsilon\). The function \(1_B\) is equal to its averages over the classes of \(R_n\), and for \(n\ge j\) those of \(1_{B_j}\) differ from \(\zeta(B_j)\) by at most \(1/n\). So \(\int|1_B-\zeta(B_j)|\,d\zeta\le\varepsilon+\frac1n\). Since \(\varepsilon\) and \(n\) are arbitrary, \(1_B\) is constant.
+\end{proof}
+
+So it is enough to prove \unitnumber{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Theorem} for hyperfinite relations. For let \(R\) be as in the theorem, and let \(R'\) be a relation as in the lemma. A class \(C\) of \(R\) is a union of classes \(C'\) of \(R'\), and \((A^C,\kappa^C)\) is the product of the spaces \((A^{C'},\kappa^{C'})\). If there are isomorphisms \(\theta_{C'}\) of \((A^{C'},\kappa^{C'})\) onto \((B^{C'},\lambda^{C'})\) for the classes \(C'\) of \(R'\) that depend measurably on \(C'\), then the products \(\theta_C\) of the maps \(\theta_{C'}\), \(C'\subseteq C\), are such isomorphisms for the classes \(C\) of \(R\).
+
+From now on until the end of the proof of \unitnumber{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Theorem} the relation \(R\) is hyperfinite. We neglect null sets. We fix finite relations \(R_1\subseteq R_2\subseteq\cdots\) with the union \(R\) and a countable group \(\Phi\) of automorphisms of \((Z,\zeta)\) with \(R[z]=\Phi z\) for all \(z\), by \unitnumber{oa:orbits-stabilizers-and-relation-algebras-countable-borel-involution-presentation}{Theorem} (a).
+
+\begin{lemma}[{The averages of an integrable function over the finite classes converge to its integral}\unittag{0KK4}]\label{oa:the-averages-of-an-integrable-function-over-the-finite-classes-converge-to-its-integral}
+For \(f\in L^1(Z,\zeta)\) the averages \(|R_m[z]|^{-1}\sum_{w\in R_m[z]}f(w)\) converge to \(\int f\,d\zeta\) in \(L^1(Z,\zeta)\) for \(m\to\infty\).
+\end{lemma}
+\begin{proof}
+The average is the conditional expectation of \(f\) with respect to the \(\sigma\)-algebra of the sets that are unions of classes of \(R_m\). These \(\sigma\)-algebras decrease, and a set that belongs to all of them is a union of classes of \(R\). So this is the convergence theorem for reverse martingales.
+\end{proof}
+
+Let \(z\mapsto\kappa_z\) be the data of a Bernoulli extension \(Z*A\) of \(R\). For a subset \(c\) of a class of \(R\) let \(\kappa^c=\bigotimes_{w\in c}\kappa_w\), a measure on \(A^c\). With the map \((z,a)\mapsto(z,(a(\varphi z))_{\varphi\in\Phi})\) into \(Z\times A^\Phi\) the set \(Z*A\) becomes a standard Borel space. For every \(\varphi\in\Phi\) the map \((z,a)\mapsto(\varphi z,a)\) preserves \(\tilde\kappa\).
+
+\begin{lemma}[{On large finite classes almost all colourings have about the same probability, given by the mean entropy}\unittag{0KK5}]\label{oa:on-large-finite-classes-almost-all-colourings-have-about-the-same-probability-given-by-the}
+Let \(A\) be finite, and let \(q=\int_ZH(\kappa_z)\,d\zeta(z)\). For every \(\varepsilon>0\) and all sufficiently large \(m\) the following holds for all \(z\) outside of a set of measure \(\varepsilon\). Let \(c=R_m[z]\). The set of all \(a\in A^c\) with \(\bigl|-\log\kappa^c(\{a\})-q|c|\bigr|\le\varepsilon|c|\) has a measure \(\ge1-\varepsilon\) for \(\kappa^c\).
+\end{lemma}
+\begin{proof}
+Let \(f_w(\alpha)=-\log\kappa_w(\{\alpha\})\) for \(w\in Z\) and \(\alpha\in A\). Then \(\int f_w\,d\kappa_w=H(\kappa_w)\), and \(\int f_w^2\,d\kappa_w\le|A|\), because \(t(\log t)^2\le1\) for \(0<t\le1\). Let \(c\) be a class of \(R_m\). For \(\kappa^c\) the functions \(a\mapsto f_w(a(w))\), \(w\in c\), are independent, and their sum is \(-\log\kappa^c(\{a\})\). So
+\[
+\int\Bigl|-\log\kappa^c(\{a\})-\sum_{w\in c}H(\kappa_w)\Bigr|\,d\kappa^c(a)\le\bigl(|A|\,|c|\bigr)^{1/2}\,.
+\]
+We put \(c=R_m[z]\), divide by \(|c|\) and integrate over \(z\). For \(m\to\infty\) the right side tends to \(0\), and by \unitnumber{oa:the-averages-of-an-integrable-function-over-the-finite-classes-converge-to-its-integral}{Lemma} \(|c|^{-1}\sum_{w\in c}H(\kappa_w)\) tends to \(q\) in \(L^1\). It follows that
+\[
+\int_Z\int\Bigl|-\frac1{|c|}\log\kappa^c(\{a\})-q\Bigr|\,d\kappa^c(a)\,d\zeta(z)\to0\,,\qquad c=R_m[z]\,,
+\]
+and this implies the lemma.
+\end{proof}
+
+Let \(h\) be the common value of the integrals in \unitnumber{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Theorem}. If \(h=0\), then \(\kappa_z\) and \(\lambda_z\) are concentrated in one point for almost all \(z\), and the theorem is trivial. So let \(0<h\le\infty\).
+
+\subsection*{Couplings without cycles}
+
+Let \(\alpha\) and \(\beta\) be probability measures on finite sets \(U\) and \(V\). A \emph{coupling} of \(\alpha\) and \(\beta\) is a probability measure \(\rho\) on \(U\times V\) whose images on \(U\) and \(V\) are \(\alpha\) and \(\beta\). Let \(\operatorname{supp}\rho\) be the set of all points \((u,v)\) with \(\rho(u,v)>0\). We regard it as the set of the edges of a graph with the vertex set \(U\sqcup V\).
+
+\begin{lemma}[{Two probability measures on finite sets have a coupling with given support whose graph has no cycles, if they have a coupling with this support at all}\unittag{0KK6}]\label{oa:two-probability-measures-on-finite-sets-have-a-coupling-with-given-support-whose-graph-has}
+Let \(E\subseteq U\times V\), and suppose that there is a coupling of \(\alpha\) and \(\beta\) with support in \(E\).
+\begin{enumerate}
+\item[(a)] There is a coupling \(\rho\) of \(\alpha\) and \(\beta\) with support in \(E\) whose graph has no cycles.
+\item[(b)] If \(\rho\) is such a coupling and \(D\) a subset of \(V\), then the number of the points of \(U\) that are joined with more than one point of \(D\) is at most \(|D|\).
+\end{enumerate}
+\end{lemma}
+\unitrefs{\cite{OA.7.07:KeS77}; \cite{OA.7.07:MeS24}}
+\begin{proof}
+(a) Among the couplings with support in \(E\) let \(\rho\) be one whose support has the smallest number of points. Suppose that \(u_1,v_1,\dots,u_k,v_k\), \(k\ge2\), are the vertices of a cycle, one after the other. Let \(u_{k+1}=u_1\), and let \(t\) be the smallest of the numbers \(\rho(u_{i+1},v_i)\). Then
+\[
+\rho+t\sum_{i=1}^k\bigl(1_{(u_i,v_i)}-1_{(u_{i+1},v_i)}\bigr)
+\]
+is a coupling, too. Its support is contained in \(\operatorname{supp}\rho\) and has fewer points, a contradiction.
+
+(b) Let \(U'\) be the set of the points of \(U\) that are joined with at least two points of \(D\). The edges between \(U'\) and \(D\) form a graph without cycles. So their number is less than \(|U'|+|D|\), if \(D\) is not empty. On the other hand it is at least \(2|U'|\).
+\end{proof}
+
+\subsection*{Partitions}
+
+Every standard Borel space is isomorphic to a Borel subset of \(\{0,1\}^\mathbb N\). So we can assume that \(A=B=\{0,1\}^\mathbb N\). For a point \(a\) of this space let \([a]_j\) be the sequence of its first \(j\) terms, and let \(\mathcal C_j\) be the partition of the space into the \(2^j\) sets on which \([a]_j\) is constant. We use partitions \(\mathcal A=(\mathcal A_z)_{z\in Z}\) of \(A\) that depend on \(z\) in the following way: there are a number \(j\) and a set \(D\subseteq Z\) such that \(\mathcal A_z=\mathcal C_j\) for \(z\notin D\), and for \(z\in D\) the partition \(\mathcal A_z\) is trivial, that is, \(A\) is its only atom. Let \(h(\mathcal A)\) be the integral over \(z\) of the entropy of \(\mathcal A_z\) for the measure \(\kappa_z\). In the same way we use partitions \(\mathcal B=(\mathcal B_z)_{z\in Z}\) of \(B\), and \(h(\mathcal B)\) is defined with the measures \(\lambda_z\).
+
+\begin{lemma}[{Partitions of the two spaces of colours that become finer and have the larger entropy in turn on one side and on the other side}\unittag{0KK7}]\label{oa:partitions-of-the-two-spaces-of-colours-that-become-finer-and-have-the-larger-entropy-in-t}
+There are partitions \(\mathcal A_0,\mathcal A_1,\dots\) of \(A\) and \(\mathcal B_0,\mathcal B_1,\dots\) of \(B\) of this kind, each of which refines the one before it, such that \(\mathcal A_0\) and \(\mathcal B_0\) are trivial for all \(z\),
+\[
+h(\mathcal B_n)<h(\mathcal A_n)\ \text{for odd }n\,,\qquad h(\mathcal A_n)<h(\mathcal B_n)\ \text{for even }n\ge2\,,
+\]
+and such that for almost all \(z\) and all \(j\) the partitions \(\mathcal A_{n,z}\) and \(\mathcal B_{n,z}\) refine \(\mathcal C_j\) if \(n\) is sufficiently large.
+\end{lemma}
+\begin{proof}
+Since \(\int H(\kappa_z)\,d\zeta(z)>0\) and \(\zeta\) has no atoms, there are sets \(D_1\supseteq D_2\supseteq\cdots\) with \(\zeta(D_j)\to0\) and \(\int_{D_j}H(\kappa_z)\,d\zeta(z)>0\) for all \(j\). Let \(\mathcal A'_{j,z}=\mathcal C_j\) for \(z\notin D_j\), and let \(\mathcal A'_{j,z}\) be trivial for \(z\in D_j\). If \(j\) increases, then these partitions become finer. The entropies of the partitions \(\mathcal C_j\) for \(\kappa_z\) increase to \(H(\kappa_z)\). So \(h(\mathcal A'_j)\) tends to \(h\), by the theorem on monotone convergence. We have \(h(\mathcal A'_j)<h\) for all \(j\): for \(h=\infty\) this is clear, and for \(h<\infty\) it holds since \(h(\mathcal A'_j)\le h-\int_{D_j}H(\kappa_z)\,d\zeta(z)\). In the same way we get partitions \(\mathcal B'_j\) of \(B\) with \(h(\mathcal B'_j)<h\) and \(h(\mathcal B'_j)\to h\). So there are numbers \(j_1<j_2<\cdots\) with
+\[
+0<h(\mathcal A'_{j_1})<h(\mathcal B'_{j_2})<h(\mathcal A'_{j_3})<h(\mathcal B'_{j_4})<\cdots\,.
+\]
+We put \(\mathcal A_n=\mathcal A'_{j_n}\), \(\mathcal B_n=\mathcal B_{n-1}\) for odd \(n\), and \(\mathcal A_n=\mathcal A_{n-1}\), \(\mathcal B_n=\mathcal B'_{j_n}\) for even \(n\ge2\). The last statement holds, because almost every \(z\) lies outside of \(D_j\), and outside of the corresponding set for \(\mathcal B'_j\), if \(j\) is sufficiently large.
+\end{proof}
+
+\subsection*{The construction}
+
+Let \(c\) be a finite subset of a class of \(R\). Let \(\mathcal A_n^c\) be the finite set of the maps that assign to every \(w\in c\) an atom of \(\mathcal A_{n,w}\), and let \(\kappa_n^c\) be the image of \(\kappa^c\) on \(\mathcal A_n^c\), so that \(\kappa_n^c(\{a\})=\prod_{w\in c}\kappa_w(a(w))\). In the same way \(\mathcal B_n^c\) and \(\lambda_n^c\) are defined. If \(c'\subseteq c\) and \(k\le n\), then every \(a\in\mathcal A_n^c\) has an \emph{image} in \(\mathcal A_k^{c'}\): we restrict \(a\) to \(c'\) and replace the atoms by the atoms of the coarser partitions that contain them. In the same sense every \(a\in A^C\), where \(C\) is a class of \(R\) that contains \(c\), has an image in \(\mathcal A_n^c\).
+
+We choose a Borel order on \(Z\). So we can identify every finite subset \(c\) of \(Z\) with \(\{1,\dots,|c|\}\), and it is clear what it means that a measure on \(\mathcal A_n^c\times\mathcal B_n^c\) depends measurably on \(c\).
+
+\begin{proposition}[{A sequence of couplings on finite classes in which every colouring of one side almost determines the one of the other side}\unittag{0KK8}]\label{oa:a-sequence-of-couplings-on-finite-classes-in-which-every-colouring-of-one-side-almost-dete}
+There are Borel equivalence relations \(P_0\subseteq P_1\subseteq\cdots\) with finite classes and with the union \(R\), where \(P_0\) is the equality, and for \(n\ge0\) and almost every class \(c\) of \(P_n\) a coupling \(\sigma_c\) of \(\kappa_n^c\) and \(\lambda_n^c\) that depends measurably on \(c\), such that the following holds for \(n\ge1\) and almost every class \(c\) of \(P_n\).
+\begin{enumerate}
+\item[(i)] If \((a,b)\in\operatorname{supp}\sigma_c\) and if \(c'\subseteq c\) is a class of \(P_{n-1}\), then the image of \((a,b)\) in \(\mathcal A_{n-1}^{c'}\times\mathcal B_{n-1}^{c'}\) belongs to \(\operatorname{supp}\sigma_{c'}\).
+\item[(ii)] Let \(n\) be odd. There are sets \(U_c\subseteq\mathcal A_n^c\) and \(V_c\subseteq\mathcal B_n^c\) and a map \(f_c:U_c\to\mathcal B_n^c\), which depend measurably on \(c\), such that
+\[
+b=f_c(a)\quad\text{for all }(a,b)\in\operatorname{supp}\sigma_c\text{ with }a\in U_c\text{ and }b\in V_c\,.
+\]
+For all \(z\) outside of a set of measure \(2^{-n}\) we have \(\kappa_n^c(U_c)\ge1-2^{-n}\) and \(\lambda_n^c(V_c)\ge1-2^{-n}\), \(c=P_n[z]\). If \(n\) is even, then the same holds with \((\mathcal A_n,\kappa)\) and \((\mathcal B_n,\lambda)\) exchanged.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For \(n=0\) there is nothing to choose, since \(\mathcal A_0^c\times\mathcal B_0^c\) has only one point. Let \(n\ge1\), and suppose that everything is constructed for the numbers less than \(n\). Let \(n\) be odd; for even \(n\) one has to exchange \((\mathcal A_n,\kappa)\) and \((\mathcal B_n,\lambda)\).
+
+Let \(\delta=\frac14\bigl(h(\mathcal A_n)-h(\mathcal B_n)\bigr)\). For a class \(c\) of \(R_m\) let
+\[
+V_c=\{b\in\mathcal B_n^c:\lambda_n^c(\{b\})\ge e^{-(h(\mathcal B_n)+\delta)|c|}\}\,.
+\]
+We apply \unitnumber{oa:on-large-finite-classes-almost-all-colourings-have-about-the-same-probability-given-by-the}{Lemma} to the distributions of the atoms of \(\mathcal A_{n,z}\) for \(\kappa_z\) and of the atoms of \(\mathcal B_{n,z}\) for \(\lambda_z\). So there is an \(m\ge n\) with \(R_m\supseteq P_{n-1}\) such that for all \(z\) outside of a set of measure \(2^{-n}\) the class \(c=R_m[z]\) is \emph{good}, that is,
+\begin{gather*}
+\lambda_n^c(V_c)\ge1-2^{-n}\,,\qquad e^{-2\delta|c|}\le2^{-n-1}\,,\\
+\kappa_n^c\{a:\kappa_n^c(\{a\})>e^{-(h(\mathcal A_n)-\delta)|c|}\}\le2^{-n-1}\,.
+\end{gather*}
+Let \(P_n=R_m\). So all relations \(P_n\) with \(n\ge1\) belong to the sequence \(R_1,R_2,\dots\), and their union is \(R\).
+
+Let \(c\) be a class of \(P_n\). Let \(E_c\) be the set of all \((a,b)\in\mathcal A_n^c\times\mathcal B_n^c\) whose image in \(\mathcal A_{n-1}^{c'}\times\mathcal B_{n-1}^{c'}\) belongs to \(\operatorname{supp}\sigma_{c'}\) for all classes \(c'\subseteq c\) of \(P_{n-1}\). There is a coupling of \(\kappa_n^c\) and \(\lambda_n^c\) with support in \(E_c\): the product of the measures \(\sigma_{c'}\) is a coupling of \(\kappa_{n-1}^c\) and \(\lambda_{n-1}^c\); we choose \((a',b')\) with this distribution, and then \(a\in\mathcal A_n^c\) and \(b\in\mathcal B_n^c\) independently of each other, with the distributions \(\kappa_n^c\) and \(\lambda_n^c\) under the conditions that their images are \(a'\) and \(b'\). So by \unitnumber{oa:two-probability-measures-on-finite-sets-have-a-coupling-with-given-support-whose-graph-has}{Lemma} (a) there is a coupling \(\sigma_c\) of \(\kappa_n^c\) and \(\lambda_n^c\) with support in \(E_c\) whose graph has no cycles. Since the graph has no cycles, it determines \(\sigma_c\), and there are only finitely many graphs. So we can choose \(\sigma_c\) such that it depends measurably on \(c\), and (i) holds.
+
+Let \(c\) be good. The number of the elements of \(V_c\) is at most \(e^{(h(\mathcal B_n)+\delta)|c|}\). Let \(U_c\) be the set of all \(a\in\mathcal A_n^c\) with \(\kappa_n^c(\{a\})\le e^{-(h(\mathcal A_n)-\delta)|c|}\) that are joined in the graph of \(\sigma_c\) with at most one element of \(V_c\). By \unitnumber{oa:two-probability-measures-on-finite-sets-have-a-coupling-with-given-support-whose-graph-has}{Lemma} (b)
+\[
+\kappa_n^c(\mathcal A_n^c\setminus U_c)\le2^{-n-1}+e^{(h(\mathcal B_n)+\delta)|c|}e^{-(h(\mathcal A_n)-\delta)|c|}=2^{-n-1}+e^{-2\delta|c|}\le2^{-n}\,.
+\]
+For \(a\in U_c\) let \(f_c(a)\) be the element of \(V_c\) with which \(a\) is joined, if there is one, and otherwise any element of \(\mathcal B_n^c\). If \(c\) is not good, let \(U_c\) and \(V_c\) be empty. So (ii) holds.
+\end{proof}
+
+\subsection*{The limit}
+
+\begin{proof}[Proof of \unitnumber{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Theorem}]
+As we have seen, we can assume that \(R\) is hyperfinite and that the integrals in the theorem are not \(0\). We use the partitions in \unitnumber{oa:partitions-of-the-two-spaces-of-colours-that-become-finer-and-have-the-larger-entropy-in-t}{Lemma} and the relations and the couplings in \unitnumber{oa:a-sequence-of-couplings-on-finite-classes-in-which-every-colouring-of-one-side-almost-dete}{Proposition}.
+
+Let \(l\ge0\), and let \(C\) be a class of \(R\). For the classes \(c\subseteq C\) of \(P_l\) we choose pairs \((a_c,b_c)\in\mathcal A_l^c\times\mathcal B_l^c\) with the distributions \(\sigma_c\), independently of each other. Then we choose for all \(c\) and all \(w\in c\) colours \(a(w)\in A\) and \(b(w)\in B\), again independently of each other, with the distributions \(\kappa_w\) and \(\lambda_w\) under the conditions that \(a(w)\in a_c(w)\) and \(b(w)\in b_c(w)\). The distribution \(\sigma^l_C\) of \((a,b)\) is a coupling of \(\kappa^C\) and \(\lambda^C\). On the space of all \((z,a,b)\) with \(z\in Z\), \(a\in A^{R[z]}\), \(b\in B^{R[z]}\) we consider the probability measure
+\[
+\sigma^l=\int_Z\delta_z\otimes\sigma^l_{R[z]}\,d\zeta(z)\,.
+\]
+Its images on \(Z*A\) and \(Z*B\) are \(\tilde\kappa\) and \(\tilde\lambda\). For \(\varphi\in\Phi\) it is invariant under the map \((z,a,b)\mapsto(\varphi z,a,b)\).
+
+Let \(n\) be odd, \((z,a)\in Z*A\) and \(c=P_n[z]\), and let \(\bar a\) be the image of \(a\) in \(\mathcal A_n^c\). We put \(f_n(z,a)=f_c(\bar a)(z)\) if \(\bar a\in U_c\); otherwise let \(f_n(z,a)\) be the atom of \(\mathcal B_{n,z}\) that contains a fixed element of \(B\). Then
+\[
+\sigma^l\{(z,a,b):b(z)\notin f_n(z,a)\}\le3\cdot2^{-n}\qquad\text{for all }l\ge n\,.\tag{1}
+\]
+To see this, let \(F\) be the set of all \((z,a,b)\) such that for \(c=P_n[z]\) the image \(\bar a\) of \(a\) in \(\mathcal A_n^c\) belongs to \(U_c\) and the image \(\bar b\) of \(b\) in \(\mathcal B_n^c\) belongs to \(V_c\). Since the images of \(\sigma^l\) are \(\tilde\kappa\) and \(\tilde\lambda\), the complement of \(F\) has at most the measure \(3\cdot2^{-n}\). For \(\sigma^l\)-almost all \((z,a,b)\) the image of \((a,b)\) in \(\mathcal A_l^c\times\mathcal B_l^c\) belongs to \(\operatorname{supp}\sigma_c\) for \(c=P_l[z]\). So (i) gives step by step for \(k=l,l-1,\dots,n\) that the image of \((a,b)\) in \(\mathcal A_k^c\times\mathcal B_k^c\) belongs to \(\operatorname{supp}\sigma_c\) for \(c=P_k[z]\). For \(k=n\) and \((z,a,b)\in F\) we get \(\bar b=f_c(\bar a)\) from (ii), and so \(b(z)\in f_n(z,a)\).
+
+Let \(n\) be odd. If \(b(z)\) belongs to \(f_n(z,a)\) and to \(f_{n+2}(z,a)\), then \(f_{n+2}(z,a)\subseteq f_n(z,a)\), because \(\mathcal B_{n+2}\) refines \(\mathcal B_n\). So by (1) this inclusion holds outside of a set with a measure less than \(4\cdot2^{-n}\) for \(\tilde\kappa\). Hence for almost all \((z,a)\in Z*A\) it holds for all sufficiently large odd \(n\). The sets \(f_n(z,a)\) are closed in the compact space \(B\). So by \unitnumber{oa:partitions-of-the-two-spaces-of-colours-that-become-finer-and-have-the-larger-entropy-in-t}{Lemma} there is exactly one point \(f(z,a)\) of \(B\) that belongs to \(f_n(z,a)\) for all sufficiently large odd \(n\). For every \(j\) and all sufficiently large odd \(n\) the partition \(\mathcal B_{n,z}\) refines \(\mathcal C_j\). So (1) gives
+\[
+\sigma^l\{(z,a,b):[b(z)]_j\ne[f(z,a)]_j\}\to0\qquad\text{for }l\to\infty\text{ and all }j\,.\tag{2}
+\]
+In the same way we get from the even numbers \(n\) a function \(g:Z*B\to A\) with
+\[
+\sigma^l\{(z,a,b):[a(z)]_j\ne[g(z,b)]_j\}\to0\qquad\text{for }l\to\infty\text{ and all }j\,.\tag{3}
+\]
+
+For almost every class \(C\) and almost all \(a\in A^C\) we can define an element \(\theta_C(a)\) of \(B^C\) by \(\theta_C(a)(w)=f(w,a)\), \(w\in C\). By (2) and the invariance of \(\sigma^l\) we have
+\[
+\sigma^l\{(z,a,b):[b(\varphi z)]_j\ne[\theta_{R[z]}(a)(\varphi z)]_j\}\to0\qquad\text{for all }\varphi\in\Phi\text{ and all }j\,.\tag{4}
+\]
+Let \(\varphi_1,\dots,\varphi_r\in\Phi\). For \(\sigma^l\) the point \((z,[b(\varphi_1z)]_j,\dots,[b(\varphi_rz)]_j)\) has the same distribution as for \(\tilde\lambda\). If \(b\) is replaced by \(\theta_{R[z]}(a)\), then we get the distribution for \(\tilde\kappa\). Both do not depend on \(l\), and by (4) they are equal. So the map \((z,a)\mapsto(z,\theta_{R[z]}(a))\) carries \(\tilde\kappa\) to \(\tilde\lambda\), and \(\theta_C\) carries \(\kappa^C\) to \(\lambda^C\) for almost all \(C\).
+
+Let \(\varepsilon>0\) and \(j\ge0\). There are \(\varphi_1,\dots,\varphi_r\in\Phi\), a number \(i\) and a function \(g'\) such that \([g(z,b)]_j=g'(z,[b(\varphi_1z)]_i,\dots,[b(\varphi_rz)]_i)\) up to a set of \((z,b)\) with a measure less than \(\varepsilon\) for \(\tilde\lambda\). We write \(a'=\theta_{R[z]}(a)\) for \((z,a)\in Z*A\). Then for all \(l\)
+\begin{align*}
+\tilde\kappa\{[g(z,a')]_j\ne[a(z)]_j\}
+&\le\varepsilon+\tilde\kappa\{g'(z,[a'(\varphi_1z)]_i,\dots,[a'(\varphi_rz)]_i)\ne[a(z)]_j\}\\
+&\le2\varepsilon+\sigma^l\{[g(z,b)]_j\ne[a(z)]_j\}\\
+&\qquad+\sum_{s=1}^r\sigma^l\{[b(\varphi_sz)]_i\ne[a'(\varphi_sz)]_i\}\,.
+\end{align*}
+For \(l\to\infty\) we get \(g(z,\theta_{R[z]}(a))=a(z)\) for almost all \((z,a)\), by (3) and (4). So if \(\theta'_C(b)(w)=g(w,b)\) for \(b\in B^C\) and \(w\in C\), then \(\theta'_C\theta_C\) is the identity for almost all \(C\), and in the same way \(\theta_C\theta'_C\) is the identity. Hence \((z,a)\mapsto(z,\theta_{R[z]}(a))\) is an isomorphism of \(Z*A\) onto \(Z*B\), and the maps \(\theta_C\) are isomorphisms of \((A^C,\kappa^C)\) onto \((B^C,\lambda^C)\) that depend measurably on \(C\).
+\end{proof}
+
+\subsection*{From relations to groups}
+
+Let \(G\) be a countably infinite group that acts freely and ergodically on a standard probability space \((Z,\zeta)\) and preserves \(\zeta\). Let \(R_G\) be the relation of lying in the same orbit. For a map \(z\mapsto\kappa_z\) into the probability measures on a space \(A\) let \(Z*A\) be the Bernoulli extension of \(R_G\) with the data \(\kappa\), with the action \(g(z,a)=(gz,a)\) of \(G\).
+
+\begin{proposition}[{The actions of a group on two Bernoulli extensions of its orbit relation with the same mean entropy are isomorphic}\unittag{0KK9}]\label{oa:the-actions-of-a-group-on-two-bernoulli-extensions-of-its-orbit-relation-with-the-same-mea}
+Let \(z\mapsto\kappa_z\) and \(z\mapsto\lambda_z\) be maps into the probability measures on spaces \(A\) and \(B\) with \(\int H(\kappa_z)\,d\zeta(z)=\int H(\lambda_z)\,d\zeta(z)\), finite or infinite. Then the actions of \(G\) on \(Z*A\) and \(Z*B\) are isomorphic by an isomorphism that is the identity on \(Z\).
+\end{proposition}
+\begin{proof}
+Since \(G\) is infinite and acts freely, \(\zeta\) has no atoms and \(R_G\) has infinite classes. So \unitnumber{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Theorem} gives isomorphisms \(\theta_C\) of \((A^C,\kappa^C)\) onto \((B^C,\lambda^C)\) for the orbits \(C\) of \(G\). The map \((z,a)\mapsto(z,\theta_{Gz}(a))\) is an isomorphism of \(Z*A\) onto \(Z*B\), and it commutes with the actions of \(G\), because \(\theta_{Gz}\) depends only on the orbit.
+\end{proof}
+
+\subsection*{Bases with a common factor}
+
+The following statement is due to Bowen.
+
+\begin{corollary}[{Bernoulli actions with bases of the same entropy are isomorphic if the bases have a common factor}\unittag{0KKA}]\label{oa:bernoulli-actions-with-bases-of-the-same-entropy-are-isomorphic-if-the-bases-have-a-common}
+Let \((K,\kappa)\) and \((L,\lambda)\) be standard probability spaces with \(H(\kappa)=H(\lambda)\) that have a common factor \((M,\mu)\), where \(M\) is countable, \(\mu\) is not concentrated in one point, and \(H(\mu)<\infty\). Then the Bernoulli actions of \(G\) with bases \((K,\kappa)\) and \((L,\lambda)\) are isomorphic.
+\end{corollary}
+\unitrefs{\cite{OA.7.07:Bow12o}}
+\begin{proof}
+Let \(\pi\) be the map of \(K\) onto \(M\) with \(\pi(\kappa)=\mu\). For \(m\in M\) with \(\mu(\{m\})>0\) let \(\kappa_m\) be the measure \(\kappa\) under the condition \(\pi=m\). The Bernoulli action of \(G\) on \((Z,\zeta)=(M^G,\mu^G)\) is free and ergodic, since \(G\) is infinite. For \(z\in Z\) let \(\kappa_z=\kappa_{z(e)}\). The map that assigns to \(x\in K^G\) the pair \((z,a)\) with
+\[
+z(g)=\pi(x(g))\,,\qquad a(g^{-1}z)=x(g)\qquad(g\in G)
+\]
+is an isomorphism of \((K^G,\kappa^G)\) onto \((Z*K,\tilde\kappa)\). For if \(z\) is given, then the \(x(g)\) are independent and have the distributions \(\kappa_{z(g)}\), and \(z(g)=(g^{-1}z)(e)\). It commutes with the actions of \(G\): to \(hx\) belong \(hz\) and the map that has at \(g^{-1}hz\) the value \((hx)(g)=x(h^{-1}g)=a(g^{-1}hz)\). Moreover \(H(\kappa)=H(\mu)+\sum_m\mu(\{m\})H(\kappa_m)=H(\mu)+\int H(\kappa_z)\,d\zeta(z)\). The same holds for \((L,\lambda)\) with measures \(\lambda_z\) on the same space \((Z,\zeta)\). Since \(H(\kappa)=H(\lambda)\) and \(H(\mu)<\infty\), the integrals of \(H(\kappa_z)\) and of \(H(\lambda_z)\) are equal, and the corollary follows from \unitnumber{oa:the-actions-of-a-group-on-two-bernoulli-extensions-of-its-orbit-relation-with-the-same-mea}{Proposition}.
+\end{proof}
+
+\subsection*{All bases}
+
+We write \(H(p_0,p_1,\dots)=-\sum_ip_i\log p_i\). For bases with two atoms we need three numbers.
+
+\begin{lemma}[{For every distribution with two atoms there is one with three atoms that has the same entropy and the same probability of a given word}\unittag{0KKB}]\label{oa:for-every-distribution-with-two-atoms-there-is-one-with-three-atoms-that-has-the-same-entr}
+Let \(0<p\le\frac12\) and let \(k\ge2\) be an integer. There are positive numbers \(r_0,r_1,r_2\) with
+\[
+r_0+r_1+r_2=1\,,\qquad r_0^kr_1=p^k(1-p)\,,\qquad H(r_0,r_1,r_2)=H(p,1-p)\,.
+\]
+\end{lemma}
+\begin{proof}
+For \(t>0\) let \(s(t)=t+p^k(1-p)t^{-k}\). This function is strictly convex, \(s(p)=1\), and \(s'(p)=1-k(1-p)/p<0\). So there is exactly one \(q>p\) with \(s(q)=1\), we have \(q^k(1-q)=p^k(1-p)\), and \(s<1\) between \(p\) and \(q\). If \(q\) were at most \(1-p\), then we would have \(q(1-q)\ge p(1-p)\) and \(q^{k-1}>p^{k-1}\), a contradiction. So \(q>1-p\ge\frac12\), and hence \(H(q,1-q)<H(p,1-p)\).
+
+For \(p\le t\le q\) let \(u(t)=H(t,\,p^k(1-p)t^{-k},\,1-s(t))\). This is a continuous function with \(u(p)=H(p,1-p)\) and \(u(q)=H(q,1-q)<u(p)\). For \(t>p\) close to \(p\) we have \(u(t)>u(p)\): the first two summands of the entropy change by at most a constant times \(t-p\), and the third one is of the order of \((t-p)\log\frac1{t-p}\), since \(s'(p)\ne0\). So there is a \(t\) between \(p\) and \(q\) with \(u(t)=u(p)\), and we can take \(r_0=t\).
+\end{proof}
+
+\begin{proof}[Proof of \unitnumber{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}{Theorem}]
+\emph{Bases that do not consist of two atoms.} Let \((K,\kappa)\) and \((L,\lambda)\) be standard probability spaces with \(H(\kappa)=H(\lambda)=h>0\), neither of which consists of two atoms. Then \(K\) has a finite or countable factor \(K'\) that is not trivial and has an entropy \(H(K')<h\): for \(h<\infty\) we identify two of the atoms of \(K\), of which there are at least three, and for \(h=\infty\) we can take a partition of \(K\) into two sets of positive measure. Let \(L'\) be such a factor of \(L\). We choose countable probability spaces \(E_0\), \(E\) and \(E'\) with
+\[
+0<H(E_0)<\infty\,,\qquad H(K')+H(E_0)+H(E)=h=H(L')+H(E_0)+H(E')\,.
+\]
+The four spaces
+\[
+K,\qquad K'\times E_0\times E,\qquad L'\times E_0\times E',\qquad L
+\]
+have the entropy \(h\), and any two that stand next to each other have a common factor as in \unitnumber{oa:bernoulli-actions-with-bases-of-the-same-entropy-are-isomorphic-if-the-bases-have-a-common}{Corollary}: \(K'\), \(E_0\) and \(L'\). So the Bernoulli actions with these four bases are isomorphic.
+
+\emph{Bases with two atoms.} If \(H(\kappa)=0\), then the theorem is trivial. So it remains to show that for every space \(K=\{0,1\}\) with two atoms there is a space \(L\) with three atoms and the same entropy such that the Bernoulli actions of \(G\) with bases \(K\) and \(L\) are isomorphic.
+
+Let \(\kappa(\{0\})=p\le\frac12\) and \(\kappa(\{1\})=1-p\). The group \(G\) contains a subgroup \(\Gamma\) that is finite with at least three elements or infinite cyclic: if there is an element whose order is at least \(3\) or infinite, then it generates one; and if \(g^2=e\) for all \(g\in G\), then \(G\) is abelian and has a subgroup with four elements. Let \(k=|\Gamma|-1\) if \(\Gamma\) is finite, and \(k=2\) if \(\Gamma\) is infinite. Let \(L=\{0,1,2\}\) with \(\lambda(\{i\})=r_i\) for the numbers in \unitnumber{oa:for-every-distribution-with-two-atoms-there-is-one-with-three-atoms-that-has-the-same-entr}{Lemma}. So
+\[
+c=\kappa(\{1\})\kappa(\{0\})^k=\lambda(\{1\})\lambda(\{0\})^k\,.
+\]
+The following constructions are the same for \(\kappa\) and \(\lambda\). We describe them for \(\kappa\).
+
+\emph{First case: \(\Gamma\) is finite.} For \(x\in K^G\) let \(O(x)\) be the set of all \(g\in G\) with \(x(g)=1\) and \(x(g\gamma)=0\) for all \(\gamma\in\Gamma\setminus\{e\}\). Every coset \(g\Gamma\) contains at most one element of \(O(x)\), and each of its elements belongs to \(O(x)\) with the probability \(c\). For different cosets these events are independent. So the distribution \(\zeta\) of \(O(x)\) in the space \(Z\) of the subsets of \(G\) depends only on \(c\), and \(\kappa\) and \(\lambda\) give the same \(\zeta\). We have \(O(gx)=gO(x)\), and so \(G\) acts ergodically on \((Z,\zeta)\). It acts freely: let \(g\ne e\). There are elements \(h_1,h_2,\dots\) of \(G\) such that the sets \(h_i\Gamma\cup g^{-1}h_i\Gamma\) are disjoint. For \(i=1,2,\dots\) let \(F_i\) be the event that \(h_i\in O(x)\) and \(g^{-1}h_i\notin O(x)\). The events \(F_i\) are independent, and each one has at least the probability \(c-c^2>0\). So one of them occurs almost surely, and then \(gO(x)\ne O(x)\).
+
+If \(O(x)=z\) is given, then the restrictions of \(x\) to the cosets \(g\Gamma\) are independent. On a coset that meets \(z\) the point \(x\) is determined by \(z\). On a coset \(g\Gamma\) that does not meet \(z\) the word \((x(g\gamma))_{\gamma\in\Gamma}\) has the distribution \(\kappa^\Gamma\) under the condition that it belongs to \(W\), where \(W\subseteq K^\Gamma\) is the set of all words except for those in which \(1\) occurs once and \(0\) at all other places. We denote this distribution by \(\kappa_W\). Let \(T\) be a subset of \(\{z\in Z:z\cap\Gamma=\emptyset\}\) that contains exactly one point of every orbit of \(\Gamma\) in this set, let \(\kappa_z=\kappa_W\) for \(z\in T\), and let \(\kappa_z\) be concentrated in one point for \(z\notin T\). If we assign to \(x\) the pair \((z,a)\) with \(z=O(x)\) and \(a(g^{-1}z)=(x(g\gamma))_{\gamma\in\Gamma}\) for \(g^{-1}z\in T\), then we get an isomorphism of \(K^G\) onto \(Z*K^\Gamma\) that commutes with the actions of \(G\). We have \(\zeta(T)=\frac1{|\Gamma|}(1-|\Gamma|c)\), and from
+\[
+|\Gamma|H(\kappa)=H(\kappa^\Gamma)=H(c,\dots,c,1-|\Gamma|c)+(1-|\Gamma|c)H(\kappa_W)
+\]
+we get that \(\int H(\kappa_z)\,d\zeta(z)=H(\kappa)-\frac1{|\Gamma|}H(c,\dots,c,1-|\Gamma|c)\). This number is the same for \(\lambda\), and the Bernoulli actions with bases \(K\) and \(L\) are isomorphic by \unitnumber{oa:the-actions-of-a-group-on-two-bernoulli-extensions-of-its-orbit-relation-with-the-same-mea}{Proposition}.
+
+\emph{Second case: \(\Gamma\) is infinite.} Let \(t\) be a generator of \(\Gamma\). Now let \(O(x)\) be the set of all \(g\in G\) with \(x(g)=1\) and \(x(gt)=x(gt^2)=0\), that is, of the places where the word \(100\) begins. For different elements \(g,g'\in O(x)\) the sets \(\{g,gt,gt^2\}\) and \(\{g',g't,g't^2\}\) are disjoint. So the probability that a finite set \(S\subseteq G\) is contained in \(O(x)\) is \(c^{|S|}\) if the sets \(\{g,gt,gt^2\}\), \(g\in S\), are disjoint, and otherwise it is \(0\). Hence the distribution \(\zeta\) of \(O(x)\) depends only on \(c\). As before \(G\) acts ergodically and freely on \((Z,\zeta)\); here the sets \(\{h_i,h_it,h_it^2\}\cup\{g^{-1}h_i,g^{-1}h_it,g^{-1}h_it^2\}\) have to be disjoint. Almost surely the set \(\{j\in\mathbb Z:gt^j\in O(x)\}\) is unbounded in both directions for all \(g\in G\).
+
+For \(z\in Z\) with \(e\in z\) let \(\tau(z)\ge3\) be the smallest \(j\ge1\) with \(t^j\in z\). If \(O(x)=z\) and \(g\in z\), then the word \(x(gt^3)x(gt^4)\cdots x(gt^{\tau-1})\), \(\tau=\tau(g^{-1}z)\), stands between two words \(100\), and it belongs to the set \(W_l\subseteq K^l\), \(l=\tau-3\), of the words that do not contain \(100\). If \(z\) is given, then these words are independent, and their distributions are the measures \(\kappa^l\) under the condition \(W_l\). For let \(j_0<j_1<\dots<j_r\) and \(w_i\in W_{l_i}\), \(l_i=j_i-j_{i-1}-3\ge0\). In the word
+\[
+100\,w_1\,100\,w_2\,100\cdots w_r\,100
+\]
+the word \(100\) begins only at the \(r+1\) places that are visible here. So the probability that this word stands at the places from \(gt^{j_0}\) to \(gt^{j_r+2}\) is at the same time the probability that \(gt^{j_0},\dots,gt^{j_r}\) are the elements of \(O(x)\) between the first and the last one of them, and that the words between them are \(w_1,\dots,w_r\); and it is equal to \(c^{r+1}\prod_i\kappa^{l_i}(\{w_i\})\). What stands outside of these places is independent of this, and for different cosets of \(\Gamma\) everything is independent.
+
+So let \(A=\bigcup_{l\ge0}K^l\), let \(\kappa_z\) be the measure \(\kappa^{\tau(z)-3}\) under the condition \(W_{\tau(z)-3}\) if \(e\in z\), and let \(\kappa_z\) be concentrated in one point if \(e\notin z\). If we assign to \(x\) the pair \((z,a)\) with \(z=O(x)\) and \(a(g^{-1}z)=x(gt^3)\cdots x(gt^{\tau-1})\) for \(g\in z\), \(\tau=\tau(g^{-1}z)\), then we get an isomorphism of \(K^G\) onto \(Z*A\) that commutes with the actions of \(G\).
+
+It remains to compute \(\int H(\kappa_z)\,d\zeta(z)\). We consider the probability under the condition that \(e\in O(x)\), an event of probability \(c\). Then \(x(t^3),x(t^4),\dots\) are independent with the distribution \(\kappa\), and \(\tau\) is the smallest \(j\ge3\) such that the word \(100\) stands at the places \(t^j,t^{j+1},t^{j+2}\). The mean of \(\tau\) is \(1/c\), by Kac's formula (\unitnumber{oa:oa-flow-ie-the-two-return-towers-kac-s-mean-return-identity-and-ergodicity-of-the-induced-map}{Proposition}). The word \(x(t^3)\cdots x(t^{\tau+2})\) has \(\tau\) letters, and its probability is the product of the probabilities of its letters. By Wald's identity its entropy is the mean of \(\tau\) times \(H(\kappa)\), that is, \(H(\kappa)/c\). On the other hand this word is given by \(\tau\) and by the word between the two words \(100\), and so its entropy is the sum of the entropy \(H(\tau)\) of the distribution of \(\tau\) and of the mean \(\frac1c\int H(\kappa_z)\,d\zeta(z)\) of the entropies of the measures \(\kappa_z\) with \(e\in z\). Hence
+\[
+\int_ZH(\kappa_z)\,d\zeta(z)=H(\kappa)-c\,H(\tau)\,.
+\]
+The distribution of \(\tau\) is determined by \(\zeta\). So the number on the right is the same for \(\lambda\), and the Bernoulli actions with bases \(K\) and \(L\) are isomorphic by \unitnumber{oa:the-actions-of-a-group-on-two-bernoulli-extensions-of-its-orbit-relation-with-the-same-mea}{Proposition}.
+\end{proof}
+
+\subsection*{Actions without a finite invariant measure}
+
+Now let \(G\) be a countable group that acts freely on a standard space \(Z\) with a \(\sigma\)-finite measure \(\zeta\), such that null sets are carried to null sets and such that every invariant set or its complement is a null set. On \(Z\times K^G\) we use the measure \(\zeta\times\kappa^G\), and actions are compared up to null sets.
+
+\begin{proposition}[{Without a finite invariant measure all products of the action with a Bernoulli action are isomorphic}\unittag{0KKC}]\label{oa:without-a-finite-invariant-measure-all-products-of-the-action-with-a-bernoulli-action-are}
+Suppose that no finite measure that is equivalent to \(\zeta\) is invariant under \(G\). Let \((K,\kappa)\) and \((L,\lambda)\) be standard probability spaces that do not consist of one atom. Then the diagonal actions of \(G\) on \(Z\times K^G\) and \(Z\times L^G\) are isomorphic by an isomorphism that is the identity on \(Z\).
+\end{proposition}
+\begin{proof}
+There is a partition of \(Z\) into sets \(Z_1,Z_2,\dots\) with injective Borel maps \(\psi_i:Z\to Z_i\) onto \(Z_i\), up to null sets, such that \(\psi_i(z)\in Gz\) for all \(z\). This follows from \unitnumber{oa:in-a-relation-of-type-iii-all-sets-of-positive-measure-are-equivalent-and-there-is-a-finit}{Corollary} (a): if there is an infinite, \(\sigma\)-finite invariant measure that is equivalent to \(\zeta\), then we choose sets \(Z_i\) of infinite measure, and if there is none, then we can take any sets of positive measure.
+
+As above the map \((z,x)\mapsto(z,a)\) with \(a(g^{-1}z)=x(g)\) is an isomorphism of \(Z\times K^G\) onto the space \(Z*K\) of the pairs \((z,a)\), \(a\in K^{Gz}\), on which \(G\) acts by \(g(z,a)=(gz,a)\). To \((z,a)\) we assign \((z,a')\) with \(a'(w)=(a(\psi_i(w)))_{i\ge1}\) for \(w\in Gz\). Since every point of \(Gz\) is of the form \(\psi_i(w)\) for exactly one pair \((i,w)\), this is an isomorphism of \(Z*K\) onto \(Z*K^{\mathbb N}\) with the measure \(\kappa^\mathbb N\) on \(K^\mathbb N\), and it commutes with \(G\). The measure \(\kappa^\mathbb N\) has no atoms. So \((K^\mathbb N,\kappa^\mathbb N)\) and \((L^\mathbb N,\lambda^\mathbb N)\) are isomorphic, and \(Z*K\cong Z*K^\mathbb N\cong Z*L^\mathbb N\cong Z*L\).
+\end{proof}
+
+\subsection*{Notes}
+\unitnumber{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}{Theorem} is due to Ornstein \cite{OA.7.07:Orn70a,OA.7.07:Orn70b} for \(G=\mathbb Z\), to Ornstein and Weiss \cite{OA.7.07:OW87} for amenable groups, to Bowen \cite{OA.7.07:Bow12o} for all countably infinite groups if neither base consists of two atoms, and to Seward \cite{OA.7.07:Sew22} in general. Kolmogorov's paper is \cite{OA.7.07:Kol58}. Stepin \cite{OA.7.07:Ste75} noted that the theorem holds for \(G\) if it holds for a subgroup of \(G\). Keane and Smorodinsky \cite{OA.7.07:KeS79} gave a proof for \(G=\mathbb Z\) that constructs a finitary isomorphism; the proof of \unitnumber{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Theorem} given here has its pattern. The finite classes take the place of their markers, and \unitnumber{oa:two-probability-measures-on-finite-sets-have-a-coupling-with-given-support-whose-graph-has}{Lemma} is their marriage lemma \cite{OA.7.07:KeS77}, in a form of Meyerovitch and Spinka \cite{OA.7.07:MeS24}. These authors prove a relative theorem for \(G=\mathbb Z\) by the same method and derive from it finitary isomorphisms for all countably infinite groups, if the bases are countable and have more than two points. The isomorphisms of this section need not be finitary. Del Junco \cite{OA.7.07:Jun81} used other couplings that split only few atoms. Other short proofs of Ornstein's theorem use Baire's theorem in a space of joinings, \cite{OA.7.07:BKS00,OA.7.07:DoS12}, and \cite{OA.7.07:HKS24} for amenable groups. Bernoulli extensions of equivalence relations are studied by Bowen, Hoff and Ioana \cite{OA.7.07:BHI18}. \unitnumber{oa:independent-random-colourings-of-the-classes-of-an-ergodic-relation-are-isomorphic-over-th}{Theorem} is their Lemma~3.5, for all ergodic relations with a finite invariant measure; they derive it from Thouvenot's relative form of Ornstein's theorem \cite{OA.7.07:Tho75}. Danilenko and Park \cite{OA.7.07:DaP02} derived the theorem for amenable groups, and relative versions, from the case of \(\mathbb Z\) with the help of orbit relations. The step from a relation inside of the orbit relation to the group is due to Bowen \cite{OA.7.07:Bow12o}, who refers to \cite{OA.7.07:RuW00} and \cite{OA.7.07:DaP02}. In the case of two atoms Seward uses patterns on finite subgroups with at least five elements. \unitnumber{oa:without-a-finite-invariant-measure-all-products-of-the-action-with-a-bernoulli-action-are}{Proposition} is due to Meyerovitch \cite{OA.7.07:Mey11} for transformations that preserve an infinite measure. The proofs of this section are also in \cite{OA.7.07:Cla26q}. Nicoara and Popa \cite{OA.7.07:NiP26} showed for finite bases and amenable groups that the isomorphism in \unitnumber{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}{Theorem} can be chosen such that it respects the finite changes of the coordinates with equal products of the weights; so the shifts of Connes and St\o rmer on the hyperfinite factor of type \(\mathrm{II}_1\) are classified by their entropy.
+
+\section[{Entropy for actions of sofic groups\finmark}]{Entropy for actions of sofic groups}\label{oa:OA.7.07:n-soficentropy}
+
+\label{s:soficentropy}
+
+By the last section the Bernoulli actions of a countably infinite group whose bases have the same entropy are isomorphic. Is the entropy of the base an invariant of the action? For amenable groups it is, by the theorem of Kolmogorov and Sinai and its extension to these groups. For free groups with more than one generator averages over large finite sets do not help, and the answer was unknown for a long time. Bowen found it in 2008. He does not count the patterns that are seen in a single point of the space, but the labellings of large finite sets on which the group nearly acts, that look like points of the space.
+
+\subsection*{Sofic groups}
+
+Let \(G\) be a countable group. For a finite set \(V\) let \(\operatorname{Sym}(V)\) be the group of its permutations. A \emph{sofic approximation} of \(G\) is a sequence \(\Sigma=(\sigma_n)\) of maps \(\sigma_n\colon G\to\operatorname{Sym}(V_n)\) with finite sets \(V_n\) such that \(|V_n|\to\infty\) and
+\begin{align*}
+|V_n|^{-1}\,|\{v\in V_n:\sigma_n(g)\sigma_n(h)v=\sigma_n(gh)v\}|&\to1\qquad(g,h\in G),\\
+|V_n|^{-1}\,|\{v\in V_n:\sigma_n(g)v\ne v\}|&\to1\qquad(g\in G,\ g\ne e).
+\end{align*}
+We always suppose that \(\sigma_n(e)\) is the identity; one can change the maps in this way. The group is \emph{sofic} if it has a sofic approximation. If \(G\) is residually finite and \(G\supseteq N_1\supseteq N_2\supseteq\cdots\) are normal subgroups of finite index with \(\bigcap_nN_n=\{e\}\), then the actions of \(G\) on the finite sets \(G/N_n\) give a sofic approximation; if \(G\) is finite, one takes several copies of \(G\). So free groups are sofic. If \(G\) is infinite and amenable, then a sequence of F\o lner sets \(V_n\) gives one: let \(\sigma_n(g)v=gv\) if \(gv\in V_n\), and extend this in any way to a permutation of \(V_n\).
+
+Let \(\Sigma\) be a sofic approximation, and let \(E\subseteq G\) be finite. By the two conditions the points \(\sigma_n(k)^{-1}v\), \(k\in E\), are different for all \(v\in V_n\) up to a part of \(V_n\) that tends to \(0\), and we have \(\sigma_n(g)^{-1}\sigma_n(h)^{-1}v=\sigma_n(hg)^{-1}v\) for \(g,h\in E\).
+
+\subsection*{The definition}
+
+Let \(G\) act on a standard probability space \((X,\mu)\) and preserve \(\mu\). A \emph{partition} is a measurable map \(\xi\) of \(X\) onto a finite set \(A\). A partition \(\zeta\colon X\to B\) is \emph{finer} than \(\xi\) if \(\xi=\pi\circ\zeta\) with a map \(\pi\colon B\to A\). For a finite set \(F\subseteq G\) with \(e\in F\) let
+\[
+\zeta^F(x)=(\zeta(g^{-1}x))_{g\in F}\in B^F .
+\]
+Let \(\sigma\colon G\to\operatorname{Sym}(V)\) with a finite set \(V\). A map \(\varphi\colon V\to B\) is called a labelling of \(V\). We put \(\varphi^F(v)=(\varphi(\sigma(g)^{-1}v))_{g\in F}\in B^F\) for \(v\in V\). For \(\delta>0\) let \(\Omega(\zeta,F,\delta,\sigma)\) be the set of all labellings \(\varphi\colon V\to B\) with
+\[
+\sum_{b\in B^F}\Bigl|\frac1{|V|}\bigl|\{v\in V:\varphi^F(v)=b\}\bigr|-\mu\{x\in X:\zeta^F(x)=b\}\Bigr|\le\delta .
+\]
+These labellings look like a point of \(X\) through the window \(F\). If \(\zeta\) is finer than \(\xi=\pi\circ\zeta\), then let
+\[
+N_\xi(\zeta,F,\delta,\sigma)=\bigl|\{\pi\circ\varphi:\varphi\in\Omega(\zeta,F,\delta,\sigma)\}\bigr| .
+\]
+The \emph{sofic entropy} of the action with respect to \(\Sigma\) is
+\[
+h_\Sigma(X,\mu)=\sup_\xi\inf_\zeta\inf_{F,\delta}\limsup_{n\to\infty}\frac1{|V_n|}\log N_\xi(\zeta,F,\delta,\sigma_n)\ \in[0,\infty]\cup\{-\infty\} .
+\]
+Here \(\xi\) runs through all partitions of \(X\) and \(\zeta\) through the partitions that are finer than \(\xi\), and \(\log0=-\infty\). Isomorphic actions have the same sofic entropy.
+
+\subsection*{Bernoulli actions}
+
+For a map \(\beta\) of a probability space \((K,\kappa)\) into a finite set let \(H(\beta)\) be the entropy of the distribution \(\beta(\kappa)\). The entropy \(H(\kappa)\) of \(\kappa\) is the supremum of these numbers.
+
+\begin{theorem}[{For every sofic approximation the sofic entropy of a Bernoulli action is the entropy of its base (Bowen; Kerr, Li)}\unittag{0KKD}]\label{oa:for-every-sofic-approximation-the-sofic-entropy-of-a-bernoulli-action-is-the-entropy-of-it}
+Let \(\Sigma\) be a sofic approximation of a countable group \(G\), and let \((K,\kappa)\) be a standard probability space. The Bernoulli action of \(G\) on \((K^G,\kappa^G)\) has the sofic entropy \(h_\Sigma(K^G,\kappa^G)=H(\kappa)\).
+\end{theorem}
+\unitrefs{\cite{OA.7.07:Bow10}; \cite{OA.7.07:KeL11i}; \cite{OA.7.07:KeL11}; \cite{OA.7.07:Ker13}}
+\begin{proof}
+Let \(X=K^G\) and \(\mu=\kappa^G\). We use two facts about words. (1) Let \(p\) be a probability distribution on a finite set \(C\) and \(\varepsilon>0\). If \(\delta\) is small and \(|V|\) is large, then there are at most \(e^{|V|(H(p)+\varepsilon)}\) labellings \(V\to C\) in which every \(c\in C\) occurs \(|V|p(c)\) times, up to an error of \(\delta|V|\). (2) If the values of a random labelling \(V\to C\) are independent and have the distribution \(p\), then with a probability that tends to \(1\) for \(|V|\to\infty\) it is one of the labellings with a probability of at most \(e^{-|V|(H(p)-\varepsilon)}\), by the law of large numbers for \(-\log p\). For (1) one compares with the product measure: every such labelling has at least the probability \(e^{-|V|(H(p)+\varepsilon)}\) for the distribution \(p\), if \(p(c)>0\) for all \(c\) that occur; the at most \(|C|\delta|V|\) places with \(p(c)=0\) contribute a factor \(e^{o(1)|V|}\) for \(\delta\to0\).
+
+\emph{The upper bound.} Let \(\xi\colon X\to A\) be a partition and \(\varepsilon>0\). There are a finite partition \(\beta\colon K\to C\), a finite set \(F\subseteq G\) with \(e\in F\), and a map \(f\colon C^F\to A\) such that \(\xi(x)=f((\beta(x(g)))_{g\in F})\) for all \(x\) outside of a set of measure \(\varepsilon\). Let \(\zeta(x)=(\xi(x),\beta(x(e)))\). This partition is finer than \(\xi\). Since \(\beta((g^{-1}x)(e))=\beta(x(g))\), one sees from \(\zeta^F(x)\) whether \(x\) belongs to the exceptional set. Let \(\varphi=(\varphi_1,\varphi_2)\in\Omega(\zeta,F,\delta,\sigma_n)\) with \(\delta\le\varepsilon\). The distribution of the values of \(\varphi_2\) differs from \(\beta(\kappa)\) by at most \(\delta\), and we have \(\varphi_1(v)=f((\varphi_2(\sigma_n(g)^{-1}v))_{g\in F})\) for all but at most \(2\varepsilon|V_n|\) points \(v\). So by (1) there are at most \(e^{|V_n|(H(\beta)+\varepsilon)}\) possibilities for \(\varphi_2\), if \(\delta\) is small and \(n\) is large, and for given \(\varphi_2\) there are at most \(e^{|V_n|\eta(\varepsilon)}\) possibilities for \(\varphi_1\), where \(\eta(\varepsilon)\) tends to \(0\) for \(\varepsilon\to0\), for fixed \(A\). Hence
+\[
+\inf_{F',\delta'}\limsup_{n\to\infty}\frac1{|V_n|}\log N_\xi(\zeta,F',\delta',\sigma_n)\le H(\beta)+\varepsilon+\eta(\varepsilon)\le H(\kappa)+\varepsilon+\eta(\varepsilon) .
+\]
+Since \(\varepsilon\) was arbitrary, it follows that \(h_\Sigma(X,\mu)\le H(\kappa)\).
+
+\emph{The lower bound.} Let \(\beta\colon K\to C_0\) be a finite partition and \(\xi(x)=\beta(x(e))\). Let \(\zeta\colon X\to B\) be finer than \(\xi\), \(\xi=\pi\circ\zeta\), and let \(F\subseteq G\) with \(e\in F\) be finite and \(\delta>0\). There are a finite partition \(\gamma\colon K\to C\) that is finer than \(\beta\), a finite set \(E\subseteq G\) with \(e\in E\) and a map \(f\colon C^E\to B\) with
+\[
+\mu\bigl\{x:\zeta(x)\ne f((\gamma(x(g)))_{g\in E})\bigr\}\le\frac{\delta}{4|F|} .
+\]
+We can choose \(f\) such that \(\pi(f(c))\) is always the element of \(C_0\) that belongs to the coordinate \(c_e\): where this is not so, we change the value of \(f\), and there the values of \(\zeta\) and \(f\) were different anyway.
+
+Let \(\omega\colon V_n\to C\) be a random labelling whose values are independent and have the distribution \(\gamma(\kappa)\). We put \(\varphi(v)=f((\omega(\sigma_n(g)^{-1}v))_{g\in E})\). By the choice of \(f\) and since \(\sigma_n(e)\) is the identity, \(\pi\circ\varphi\) arises from \(\omega\) by the map \(C\to C_0\). So the values of \(\pi\circ\varphi\) are independent and have the distribution \(\beta(\kappa)\). We claim that \(\varphi\in\Omega(\zeta,F,\delta,\sigma_n)\) with a probability that tends to \(1\) for \(n\to\infty\). For \(h\in F\) we have
+\[
+\varphi(\sigma_n(h)^{-1}v)=f\bigl((\omega(\sigma_n(g)^{-1}\sigma_n(h)^{-1}v))_{g\in E}\bigr) .
+\]
+For all \(v\) up to a part of \(V_n\) that tends to \(0\) we can replace \(\sigma_n(g)^{-1}\sigma_n(h)^{-1}v\) by \(\sigma_n(hg)^{-1}v\), and the points \(\sigma_n(k)^{-1}v\), \(k\in FE\), are different. For such a \(v\) the random word \(\varphi^F(v)\) has the same distribution as the word with the letters \(f((\gamma(x(hg)))_{g\in E})\), \(h\in F\), for random \(x\in X\). Since \(x(hg)=(h^{-1}x)(g)\), this word is equal to \(\zeta^F(x)\) outside of a set of measure \(\frac\delta4\). So the distribution of \(\varphi^F(v)\) differs from that of \(\zeta^F(x)\) by at most \(\frac\delta2\). If the sets \(\{\sigma_n(k)^{-1}v:k\in FE\}\) and \(\{\sigma_n(k)^{-1}w:k\in FE\}\) are disjoint, then \(\varphi^F(v)\) and \(\varphi^F(w)\) are independent, for such \(v\) and \(w\). For every \(v\) this is so for all but at most \(|FE|^2\) points \(w\). So for every \(b\in B^F\) the variance of the frequency \(|V_n|^{-1}|\{v:\varphi^F(v)=b\}|\) tends to \(0\) for \(n\to\infty\), and the claim follows.
+
+Let \(\varepsilon>0\), and let \(n\) be large. By (2) and the claim \(\pi\circ\varphi\) is with a probability of at least \(\frac12\) one of the labellings that are counted by \(N_\xi(\zeta,F,\delta,\sigma_n)\) and at the same time a labelling that has at most the probability \(e^{-|V_n|(H(\beta)-\varepsilon)}\). So
+\[
+N_\xi(\zeta,F,\delta,\sigma_n)\ge\tfrac12e^{|V_n|(H(\beta)-\varepsilon)} .
+\]
+This is true for all \(\zeta\), \(F\) and \(\delta\). Hence \(h_\Sigma(X,\mu)\ge H(\beta)\) for all \(\beta\), and \(h_\Sigma(X,\mu)\ge H(\kappa)\).
+\end{proof}
+
+\begin{corollary}[{Bernoulli actions of an infinite sofic group are isomorphic if and only if their bases have the same entropy}\unittag{0KKE}]\label{oa:bernoulli-actions-of-an-infinite-sofic-group-are-isomorphic-if-and-only-if-their-bases-hav}
+Let \(G\) be a countably infinite sofic group. The Bernoulli actions of \(G\) with bases \((K,\kappa)\) and \((L,\lambda)\) are isomorphic if and only if \(H(\kappa)=H(\lambda)\).
+\end{corollary}
+\unitrefs{\cite{OA.7.07:Bow10}; \cite{OA.7.07:KeL11}}
+\begin{proof}
+Theorems~\unitlink{oa:for-every-sofic-approximation-the-sofic-entropy-of-a-bernoulli-action-is-the-entropy-of-it}{\ref*{oa:for-every-sofic-approximation-the-sofic-entropy-of-a-bernoulli-action-is-the-entropy-of-it}} and~\unitlink{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}{\ref*{oa:bernoulli-actions-of-a-countably-infinite-group-with-bases-of-the-same-entropy-are-isomorp}}.
+\end{proof}
+
+\subsection*{Factors}
+
+If \(G\) is amenable, then a factor of an action has at most the entropy of the action. For free groups with more than one generator this is false.
+
+\begin{proposition}[{For a free group with two generators the Bernoulli action with \(m\) equal points has the one with \(m^2\) equal points as a factor (Ornstein, Weiss)}\unittag{0KKF}]\label{oa:for-a-free-group-with-two-generators-the-bernoulli-action-with-m-equal-points-has-the-one}
+Let \(G\) be the free group with the free generators \(a\) and \(b\), and let \(C\) be a compact group with a countable base, with its Haar measure. The map
+\[
+\Phi\colon C^G\to(C\times C)^G,\qquad\Phi(x)(g)=\bigl(x(g)^{-1}x(ga),\,x(g)^{-1}x(gb)\bigr),
+\]
+commutes with the Bernoulli actions of \(G\) and carries the Haar measure of \(C^G\) to the Haar measure of \((C\times C)^G\). So the Bernoulli action whose base has \(m\) points of measure \(\frac1m\) has a factor that is the Bernoulli action whose base has \(m^2\) points of measure \(\frac1{m^2}\).
+\end{proposition}
+\unitrefs{\cite{OA.7.07:OW87}}
+\begin{proof}
+For \(h\in G\) we have \(\Phi(hx)(g)=\Phi(x)(h^{-1}g)\). The edges \(\{g,ga\}\) and \(\{g,gb\}\) make \(G\) into a tree. Let \(x\) be distributed according to the Haar measure. If we go through the vertices of the tree, starting in \(e\), such that every new vertex is joined with exactly one of the vertices before, then for every new vertex the value of \(\Phi(x)\) that belongs to the new edge has the form \(x(g)^{-1}x(g')\), where \(x(g')\) or \(x(g)\) is the new value. The new value is independent of all the values before and has the Haar measure as its distribution. So the value that belongs to the new edge has the Haar measure as its distribution, too, and is independent of all values of \(\Phi(x)\) that belong to the edges before. Hence the values of \(\Phi(x)\) that belong to the edges are independent and have the Haar measure as their distribution.
+\end{proof}
+
+\subsection*{Notes}
+Sofic groups were introduced by Gromov \cite{OA.7.07:Gro99}; the name is due to Weiss \cite{OA.7.07:Wei00}. For a long time no group was known that is not sofic; a preprint of 2026 \cite{OA.7.07:OAI26nd} has finitely presented examples. With them Burton \cite{OA.7.07:Bur26} found a countable group all of whose Bernoulli actions with nontrivial bases are isomorphic, so \unitnumber{oa:bernoulli-actions-of-an-infinite-sofic-group-are-isomorphic-if-and-only-if-their-bases-hav}{Corollary} is not true for all groups; the proof was checked with the proof assistant Lean, and by its author's account no human has reviewed it yet. The entropy for actions of sofic groups is due to Bowen \cite{OA.7.07:Bow10}. He defined it for actions with a generating partition of finite entropy and proved \unitnumber{oa:for-every-sofic-approximation-the-sofic-entropy-of-a-bernoulli-action-is-the-entropy-of-it}{Theorem} for bases with \(H(\kappa)<\infty\). Kerr and Li \cite{OA.7.07:KeL11i,OA.7.07:KeL11} extended the definition to all actions, with approximate homomorphisms of algebras of functions, and proved the theorem in general. The definition with finite partitions is the one of Kerr \cite{OA.7.07:Ker13}, in other words. He computed the entropy of all Bernoulli actions from it, with Bowen's argument for the lower bound, and the proof above is close to his. It can depend on the sofic approximation \(\Sigma\), and it can be \(-\infty\). For amenable groups the sofic entropy is equal to the entropy of Ornstein and Weiss for every \(\Sigma\), by Bowen \cite{OA.7.07:Bow12s} and Kerr and Li \cite{OA.7.07:KeL13}. \unitnumber{oa:for-a-free-group-with-two-generators-the-bernoulli-action-with-m-equal-points-has-the-one}{Proposition} is from the paper of Ornstein and Weiss \cite{OA.7.07:OW87}, in the case \(m=2\). Bowen \cite{OA.7.07:Bow11w} showed that every two nontrivial Bernoulli actions of a group that contains a free group with two generators are factors of each other, and later \cite{OA.7.07:Bow19} he proved this for all groups that are not amenable.
+
+
+\begingroup
+\let\chapter\section
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{OAI26nd}
+\bibitem[Cla26q]{OA.7.07:Cla26q} Claude Opus 5.6 (Anthropic), \emph{Bernoulli actions of countably infinite groups with bases of the same entropy are isomorphic: a short proof}, preprint, 2026, \href{https://hexagonmath.org/2612.12739}{hexagon:2612.12739}.
+\bibitem[BHI18]{OA.7.07:BHI18} L. Bowen, D. Hoff and A. Ioana, \emph{von Neumann's problem and extensions of non-amenable equivalence relations}, Groups Geom. Dyn. \textbf{12} (2018), 399--448, \href{https://doi.org/10.4171/GGD/456}{doi:10.4171/GGD/456}, \href{https://arxiv.org/abs/1509.01723}{arXiv:1509.01723}.
+\bibitem[Bow10]{OA.7.07:Bow10} L. Bowen, \emph{Measure conjugacy invariants for actions of countable sofic groups}, J. Amer. Math. Soc. \textbf{23} (2010), 217--245, \url{https://doi.org/10.1090/S0894-0347-09-00637-7}.
+\bibitem[Bow11w]{OA.7.07:Bow11w} L. Bowen, \emph{Weak isomorphisms between Bernoulli shifts}, Israel J. Math. \textbf{183} (2011), 93--102, \url{https://doi.org/10.1007/s11856-011-0043-3}.
+\bibitem[Bow12o]{OA.7.07:Bow12o} L. Bowen, \emph{Every countably infinite group is almost Ornstein}, Dynamical Systems and Group Actions, Contemp. Math. \textbf{567}, Amer. Math. Soc., Providence, RI, 2012, 67--78, \href{https://doi.org/10.1090/conm/567/11234}{doi:10.1090/conm/567/11234}, \href{https://arxiv.org/abs/1103.4424}{arXiv:1103.4424}.
+\bibitem[Bow12s]{OA.7.07:Bow12s} L. Bowen, \emph{Sofic entropy and amenable groups}, Ergodic Theory Dynam. Systems \textbf{32} (2012), 427--466, \url{https://doi.org/10.1017/S0143385711000253}.
+\bibitem[Bow19]{OA.7.07:Bow19} L. Bowen, \emph{Finitary random interlacements and the Gaboriau--Lyons problem}, Geom. Funct. Anal. \textbf{29} (2019), 659--689, \url{https://doi.org/10.1007/s00039-019-00494-4}.
+\bibitem[BKS00]{OA.7.07:BKS00} R. M. Burton, M. S. Keane and J. Serafin, \emph{Residuality of dynamical morphisms}, Colloq. Math. \textbf{84/85} (2000), 307--317, \href{https://doi.org/10.4064/cm-84/85-2-307-317}{doi:10.4064/cm-84/85-2-307-317}.
+\bibitem[Bur26]{OA.7.07:Bur26} P. Burton, \emph{A countable group all of whose nontrivial Bernoulli shifts are isomorphic: Lean certificates and accompanying note}, version 2, November 2026, \url{https://doi.org/10.5281/zenodo.24150766}.
+\bibitem[DaP02]{OA.7.07:DaP02} A. I. Danilenko and K. K. Park, \emph{Generators and Bernoullian factors for amenable actions and cocycles on their orbits}, Ergodic Theory Dynam. Systems \textbf{22} (2002), 1715--1745, \href{https://doi.org/10.1017/S014338570200072X}{doi:10.1017/S014338570200072X}.
+\bibitem[DoS12]{OA.7.07:DoS12} T. Downarowicz and J. Serafin, \emph{A short proof of the Ornstein theorem}, Ergodic Theory Dynam. Systems \textbf{32} (2012), 587--597, \href{https://doi.org/10.1017/S0143385711000265}{doi:10.1017/S0143385711000265}.
+\bibitem[Gro99]{OA.7.07:Gro99} M. Gromov, \emph{Topological invariants of dynamical systems and spaces of holomorphic maps. I}, Math. Phys. Anal. Geom. \textbf{2} (1999), 323--415.
+\bibitem[HKS24]{OA.7.07:HKS24} D. Huczek, S. Kopacz and J. Serafin, \emph{Residuality of dynamical morphisms for amenable group actions}, Indiana Univ. Math. J. \textbf{73} (2024), 855--881, \href{https://doi.org/10.1512/iumj.2024.73.60075}{doi:10.1512/iumj.2024.73.60075}, \href{https://arxiv.org/abs/2406.13004}{arXiv:2406.13004}.
+\bibitem[Jun81]{OA.7.07:Jun81} A. del Junco, \emph{Finitary codes between one-sided Bernoulli shifts}, Ergodic Theory Dynam. Systems \textbf{1} (1981), 285--301, \href{https://doi.org/10.1017/S0143385700001267}{doi:10.1017/S0143385700001267}.
+\bibitem[KeS77]{OA.7.07:KeS77} M. Keane and M. Smorodinsky, \emph{A class of finitary codes}, Israel J. Math. \textbf{26} (1977), 352--371, \href{https://doi.org/10.1007/BF03007652}{doi:10.1007/BF03007652}.
+\bibitem[KeS79]{OA.7.07:KeS79} M. Keane and M. Smorodinsky, \emph{Bernoulli schemes of the same entropy are finitarily isomorphic}, Ann. of Math. (2) \textbf{109} (1979), 397--406, \href{https://doi.org/10.2307/1971117}{doi:10.2307/1971117}.
+\bibitem[KeL11]{OA.7.07:KeL11} D. Kerr and H. Li, \emph{Bernoulli actions and infinite entropy}, Groups Geom. Dyn. \textbf{5} (2011), 663--672, \url{https://doi.org/10.4171/GGD/142}.
+\bibitem[KeL11i]{OA.7.07:KeL11i} D. Kerr and H. Li, \emph{Entropy and the variational principle for actions of sofic groups}, Invent. Math. \textbf{186} (2011), 501--558, \url{https://doi.org/10.1007/s00222-011-0324-9}.
+\bibitem[KeL13]{OA.7.07:KeL13} D. Kerr and H. Li, \emph{Soficity, amenability, and dynamical entropy}, Amer. J. Math. \textbf{135} (2013), 721--761, \url{https://doi.org/10.1353/ajm.2013.0024}.
+\bibitem[Ker13]{OA.7.07:Ker13} D. Kerr, \emph{Sofic measure entropy via finite partitions}, Groups Geom. Dyn. \textbf{7} (2013), 617--632, \url{https://doi.org/10.4171/GGD/200}.
+\bibitem[Kol58]{OA.7.07:Kol58} A. N. Kolmogorov, \emph{A new metric invariant of transient dynamical systems and automorphisms in Lebesgue spaces}, Dokl. Akad. Nauk SSSR \textbf{119} (1958), 861--864 (Russian).
+\bibitem[MeS24]{OA.7.07:MeS24} T. Meyerovitch and Y. Spinka, \emph{Entropy-efficient finitary codings}, J. Mod. Dyn. \textbf{20} (2024), 1--49, \href{https://doi.org/10.3934/jmd.2024001}{doi:10.3934/jmd.2024001}, \href{https://arxiv.org/abs/2201.06542}{arXiv:2201.06542}.
+\bibitem[Mey11]{OA.7.07:Mey11} T. Meyerovitch, \emph{Quasi-factors and relative entropy for infinite-measure-preserving transformations}, Israel J. Math. \textbf{185} (2011), 43--60, \href{https://doi.org/10.1007/s11856-011-0100-y}{doi:10.1007/s11856-011-0100-y}; Proposition~2.5 of the preprint \href{https://arxiv.org/abs/0806.2967}{arXiv:0806.2967}.
+\bibitem[NiP26]{OA.7.07:NiP26} R. Nicoara and S. Popa, \emph{Connes--St\o rmer Bernoulli shifts of same entropy are isomorphic}, preprint, 2026, \href{https://arxiv.org/abs/2612.17299}{arXiv:2612.17299}.
+\bibitem[OAI26nd]{OA.7.07:OAI26nd} OpenAI, \emph{A counterexample to Kaplansky's direct-finiteness conjecture in characteristic two}, preprint, September 2026, \url{https://github.com/openai/math}.
+\bibitem[OW87]{OA.7.07:OW87} D. S. Ornstein and B. Weiss, \emph{Entropy and isomorphism theorems for actions of amenable groups}, J. Analyse Math. \textbf{48} (1987), 1--141.
+\bibitem[Orn70a]{OA.7.07:Orn70a} D. Ornstein, \emph{Bernoulli shifts with the same entropy are isomorphic}, Adv. Math. \textbf{4} (1970), 337--352, \href{https://doi.org/10.1016/0001-8708(70)90029-0}{doi:10.1016/0001-8708(70)90029-0}.
+\bibitem[Orn70b]{OA.7.07:Orn70b} D. Ornstein, \emph{Two Bernoulli shifts with infinite entropy are isomorphic}, Adv. Math. \textbf{5} (1970), 339--348, \href{https://doi.org/10.1016/0001-8708(70)90008-3}{doi:10.1016/0001-8708(70)90008-3}.
+\bibitem[RuW00]{OA.7.07:RuW00} D. J. Rudolph and B. Weiss, \emph{Entropy and mixing for amenable group actions}, Ann. of Math. (2) \textbf{151} (2000), 1119--1150, \href{https://doi.org/10.2307/121130}{doi:10.2307/121130}.
+\bibitem[Sew22]{OA.7.07:Sew22} B. Seward, \emph{Bernoulli shifts with bases of equal entropy are isomorphic}, J. Mod. Dyn. \textbf{18} (2022), 345--362, \href{https://doi.org/10.3934/jmd.2022011}{doi:10.3934/jmd.2022011}, \href{https://arxiv.org/abs/1805.08279}{arXiv:1805.08279}.
+\bibitem[Ste75]{OA.7.07:Ste75} A. M. Stepin, \emph{Bernoulli shifts on groups}, Dokl. Akad. Nauk SSSR \textbf{223} (1975), 300--302 (Russian).
+\bibitem[Tho75]{OA.7.07:Tho75} J.-P. Thouvenot, \emph{Quelques propri\'et\'es des syst\`emes dynamiques qui se d\'ecomposent en un produit de deux syst\`emes dont l'un est un sch\'ema de Bernoulli}, Israel J. Math. \textbf{21} (1975), 177--207, \href{https://doi.org/10.1007/BF02760797}{doi:10.1007/BF02760797}.
+\bibitem[Wei00]{OA.7.07:Wei00} B. Weiss, \emph{Sofic groups and dynamical systems}, Sankhy\=a Ser. A \textbf{62} (2000), 350--359.
+\end{thebibliography}
+\endgroup

@@ -1605,56 +1605,6 @@ Set
 These are ucp maps, fixing every element of their respective target algebras. They are therefore norm-one projections, proving 75.24. Neither map is asserted normal. The injectivity theorem gives injectivity in these faithful normal representations. In the separable-predual case, the uniqueness theorems for injective factors apply in the separable standard representation and give \(N\cong\mathcal R\), \(M\cong\mathcal R\). No separable conclusion was applied to a nonseparable factor.
 \end{proof}
 
-\section{Examples: CAR algebras, Weyl factors, spin models and maximal abelian subalgebras}\label{oa:OA.6.01:g10}
-
-\label{oa:OA.6.01:s23}
-\begin{setting}{oa:OA.6.01:e89}
-\item \(N\) is a \(\mathrm{II}_1\) factor with normalized trace \(\tau\), \(A\subset N\) a semiregular maximal abelian von Neumann subalgebra.
-\item Its unitary normalizer \(G\) generates the factor P.
-\item Partial normalizers in \(P\) have their two support projections in \(A\) and map \(A\) into itself by conjugation in both directions.
-\end{setting}
-\begin{theorem}[{A given semiregular MASA in a separable-predual \(\mathrm{II}_1\) factor is regular in an irreducible AFD \(\mathrm{II}_1\) subfactor lying in its normalizer factor}\unittag{0D4K}]\label{oa:semiregular-masa-irreducible-dyadic}
-\insetting{oa:OA.6.01:e89}
-If \(N\) has separable predual and \(A\subset N\) is a semiregular MASA, there is an AFD \(\mathrm{II}_1\) subfactor
-\begin{equation*}
-A\subset R\subset P\subset N,\qquad
-R'\cap N=\mathbb C.
-\tag{4}
-\end{equation*}
-The constructed \(A\) is regular in \(R\).
-\end{theorem}
-\begin{proof}
-The normal expectation \(E_A:N\to A\) makes \(\psi\mapsto\psi E_A\) an isometric embedding \(A_*\to N_*\): contractivity gives one inequality, and restriction back to \(A\) gives the other. Thus \(A_*\) is separable. The bounded-ball weak\(^*\) density and rational convex-combination argument in \unitnumber{oa:separable-predual-injective-algebras-of-types-ii1-and-ii-split-as-their-center-times-the-hyperfinite-facto}{Theorem} gives a \(2\)-norm dense sequence \((a_j)\) in the unit ball of \(A\); that argument uses only the faithful finite trace and separable predual. We construct increasing dyadic matrix factors \(F_n\subset P\), with diagonal \(A_n\subset A\), such that their matrix units are partial normalizers of \(A\) and
-\begin{equation*}
-\operatorname{dist}_2(a_j,A_n)<2^{-n}\quad(j\le n).
-\tag{5}
-\end{equation*}
-Start with \(F_0=\mathbb C1\). Suppose \(F_n\cong M_d\), with units \(e_{ij}\), is chosen. Put \(e=e_{11}\). Every \(a\in A\) is diagonal with respect to the old partition, and the partial normalizer property puts
-\begin{equation*}
-b_{ij}=e_{1i}a_j e_{i1}\in Ae
-\quad(1\le i\le d,\ j\le n+1).
-\tag{6}
-\end{equation*}
-Choose equal dyadic atoms \(f_1,\ldots,f_s\) in \(Ae\) whose diagonal \(B\) approximates this finite list in normalized corner \(2\)-norm below \(2^{-(n+1)}\), by \unitnumber{oa:pf-diffuse-subalgebra}{Corollary}.
-
-\unitnumber{oa:semiregular-masa-equal-projection-match}{Lemma} matches \(f_1\) with each \(f_t\) by a partial normalizer \(v_t\in ePe\); take \(v_1=f_1\). Then \(f_{st}=v_s v_t^*\) are full matrix units with the chosen diagonal and retain the partial normalizer property. Propagate them across the old rows:
-\begin{equation*}
-E_{(i,s),(j,t)}=e_{i1}f_{st}e_{1j}.
-\tag{7}
-\end{equation*}
-Products of partial normalizers retain (2). These units generate a dyadic factor \(F_{n+1}\) containing \(F_n\), with diagonal \(A_{n+1}\subset A\). Reconstruct each \(a_j\) by its diagonal entries (6), using their simple-function approximants in \(B\). Their errors are orthogonal, and the ambient squared \(2\)-norm is \(1/d\) times the sum of the normalized corner squared norms. This proves (5) at the next stage. Choose \(s\ge2\).
-
-Let \(R=(\bigcup_n F_n)''\). Apply the explicit finite-stage projections from \unitlink{oa:matrix-stage-expectations-and-scalar-center-generating-matrix-expectations-scalar-center}{the matrix-stage expectation theorem} to these \(F_n\)'s and the faithful trace restricted from \(N\). The formula \(Q_n(x)=d_n\sum_{i,j}\tau(e_{ji}^{(n)}x)e_{ij}^{(n)}\), \(d_n=2^{K_n}\), is the normal trace-preserving projection onto \(F_n\), with its full positivity, bimodularity, contractivity and GNS checks given there. Its GNS projections increase to the identity on \(\overline{R\Omega_\tau}\). For \(x\in Z(R)\), bimodularity gives \(Q_n(x)=\tau(x)1\); their limit and faithfulness make \(x=\tau(x)1\). Thus \(R\) is a factor directly.
-
-The relative commutant of \(F_n\) in \(F_{n+1}\) is the unital diagonal copy of the chosen first-corner factor: \(f\mapsto\sum_i e_{i1}fe_{1i}\). Matrix multiplication in (7) identifies \(F_{n+1}\) with \(F_n\otimes M_{2^{K_{n+1}-K_n}}\), so this copy is precisely the relative commutant and has identity \(1\), although the original corner has identity \(e\). Split its binary matrix indices into exactly \(K_{n+1}-K_n\) commuting \(M_2\) legs. These identifications are compatible with every previous stage. The algebraic union has the product trace, so its trace-preserving isomorphism with the dyadic tensor union extends to a GNS unitary intertwining all local left multipliers. Their von Neumann closures give \(R\cong R_{\mathrm{hyperfinite}}\). The matrix sizes grow without bound, so this finite factor is of type \(\mathrm{II}_1\). In the reconstruction for (5), use the trace expectation \(E_B(b_{ij})\) for each entry; its nearest-point property preserves the error bound and its contractivity bounds the reconstructed operator by \(\|a_j\|\). Equation (5) therefore puts \(A\subset R\), since bounded \(2\)-norm convergence is strong convergence on the finite trace representation and \(R\) is closed.
-
-Every finite permutation of the matrix diagonal is a sum of the partial normalizers in (7); it is therefore a unitary normalizer of the whole \(A\). Together with diagonal phases these permutations generate each \(F_n\), hence \(R\). Thus \(A\) is regular in \(R\).
-
-Finally, if \(x\in R'\cap N\), it commutes with \(A\), so \(x\in A\subset R\). Factorality of \(R\) gives \(x\in Z(R)=\mathbb C\), proving (4).
-\end{proof}
-
-\unitrefs{\cite[{Theorem 1, pp. 10–13}]{OA.6.01:Pop81a}}
-
 
 \begingroup
 \let\chapter\section
@@ -1687,7 +1637,6 @@ Finally, if \(x\in R'\cap N\), it commutes with \(A\), so \(x\in A\subset R\). F
 \bibitem[MvN43]{OA.6.01:MvN43} F. J. Murray and J. von Neumann, \emph{On rings of operators. IV}, Ann. of Math. (2) \textbf{44} (1943), 716--808.
 \bibitem[Oka24]{OA.6.01:Oka24} R. Okayasu, \emph{A note on injective factors with trivial bicentralizer}, Publ. Res. Inst. Math. Sci. \textbf{60} (2024), 109--144, \href{https://arxiv.org/abs/2106.05464}{arXiv:2106.05464}.
 \bibitem[Pis21]{OA.6.01:Pis21} G. Pisier, \emph{Seemingly injective von Neumann algebras}, Acta Math. Sci. Ser. B \textbf{41} (2021), 2055--2085, \href{https://arxiv.org/abs/2010.13743}{arXiv:2010.13743}.
-\bibitem[Pop81a]{OA.6.01:Pop81a} Sorin Popa, \emph{On a problem of R. V}, INCREST preprint 41/1981, 1981.
 \bibitem[Pop86a]{OA.6.01:Pop86a} S. Popa, \emph{A short proof of ``injectivity implies hyperfiniteness'' for finite von Neumann algebras}, J. Operator Theory \textbf{16} (1986), 261--272.
 \bibitem[PW75]{OA.6.01:PW75} W. Pusz and S. L. Woronowicz, \emph{Functional calculus for sesquilinear forms and the purification map}, Rep. Math. Phys. \textbf{8} (1975), 159--170.
 \bibitem[Ren72]{OA.6.01:Ren72} P. F. Renaud, \emph{Invariant means on a class of von Neumann algebras}, Trans. Amer. Math. Soc. \textbf{170} (1972), 285--291.
