@@ -23,7 +23,7 @@ In Part 4 of the [videos on the paper](https://www.youtube.com/watch?v=77p7vZ2_V
 Let $`f_h`$, $`h\ge0`$, be functions with $`f_h\circ f_k=f_{h+k}`$ and $`f_h(t)=t-hG(t)+O(h^2)`$. The proof of Theorem A works for the whole semigroup if, for $`\|x\|=1`$ and $`y=ax-xb`$,
 
 ```math
-\|y-h\,(G(a)x-xG(b))\|\le\|y\|-h\,G(\|y\|)+O(h^2)\qquad(a,b\ge0).\tag{1}
+\|y-h\,(G(a)x-xG(b))\|\le\|y\|-h\,G(\|y\|)+O(h^2)\qquad(a,b\ge0).\qquad\qquad(1)
 ```
 
 For $`G(t)=t^2`$ this is Proposition 2.3 of the paper with $`\tau=\|y\|`$. If (1) holds for $`G_1`$ and $`G_2`$, it holds for $`G_1+G_2`$: take the mean of the two inequalities with $`2h`$ in place of $`h`$.
@@ -31,7 +31,7 @@ For $`G(t)=t^2`$ this is Proposition 2.3 of the paper with $`\tau=\|y\|`$. If (1
 By the 2 × 2 matrices in Section 4 of the paper we may take $`a=b`$ and $`x=x^*`$. Let $`c=i[x,a]`$ and $`N=\|c\|`$, and let $`cv=Nv`$ with a unit vector $`v`$. (In general $`v`$ is the vector of a state $`\omega`$ with $`\omega(c)=N`$ in its GNS representation; if $`-N`$ is the value with the largest modulus, replace $`x`$ by $`-x`$.) Then, as in the second proof of Theorem A in that section, it is enough to know that
 
 ```math
-\langle i[x,G(a)]v,v\rangle\ge G(N).\tag{2}
+\langle i[x,G(a)]v,v\rangle\ge G(N).\qquad\qquad(2)
 ```
 
 If $`N`$ is a simple eigenvalue, the other numbers in the spectrum of $`c`$ have smaller modulus, and (2) is false, then the inequality is false for $`f_h`$ with small $`h>0`$.
